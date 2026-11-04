@@ -1,0 +1,10 @@
+{
+  "appid": "touristappid",
+  "projectname": "roll-it-clean",
+  "compileType": "game",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "minified": true
+  }
+}

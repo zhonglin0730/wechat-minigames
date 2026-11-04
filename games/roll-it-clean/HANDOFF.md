@@ -2,11 +2,19 @@
 
 ## 当前状态
 
-Web 可玩，10 个手工关卡，纯 TS 规则与求解器，Canvas 纸卷、卡住高亮、教学手势、合成纸声及多条解放提示。没有广告、后端或登录。npm test 的 32 个测试通过，npx tsc --noEmit 通过。浏览器验收结果以 artifacts/browser-result.json 为准；截图保存到 artifacts。未执行 Git 暂存、提交或推送。
+第一阶段使用 Canvas 2D + TypeScript，保留原 10 关，不再使用或维护 Cocos，cocos/ 历史目录保持原样。src/core 规则与关卡未改；新增 src/render 共享绘制/动画/纯命中，src/platform/web 与 wechat 平台适配。无广告、后端、登录或付费系统。未执行 Git 暂存、提交、推送或其他 Git 写操作。
+
+本轮实际通过：npm test（38 项，含 6 项命中测试）、npx tsc --noEmit、npm run build、npm run test:browser、npm run build:wechat、npm run test:wechat。core/render 另以 --lib ES2022（不含 DOM）通过编译。浏览器 Chrome 路径 /usr/bin/google-chrome、--no-sandbox，手机 390×844、桌面 1280×900；1/2/6/10 关真实触摸清空，受压/出口挡路、分支释放验收无页面异常。结果以 artifacts/browser-result.json 为准。
+
+微信 game.js 单文件 12,158 字节；game.json 竖屏，project.config.json 的 AppID 固定占位 touristappid。静态检查不含列出的浏览器全局；Node VM 最小 wx 桩的三组环境各运行 84 帧，覆盖新/旧窗口 API、静音回退与缓冲音频合成，结果在 artifacts/wechat-result.json。这只是桩环境加载通过，不是微信真机验证。
+
+miniprogram-ci 已作为 devDependency 安装。preview/upload 两种模式均实际验证缺少环境配置时加载依赖后报错退出 1（artifacts/wechat-ci-result.json）；没有生成真实微信二维码、没有上传代码或设置体验版。微信真机、开发者工具、真实音频听感与低端机性能未验证。
 
 ## 运行
 
-根目录 npm install && npm run dev。开发服务器监听 0.0.0.0:5173，同网手机使用终端 Network 地址。npm run build 产出 dist，可部署到任意静态服务；本轮未部署。npm test 校验规则和关卡。npm run sync:cocos 同步纯 TS 到 Cocos；打开和微信构建步骤见 cocos/README.md。
+npm install && npm run dev；浏览器构建 npm run build 输出 dist/。npm run build:wechat 输出 dist-wechat/；npm run test:wechat 验证该产物。预览/上传脚本读取 WECHAT_APPID 与 WECHAT_UPLOAD_KEY_PATH（私钥放仓库外），分别运行 npm run wechat:preview / wechat:upload，上传开发版本后还需在公众平台选为体验版。详见 README.md。不再运行 sync:cocos，也不使用 Windows 或 Wine。
+
+artifacts/roll-sequence/ 有 before.png 与 16—860ms 的 11 张截图，Playwright 时钟逐帧驱动真实渲染；artifacts/roll.webm 为真实时间操作视频（无音轨）。blocked.png、path-blocked.png 为受压/挡路命中反馈；desktop.png 为桌面验收。平台依赖完整表在 docs/platform-audit.md。
 
 ## 可复用约束与坑
 
@@ -15,8 +23,13 @@ Web 可玩，10 个手工关卡，纯 TS 规则与求解器，Canvas 纸卷、�
 - 触摸先匹配实际纸面，再在没有实际命中时扩展 9 个设计单位，避免点击交叉区域时穿透顶层。纸带宽 32 设计单位，空白扩展改善触摸，密集交叉处仍以视觉归属为准。
 - WebAudio 必须用户手势解锁。无静态音频资源；实际纸声和设备音量尚需真人手机听感调整。
 - 画布使用逻辑坐标等比缩放，触摸必须减去画布位置和居中留白；DPR 上限 2 控制绘制开销。当前每帧绘制简单纸纹与十余条纸带，未做真机功耗测量。
-- Cocos 源码副本通过脚本同步；不要在副本里修规则。Creator 的 temp 配置由编辑器生成，不在根 Web tsconfig 中编译 Cocos。工程尚需编辑器创建场景，当前不等于已构建的微信小游戏。
+- 用户已明确停止 Cocos 维护；目录仅保留历史内容，不再同步或在副本修规则。当前运行入口仅 Web 和微信原生适配，旧文档中的 Cocos 流程不再适用。
 - 浏览器自动验收使用系统 Google Chrome 和真实触摸事件，状态钩子只读，不能通过钩子直接移除纸带。
+
+- 共享层不得读取 performance、DOM 或微信全局；时间由平台注入，320ms 延迟音在帧内调度，切关重置。微信 rAF 时间原点不应与 Date.now 混用。
+- 微信 clearRect 会清掉同画布预画的底板，共享 draw 自己重画底色；圆角用基础路径，不依赖较新的 roundRect。不要用接收任意方法的 Canvas Proxy 掩盖未实现接口，桩显式提供实际使用方法。
+- 微信 WebAudio 的 OscillatorNode 不能默认存在；使用最小 createBuffer/createBufferSource/createGain 合成受阻/解放音，不可用时静音。音频只在触摸手势解锁。
+- 桩环境、Chrome 手机模拟和静态检查不能代替微信真机；CI 缺配置负向测试也不能报告为预览/上传成功。
 
 ## 关卡设计约束
 
@@ -28,4 +41,4 @@ Web 可玩，10 个手工关卡，纯 TS 规则与求解器，Canvas 纸卷、�
 
 ## 尚粗糙
 
-关卡难度与长期留存未做玩家测试；卷轴是程序化近似，纸面还没有折痕/真实形变。Cocos 适配器只有基础规则演示，尚未移植 Web 手感。未验证 iOS Safari、微信真机、声音主观听感、低端机和生产发布性能。
+关卡难度与长期留存未做玩家测试；卷轴是程序化近似，纸面没有真实物理形变。未验证 iOS Safari、微信真机、声音主观听感、低端机和生产发布性能。miniprogram-ci 开发依赖链在 npm 安装时报告安全告警（93 项）；未擅自做破坏性升级，CI 工具不进入运行 bundle。

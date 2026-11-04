@@ -8,11 +8,16 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "check:levels": "vitest run tests/core.test.ts",
-    "sync:cocos": "node scripts/sync-core.mjs",
-    "test:browser": "node scripts/verify-browser.mjs"
+    "test:browser": "node scripts/verify-browser.mjs",
+    "build:wechat": "node scripts/build-wechat.mjs",
+    "test:wechat": "node scripts/verify-wechat.mjs",
+    "wechat:preview": "node scripts/wechat-preview.mjs preview",
+    "wechat:upload": "node scripts/wechat-preview.mjs upload"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",
+    "esbuild": "^0.28.2",
+    "miniprogram-ci": "^2.1.31",
     "typescript": "~5.9.3",
     "vite": "^6.4.1",
     "vitest": "^3.2.4"

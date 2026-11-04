@@ -1,0 +1,18 @@
+{
+  "dependencyLoaded": true,
+  "missingConfigurationRejected": true,
+  "previewGenerated": false,
+  "uploaded": false,
+  "results": [
+    {
+      "mode": "preview",
+      "exitCode": 1,
+      "message": "缺少配置：请设置 WECHAT_APPID 和 WECHAT_UPLOAD_KEY_PATH（上传私钥文件路径）。miniprogram-ci 已加载，未执行预览或上传。"
+    },
+    {
+      "mode": "upload",
+      "exitCode": 1,
+      "message": "缺少配置：请设置 WECHAT_APPID 和 WECHAT_UPLOAD_KEY_PATH（上传私钥文件路径）。miniprogram-ci 已加载，未执行预览或上传。"
+    }
+  ]
+}

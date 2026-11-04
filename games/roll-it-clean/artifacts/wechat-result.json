@@ -1,0 +1,27 @@
+{
+  "staticCheck": true,
+  "stubRuns": [
+    {
+      "mode": "getWindowInfo",
+      "frames": 84,
+      "audio": "无 WebAudio 时静音回退",
+      "played": 0,
+      "storage": 1
+    },
+    {
+      "mode": "getSystemInfoSync 回退",
+      "frames": 84,
+      "audio": "无 WebAudio 时静音回退",
+      "played": 0,
+      "storage": 1
+    },
+    {
+      "mode": "getWindowInfo",
+      "frames": 84,
+      "audio": "缓冲节点合成",
+      "played": 2,
+      "storage": 1
+    }
+  ],
+  "realDevice": false
+}

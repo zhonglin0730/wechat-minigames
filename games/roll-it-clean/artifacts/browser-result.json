@@ -11,5 +11,7 @@
   "longRibbonUnlockedBranches": true,
   "sixthLevelCleared": true,
   "desktopChecked": true,
+  "rollSequenceFrames": 12,
+  "video": "artifacts/roll.webm",
   "pageErrors": []
 }
