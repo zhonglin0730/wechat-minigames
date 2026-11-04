@@ -1,0 +1,4166 @@
+{
+  "artifact_type": "game_design_specification_and_production_briefs",
+  "title": "卷个干净 商业完整版设计参数与关卡任务",
+  "design_version": "1.0",
+  "design_date": "2026-11-04",
+  "timezone": "Asia/Shanghai",
+  "state": "design_targets_not_implemented",
+  "important": [
+    "本文件是产品设计规格，不是可直接导入游戏的运行时配置。",
+    "关卡条目是制作简报，没有可运行几何，尚未通过求解器或真机验收。",
+    "已有十关应先映射稳定ID；保留原规则、分数和已发权益。",
+    "价格、留存、收入和性能均为设计假设或目标，不是观测结果。"
+  ],
+  "scope": {
+    "main_levels": 120,
+    "chapters": 6,
+    "daily_layouts": 42,
+    "cats": 8,
+    "scenes": 6,
+    "decor_items": 24,
+    "primary_monetization": "optional_rewarded_video",
+    "iap": false,
+    "random_collection": false
+  },
+  "core": {
+    "technology": [
+      "TypeScript",
+      "Canvas2D",
+      "WeChat native mini-game"
+    ],
+    "action": "tap_roll_end_then_roll_along_existing_direction",
+    "success_score": "100 * combo_after_success",
+    "blocked_tap": "combo_to_zero_and_error_count_plus_one",
+    "blank_tap": "no_penalty",
+    "idle": "no_combo_decay",
+    "max_score_formula": "50 * N * (N + 1)",
+    "stars": {
+      "1": "completed",
+      "2": "completed && blocked_taps <= 2",
+      "3": "completed && blocked_taps == 0"
+    },
+    "hints_affect_score_or_stars": false,
+    "new_geometry_requires_separate_review": true,
+    "excluded": [
+      "slot_buffer",
+      "falling",
+      "move_limit",
+      "forced_countdown",
+      "energy",
+      "revive_ad",
+      "paid_power",
+      "global_leaderboard"
+    ]
+  },
+  "cats": [
+    {
+      "id": "orange",
+      "name": "小橘",
+      "appearance": "橘白幼猫",
+      "unlock": {
+        "metric": "initial",
+        "target": 0,
+        "must_complete_challenge": false
+      },
+      "acquisition": "initial",
+      "price_paw_marks": 0,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "calico",
+      "name": "花花",
+      "appearance": "三花",
+      "unlock": {
+        "metric": "main_level_completed",
+        "target": 1,
+        "must_complete_challenge": false
+      },
+      "acquisition": "direct_grant",
+      "price_paw_marks": 0,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "black",
+      "name": "墨墨",
+      "appearance": "纯黑",
+      "unlock": {
+        "metric": "main_level_completed",
+        "target": 3,
+        "must_complete_challenge": false
+      },
+      "acquisition": "fixed_exchange",
+      "price_paw_marks": 80,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "tabby",
+      "name": "阿狸",
+      "appearance": "狸花",
+      "unlock": {
+        "metric": "completed_combo",
+        "target": 5,
+        "must_complete_challenge": true
+      },
+      "acquisition": "fixed_exchange",
+      "price_paw_marks": 100,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "british",
+      "name": "团团",
+      "appearance": "蓝灰英短",
+      "unlock": {
+        "metric": "main_level_completed",
+        "target": 20,
+        "must_complete_challenge": false
+      },
+      "acquisition": "fixed_exchange",
+      "price_paw_marks": 120,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "siamese",
+      "name": "点点",
+      "appearance": "暹罗",
+      "unlock": {
+        "metric": "completed_combo",
+        "target": 10,
+        "must_complete_challenge": true
+      },
+      "acquisition": "fixed_exchange",
+      "price_paw_marks": 150,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "american",
+      "name": "银豆",
+      "appearance": "银虎斑美短",
+      "unlock": {
+        "metric": "main_level_completed",
+        "target": 40,
+        "must_complete_challenge": false
+      },
+      "acquisition": "fixed_exchange",
+      "price_paw_marks": 180,
+      "affects_score": false,
+      "affects_removability": false
+    },
+    {
+      "id": "ragdoll",
+      "name": "糯糯",
+      "appearance": "双色布偶",
+      "unlock": {
+        "metric": "main_level_completed",
+        "target": 60,
+        "must_complete_challenge": false
+      },
+      "acquisition": "fixed_exchange",
+      "price_paw_marks": 220,
+      "affects_score": false,
+      "affects_removability": false
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor_c1_1",
+      "chapter_id": 1,
+      "name": "猫爪杯垫",
+      "price_paw_marks": 40,
+      "slot_id": "c1_slot1",
+      "unlocks_when_main_level_available": 1,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c1_2",
+      "chapter_id": 1,
+      "name": "小陶花瓶",
+      "price_paw_marks": 40,
+      "slot_id": "c1_slot2",
+      "unlocks_when_main_level_available": 1,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c1_3",
+      "chapter_id": 1,
+      "name": "月牙抱枕",
+      "price_paw_marks": 80,
+      "slot_id": "c1_slot3",
+      "unlocks_when_main_level_available": 1,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c1_4",
+      "chapter_id": 1,
+      "name": "条纹软毯",
+      "price_paw_marks": 80,
+      "slot_id": "c1_slot4",
+      "unlocks_when_main_level_available": 1,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c2_1",
+      "chapter_id": 2,
+      "name": "彩色笔筒",
+      "price_paw_marks": 40,
+      "slot_id": "c2_slot1",
+      "unlocks_when_main_level_available": 21,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c2_2",
+      "chapter_id": 2,
+      "name": "纸卷托盘",
+      "price_paw_marks": 40,
+      "slot_id": "c2_slot2",
+      "unlocks_when_main_level_available": 21,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c2_3",
+      "chapter_id": 2,
+      "name": "小木书架",
+      "price_paw_marks": 80,
+      "slot_id": "c2_slot3",
+      "unlocks_when_main_level_available": 21,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c2_4",
+      "chapter_id": 2,
+      "name": "蘑菇台灯",
+      "price_paw_marks": 80,
+      "slot_id": "c2_slot4",
+      "unlocks_when_main_level_available": 21,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c3_1",
+      "chapter_id": 3,
+      "name": "毛线篮",
+      "price_paw_marks": 40,
+      "slot_id": "c3_slot1",
+      "unlocks_when_main_level_available": 41,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c3_2",
+      "chapter_id": 3,
+      "name": "猫掌靠垫",
+      "price_paw_marks": 40,
+      "slot_id": "c3_slot2",
+      "unlocks_when_main_level_available": 41,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c3_3",
+      "chapter_id": 3,
+      "name": "低脚茶几",
+      "price_paw_marks": 80,
+      "slot_id": "c3_slot3",
+      "unlocks_when_main_level_available": 41,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c3_4",
+      "chapter_id": 3,
+      "name": "云朵猫窝",
+      "price_paw_marks": 140,
+      "slot_id": "c3_slot4",
+      "unlocks_when_main_level_available": 41,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c4_1",
+      "chapter_id": 4,
+      "name": "陶土花盆",
+      "price_paw_marks": 40,
+      "slot_id": "c4_slot1",
+      "unlocks_when_main_level_available": 61,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c4_2",
+      "chapter_id": 4,
+      "name": "小风铃",
+      "price_paw_marks": 40,
+      "slot_id": "c4_slot2",
+      "unlocks_when_main_level_available": 61,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c4_3",
+      "chapter_id": 4,
+      "name": "藤编坐垫",
+      "price_paw_marks": 80,
+      "slot_id": "c4_slot3",
+      "unlocks_when_main_level_available": 61,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c4_4",
+      "chapter_id": 4,
+      "name": "阳光吊床",
+      "price_paw_marks": 140,
+      "slot_id": "c4_slot4",
+      "unlocks_when_main_level_available": 61,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c5_1",
+      "chapter_id": 5,
+      "name": "陶瓷茶杯",
+      "price_paw_marks": 40,
+      "slot_id": "c5_slot1",
+      "unlocks_when_main_level_available": 81,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c5_2",
+      "chapter_id": 5,
+      "name": "饼干盘",
+      "price_paw_marks": 40,
+      "slot_id": "c5_slot2",
+      "unlocks_when_main_level_available": 81,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c5_3",
+      "chapter_id": 5,
+      "name": "磨砂暖灯",
+      "price_paw_marks": 80,
+      "slot_id": "c5_slot3",
+      "unlocks_when_main_level_available": 81,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c5_4",
+      "chapter_id": 5,
+      "name": "格纹软椅",
+      "price_paw_marks": 140,
+      "slot_id": "c5_slot4",
+      "unlocks_when_main_level_available": 81,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c6_1",
+      "chapter_id": 6,
+      "name": "星星摆件",
+      "price_paw_marks": 40,
+      "slot_id": "c6_slot1",
+      "unlocks_when_main_level_available": 101,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c6_2",
+      "chapter_id": 6,
+      "name": "小夜灯",
+      "price_paw_marks": 40,
+      "slot_id": "c6_slot2",
+      "unlocks_when_main_level_available": 101,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c6_3",
+      "chapter_id": 6,
+      "name": "月亮软垫",
+      "price_paw_marks": 80,
+      "slot_id": "c6_slot3",
+      "unlocks_when_main_level_available": 101,
+      "affects_gameplay": false
+    },
+    {
+      "id": "decor_c6_4",
+      "chapter_id": 6,
+      "name": "星光帐篷",
+      "price_paw_marks": 140,
+      "slot_id": "c6_slot4",
+      "unlocks_when_main_level_available": 101,
+      "affects_gameplay": false
+    }
+  ],
+  "economy": {
+    "currency": "paw_marks",
+    "main_first_clear": 10,
+    "chapter_clear": 40,
+    "daily_two_distinct_content_clear": 40,
+    "daily_layout_first_clear": 10,
+    "daily_layouts_per_day": 3,
+    "bonus_ad": 20,
+    "cat_total_cost": 850,
+    "decor_total_cost": 1680,
+    "total_catalog_cost": 2530,
+    "daily_repeatable_free_income": 70,
+    "repeat_main_first_clear_reward": 0,
+    "score_is_spendable": false,
+    "daily_reward_unlock_main_clear_count": 5,
+    "daily_tasks_can_overlap": true,
+    "disable_currency_ads_after_all_released_catalog_owned": true,
+    "prices_are_design_targets": true,
+    "exchange_authority": "server_atomic_transaction_only",
+    "spendable_balance_excludes_unsynced_rewards": true,
+    "ownership_unique_key": [
+      "accountId",
+      "itemId"
+    ],
+    "reward_business_unique_keys": {
+      "main_first_clear": [
+        "accountId",
+        "permanentLevelId"
+      ],
+      "chapter_clear": [
+        "accountId",
+        "chapterId"
+      ],
+      "daily_two_distinct": [
+        "accountId",
+        "dayKey"
+      ],
+      "daily_question": [
+        "accountId",
+        "dayKey",
+        "contentIdentity"
+      ]
+    },
+    "versions_devices_and_challenge_ids_not_in_reward_business_keys": true
+  },
+  "ads": {
+    "eligibility": {
+      "min_distinct_main_levels_cleared": 5,
+      "min_lifetime_active_play_seconds": 300,
+      "need_both": true
+    },
+    "placements": {
+      "result_bonus": {
+        "reward_paw_marks": 20,
+        "max_shows_per_day": 3
+      },
+      "hint": {
+        "reward_hint_count": 1,
+        "free_hint_per_challenge": 1,
+        "max_shows_per_day": 2
+      }
+    },
+    "max_all_placement_shows_per_day": 4,
+    "min_seconds_between_shows": 120,
+    "rolling_window_seconds": 600,
+    "max_shows_in_rolling_window": 2,
+    "dismissed_after_shown_consumes_show_cap": true,
+    "load_failure_consumes_cap": false,
+    "success_dedup_key": "account_id + reward_request_id",
+    "unknown_ad_state_compensation_daily_cap": 1,
+    "unknown_compensation_does_not_count_as_ad_completion_or_revenue": true,
+    "frequency_scope": "account_across_devices",
+    "max_pending_show_requests_per_account": 1,
+    "reserve_quota_before_show": true,
+    "failed_unshown_request_releases_reservation": true,
+    "quota_day": "actual_show_start_in_Asia_Shanghai",
+    "cross_midnight_before_show_requires_revalidation": true,
+    "completion_and_compensation_share_one_redemption": true,
+    "unknown_compensation_requires_recorded_show": true,
+    "compensation_cap_day": "original_show_day"
+  },
+  "daily_content": {
+    "pool_size": 42,
+    "mature_user_cycle_groups": 14,
+    "cycle_origin": "configured_release_day_not_assumed",
+    "new_player_fallback": "completed_main_content_only",
+    "freeze_manifest_at_first_open": true,
+    "date_for_claim": "frozen_day_key",
+    "main_record_namespace_separate": true,
+    "daily_completion_can_unlock_combo_achievements": true,
+    "two_distinct_task_dedup": "contentIdentity within reward day",
+    "briefs": [
+      {
+        "brief_id": "daily_g01_easy",
+        "group": 1,
+        "short_name": "窗边三列",
+        "cadence": "easy",
+        "layout_goal": "平行入口与两处清楚交叉",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g01_normal",
+        "group": 1,
+        "short_name": "长短窗格",
+        "cadence": "normal",
+        "layout_goal": "平行入口与两处清楚交叉",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g01_challenge",
+        "group": 1,
+        "short_name": "中央小桥",
+        "cadence": "challenge",
+        "layout_goal": "平行入口与两处清楚交叉",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g02_easy",
+        "group": 2,
+        "short_name": "双叶展开",
+        "cadence": "easy",
+        "layout_goal": "左右分区与中央连接",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g02_normal",
+        "group": 2,
+        "short_name": "书签错位",
+        "cadence": "normal",
+        "layout_goal": "左右分区与中央连接",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g02_challenge",
+        "group": 2,
+        "short_name": "格阵中心",
+        "cadence": "challenge",
+        "layout_goal": "左右分区与中央连接",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g03_easy",
+        "group": 3,
+        "short_name": "纸片排排",
+        "cadence": "easy",
+        "layout_goal": "短带组合与内外关系",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g03_normal",
+        "group": 3,
+        "short_name": "台面交错",
+        "cadence": "normal",
+        "layout_goal": "短带组合与内外关系",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g03_challenge",
+        "group": 3,
+        "short_name": "内框外框",
+        "cadence": "challenge",
+        "layout_goal": "短带组合与内外关系",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g04_easy",
+        "group": 4,
+        "short_name": "四角留白",
+        "cadence": "easy",
+        "layout_goal": "从四角辨认独立入口",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g04_normal",
+        "group": 4,
+        "short_name": "局部展开",
+        "cadence": "normal",
+        "layout_goal": "从四角辨认独立入口",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g04_challenge",
+        "group": 4,
+        "short_name": "左右搭桥",
+        "cadence": "challenge",
+        "layout_goal": "从四角辨认独立入口",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g05_easy",
+        "group": 5,
+        "short_name": "三阶软垫",
+        "cadence": "easy",
+        "layout_goal": "已有方向的阶梯和错位",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g05_normal",
+        "group": 5,
+        "short_name": "交错坐垫",
+        "cadence": "normal",
+        "layout_goal": "已有方向的阶梯和错位",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g05_challenge",
+        "group": 5,
+        "short_name": "双区短链",
+        "cadence": "challenge",
+        "layout_goal": "已有方向的阶梯和错位",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g06_easy",
+        "group": 6,
+        "short_name": "并排书签",
+        "cadence": "easy",
+        "layout_goal": "长度变化与接触边缘",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g06_normal",
+        "group": 6,
+        "short_name": "长带穿插",
+        "cadence": "normal",
+        "layout_goal": "长度变化与接触边缘",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g06_challenge",
+        "group": 6,
+        "short_name": "中间一层",
+        "cadence": "challenge",
+        "layout_goal": "长度变化与接触边缘",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g07_easy",
+        "group": 7,
+        "short_name": "叶影分组",
+        "cadence": "easy",
+        "layout_goal": "直带形成分叉轮廓",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g07_normal",
+        "group": 7,
+        "short_name": "分叉窗影",
+        "cadence": "normal",
+        "layout_goal": "直带形成分叉轮廓",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g07_challenge",
+        "group": 7,
+        "short_name": "中央回廊",
+        "cadence": "challenge",
+        "layout_goal": "直带形成分叉轮廓",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g08_easy",
+        "group": 8,
+        "short_name": "杯垫边框",
+        "cadence": "easy",
+        "layout_goal": "外围框架与内部短链",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g08_normal",
+        "group": 8,
+        "short_name": "两侧错位",
+        "cadence": "normal",
+        "layout_goal": "外围框架与内部短链",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g08_challenge",
+        "group": 8,
+        "short_name": "茶盘内外",
+        "cadence": "challenge",
+        "layout_goal": "外围框架与内部短链",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g09_easy",
+        "group": 9,
+        "short_name": "三束星光",
+        "cadence": "easy",
+        "layout_goal": "相同朝向的分区对照",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g09_normal",
+        "group": 9,
+        "short_name": "上下呼应",
+        "cadence": "normal",
+        "layout_goal": "相同朝向的分区对照",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g09_challenge",
+        "group": 9,
+        "short_name": "星窗交错",
+        "cadence": "challenge",
+        "layout_goal": "相同朝向的分区对照",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g10_easy",
+        "group": 10,
+        "short_name": "散落纸签",
+        "cadence": "easy",
+        "layout_goal": "三个区域的直带连接",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g10_normal",
+        "group": 10,
+        "short_name": "三片区域",
+        "cadence": "normal",
+        "layout_goal": "三个区域的直带连接",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g10_challenge",
+        "group": 10,
+        "short_name": "桥接三角",
+        "cadence": "challenge",
+        "layout_goal": "三个区域的直带连接",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g11_easy",
+        "group": 11,
+        "short_name": "左右半窗",
+        "cadence": "easy",
+        "layout_goal": "中心与两侧疏密变化",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g11_normal",
+        "group": 11,
+        "short_name": "短带留白",
+        "cadence": "normal",
+        "layout_goal": "中心与两侧疏密变化",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g11_challenge",
+        "group": 11,
+        "short_name": "中心换位",
+        "cadence": "challenge",
+        "layout_goal": "中心与两侧疏密变化",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g12_easy",
+        "group": 12,
+        "short_name": "轻轻一卷",
+        "cadence": "easy",
+        "layout_goal": "短链连续显露卷端",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g12_normal",
+        "group": 12,
+        "short_name": "窗格相接",
+        "cadence": "normal",
+        "layout_goal": "短链连续显露卷端",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g12_challenge",
+        "group": 12,
+        "short_name": "三层茶架",
+        "cadence": "challenge",
+        "layout_goal": "短链连续显露卷端",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g13_easy",
+        "group": 13,
+        "short_name": "两列软毯",
+        "cadence": "easy",
+        "layout_goal": "外围长带与内侧短带",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g13_normal",
+        "group": 13,
+        "short_name": "外圈展开",
+        "cadence": "normal",
+        "layout_goal": "外围长带与内侧短带",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g13_challenge",
+        "group": 13,
+        "short_name": "两路相会",
+        "cadence": "challenge",
+        "layout_goal": "外围长带与内侧短带",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g14_easy",
+        "group": 14,
+        "short_name": "小小晴窗",
+        "cadence": "easy",
+        "layout_goal": "前十三组语法的清晰组合",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 3
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g14_normal",
+        "group": 14,
+        "short_name": "留白星窗",
+        "cadence": "normal",
+        "layout_goal": "前十三组语法的清晰组合",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      },
+      {
+        "brief_id": "daily_g14_challenge",
+        "group": 14,
+        "short_name": "完整小景",
+        "cadence": "challenge",
+        "layout_goal": "前十三组语法的清晰组合",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "state": "design_brief_unvalidated",
+        "must_differ_from_main_geometry": true
+      }
+    ],
+    "authority": "server",
+    "trusted_timezone": "Asia/Shanghai",
+    "manifest_unique_key": [
+      "accountId",
+      "dayKey"
+    ],
+    "daily_question_reward_requires_daily_mode_manifest": true,
+    "offline_new_main_challenge_earns_daily_reward": false,
+    "online_started_challenge_can_finish_offline_and_submit_original_day": true,
+    "expired_day_manifest_can_start_new_challenge": false
+  },
+  "main_content": {
+    "schema_version": 1,
+    "state": "design_brief_unvalidated",
+    "title": "《卷个干净》120关生产简报",
+    "purpose": "供完整设计书整合和关卡制作排期使用；不是可运行的关卡坐标数据。",
+    "existing_first_ten": "前10项是教学目标与目标预算；实施前必须映射、核对现有10关ID与几何，不能直接覆盖坐标、关卡ID或玩家纪录。",
+    "budget_semantics": "ribbon_budget和depth_budget均为待制作验证的目标区间，不是对现有或已制作关卡的测量。depth按最长阻挡链所含纸带数计，互不遮挡为1。",
+    "rules_scope": [
+      "仅使用现有直纸带、已有允许的尺寸与方向、遮挡关系及布局；不同图形由多条独立直带组成。",
+      "不得新增曲线带、透明带、光线遮挡、收纳槽、掉落、步数限制、卡死机制或错误顺序死局。",
+      "图形名称与reveal_motif仅描述布局观感或清空后的装饰，不改变命中、卷动、遮挡或计分规则。",
+      "夜景、暖灯和背景装饰不得降低纸带交叉、卷端、方向与触区的可辨认性。",
+      "每5关第4关为观察小挑战，第5关为浅层展开或小作品；挑战不是失败模式。",
+      "不以缩小触区、压低对比或隐藏必要信息换取难度；最高24条是上限，不是必须达到的目标。"
+    ],
+    "validation_status": {
+      "brief_structure_checked": true,
+      "playable_geometry_produced": false,
+      "solver_verified": false,
+      "visual_readability_verified": false,
+      "real_device_verified": false,
+      "difficulty_playtested": false,
+      "note": "只校验简报数量、编号、字段、名称长度和预算约束；这些检查不表示任何可运行关卡或难度已经测试通过。"
+    },
+    "chapters": [
+      {
+        "chapter_id": 1,
+        "name": "阳光窗台",
+        "level_start": 1,
+        "level_end": 20,
+        "visual_grammar": "平行直带、单交叉、短遮挡链与清楚的局部展开"
+      },
+      {
+        "chapter_id": 2,
+        "name": "手作书桌",
+        "level_start": 21,
+        "level_end": 40,
+        "visual_grammar": "长短直带组合、左右分区与逐渐连接的桌面图形"
+      },
+      {
+        "chapter_id": 3,
+        "name": "软垫客厅",
+        "level_start": 41,
+        "level_end": 60,
+        "visual_grammar": "错位格阵、中央与外围关系、两三片区域交错"
+      },
+      {
+        "chapter_id": 4,
+        "name": "绿植阳台",
+        "level_start": 61,
+        "level_end": 80,
+        "visual_grammar": "直带排列成阶梯、窗格和分叉轮廓，观察方向延续与局部连接"
+      },
+      {
+        "chapter_id": 5,
+        "name": "暖灯茶室",
+        "level_start": 81,
+        "level_end": 100,
+        "visual_grammar": "框架与内部直带、疏密交替、中央短链与两侧独立区组合；照明不影响辨认"
+      },
+      {
+        "chapter_id": 6,
+        "name": "屋顶星夜",
+        "level_start": 101,
+        "level_end": 120,
+        "visual_grammar": "综合前五章的直带布局，形成分区、桥接与对称变化；夜景不降低纸带对比"
+      }
+    ],
+    "levels": [
+      {
+        "level_no": 1,
+        "chapter_id": 1,
+        "short_name": "第一卷",
+        "layout_goal": "用互不遮挡的平行直带让玩家理解点击卷端与连续卷起的对应关系。",
+        "ribbon_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "depth_budget": {
+          "target_min": 1,
+          "target_max": 1
+        },
+        "cadence": "easy",
+        "reveal_motif": "窗台上的小橘爪印"
+      },
+      {
+        "level_no": 2,
+        "chapter_id": 1,
+        "short_name": "上下之间",
+        "layout_goal": "以一处清楚的直带交叉教会先处理上层纸带，卷端均保持可辨认。",
+        "ribbon_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 2
+        },
+        "cadence": "normal",
+        "reveal_motif": "一束暖阳"
+      },
+      {
+        "level_no": 3,
+        "chapter_id": 1,
+        "short_name": "朝向不同",
+        "layout_goal": "把已支持的不同卷动方向放在两组短链中，让玩家看卷端判断方向。",
+        "ribbon_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "normal",
+        "reveal_motif": "并排的小花盆"
+      },
+      {
+        "level_no": 4,
+        "chapter_id": 1,
+        "short_name": "两边都行",
+        "layout_goal": "安排两个独立合法入口和一条连接带，让玩家发现不止一种合法清理顺序。",
+        "ribbon_budget": {
+          "target_min": 6,
+          "target_max": 8
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "challenge",
+        "reveal_motif": "双叶小枝"
+      },
+      {
+        "level_no": 5,
+        "chapter_id": 1,
+        "short_name": "一串卷开",
+        "layout_goal": "让一条显眼上层带移除后露出多个清楚入口，形成首次顺滑连卷。",
+        "ribbon_budget": {
+          "target_min": 7,
+          "target_max": 9
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "晾晒的小布垫"
+      },
+      {
+        "level_no": 6,
+        "chapter_id": 1,
+        "short_name": "长短有别",
+        "layout_goal": "混排长短直带且让最长一条不总在顶层，练习读取接触边缘。",
+        "ribbon_budget": {
+          "target_min": 8,
+          "target_max": 10
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "normal",
+        "reveal_motif": "窗边的纸书签"
+      },
+      {
+        "level_no": 7,
+        "chapter_id": 1,
+        "short_name": "先看一角",
+        "layout_goal": "用两块小区域与一处连接交叉，引导玩家先从看得清的角落展开。",
+        "ribbon_budget": {
+          "target_min": 8,
+          "target_max": 11
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "角落的小蒲扇"
+      },
+      {
+        "level_no": 8,
+        "chapter_id": 1,
+        "short_name": "露出卷端",
+        "layout_goal": "安排连续显露相邻卷端的短链，检查卷动时下一入口仍能及时辨认。",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 12
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "小橘的爪印路径"
+      },
+      {
+        "level_no": 9,
+        "chapter_id": 1,
+        "short_name": "交错小窗",
+        "layout_goal": "组合两组交错与不同朝向，要求玩家综合前八关的上下关系判断。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 13
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "challenge",
+        "reveal_motif": "四格窗影"
+      },
+      {
+        "level_no": 10,
+        "chapter_id": 1,
+        "short_name": "晴日小作",
+        "layout_goal": "以前半段轻观察和后半段多入口展开组成第一件完整的桌面小作品。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "完整的阳光窗台"
+      },
+      {
+        "level_no": 11,
+        "chapter_id": 1,
+        "short_name": "三道窗影",
+        "layout_goal": "把三组平行直带错开放置，用少量连接交叉区分各组的处理节奏。",
+        "ribbon_budget": {
+          "target_min": 8,
+          "target_max": 11
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "normal",
+        "reveal_motif": "三条柔和窗影"
+      },
+      {
+        "level_no": 12,
+        "chapter_id": 1,
+        "short_name": "左右照应",
+        "layout_goal": "让左右两区各有明显入口，中心连接带在任一区推进后逐渐露出。",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 12
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "左右对放的小盆栽"
+      },
+      {
+        "level_no": 13,
+        "chapter_id": 1,
+        "short_name": "短带搭桥",
+        "layout_goal": "用短直带连接两条长带，练习在长度反差中辨认真正的上层。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 13
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "一枚小木夹"
+      },
+      {
+        "level_no": 14,
+        "chapter_id": 1,
+        "short_name": "四角相连",
+        "layout_goal": "让四角局部短链由两条直带连接，在清楚的边缘提示下增加扫描范围。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "challenge",
+        "reveal_motif": "窗框四角花纹"
+      },
+      {
+        "level_no": 15,
+        "chapter_id": 1,
+        "short_name": "撒开阳光",
+        "layout_goal": "以少量浅交叉打开两侧平行带，让玩家连续完成一段低负担清理。",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 12
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "散开的阳光圆点"
+      },
+      {
+        "level_no": 16,
+        "chapter_id": 1,
+        "short_name": "前后两排",
+        "layout_goal": "采用前后两排错位卷端，让玩家分清空间位置与叠压层次并非同一件事。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 13
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "两排小书签"
+      },
+      {
+        "level_no": 17,
+        "chapter_id": 1,
+        "short_name": "窗边方框",
+        "layout_goal": "用彼此独立的直带拼出方框轮廓，在四边设置不同但清楚的局部入口。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "木质相框"
+      },
+      {
+        "level_no": 18,
+        "chapter_id": 1,
+        "short_name": "一角展开",
+        "layout_goal": "从一角的短遮挡链扩展到另外两块区域，让逐步显露成为主要节奏。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "折角便笺图案"
+      },
+      {
+        "level_no": 19,
+        "chapter_id": 1,
+        "short_name": "窗格拼图",
+        "layout_goal": "组合内外两组直带窗格，增加交叉判断但保留足够卷端间距。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 15
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "challenge",
+        "reveal_motif": "小花与窗格"
+      },
+      {
+        "level_no": 20,
+        "chapter_id": 1,
+        "short_name": "午后收好",
+        "layout_goal": "以对称浅层布局和最后一段连续展开结束窗台章节。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "整洁窗台全景纹样"
+      },
+      {
+        "level_no": 21,
+        "chapter_id": 2,
+        "short_name": "尺边纸条",
+        "layout_goal": "用长短平行直带组成尺边般的有序布局，建立书桌章节的长度对比。",
+        "ribbon_budget": {
+          "target_min": 8,
+          "target_max": 12
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "normal",
+        "reveal_motif": "小木尺"
+      },
+      {
+        "level_no": 22,
+        "chapter_id": 2,
+        "short_name": "两叠便笺",
+        "layout_goal": "安排两叠局部直带并用一条长带交接，让玩家在两区之间切换观察。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 13
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "两叠彩色便笺"
+      },
+      {
+        "level_no": 23,
+        "chapter_id": 2,
+        "short_name": "错位书签",
+        "layout_goal": "让相似长度直带的卷端错位，依靠接缝而非端点排列判断先后。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "彩色书签组合"
+      },
+      {
+        "level_no": 24,
+        "chapter_id": 2,
+        "short_name": "交叉桌角",
+        "layout_goal": "在桌角式两翼布局中加入中心交叉，要求比较两组短链的当前入口。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "challenge",
+        "reveal_motif": "桌角的小画笔"
+      },
+      {
+        "level_no": 25,
+        "chapter_id": 2,
+        "short_name": "摊开纸包",
+        "layout_goal": "让一条上层长带移除后两翼同时展开，形成宽松的连卷节奏。",
+        "ribbon_budget": {
+          "target_min": 9,
+          "target_max": 13
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "展开的手作纸包"
+      },
+      {
+        "level_no": 26,
+        "chapter_id": 2,
+        "short_name": "长带穿梭",
+        "layout_goal": "以两条长直带跨过数个短带组，让玩家逐组确认长带的受阻位置。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "直线几何贴纸"
+      },
+      {
+        "level_no": 27,
+        "chapter_id": 2,
+        "short_name": "左右小作",
+        "layout_goal": "把两个大小不同的小图形并置，保证它们都存在可识别的合法入口。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 15
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "两张手绘小卡"
+      },
+      {
+        "level_no": 28,
+        "chapter_id": 2,
+        "short_name": "短桥接力",
+        "layout_goal": "用数条独立短直带桥接三组平行带，让新入口沿区域逐次出现。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "三枚彩色木夹"
+      },
+      {
+        "level_no": 29,
+        "chapter_id": 2,
+        "short_name": "长短交响",
+        "layout_goal": "交替安排长短带的上下关系，避免用长度或颜色一眼代替真正观察。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "challenge",
+        "reveal_motif": "文具与纸条拼画"
+      },
+      {
+        "level_no": 30,
+        "chapter_id": 2,
+        "short_name": "桌面开花",
+        "layout_goal": "用浅层中心交叉连起外围平行组，中心打开后保留一段连续清空。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "纸花贴画"
+      },
+      {
+        "level_no": 31,
+        "chapter_id": 2,
+        "short_name": "分成三份",
+        "layout_goal": "把布局分成三个清楚区域，每区局部不同且用少量直带连接。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 15
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "三格工具收纳影"
+      },
+      {
+        "level_no": 32,
+        "chapter_id": 2,
+        "short_name": "中间一笔",
+        "layout_goal": "以一条中心直带联系左右两组，要求确认它被哪些局部上层带压住。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "一支短铅笔"
+      },
+      {
+        "level_no": 33,
+        "chapter_id": 2,
+        "short_name": "边缘回望",
+        "layout_goal": "把可见卷端分布在不同边缘，训练从周边向中心读取交叉关系。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 15
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "手作台边缘花纹"
+      },
+      {
+        "level_no": 34,
+        "chapter_id": 2,
+        "short_name": "双桥相会",
+        "layout_goal": "让两条互不新增规则的桥接直带分别连接多区，增加观察比较。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "challenge",
+        "reveal_motif": "双纸桥线稿"
+      },
+      {
+        "level_no": 35,
+        "chapter_id": 2,
+        "short_name": "整理一排",
+        "layout_goal": "以前段少量浅交叉解开一整排平行带，让收尾像整理好一排文具。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "排齐的彩色铅笔"
+      },
+      {
+        "level_no": 36,
+        "chapter_id": 2,
+        "short_name": "纸带书架",
+        "layout_goal": "用横向长带与竖向短带组成书架轮廓，在不同格内设置局部入口。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "迷你书架贴画"
+      },
+      {
+        "level_no": 37,
+        "chapter_id": 2,
+        "short_name": "交错卡片",
+        "layout_goal": "把数组直带拼成错位卡片轮廓，保持轮廓趣味而不改变纸带规则。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "三张几何明信片"
+      },
+      {
+        "level_no": 38,
+        "chapter_id": 2,
+        "short_name": "宽窄之间",
+        "layout_goal": "通过现有允许尺寸的直带组合形成视觉宽窄对比，交叉仍以接触边缘判定。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "宽窄相间的纸样"
+      },
+      {
+        "level_no": 39,
+        "chapter_id": 2,
+        "short_name": "桌面织格",
+        "layout_goal": "综合长短带与三分区窗格，在保证卷端间距的前提下提高扫描负担。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "challenge",
+        "reveal_motif": "方格手作垫"
+      },
+      {
+        "level_no": 40,
+        "chapter_id": 2,
+        "short_name": "小作完成",
+        "layout_goal": "用浅层左右展开和整齐的末段平行带完成书桌章节的小作品。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 15
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "整洁手作书桌纹样"
+      },
+      {
+        "level_no": 41,
+        "chapter_id": 3,
+        "short_name": "软垫方格",
+        "layout_goal": "以错位方格直带建立客厅的柔软几何感，先从宽松间距熟悉布局。",
+        "ribbon_budget": {
+          "target_min": 10,
+          "target_max": 14
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "方格软垫"
+      },
+      {
+        "level_no": 42,
+        "chapter_id": 3,
+        "short_name": "两个坐垫",
+        "layout_goal": "并置两组大小不同的方形直带轮廓，用中心一条连接带协调节奏。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "两只布艺坐垫"
+      },
+      {
+        "level_no": 43,
+        "chapter_id": 3,
+        "short_name": "中央小结",
+        "layout_goal": "让中心短链与两侧独立区同时存在，玩家可自由选择清楚的局部入口。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "中央的布结图案"
+      },
+      {
+        "level_no": 44,
+        "chapter_id": 3,
+        "short_name": "层层布纹",
+        "layout_goal": "以多层错位格阵增加观察层次，确保每个交叉的上下边缘仍清晰。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "叠放布纹贴画"
+      },
+      {
+        "level_no": 45,
+        "chapter_id": 3,
+        "short_name": "铺开软垫",
+        "layout_goal": "从中央浅链展开两侧平行组，提供一段舒缓的连卷收尾。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 15
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "铺平的软垫"
+      },
+      {
+        "level_no": 46,
+        "chapter_id": 3,
+        "short_name": "错开一格",
+        "layout_goal": "在两组相似格阵中错开卷端位置，要求玩家辨别实际叠压而非套用上一关。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "错位方格花纹"
+      },
+      {
+        "level_no": 47,
+        "chapter_id": 3,
+        "short_name": "边角留白",
+        "layout_goal": "保留明显留白并把交叉集中在两个角落，突出局部观察与宽松节奏的差异。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "带留白的地毯纹样"
+      },
+      {
+        "level_no": 48,
+        "chapter_id": 3,
+        "short_name": "中间开口",
+        "layout_goal": "用独立直带围出中间留白，让外围四侧通过短桥形成清楚连接。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "中央小茶垫"
+      },
+      {
+        "level_no": 49,
+        "chapter_id": 3,
+        "short_name": "三垫相连",
+        "layout_goal": "让三块局部格阵通过两条长带连接，增加跨区域扫描但不制造顺序死局。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "三块软垫拼花"
+      },
+      {
+        "level_no": 50,
+        "chapter_id": 3,
+        "short_name": "客厅松口",
+        "layout_goal": "用几个浅层入口同时打开多区，让玩家获得一次充分的连续清空。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "柔软地毯上的爪印"
+      },
+      {
+        "level_no": 51,
+        "chapter_id": 3,
+        "short_name": "半边整齐",
+        "layout_goal": "对照一侧平行组与一侧交错组，让玩家体验不同观察密度的切换。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "双色半幅布垫"
+      },
+      {
+        "level_no": 52,
+        "chapter_id": 3,
+        "short_name": "框里框外",
+        "layout_goal": "将独立直带组成的外框与内部短带区连接，观察边缘和内部的不同入口。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "方框抱枕花纹"
+      },
+      {
+        "level_no": 53,
+        "chapter_id": 3,
+        "short_name": "两头相望",
+        "layout_goal": "让多条直带的卷端朝向相对边缘，练习在相似轮廓中确认方向。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "对称的布艺绒球纹样"
+      },
+      {
+        "level_no": 54,
+        "chapter_id": 3,
+        "short_name": "中央错层",
+        "layout_goal": "把较深短链放在中央但保留两个外部入口，形成需要认真观察的组合。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "中心拼布图案"
+      },
+      {
+        "level_no": 55,
+        "chapter_id": 3,
+        "short_name": "一片舒展",
+        "layout_goal": "以浅层错位布局让多条纸带接续卷走，降低上一关后的观察负担。",
+        "ribbon_budget": {
+          "target_min": 11,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 3
+        },
+        "cadence": "easy",
+        "reveal_motif": "舒展的毯角图案"
+      },
+      {
+        "level_no": 56,
+        "chapter_id": 3,
+        "short_name": "方块接力",
+        "layout_goal": "用三个方形直带轮廓串起局部展开，避免整关都只存在一个入口。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "三连方块地毯"
+      },
+      {
+        "level_no": 57,
+        "chapter_id": 3,
+        "short_name": "疏密交错",
+        "layout_goal": "让一块密集区与两块疏松区交替出现，形成可自行调节的清理节奏。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "疏密相间的织纹"
+      },
+      {
+        "level_no": 58,
+        "chapter_id": 3,
+        "short_name": "绕看四边",
+        "layout_goal": "把入口分散在四边并通过短直带关联，训练广一点的视觉扫描范围。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "四边流苏贴画"
+      },
+      {
+        "level_no": 59,
+        "chapter_id": 3,
+        "short_name": "拼布合拢",
+        "layout_goal": "综合中心错层与多区桥接，要求逐处读取关系而不依赖固定清理方向。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "完整拼布花纹"
+      },
+      {
+        "level_no": 60,
+        "chapter_id": 3,
+        "short_name": "坐下歇会",
+        "layout_goal": "以前半段浅观察和后半段大范围展开结束客厅章节。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "整洁软垫客厅纹样"
+      },
+      {
+        "level_no": 61,
+        "chapter_id": 4,
+        "short_name": "小阶梯",
+        "layout_goal": "让独立直带按阶梯轮廓错位排列，辨认每一级的局部交叉。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 16
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 4
+        },
+        "cadence": "normal",
+        "reveal_motif": "阶梯花架"
+      },
+      {
+        "level_no": 62,
+        "chapter_id": 4,
+        "short_name": "叶间窗格",
+        "layout_goal": "以直带窗格形成三个观察小区，背景叶片只作装饰且不遮卷端。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "叶片旁的木窗格"
+      },
+      {
+        "level_no": 63,
+        "chapter_id": 4,
+        "short_name": "两枝分开",
+        "layout_goal": "用直带形成两翼分叉轮廓，中央连接在局部清理后逐渐显露。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "两枝小绿叶"
+      },
+      {
+        "level_no": 64,
+        "chapter_id": 4,
+        "short_name": "高低错落",
+        "layout_goal": "组合长短阶梯与中心交叉，让卷端位置变化增加观察比较。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "高低花盆贴画"
+      },
+      {
+        "level_no": 65,
+        "chapter_id": 4,
+        "short_name": "叶面展开",
+        "layout_goal": "通过少量浅层连接打开两排平行带，营造叶片展开般的顺滑节奏。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 17
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "展开的叶片纹样"
+      },
+      {
+        "level_no": 66,
+        "chapter_id": 4,
+        "short_name": "双排花架",
+        "layout_goal": "将两排局部直带格架错位放置，用两条连接带建立清楚的跨区关系。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "双排花架"
+      },
+      {
+        "level_no": 67,
+        "chapter_id": 4,
+        "short_name": "一桥两岸",
+        "layout_goal": "让一条长直带连接左右浅层小区，重点辨认它在各交叉处的上下位置。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "阳台小木板"
+      },
+      {
+        "level_no": 68,
+        "chapter_id": 4,
+        "short_name": "阶间留白",
+        "layout_goal": "以有明显留白的两段阶梯布局练习由边角向内的逐步展开。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "花架间的阳光空隙"
+      },
+      {
+        "level_no": 69,
+        "chapter_id": 4,
+        "short_name": "三枝交会",
+        "layout_goal": "把三组直带分叉轮廓汇合到中央短链，保持至少一处清楚的外部入口。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "三枝叶片贴画"
+      },
+      {
+        "level_no": 70,
+        "chapter_id": 4,
+        "short_name": "阳台透气",
+        "layout_goal": "用左右宽松分区和浅层连接形成多入口清理，释放上一关的观察负担。",
+        "ribbon_budget": {
+          "target_min": 12,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "通透的阳台窗影"
+      },
+      {
+        "level_no": 71,
+        "chapter_id": 4,
+        "short_name": "短阶长梁",
+        "layout_goal": "组合短阶梯带与一条长横带，让玩家逐个确认局部阻挡而不按长度猜。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "长木架与小花盆"
+      },
+      {
+        "level_no": 72,
+        "chapter_id": 4,
+        "short_name": "四盆相邻",
+        "layout_goal": "以四块小矩形直带区构成并排花盆轮廓，用有限桥接保持节奏变化。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "四只迷你花盆"
+      },
+      {
+        "level_no": 73,
+        "chapter_id": 4,
+        "short_name": "枝间换向",
+        "layout_goal": "在两组阶梯轮廓中交替使用已有卷动朝向，让方向识别参与观察。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "交错生长的叶枝纹样"
+      },
+      {
+        "level_no": 74,
+        "chapter_id": 4,
+        "short_name": "窗架相叠",
+        "layout_goal": "把窗格与阶梯两种熟悉语法叠合，增加交叉密度但不减小卷端触区。",
+        "ribbon_budget": {
+          "target_min": 17,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "窗格与花架组合"
+      },
+      {
+        "level_no": 75,
+        "chapter_id": 4,
+        "short_name": "绿意铺开",
+        "layout_goal": "以前段两条浅链带出多块独立区域，让清理逐渐变得更流畅。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "绿叶拼成的小方垫"
+      },
+      {
+        "level_no": 76,
+        "chapter_id": 4,
+        "short_name": "三层花架",
+        "layout_goal": "用直带组成三排格架，各排的连接位置不同以避免重复同一观察顺序。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "三层花架贴画"
+      },
+      {
+        "level_no": 77,
+        "chapter_id": 4,
+        "short_name": "边枝相接",
+        "layout_goal": "让外围短带组与中部主带相接，玩家可从多个边缘选择清楚入口。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "相接的小绿枝"
+      },
+      {
+        "level_no": 78,
+        "chapter_id": 4,
+        "short_name": "一窗两景",
+        "layout_goal": "对照一侧阶梯区与一侧窗格区，用中心直带将两种观察节奏联系。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "一窗两景的叶片画"
+      },
+      {
+        "level_no": 79,
+        "chapter_id": 4,
+        "short_name": "阳台织影",
+        "layout_goal": "综合四区窗格与长短桥接，主要考验逐个交叉的稳定辨认。",
+        "ribbon_budget": {
+          "target_min": 18,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "challenge",
+        "reveal_motif": "阳台花影几何画"
+      },
+      {
+        "level_no": 80,
+        "chapter_id": 4,
+        "short_name": "花架收好",
+        "layout_goal": "以整齐的外轮廓和浅层内部展开完成阳台章节的小作品。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "整洁绿植阳台纹样"
+      },
+      {
+        "level_no": 81,
+        "chapter_id": 5,
+        "short_name": "茶垫方框",
+        "layout_goal": "用独立直带拼成外框并连接内部短带，建立茶室的框内框外语法。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "方形茶垫"
+      },
+      {
+        "level_no": 82,
+        "chapter_id": 5,
+        "short_name": "两盏之间",
+        "layout_goal": "将左右两块浅层区通过中心短链连接，让玩家在疏密之间切换观察。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "两只小茶盏"
+      },
+      {
+        "level_no": 83,
+        "chapter_id": 5,
+        "short_name": "桌沿内侧",
+        "layout_goal": "沿三边分布长直带并在内部设置独立小区，观察边缘与内部的相互遮挡。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "木桌沿线纹"
+      },
+      {
+        "level_no": 84,
+        "chapter_id": 5,
+        "short_name": "框格相遇",
+        "layout_goal": "组合外框与错位内格，在保证接缝清楚的前提下增加短链深度。",
+        "ribbon_budget": {
+          "target_min": 17,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "框格茶席纹样"
+      },
+      {
+        "level_no": 85,
+        "chapter_id": 5,
+        "short_name": "茶香散开",
+        "layout_goal": "用浅层中心连接展开两侧平行带，让节奏从稍作观察转向连续清空。",
+        "ribbon_budget": {
+          "target_min": 13,
+          "target_max": 18
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "茶席上的柔和圆纹"
+      },
+      {
+        "level_no": 86,
+        "chapter_id": 5,
+        "short_name": "疏处起手",
+        "layout_goal": "让疏松区域与密集区域共存，玩家能从清楚的局部开始逐步展开。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "留白茶席图案"
+      },
+      {
+        "level_no": 87,
+        "chapter_id": 5,
+        "short_name": "横竖茶席",
+        "layout_goal": "交替排列横向长带与竖向短带，强调同一方向不代表同一层次。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "横竖茶席纹"
+      },
+      {
+        "level_no": 88,
+        "chapter_id": 5,
+        "short_name": "中央留席",
+        "layout_goal": "以中央留白和四周短链组合控制密度，避免把卷端都挤到画面中心。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "中央的小茶盘"
+      },
+      {
+        "level_no": 89,
+        "chapter_id": 5,
+        "short_name": "双框交错",
+        "layout_goal": "用独立直带拼出的两个错位框架增加观察范围，合法入口保持可辨。",
+        "ribbon_budget": {
+          "target_min": 18,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "双框杯垫纹样"
+      },
+      {
+        "level_no": 90,
+        "chapter_id": 5,
+        "short_name": "添一盏茶",
+        "layout_goal": "采用低深度分区布局，清掉少量连接后提供明显的长段连卷。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 19
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "一盏清茶贴画"
+      },
+      {
+        "level_no": 91,
+        "chapter_id": 5,
+        "short_name": "框中短桥",
+        "layout_goal": "让数条短直带在外框内部形成桥接，比较局部短链与外围入口。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "短桥茶盘线稿"
+      },
+      {
+        "level_no": 92,
+        "chapter_id": 5,
+        "short_name": "左右浓淡",
+        "layout_goal": "以疏密分布而非光线明暗区分左右两区，使视觉变化不影响公平辨认。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "深浅布纹茶垫"
+      },
+      {
+        "level_no": 93,
+        "chapter_id": 5,
+        "short_name": "两边归中",
+        "layout_goal": "让两侧局部链逐渐露出中央直带，形成从外围到中心的清理节奏。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "茶桌中心的小花纹"
+      },
+      {
+        "level_no": 94,
+        "chapter_id": 5,
+        "short_name": "四角茶席",
+        "layout_goal": "以四角短链和两条跨区长带综合已有语法，要求稳定确认各处上下关系。",
+        "ribbon_budget": {
+          "target_min": 18,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "四角拼接茶席"
+      },
+      {
+        "level_no": 95,
+        "chapter_id": 5,
+        "short_name": "席面铺平",
+        "layout_goal": "通过浅层四区布局提供多个同时可用入口，让玩家自由连卷收尾。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "铺平的茶席"
+      },
+      {
+        "level_no": 96,
+        "chapter_id": 5,
+        "short_name": "内外两层",
+        "layout_goal": "组合外部直带框和内部错位格阵，区分图形轮廓与真实叠压层次。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "内外双色杯垫"
+      },
+      {
+        "level_no": 97,
+        "chapter_id": 5,
+        "short_name": "长桌短席",
+        "layout_goal": "让长横带跨过若干短带小区，借长短反差组织逐段观察。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "长桌与小茶席"
+      },
+      {
+        "level_no": 98,
+        "chapter_id": 5,
+        "short_name": "隔席相望",
+        "layout_goal": "把卷端分布在相对两侧，借中心连接带让两个区域先后展开。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "相对的茶盏贴画"
+      },
+      {
+        "level_no": 99,
+        "chapter_id": 5,
+        "short_name": "暖灯织格",
+        "layout_goal": "综合框架、内格和短桥形成章节观察小挑战，暖灯背景不得降低交叉对比。",
+        "ribbon_budget": {
+          "target_min": 19,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "暖灯下的几何茶垫"
+      },
+      {
+        "level_no": 100,
+        "chapter_id": 5,
+        "short_name": "茶室收好",
+        "layout_goal": "用清楚的浅层外框和大范围后段展开结束茶室章节。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "整洁暖灯茶室纹样"
+      },
+      {
+        "level_no": 101,
+        "chapter_id": 6,
+        "short_name": "屋顶方格",
+        "layout_goal": "以直带方格重新组合熟悉的局部链，夜景仅做背景且卷端对比保持不变。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "屋顶小方格"
+      },
+      {
+        "level_no": 102,
+        "chapter_id": 6,
+        "short_name": "两片星图",
+        "layout_goal": "把两组不同密度的直带图形并置，用浅层连接让玩家比较局部入口。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "两片星点贴画"
+      },
+      {
+        "level_no": 103,
+        "chapter_id": 6,
+        "short_name": "长桥越空",
+        "layout_goal": "让长直带跨过三个小区并保留大块留白，综合长度判断与区域扫描。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "屋顶连桥线纹"
+      },
+      {
+        "level_no": 104,
+        "chapter_id": 6,
+        "short_name": "星格交会",
+        "layout_goal": "组合错位格阵与中心短链，在清晰交叉提示下构成一次综合观察。",
+        "ribbon_budget": {
+          "target_min": 19,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "交会的星点方格"
+      },
+      {
+        "level_no": 105,
+        "chapter_id": 6,
+        "short_name": "一片星光",
+        "layout_goal": "用少量浅交叉打开外围平行组，提供宽松的连续卷走节奏。",
+        "ribbon_budget": {
+          "target_min": 14,
+          "target_max": 20
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "散落的星光圆点"
+      },
+      {
+        "level_no": 106,
+        "chapter_id": 6,
+        "short_name": "四角观星",
+        "layout_goal": "在四角设置各具特点的短链，使用有限桥接组织由局部到整体的展开。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "四角星点纹样"
+      },
+      {
+        "level_no": 107,
+        "chapter_id": 6,
+        "short_name": "窗台回声",
+        "layout_goal": "重组第一章的窗格语法并加入长短对比，让熟悉布局呈现新的观察节奏。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 3,
+          "target_max": 5
+        },
+        "cadence": "normal",
+        "reveal_motif": "星夜中的窗影贴画"
+      },
+      {
+        "level_no": 108,
+        "chapter_id": 6,
+        "short_name": "阶梯望远",
+        "layout_goal": "把阳台阶梯与客厅分区组合成独立直带布局，练习在两种语法间切换。",
+        "ribbon_budget": {
+          "target_min": 17,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "通向屋顶的阶梯影"
+      },
+      {
+        "level_no": 109,
+        "chapter_id": 6,
+        "short_name": "三图合看",
+        "layout_goal": "综合三块局部图形与两条跨区连接带，保持多个清晰入口而提高扫描范围。",
+        "ribbon_budget": {
+          "target_min": 20,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "三张小星图"
+      },
+      {
+        "level_no": 110,
+        "chapter_id": 6,
+        "short_name": "夜风展开",
+        "layout_goal": "通过低深度左右分区让卷动一段接一段展开，给综合挑战后的节奏留白。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "屋顶的晚风线纹"
+      },
+      {
+        "level_no": 111,
+        "chapter_id": 6,
+        "short_name": "框边星点",
+        "layout_goal": "组合茶室外框与书桌短带，让外围入口和内部短链交替显露。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "星点方框贴画"
+      },
+      {
+        "level_no": 112,
+        "chapter_id": 6,
+        "short_name": "长短相接",
+        "layout_goal": "用长短直带在三组区域之间接续，要求始终按交叉边缘而非长度判断。",
+        "ribbon_budget": {
+          "target_min": 17,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "长短星轨线纹"
+      },
+      {
+        "level_no": 113,
+        "chapter_id": 6,
+        "short_name": "左右星窗",
+        "layout_goal": "让左右相似的窗格在卷端朝向和连接位置上不同，避免仅靠对称猜测。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "左右星窗图案"
+      },
+      {
+        "level_no": 114,
+        "chapter_id": 6,
+        "short_name": "屋顶织影",
+        "layout_goal": "将窗格、阶梯和内外框三个熟悉轮廓合成观察挑战，不能缩小触区凑密度。",
+        "ribbon_budget": {
+          "target_min": 20,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "屋顶几何拼画"
+      },
+      {
+        "level_no": 115,
+        "chapter_id": 6,
+        "short_name": "星点归位",
+        "layout_goal": "以几块浅层独立区形成自由连卷，最后显露一张完整而清楚的小星图。",
+        "ribbon_budget": {
+          "target_min": 15,
+          "target_max": 21
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "归整的小星图"
+      },
+      {
+        "level_no": 116,
+        "chapter_id": 6,
+        "short_name": "六景相连",
+        "layout_goal": "选取前五章常见的直带局部图形并置组合，让玩家在熟悉语法中完成连续观察。",
+        "ribbon_budget": {
+          "target_min": 17,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "六处小景的几何拼贴"
+      },
+      {
+        "level_no": 117,
+        "chapter_id": 6,
+        "short_name": "中心亮点",
+        "layout_goal": "用外围多入口逐步显露中央短链，亮点仅是清空后的装饰回报。",
+        "ribbon_budget": {
+          "target_min": 18,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "中心一颗星的贴画"
+      },
+      {
+        "level_no": 118,
+        "chapter_id": 6,
+        "short_name": "从角到边",
+        "layout_goal": "把短链分布在角落和边缘并用长带连接，形成跨区域但清楚的展开路线。",
+        "ribbon_budget": {
+          "target_min": 17,
+          "target_max": 23
+        },
+        "depth_budget": {
+          "target_min": 4,
+          "target_max": 6
+        },
+        "cadence": "normal",
+        "reveal_motif": "四边星纹装饰"
+      },
+      {
+        "level_no": 119,
+        "chapter_id": 6,
+        "short_name": "星夜小考",
+        "layout_goal": "以章节所学的交叉、方向、长短和分区完成最后一次观察小挑战，不增加新规则。",
+        "ribbon_budget": {
+          "target_min": 20,
+          "target_max": 24
+        },
+        "depth_budget": {
+          "target_min": 5,
+          "target_max": 7
+        },
+        "cadence": "challenge",
+        "reveal_motif": "完整的屋顶星图"
+      },
+      {
+        "level_no": 120,
+        "chapter_id": 6,
+        "short_name": "卷个干净",
+        "layout_goal": "让前段清楚的浅层组合自然过渡到大范围连续清空，以顺滑小作品完成主线。",
+        "ribbon_budget": {
+          "target_min": 16,
+          "target_max": 22
+        },
+        "depth_budget": {
+          "target_min": 2,
+          "target_max": 4
+        },
+        "cadence": "easy",
+        "reveal_motif": "整洁屋顶星夜纪念画"
+      }
+    ]
+  },
+  "economy_simulation": {
+    "assumptions": [
+      "每天8个新的主线关，直到120关完成；另完成每日3题。",
+      "完成主线前每天11局；每日题与两个不同关卡任务可叠加。",
+      "首日已到功能开放门槛，5与10连击成就已完成。",
+      "所有计入广告都成功展示完成，时长满足频控。",
+      "最后一批装饰在L101开放；本测算不是留存承诺。",
+      "对照表假设持续观看；实际兑换齐全后关闭货币广告，之后金额应按毕业日截断。"
+    ],
+    "formula": "10*min(8*d,120)+40*floor(min(8*d,120)/20)+70*d+20*a*d",
+    "scenarios": [
+      {
+        "completed_bonus_ads_per_day": 0,
+        "resource_target_day": 16,
+        "all_collection_earliest_day": 16,
+        "daily_rows": [
+          {
+            "day": 1,
+            "main_levels_cleared": 8,
+            "cumulative_paw_marks": 150,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 2,
+            "main_levels_cleared": 16,
+            "cumulative_paw_marks": 300,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 3,
+            "main_levels_cleared": 24,
+            "cumulative_paw_marks": 490,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 4,
+            "main_levels_cleared": 32,
+            "cumulative_paw_marks": 640,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 5,
+            "main_levels_cleared": 40,
+            "cumulative_paw_marks": 830,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 6,
+            "main_levels_cleared": 48,
+            "cumulative_paw_marks": 980,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 7,
+            "main_levels_cleared": 56,
+            "cumulative_paw_marks": 1130,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 8,
+            "main_levels_cleared": 64,
+            "cumulative_paw_marks": 1320,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 9,
+            "main_levels_cleared": 72,
+            "cumulative_paw_marks": 1470,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 10,
+            "main_levels_cleared": 80,
+            "cumulative_paw_marks": 1660,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 11,
+            "main_levels_cleared": 88,
+            "cumulative_paw_marks": 1810,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 12,
+            "main_levels_cleared": 96,
+            "cumulative_paw_marks": 1960,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 13,
+            "main_levels_cleared": 104,
+            "cumulative_paw_marks": 2150,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 14,
+            "main_levels_cleared": 112,
+            "cumulative_paw_marks": 2300,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 15,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2490,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 16,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2560,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 17,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2630,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 18,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2700,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 19,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2770,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 20,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2840,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 21,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2910,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 22,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2980,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 23,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3050,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 24,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3120,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 25,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3190,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 26,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3260,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 27,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3330,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 28,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3400,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 29,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3470,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 30,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3540,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          }
+        ]
+      },
+      {
+        "completed_bonus_ads_per_day": 1,
+        "resource_target_day": 14,
+        "all_collection_earliest_day": 14,
+        "daily_rows": [
+          {
+            "day": 1,
+            "main_levels_cleared": 8,
+            "cumulative_paw_marks": 170,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 2,
+            "main_levels_cleared": 16,
+            "cumulative_paw_marks": 340,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 3,
+            "main_levels_cleared": 24,
+            "cumulative_paw_marks": 550,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 4,
+            "main_levels_cleared": 32,
+            "cumulative_paw_marks": 720,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 5,
+            "main_levels_cleared": 40,
+            "cumulative_paw_marks": 930,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 6,
+            "main_levels_cleared": 48,
+            "cumulative_paw_marks": 1100,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 7,
+            "main_levels_cleared": 56,
+            "cumulative_paw_marks": 1270,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 8,
+            "main_levels_cleared": 64,
+            "cumulative_paw_marks": 1480,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 9,
+            "main_levels_cleared": 72,
+            "cumulative_paw_marks": 1650,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 10,
+            "main_levels_cleared": 80,
+            "cumulative_paw_marks": 1860,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 11,
+            "main_levels_cleared": 88,
+            "cumulative_paw_marks": 2030,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 12,
+            "main_levels_cleared": 96,
+            "cumulative_paw_marks": 2200,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 13,
+            "main_levels_cleared": 104,
+            "cumulative_paw_marks": 2410,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 14,
+            "main_levels_cleared": 112,
+            "cumulative_paw_marks": 2580,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 15,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2790,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 16,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2880,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 17,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 2970,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 18,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3060,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 19,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3150,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 20,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3240,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 21,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3330,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 22,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3420,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 23,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3510,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 24,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3600,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 25,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3690,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 26,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3780,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 27,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3870,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 28,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3960,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 29,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4050,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 30,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4140,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          }
+        ]
+      },
+      {
+        "completed_bonus_ads_per_day": 2,
+        "resource_target_day": 13,
+        "all_collection_earliest_day": 13,
+        "daily_rows": [
+          {
+            "day": 1,
+            "main_levels_cleared": 8,
+            "cumulative_paw_marks": 190,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 2,
+            "main_levels_cleared": 16,
+            "cumulative_paw_marks": 380,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 3,
+            "main_levels_cleared": 24,
+            "cumulative_paw_marks": 610,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 4,
+            "main_levels_cleared": 32,
+            "cumulative_paw_marks": 800,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 5,
+            "main_levels_cleared": 40,
+            "cumulative_paw_marks": 1030,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 6,
+            "main_levels_cleared": 48,
+            "cumulative_paw_marks": 1220,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 7,
+            "main_levels_cleared": 56,
+            "cumulative_paw_marks": 1410,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 8,
+            "main_levels_cleared": 64,
+            "cumulative_paw_marks": 1640,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 9,
+            "main_levels_cleared": 72,
+            "cumulative_paw_marks": 1830,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 10,
+            "main_levels_cleared": 80,
+            "cumulative_paw_marks": 2060,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 11,
+            "main_levels_cleared": 88,
+            "cumulative_paw_marks": 2250,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 12,
+            "main_levels_cleared": 96,
+            "cumulative_paw_marks": 2440,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 13,
+            "main_levels_cleared": 104,
+            "cumulative_paw_marks": 2670,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 14,
+            "main_levels_cleared": 112,
+            "cumulative_paw_marks": 2860,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 15,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3090,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 16,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3200,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 17,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3310,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 18,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3420,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 19,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3530,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 20,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3640,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 21,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3750,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 22,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3860,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 23,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3970,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 24,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4080,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 25,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4190,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 26,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4300,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 27,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4410,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 28,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4520,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 29,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4630,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 30,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4740,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          }
+        ]
+      },
+      {
+        "completed_bonus_ads_per_day": 3,
+        "resource_target_day": 12,
+        "all_collection_earliest_day": 13,
+        "daily_rows": [
+          {
+            "day": 1,
+            "main_levels_cleared": 8,
+            "cumulative_paw_marks": 210,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 2,
+            "main_levels_cleared": 16,
+            "cumulative_paw_marks": 420,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 3,
+            "main_levels_cleared": 24,
+            "cumulative_paw_marks": 670,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 4,
+            "main_levels_cleared": 32,
+            "cumulative_paw_marks": 880,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 5,
+            "main_levels_cleared": 40,
+            "cumulative_paw_marks": 1130,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 6,
+            "main_levels_cleared": 48,
+            "cumulative_paw_marks": 1340,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 7,
+            "main_levels_cleared": 56,
+            "cumulative_paw_marks": 1550,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 8,
+            "main_levels_cleared": 64,
+            "cumulative_paw_marks": 1800,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 9,
+            "main_levels_cleared": 72,
+            "cumulative_paw_marks": 2010,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 10,
+            "main_levels_cleared": 80,
+            "cumulative_paw_marks": 2260,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 11,
+            "main_levels_cleared": 88,
+            "cumulative_paw_marks": 2470,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 12,
+            "main_levels_cleared": 96,
+            "cumulative_paw_marks": 2680,
+            "all_decors_unlocked": false,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": false
+          },
+          {
+            "day": 13,
+            "main_levels_cleared": 104,
+            "cumulative_paw_marks": 2930,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 14,
+            "main_levels_cleared": 112,
+            "cumulative_paw_marks": 3140,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 15,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3390,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 16,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3520,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 17,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3650,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 18,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3780,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 19,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 3910,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 20,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4040,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 21,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4170,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 22,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4300,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 23,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4430,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 24,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4560,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 25,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4690,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 26,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4820,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 27,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 4950,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 28,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 5080,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 29,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 5210,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          },
+          {
+            "day": 30,
+            "main_levels_cleared": 120,
+            "cumulative_paw_marks": 5340,
+            "all_decors_unlocked": true,
+            "can_afford_all_and_unlocks_satisfied_assuming_combo_achievements": true
+          }
+        ]
+      }
+    ]
+  },
+  "revenue_scenarios": {
+    "status": "illustrative_assumptions_not_market_quotes",
+    "definition": "developer_net_ecpm_per_1000_counted_impressions_before_other_operating_costs",
+    "rows": [
+      {
+        "name": "低收入假设",
+        "impressions_per_dau": 0.4,
+        "net_ecpm_cny": 20,
+        "daily_income_at_1000_dau_cny": 8.0,
+        "daily_income_at_10000_dau_cny": 80.0
+      },
+      {
+        "name": "中间假设",
+        "impressions_per_dau": 0.9,
+        "net_ecpm_cny": 40,
+        "daily_income_at_1000_dau_cny": 36.0,
+        "daily_income_at_10000_dau_cny": 360.0
+      },
+      {
+        "name": "高收入假设",
+        "impressions_per_dau": 1.5,
+        "net_ecpm_cny": 70,
+        "daily_income_at_1000_dau_cny": 105.0,
+        "daily_income_at_10000_dau_cny": 1050.0
+      }
+    ]
+  },
+  "quality_targets": {
+    "main_package_bytes_less_than": 262144,
+    "asset_subpackage_bytes_max": 2097152,
+    "total_compressed_bytes_target": 6291456,
+    "extra_cat_decoded_bytes_target": 16777216,
+    "normal_device_fps_target": 60,
+    "low_device_fps_floor_target": 30,
+    "input_visual_latency_p95_ms": 80,
+    "cat_draw_extra_p95_ms": 2,
+    "dpr_cap": 2,
+    "targets_not_measured": true
+  },
+  "publication_gate": {
+    "target_account_eligibility_verified": false,
+    "real_wechat_ad_verified": false,
+    "publishing_path_confirmed": false,
+    "note": "必须从目标账号后台与实际发行路径核验；不承诺固定用户门槛或无内购豁免。"
+  },
+  "references": [
+    {
+      "id": "S1",
+      "url": "https://training.tencentads.com/uploads/202406/nTROJ2vg_hpC4C1.pdf"
+    },
+    {
+      "id": "S2",
+      "url": "https://training.tencentads.com/uploads/202406/EPLBpxYt_5dDA71.pdf"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.nppa.gov.cn/xxfb/tzgs/202108/t20210830_666285.html"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.nppa.gov.cn/bsfw/xksx/cbfxl/wlcbfwspsx/202210/t20221013_600725.html"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+    },
+    {
+      "id": "S7",
+      "url": "https://github.com/wechat-miniprogram/minigame-api-typings/blob/master/test/game.test.ts"
+    }
+  ],
+  "session_snapshot_fields": [
+    "levelId",
+    "levelVersion",
+    "remainingIds",
+    "score",
+    "combo",
+    "maxComboSoFar",
+    "errors",
+    "freeHintUsed",
+    "playMode",
+    "frozenDayKey",
+    "manifestId",
+    "challengeId"
+  ]
+}
