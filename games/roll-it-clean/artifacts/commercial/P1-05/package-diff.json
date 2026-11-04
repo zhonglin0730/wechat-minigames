@@ -1,0 +1,31 @@
+{
+  "before": {
+    "mainBytes": 47347,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 403379
+  },
+  "after": {
+    "mainBytes": 47347,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 403379
+  },
+  "mainDeltaBytes": 0,
+  "gameJSBeforeBytes": 47057,
+  "gameJSAfterBytes": 47057,
+  "gameJSSha256Before": "7e84914351fcc270a91311dfa8d8cb417e7a11137a40f54d21a312a73b027ea7",
+  "gameJSSha256After": "7e84914351fcc270a91311dfa8d8cb417e7a11137a40f54d21a312a73b027ea7",
+  "runtimeByteIdentical": true,
+  "fixturesInRuntime": false
+}

@@ -1,0 +1,11 @@
+$ npm run build:wechat
+ROLL_IT_CLEAN_SCREENSHOTS=0（本轮无UI变化，不截图）
+
+> roll-it-clean@0.1.0 build:wechat
+> node scripts/build-wechat.mjs
+
+微信主包：47347 字节 / 预算 262144 字节
+微信分包 clay：356032 字节
+微信构建完成：game.js 47057 字节
+
+退出码：0

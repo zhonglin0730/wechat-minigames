@@ -1,6 +1,18 @@
 # 交接
 
-## 商业 v1.1 P1-04：单幕挑战快照与保存退出（当前）
+## 商业 v1.1 P1-05：整关/幕数据与版本身份（当前，仅数据）
+
+- `core/content.ts` 定义WholeLevel/stages/stageId及交换边界校验，单幕仍调用原 `validateLevel/solve`。`content-catalog.ts`将旧1–20包装为legacy，每幕持有原Level/ribbons引用，不复制/改坐标。平台入口、计分、机会/续玩和P1-04快照未改；切幕和跨幕恢复仍分别归P1-06/07。
+- 裸ribbonId只在幕内唯一；同一个Level对象或同名纸带可跨幕复用，必须带整关成绩地址+stageId+ribbonId。stageId只在同整关内唯一，不能用可重复的Level.id代替；同幕重复纸带ID/同关重复stageId报错必须带幕路径，不能靠转Map悄悄覆盖。
+- `contentSet`按真实frame原点/角度、长宽、卷向和z生成规范布局集合，忽略名字/颜色/数组顺序及重复幕，保存完整规范串。两幕/三幕fixture故意同名、同整关ID且contentSet相同：集合丢失了幕数/顺序，绝不能拿它直接当最高分键。`recordAddress`用版本、整关ID和有序幕定义生成新整关地址；progressSlot隔离旧档/样板/fixture。当前旧运行仍用save:v3和数字bests，映射另列legacyRecordKey；后续接线不能拿新字符串元组替换旧数字键，导致旧分读不到或被旧parseRecords丢弃。
+- D04的12项只登记planned身份和sourceProgress，不含运行坐标/未定幕数，不冒充完成或解锁第100关，也不充当P1-10冻结清单。`revision.json/spec.json`无坐标简报作为运行整关必须拒绝。两个小fixture只复用旧1/3盘面验证合同，不是正式12关内容。
+- fixture只放tests/fixtures，两个平台的esbuild输入图均由测试/报告脚本断言无tests；不要为接目录而把fixture从平台入口导入。本轮输入图也无content/content-catalog模块，这一观测不阻止P1-06按需接入正式数据模块。本轮主包47,347字节，较P1-04增加0，game.js47,057；clay356,032不变。完整schema/版本映射说明在 `docs/commercial-v1/content-schema.md`，机器schema为 `schemas/content.schema.json`；结构schema不代替跨字段归属、几何与求解校验。
+- 无UI改动的数据任务仍需跑完整浏览器回归，但可设置 `ROLL_IT_CLEAN_SCREENSHOTS=0` 禁止原脚本自动截图，断言不跳过；失败JSON目录由 `ROLL_IT_CLEAN_BROWSER_DIAGNOSTICS`指定，不再误写上一轮目录。默认视觉任务仍保留原截图行为。本轮不截图/录视频，不做微信真机、Cocos编辑器或代码上传，不执行Git写操作。
+- JSON schema不仅要核对required/properties，还要递归检查所有本地`$ref`确实指向定义；初稿的sample/samplePlan命名漂移曾漏过字段对照，现由定向测试与导出脚本共同拦截。多页面浏览器超时必须记录出错页面自身的URL、visibility和state，不能只截取主测试页；资源场景显式bringToFront后操作。无截图headless回归曾在实际已win/全部移除时默认rAF等待超时；screen改为50ms读取同一逻辑条件，保留原30秒上限和全部断言，不靠截图或延长超时驱动帧。两次失败日志/实际页面诊断与独立素材复测均保留，未进一步确认Chrome帧调度的具体成因。
+- 新增29项定向用例，总数282→311，旧测试无删除；check:levels纳入同文件，118→147，是全量单测的子集。20关SHA-256基线冻结于已验收9a44be7，比较原Level全部字段与顺序，不能随关卡改动直接重写基线。两幕fixture各幕全合法状态6/14，三幕6/14/6，均无死局。数据产物在 `artifacts/commercial/P1-05/`；`node scripts/report-p1-05.mjs`重导出，`node scripts/validate-p1-05.mjs`复跑本轮检查。
+- 本轮最终9项命令退出0（指定7项、Web构建、数据导出），完整20关/基线10关浏览器回归在改用逻辑条件轮询后通过。41项已有src文件和微信game.js字节均不变；P1-05目录图片/视频0个。完整交付看 `report.html` / `self-acceptance.json`，最后命令证据看 `validation/result.json`，初次/再次超时另有日志和实际页面诊断，不混入最终通过结果。
+
+## 商业 v1.1 P1-04：单幕挑战快照与保存退出（沿用）
 
 - 沿用 `save:v3` 和旧字段，追加独立版本 `challengeState.version=1`。当前快照包含 challenge/content/rules 身份、`stageIndex:0`、remaining、机会、errors、score/combo/maxCombo、hint/continue、failureResolution/pendingReward；这里只保留幕字段位置，没有引入多幕数据或切幕。内容指纹来自真实纸带定义，旧坐标、ID、历史最佳和计分公式不变。
 - 逻辑移除、计错、失败/续玩、提示、暂停和保存退出后，将局面与续玩账本写入同一份 progress；恢复直接装载已验证计分和 remaining，不能回放 `success()`。只有重开/重玩/另选关卡创建新 challenge；首页或同关重进沿用原 ID。通关同时提交最佳/解锁并清当前快照，不能把完成局当成待恢复局重复计分。动画、声音、手势和400ms时间戳不入档；恢复重建瞬态，不承诺还原某一动画帧。

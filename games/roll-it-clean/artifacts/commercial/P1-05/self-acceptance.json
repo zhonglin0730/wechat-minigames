@@ -1,0 +1,267 @@
+{
+  "task": "P1-05 整关/幕数据封装与版本身份",
+  "date": "2026-11-05",
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "新增整关包装、stageId/stages，复用原Level/ribbons",
+      "status": "做到",
+      "evidence": [
+        "src/core/content.ts:5",
+        "src/core/content-catalog.ts:5",
+        "tests/content.test.ts",
+        "fixtures.json"
+      ],
+      "result": "WholeLevel包含版本、进度档、有序stages及contentSet；每幕仍是原Level，没有切幕执行器。"
+    },
+    {
+      "id": "A02",
+      "requirement": "旧1–20作为legacy，坐标和原Level ID不变",
+      "status": "做到",
+      "evidence": [
+        "geometry-comparison.json",
+        "tests/fixtures/legacy-geometry.json",
+        "tests/content.test.ts",
+        "scope-check.json"
+      ],
+      "result": "20/20全字段SHA-256相同，包装仍持有原Level/ribbons对象；旧save:v3及数字bests没有迁移或写改。"
+    },
+    {
+      "id": "A03",
+      "requirement": "两幕和三幕fixture逐幕几何合法、可求解",
+      "status": "做到",
+      "evidence": [
+        "fixture-validation.json",
+        "tests/fixtures/whole-levels.ts",
+        "tests/content.test.ts"
+      ],
+      "result": "共5幕，条数3/6与3/6/3；穷举状态6/14与6/14/6，全部safe=true，实际执行求解路径可清空。"
+    },
+    {
+      "id": "A04",
+      "requirement": "重复stage/ribbon引用归属明确",
+      "status": "做到",
+      "evidence": [
+        "src/core/content.ts:31",
+        "tests/content.test.ts",
+        "schema.md"
+      ],
+      "result": "同一Level对象/同名纸带跨幕允许，地址带整关成绩身份+stageId+ribbonId；同关重复stageId、同幕重复ribbonId拒绝且报幕路径；未知目标不借用其他幕同名目标。"
+    },
+    {
+      "id": "A05",
+      "requirement": "同名不同幕数不混分，明确三类身份",
+      "status": "做到",
+      "evidence": [
+        "src/core/content.ts:14",
+        "src/core/content.ts:27",
+        "tests/content.test.ts",
+        "schema.md",
+        "version-map.json"
+      ],
+      "result": "两个fixture同名同整关ID且contentSet相同，但有序幕成绩键不同；contentSet仅识别布局集合，progressSlot隔离存档；新地址合同不改旧数字计分函数。"
+    },
+    {
+      "id": "A06",
+      "requirement": "12样板独立版本/进度档，遵循D01/D04",
+      "status": "做到",
+      "evidence": [
+        "sample-manifest.json",
+        "version-map.json",
+        "tests/content.test.ts"
+      ],
+      "result": "T1/T2、O1/O2/O3、M1/M2/M3、C1/C2、R1/R2对应1/3、12/28/45、60/75/90、100/115、20/80，全部planned；无正式坐标/未定幕数，不伪造主线解锁。"
+    },
+    {
+      "id": "A07",
+      "requirement": "输出版本映射及样板清单schema",
+      "status": "做到",
+      "evidence": [
+        "content.schema.json",
+        "schema.md",
+        "version-map.json",
+        "sample-manifest.json"
+      ],
+      "result": "JSON Schema 2020-12提供wholeLevel/stage/ribbon、sampleManifest和versionMap；说明结构schema与几何/跨字段语义检查的边界；revision/spec简报没有坐标时不能通过运行整关校验。"
+    },
+    {
+      "id": "A08",
+      "requirement": "全部指定命令通过，定向测试逐条覆盖",
+      "status": "做到",
+      "evidence": [
+        "validation/result.json",
+        "validation/npm-test.log",
+        "validation/levels.log",
+        "browser-result.json",
+        "wechat-input-checks.json"
+      ],
+      "result": "指定7项、Web构建与数据导出共9项退出0；单测282→311新增29项，无删除旧测试；check:levels118→147为全量子集。"
+    },
+    {
+      "id": "A09",
+      "requirement": "报告主包及增量，fixture不进运行时",
+      "status": "做到",
+      "evidence": [
+        "package-diff.json",
+        "runtime-inputs.json",
+        "validation/build-wechat.log",
+        "tests/content.test.ts"
+      ],
+      "result": "主包47347字节，增量0；game.js47057字节且SHA-256与改前一致；clay356032不变。Web27/微信26个输入模块均不含fixture及新包装目录，自动测试防误导入。"
+    },
+    {
+      "id": "A10",
+      "requirement": "只做数据/校验/fixture，无UI变化、不截图录视频",
+      "status": "做到",
+      "evidence": [
+        "scope-check.json",
+        "validation/browser-regression.log",
+        "schema.md"
+      ],
+      "result": "41项已有src文件全未变；未实现P1-06/07或12关正式内容；全流程浏览器用ROLL_IT_CLEAN_SCREENSHOTS=0，不跳断言，本轮图片/视频0个。"
+    },
+    {
+      "id": "A11",
+      "requirement": "HANDOFF记录可复用坑，不执行Git写操作",
+      "status": "做到",
+      "evidence": [
+        "../../../HANDOFF.md"
+      ],
+      "result": "记录集合身份不可当成绩键、幕内归属、legacy数字键、planned不冒充坐标与运行依赖隔离；未add/commit/push或上传。"
+    },
+    {
+      "id": "U01",
+      "requirement": "微信真机、Cocos编辑器与代码上传",
+      "status": "没做到（本轮未要求）",
+      "evidence": [
+        "wechat-input-checks.json"
+      ],
+      "result": "只做4组微信API桩；没有设备/编辑器验证，没有代码上传，不将浏览器触摸模拟当真机。"
+    }
+  ],
+  "tests": {
+    "before": 282,
+    "after": 311,
+    "added": 29,
+    "removed": 0,
+    "levelSubsetBefore": 118,
+    "levelSubsetAfter": 147
+  },
+  "validation": [
+    {
+      "command": "node scripts/report-p1-05.mjs",
+      "startedAt": "2026-11-04T21:05:46.694Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/content.log"
+    },
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T21:05:46.927Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T21:05:50.922Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T20:37:42.804Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T21:05:52.751Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/levels.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-04T20:37:47.259Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/build.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T20:37:49.003Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T20:37:49.151Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/wechat.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T21:01:25.654Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-05/validation/browser-regression.log"
+    }
+  ],
+  "geometryUnchanged": 20,
+  "fixtureStageCount": 5,
+  "fixtureStates": [
+    [
+      6,
+      14
+    ],
+    [
+      6,
+      14,
+      6
+    ]
+  ],
+  "package": {
+    "before": {
+      "mainBytes": 47347,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 403379
+    },
+    "after": {
+      "mainBytes": 47347,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 403379
+    },
+    "mainDeltaBytes": 0,
+    "gameJSBeforeBytes": 47057,
+    "gameJSAfterBytes": 47057,
+    "gameJSSha256Before": "7e84914351fcc270a91311dfa8d8cb417e7a11137a40f54d21a312a73b027ea7",
+    "gameJSSha256After": "7e84914351fcc270a91311dfa8d8cb417e7a11137a40f54d21a312a73b027ea7",
+    "runtimeByteIdentical": true,
+    "fixturesInRuntime": false
+  },
+  "scope": {
+    "existingSourceFiles": 41,
+    "allUnchanged": true,
+    "newContentModulesRuntimeImported": false
+  },
+  "browserInitialTimeout": {
+    "log": "validation/browser-regression-initial.log",
+    "actualCause": "实际已win/全部移除时默认rAF等待仍超时；Chrome帧调度具体成因未确证",
+    "assetProbe": "asset-probe.json",
+    "diagnostic": "记录实际页面URL/visibility/state，screen改50ms逻辑轮询，不放宽30秒上限或断言"
+  },
+  "screenshots": 0,
+  "videos": 0,
+  "wechatRealDevice": false,
+  "uploaded": false,
+  "gitWrites": false,
+  "suggestedCommit": "feat(roll-it-clean): 增加整关幕结构与版本身份合同"
+}

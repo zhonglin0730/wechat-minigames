@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "width": 1280,
+      "height": 900,
+      "title": "卷个干净 P1-05 验收报告",
+      "tables": 7,
+      "documentWidth": 1280,
+      "viewport": 1280
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "title": "卷个干净 P1-05 验收报告",
+      "tables": 7,
+      "documentWidth": 390,
+      "viewport": 390
+    }
+  ],
+  "screenshots": 0
+}

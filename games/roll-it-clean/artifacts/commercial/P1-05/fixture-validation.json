@@ -1,0 +1,107 @@
+[
+  {
+    "id": "contract-example",
+    "name": "合同样例",
+    "stages": 2,
+    "address": {
+      "progressSlot": "roll-it-clean:save:fixtures:p1-05",
+      "key": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+    },
+    "validation": [],
+    "stageResults": [
+      {
+        "stageId": "opening",
+        "levelId": 1,
+        "ribbons": 3,
+        "geometryErrors": [],
+        "solution": [
+          "key",
+          "base",
+          "side"
+        ],
+        "audit": {
+          "safe": true,
+          "states": 6
+        }
+      },
+      {
+        "stageId": "closing",
+        "levelId": 3,
+        "ribbons": 6,
+        "geometryErrors": [],
+        "solution": [
+          "key",
+          "side",
+          "spine",
+          "north",
+          "south",
+          "foot"
+        ],
+        "audit": {
+          "safe": true,
+          "states": 14
+        }
+      }
+    ]
+  },
+  {
+    "id": "contract-example",
+    "name": "合同样例",
+    "stages": 3,
+    "address": {
+      "progressSlot": "roll-it-clean:save:fixtures:p1-05",
+      "key": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]"
+    },
+    "validation": [],
+    "stageResults": [
+      {
+        "stageId": "opening",
+        "levelId": 1,
+        "ribbons": 3,
+        "geometryErrors": [],
+        "solution": [
+          "key",
+          "base",
+          "side"
+        ],
+        "audit": {
+          "safe": true,
+          "states": 6
+        }
+      },
+      {
+        "stageId": "middle",
+        "levelId": 3,
+        "ribbons": 6,
+        "geometryErrors": [],
+        "solution": [
+          "key",
+          "side",
+          "spine",
+          "north",
+          "south",
+          "foot"
+        ],
+        "audit": {
+          "safe": true,
+          "states": 14
+        }
+      },
+      {
+        "stageId": "closing",
+        "levelId": 1,
+        "ribbons": 3,
+        "geometryErrors": [],
+        "solution": [
+          "key",
+          "base",
+          "side"
+        ],
+        "audit": {
+          "safe": true,
+          "states": 6
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+$ node scripts/report-p1-05.mjs
+ROLL_IT_CLEAN_SCREENSHOTS=0（本轮无UI变化，不截图）
+P1-05数据检查通过：20关指纹一致；2/3幕共5幕可解且全状态安全；D04仅登记12个planned身份；两端运行依赖图无fixture。
+
+退出码：0

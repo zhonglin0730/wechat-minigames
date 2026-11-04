@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "contentVersion": "legacy-single-v1",
+      "rulesVersion": "single-v1",
+      "progressSlot": "roll-it-clean:save:v3",
+      "kind": "legacy",
+      "entries": [
+        {
+          "levelId": "1",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "1"
+        },
+        {
+          "levelId": "2",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "2"
+        },
+        {
+          "levelId": "3",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "3"
+        },
+        {
+          "levelId": "4",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "4"
+        },
+        {
+          "levelId": "5",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "5"
+        },
+        {
+          "levelId": "6",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "6"
+        },
+        {
+          "levelId": "7",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "7"
+        },
+        {
+          "levelId": "8",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "8"
+        },
+        {
+          "levelId": "9",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "9"
+        },
+        {
+          "levelId": "10",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "10"
+        },
+        {
+          "levelId": "11",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "11"
+        },
+        {
+          "levelId": "12",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "12"
+        },
+        {
+          "levelId": "13",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "13"
+        },
+        {
+          "levelId": "14",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "14"
+        },
+        {
+          "levelId": "15",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "15"
+        },
+        {
+          "levelId": "16",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "16"
+        },
+        {
+          "levelId": "17",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "17"
+        },
+        {
+          "levelId": "18",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "18"
+        },
+        {
+          "levelId": "19",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "19"
+        },
+        {
+          "levelId": "20",
+          "stageCount": 1,
+          "status": "legacy",
+          "legacyRecordKey": "20"
+        }
+      ]
+    },
+    {
+      "contentVersion": "commercial-samples-v1.1",
+      "rulesVersion": "whole-v1.1",
+      "progressSlot": "roll-it-clean:save:samples:v1.1",
+      "kind": "sample-plan",
+      "entries": [
+        {
+          "levelId": "T1",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "T2",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "O1",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "O2",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "O3",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "M1",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "M2",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "M3",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "C1",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "C2",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "R1",
+          "stageCount": null,
+          "status": "planned"
+        },
+        {
+          "levelId": "R2",
+          "stageCount": null,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "contentVersion": "fixture-p1-05-v1",
+      "rulesVersion": "whole-v1.1",
+      "progressSlot": "roll-it-clean:save:fixtures:p1-05",
+      "kind": "fixture",
+      "entries": [
+        {
+          "levelId": "contract-example",
+          "stageCount": 2,
+          "status": "fixture",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+        },
+        {
+          "levelId": "contract-example",
+          "stageCount": 3,
+          "status": "fixture",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]"
+        }
+      ]
+    }
+  ]
+}

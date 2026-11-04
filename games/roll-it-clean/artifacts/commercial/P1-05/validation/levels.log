@@ -1,0 +1,22 @@
+$ npm run check:levels
+ROLL_IT_CLEAN_SCREENSHOTS=0（本轮无UI变化，不截图）
+
+> roll-it-clean@0.1.0 check:levels
+> vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts
+
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/geometry.test.ts (29 tests) 10ms
+ ✓ tests/core.test.ts (32 tests) 72ms
+ ✓ tests/content.test.ts (29 tests) 197ms
+ ✓ tests/metrics.test.ts (25 tests) 57ms
+ ✓ tests/difficulty.test.ts (32 tests) 476ms
+
+ Test Files  5 passed (5)
+      Tests  147 passed (147)
+   Start at  05:05:53
+   Duration  3.06s (transform 378ms, setup 0ms, collect 3.16s, tests 812ms, environment 1ms, prepare 285ms)
+
+
+退出码：0

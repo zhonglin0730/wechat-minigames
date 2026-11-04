@@ -1,0 +1,252 @@
+{
+  "reference": "P1-04 HEAD 9a44be7",
+  "allExistingSourceUnchanged": true,
+  "files": [
+    {
+      "file": "src/copy.ts",
+      "before": "f0662b93b804fee7d655e6ecd0a7d9a5511820d244725cb5138846e0db229531",
+      "after": "f0662b93b804fee7d655e6ecd0a7d9a5511820d244725cb5138846e0db229531",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/baseline-levels.ts",
+      "before": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "after": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/continue-ledger.ts",
+      "before": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "after": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/continue.ts",
+      "before": "e3ec5d394f86cfb73c493cc4078d3d018354705cec02619f16c269574298a382",
+      "after": "e3ec5d394f86cfb73c493cc4078d3d018354705cec02619f16c269574298a382",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty-levels.ts",
+      "before": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "after": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty.ts",
+      "before": "a76c0eddf933f9b298f379d42e2a4229f84e974f04739af32d48fcbcd630d963",
+      "after": "a76c0eddf933f9b298f379d42e2a4229f84e974f04739af32d48fcbcd630d963",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/game.ts",
+      "before": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "after": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/geometry.ts",
+      "before": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "after": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/gestures.ts",
+      "before": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "after": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/levels.ts",
+      "before": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "after": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/metrics.ts",
+      "before": "584690d641016d9784f70d923869426d1851cf04194e8080ade06b8d643c4e58",
+      "after": "584690d641016d9784f70d923869426d1851cf04194e8080ade06b8d643c4e58",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/mistakes.ts",
+      "before": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "after": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/progress.ts",
+      "before": "d9b3b14a886f202851a0364d23e959f4315bc5125286dd8723801c1fc7d3282c",
+      "after": "d9b3b14a886f202851a0364d23e959f4315bc5125286dd8723801c1fc7d3282c",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/records.ts",
+      "before": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "after": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/score.ts",
+      "before": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "after": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/snapshot.ts",
+      "before": "62cf450d3fdaedd400d26e86e34d3f85f2770b40f26a2321b913f29c357cb6a0",
+      "after": "62cf450d3fdaedd400d26e86e34d3f85f2770b40f26a2321b913f29c357cb6a0",
+      "unchanged": true
+    },
+    {
+      "file": "src/main.ts",
+      "before": "739727d0658181a05a2708d1d1f801dfadd775b55a625c9df7fca676be9a0199",
+      "after": "739727d0658181a05a2708d1d1f801dfadd775b55a625c9df7fca676be9a0199",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/ads.ts",
+      "before": "4052666bea06cff7132ec6b54bef1d5cd84937b34922c01118cda900b1f93dc4",
+      "after": "4052666bea06cff7132ec6b54bef1d5cd84937b34922c01118cda900b1f93dc4",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/clay.ts",
+      "before": "28bc554145a0b07917736f75929ae6ab55d32aa5c528da77a4e9e986811b4991",
+      "after": "28bc554145a0b07917736f75929ae6ab55d32aa5c528da77a4e9e986811b4991",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/day.ts",
+      "before": "1cbe3ce337387678848d55309cedc761616b3998467f624c371a98bfb2a96257",
+      "after": "1cbe3ce337387678848d55309cedc761616b3998467f624c371a98bfb2a96257",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/progress.ts",
+      "before": "2ede091c2786f0c7bd0162189840b72c4a15513c2870b4c49aa48f9af102589c",
+      "after": "2ede091c2786f0c7bd0162189840b72c4a15513c2870b4c49aa48f9af102589c",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/records.ts",
+      "before": "ce148322935f675523036822a262bec5458fe9d7dfbe3eeccb8453b7aa479008",
+      "after": "ce148322935f675523036822a262bec5458fe9d7dfbe3eeccb8453b7aa479008",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/ads.ts",
+      "before": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "after": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/art.ts",
+      "before": "db90f9ed4ec8cd0eeb4b9c48de8c1e6cd52a14cf4fd68705ae1373aa1a360044",
+      "after": "db90f9ed4ec8cd0eeb4b9c48de8c1e6cd52a14cf4fd68705ae1373aa1a360044",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/audio.ts",
+      "before": "84f4d46003d895bea6fe0034275df939d8f06630949d764a135f66b74a6cd278",
+      "after": "84f4d46003d895bea6fe0034275df939d8f06630949d764a135f66b74a6cd278",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/index.ts",
+      "before": "dd73d636c17fbc56eb091d087df9ad339fe71012e396b29b715cb06f7624160d",
+      "after": "dd73d636c17fbc56eb091d087df9ad339fe71012e396b29b715cb06f7624160d",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/records.ts",
+      "before": "51f72d1489577c7587676710af2d5597b4d8406392c40a5485acb75fd416f26f",
+      "after": "51f72d1489577c7587676710af2d5597b4d8406392c40a5485acb75fd416f26f",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/ads.ts",
+      "before": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "after": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/art.ts",
+      "before": "a17f35bb64dbf31326285db55859cbad1520723b21c2a1bc87fde754bdeab972",
+      "after": "a17f35bb64dbf31326285db55859cbad1520723b21c2a1bc87fde754bdeab972",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/audio.ts",
+      "before": "4097f2bc4c6b6135d7f1e03adccafde13a0f3935a77623a56aee305ba6940bcd",
+      "after": "4097f2bc4c6b6135d7f1e03adccafde13a0f3935a77623a56aee305ba6940bcd",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/index.ts",
+      "before": "b170848d4861ed34835cad10a05ea114deca542381621b82716b20d82999390c",
+      "after": "b170848d4861ed34835cad10a05ea114deca542381621b82716b20d82999390c",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/records.ts",
+      "before": "0d34fb897614a78c7dc556543715c107634e5d99dd956f9bc80a0d0de0560a67",
+      "after": "0d34fb897614a78c7dc556543715c107634e5d99dd956f9bc80a0d0de0560a67",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/art.ts",
+      "before": "bc5ea896584f0780fd75934050a30492c13fc26c64189874ad37d91bedfabd9c",
+      "after": "bc5ea896584f0780fd75934050a30492c13fc26c64189874ad37d91bedfabd9c",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/clay.ts",
+      "before": "b3c89e473f6fac117922ad8a314a636cfda54e2b6fc9c2b4a5c6188f6d24b2ef",
+      "after": "b3c89e473f6fac117922ad8a314a636cfda54e2b6fc9c2b4a5c6188f6d24b2ef",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/effects.ts",
+      "before": "e3fee00c9517410ef71fc9bb5284091f77e719d5dbb492ea63f757c247503608",
+      "after": "e3fee00c9517410ef71fc9bb5284091f77e719d5dbb492ea63f757c247503608",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/game.ts",
+      "before": "73d3665056e13f073b307147abea3085835d38b766c3395340866df22fedd459",
+      "after": "73d3665056e13f073b307147abea3085835d38b766c3395340866df22fedd459",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/hit.ts",
+      "before": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "after": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/layout.ts",
+      "before": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "after": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/product.ts",
+      "before": "e948c98e0d683c82edbc37ee3904e018d3104a370fdacbb9901dbeff59bd7423",
+      "after": "e948c98e0d683c82edbc37ee3904e018d3104a370fdacbb9901dbeff59bd7423",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/types.ts",
+      "before": "ceae70636b23021f0f435692e2e2f9ba04c48971b047baabd218adb39a741a1e",
+      "after": "ceae70636b23021f0f435692e2e2f9ba04c48971b047baabd218adb39a741a1e",
+      "unchanged": true
+    },
+    {
+      "file": "src/style.css",
+      "before": "40ee682e2718429ad661c3a5e974619b20a5dc016ce3f44be835f7324d1e3910",
+      "after": "40ee682e2718429ad661c3a5e974619b20a5dc016ce3f44be835f7324d1e3910",
+      "unchanged": true
+    }
+  ]
+}

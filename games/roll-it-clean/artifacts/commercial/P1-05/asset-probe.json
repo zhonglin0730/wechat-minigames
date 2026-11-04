@@ -1,0 +1,56 @@
+[
+  {
+    "failure": false,
+    "visibility": "visible",
+    "screen": "win",
+    "completed": true,
+    "won": true,
+    "removed": 3,
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "score",
+        "button",
+        "banner",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    }
+  },
+  {
+    "failure": true,
+    "visibility": "visible",
+    "screen": "win",
+    "completed": true,
+    "won": true,
+    "removed": 3,
+    "art": {
+      "status": "failed",
+      "loaded": [],
+      "failed": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "banner",
+        "score",
+        "button",
+        "combo",
+        "pill"
+      ]
+    }
+  }
+]

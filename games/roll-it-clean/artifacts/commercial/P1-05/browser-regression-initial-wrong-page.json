@@ -1,0 +1,436 @@
+{
+  "mistakes": {
+    "limit": 3,
+    "remaining": 3,
+    "errors": 0,
+    "continueUsed": false,
+    "failed": false,
+    "completed": true,
+    "canContinue": false,
+    "stars": 3
+  },
+  "hint": {
+    "used": false
+  },
+  "layout": {
+    "boardX": 10.4126213592233,
+    "boardY": 94.07605177993528,
+    "boardScale": 1.051779935275081
+  },
+  "art": {
+    "status": "ready",
+    "loaded": [
+      "felt",
+      "background",
+      "orange",
+      "ragdoll",
+      "siamese",
+      "black",
+      "celebration",
+      "title",
+      "banner",
+      "score",
+      "button",
+      "combo",
+      "pill"
+    ],
+    "failed": []
+  },
+  "combo": 13,
+  "score": 9100,
+  "maxCombo": 13,
+  "total": 40100,
+  "bests": {
+    "1": 600,
+    "2": 600,
+    "3": 2100,
+    "4": 2800,
+    "5": 2800,
+    "6": 4500,
+    "7": 5500,
+    "8": 5500,
+    "9": 6600,
+    "10": 9100
+  },
+  "delta": 9100,
+  "newRecord": true,
+  "storageSaved": true,
+  "effects": {
+    "floats": [],
+    "bursts": [],
+    "label": {
+      "combo": 13,
+      "time": 26449.000000000004
+    }
+  },
+  "level": 10,
+  "won": true,
+  "removed": [
+    "gate",
+    "gateFoot",
+    "bridgeKey",
+    "bridge",
+    "bottomKey",
+    "bottom",
+    "tail",
+    "side",
+    "right",
+    "key",
+    "long",
+    "west",
+    "east"
+  ],
+  "feedback": {
+    "shaken": "a",
+    "highlighted": []
+  },
+  "ribbons": [
+    {
+      "id": "west",
+      "x": 155,
+      "y": 230,
+      "length": 175,
+      "width": 28,
+      "color": 1,
+      "z": 0,
+      "from": "start",
+      "axis": "h"
+    },
+    {
+      "id": "east",
+      "x": 30,
+      "y": 385,
+      "length": 160,
+      "width": 28,
+      "color": 4,
+      "z": 0,
+      "from": "end",
+      "axis": "h"
+    },
+    {
+      "id": "long",
+      "x": 158,
+      "y": 190,
+      "length": 300,
+      "width": 24,
+      "color": 0,
+      "z": 3,
+      "from": "end",
+      "axis": "v"
+    },
+    {
+      "id": "key",
+      "x": 110,
+      "y": 450,
+      "length": 100,
+      "width": 28,
+      "color": 3,
+      "z": 4,
+      "from": "end",
+      "axis": "h"
+    },
+    {
+      "id": "gate",
+      "x": 85,
+      "y": 125,
+      "length": 150,
+      "width": 28,
+      "color": 2,
+      "z": 2,
+      "from": "end",
+      "axis": "h"
+    },
+    {
+      "id": "gateFoot",
+      "x": 91,
+      "y": 65,
+      "length": 110,
+      "width": 24,
+      "color": 5,
+      "z": 0,
+      "from": "end",
+      "axis": "v"
+    },
+    {
+      "id": "right",
+      "x": 36,
+      "y": 280,
+      "length": 270,
+      "width": 24,
+      "color": 1,
+      "z": 1,
+      "from": "start",
+      "axis": "v"
+    },
+    {
+      "id": "bridge",
+      "x": 25,
+      "y": 320,
+      "length": 80,
+      "width": 28,
+      "color": 2,
+      "z": 3,
+      "from": "end",
+      "axis": "h"
+    },
+    {
+      "id": "bridgeKey",
+      "x": 21,
+      "y": 270,
+      "length": 95,
+      "width": 24,
+      "color": 4,
+      "z": 5,
+      "from": "end",
+      "axis": "v"
+    },
+    {
+      "id": "bottom",
+      "x": 40,
+      "y": 520,
+      "length": 265,
+      "width": 28,
+      "color": 5,
+      "z": 2,
+      "from": "start",
+      "axis": "h"
+    },
+    {
+      "id": "bottomKey",
+      "x": 271,
+      "y": 480,
+      "length": 90,
+      "width": 24,
+      "color": 2,
+      "z": 4,
+      "from": "start",
+      "axis": "v"
+    },
+    {
+      "id": "tail",
+      "x": 226,
+      "y": 465,
+      "length": 130,
+      "width": 24,
+      "color": 4,
+      "z": 0,
+      "from": "start",
+      "axis": "v"
+    },
+    {
+      "id": "side",
+      "x": 30,
+      "y": 580,
+      "length": 90,
+      "width": 28,
+      "color": 3,
+      "z": 0,
+      "from": "end",
+      "axis": "h"
+    }
+  ],
+  "available": [],
+  "blockers": [
+    {
+      "id": "west",
+      "by": []
+    },
+    {
+      "id": "east",
+      "by": []
+    },
+    {
+      "id": "long",
+      "by": []
+    },
+    {
+      "id": "key",
+      "by": []
+    },
+    {
+      "id": "gate",
+      "by": []
+    },
+    {
+      "id": "gateFoot",
+      "by": []
+    },
+    {
+      "id": "right",
+      "by": []
+    },
+    {
+      "id": "bridge",
+      "by": []
+    },
+    {
+      "id": "bridgeKey",
+      "by": []
+    },
+    {
+      "id": "bottom",
+      "by": []
+    },
+    {
+      "id": "bottomKey",
+      "by": []
+    },
+    {
+      "id": "tail",
+      "by": []
+    },
+    {
+      "id": "side",
+      "by": []
+    }
+  ],
+  "challengeId": "challenge-10",
+  "snapshot": null,
+  "snapshotDiagnostic": {
+    "writeBlocked": false,
+    "restored": false
+  },
+  "gestures": {
+    "submissions": 91,
+    "last": {
+      "gestureId": 91,
+      "target": "ribbon:10:east",
+      "distance": 0,
+      "reason": "confirmed"
+    },
+    "active": []
+  },
+  "screen": "win",
+  "tutorial": false,
+  "failure": {
+    "reason": "soft-failure",
+    "freeContinueAvailable": false
+  },
+  "progress": {
+    "version": 3,
+    "bests": {
+      "1": 600,
+      "2": 600,
+      "3": 2100,
+      "4": 2800,
+      "5": 2800,
+      "6": 4500,
+      "7": 5500,
+      "8": 5500,
+      "9": 6600,
+      "10": 9100
+    },
+    "currentLevel": 10,
+    "unlockedLevel": 10,
+    "tutorialDone": true,
+    "soundEnabled": true,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": true,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": false
+      },
+      "challengeSequence": 10,
+      "requestSequence": 0,
+      "failures": {},
+      "requests": {},
+      "emergencyDays": {}
+    },
+    "challengeState": {
+      "version": 1,
+      "current": null,
+      "pending": {}
+    }
+  },
+  "soundEnabled": true,
+  "viewport": {
+    "width": 390,
+    "canvasHeight": 844,
+    "unit": 1.0833333333333333,
+    "height": 779.0769230769231,
+    "header": {
+      "x": 12,
+      "y": 11.384615384615385,
+      "w": 336,
+      "h": 48
+    },
+    "hud": {
+      "x": 16,
+      "y": 61.38461538461539,
+      "w": 328,
+      "h": 44
+    },
+    "board": {
+      "x": 8,
+      "y": 107.38461538461539,
+      "w": 344,
+      "h": 612.3076923076924
+    },
+    "decoration": {
+      "x": 12,
+      "y": 723.6923076923077,
+      "w": 336,
+      "h": 44
+    },
+    "cats": [
+      {
+        "key": "orange",
+        "x": 12,
+        "y": 723.6923076923077,
+        "w": 50,
+        "h": 44
+      },
+      {
+        "key": "black",
+        "x": 298,
+        "y": 723.6923076923077,
+        "w": 50,
+        "h": 44
+      }
+    ],
+    "homePanel": {
+      "x": 12,
+      "y": 71.38461538461539,
+      "w": 336,
+      "h": 680.3076923076924
+    },
+    "homeCenter": 435.03846153846155,
+    "top": 7.384615384615385,
+    "bottom": 7.384615384615385
+  },
+  "controls": [
+    {
+      "id": "next",
+      "label": "完成",
+      "x": 64,
+      "y": 566.5384615384615,
+      "w": 232,
+      "h": 60,
+      "primary": true
+    },
+    {
+      "id": "levels",
+      "label": "选关",
+      "x": 36,
+      "y": 638.5384615384615,
+      "w": 138,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "replay",
+      "label": "再卷一遍",
+      "x": 186,
+      "y": 638.5384615384615,
+      "w": 138,
+      "h": 48,
+      "primary": false
+    }
+  ]
+}

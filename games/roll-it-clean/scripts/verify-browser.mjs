@@ -8,10 +8,16 @@ const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',hea
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
 const state=p=>p.evaluate(()=>window.__game);
 const assert=(ok,message)=>{if(!ok)throw Error(message);};
-const screenshot=(p,name)=>p.screenshot({path:`artifacts/${name}.png`});
+// 数据任务复跑全流程时可关闭截图；默认仍保留既有视觉验收产物。
+const captureScreenshots=process.env.ROLL_IT_CLEAN_SCREENSHOTS!=='0';
+const screenshot=(p,name)=>captureScreenshots?p.screenshot({path:`artifacts/${name}.png`}):Promise.resolve();
 async function control(p,id){await p.locator(`#${id}`).tap();}
 async function ready(p){await p.waitForFunction(()=>window.__game?.art.status==='ready');}
-async function screen(p,name){await p.waitForFunction(name=>window.__game.screen===name,name);}
+// 读逻辑状态不依赖Canvas是否产出下一动画帧；无截图的headless流程也要持续检查。
+async function screen(p,name){try{await p.waitForFunction(name=>window.__game.screen===name,name,{polling:50});}catch(error){
+ const directory=process.env.ROLL_IT_CLEAN_BROWSER_DIAGNOSTICS??'artifacts/commercial/P1-04';mkdirSync(directory,{recursive:true});
+ writeFileSync(`${directory}/browser-screen-timeout.json`,JSON.stringify({url:p.url(),expected:name,visibility:await p.evaluate(()=>document.visibilityState),state:await state(p)},null,2));throw error;
+}}
 function captureText(){
  window.__pointerUps=[];document.addEventListener('pointerup',()=>window.__pointerUps.push(performance.now()),true);
  const fill=CanvasRenderingContext2D.prototype.fillText,clear=CanvasRenderingContext2D.prototype.clearRect;
@@ -125,7 +131,7 @@ try{
  const skip=await context.newPage();await skip.goto('http://127.0.0.1:5173/?levels=baseline');await skip.evaluate(()=>localStorage.clear());await skip.reload();await ready(skip);await control(skip,'start');await control(skip,'skip');assert(!(await state(skip)).tutorial,'跳过失败');await skip.reload();await ready(skip);await control(skip,'start');assert(!(await state(skip)).tutorial,'跳过后刷新重复');await skip.close();
  // 下载延迟、全失败均不中断完整流程。
  for(const failure of [false,true]){
-  const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});p.on('pageerror',e=>errors.push(e.message));const held=[];
+  const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await p.bringToFront();p.on('pageerror',e=>errors.push(e.message));const held=[];
   await p.route('**/assets/clay/**',route=>{if(failure)route.abort();else held.push(route);});await p.goto('http://127.0.0.1:5173',{waitUntil:'domcontentloaded'});await control(p,'start');await ribbon(p,(await state(p)).available[0]);assert((await state(p)).score===100,'资源阻塞规则');
   if(!failure){await Promise.all(held.map(r=>r.continue()));await p.unroute('**/assets/clay/**');await ready(p);assert((await state(p)).score===100,'资源就绪重置游戏');}
   await clear(p);await control(p,'next');assert((await state(p)).level===2,'资源失败后不能下一关');await p.close();
@@ -140,8 +146,9 @@ try{
  writeFileSync('artifacts/browser-result.json',JSON.stringify({chrome:'/usr/bin/google-chrome',mobile:'390×844，真实触摸事件',desktop:'1280×900',cleared,difficulty:{all20Touched:true,firstFailureLevel:12,firstFreeContinueCleared:true,repeatedFailureRestart:true,twoFailuresKeepThreeChances:true,blockedMergeChecked:true,perfectTotal},homeTutorialWinLevelsEnd:true,sequentialUnlock:true,skippedTutorialPersists:true,settingsPersist:true,resumeRestartHome:true,recordsSurviveReload:true,replayDoesNotInflateTotal:true,canvasTextChecked:true,selfReview:review,mouseTapChecked:true,blankPreservesCombo:true,blockedBreaksCombo:true,pathBlockedTapRejected:true,assetDelayChecked:true,assetFailureChecked:true,baselineUrlChecked:true,pageErrors:errors,proportions},null,2));
  console.log('首页→教学→首通→选关→顺序解锁20关→完结、基线10关、桌面、存档与兜底验收通过');
 }catch(error){
- mkdirSync('artifacts/commercial/P1-04',{recursive:true});
- writeFileSync('artifacts/commercial/P1-04/browser-regression-failure.json',JSON.stringify(await state(page),null,2));
- await page.screenshot({path:'artifacts/commercial/P1-04/browser-regression-failure.png'});
+ const directory=process.env.ROLL_IT_CLEAN_BROWSER_DIAGNOSTICS??'artifacts/commercial/P1-04';
+ mkdirSync(directory,{recursive:true});
+ writeFileSync(`${directory}/browser-regression-failure.json`,JSON.stringify(await state(page),null,2));
+ if(captureScreenshots)await page.screenshot({path:`${directory}/browser-regression-failure.png`});
  throw error;
 }finally{await context.close();await browser.close();}

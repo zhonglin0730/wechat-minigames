@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:roll-it-clean:commercial-v1.1:p1-05",
+  "title": "卷个干净整关、样板清单与版本映射合同",
+  "description": "结构schema不替代真实几何、求解、归属及contentSet核对；样板清单不是运行坐标。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/wholeLevel"
+    },
+    {
+      "$ref": "#/$defs/sampleManifest"
+    },
+    {
+      "$ref": "#/$defs/versionMap"
+    }
+  ],
+  "$defs": {
+    "ribbon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "y",
+        "length",
+        "width",
+        "axis",
+        "from",
+        "color",
+        "z"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number",
+          "minimum": 20
+        },
+        "width": {
+          "type": "number",
+          "minimum": 20
+        },
+        "axis": {
+          "enum": [
+            "h",
+            "v"
+          ]
+        },
+        "from": {
+          "enum": [
+            "start",
+            "end"
+          ]
+        },
+        "color": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "z": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number"
+        }
+      }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ribbons"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ribbons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ribbon"
+          }
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stageId",
+        "level"
+      ],
+      "properties": {
+        "stageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        }
+      }
+    },
+    "wholeLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "contentVersion",
+        "rulesVersion",
+        "progressSlot",
+        "id",
+        "name",
+        "stages",
+        "contentSet"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "contentVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rulesVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "progressSlot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/stage"
+          }
+        },
+        "contentSet": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "samplePlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceProgress",
+        "category",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProgress": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "category": {
+          "enum": [
+            "tutorial",
+            "regular",
+            "midlate",
+            "challenge",
+            "calm"
+          ]
+        },
+        "status": {
+          "const": "planned"
+        }
+      }
+    },
+    "sampleManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "contentVersion",
+        "rulesVersion",
+        "progressSlot",
+        "samples"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "contentVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rulesVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "progressSlot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "samples": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/samplePlan"
+          }
+        }
+      }
+    },
+    "versionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "levelId",
+        "stageCount",
+        "status"
+      ],
+      "properties": {
+        "levelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stageCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3
+        },
+        "status": {
+          "enum": [
+            "legacy",
+            "planned",
+            "fixture"
+          ]
+        },
+        "recordKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legacyRecordKey": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "versionMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contentVersion",
+        "rulesVersion",
+        "progressSlot",
+        "kind",
+        "entries"
+      ],
+      "properties": {
+        "contentVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rulesVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "progressSlot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "legacy",
+            "sample-plan",
+            "fixture"
+          ]
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/versionEntry"
+          }
+        }
+      }
+    },
+    "versionMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "mappings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "mappings": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/versionMapping"
+          }
+        }
+      }
+    }
+  }
+}

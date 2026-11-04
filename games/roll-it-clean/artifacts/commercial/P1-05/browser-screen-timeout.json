@@ -1,0 +1,268 @@
+{
+  "url": "http://127.0.0.1:5173/?levels=baseline",
+  "expected": "win",
+  "visibility": "visible",
+  "state": {
+    "mistakes": {
+      "limit": null,
+      "remaining": null,
+      "errors": 1,
+      "continueUsed": false,
+      "failed": false,
+      "completed": true,
+      "canContinue": false,
+      "stars": 2
+    },
+    "hint": {
+      "used": false
+    },
+    "layout": {
+      "boardX": -28.692468619246853,
+      "boardY": -64.65690376569033,
+      "boardScale": 1.3598326359832635
+    },
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "banner",
+        "score",
+        "button",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    },
+    "combo": 3,
+    "score": 600,
+    "maxCombo": 3,
+    "total": 1200,
+    "bests": {
+      "1": 600,
+      "2": 600
+    },
+    "delta": 600,
+    "newRecord": true,
+    "storageSaved": true,
+    "effects": {
+      "floats": [],
+      "bursts": [],
+      "label": {
+        "combo": 3,
+        "time": 2349.8999999999996
+      }
+    },
+    "level": 2,
+    "won": true,
+    "removed": [
+      "gate",
+      "a",
+      "side"
+    ],
+    "feedback": {
+      "shaken": "a",
+      "highlighted": [
+        "gate"
+      ],
+      "path": "a"
+    },
+    "ribbons": [
+      {
+        "id": "a",
+        "x": 50,
+        "y": 280,
+        "length": 170,
+        "width": 28,
+        "color": 0,
+        "z": 1,
+        "from": "start",
+        "axis": "h"
+      },
+      {
+        "id": "gate",
+        "x": 260,
+        "y": 266,
+        "length": 95,
+        "width": 24,
+        "color": 2,
+        "z": 0,
+        "from": "start",
+        "axis": "v"
+      },
+      {
+        "id": "side",
+        "x": 45,
+        "y": 460,
+        "length": 90,
+        "width": 28,
+        "color": 5,
+        "z": 0,
+        "from": "end",
+        "axis": "h"
+      }
+    ],
+    "available": [],
+    "blockers": [
+      {
+        "id": "a",
+        "by": []
+      },
+      {
+        "id": "gate",
+        "by": []
+      },
+      {
+        "id": "side",
+        "by": []
+      }
+    ],
+    "challengeId": "challenge-2",
+    "snapshot": null,
+    "snapshotDiagnostic": {
+      "writeBlocked": false,
+      "restored": false
+    },
+    "gestures": {
+      "submissions": 9,
+      "last": {
+        "gestureId": 9,
+        "target": "ribbon:2:side",
+        "distance": 0,
+        "reason": "confirmed"
+      },
+      "active": []
+    },
+    "screen": "win",
+    "tutorial": false,
+    "failure": {
+      "reason": "soft-failure",
+      "freeContinueAvailable": false
+    },
+    "progress": {
+      "version": 3,
+      "bests": {
+        "1": 600,
+        "2": 600
+      },
+      "currentLevel": 3,
+      "unlockedLevel": 3,
+      "tutorialDone": true,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {},
+      "mistakeRuleSeen": false,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 2,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {}
+      },
+      "challengeState": {
+        "version": 1,
+        "current": null,
+        "pending": {}
+      }
+    },
+    "soundEnabled": true,
+    "viewport": {
+      "width": 390,
+      "canvasHeight": 844,
+      "unit": 1.0833333333333333,
+      "height": 779.0769230769231,
+      "header": {
+        "x": 12,
+        "y": 11.384615384615385,
+        "w": 336,
+        "h": 48
+      },
+      "hud": {
+        "x": 16,
+        "y": 61.38461538461539,
+        "w": 328,
+        "h": 44
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      },
+      "decoration": {
+        "x": 12,
+        "y": 723.6923076923077,
+        "w": 336,
+        "h": 44
+      },
+      "cats": [
+        {
+          "key": "orange",
+          "x": 12,
+          "y": 723.6923076923077,
+          "w": 50,
+          "h": 44
+        },
+        {
+          "key": "black",
+          "x": 298,
+          "y": 723.6923076923077,
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "homePanel": {
+        "x": 12,
+        "y": 71.38461538461539,
+        "w": 336,
+        "h": 680.3076923076924
+      },
+      "homeCenter": 435.03846153846155,
+      "top": 7.384615384615385,
+      "bottom": 7.384615384615385
+    },
+    "controls": [
+      {
+        "id": "next",
+        "label": "下一关",
+        "x": 64,
+        "y": 566.5384615384615,
+        "w": 232,
+        "h": 60,
+        "primary": true
+      },
+      {
+        "id": "levels",
+        "label": "选关",
+        "x": 36,
+        "y": 638.5384615384615,
+        "w": 138,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "replay",
+        "label": "再卷一遍",
+        "x": 186,
+        "y": 638.5384615384615,
+        "w": 138,
+        "h": 48,
+        "primary": false
+      }
+    ]
+  }
+}
