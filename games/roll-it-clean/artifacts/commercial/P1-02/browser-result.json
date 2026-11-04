@@ -1,0 +1,234 @@
+{
+  "chrome": "/usr/bin/google-chrome",
+  "mobile": "390×844，DPR2，真实touchscreen/CDP输入",
+  "desktop": "1280×900，鼠标和键盘",
+  "cases": [
+    {
+      "name": "按下不执行，7px抬起确认",
+      "before": {
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "errors": 0,
+        "remaining": null,
+        "removed": [],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": null,
+        "removed": [
+          "key"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "gesture": {
+        "gestureId": 2,
+        "target": "ribbon:1:key",
+        "distance": 7,
+        "reason": "confirmed"
+      }
+    },
+    {
+      "name": "空白保持分数连击机会",
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": null,
+        "removed": [
+          "key"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      }
+    },
+    {
+      "name": "累计12px返回原点仍取消",
+      "before": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": null,
+        "removed": [
+          "key"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": null,
+        "removed": [
+          "key"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "gesture": {
+        "gestureId": 4,
+        "target": "ribbon:1:base",
+        "distance": 12,
+        "reason": "drag"
+      }
+    },
+    {
+      "name": "touchCancel不提交",
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": null,
+        "removed": [
+          "key"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      }
+    },
+    {
+      "name": "A08真实残影重击取消",
+      "target": {
+        "id": "hinge",
+        "point": {
+          "x": 220,
+          "y": 290
+        },
+        "below": "right"
+      },
+      "before": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": 3,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": 3,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      }
+    },
+    {
+      "name": "A07真实扩展命中取消",
+      "before": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": 3,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": 3,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      }
+    },
+    {
+      "name": "第三错位于新按钮内部：真实兼容click及合成mouse/重复up均无误触",
+      "point": {
+        "x": 119.40863522138422,
+        "y": 499.8674554324926
+      },
+      "newButton": {
+        "x": 69.328125,
+        "y": 443.65625,
+        "width": 251.328125,
+        "height": 60.65625
+      },
+      "after": {
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "errors": 3,
+        "remaining": 0,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": false,
+        "screen": "failure"
+      },
+      "gesture": {
+        "gestureId": 28,
+        "target": "ribbon:4:left",
+        "distance": 0,
+        "reason": "confirmed"
+      },
+      "submissions": 22
+    },
+    {
+      "name": "独立新手势可正常续玩，无全局锁",
+      "after": {
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "errors": 3,
+        "remaining": 2,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": true,
+        "screen": "playing"
+      }
+    },
+    {
+      "name": "320宽7.9px确认、8.1px取消",
+      "after": {
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "errors": 0,
+        "remaining": 3,
+        "removed": [
+          "hinge"
+        ],
+        "continueUsed": false,
+        "screen": "playing"
+      },
+      "gesture": {
+        "gestureId": 38,
+        "target": "ribbon:4:beam",
+        "distance": 8.100006103515625,
+        "reason": "drag"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "video": "gestures.webm",
+  "wechatRealDevice": false
+}

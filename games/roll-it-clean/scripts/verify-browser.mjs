@@ -13,6 +13,7 @@ async function control(p,id){await p.locator(`#${id}`).tap();}
 async function ready(p){await p.waitForFunction(()=>window.__game?.art.status==='ready');}
 async function screen(p,name){await p.waitForFunction(name=>window.__game.screen===name,name);}
 function captureText(){
+ window.__pointerUps=[];document.addEventListener('pointerup',()=>window.__pointerUps.push(performance.now()),true);
  const fill=CanvasRenderingContext2D.prototype.fillText,clear=CanvasRenderingContext2D.prototype.clearRect;
  window.__canvasText=[];window.__canvasLabels=[];window.__canvasImages=[];
  CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id==='game'){window.__canvasText=[];window.__canvasLabels=[];window.__canvasImages=[];}return clear.apply(this,args);};
@@ -24,9 +25,9 @@ function captureText(){
  CanvasRenderingContext2D.prototype.drawImage=function(...args){if(this.canvas.id==='game'){const dpr=this.canvas.width/this.canvas.clientWidth,t=this.getTransform(),rect=args.slice(-4),key=String(args[0].src??'').split('/').pop();window.__canvasImages.push({key,x:(t.a*rect[0]+t.c*rect[1]+t.e)/dpr,y:(t.b*rect[0]+t.d*rect[1]+t.f)/dpr,w:rect[2]*t.a/dpr,h:rect[3]*t.d/dpr});}return draw.apply(this,args);};
 }
 async function drawn(p,labels){await p.waitForFunction(labels=>labels.every(text=>window.__canvasText.includes(text)),labels);}
-function visiblePoint(s,id,avoidFailureControls=false){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const point=paperPoint(r,r.length*u,r.width*v),x=(s.layout.boardX+point.x*s.layout.boardScale)/s.viewport.unit,y=(s.layout.boardY+point.y*s.layout.boardScale)/s.viewport.unit,center=(s.viewport.top+s.viewport.height-s.viewport.bottom)/2;if(avoidFailureControls&&x>=64&&x<=296&&y>=center+20&&y<=center+198)continue;if(hitRibbon(s.ribbons,new Set(s.removed),point.x,point.y)?.id===id)return point;}throw Error(`没有可见纸面 ${id}`);}
+function visiblePoint(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const point=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),point.x,point.y)?.id===id)return point;}throw Error(`没有可见纸面 ${id}`);}
 async function tap(p,x,y,mouse=false){const b=await p.locator('#game').boundingBox(),s=await state(p),l=s.layout;const px=b.x+l.boardX+x*l.boardScale,py=b.y+l.boardY+y*l.boardScale;if(mouse)await p.mouse.click(px,py);else await p.touchscreen.tap(px,py);}
-async function ribbon(p,id,mouse=false,avoidFailureControls=false){const s=await state(p),point=visiblePoint(s,id,avoidFailureControls);await tap(p,point.x,point.y,mouse);return state(p);}
+async function ribbon(p,id,mouse=false){const s=await state(p),point=visiblePoint(s,id);await tap(p,point.x,point.y,mouse);return state(p);}
 async function clear(p,order){let s=await state(p),step=0;while(s.removed.length<s.ribbons.length){const id=order?order[step++]:s.available[0];s=await ribbon(p,id);assert(s.removed.includes(id),`触摸未移除 ${id}`);}await screen(p,'win');}
 async function choose(p,n){await control(p,'levels');await control(p,`level-${n}`);}
 const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -89,11 +90,16 @@ try{
  await page.reload();await ready(page);assert((await state(page)).total===perfectTotal,'纪录刷新丢失');await control(page,'start');assert((await state(page)).level===20,'继续进度错误');assert(!(await state(page)).tutorial,'教学重复出现');
  await control(page,'pause');await control(page,'home');await choose(page,12);
  // 第12关真实触摸：首败恢复2次→清空；连续失败重来仍为3次。
- async function blockedTarget(){const s=await state(page);for(const r of s.ribbons.filter(r=>!s.removed.includes(r.id)&&!s.available.includes(r.id))){try{visiblePoint(s,r.id,true);return r.id;}catch{}}throw Error('找不到可见受阻目标');}
- async function failTwelve(){for(let i=0;i<3;i++){await page.waitForTimeout(450);await ribbon(page,await blockedTarget(),false,true);}await screen(page,'failure');}
+ async function blockedTarget(){const s=await state(page);for(const r of s.ribbons.filter(r=>!s.removed.includes(r.id)&&!s.available.includes(r.id))){try{visiblePoint(s,r.id);return r.id;}catch{}}throw Error('找不到可见受阻目标');}
+ async function failTwelve(){for(let i=0;i<3;i++){await page.waitForTimeout(450);await ribbon(page,await blockedTarget());}await screen(page,'failure');}
  await ribbon(page,(await state(page)).available[0]);await page.waitForTimeout(900);const beforeFailure=await state(page);
- const blockedId=await blockedTarget();await ribbon(page,blockedId,false,true);const once=await state(page);await ribbon(page,blockedId,false,true);assert((await state(page)).mistakes.remaining===once.mistakes.remaining,'400ms连点重复扣次数');
- for(let i=0;i<2;i++){await page.waitForTimeout(450);await ribbon(page,await blockedTarget(),false,true);}await screen(page,'failure');
+ // 先计算坐标，连续实触；两次触摸之间不夹多轮布局查询，否则自动化本身可能超过400ms。
+ const blockedId=await blockedTarget(),blockedState=await state(page),blockedPoint=visiblePoint(blockedState,blockedId),blockedBox=await page.locator('#game').boundingBox();
+ const blockedX=blockedBox.x+blockedState.layout.boardX+blockedPoint.x*blockedState.layout.boardScale,blockedY=blockedBox.y+blockedState.layout.boardY+blockedPoint.y*blockedState.layout.boardScale;
+ await page.touchscreen.tap(blockedX,blockedY);const once=await state(page);await page.touchscreen.tap(blockedX,blockedY);
+ const repeatTimes=await page.evaluate(()=>window.__pointerUps.slice(-2));assert(repeatTimes[1]-repeatTimes[0]<400,'合并验收两次真实抬起间隔超过400ms');
+ assert((await state(page)).mistakes.remaining===once.mistakes.remaining,'400ms连点重复扣次数');
+ for(let i=0;i<2;i++){await page.waitForTimeout(450);await ribbon(page,await blockedTarget());}await screen(page,'failure');
  await drawn(page,['歇一下，再试试','免费重来','继续卷']);await screenshot(page,'diff-fail');const failure=await state(page);
  assert(failure.combo===0&&failure.score===beforeFailure.score&&failure.removed.length===beforeFailure.removed.length,'失败未保留现场');
  await control(page,'free-continue');const continued=await state(page);assert(continued.mistakes.remaining===2&&continued.mistakes.continueUsed&&continued.available.includes(continued.continueHint)&&continued.combo===0,'恢复/合法高亮错误');
@@ -134,8 +140,8 @@ try{
  writeFileSync('artifacts/browser-result.json',JSON.stringify({chrome:'/usr/bin/google-chrome',mobile:'390×844，真实触摸事件',desktop:'1280×900',cleared,difficulty:{all20Touched:true,firstFailureLevel:12,firstFreeContinueCleared:true,repeatedFailureRestart:true,twoFailuresKeepThreeChances:true,blockedMergeChecked:true,perfectTotal},homeTutorialWinLevelsEnd:true,sequentialUnlock:true,skippedTutorialPersists:true,settingsPersist:true,resumeRestartHome:true,recordsSurviveReload:true,replayDoesNotInflateTotal:true,canvasTextChecked:true,selfReview:review,mouseTapChecked:true,blankPreservesCombo:true,blockedBreaksCombo:true,pathBlockedTapRejected:true,assetDelayChecked:true,assetFailureChecked:true,baselineUrlChecked:true,pageErrors:errors,proportions},null,2));
  console.log('首页→教学→首通→选关→顺序解锁20关→完结、基线10关、桌面、存档与兜底验收通过');
 }catch(error){
- mkdirSync('artifacts/commercial/P1-01',{recursive:true});
- writeFileSync('artifacts/commercial/P1-01/browser-regression-failure.json',JSON.stringify(await state(page),null,2));
- await page.screenshot({path:'artifacts/commercial/P1-01/browser-regression-failure.png'});
+ mkdirSync('artifacts/commercial/P1-02',{recursive:true});
+ writeFileSync('artifacts/commercial/P1-02/browser-regression-failure.json',JSON.stringify(await state(page),null,2));
+ await page.screenshot({path:'artifacts/commercial/P1-02/browser-regression-failure.png'});
  throw error;
 }finally{await context.close();await browser.close();}

@@ -3,13 +3,31 @@
   "subpackageChecked": true,
   "stubRuns": [
     {
+      "gestureChecks": {
+        "gestureProbes": [
+          {
+            "kind": "累计移动18px返回原点",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          },
+          {
+            "kind": "touchCancel",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          }
+        ],
+        "duplicateEndsPerTouch": 10,
+        "allActionsConfirmedOnEnd": true
+      },
       "windowAPI": "新API与胶囊",
       "assets": "ready",
       "migratedLegacyRecords": false,
-      "frames": 409,
+      "frames": 413,
       "loaded": 13,
       "failed": 0,
-      "drawCalls": 9894,
+      "drawCalls": 9922,
       "allTwentyLevels": true,
       "completeFlow": true,
       "settingsPersist": true,
@@ -21,10 +39,28 @@
       "footerCatsOutsideBoard": true
     },
     {
+      "gestureChecks": {
+        "gestureProbes": [
+          {
+            "kind": "累计移动18px返回原点",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          },
+          {
+            "kind": "touchCancel",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          }
+        ],
+        "duplicateEndsPerTouch": 10,
+        "allActionsConfirmedOnEnd": true
+      },
       "windowAPI": "旧API回退",
       "assets": "subpackageFailure",
       "migratedLegacyRecords": false,
-      "frames": 409,
+      "frames": 413,
       "loaded": 0,
       "failed": 0,
       "drawCalls": 0,
@@ -39,13 +75,31 @@
       "footerCatsOutsideBoard": true
     },
     {
+      "gestureChecks": {
+        "gestureProbes": [
+          {
+            "kind": "累计移动18px返回原点",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          },
+          {
+            "kind": "touchCancel",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          }
+        ],
+        "duplicateEndsPerTouch": 10,
+        "allActionsConfirmedOnEnd": true
+      },
       "windowAPI": "新API与胶囊",
       "assets": "partial",
       "migratedLegacyRecords": false,
-      "frames": 409,
+      "frames": 413,
       "loaded": 12,
       "failed": 1,
-      "drawCalls": 9512,
+      "drawCalls": 9540,
       "allTwentyLevels": true,
       "completeFlow": true,
       "settingsPersist": true,
@@ -57,13 +111,31 @@
       "footerCatsOutsideBoard": true
     },
     {
+      "gestureChecks": {
+        "gestureProbes": [
+          {
+            "kind": "累计移动18px返回原点",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          },
+          {
+            "kind": "touchCancel",
+            "holdDidNotCommit": true,
+            "cancelled": true,
+            "duplicateEnds": 10
+          }
+        ],
+        "duplicateEndsPerTouch": 10,
+        "allActionsConfirmedOnEnd": true
+      },
       "windowAPI": "新API与胶囊",
       "assets": "ready",
       "migratedLegacyRecords": true,
-      "frames": 397,
+      "frames": 401,
       "loaded": 13,
       "failed": 0,
-      "drawCalls": 9809,
+      "drawCalls": 9837,
       "allTwentyLevels": false,
       "completeFlow": true,
       "settingsPersist": true,

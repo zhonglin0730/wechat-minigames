@@ -15,7 +15,12 @@ function resize(){const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInf
  const top=Math.max(info.safeArea?.top??8,menu?menu.bottom+8:8),bottom=Math.max(8,height-(info.safeArea?.bottom??height));
  const dpr=Math.min(info.pixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);app.resize(width,height,top,bottom);
 }
-wx.onTouchStart((event:any)=>{const p=event.touches[0];if(p)app.input(p.clientX,p.clientY);});
+interface Touch {identifier:number;clientX:number;clientY:number;}
+interface TouchEvent {changedTouches:Touch[];}
+wx.onTouchStart((event:TouchEvent)=>{for(const p of event.changedTouches)app.pointerDown(p.identifier,p.clientX,p.clientY);});
+wx.onTouchMove((event:TouchEvent)=>{for(const p of event.changedTouches)app.pointerMove(p.identifier,p.clientX,p.clientY);});
+wx.onTouchEnd((event:TouchEvent)=>{for(const p of event.changedTouches)app.pointerUp(p.identifier,p.clientX,p.clientY);});
+wx.onTouchCancel((event:TouchEvent)=>{for(const p of event.changedTouches)app.pointerCancel(p.identifier);});
 wx.onWindowResize?.(resize);wx.onShow?.(resize);wx.onHide?.(()=>app.pause());
 function frame(){app.draw(Date.now());requestAnimationFrame(frame);}
 resize();requestAnimationFrame(frame);

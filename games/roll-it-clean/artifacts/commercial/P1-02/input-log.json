@@ -1,0 +1,8115 @@
+[
+  {
+    "type": "pointerdown",
+    "target": "start",
+    "pointerId": 2,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 625.1099853515625,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "home",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 0,
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "home",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 0,
+        "active": [
+          {
+            "gestureId": 1,
+            "target": "control:home:start",
+            "x": 194.99000549316406,
+            "y": 625.1099853515625,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 2,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 625.1099853515625,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "home",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 0,
+        "active": [
+          {
+            "gestureId": 1,
+            "target": "control:home:start",
+            "x": 194.99000549316406,
+            "y": 625.1099853515625,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 2,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 625,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 3,
+    "pointerType": "touch",
+    "x": 267.4505615234375,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 2,
+            "target": "ribbon:1:key",
+            "x": 267.4505615234375,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointermove",
+    "target": "app",
+    "pointerId": 3,
+    "pointerType": "touch",
+    "x": 274.4505615234375,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 2,
+            "target": "ribbon:1:key",
+            "x": 267.4505615234375,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 2,
+            "target": "ribbon:1:key",
+            "x": 274.4505615234375,
+            "y": 366.2095642089844,
+            "distance": 7
+          }
+        ]
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 3,
+    "pointerType": "touch",
+    "x": 274.4505615234375,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 1,
+        "last": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 2,
+            "target": "ribbon:1:key",
+            "x": 274.4505615234375,
+            "y": 366.2095642089844,
+            "distance": 7
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 2,
+          "target": "ribbon:1:key",
+          "distance": 7,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 3,
+    "pointerType": "touch",
+    "x": 267,
+    "y": 366,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 2,
+          "target": "ribbon:1:key",
+          "distance": 7,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 2,
+          "target": "ribbon:1:key",
+          "distance": 7,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 4,
+    "pointerType": "touch",
+    "x": 6,
+    "y": 119.33333587646484,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 2,
+          "target": "ribbon:1:key",
+          "distance": 7,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 2,
+          "target": "ribbon:1:key",
+          "distance": 7,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 3,
+            "x": 6,
+            "y": 119.33333587646484,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 4,
+    "pointerType": "touch",
+    "x": 6,
+    "y": 119.33333587646484,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 2,
+          "target": "ribbon:1:key",
+          "distance": 7,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 3,
+            "x": 6,
+            "y": 119.33333587646484,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 4,
+    "pointerType": "touch",
+    "x": 6,
+    "y": 119,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 5,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 4,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointermove",
+    "target": "app",
+    "pointerId": 5,
+    "pointerType": "touch",
+    "x": 204.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 4,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 4,
+            "target": "ribbon:1:base",
+            "x": 204.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 6
+          }
+        ]
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointermove",
+    "target": "app",
+    "pointerId": 5,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 4,
+            "target": "ribbon:1:base",
+            "x": 204.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 6
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 4,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 12
+          }
+        ]
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 5,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 4,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 12
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 12,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 5,
+    "pointerType": "touch",
+    "x": 198,
+    "y": 366,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 12,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 12,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 6,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 12,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 12,
+          "reason": "drag"
+        },
+        "active": [
+          {
+            "gestureId": 5,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointercancel",
+    "target": "app",
+    "pointerId": 6,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 12,
+          "reason": "drag"
+        },
+        "active": [
+          {
+            "gestureId": 5,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 5,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "cancelled"
+        },
+        "active": []
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerdown",
+    "target": "pause",
+    "pointerId": 7,
+    "pointerType": "touch",
+    "x": 335.8203125,
+    "y": 38.328125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 5,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "cancelled"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 5,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "cancelled"
+        },
+        "active": [
+          {
+            "gestureId": 6,
+            "target": "control:playing:pause",
+            "x": 335.8203125,
+            "y": 38.328125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointermove",
+    "target": "app",
+    "pointerId": 7,
+    "pointerType": "touch",
+    "x": 344.8203125,
+    "y": 38.328125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 5,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "cancelled"
+        },
+        "active": [
+          {
+            "gestureId": 6,
+            "target": "control:playing:pause",
+            "x": 335.8203125,
+            "y": 38.328125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 5,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "cancelled"
+        },
+        "active": [
+          {
+            "gestureId": 6,
+            "target": "control:playing:pause",
+            "x": 344.8203125,
+            "y": 38.328125,
+            "distance": 9
+          }
+        ]
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 7,
+    "pointerType": "touch",
+    "x": 344.8203125,
+    "y": 38.328125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 5,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "cancelled"
+        },
+        "active": [
+          {
+            "gestureId": 6,
+            "target": "control:playing:pause",
+            "x": 344.8203125,
+            "y": 38.328125,
+            "distance": 9
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 6,
+          "target": "control:playing:pause",
+          "distance": 9,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "pause",
+    "pointerId": 7,
+    "pointerType": "touch",
+    "x": 336,
+    "y": 38,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 6,
+          "target": "control:playing:pause",
+          "distance": 9,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 6,
+          "target": "control:playing:pause",
+          "distance": 9,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 8,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 6,
+          "target": "control:playing:pause",
+          "distance": 9,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 6,
+          "target": "control:playing:pause",
+          "distance": 9,
+          "reason": "drag"
+        },
+        "active": [
+          {
+            "gestureId": 7,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 8,
+    "pointerType": "touch",
+    "x": 198.18179321289062,
+    "y": 366.2095642089844,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 2,
+        "last": {
+          "gestureId": 6,
+          "target": "control:playing:pause",
+          "distance": 9,
+          "reason": "drag"
+        },
+        "active": [
+          {
+            "gestureId": 7,
+            "target": "ribbon:1:base",
+            "x": 198.18179321289062,
+            "y": 366.2095642089844,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 3,
+        "last": {
+          "gestureId": 7,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 8,
+    "pointerType": "touch",
+    "x": 198,
+    "y": 366,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 3,
+        "last": {
+          "gestureId": 7,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 3,
+        "last": {
+          "gestureId": 7,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 9,
+    "pointerType": "touch",
+    "x": 108.13236236572266,
+    "y": 567.0890502929688,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 3,
+        "last": {
+          "gestureId": 7,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 3,
+        "last": {
+          "gestureId": 7,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 8,
+            "target": "ribbon:1:side",
+            "x": 108.13236236572266,
+            "y": 567.0890502929688,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 9,
+    "pointerType": "touch",
+    "x": 108.13236236572266,
+    "y": 567.0890502929688,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 3,
+        "last": {
+          "gestureId": 7,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 8,
+            "target": "ribbon:1:side",
+            "x": 108.13236236572266,
+            "y": 567.0890502929688,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 4,
+        "last": {
+          "gestureId": 8,
+          "target": "ribbon:1:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 9,
+    "pointerType": "touch",
+    "x": 108,
+    "y": 567,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 4,
+        "last": {
+          "gestureId": 8,
+          "target": "ribbon:1:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 4,
+        "last": {
+          "gestureId": 8,
+          "target": "ribbon:1:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "next",
+    "pointerId": 10,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 646.25,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 4,
+        "last": {
+          "gestureId": 8,
+          "target": "ribbon:1:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "win",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 4,
+        "last": {
+          "gestureId": 8,
+          "target": "ribbon:1:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 9,
+            "target": "control:win:next",
+            "x": 194.99000549316406,
+            "y": 646.25,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 10,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 646.25,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 4,
+        "last": {
+          "gestureId": 8,
+          "target": "ribbon:1:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 9,
+            "target": "control:win:next",
+            "x": 194.99000549316406,
+            "y": 646.25,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 5,
+        "last": {
+          "gestureId": 9,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 10,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 646,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 5,
+        "last": {
+          "gestureId": 9,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 5,
+        "last": {
+          "gestureId": 9,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 11,
+    "pointerType": "touch",
+    "x": 190.1326446533203,
+    "y": 471.3909606933594,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 5,
+        "last": {
+          "gestureId": 9,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 5,
+        "last": {
+          "gestureId": 9,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 10,
+            "target": "ribbon:2:arm",
+            "x": 190.1326446533203,
+            "y": 471.3909606933594,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 11,
+    "pointerType": "touch",
+    "x": 190.1326446533203,
+    "y": 471.3909606933594,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 5,
+        "last": {
+          "gestureId": 9,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 10,
+            "target": "ribbon:2:arm",
+            "x": 190.1326446533203,
+            "y": 471.3909606933594,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "arm"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 6,
+        "last": {
+          "gestureId": 10,
+          "target": "ribbon:2:arm",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 11,
+    "pointerType": "touch",
+    "x": 190,
+    "y": 471,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "arm"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 6,
+        "last": {
+          "gestureId": 10,
+          "target": "ribbon:2:arm",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "arm"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 6,
+        "last": {
+          "gestureId": 10,
+          "target": "ribbon:2:arm",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 12,
+    "pointerType": "touch",
+    "x": 230.19142150878906,
+    "y": 337.8616943359375,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "arm"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 6,
+        "last": {
+          "gestureId": 10,
+          "target": "ribbon:2:arm",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "arm"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 6,
+        "last": {
+          "gestureId": 10,
+          "target": "ribbon:2:arm",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 11,
+            "target": "ribbon:2:key",
+            "x": 230.19142150878906,
+            "y": 337.8616943359375,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 12,
+    "pointerType": "touch",
+    "x": 230.19142150878906,
+    "y": 337.8616943359375,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "arm"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 6,
+        "last": {
+          "gestureId": 10,
+          "target": "ribbon:2:arm",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 11,
+            "target": "ribbon:2:key",
+            "x": 230.19142150878906,
+            "y": 337.8616943359375,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "arm",
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 7,
+        "last": {
+          "gestureId": 11,
+          "target": "ribbon:2:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 12,
+    "pointerType": "touch",
+    "x": 230,
+    "y": 338,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "arm",
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 7,
+        "last": {
+          "gestureId": 11,
+          "target": "ribbon:2:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "arm",
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 7,
+        "last": {
+          "gestureId": 11,
+          "target": "ribbon:2:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 13,
+    "pointerType": "touch",
+    "x": 190.1326446533203,
+    "y": 337.8616943359375,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "arm",
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 7,
+        "last": {
+          "gestureId": 11,
+          "target": "ribbon:2:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "arm",
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 7,
+        "last": {
+          "gestureId": 11,
+          "target": "ribbon:2:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 12,
+            "target": "ribbon:2:base",
+            "x": 190.1326446533203,
+            "y": 337.8616943359375,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 13,
+    "pointerType": "touch",
+    "x": 190.1326446533203,
+    "y": 337.8616943359375,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "arm",
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 7,
+        "last": {
+          "gestureId": 11,
+          "target": "ribbon:2:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 12,
+            "target": "ribbon:2:base",
+            "x": 190.1326446533203,
+            "y": 337.8616943359375,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "arm",
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 8,
+        "last": {
+          "gestureId": 12,
+          "target": "ribbon:2:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 13,
+    "pointerType": "touch",
+    "x": 190,
+    "y": 338,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "arm",
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 8,
+        "last": {
+          "gestureId": 12,
+          "target": "ribbon:2:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "arm",
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 8,
+        "last": {
+          "gestureId": 12,
+          "target": "ribbon:2:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 14,
+    "pointerType": "touch",
+    "x": 316.9854431152344,
+    "y": 571.5379028320312,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "arm",
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 8,
+        "last": {
+          "gestureId": 12,
+          "target": "ribbon:2:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "arm",
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 8,
+        "last": {
+          "gestureId": 12,
+          "target": "ribbon:2:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 13,
+            "target": "ribbon:2:side",
+            "x": 316.9854431152344,
+            "y": 571.5379028320312,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 14,
+    "pointerType": "touch",
+    "x": 316.9854431152344,
+    "y": 571.5379028320312,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "arm",
+        "key",
+        "base"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 8,
+        "last": {
+          "gestureId": 12,
+          "target": "ribbon:2:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 13,
+            "target": "ribbon:2:side",
+            "x": 316.9854431152344,
+            "y": 571.5379028320312,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 9,
+        "last": {
+          "gestureId": 13,
+          "target": "ribbon:2:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 14,
+    "pointerType": "touch",
+    "x": 317,
+    "y": 572,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 9,
+        "last": {
+          "gestureId": 13,
+          "target": "ribbon:2:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 9,
+        "last": {
+          "gestureId": 13,
+          "target": "ribbon:2:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "next",
+    "pointerId": 15,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 646.25,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 9,
+        "last": {
+          "gestureId": 13,
+          "target": "ribbon:2:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "win",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 9,
+        "last": {
+          "gestureId": 13,
+          "target": "ribbon:2:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 14,
+            "target": "control:win:next",
+            "x": 194.99000549316406,
+            "y": 646.25,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 15,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 646.25,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 9,
+        "last": {
+          "gestureId": 13,
+          "target": "ribbon:2:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 14,
+            "target": "control:win:next",
+            "x": 194.99000549316406,
+            "y": 646.25,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 10,
+        "last": {
+          "gestureId": 14,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 15,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 646,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 10,
+        "last": {
+          "gestureId": 14,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 10,
+        "last": {
+          "gestureId": 14,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 16,
+    "pointerType": "touch",
+    "x": 185.25537109375,
+    "y": 323.3385009765625,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 10,
+        "last": {
+          "gestureId": 14,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 10,
+        "last": {
+          "gestureId": 14,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 15,
+            "target": "ribbon:3:key",
+            "x": 185.25537109375,
+            "y": 323.3385009765625,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 16,
+    "pointerType": "touch",
+    "x": 185.25537109375,
+    "y": 323.3385009765625,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 10,
+        "last": {
+          "gestureId": 14,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 15,
+            "target": "ribbon:3:key",
+            "x": 185.25537109375,
+            "y": 323.3385009765625,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 11,
+        "last": {
+          "gestureId": 15,
+          "target": "ribbon:3:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 16,
+    "pointerType": "touch",
+    "x": 185,
+    "y": 323,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 11,
+        "last": {
+          "gestureId": 15,
+          "target": "ribbon:3:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 11,
+        "last": {
+          "gestureId": 15,
+          "target": "ribbon:3:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 17,
+    "pointerType": "touch",
+    "x": 329.77569580078125,
+    "y": 600.3358154296875,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 11,
+        "last": {
+          "gestureId": 15,
+          "target": "ribbon:3:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 11,
+        "last": {
+          "gestureId": 15,
+          "target": "ribbon:3:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 16,
+            "target": "ribbon:3:side",
+            "x": 329.77569580078125,
+            "y": 600.3358154296875,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 17,
+    "pointerType": "touch",
+    "x": 329.77569580078125,
+    "y": 600.3358154296875,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "key"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 11,
+        "last": {
+          "gestureId": 15,
+          "target": "ribbon:3:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 16,
+            "target": "ribbon:3:side",
+            "x": 329.77569580078125,
+            "y": 600.3358154296875,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 12,
+        "last": {
+          "gestureId": 16,
+          "target": "ribbon:3:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 17,
+    "pointerType": "touch",
+    "x": 330,
+    "y": 600,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 12,
+        "last": {
+          "gestureId": 16,
+          "target": "ribbon:3:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 12,
+        "last": {
+          "gestureId": 16,
+          "target": "ribbon:3:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 18,
+    "pointerType": "touch",
+    "x": 209.34210205078125,
+    "y": 377.53363037109375,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 12,
+        "last": {
+          "gestureId": 16,
+          "target": "ribbon:3:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 12,
+        "last": {
+          "gestureId": 16,
+          "target": "ribbon:3:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 17,
+            "target": "ribbon:3:spine",
+            "x": 209.34210205078125,
+            "y": 377.53363037109375,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 18,
+    "pointerType": "touch",
+    "x": 209.34210205078125,
+    "y": 377.53363037109375,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 300,
+      "combo": 2,
+      "removed": [
+        "key",
+        "side"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 12,
+        "last": {
+          "gestureId": 16,
+          "target": "ribbon:3:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 17,
+            "target": "ribbon:3:spine",
+            "x": 209.34210205078125,
+            "y": 377.53363037109375,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "side",
+        "spine"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 13,
+        "last": {
+          "gestureId": 17,
+          "target": "ribbon:3:spine",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 18,
+    "pointerType": "touch",
+    "x": 209,
+    "y": 378,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "side",
+        "spine"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 13,
+        "last": {
+          "gestureId": 17,
+          "target": "ribbon:3:spine",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "side",
+        "spine"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 13,
+        "last": {
+          "gestureId": 17,
+          "target": "ribbon:3:spine",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 19,
+    "pointerType": "touch",
+    "x": 161.1686553955078,
+    "y": 305.2734680175781,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "side",
+        "spine"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 13,
+        "last": {
+          "gestureId": 17,
+          "target": "ribbon:3:spine",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "side",
+        "spine"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 13,
+        "last": {
+          "gestureId": 17,
+          "target": "ribbon:3:spine",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 18,
+            "target": "ribbon:3:north",
+            "x": 161.1686553955078,
+            "y": 305.2734680175781,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 19,
+    "pointerType": "touch",
+    "x": 161.1686553955078,
+    "y": 305.2734680175781,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 600,
+      "combo": 3,
+      "removed": [
+        "key",
+        "side",
+        "spine"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 13,
+        "last": {
+          "gestureId": 17,
+          "target": "ribbon:3:spine",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 18,
+            "target": "ribbon:3:north",
+            "x": 161.1686553955078,
+            "y": 305.2734680175781,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 14,
+        "last": {
+          "gestureId": 18,
+          "target": "ribbon:3:north",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 19,
+    "pointerType": "touch",
+    "x": 161,
+    "y": 305,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 14,
+        "last": {
+          "gestureId": 18,
+          "target": "ribbon:3:north",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 14,
+        "last": {
+          "gestureId": 18,
+          "target": "ribbon:3:north",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 20,
+    "pointerType": "touch",
+    "x": 257.5155334472656,
+    "y": 455.8154602050781,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 14,
+        "last": {
+          "gestureId": 18,
+          "target": "ribbon:3:north",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 14,
+        "last": {
+          "gestureId": 18,
+          "target": "ribbon:3:north",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 19,
+            "target": "ribbon:3:south",
+            "x": 257.5155334472656,
+            "y": 455.8154602050781,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 20,
+    "pointerType": "touch",
+    "x": 257.5155334472656,
+    "y": 455.8154602050781,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1000,
+      "combo": 4,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 14,
+        "last": {
+          "gestureId": 18,
+          "target": "ribbon:3:north",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 19,
+            "target": "ribbon:3:south",
+            "x": 257.5155334472656,
+            "y": 455.8154602050781,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1500,
+      "combo": 5,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 15,
+        "last": {
+          "gestureId": 19,
+          "target": "ribbon:3:south",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 20,
+    "pointerType": "touch",
+    "x": 258,
+    "y": 456,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1500,
+      "combo": 5,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 15,
+        "last": {
+          "gestureId": 19,
+          "target": "ribbon:3:south",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1500,
+      "combo": 5,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 15,
+        "last": {
+          "gestureId": 19,
+          "target": "ribbon:3:south",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 21,
+    "pointerType": "touch",
+    "x": 106.9735336303711,
+    "y": 576.2490844726562,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1500,
+      "combo": 5,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 15,
+        "last": {
+          "gestureId": 19,
+          "target": "ribbon:3:south",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1500,
+      "combo": 5,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 15,
+        "last": {
+          "gestureId": 19,
+          "target": "ribbon:3:south",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 20,
+            "target": "ribbon:3:foot",
+            "x": 106.9735336303711,
+            "y": 576.2490844726562,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 21,
+    "pointerType": "touch",
+    "x": 106.9735336303711,
+    "y": 576.2490844726562,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1500,
+      "combo": 5,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 15,
+        "last": {
+          "gestureId": 19,
+          "target": "ribbon:3:south",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 20,
+            "target": "ribbon:3:foot",
+            "x": 106.9735336303711,
+            "y": 576.2490844726562,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 2100,
+      "combo": 6,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 16,
+        "last": {
+          "gestureId": 20,
+          "target": "ribbon:3:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 21,
+    "pointerType": "touch",
+    "x": 107,
+    "y": 576,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 2100,
+      "combo": 6,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 16,
+        "last": {
+          "gestureId": 20,
+          "target": "ribbon:3:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 2100,
+      "combo": 6,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 16,
+        "last": {
+          "gestureId": 20,
+          "target": "ribbon:3:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "next",
+    "pointerId": 22,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 646.25,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 2100,
+      "combo": 6,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 16,
+        "last": {
+          "gestureId": 20,
+          "target": "ribbon:3:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "win",
+      "score": 2100,
+      "combo": 6,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 16,
+        "last": {
+          "gestureId": 20,
+          "target": "ribbon:3:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 21,
+            "target": "control:win:next",
+            "x": 194.99000549316406,
+            "y": 646.25,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 22,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 646.25,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 2100,
+      "combo": 6,
+      "removed": [
+        "key",
+        "side",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "errors": 0,
+      "remaining": null,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 16,
+        "last": {
+          "gestureId": 20,
+          "target": "ribbon:3:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 21,
+            "target": "control:win:next",
+            "x": 194.99000549316406,
+            "y": 646.25,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "rule",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 17,
+        "last": {
+          "gestureId": 21,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 22,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 646,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "rule",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 17,
+        "last": {
+          "gestureId": 21,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "rule",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 17,
+        "last": {
+          "gestureId": 21,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "understood",
+    "pointerId": 23,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 504.32000732421875,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "rule",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 17,
+        "last": {
+          "gestureId": 21,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "rule",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 17,
+        "last": {
+          "gestureId": 21,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 22,
+            "target": "control:rule:understood",
+            "x": 195,
+            "y": 504.32000732421875,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 23,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 504.32000732421875,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "rule",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 17,
+        "last": {
+          "gestureId": 21,
+          "target": "control:win:next",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 22,
+            "target": "control:rule:understood",
+            "x": 195,
+            "y": 504.32000732421875,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 18,
+        "last": {
+          "gestureId": 22,
+          "target": "control:rule:understood",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 23,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 504,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 18,
+        "last": {
+          "gestureId": 22,
+          "target": "control:rule:understood",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 18,
+        "last": {
+          "gestureId": 22,
+          "target": "control:rule:understood",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 24,
+    "pointerType": "touch",
+    "x": 249.79200744628906,
+    "y": 409.1659851074219,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 18,
+        "last": {
+          "gestureId": 22,
+          "target": "control:rule:understood",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 18,
+        "last": {
+          "gestureId": 22,
+          "target": "control:rule:understood",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 23,
+            "target": "ribbon:4:hinge",
+            "x": 249.79200744628906,
+            "y": 409.1659851074219,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 24,
+    "pointerType": "touch",
+    "x": 249.79200744628906,
+    "y": 409.1659851074219,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 18,
+        "last": {
+          "gestureId": 22,
+          "target": "control:rule:understood",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 23,
+            "target": "ribbon:4:hinge",
+            "x": 249.79200744628906,
+            "y": 409.1659851074219,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 23,
+          "target": "ribbon:4:hinge",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 24,
+    "pointerType": "touch",
+    "x": 250,
+    "y": 409,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 23,
+          "target": "ribbon:4:hinge",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 23,
+          "target": "ribbon:4:hinge",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 25,
+    "pointerType": "touch",
+    "x": 249.79200744628906,
+    "y": 409.1659851074219,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 23,
+          "target": "ribbon:4:hinge",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 23,
+          "target": "ribbon:4:hinge",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 24,
+            "x": 249.79200744628906,
+            "y": 409.1659851074219,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 25,
+    "pointerType": "touch",
+    "x": 249.79200744628906,
+    "y": 409.1659851074219,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 23,
+          "target": "ribbon:4:hinge",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 24,
+            "x": 249.79200744628906,
+            "y": 409.1659851074219,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 24,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 25,
+    "pointerType": "touch",
+    "x": 250,
+    "y": 409,
+    "detail": 2,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 24,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 24,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 26,
+    "pointerType": "touch",
+    "x": 147.65586853027344,
+    "y": 419.992919921875,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 24,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 24,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 25,
+            "x": 147.65586853027344,
+            "y": 419.992919921875,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 26,
+    "pointerType": "touch",
+    "x": 147.65586853027344,
+    "y": 419.992919921875,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 24,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 25,
+            "x": 147.65586853027344,
+            "y": 419.992919921875,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 25,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 26,
+    "pointerType": "touch",
+    "x": 148,
+    "y": 420,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 25,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 25,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 27,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 25,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 25,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 26,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 27,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 19,
+        "last": {
+          "gestureId": 25,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "active": [
+          {
+            "gestureId": 26,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 1,
+      "remaining": 2,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 20,
+        "last": {
+          "gestureId": 26,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 27,
+    "pointerType": "touch",
+    "x": 119,
+    "y": 500,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 1,
+      "remaining": 2,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 20,
+        "last": {
+          "gestureId": 26,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 1,
+      "remaining": 2,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 20,
+        "last": {
+          "gestureId": 26,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 28,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 1,
+      "remaining": 2,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 20,
+        "last": {
+          "gestureId": 26,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 1,
+      "remaining": 2,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 20,
+        "last": {
+          "gestureId": 26,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 27,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 28,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 1,
+      "remaining": 2,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 20,
+        "last": {
+          "gestureId": 26,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 27,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 2,
+      "remaining": 1,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 21,
+        "last": {
+          "gestureId": 27,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 28,
+    "pointerType": "touch",
+    "x": 119,
+    "y": 500,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 2,
+      "remaining": 1,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 21,
+        "last": {
+          "gestureId": 27,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 2,
+      "remaining": 1,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 21,
+        "last": {
+          "gestureId": 27,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 2,
+      "remaining": 1,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 21,
+        "last": {
+          "gestureId": 27,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 2,
+      "remaining": 1,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 21,
+        "last": {
+          "gestureId": 27,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 28,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 2,
+      "remaining": 1,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 21,
+        "last": {
+          "gestureId": 27,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 28,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "free-continue",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119,
+    "y": 500,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 29,
+    "pointerType": "touch",
+    "x": 119.40863522138422,
+    "y": 499.8674554324926,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "mousedown",
+    "target": "free-continue",
+    "x": 119,
+    "y": 499,
+    "detail": 1,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "mouseup",
+    "target": "free-continue",
+    "x": 119,
+    "y": 499,
+    "detail": 1,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "click",
+    "target": "free-continue",
+    "x": 119,
+    "y": 499,
+    "detail": 1,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "free-continue",
+    "pointerId": -1,
+    "pointerType": "",
+    "x": 0,
+    "y": 0,
+    "detail": 0,
+    "trusted": false,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "free-continue",
+    "pointerId": 30,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 473.9800109863281,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 29,
+            "target": "control:failure:free-continue",
+            "x": 194.99000549316406,
+            "y": 473.9800109863281,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 30,
+    "pointerType": "touch",
+    "x": 194.99000549316406,
+    "y": 473.9800109863281,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 0,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 22,
+        "last": {
+          "gestureId": 28,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 29,
+            "target": "control:failure:free-continue",
+            "x": 194.99000549316406,
+            "y": 473.9800109863281,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 23,
+        "last": {
+          "gestureId": 29,
+          "target": "control:failure:free-continue",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 30,
+    "pointerType": "touch",
+    "x": 195,
+    "y": 474,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 23,
+        "last": {
+          "gestureId": 29,
+          "target": "control:failure:free-continue",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 23,
+        "last": {
+          "gestureId": 29,
+          "target": "control:failure:free-continue",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 31,
+    "pointerType": "touch",
+    "x": 204.44126892089844,
+    "y": 454.5167236328125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 23,
+        "last": {
+          "gestureId": 29,
+          "target": "control:failure:free-continue",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 23,
+        "last": {
+          "gestureId": 29,
+          "target": "control:failure:free-continue",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 30,
+            "target": "ribbon:4:beam",
+            "x": 204.44126892089844,
+            "y": 454.5167236328125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 31,
+    "pointerType": "touch",
+    "x": 204.44126892089844,
+    "y": 454.5167236328125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 23,
+        "last": {
+          "gestureId": 29,
+          "target": "control:failure:free-continue",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 30,
+            "target": "ribbon:4:beam",
+            "x": 204.44126892089844,
+            "y": 454.5167236328125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 200,
+      "combo": 1,
+      "removed": [
+        "hinge",
+        "beam"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 24,
+        "last": {
+          "gestureId": 30,
+          "target": "ribbon:4:beam",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 31,
+    "pointerType": "touch",
+    "x": 204,
+    "y": 455,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 200,
+      "combo": 1,
+      "removed": [
+        "hinge",
+        "beam"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 24,
+        "last": {
+          "gestureId": 30,
+          "target": "ribbon:4:beam",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 200,
+      "combo": 1,
+      "removed": [
+        "hinge",
+        "beam"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 24,
+        "last": {
+          "gestureId": 30,
+          "target": "ribbon:4:beam",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 32,
+    "pointerType": "touch",
+    "x": 323.4869384765625,
+    "y": 584.9000854492188,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 200,
+      "combo": 1,
+      "removed": [
+        "hinge",
+        "beam"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 24,
+        "last": {
+          "gestureId": 30,
+          "target": "ribbon:4:beam",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 200,
+      "combo": 1,
+      "removed": [
+        "hinge",
+        "beam"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 24,
+        "last": {
+          "gestureId": 30,
+          "target": "ribbon:4:beam",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 31,
+            "target": "ribbon:4:gate",
+            "x": 323.4869384765625,
+            "y": 584.9000854492188,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 32,
+    "pointerType": "touch",
+    "x": 323.4869384765625,
+    "y": 584.9000854492188,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 200,
+      "combo": 1,
+      "removed": [
+        "hinge",
+        "beam"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 24,
+        "last": {
+          "gestureId": 30,
+          "target": "ribbon:4:beam",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 31,
+            "target": "ribbon:4:gate",
+            "x": 323.4869384765625,
+            "y": 584.9000854492188,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 400,
+      "combo": 2,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 25,
+        "last": {
+          "gestureId": 31,
+          "target": "ribbon:4:gate",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 32,
+    "pointerType": "touch",
+    "x": 323,
+    "y": 585,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 400,
+      "combo": 2,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 25,
+        "last": {
+          "gestureId": 31,
+          "target": "ribbon:4:gate",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 400,
+      "combo": 2,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 25,
+        "last": {
+          "gestureId": 31,
+          "target": "ribbon:4:gate",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 33,
+    "pointerType": "touch",
+    "x": 278.1361999511719,
+    "y": 471.52325439453125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 400,
+      "combo": 2,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 25,
+        "last": {
+          "gestureId": 31,
+          "target": "ribbon:4:gate",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 400,
+      "combo": 2,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 25,
+        "last": {
+          "gestureId": 31,
+          "target": "ribbon:4:gate",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 32,
+            "target": "ribbon:4:right",
+            "x": 278.1361999511719,
+            "y": 471.52325439453125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 33,
+    "pointerType": "touch",
+    "x": 278.1361999511719,
+    "y": 471.52325439453125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 400,
+      "combo": 2,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 25,
+        "last": {
+          "gestureId": 31,
+          "target": "ribbon:4:gate",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 32,
+            "target": "ribbon:4:right",
+            "x": 278.1361999511719,
+            "y": 471.52325439453125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 700,
+      "combo": 3,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 26,
+        "last": {
+          "gestureId": 32,
+          "target": "ribbon:4:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 33,
+    "pointerType": "touch",
+    "x": 278,
+    "y": 472,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 700,
+      "combo": 3,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 26,
+        "last": {
+          "gestureId": 32,
+          "target": "ribbon:4:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 700,
+      "combo": 3,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 26,
+        "last": {
+          "gestureId": 32,
+          "target": "ribbon:4:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 34,
+    "pointerType": "touch",
+    "x": 125.07747650146484,
+    "y": 630.2507934570312,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 700,
+      "combo": 3,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 26,
+        "last": {
+          "gestureId": 32,
+          "target": "ribbon:4:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 700,
+      "combo": 3,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 26,
+        "last": {
+          "gestureId": 32,
+          "target": "ribbon:4:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 33,
+            "target": "ribbon:4:foot",
+            "x": 125.07747650146484,
+            "y": 630.2507934570312,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 34,
+    "pointerType": "touch",
+    "x": 125.07747650146484,
+    "y": 630.2507934570312,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 700,
+      "combo": 3,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 26,
+        "last": {
+          "gestureId": 32,
+          "target": "ribbon:4:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 33,
+            "target": "ribbon:4:foot",
+            "x": 125.07747650146484,
+            "y": 630.2507934570312,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1100,
+      "combo": 4,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 27,
+        "last": {
+          "gestureId": 33,
+          "target": "ribbon:4:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 34,
+    "pointerType": "touch",
+    "x": 125,
+    "y": 630,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1100,
+      "combo": 4,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 27,
+        "last": {
+          "gestureId": 33,
+          "target": "ribbon:4:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1100,
+      "combo": 4,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 27,
+        "last": {
+          "gestureId": 33,
+          "target": "ribbon:4:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 35,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1100,
+      "combo": 4,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 27,
+        "last": {
+          "gestureId": 33,
+          "target": "ribbon:4:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1100,
+      "combo": 4,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 27,
+        "last": {
+          "gestureId": 33,
+          "target": "ribbon:4:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 34,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 35,
+    "pointerType": "touch",
+    "x": 119.40863800048828,
+    "y": 499.8674621582031,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1100,
+      "combo": 4,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 27,
+        "last": {
+          "gestureId": 33,
+          "target": "ribbon:4:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 34,
+            "target": "ribbon:4:left",
+            "x": 119.40863800048828,
+            "y": 499.8674621582031,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1600,
+      "combo": 5,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 28,
+        "last": {
+          "gestureId": 34,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 35,
+    "pointerType": "touch",
+    "x": 119,
+    "y": 500,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1600,
+      "combo": 5,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 28,
+        "last": {
+          "gestureId": 34,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1600,
+      "combo": 5,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 28,
+        "last": {
+          "gestureId": 34,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 36,
+    "pointerType": "touch",
+    "x": 91.06442260742188,
+    "y": 273.11376953125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1600,
+      "combo": 5,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 28,
+        "last": {
+          "gestureId": 34,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 1600,
+      "combo": 5,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 28,
+        "last": {
+          "gestureId": 34,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 35,
+            "target": "ribbon:4:side",
+            "x": 91.06442260742188,
+            "y": 273.11376953125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 36,
+    "pointerType": "touch",
+    "x": 91.06442260742188,
+    "y": 273.11376953125,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 1600,
+      "combo": 5,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 28,
+        "last": {
+          "gestureId": 34,
+          "target": "ribbon:4:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 35,
+            "target": "ribbon:4:side",
+            "x": 91.06442260742188,
+            "y": 273.11376953125,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 2200,
+      "combo": 6,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left",
+        "side"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 29,
+        "last": {
+          "gestureId": 35,
+          "target": "ribbon:4:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 36,
+    "pointerType": "touch",
+    "x": 91,
+    "y": 273,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 2200,
+      "combo": 6,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left",
+        "side"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 29,
+        "last": {
+          "gestureId": 35,
+          "target": "ribbon:4:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 2200,
+      "combo": 6,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left",
+        "side"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 29,
+        "last": {
+          "gestureId": 35,
+          "target": "ribbon:4:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "replay",
+    "pointerId": 37,
+    "pointerType": "touch",
+    "x": 226.64999389648438,
+    "y": 664.6500244140625,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 2200,
+      "combo": 6,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left",
+        "side"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 29,
+        "last": {
+          "gestureId": 35,
+          "target": "ribbon:4:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "win",
+      "score": 2200,
+      "combo": 6,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left",
+        "side"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 29,
+        "last": {
+          "gestureId": 35,
+          "target": "ribbon:4:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 36,
+            "target": "control:win:replay",
+            "x": 226.64999389648438,
+            "y": 664.6500244140625,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 37,
+    "pointerType": "touch",
+    "x": 226.64999389648438,
+    "y": 664.6500244140625,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "win",
+      "score": 2200,
+      "combo": 6,
+      "removed": [
+        "hinge",
+        "beam",
+        "gate",
+        "right",
+        "foot",
+        "left",
+        "side"
+      ],
+      "errors": 3,
+      "remaining": 2,
+      "continueUsed": true,
+      "gestures": {
+        "submissions": 29,
+        "last": {
+          "gestureId": 35,
+          "target": "ribbon:4:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 36,
+            "target": "control:win:replay",
+            "x": 226.64999389648438,
+            "y": 664.6500244140625,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 37,
+    "pointerType": "touch",
+    "x": 227,
+    "y": 665,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 38,
+    "pointerType": "touch",
+    "x": 204.95753479003906,
+    "y": 411.4695129394531,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 37,
+            "target": "ribbon:4:hinge",
+            "x": 204.95753479003906,
+            "y": 411.4695129394531,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointermove",
+    "target": "app",
+    "pointerId": 38,
+    "pointerType": "touch",
+    "x": 212.8575439453125,
+    "y": 411.4695129394531,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 37,
+            "target": "ribbon:4:hinge",
+            "x": 204.95753479003906,
+            "y": 411.4695129394531,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 37,
+            "target": "ribbon:4:hinge",
+            "x": 212.8575439453125,
+            "y": 411.4695129394531,
+            "distance": 7.9000091552734375
+          }
+        ]
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 38,
+    "pointerType": "touch",
+    "x": 212.8575439453125,
+    "y": 411.4695129394531,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 0,
+      "combo": 0,
+      "removed": [],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 30,
+        "last": {
+          "gestureId": 36,
+          "target": "control:win:replay",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 37,
+            "target": "ribbon:4:hinge",
+            "x": 212.8575439453125,
+            "y": 411.4695129394531,
+            "distance": 7.9000091552734375
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 38,
+    "pointerType": "touch",
+    "x": 205,
+    "y": 411,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerdown",
+    "target": "game",
+    "pointerId": 39,
+    "pointerType": "touch",
+    "x": 167.74667358398438,
+    "y": 448.6803894042969,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 38,
+            "target": "ribbon:4:beam",
+            "x": 167.74667358398438,
+            "y": 448.6803894042969,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointermove",
+    "target": "app",
+    "pointerId": 39,
+    "pointerType": "touch",
+    "x": 175.8466796875,
+    "y": 448.6803894042969,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 38,
+            "target": "ribbon:4:beam",
+            "x": 167.74667358398438,
+            "y": 448.6803894042969,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 38,
+            "target": "ribbon:4:beam",
+            "x": 175.8466796875,
+            "y": 448.6803894042969,
+            "distance": 8.100006103515625
+          }
+        ]
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 39,
+    "pointerType": "touch",
+    "x": 175.8466796875,
+    "y": 448.6803894042969,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 37,
+          "target": "ribbon:4:hinge",
+          "distance": 7.9000091552734375,
+          "reason": "confirmed"
+        },
+        "active": [
+          {
+            "gestureId": 38,
+            "target": "ribbon:4:beam",
+            "x": 175.8466796875,
+            "y": 448.6803894042969,
+            "distance": 8.100006103515625
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "game",
+    "pointerId": 39,
+    "pointerType": "touch",
+    "x": 168,
+    "y": 449,
+    "detail": 1,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointermove",
+    "target": "pause",
+    "pointerId": 1,
+    "pointerType": "mouse",
+    "x": 806.0999755859375,
+    "y": 43.77000045776367,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "prevented": false
+  },
+  {
+    "type": "pointerdown",
+    "target": "pause",
+    "pointerId": 1,
+    "pointerType": "mouse",
+    "x": 806.0999755859375,
+    "y": 43.77000045776367,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": [
+          {
+            "gestureId": 39,
+            "target": "control:playing:pause",
+            "x": 396.0999755859375,
+            "y": 43.77000045776367,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "pointerup",
+    "target": "app",
+    "pointerId": 1,
+    "pointerType": "mouse",
+    "x": 806.0999755859375,
+    "y": 43.77000045776367,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 31,
+        "last": {
+          "gestureId": 38,
+          "target": "ribbon:4:beam",
+          "distance": 8.100006103515625,
+          "reason": "drag"
+        },
+        "active": [
+          {
+            "gestureId": 39,
+            "target": "control:playing:pause",
+            "x": 396.0999755859375,
+            "y": 43.77000045776367,
+            "distance": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "screen": "pause",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 32,
+        "last": {
+          "gestureId": 39,
+          "target": "control:playing:pause",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  },
+  {
+    "type": "click",
+    "target": "resume",
+    "pointerId": -1,
+    "pointerType": "",
+    "x": 0,
+    "y": 0,
+    "detail": 0,
+    "trusted": true,
+    "before": {
+      "screen": "pause",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 32,
+        "last": {
+          "gestureId": 39,
+          "target": "control:playing:pause",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "after": {
+      "screen": "playing",
+      "score": 100,
+      "combo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "errors": 0,
+      "remaining": 3,
+      "continueUsed": false,
+      "gestures": {
+        "submissions": 32,
+        "last": {
+          "gestureId": 39,
+          "target": "control:playing:pause",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "active": []
+      }
+    },
+    "prevented": true
+  }
+]

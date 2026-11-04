@@ -1,0 +1,561 @@
+{
+  "mistakes": {
+    "limit": 3,
+    "remaining": 1,
+    "errors": 2,
+    "continueUsed": false,
+    "failed": false,
+    "completed": false,
+    "canContinue": false,
+    "stars": null
+  },
+  "layout": {
+    "boardX": 5.8356523802962155,
+    "boardY": 119.31683310232019,
+    "boardScale": 1.0509130423316877
+  },
+  "art": {
+    "status": "ready",
+    "loaded": [
+      "felt",
+      "background",
+      "orange",
+      "ragdoll",
+      "siamese",
+      "black",
+      "celebration",
+      "title",
+      "banner",
+      "score",
+      "button",
+      "combo",
+      "pill"
+    ],
+    "failed": []
+  },
+  "combo": 0,
+  "score": 100,
+  "maxCombo": 1,
+  "total": 385100,
+  "bests": {
+    "1": 600,
+    "2": 1000,
+    "3": 2100,
+    "4": 2800,
+    "5": 3600,
+    "6": 4500,
+    "7": 5500,
+    "8": 6600,
+    "9": 7800,
+    "10": 9100,
+    "11": 13600,
+    "12": 17100,
+    "13": 21000,
+    "14": 25300,
+    "15": 30000,
+    "16": 35100,
+    "17": 40600,
+    "18": 46500,
+    "19": 52800,
+    "20": 59500
+  },
+  "delta": 0,
+  "newRecord": false,
+  "storageSaved": true,
+  "effects": {
+    "floats": [],
+    "bursts": []
+  },
+  "level": 12,
+  "won": false,
+  "removed": [
+    "left-1"
+  ],
+  "feedback": {
+    "shaken": "right-2",
+    "highlighted": [
+      "right-1"
+    ],
+    "path": "right-2"
+  },
+  "ribbons": [
+    {
+      "id": "left-1",
+      "x": 94.32564114380604,
+      "y": 19.839732427419893,
+      "length": 142,
+      "width": 30,
+      "angle": 72,
+      "axis": "h",
+      "z": 8,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "right-1",
+      "x": 294.2060543450485,
+      "y": 29.1102422586683,
+      "length": 142,
+      "width": 30,
+      "angle": 108,
+      "axis": "h",
+      "z": 8,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "left-2",
+      "x": 115.94957439061191,
+      "y": 76.60620076596794,
+      "length": 154,
+      "width": 30,
+      "angle": 87,
+      "axis": "h",
+      "z": 7,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "right-2",
+      "x": 274.0093116520253,
+      "y": 78.17627945325626,
+      "length": 154,
+      "width": 30,
+      "angle": 93,
+      "axis": "h",
+      "z": 7,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "left-3",
+      "x": 131.43394405906798,
+      "y": 150.2416242815947,
+      "length": 142,
+      "width": 30,
+      "angle": 102,
+      "axis": "h",
+      "z": 6,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "right-3",
+      "x": 257.91048396294616,
+      "y": 144.00427355706196,
+      "length": 142,
+      "width": 30,
+      "angle": 78,
+      "axis": "h",
+      "z": 6,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "left-4",
+      "x": 89.47153917755635,
+      "y": 200.99053618679187,
+      "length": 154,
+      "width": 30,
+      "angle": 72,
+      "axis": "h",
+      "z": 5,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "right-4",
+      "x": 299.0601563112982,
+      "y": 210.26104601804028,
+      "length": 154,
+      "width": 30,
+      "angle": 108,
+      "axis": "h",
+      "z": 5,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "left-5",
+      "x": 113.26359012806958,
+      "y": 269.4551208316382,
+      "length": 142,
+      "width": 30,
+      "angle": 87,
+      "axis": "h",
+      "z": 4,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "right-5",
+      "x": 276.6952959145676,
+      "y": 271.0251995189265,
+      "length": 142,
+      "width": 30,
+      "angle": 93,
+      "axis": "h",
+      "z": 4,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "left-6",
+      "x": 135.68141420397455,
+      "y": 331.2298815343348,
+      "length": 154,
+      "width": 30,
+      "angle": 102,
+      "axis": "h",
+      "z": 3,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "right-6",
+      "x": 253.6630138180396,
+      "y": 324.992530809802,
+      "length": 154,
+      "width": 30,
+      "angle": 78,
+      "axis": "h",
+      "z": 3,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "left-7",
+      "x": 94.32564114380604,
+      "y": 393.5540181417056,
+      "length": 142,
+      "width": 30,
+      "angle": 72,
+      "axis": "h",
+      "z": 2,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "right-7",
+      "x": 294.2060543450485,
+      "y": 402.82452797295406,
+      "length": 142,
+      "width": 30,
+      "angle": 108,
+      "axis": "h",
+      "z": 2,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "left-8",
+      "x": 109.94957439061191,
+      "y": 450.3204864802537,
+      "length": 154,
+      "width": 30,
+      "angle": 87,
+      "axis": "h",
+      "z": 1,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "right-8",
+      "x": 280.0093116520253,
+      "y": 451.890565167542,
+      "length": 154,
+      "width": 30,
+      "angle": 93,
+      "axis": "h",
+      "z": 1,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "bridge-1",
+      "x": 55,
+      "y": 193,
+      "length": 250,
+      "width": 30,
+      "angle": 0,
+      "axis": "h",
+      "z": 6.337614678899083,
+      "color": 0,
+      "from": "start"
+    },
+    {
+      "id": "bridge-2",
+      "x": 55,
+      "y": 417,
+      "length": 250,
+      "width": 30,
+      "angle": 0,
+      "axis": "h",
+      "z": 2.7412844036697246,
+      "color": 3,
+      "from": "end"
+    }
+  ],
+  "available": [
+    "right-1",
+    "left-2"
+  ],
+  "blockers": [
+    {
+      "id": "left-1",
+      "by": []
+    },
+    {
+      "id": "right-1",
+      "by": []
+    },
+    {
+      "id": "left-2",
+      "by": []
+    },
+    {
+      "id": "right-2",
+      "by": [
+        "right-1"
+      ]
+    },
+    {
+      "id": "left-3",
+      "by": [
+        "left-2",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-3",
+      "by": [
+        "right-1",
+        "right-2",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-4",
+      "by": [
+        "left-2",
+        "left-3",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-4",
+      "by": [
+        "right-2",
+        "right-3",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-5",
+      "by": [
+        "left-3",
+        "left-4",
+        "left-2",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-5",
+      "by": [
+        "right-3",
+        "right-4",
+        "right-1",
+        "right-2",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-6",
+      "by": [
+        "left-4",
+        "left-5",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-6",
+      "by": [
+        "right-4",
+        "right-5",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-7",
+      "by": [
+        "left-5",
+        "left-6",
+        "bridge-2"
+      ]
+    },
+    {
+      "id": "right-7",
+      "by": [
+        "right-5",
+        "right-6",
+        "bridge-2"
+      ]
+    },
+    {
+      "id": "left-8",
+      "by": [
+        "left-6",
+        "left-7",
+        "left-2",
+        "left-3",
+        "left-4",
+        "left-5",
+        "bridge-1",
+        "bridge-2"
+      ]
+    },
+    {
+      "id": "right-8",
+      "by": [
+        "right-6",
+        "right-7",
+        "right-1",
+        "right-2",
+        "right-3",
+        "right-4",
+        "right-5",
+        "bridge-1",
+        "bridge-2"
+      ]
+    },
+    {
+      "id": "bridge-1",
+      "by": [
+        "left-2",
+        "right-2"
+      ]
+    },
+    {
+      "id": "bridge-2",
+      "by": [
+        "left-6",
+        "right-6"
+      ]
+    }
+  ],
+  "gestures": {
+    "submissions": 8,
+    "last": {
+      "gestureId": 8,
+      "target": "ribbon:12:right-2",
+      "distance": 0,
+      "reason": "confirmed"
+    },
+    "active": []
+  },
+  "screen": "playing",
+  "tutorial": false,
+  "failure": {
+    "reason": "soft-failure",
+    "freeContinueAvailable": false
+  },
+  "progress": {
+    "version": 3,
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100,
+      "4": 2800,
+      "5": 3600,
+      "6": 4500,
+      "7": 5500,
+      "8": 6600,
+      "9": 7800,
+      "10": 9100,
+      "11": 13600,
+      "12": 17100,
+      "13": 21000,
+      "14": 25300,
+      "15": 30000,
+      "16": 35100,
+      "17": 40600,
+      "18": 46500,
+      "19": 52800,
+      "20": 59500
+    },
+    "currentLevel": 12,
+    "unlockedLevel": 20,
+    "tutorialDone": true,
+    "soundEnabled": false,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": true
+  },
+  "soundEnabled": false,
+  "viewport": {
+    "width": 390,
+    "canvasHeight": 844,
+    "unit": 1.0833333333333333,
+    "height": 779.0769230769231,
+    "header": {
+      "x": 12,
+      "y": 11.384615384615385,
+      "w": 336,
+      "h": 48
+    },
+    "hud": {
+      "x": 16,
+      "y": 61.38461538461539,
+      "w": 328,
+      "h": 44
+    },
+    "board": {
+      "x": 8,
+      "y": 107.38461538461539,
+      "w": 344,
+      "h": 612.3076923076924
+    },
+    "decoration": {
+      "x": 12,
+      "y": 723.6923076923077,
+      "w": 336,
+      "h": 44
+    },
+    "cats": [
+      {
+        "key": "orange",
+        "x": 12,
+        "y": 723.6923076923077,
+        "w": 50,
+        "h": 44
+      },
+      {
+        "key": "black",
+        "x": 298,
+        "y": 723.6923076923077,
+        "w": 50,
+        "h": 44
+      }
+    ],
+    "homePanel": {
+      "x": 12,
+      "y": 71.38461538461539,
+      "w": 336,
+      "h": 680.3076923076924
+    },
+    "homeCenter": 435.03846153846155,
+    "top": 7.384615384615385,
+    "bottom": 7.384615384615385
+  },
+  "controls": [
+    {
+      "id": "pause",
+      "label": "暂停",
+      "x": 272,
+      "y": 11.384615384615385,
+      "w": 76,
+      "h": 48,
+      "primary": false
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { levels as defaultLevels } from '../core/levels';
 import type { Level } from '../core/game';
 import type { RewardedResult } from '../core/continue';
 import type { Progress } from '../core/progress';
+import { createGestures } from '../core/gestures';
 import { totalScore } from '../core/records';
 import { copy, productCopy as words, difficultyCopy as diff } from '../copy';
 import { createGame } from './game';
@@ -23,11 +24,13 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(tutorial){tutorial=false;game.setTutorial(false);}
   persist();return saved;
  }},levels);
- function resize(w:number,h:number,top=0,bottom=0){width=w;height=h;layout=productLayout(w,h,top,bottom);game.resize(layout.board.w,layout.board.h,layout.unit);}
+ const gestures=createGestures(targetAt,({x,y})=>input(x,y));
+ function resize(w:number,h:number,top=0,bottom=0){gestures.cancelAll();width=w;height=h;layout=productLayout(w,h,top,bottom);game.resize(layout.board.w,layout.board.h,layout.unit);}
  function start(n:number){if(n<1||n>progress.unlockedLevel||n>levels.length)return;progress={...progress,currentLevel:n};tutorial=n===1&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};const rule=n>=4&&!progress.mistakeRuleSeen;
   if(rule)progress={...progress,mistakeRuleSeen:true};
   freeContinueAvailable=false;persist();game.start(n-1);game.setTutorial(tutorial);screen=rule?'rule':'playing';lastFrame=host.now();}
  function fail(){
+  gestures.cancelAll();
   freeContinueAvailable=!progress.freeContinueUsed&&game.state().mistakes.canContinue;
   // 首败资格在提供时登记；退出或刷新不能反复领取“第一次”。
   progress={...progress,freeContinueUsed:true};
@@ -37,7 +40,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  // 将来广告入口可把 ads.ts 的三态结果交给此挂点；本轮没有调用者或视频控件。
  function resolveContinue(result:RewardedResult){if(result==='rewarded')resumeFailure();}
 
- function pause(){if(screen==='playing'){screen='pause';lastFrame=host.now();}}
+ function pause(){gestures.cancelAll();if(screen==='playing'){screen='pause';lastFrame=host.now();}}
  function controls():Control[]{
   const y=layout.header.y,center=(layout.top+layout.height-layout.bottom)/2;
   const button=(id:string,label:string,x:number,y:number,w:number,h=48,primary=false):Control=>({id,label,x,y,w,h,primary});
@@ -59,6 +62,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function activate(id:string){
   if(!controls().some(c=>c.id===id&&!c.disabled))return;
+  gestures.cancelAll();
   host.sound.unlock();
   if(id==='free-continue'){resumeFailure();return;}
   if(id==='understood'){screen='playing';lastFrame=host.now();return;}
@@ -76,9 +80,16 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(id==='restart'||id==='replay'){start(game.state().level);return;}
   if(id==='next'){if(game.state().level===levels.length)screen='end';else start(game.state().level+1);}
  }
+ function targetAt(x:number,y:number){
+  const px=x/layout.unit,py=y/layout.unit;
+  const c=controls().find(c=>!c.disabled&&px>=c.x&&px<=c.x+c.w&&py>=c.y&&py<=c.y+c.h);
+  if(c)return `control:${screen}:${c.id}`;
+  const b=layout.board;
+  if(screen==='playing'&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){const r=game.targetAt(px-b.x,py-b.y);if(r)return `ribbon:${game.state().level}:${r.id}`;}
+ }
  function input(x:number,y:number){
   const px=x/layout.unit,py=y/layout.unit;
-  const c=controls().find(c=>px>=c.x&&px<=c.x+c.w&&py>=c.y&&py<=c.y+c.h);
+  const c=controls().find(c=>!c.disabled&&px>=c.x&&px<=c.x+c.w&&py>=c.y&&py<=c.y+c.h);
   if(c){activate(c.id);return;}
   const b=layout.board;
   if(screen==='playing'&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){host.sound.unlock();game.input(px-b.x,py-b.y);if(game.state().mistakes.failed)fail();}
@@ -168,6 +179,6 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   ctx.restore();
  }
- function state(){const s=game.state(),b=layout.board;return {...s,screen,tutorial,failure:{reason:failureReason,freeContinueAvailable},progress:{...progress,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved,soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
- resize(width,height);return {state,resize,input,activate,draw,pause,resolveContinue};
+ function state(){const s=game.state(),b=layout.board;return {...s,gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable},progress:{...progress,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved,soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
+ resize(width,height);return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,resolveContinue};
 }

@@ -1,0 +1,168 @@
+{
+  "task": "P1-02",
+  "checks": [
+    {
+      "item": "Web/微信按下—移动—抬起确认",
+      "status": "做到",
+      "evidence": "按下不执行；两端共用core/gestures，只有抬起确认同一目标才提交。",
+      "reference": "tests/gestures.test.ts:10,54；wechat-input-checks.json；press-not-committed.png"
+    },
+    {
+      "item": "gestureId与10次回调去重",
+      "status": "做到",
+      "evidence": "单调递增ID；活动手势先消费再执行，重复和重入回调只提交一次。微信每个正常手势都重复10次end。",
+      "reference": "tests/gestures.test.ts:10,54；wechat-input-checks.json"
+    },
+    {
+      "item": "8 CSS px阈值与累计移动",
+      "status": "做到",
+      "evidence": "7.9/8允许，8.1取消；往返10px、抬起末段及斜向距离均覆盖。320/390/460宽单测与320宽实际触摸通过。",
+      "reference": "tests/gestures.test.ts:19,23,24,55；mobile-320-cancelled.png"
+    },
+    {
+      "item": "空白/拖动/不明确命中不改四项规则",
+      "status": "做到",
+      "evidence": "比较score/combo/errors/remaining，同时校验removed、maxCombo、反馈及声音不变；空白不能滑入后执行。",
+      "reference": "tests/gestures.test.ts:25,58–60；browser-result.json"
+    },
+    {
+      "item": "D03同目标同局面400ms合并",
+      "status": "做到",
+      "evidence": "保留P1-01的399/400ms边界和独立目标/新局面规则。全流程浏览器连续实触，并断言两次抬起间隔<400ms。",
+      "reference": "tests/mistakes.test.ts:33,34,38,60；validation/browser-regression.log"
+    },
+    {
+      "item": "其他合法目标反馈期间响应，无全局锁",
+      "status": "做到",
+      "evidence": "受阻后同一游戏时刻仍可连续卷另外两条得300分；两个指针可反序完成；独立新手势可立即正常续玩。",
+      "reference": "tests/gestures.test.ts:32,62；legitimate-continue.png"
+    },
+    {
+      "item": "A07完整取消扩展区操作",
+      "status": "做到",
+      "evidence": "原三条fixture保留连击且无受阻反馈；真实第4关扩展命中也保持100分、combo1、errors0、remaining3。",
+      "reference": "tests/gestures.test.ts:59；A07-unconfirmed.png；input-log.json"
+    },
+    {
+      "item": "A08残影重击回归",
+      "status": "做到",
+      "evidence": "同坐标重击10次不穿透受阻下层、不断连击；残影结束后正常判断。真实第4关hinge→right交界实触通过。",
+      "reference": "tests/gestures.test.ts:61；A08-afterimage.png；browser-result.json"
+    },
+    {
+      "item": "第3错在新失败按钮内部不误触",
+      "status": "做到",
+      "evidence": "实触(119.41,499.87)，新继续按钮范围x69.33–320.66/y443.66–504.31；松手后errors3、remaining0、continueUsed=false。再发10次旧up及合成mouse/click仍不变；前后截图SHA256相同。",
+      "reference": "tests/gestures.test.ts:64；failure-panel-safe.png；failure-after-compat.png；input-log.json"
+    },
+    {
+      "item": "生命周期与输入取消",
+      "status": "做到",
+      "evidence": "pointer/touch cancel、暂停、重开、resize及失败会取消未完成手势，迟到抬起不会作用于新场景。",
+      "reference": "tests/gestures.test.ts:31,63,64；wechat-input-checks.json"
+    },
+    {
+      "item": "全部验收命令与包体",
+      "status": "做到",
+      "evidence": "指定7条命令、专项浏览器，以及C-WEB要求的build，共9条最终退出码0。217项单测、118项关卡检查；主包33,227<262,144字节，clay356,032字节。",
+      "reference": "validation/result.json；validation/*.log；../../../artifacts/clay-package.json"
+    },
+    {
+      "item": "截图/输入日志/浏览器录像",
+      "status": "做到",
+      "evidence": "390×844/DPR2、320×844、1280×900均检查；9组专项检查、137条事件、38次可信触摸按下，录像21.2秒。合成探针明确标trusted=false。",
+      "reference": "browser-result.json；input-log.json；gestures.webm"
+    },
+    {
+      "item": "P1-09卷端几何不动",
+      "status": "做到",
+      "evidence": "仍用既有整条纸面和confirmed判定；扩展命中取消。关卡、几何、hit、计分、400ms规则、存档及指标共11个文件哈希不变。",
+      "reference": "scope-check.json"
+    },
+    {
+      "item": "HANDOFF与Git约束",
+      "status": "做到",
+      "evidence": "已记录兼容click根因、CSS距离、changedTouches、日志时序和400ms自动化窗口；未git add/commit/push，未上传。",
+      "reference": "../../../HANDOFF.md:3"
+    },
+    {
+      "item": "微信真机/真机P95",
+      "status": "没做到（未列为本轮阻塞验收）",
+      "evidence": "本轮只有四组微信API桩；未验证微信真机、低端设备、真实音效或真机延迟，不把浏览器触摸或API桩称作真机。",
+      "reference": "wechat-input-checks.json realDevice=false"
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T18:08:45.812Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T18:08:49.589Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T18:08:50.961Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T18:08:52.003Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/levels.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-04T18:08:55.323Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/build.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T18:08:56.819Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T18:08:56.989Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/wechat.log"
+    },
+    {
+      "command": "node scripts/verify-p1-02.mjs",
+      "startedAt": "2026-11-04T18:09:07.800Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/browser-p1-02.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T18:13:58.031Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-02/validation/browser-regression.log"
+    }
+  ],
+  "unitTests": {
+    "before": 197,
+    "after": 217,
+    "added": 20,
+    "removed": 0
+  },
+  "browser": {
+    "cases": 9,
+    "events": 137,
+    "trustedTouchDowns": 38,
+    "videoSeconds": 21.2,
+    "pageErrors": []
+  },
+  "mainBytes": 33227,
+  "subpackageBytes": 356032,
+  "gitWrites": false,
+  "codeUploaded": false
+}

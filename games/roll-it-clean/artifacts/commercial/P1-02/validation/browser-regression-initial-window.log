@@ -1,0 +1,16 @@
+$ npm run test:browser
+
+> roll-it-clean@0.1.0 test:browser
+> node scripts/test-browser.mjs
+
+file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-browser.mjs:10
+const assert=(ok,message)=>{if(!ok)throw Error(message);};
+                                         ^
+
+Error: 400ms连点重复扣次数
+    at assert (file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-browser.mjs:10:42)
+    at file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-browser.mjs:95:127
+
+Node.js v24.22.1
+
+退出码：1

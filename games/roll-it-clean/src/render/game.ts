@@ -23,7 +23,7 @@ let width=360,height=620,layout=fitBoard(levels[0].ribbons,width,height);
 let tutorial=false;
 function setTutorial(value:boolean){tutorial=value;}
 function start(n:number){mistakes=createMistakes(levels[n].id);continueHint=undefined;delta=0;newRecord=false;scoring=createScore();effects.clear();pathHint=undefined;index=n;removed=new Set();rolls.clear();highlights.clear();winAt=Infinity;shake.time=-9999;layout=fitBoard(levels[index].ribbons,width,height);host.update();}
-function tap(r:Ribbon,now:number,confirmed:boolean){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){const recorded=mistakes.blocked(r.id,now,confirmed);if(confirmed&&!recorded)return;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=obstruction(levels[index],r.id,removed).path.length?{r,time:now}:undefined;for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return;}mistakes.changed();continueHint=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=now+1000;host.update();}}
+function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=obstruction(levels[index],r.id,removed).path.length?{r,time:now}:undefined;for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return;}mistakes.changed();continueHint=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=now+1000;host.update();}}
 // 使用基础路径而非较新的 roundRect，保持小游戏 Canvas 兼容。
 function roundedRect(x:number,y:number,w:number,h:number,r:number){
  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -56,17 +56,19 @@ function draw(now:number){
  if(now>winAt){winAt=Infinity;won=true;host.update();}
 }
 function resize(w:number,h:number,unit=1){pixelScale=unit;width=w;height=h;layout=fitBoard(levels[index].ribbons,w,h);}
-function input(x:number,y:number){
+function targetAt(x:number,y:number){
  if(won||mistakes.state().failed||removed.size===levels[index].ribbons.length)return;
  const now=host.now();
  const px=(x-layout.boardX)/layout.boardScale,py=(y-layout.boardY)/layout.boardScale;
  const hit=pickRibbon(levels[index].ribbons,removed,px,py,44/(layout.boardScale*pixelScale));
- if(hit){
-  // 收卷残影下的点按仍可成功；对其原纸面区域保守免罚，避免动画穿透扣次数。
+ if(hit?.confirmed){
+  // 残影下受阻的下层无法确认归属，取消整次操作；已经合法的下一目标仍可立即卷走。
   const afterimage=levels[index].ribbons.some(r=>{const time=rolls.get(r.id);if(time===undefined||now-time>=830)return false;const p=localPoint(r,px,py);return p.x>=0&&p.x<=r.length&&p.y>=0&&p.y<=r.width;});
-  tap(hit.ribbon,now,hit.confirmed&&!afterimage);
+  if(afterimage&&blockers(levels[index],hit.ribbon.id,removed).length)return;
+  return hit.ribbon;
  }
 }
+function input(x:number,y:number){const target=targetAt(x,y);if(target)tap(target,host.now());}
 
 // 诊断几何仅在切关或移除后重算；绘帧、HUD 与平台状态复用同一结果。
 let geometryCache:{index:number;removed:ReadonlySet<string>;available:string[];blockers:{id:string;by:string[]}[]}|undefined;
@@ -75,5 +77,5 @@ function state(){
  return {mistakes:mistakes.state(),continueHint,layout,art:{status:host.art?.status??'failed',loaded:Object.keys(host.art?.images??{}),failed:host.art?.failed??[]},...scoring.state(),total:totalScore(bests),bests,delta,newRecord,storageSaved,effects:effects.state(),level:index+1,won,removed:[...removed],feedback:{shaken:shake.id,highlighted:[...highlights.keys()],path:pathHint?.r.id},ribbons:levels[index].ribbons,available:geometryCache.available,blockers:geometryCache.blockers};
 }
 
-return {setTutorial,continueRun(){if(!mistakes.continue())return false;continueHint=available(levels[index],removed)[0]?.id;host.update();return true;},start:(n:number)=>{won=false;chainSoundAt=Infinity;start(n);},resize,input,state,draw:(now:number)=>{if(now>=chainSoundAt){chainSoundAt=Infinity;host.sound.play('chain');}draw(now);}};
+return {setTutorial,continueRun(){if(!mistakes.continue())return false;continueHint=available(levels[index],removed)[0]?.id;host.update();return true;},start:(n:number)=>{won=false;chainSoundAt=Infinity;start(n);},resize,input,targetAt,state,draw:(now:number)=>{if(now>=chainSoundAt){chainSoundAt=Infinity;host.sound.play('chain');}draw(now);}};
 }
