@@ -1,0 +1,188 @@
+{
+  "task": "P1-03",
+  "checks": [
+    {
+      "item": "eligible/claimed与原A03",
+      "status": "做到",
+      "evidence": "首次真实失败才eligible，展示失败不claimed；保护关10错不开资格。真实第4关100分/已卷一条在失败时保留。",
+      "reference": "tests/continue-ledger.test.ts:18；tests/mistakes.test.ts:71,75；first-free-offer.png"
+    },
+    {
+      "item": "未领退出/重开资格保留",
+      "status": "做到",
+      "evidence": "首次challenge-4未领重开到5，退出重载到6，仍eligible=true/claimed=false且有免费续玩；本轮不恢复原盘面。",
+      "reference": "tests/mistakes.test.ts:72；unclaimed-restart-offer.png；unclaimed-reload-offer.png"
+    },
+    {
+      "item": "D01旧档幂等恢复一次",
+      "status": "做到",
+      "evidence": "旧freeContinueUsed=true不能证明claimed；迁移ID仅应用一次，已claimed及兑付凭证阻止重新发资格；历史分与进度保留。",
+      "reference": "tests/continue-ledger.test.ts:43–46；src/core/progress.ts"
+    },
+    {
+      "item": "三来源共享唯一名额",
+      "status": "做到",
+      "evidence": "tutorial/emergency/video都使用challengeId:continue_index_1；请求待确认时锁来源，兑付后所有来源均不可再占用。",
+      "reference": "tests/continue-ledger.test.ts:19–20"
+    },
+    {
+      "item": "同请求100次只兑现一次",
+      "status": "做到",
+      "evidence": "三来源各100次完成回调，恢复动作仅一次；已应用回执拒写也不在当前进程重复发放。",
+      "reference": "tests/continue-ledger.test.ts:19,26"
+    },
+    {
+      "item": "FailureResolution、请求与待处理权益持久化",
+      "status": "做到",
+      "evidence": "独立版本continueData内保存失败分支、请求身份/来源/阶段、兑付凭证、应用回执和应急日额；未知结果不完成。",
+      "reference": "tests/continue-ledger.test.ts:21,24,45；browser-result.json requests"
+    },
+    {
+      "item": "旧挑战迟到回调不影响新挑战",
+      "status": "做到",
+      "evidence": "旧请求重复100次只登记原来源confirmed待处理；新挑战仍3次机会、0错、0分，未占新slot。",
+      "reference": "tests/continue-ledger.test.ts:28–29；tests/mistakes.test.ts:73"
+    },
+    {
+      "item": "拒写不提前消耗资格/名额",
+      "status": "做到",
+      "evidence": "请求、完成信号或grant写失败保留同请求；真实Storage拒写时仍失败、eligible=true/claimed=false，恢复写入复用request-1成功。",
+      "reference": "tests/continue-ledger.test.ts:22–27；write-failed-retry.png；claimed-continued.png"
+    },
+    {
+      "item": "确认视频后的补原权益",
+      "status": "做到",
+      "evidence": "同一个已确认请求重试，无新视频/应急；额度已用仍补原视频来源，SDK模拟调用一次。",
+      "reference": "tests/continue-ledger.test.ts:24–25,39；tests/mistakes.test.ts:74"
+    },
+    {
+      "item": "D08取消与重试视频分支",
+      "status": "做到",
+      "evidence": "主动取消标记跨合同重载保持，重试生成新视频请求并重新检查频控；频控或技术不可用不将该失败转为应急，不自动播放。",
+      "reference": "tests/continue-ledger.test.ts:33–35"
+    },
+    {
+      "item": "D08应急原因及成功日扣额",
+      "status": "做到",
+      "evidence": "仅明确no-fill/technical/frequency原因允许应急；按成功兑付的注入serverDay每日一笔，跨午夜/拒写重试不扣旧日。正式账号日额未实现。",
+      "reference": "tests/continue-ledger.test.ts:36–40；src/platform/day.ts"
+    },
+    {
+      "item": "真实广告仍unavailable，无假入口",
+      "status": "做到",
+      "evidence": "Web/微信广告桩均返回带原请求身份的unavailable；三种来源为本地合同测试，未接真实广告SDK，不报告真实观看或收入。",
+      "reference": "tests/continue-ledger.test.ts:47；claimed-new-failure.png"
+    },
+    {
+      "item": "领取后失败只剩重开/返回",
+      "status": "做到",
+      "evidence": "challenge-6续玩恢复2次，随后两错再失败只显示restart/levels；claimed后重载到challenge-7仍不重发教学资格。",
+      "reference": "claimed-second-failure.png；claimed-new-failure.png；browser-result.json"
+    },
+    {
+      "item": "全部命令与包体",
+      "status": "做到",
+      "evidence": "指定7条命令、专项浏览器、Web构建共9条退出码0；255项单测、118项关卡检查。主包40,487<262,144字节，clay356,032字节。",
+      "reference": "validation/result.json；validation/*.log"
+    },
+    {
+      "item": "截图与视频限制",
+      "status": "做到",
+      "evidence": "7组专项、41次真实触摸，390/320宽及1280×900桌面检查；全部截图在本目录，本轮不录视频（0字节）。",
+      "reference": "browser-result.json；desktop-free-offer.png；mobile-320-claimed-failure.png"
+    },
+    {
+      "item": "HANDOFF/范围/Git约束",
+      "status": "做到",
+      "evidence": "记录提前耗用、原来源补发、回调绑定、拒写边界与日界；12个保护文件哈希不变。未git add/commit/push或上传。",
+      "reference": "../../../HANDOFF.md:3；scope-check.json"
+    },
+    {
+      "item": "P1-04快照/保存退出",
+      "status": "未做（按范围）",
+      "evidence": "仅存续玩合同和待兑现记录；无剩余纸带/分数等挑战快照，刷新后仍新开挑战，原盘面恢复留P1-04。",
+      "reference": "src/core/continue-ledger.ts；browser-result.json"
+    },
+    {
+      "item": "P3账号事务/跨设备/微信真机",
+      "status": "未做（按范围）",
+      "evidence": "本轮为单客户端本地合同，设备时钟模拟服务器日；无账号或跨设备可消费权益。微信只有4组API桩，未验证真实广告或真机P95。",
+      "reference": "wechat-input-checks.json；decisions-v1.1.md D07"
+    }
+  ],
+  "validation": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T19:11:48.998Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T19:11:52.694Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T19:11:54.136Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T19:11:55.252Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/levels.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-04T19:11:58.727Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/build.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T19:12:00.427Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T19:12:00.597Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/wechat.log"
+    },
+    {
+      "command": "node scripts/verify-p1-03.mjs",
+      "startedAt": "2026-11-04T19:12:12.034Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/browser-p1-03.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T19:12:42.308Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-03/validation/browser-regression.log"
+    }
+  ],
+  "unitTests": {
+    "before": 217,
+    "after": 255,
+    "added": 38,
+    "newCore": 33,
+    "newProduct": 5,
+    "removed": 0
+  },
+  "mainBytes": 40487,
+  "subpackageBytes": 356032,
+  "browserCases": 7,
+  "trustedTouches": 41,
+  "videoBytes": 0,
+  "gitWrites": false,
+  "codeUploaded": false,
+  "limits": [
+    "持久存储持续拒写时，未写成的新信号只能保留当前内存，不能保证跨重启保存。",
+    "原盘面快照与保存退出留P1-04；正式账号日额与跨设备事务留P3。"
+  ]
+}

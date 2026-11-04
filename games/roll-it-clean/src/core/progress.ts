@@ -1,5 +1,6 @@
 import { parseRecords, type Records } from './records';
-export interface Progress {version:3;bests:Records;currentLevel:number;unlockedLevel:number;tutorialDone:boolean;soundEnabled:boolean;freeContinueUsed:boolean;failureStreaks:Record<number,number>;mistakeRuleSeen:boolean;}
+import { parseContinueData,type ContinueData } from './continue-ledger';
+export interface Progress {version:3;bests:Records;currentLevel:number;unlockedLevel:number;tutorialDone:boolean;soundEnabled:boolean;freeContinueUsed:boolean;failureStreaks:Record<number,number>;mistakeRuleSeen:boolean;continueData:ContinueData;}
 const boundedLevel=(value:unknown,count:number)=>typeof value==='number'&&Number.isInteger(value)&&value>=1&&value<=count?value:1;
 export function parseProgress(value:unknown,legacy:unknown,legacySound:unknown,count:number):Progress {
  const row=typeof value==='object'&&value!==null&&!Array.isArray(value)?value as Record<string,unknown>:{};
@@ -13,5 +14,5 @@ export function parseProgress(value:unknown,legacy:unknown,legacySound:unknown,c
  }
  // 旧版最后一关已完成时，新内容发布后继续到11；基线十关仍留在10。
  const currentLevel=row.version===2&&row.currentLevel===10&&bests[10]!==undefined&&count>10?11:current?Math.min(boundedLevel(row.currentLevel,count),unlockedLevel):unlockedLevel;
- return {version:3,bests,currentLevel,unlockedLevel,tutorialDone:current?row.tutorialDone===true:completed.length>0,soundEnabled:current?row.soundEnabled!==false:legacySound!=='off',freeContinueUsed:row.version===3&&row.freeContinueUsed===true,failureStreaks,mistakeRuleSeen:row.version===3&&row.mistakeRuleSeen===true};
+ return {version:3,bests,currentLevel,unlockedLevel,tutorialDone:current?row.tutorialDone===true:completed.length>0,soundEnabled:current?row.soundEnabled!==false:legacySound!=='off',freeContinueUsed:row.version===3&&row.freeContinueUsed===true,failureStreaks,mistakeRuleSeen:row.version===3&&row.mistakeRuleSeen===true,continueData:parseContinueData(row.continueData,row.version===3&&row.freeContinueUsed===true)};
 }

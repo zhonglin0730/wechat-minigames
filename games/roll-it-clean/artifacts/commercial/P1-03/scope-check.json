@@ -1,0 +1,65 @@
+{
+  "allUnchanged": true,
+  "files": [
+    {
+      "path": "src/core/game.ts",
+      "sha256": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/geometry.ts",
+      "sha256": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/levels.ts",
+      "sha256": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/difficulty-levels.ts",
+      "sha256": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/baseline-levels.ts",
+      "sha256": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/score.ts",
+      "sha256": "f50135f14adc832abea9772eadaa0c319f06364a24e0c743c60f043e642d0a7f",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/mistakes.ts",
+      "sha256": "2ab646409b409b50a78ef0afcfb62a7a656fd6515dc45c82a2914c8ab25e5d23",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/gestures.ts",
+      "sha256": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/hit.ts",
+      "sha256": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/game.ts",
+      "sha256": "36061007bfda8554cf8af3bf42cd2c7e740661931d3c747943bf8ff449935575",
+      "unchanged": true
+    },
+    {
+      "path": "tests/__snapshots__/metrics.test.ts.snap",
+      "sha256": "1ee14f6a8fc590b2da95b5b22f3c83c139e7f8aaf56210f39130aeda5007a75d",
+      "unchanged": true
+    },
+    {
+      "path": "tests/__snapshots__/difficulty.test.ts.snap",
+      "sha256": "adf798bf40e1a5db49eb7284812c59cf2a5a90ab98d69c5e99e2a93d0aa11735",
+      "unchanged": true
+    }
+  ]
+}

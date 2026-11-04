@@ -1,0 +1,651 @@
+{
+  "chrome": "/usr/bin/google-chrome",
+  "mobile": [
+    "390×844",
+    "320×844"
+  ],
+  "desktop": "1280×900",
+  "method": "真实touchscreen.tap；状态钩子只读，仅Storage边界注入拒写",
+  "cases": [
+    {
+      "name": "首次失败仅eligible（A03）",
+      "state": {
+        "challengeId": "challenge-4",
+        "level": 4,
+        "screen": "failure",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "hinge"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 0,
+          "errors": 3,
+          "continueUsed": false,
+          "failed": true,
+          "completed": false,
+          "canContinue": true,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": true,
+          "continueSource": "tutorial",
+          "resolution": {
+            "branch": "tutorial",
+            "cancelledVideo": false
+          }
+        },
+        "tutorial": {
+          "eligible": true,
+          "claimed": false
+        },
+        "requests": {},
+        "emergencyDays": {},
+        "storageSaved": true,
+        "controls": [
+          "free-continue",
+          "restart",
+          "levels"
+        ]
+      }
+    },
+    {
+      "name": "未领取直接重开，资格仍在",
+      "state": {
+        "challengeId": "challenge-5",
+        "level": 4,
+        "screen": "failure",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 0,
+          "errors": 3,
+          "continueUsed": false,
+          "failed": true,
+          "completed": false,
+          "canContinue": true,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": true,
+          "continueSource": "tutorial",
+          "resolution": {
+            "branch": "tutorial",
+            "cancelledVideo": false
+          }
+        },
+        "tutorial": {
+          "eligible": true,
+          "claimed": false
+        },
+        "requests": {},
+        "emergencyDays": {},
+        "storageSaved": true,
+        "controls": [
+          "free-continue",
+          "restart",
+          "levels"
+        ]
+      }
+    },
+    {
+      "name": "领取前退出重载，资格仍在（未做快照恢复）",
+      "state": {
+        "challengeId": "challenge-6",
+        "level": 4,
+        "screen": "failure",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "hinge"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 0,
+          "errors": 3,
+          "continueUsed": false,
+          "failed": true,
+          "completed": false,
+          "canContinue": true,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": true,
+          "continueSource": "tutorial",
+          "resolution": {
+            "branch": "tutorial",
+            "cancelledVideo": false
+          }
+        },
+        "tutorial": {
+          "eligible": true,
+          "claimed": false
+        },
+        "requests": {},
+        "emergencyDays": {},
+        "storageSaved": true,
+        "controls": [
+          "free-continue",
+          "restart",
+          "levels"
+        ]
+      }
+    },
+    {
+      "name": "保存拒写保留请求，不消费、不续玩",
+      "state": {
+        "challengeId": "challenge-6",
+        "level": 4,
+        "screen": "failure",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "hinge"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 0,
+          "errors": 3,
+          "continueUsed": false,
+          "failed": true,
+          "completed": false,
+          "canContinue": true,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": true,
+          "continueSource": "tutorial",
+          "resolution": {
+            "branch": "tutorial",
+            "cancelledVideo": false,
+            "pendingRequestId": "request-1"
+          }
+        },
+        "tutorial": {
+          "eligible": true,
+          "claimed": false
+        },
+        "requests": {
+          "request-1": {
+            "requestId": "request-1",
+            "challengeId": "challenge-6",
+            "key": "challenge-6:continue_index_1",
+            "source": "tutorial",
+            "phase": "requested",
+            "applied": false
+          }
+        },
+        "emergencyDays": {},
+        "storageSaved": false,
+        "controls": [
+          "free-continue",
+          "restart",
+          "levels"
+        ]
+      }
+    },
+    {
+      "name": "写入恢复后同请求成功续玩",
+      "state": {
+        "challengeId": "challenge-6",
+        "level": 4,
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "hinge"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 3,
+          "continueUsed": true,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": false,
+          "resolution": {
+            "branch": "tutorial",
+            "cancelledVideo": false,
+            "pendingRequestId": "request-1",
+            "redemptionRequestId": "request-1"
+          }
+        },
+        "tutorial": {
+          "eligible": false,
+          "claimed": true
+        },
+        "requests": {
+          "request-1": {
+            "requestId": "request-1",
+            "challengeId": "challenge-6",
+            "key": "challenge-6:continue_index_1",
+            "source": "tutorial",
+            "phase": "granted",
+            "applied": true,
+            "grantedDay": "2026-11-05"
+          }
+        },
+        "emergencyDays": {},
+        "storageSaved": true,
+        "controls": [
+          "pause"
+        ]
+      }
+    },
+    {
+      "name": "领取后再失败，只剩重开和返回",
+      "state": {
+        "challengeId": "challenge-6",
+        "level": 4,
+        "screen": "failure",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "hinge"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 0,
+          "errors": 5,
+          "continueUsed": true,
+          "failed": true,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": false,
+          "resolution": {
+            "branch": "tutorial",
+            "cancelledVideo": false,
+            "pendingRequestId": "request-1",
+            "redemptionRequestId": "request-1"
+          }
+        },
+        "tutorial": {
+          "eligible": false,
+          "claimed": true
+        },
+        "requests": {
+          "request-1": {
+            "requestId": "request-1",
+            "challengeId": "challenge-6",
+            "key": "challenge-6:continue_index_1",
+            "source": "tutorial",
+            "phase": "granted",
+            "applied": true,
+            "grantedDay": "2026-11-05"
+          }
+        },
+        "emergencyDays": {},
+        "storageSaved": true,
+        "controls": [
+          "restart",
+          "levels"
+        ]
+      }
+    },
+    {
+      "name": "领取后重载不重复恢复资格，无视频入口",
+      "state": {
+        "challengeId": "challenge-7",
+        "level": 4,
+        "screen": "failure",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 0,
+          "errors": 3,
+          "continueUsed": false,
+          "failed": true,
+          "completed": false,
+          "canContinue": true,
+          "stars": null
+        },
+        "failure": {
+          "reason": "soft-failure",
+          "freeContinueAvailable": false,
+          "resolution": {
+            "branch": "video",
+            "cancelledVideo": false
+          }
+        },
+        "tutorial": {
+          "eligible": false,
+          "claimed": true
+        },
+        "requests": {
+          "request-1": {
+            "requestId": "request-1",
+            "challengeId": "challenge-6",
+            "key": "challenge-6:continue_index_1",
+            "source": "tutorial",
+            "phase": "granted",
+            "applied": true,
+            "grantedDay": "2026-11-05"
+          }
+        },
+        "emergencyDays": {},
+        "storageSaved": true,
+        "controls": [
+          "restart",
+          "levels"
+        ]
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 267.4505615234375,
+      "y": 366.2095642089844
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 198.18179321289062,
+      "y": 366.2095642089844
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 108.13236236572266,
+      "y": 567.0890502929688
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "next",
+      "x": 194.99000549316406,
+      "y": 646.25
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 190.1326446533203,
+      "y": 471.3909606933594
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 230.19142150878906,
+      "y": 337.8616943359375
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 190.1326446533203,
+      "y": 337.8616943359375
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 316.9854431152344,
+      "y": 571.5379028320312
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "next",
+      "x": 194.99000549316406,
+      "y": 646.25
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 185.25537109375,
+      "y": 323.3385009765625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 329.77569580078125,
+      "y": 600.3358154296875
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 209.34210205078125,
+      "y": 377.53363037109375
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 161.1686553955078,
+      "y": 305.2734680175781
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 257.5155334472656,
+      "y": 455.8154602050781
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 106.9735336303711,
+      "y": 576.2490844726562
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "next",
+      "x": 194.99000549316406,
+      "y": 646.25
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "understood",
+      "x": 195,
+      "y": 504.32000732421875
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 249.79200744628906,
+      "y": 409.1659851074219
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "levels",
+      "x": 194.99000549316406,
+      "y": 614.8200073242188
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "back",
+      "x": 54.15999984741211,
+      "y": 38.31999969482422
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "restart",
+      "x": 194.99000549316406,
+      "y": 547.6500244140625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 249.79200744628906,
+      "y": 409.1659851074219
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "free-continue",
+      "x": 194.99000549316406,
+      "y": 473.9800109863281
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "free-continue",
+      "x": 194.99000549316406,
+      "y": 473.9800109863281
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    }
+  ],
+  "pageErrors": [],
+  "video": "按要求不录制",
+  "wechatRealDevice": false
+}

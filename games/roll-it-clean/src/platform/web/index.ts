@@ -1,3 +1,4 @@
+import { localServerDay } from '../day';
 import { levels as defaultLevels } from '../../core/levels';
 import { baselineLevels } from '../../core/baseline-levels';
 import { copy } from '../../copy';
@@ -13,7 +14,7 @@ const levels=new URLSearchParams(location.search).get('levels')==='baseline'?bas
 const suffix=levels===baselineLevels?':baseline':'';
 const storage=createRecordStorage('roll-it-clean:save:v3'+suffix),legacy=createRecordStorage('roll-it-clean:records:v1'+suffix);
 const progress=loadProgress(storage,legacy,()=>localStorage.getItem('sound'),levels.length,createRecordStorage('roll-it-clean:save:v2'+suffix));
-const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),sound:new PaperAudio()},levels);
+const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio()},levels);
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  if(signature!==controls){signature=controls;overlay.replaceChildren(...s.controls.map(c=>{

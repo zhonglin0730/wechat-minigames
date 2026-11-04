@@ -42,7 +42,7 @@ function setup(width=390){
  let now=0;const noop=()=>{},play=vi.fn(),ctx={createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const key of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText','drawImage'] as const)(ctx[key] as unknown)=noop;
  const progress=parseProgress({version:3,currentLevel:4,unlockedLevel:4,tutorialDone:true,mistakeRuleSeen:true},{},'off',4);
- const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress,save:()=>true,now:()=>now,sound:{enabled:false,unlock:noop,play}},[1,2,3,4].map(id=>({id,ribbons})));
+ const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress,save:()=>true,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:false,unlock:noop,play}},[1,2,3,4].map(id=>({id,ribbons})));
  app.resize(width,844);app.activate('start');
  const point=(x:number,y:number)=>boardPoint(x,y,app.state().layout);
  const tap=(x:number,y:number)=>{const p=point(x,y);app.pointerDown(1,p.x,p.y);app.pointerUp(1,p.x,p.y);};

@@ -12,7 +12,7 @@ function setup(progress=initial()){
  let now=0;const save=vi.fn(()=>true),play=vi.fn();
  const noop=()=>{},ctx={fillStyle:'',strokeStyle:'',font:'',textAlign:'',shadowColor:'',shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,globalAlpha:1,lineWidth:1,createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const k of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText','drawImage'] as const)(ctx[k] as unknown)=noop;
- const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress,save,now:()=>now,sound:{enabled:true,unlock:noop,play}},levels.slice(0,10));
+ const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress,save,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:true,unlock:noop,play}},levels.slice(0,10));
  const tick=(dt=16)=>{now+=dt;app.draw(now);};
  function tapNext(){const s=app.state(),r=s.ribbons.find(r=>r.id===s.available[0])!;
   for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),p.x,p.y)?.id===r.id){const q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);return;}}
@@ -22,7 +22,7 @@ function setup(progress=initial()){
  return {app,tick,clear,tapNext,save,play};
 }
 describe('产品存档迁移',()=>{
- it('旧纪录、总分和声音保留，进度推导为下一关',()=>{expect(parseProgress(undefined,{1:600,2:1000},'off',10)).toEqual({version:3,freeContinueUsed:false,failureStreaks:{},mistakeRuleSeen:false,bests:{1:600,2:1000},currentLevel:3,unlockedLevel:3,tutorialDone:true,soundEnabled:false});});
+ it('旧纪录、总分和声音保留，进度推导为下一关',()=>{expect(parseProgress(undefined,{1:600,2:1000},'off',10)).toEqual({version:3,freeContinueUsed:false,failureStreaks:{},mistakeRuleSeen:false,bests:{1:600,2:1000},currentLevel:3,unlockedLevel:3,tutorialDone:true,soundEnabled:false,continueData:initial().continueData});});
  it('新用户从第一关开始；损坏字段独立恢复、当前关不得越过解锁',()=>{expect(initial()).toMatchObject({currentLevel:1,unlockedLevel:1,tutorialDone:false});expect(parseProgress({version:2,bests:{1:600,bad:5},currentLevel:10,unlockedLevel:0,tutorialDone:true,soundEnabled:false},{},'on',10)).toMatchObject({bests:{1:600},currentLevel:2,unlockedLevel:2,tutorialDone:true,soundEnabled:false});});
  it('新版存档往返，十关后继续入口仍在第十关',()=>{const p={...initial(),bests:{10:9100},currentLevel:10,unlockedLevel:10,tutorialDone:true};expect(parseProgress(p,{},'off',10)).toEqual(p);});
  it('存储异常隔离并如实返回保存失败',()=>{const s={read(){throw Error('读失败');},write(){throw Error('写失败');}};expect(loadProgress(s,s,()=>{throw Error();},10)).toEqual(initial());expect(saveProgress(s,initial())).toBe(false);});

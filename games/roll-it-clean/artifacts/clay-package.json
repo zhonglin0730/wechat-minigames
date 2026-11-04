@@ -1,5 +1,5 @@
 {
-  "mainBytes": 33227,
+  "mainBytes": 40487,
   "budget": 262144,
   "subpackages": [
     {
@@ -7,5 +7,5 @@
       "bytes": 356032
     }
   ],
-  "totalBytes": 389259
+  "totalBytes": 396519
 }
