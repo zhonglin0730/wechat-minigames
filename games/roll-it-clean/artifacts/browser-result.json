@@ -43,7 +43,7 @@
     "firstFailureLevel": 12,
     "firstFreeContinueCleared": true,
     "repeatedFailureRestart": true,
-    "twoFailureAssistCleared": true,
+    "twoFailuresKeepThreeChances": true,
     "blockedMergeChecked": true,
     "perfectTotal": 385100
   },

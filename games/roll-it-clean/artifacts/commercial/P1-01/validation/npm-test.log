@@ -1,0 +1,26 @@
+$ npm test
+
+> roll-it-clean@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/score-effects.test.ts (9 tests) 13ms
+ ✓ tests/records.test.ts (8 tests) 51ms
+ ✓ tests/core.test.ts (32 tests) 112ms
+ ✓ tests/product.test.ts (10 tests) 78ms
+ ✓ tests/geometry.test.ts (29 tests) 10ms
+ ✓ tests/mistakes.test.ts (40 tests) 267ms
+ ✓ tests/hit.test.ts (7 tests) 3ms
+ ✓ tests/clay-assets.test.ts (5 tests) 6ms
+ ✓ tests/metrics.test.ts (25 tests) 61ms
+ ✓ tests/difficulty.test.ts (32 tests) 461ms
+
+ Test Files  10 passed (10)
+      Tests  197 passed (197)
+   Start at  00:54:59
+   Duration  3.07s (transform 495ms, setup 0ms, collect 3.74s, tests 1.06s, environment 1ms, prepare 549ms)
+
+
+退出码：0

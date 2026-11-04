@@ -1,0 +1,60 @@
+{
+  "allUnchanged": true,
+  "files": [
+    {
+      "path": "src/core/game.ts",
+      "sha256": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/geometry.ts",
+      "sha256": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/levels.ts",
+      "sha256": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/difficulty-levels.ts",
+      "sha256": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/baseline-levels.ts",
+      "sha256": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/score.ts",
+      "sha256": "f50135f14adc832abea9772eadaa0c319f06364a24e0c743c60f043e642d0a7f",
+      "unchanged": true
+    },
+    {
+      "path": "src/core/progress.ts",
+      "sha256": "4ccfaae1bc6c53e8c6c30bbc747200469ba18b9d8117d2edc9f969c3f821354a",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/hit.ts",
+      "sha256": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "unchanged": true
+    },
+    {
+      "path": "src/platform/web/index.ts",
+      "sha256": "1b6186d269953abfda9fb097bab867eb2ce7fd8edfce065aa6f500ffec8d886f",
+      "unchanged": true
+    },
+    {
+      "path": "src/platform/wechat/index.ts",
+      "sha256": "16cf42d1209adf0acf21c4126cf3c229322142371ec5560f1c57808de7aa2f3d",
+      "unchanged": true
+    },
+    {
+      "path": "tests/__snapshots__/metrics.test.ts.snap",
+      "sha256": "1ee14f6a8fc590b2da95b5b22f3c83c139e7f8aaf56210f39130aeda5007a75d",
+      "unchanged": true
+    }
+  ]
+}

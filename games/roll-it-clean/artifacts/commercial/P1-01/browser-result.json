@@ -1,0 +1,500 @@
+{
+  "chrome": "/usr/bin/google-chrome",
+  "mobile": "390×844",
+  "desktop": "1280×900",
+  "method": "Playwright touchscreen.tap，顺序清空1–3关解锁第4关；只读window.__game",
+  "start": {
+    "level": 4,
+    "screen": "playing",
+    "score": 0,
+    "combo": 0,
+    "maxCombo": 0,
+    "removed": [],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 3,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "controls": [
+      "pause"
+    ],
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100
+    }
+  },
+  "attempts": [
+    {
+      "level": 4,
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "maxCombo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "mistakes": {
+        "limit": 3,
+        "remaining": 2,
+        "errors": 1,
+        "continueUsed": false,
+        "failed": false,
+        "completed": false,
+        "canContinue": false,
+        "stars": null
+      },
+      "controls": [
+        "pause"
+      ],
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100
+      }
+    },
+    {
+      "level": 4,
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "maxCombo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "mistakes": {
+        "limit": 3,
+        "remaining": 1,
+        "errors": 2,
+        "continueUsed": false,
+        "failed": false,
+        "completed": false,
+        "canContinue": false,
+        "stars": null
+      },
+      "controls": [
+        "pause"
+      ],
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100
+      }
+    },
+    {
+      "level": 4,
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "maxCombo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "mistakes": {
+        "limit": 3,
+        "remaining": 0,
+        "errors": 3,
+        "continueUsed": false,
+        "failed": true,
+        "completed": false,
+        "canContinue": true,
+        "stars": null
+      },
+      "controls": [
+        "free-continue",
+        "restart",
+        "levels"
+      ],
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100
+      }
+    },
+    {
+      "level": 4,
+      "screen": "playing",
+      "score": 100,
+      "combo": 0,
+      "maxCombo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "mistakes": {
+        "limit": 3,
+        "remaining": 1,
+        "errors": 4,
+        "continueUsed": true,
+        "failed": false,
+        "completed": false,
+        "canContinue": false,
+        "stars": null
+      },
+      "controls": [
+        "pause"
+      ],
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100
+      },
+      "continueHint": "beam"
+    },
+    {
+      "level": 4,
+      "screen": "failure",
+      "score": 100,
+      "combo": 0,
+      "maxCombo": 1,
+      "removed": [
+        "hinge"
+      ],
+      "mistakes": {
+        "limit": 3,
+        "remaining": 0,
+        "errors": 5,
+        "continueUsed": true,
+        "failed": true,
+        "completed": false,
+        "canContinue": false,
+        "stars": null
+      },
+      "controls": [
+        "restart",
+        "levels"
+      ],
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100
+      },
+      "continueHint": "beam"
+    }
+  ],
+  "firstFailure": {
+    "level": 4,
+    "screen": "failure",
+    "score": 100,
+    "combo": 0,
+    "maxCombo": 1,
+    "removed": [
+      "hinge"
+    ],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 0,
+      "errors": 3,
+      "continueUsed": false,
+      "failed": true,
+      "completed": false,
+      "canContinue": true,
+      "stars": null
+    },
+    "controls": [
+      "free-continue",
+      "restart",
+      "levels"
+    ],
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100
+    }
+  },
+  "continued": {
+    "level": 4,
+    "screen": "playing",
+    "score": 100,
+    "combo": 0,
+    "maxCombo": 1,
+    "removed": [
+      "hinge"
+    ],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 2,
+      "errors": 3,
+      "continueUsed": true,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "controls": [
+      "pause"
+    ],
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100
+    },
+    "continueHint": "beam"
+  },
+  "finalFailure": {
+    "level": 4,
+    "screen": "failure",
+    "score": 100,
+    "combo": 0,
+    "maxCombo": 1,
+    "removed": [
+      "hinge"
+    ],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 0,
+      "errors": 5,
+      "continueUsed": true,
+      "failed": true,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "controls": [
+      "restart",
+      "levels"
+    ],
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100
+    },
+    "continueHint": "beam"
+  },
+  "restarted": {
+    "level": 4,
+    "screen": "playing",
+    "score": 0,
+    "combo": 0,
+    "maxCombo": 0,
+    "removed": [],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 3,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "controls": [
+      "pause"
+    ],
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100
+    }
+  },
+  "completed": {
+    "level": 4,
+    "screen": "win",
+    "score": 2800,
+    "combo": 7,
+    "maxCombo": 7,
+    "removed": [
+      "hinge",
+      "beam",
+      "gate",
+      "right",
+      "foot",
+      "left",
+      "side"
+    ],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 3,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": true,
+      "canContinue": false,
+      "stars": 3
+    },
+    "controls": [
+      "next",
+      "levels",
+      "replay"
+    ],
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100,
+      "4": 2800
+    }
+  },
+  "inputs": [
+    {
+      "target": "start",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "next",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "next",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "next",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "understood",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "free-continue",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "restart",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    },
+    {
+      "target": "game",
+      "type": "touch",
+      "trusted": true
+    }
+  ],
+  "pageErrors": [],
+  "wechatRealDevice": "未做"
+}

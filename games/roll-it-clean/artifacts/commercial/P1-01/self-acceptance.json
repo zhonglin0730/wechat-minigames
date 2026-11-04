@@ -1,0 +1,152 @@
+{
+  "task": "P1-01",
+  "checks": [
+    {
+      "item": "教学保护并累计失误",
+      "status": "做到",
+      "evidence": "第1/2/3关各误卷10次：errors=10，remaining=null，不失败；完成1星。",
+      "reference": "tests/mistakes.test.ts:54"
+    },
+    {
+      "item": "第4关起3次机会、第三错失败",
+      "status": "做到",
+      "evidence": "覆盖4/11/20关，3→2→1→0；失败后不负数、不继续计错。",
+      "reference": "tests/mistakes.test.ts:32,55；browser-result.json attempts"
+    },
+    {
+      "item": "每挑战只续玩一次，恢复为2",
+      "status": "做到",
+      "evidence": "核心及产品三态回调共用一次性限制；第4关续玩后2→1→0，所有恢复入口均不能再续。",
+      "reference": "tests/mistakes.test.ts:49,56；failure-final.png"
+    },
+    {
+      "item": "累计失误、现场和分数保留，不补连击",
+      "status": "做到",
+      "evidence": "浏览器续玩前后本关分100、removed=[hinge]、combo=0；errors=3，二次失败errors=5。",
+      "reference": "browser-result.json firstFailure/continued/finalFailure；continued.png"
+    },
+    {
+      "item": "所有星级分支及失败无星",
+      "status": "做到",
+      "evidence": "教学0/1/2/3/10错；正式0/1/2错；用过续玩；完成前/失败均null。手机与桌面零错结算3星。",
+      "reference": "tests/mistakes.test.ts:57-59；result-three-stars.png；desktop-result.png"
+    },
+    {
+      "item": "D03的400ms与独立目标/新局面",
+      "status": "做到",
+      "evidence": "399ms合并，400ms计错；合并不延长窗口、不重放受阻反馈；其他目标及新局面独立；合法条立即响应。",
+      "reference": "tests/mistakes.test.ts:33-34,38,60"
+    },
+    {
+      "item": "去掉两败后的无限辅助",
+      "status": "做到",
+      "evidence": "连续两次失败和旧failureStreaks=2均不会开启无限；重开3次机会，errors=0，continueUsed=false。",
+      "reference": "tests/mistakes.test.ts:44-46,66；restart.png"
+    },
+    {
+      "item": "旧存档可读且保留纪录",
+      "status": "做到",
+      "evidence": "v1/v2/v3迁移、旧免费标记与连败字段兼容；解析源文件保持原哈希，旧字段仍原样保存。",
+      "reference": "tests/product.test.ts:25-29；tests/mistakes.test.ts:63-67；scope-check.json"
+    },
+    {
+      "item": "六条指定命令和包体",
+      "status": "做到",
+      "evidence": "npm test 197项、关卡检查118项；tsc/check/微信构建/微信桩通过。主包31,481 < 262,144字节；clay分包356,032字节。",
+      "reference": "validation/result.json；validation/*.log；../../../artifacts/clay-package.json"
+    },
+    {
+      "item": "手机真实点击指定失败流程并截图",
+      "status": "做到",
+      "evidence": "390×844，顺序触摸清空1–3关解锁4；3错失败→免费继续→2错失败且没有续玩按钮。共26次纸带真实touch事件，页面异常0。",
+      "reference": "browser-result.json；failure-first.png；continued.png；failure-final.png"
+    },
+    {
+      "item": "仅P1-01规则及必要适配",
+      "status": "做到",
+      "evidence": "几何/ID/计分/存档解析/命中及平台输入共11个保护文件哈希不变；未实现P1-02手势、P1-03账号日额/资格核销或P1-04快照。",
+      "reference": "scope-check.json；HANDOFF.md 当前节"
+    },
+    {
+      "item": "额外全流程浏览器回归",
+      "status": "做到",
+      "evidence": "新版20关、基线10关、桌面、存档与资源回退通过；初次等待结算超时日志保留。",
+      "reference": "validation/browser-regression.log；validation/browser-regression-initial-timeout.log"
+    },
+    {
+      "item": "微信真机",
+      "status": "没做到（本轮未要求）",
+      "evidence": "仅静态产物与4组微信API桩通过；真机触摸、性能、音效未验证。",
+      "reference": "validation/wechat.log；../../../artifacts/wechat-result.json"
+    },
+    {
+      "item": "手势链既有误触问题",
+      "status": "没做到（归P1-02）",
+      "evidence": "已实测发现pointerdown弹出失败面板后，原手势兼容click可能落到新按钮。本次受阻纸面选在未来按钮之外；不宣称已解决。",
+      "reference": "HANDOFF.md 当前节；scripts/verify-p1-01.mjs point()"
+    }
+  ],
+  "unitTests": {
+    "before": 178,
+    "after": 197,
+    "added": 19,
+    "mistakesBefore": 21,
+    "mistakesAfter": 40,
+    "removed": 0
+  },
+  "mainBytes": 31481,
+  "subpackageBytes": 356032,
+  "scope": "不改手势链、快照、关卡和分数；保留当前首败免费入口，商业续玩资格及迁移留P1-03。",
+  "gitWrites": false,
+  "codeUploaded": false,
+  "validation": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T16:54:59.204Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T16:55:02.684Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T16:55:04.041Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T16:55:05.058Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/levels.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T16:55:08.400Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T16:55:08.564Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/wechat.log"
+    },
+    {
+      "command": "node scripts/verify-p1-01.mjs",
+      "startedAt": "2026-11-04T16:57:51.299Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/browser-p1-01.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T17:11:05.307Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-01/validation/browser-regression.log"
+    }
+  ]
+}

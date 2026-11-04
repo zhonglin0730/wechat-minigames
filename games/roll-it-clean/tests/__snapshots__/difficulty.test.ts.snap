@@ -59,7 +59,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 23,
     "ribbons": 7,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.002,
       "meanBlocked": 0.193,
       "p95Blocked": 1,
       "seed": 20261104,
@@ -75,7 +75,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 25,
     "ribbons": 8,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.001,
       "meanBlocked": 0.214,
       "p95Blocked": 1,
       "seed": 20261104,
@@ -91,7 +91,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 32,
     "ribbons": 9,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.007,
       "meanBlocked": 0.314,
       "p95Blocked": 1,
       "seed": 20261104,
@@ -107,7 +107,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 16,
     "ribbons": 10,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.005,
       "meanBlocked": 0.407,
       "p95Blocked": 2,
       "seed": 20261104,
@@ -123,7 +123,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 28,
     "ribbons": 11,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.009,
       "meanBlocked": 0.513,
       "p95Blocked": 2,
       "seed": 20261104,
@@ -139,7 +139,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 38,
     "ribbons": 12,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.011,
       "meanBlocked": 0.505,
       "p95Blocked": 2,
       "seed": 20261104,
@@ -155,7 +155,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 53,
     "ribbons": 13,
     "simulation": {
-      "limitedFailureRate": 0,
+      "limitedFailureRate": 0.017,
       "meanBlocked": 0.555,
       "p95Blocked": 2,
       "seed": 20261104,
@@ -171,7 +171,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 34,
     "ribbons": 16,
     "simulation": {
-      "limitedFailureRate": 0.008,
+      "limitedFailureRate": 0.045,
       "meanBlocked": 0.734,
       "p95Blocked": 2,
       "seed": 20261104,
@@ -187,7 +187,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 43,
     "ribbons": 18,
     "simulation": {
-      "limitedFailureRate": 0.013,
+      "limitedFailureRate": 0.058,
       "meanBlocked": 0.88,
       "p95Blocked": 3,
       "seed": 20261104,
@@ -203,7 +203,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 50,
     "ribbons": 20,
     "simulation": {
-      "limitedFailureRate": 0.015,
+      "limitedFailureRate": 0.076,
       "meanBlocked": 0.96,
       "p95Blocked": 3,
       "seed": 20261104,
@@ -219,7 +219,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 57,
     "ribbons": 22,
     "simulation": {
-      "limitedFailureRate": 0.037,
+      "limitedFailureRate": 0.12,
       "meanBlocked": 1.162,
       "p95Blocked": 3,
       "seed": 20261104,
@@ -235,7 +235,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 68,
     "ribbons": 24,
     "simulation": {
-      "limitedFailureRate": 0.042,
+      "limitedFailureRate": 0.136,
       "meanBlocked": 1.252,
       "p95Blocked": 3,
       "seed": 20261104,
@@ -251,7 +251,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 81,
     "ribbons": 26,
     "simulation": {
-      "limitedFailureRate": 0.058,
+      "limitedFailureRate": 0.181,
       "meanBlocked": 1.424,
       "p95Blocked": 4,
       "seed": 20261104,
@@ -267,7 +267,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 90,
     "ribbons": 28,
     "simulation": {
-      "limitedFailureRate": 0.08,
+      "limitedFailureRate": 0.221,
       "meanBlocked": 1.603,
       "p95Blocked": 4,
       "seed": 20261104,
@@ -283,7 +283,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 99,
     "ribbons": 30,
     "simulation": {
-      "limitedFailureRate": 0.095,
+      "limitedFailureRate": 0.239,
       "meanBlocked": 1.699,
       "p95Blocked": 4,
       "seed": 20261104,
@@ -299,7 +299,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 116,
     "ribbons": 32,
     "simulation": {
-      "limitedFailureRate": 0.128,
+      "limitedFailureRate": 0.29,
       "meanBlocked": 1.87,
       "p95Blocked": 4,
       "seed": 20261104,
@@ -315,7 +315,7 @@ exports[`固定20关编号，估时与全部几何指标有审查快照 1`] = `
     "reachableStates": 131,
     "ribbons": 34,
     "simulation": {
-      "limitedFailureRate": 0.154,
+      "limitedFailureRate": 0.331,
       "meanBlocked": 2.03,
       "p95Blocked": 5,
       "seed": 20261104,

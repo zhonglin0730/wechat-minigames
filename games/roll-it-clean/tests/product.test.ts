@@ -18,7 +18,7 @@ function setup(progress=initial()){
   for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),p.x,p.y)?.id===r.id){const q=boardPoint(p.x,p.y,s.layout);app.input(q.x,q.y);return;}}
   throw Error('找不到可见目标');
  }
- function clear(){while(app.state().removed.length<app.state().ribbons.length)tapNext();tick(1100);}
+ function clear(){if(app.state().screen==='rule')app.activate('understood');while(app.state().removed.length<app.state().ribbons.length)tapNext();tick(1100);}
  return {app,tick,clear,tapNext,save,play};
 }
 describe('产品存档迁移',()=>{
