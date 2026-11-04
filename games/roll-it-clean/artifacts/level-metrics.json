@@ -1,0 +1,2118 @@
+{
+  "current": [
+    {
+      "level": 1,
+      "ribbons": 3,
+      "solvable": true,
+      "minMoves": 3,
+      "reachableStates": 6,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.667,
+      "maxChoices": 2,
+      "meanChoices": 1.4,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 1,
+      "crossingPairs": 1,
+      "entries": [
+        {
+          "id": "key",
+          "x": 220,
+          "y": 300,
+          "cell": "1,1"
+        },
+        {
+          "id": "side",
+          "x": 105,
+          "y": 445,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 185.068,
+      "typicalOrder": [
+        "key",
+        "base",
+        "side"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.667,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.496,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 3
+      },
+      "blind": {
+        "meanInvalidClicks": 1.042,
+        "p95InvalidClicks": 4,
+        "meanOperations": 4.042,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 2,
+      "ribbons": 4,
+      "solvable": true,
+      "minMoves": 4,
+      "reachableStates": 8,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.5,
+      "maxChoices": 2,
+      "meanChoices": 1.429,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 1,
+      "crossingPairs": 1,
+      "entries": [
+        {
+          "id": "arm",
+          "x": 180,
+          "y": 390,
+          "cell": "1,1"
+        },
+        {
+          "id": "side",
+          "x": 275,
+          "y": 465,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 121.037,
+      "typicalOrder": [
+        "arm",
+        "key",
+        "base",
+        "side"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.5,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.505,
+        1.258,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 4
+      },
+      "blind": {
+        "meanInvalidClicks": 3.198,
+        "p95InvalidClicks": 9,
+        "meanOperations": 7.198,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 3,
+      "ribbons": 6,
+      "solvable": true,
+      "minMoves": 6,
+      "reachableStates": 14,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.333,
+      "maxChoices": 3,
+      "meanChoices": 1.615,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 3,
+      "overlapPairs": 4,
+      "crossingPairs": 3,
+      "entries": [
+        {
+          "id": "key",
+          "x": 160,
+          "y": 260,
+          "cell": "1,1"
+        },
+        {
+          "id": "side",
+          "x": 280,
+          "y": 490,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 259.422,
+      "typicalOrder": [
+        "side",
+        "key",
+        "spine",
+        "north",
+        "south",
+        "foot"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 3,
+      "freeTailRatio": 0.5,
+      "randomCurve": [
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.513,
+        1.742,
+        1.79,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 6
+      },
+      "blind": {
+        "meanInvalidClicks": 7.798,
+        "p95InvalidClicks": 18,
+        "meanOperations": 13.798,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 4,
+      "ribbons": 7,
+      "solvable": true,
+      "minMoves": 7,
+      "reachableStates": 23,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.286,
+      "maxChoices": 3,
+      "meanChoices": 1.864,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 3,
+      "overlapPairs": 5,
+      "crossingPairs": 5,
+      "entries": [
+        {
+          "id": "hinge",
+          "x": 220,
+          "y": 290,
+          "cell": "1,1"
+        },
+        {
+          "id": "gate",
+          "x": 285,
+          "y": 445,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 168.077,
+      "typicalOrder": [
+        "hinge",
+        "gate",
+        "beam",
+        "foot",
+        "left",
+        "right",
+        "side"
+      ],
+      "typicalCurve": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 3,
+      "freeTailRatio": 0.429,
+      "randomCurve": [
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2.507,
+        2.148,
+        2.072,
+        1.994,
+        1.789,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 7
+      },
+      "blind": {
+        "meanInvalidClicks": 8.174,
+        "p95InvalidClicks": 19,
+        "meanOperations": 15.174,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 5,
+      "ribbons": 8,
+      "solvable": true,
+      "minMoves": 8,
+      "reachableStates": 25,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.25,
+      "maxChoices": 4,
+      "meanChoices": 1.917,
+      "maxUnlocked": 3,
+      "maxOcclusionDepth": 3,
+      "maxStackLayers": 2,
+      "overlapPairs": 8,
+      "crossingPairs": 8,
+      "entries": [
+        {
+          "id": "key",
+          "x": 210,
+          "y": 250,
+          "cell": "1,1"
+        },
+        {
+          "id": "side",
+          "x": 280,
+          "y": 505,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 264.433,
+      "typicalOrder": [
+        "key",
+        "side",
+        "bridge",
+        "spine",
+        "upper",
+        "middle",
+        "lower",
+        "foot"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.5,
+      "randomCurve": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2,
+        1.48,
+        1.478,
+        1.717,
+        3,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 8
+      },
+      "blind": {
+        "meanInvalidClicks": 14.081,
+        "p95InvalidClicks": 29,
+        "meanOperations": 22.081,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 6,
+      "ribbons": 9,
+      "solvable": true,
+      "minMoves": 9,
+      "reachableStates": 32,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.222,
+      "maxChoices": 3,
+      "meanChoices": 1.903,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 4,
+      "maxStackLayers": 3,
+      "overlapPairs": 8,
+      "crossingPairs": 8,
+      "entries": [
+        {
+          "id": "key",
+          "x": 245,
+          "y": 205,
+          "cell": "2,0"
+        },
+        {
+          "id": "side",
+          "x": 315,
+          "y": 535,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 337.343,
+      "typicalOrder": [
+        "key",
+        "upper",
+        "diagonal",
+        "side",
+        "low",
+        "foot",
+        "west",
+        "east",
+        "top"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 3,
+      "freeTailRatio": 0.333,
+      "randomCurve": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2,
+        2.038,
+        1.971,
+        2.174,
+        1.669,
+        1.587,
+        1.906,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 9
+      },
+      "blind": {
+        "meanInvalidClicks": 17.843,
+        "p95InvalidClicks": 37,
+        "meanOperations": 26.843,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 7,
+      "ribbons": 10,
+      "solvable": true,
+      "minMoves": 10,
+      "reachableStates": 16,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.2,
+      "maxChoices": 3,
+      "meanChoices": 1.4,
+      "maxUnlocked": 3,
+      "maxOcclusionDepth": 4,
+      "maxStackLayers": 3,
+      "overlapPairs": 10,
+      "crossingPairs": 9,
+      "entries": [
+        {
+          "id": "key",
+          "x": 195,
+          "y": 205,
+          "cell": "1,0"
+        },
+        {
+          "id": "top",
+          "x": 85,
+          "y": 120,
+          "cell": "0,0"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 139.014,
+      "typicalOrder": [
+        "key",
+        "top",
+        "cross",
+        "bridge",
+        "spine",
+        "upper",
+        "middle",
+        "lower",
+        "side",
+        "foot"
+      ],
+      "typicalCurve": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "freeTailMoves": 1,
+      "freeTailRatio": 0.1,
+      "randomCurve": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 10
+      },
+      "blind": {
+        "meanInvalidClicks": 35.247,
+        "p95InvalidClicks": 64,
+        "meanOperations": 45.247,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 8,
+      "ribbons": 11,
+      "solvable": true,
+      "minMoves": 11,
+      "reachableStates": 28,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.182,
+      "maxChoices": 3,
+      "meanChoices": 1.704,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 6,
+      "maxStackLayers": 3,
+      "overlapPairs": 9,
+      "crossingPairs": 8,
+      "entries": [
+        {
+          "id": "key",
+          "x": 265,
+          "y": 110,
+          "cell": "2,0"
+        },
+        {
+          "id": "side",
+          "x": 315,
+          "y": 555,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 447.8,
+      "typicalOrder": [
+        "key",
+        "cap",
+        "falling",
+        "middle",
+        "rising",
+        "low",
+        "side",
+        "east",
+        "foot",
+        "west",
+        "top"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.182,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.526,
+        1.267,
+        1.262,
+        2.048,
+        1.557,
+        1.281,
+        1.143,
+        1.087,
+        1.051,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 11
+      },
+      "blind": {
+        "meanInvalidClicks": 39.578,
+        "p95InvalidClicks": 73,
+        "meanOperations": 50.578,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 9,
+      "ribbons": 12,
+      "solvable": true,
+      "minMoves": 12,
+      "reachableStates": 38,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.167,
+      "maxChoices": 3,
+      "meanChoices": 1.784,
+      "maxUnlocked": 3,
+      "maxOcclusionDepth": 6,
+      "maxStackLayers": 3,
+      "overlapPairs": 11,
+      "crossingPairs": 10,
+      "entries": [
+        {
+          "id": "key",
+          "x": 245,
+          "y": 115,
+          "cell": "2,0"
+        },
+        {
+          "id": "side",
+          "x": 315,
+          "y": 565,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 455.412,
+      "typicalOrder": [
+        "key",
+        "cap",
+        "upperCross",
+        "middle",
+        "lowerCross",
+        "low",
+        "side",
+        "right",
+        "foot",
+        "left",
+        "center",
+        "top"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 3,
+      "freeTailRatio": 0.25,
+      "randomCurve": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2,
+        1.742,
+        1.492,
+        1.311,
+        1.189,
+        1.113,
+        1.124,
+        2.964,
+        2.292,
+        1.648,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 12
+      },
+      "blind": {
+        "meanInvalidClicks": 41.454,
+        "p95InvalidClicks": 77,
+        "meanOperations": 53.454,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 10,
+      "ribbons": 13,
+      "solvable": true,
+      "minMoves": 13,
+      "reachableStates": 53,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.154,
+      "maxChoices": 4,
+      "meanChoices": 2.058,
+      "maxUnlocked": 3,
+      "maxOcclusionDepth": 7,
+      "maxStackLayers": 3,
+      "overlapPairs": 17,
+      "crossingPairs": 17,
+      "entries": [
+        {
+          "id": "key",
+          "x": 180,
+          "y": 290,
+          "cell": "1,1"
+        },
+        {
+          "id": "side",
+          "x": 315,
+          "y": 580,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 319.883,
+      "typicalOrder": [
+        "key",
+        "neck",
+        "cap",
+        "upperCross",
+        "middle",
+        "lowerCross",
+        "low",
+        "side",
+        "right",
+        "left",
+        "center",
+        "foot",
+        "top"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.308,
+      "randomCurve": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2,
+        1.781,
+        1.553,
+        1.353,
+        1.209,
+        1.129,
+        1.104,
+        1.138,
+        2.999,
+        2.331,
+        1.667,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 13
+      },
+      "blind": {
+        "meanInvalidClicks": 51.136,
+        "p95InvalidClicks": 90,
+        "meanOperations": 64.136,
+        "failureRate": 0
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "level": 1,
+      "ribbons": 3,
+      "solvable": true,
+      "minMoves": 3,
+      "reachableStates": 6,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.667,
+      "maxChoices": 2,
+      "meanChoices": 1.4,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 1,
+      "crossingPairs": 1,
+      "entries": [
+        {
+          "id": "b",
+          "x": 228,
+          "y": 288,
+          "cell": "1,1"
+        },
+        {
+          "id": "c",
+          "x": 112,
+          "y": 422.5,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 177.613,
+      "typicalOrder": [
+        "b",
+        "a",
+        "c"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.667,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.496,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 3
+      },
+      "blind": {
+        "meanInvalidClicks": 1.042,
+        "p95InvalidClicks": 4,
+        "meanOperations": 4.042,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 2,
+      "ribbons": 3,
+      "solvable": true,
+      "minMoves": 3,
+      "reachableStates": 6,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.667,
+      "maxChoices": 2,
+      "meanChoices": 1.4,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 0,
+      "maxStackLayers": 1,
+      "overlapPairs": 0,
+      "crossingPairs": 0,
+      "entries": [
+        {
+          "id": "gate",
+          "x": 272,
+          "y": 313.5,
+          "cell": "2,1"
+        },
+        {
+          "id": "side",
+          "x": 90,
+          "y": 474,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 242.661,
+      "typicalOrder": [
+        "gate",
+        "a",
+        "side"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.667,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.496,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 3
+      },
+      "blind": {
+        "meanInvalidClicks": 1.042,
+        "p95InvalidClicks": 4,
+        "meanOperations": 4.042,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 3,
+      "ribbons": 6,
+      "solvable": true,
+      "minMoves": 6,
+      "reachableStates": 16,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.333,
+      "maxChoices": 3,
+      "meanChoices": 1.733,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 3,
+      "maxStackLayers": 2,
+      "overlapPairs": 4,
+      "crossingPairs": 4,
+      "entries": [
+        {
+          "id": "key",
+          "x": 84,
+          "y": 306,
+          "cell": "0,1"
+        },
+        {
+          "id": "side",
+          "x": 75.5,
+          "y": 534,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 228.158,
+      "typicalOrder": [
+        "key",
+        "long",
+        "south",
+        "north",
+        "foot",
+        "side"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 3,
+      "freeTailRatio": 0.5,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.487,
+        1.506,
+        2.075,
+        1.543,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 6
+      },
+      "blind": {
+        "meanInvalidClicks": 8.327,
+        "p95InvalidClicks": 20,
+        "meanOperations": 14.327,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 4,
+      "ribbons": 7,
+      "solvable": true,
+      "minMoves": 7,
+      "reachableStates": 12,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.286,
+      "maxChoices": 2,
+      "meanChoices": 1.364,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 3,
+      "maxStackLayers": 2,
+      "overlapPairs": 4,
+      "crossingPairs": 4,
+      "entries": [
+        {
+          "id": "key",
+          "x": 78,
+          "y": 286,
+          "cell": "0,1"
+        },
+        {
+          "id": "side",
+          "x": 267.5,
+          "y": 519,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 300.332,
+      "typicalOrder": [
+        "side",
+        "key",
+        "gate",
+        "long",
+        "left",
+        "low",
+        "right"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.286,
+      "randomCurve": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.493,
+        1,
+        1,
+        2,
+        1.524,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 7
+      },
+      "blind": {
+        "meanInvalidClicks": 14.459,
+        "p95InvalidClicks": 30,
+        "meanOperations": 21.459,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 5,
+      "ribbons": 7,
+      "solvable": true,
+      "minMoves": 7,
+      "reachableStates": 18,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.286,
+      "maxChoices": 3,
+      "meanChoices": 1.706,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 4,
+      "crossingPairs": 4,
+      "entries": [
+        {
+          "id": "key",
+          "x": 195,
+          "y": 186,
+          "cell": "1,0"
+        },
+        {
+          "id": "gate",
+          "x": 220,
+          "y": 514,
+          "cell": "1,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 328.951,
+      "typicalOrder": [
+        "gate",
+        "key",
+        "long",
+        "west",
+        "east",
+        "side",
+        "toe"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 3,
+      "freeTailRatio": 0.429,
+      "randomCurve": [
+        2,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.493,
+        1.746,
+        1.752,
+        2.122,
+        1.579,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 7
+      },
+      "blind": {
+        "meanInvalidClicks": 11.116,
+        "p95InvalidClicks": 25,
+        "meanOperations": 18.116,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 6,
+      "ribbons": 9,
+      "solvable": true,
+      "minMoves": 9,
+      "reachableStates": 18,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 3,
+      "initialChoiceRatio": 0.333,
+      "maxChoices": 3,
+      "meanChoices": 1.529,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 6,
+      "crossingPairs": 6,
+      "entries": [
+        {
+          "id": "heel",
+          "x": 252.5,
+          "y": 467,
+          "cell": "2,2"
+        },
+        {
+          "id": "key",
+          "x": 70,
+          "y": 282.5,
+          "cell": "0,1"
+        },
+        {
+          "id": "side",
+          "x": 290,
+          "y": 549,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 231.752,
+      "typicalOrder": [
+        "key",
+        "heel",
+        "side",
+        "gate",
+        "long",
+        "lowerKey",
+        "lower",
+        "north",
+        "middle"
+      ],
+      "typicalCurve": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.222,
+      "randomCurve": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        3,
+        2,
+        1.337,
+        1,
+        1,
+        2,
+        1.478,
+        1.238,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 9
+      },
+      "blind": {
+        "meanInvalidClicks": 21.49,
+        "p95InvalidClicks": 40,
+        "meanOperations": 30.49,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 7,
+      "ribbons": 10,
+      "solvable": true,
+      "minMoves": 10,
+      "reachableStates": 36,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 3,
+      "initialChoiceRatio": 0.3,
+      "maxChoices": 4,
+      "meanChoices": 2,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 3,
+      "maxStackLayers": 2,
+      "overlapPairs": 7,
+      "crossingPairs": 7,
+      "entries": [
+        {
+          "id": "key",
+          "x": 287,
+          "y": 272.5,
+          "cell": "2,1"
+        },
+        {
+          "id": "topKey",
+          "x": 92,
+          "y": 195,
+          "cell": "0,0"
+        },
+        {
+          "id": "side",
+          "x": 287.5,
+          "y": 539,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 3,
+      "entrySpread": 290.67,
+      "typicalOrder": [
+        "topKey",
+        "topGate",
+        "key",
+        "gate",
+        "long",
+        "south",
+        "north",
+        "base",
+        "spur",
+        "side"
+      ],
+      "typicalCurve": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.4,
+      "randomCurve": [
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        3,
+        2.328,
+        1.793,
+        1.397,
+        1.12,
+        1.132,
+        2.042,
+        1.96,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 10
+      },
+      "blind": {
+        "meanInvalidClicks": 24.849,
+        "p95InvalidClicks": 46,
+        "meanOperations": 34.849,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 8,
+      "ribbons": 10,
+      "solvable": true,
+      "minMoves": 10,
+      "reachableStates": 46,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 3,
+      "initialChoiceRatio": 0.3,
+      "maxChoices": 4,
+      "meanChoices": 2.111,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 3,
+      "maxStackLayers": 3,
+      "overlapPairs": 8,
+      "crossingPairs": 7,
+      "entries": [
+        {
+          "id": "gate",
+          "x": 200,
+          "y": 139,
+          "cell": "1,0"
+        },
+        {
+          "id": "bridgeKey",
+          "x": 322,
+          "y": 337.5,
+          "cell": "2,1"
+        },
+        {
+          "id": "side",
+          "x": 82.5,
+          "y": 549,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 3,
+      "entrySpread": 326.339,
+      "typicalOrder": [
+        "bridgeKey",
+        "gate",
+        "bridge",
+        "right",
+        "key",
+        "long",
+        "upperArm",
+        "lowerArm",
+        "gateFoot",
+        "side"
+      ],
+      "typicalCurve": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.4,
+      "randomCurve": [
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        3,
+        2.677,
+        2.336,
+        1.961,
+        1.611,
+        1.325,
+        1.243,
+        1.248,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 10
+      },
+      "blind": {
+        "meanInvalidClicks": 21.499,
+        "p95InvalidClicks": 42,
+        "meanOperations": 31.499,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 9,
+      "ribbons": 11,
+      "solvable": true,
+      "minMoves": 11,
+      "reachableStates": 80,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 4,
+      "initialChoiceRatio": 0.364,
+      "maxChoices": 5,
+      "meanChoices": 2.582,
+      "maxUnlocked": 3,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 9,
+      "crossingPairs": 8,
+      "entries": [
+        {
+          "id": "foot",
+          "x": 247.5,
+          "y": 126,
+          "cell": "2,0"
+        },
+        {
+          "id": "key",
+          "x": 67,
+          "y": 322.5,
+          "cell": "0,1"
+        },
+        {
+          "id": "gate",
+          "x": 322,
+          "y": 272.5,
+          "cell": "2,1"
+        },
+        {
+          "id": "side",
+          "x": 280,
+          "y": 51,
+          "cell": "2,0"
+        }
+      ],
+      "entryCells": 3,
+      "entrySpread": 223.883,
+      "typicalOrder": [
+        "key",
+        "gate",
+        "long",
+        "lowerKey",
+        "lower",
+        "foot",
+        "north",
+        "south",
+        "arm",
+        "tail",
+        "side"
+      ],
+      "typicalCurve": [
+        4,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 5,
+      "freeTailRatio": 0.455,
+      "randomCurve": [
+        4,
+        3,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        4,
+        3,
+        2.168,
+        1.606,
+        1.556,
+        2.095,
+        1.617,
+        1.902,
+        2.977,
+        1.989,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 11
+      },
+      "blind": {
+        "meanInvalidClicks": 23.368,
+        "p95InvalidClicks": 45,
+        "meanOperations": 34.368,
+        "failureRate": 0
+      }
+    },
+    {
+      "level": 10,
+      "ribbons": 13,
+      "solvable": true,
+      "minMoves": 13,
+      "reachableStates": 100,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 4,
+      "initialChoiceRatio": 0.308,
+      "maxChoices": 4,
+      "meanChoices": 2.505,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 3,
+      "maxStackLayers": 3,
+      "overlapPairs": 11,
+      "crossingPairs": 10,
+      "entries": [
+        {
+          "id": "gate",
+          "x": 160,
+          "y": 139,
+          "cell": "1,0"
+        },
+        {
+          "id": "bridgeKey",
+          "x": 33,
+          "y": 317.5,
+          "cell": "0,1"
+        },
+        {
+          "id": "bottomKey",
+          "x": 283,
+          "y": 525,
+          "cell": "2,2"
+        },
+        {
+          "id": "side",
+          "x": 75,
+          "y": 594,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 4,
+      "entrySpread": 318.463,
+      "typicalOrder": [
+        "bridgeKey",
+        "bottomKey",
+        "gate",
+        "bottom",
+        "bridge",
+        "side",
+        "right",
+        "key",
+        "long",
+        "west",
+        "east",
+        "gateFoot",
+        "tail"
+      ],
+      "typicalCurve": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.308,
+      "randomCurve": [
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        4,
+        3.775,
+        3.47,
+        3.024,
+        2.597,
+        2.184,
+        1.784,
+        1.769,
+        1.428,
+        1.243,
+        1.222,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 13
+      },
+      "blind": {
+        "meanInvalidClicks": 28.968,
+        "p95InvalidClicks": 51,
+        "meanOperations": 41.968,
+        "failureRate": 0
+      }
+    }
+  ]
+}

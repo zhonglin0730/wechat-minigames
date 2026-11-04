@@ -1,0 +1,67 @@
+[
+  {
+    "name": "background",
+    "transparent": false,
+    "prompt": "Use case: stylized-concept. Asset type: portrait mobile game background, 9:16. Using the supplied game concept as style reference, generate ONLY the empty environment, remove all cats, ALL paper strips, ALL rolls, ALL UI, ALL text. A warm softly blurred craft room with window sunlight in the upper 18%, a cream peach soft felt tabletop mat occupying lower 82%, subtle braided cream rim at the outer edges, generous flat pale apricot empty playing space. Near overhead view of the mat, cozy soft 3D clay render, warm light, fine low-contrast felt fibers. No foreground plants obscuring the central mat. The empty mat is the only central subject.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/level.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-3aab09c5-8e1c-4292-a819-6275a498f608.png"
+  },
+  {
+    "name": "orange",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Production game cutout for a warm cozy clay-and-plush kitten paper-rolling game. Reference images are STYLE AND CHARACTER references only. Match their premium soft 3D clay/plush rendering, delicate short fur, rounded baby proportions, warm amber sunlight, cream apricot palette, closed-mouth sweet expressions. No UI, no text, no watermark. ONE isolated baby orange tabby kitten, exactly the kitten in reference: huge round head, short muzzle, tiny chubby body, large luminous amber eyes with glossy highlights, white muzzle and chest, peach blush, pink paw pads, closed mouth smile. Sitting, slightly angled to the right, one front paw gently lifted showing pink beans. Full body and tail visible, nothing clipped, no floor, no props. Transparent background, clean alpha, soft fine fur silhouette.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/level.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-59455d90-bc17-41b7-8f1a-7260cef2f950.png"
+  },
+  {
+    "name": "ragdoll",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Production game cutout for a warm cozy clay-and-plush kitten paper-rolling game. Reference images are STYLE AND CHARACTER references only. Match their premium soft 3D clay/plush rendering, delicate short fur, rounded baby proportions, warm amber sunlight, cream apricot palette, closed-mouth sweet expressions. No UI, no text, no watermark. ONE isolated fluffy cream ragdoll baby kitten, brown ears and mask edges, white inverted-V face, huge blue eyes, lying with both front paws forward, facing slightly left, head raised with sweet curious expression. Full body visible, nothing clipped, no floor, no props. Transparent background, clean alpha, soft fur silhouette.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/level.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-c68203d5-ff84-4f74-ab0a-d61900fd3d50.png"
+  },
+  {
+    "name": "siamese",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Production game cutout for a warm cozy clay-and-plush kitten paper-rolling game. Reference images are STYLE AND CHARACTER references only. Match their premium soft 3D clay/plush rendering, delicate short fur, rounded baby proportions, warm amber sunlight, cream apricot palette, closed-mouth sweet expressions. No UI, no text, no watermark. ONE isolated playful Siamese kitten with cream body, chocolate brown face ears paws tail, bright amber eyes, slim red collar with tiny golden bell. Lying low facing upper right, one brown front paw raised as if batting a paper roll, expressive curious look. Full body and curved tail visible. No floor, no props. Transparent background clean alpha.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/level.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-7e535be0-e763-4933-b496-2067c0d597fb.png"
+  },
+  {
+    "name": "black",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Production game cutout for a warm cozy clay-and-plush kitten paper-rolling game. Reference images are STYLE AND CHARACTER references only. Match their premium soft 3D clay/plush rendering, delicate short fur, rounded baby proportions, warm amber sunlight, cream apricot palette, closed-mouth sweet expressions. No UI, no text, no watermark. ONE isolated little black kitten with enormous golden yellow eyes, peeking out of a short wide coral felt paper tube lying horizontally, round front opening facing viewer slightly to left, both tiny black paws resting on tube opening, curious kitten ears above opening, tube and kitten fully visible. No ground plane. Transparent background, clean alpha.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/level.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-a4468413-f081-4d69-98b0-885a63d7052b.png"
+  },
+  {
+    "name": "celebration",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Production game cutout for a warm cozy clay-and-plush kitten paper-rolling game. Reference images are STYLE AND CHARACTER references only. Match their premium soft 3D clay/plush rendering, delicate short fur, rounded baby proportions, warm amber sunlight, cream apricot palette, closed-mouth sweet expressions. No UI, no text, no watermark. A compact wide group of SIX happy celebrating kittens, inspired by reference win image: baby orange kitten with huge amber eyes sitting inside a loose coral felt paper loop front center, cream ragdoll behind center clapping paws, a smiling calico with raised pink paw on left rear, a grey striped tabby with raised paw on right rear, Siamese with bell collar on left front, black kitten holding a tiny turquoise roll on right front. All six readable, entire bodies and all ears/tails in frame, group fits a 3:2 wide silhouette, no banner, no text, no mat, no room, isolated on transparent background. Premium soft clay plush material, joyful, warm light.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/win.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-ea6020bd-9cbb-4818-bf0a-9756ffec57a5.png"
+  },
+  {
+    "name": "ui",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Asset type: game UI texture ATLAS on transparent background. Style reference supplied: cream clay/wood carved rounded tactile UI for a cozy cat game. Render exactly 6 isolated BLANK UI bases, arranged in 2 columns and 3 rows with large transparent gutters, no overlap, front view. Top left: wide scalloped cream wooden title plaque with tiny cat ears and small pastel coral yellow turquoise rolled-paper trim along bottom, NO WORDS. Top right: wide cream felt celebration banner with scalloped outline and coral ribbon tails, NO WORDS. Middle left: rounded rectangular cream clay score plaque, shallow beveled edge and two tiny embossed peach paw prints in opposite corners, NO WORDS. Middle right: wide pill-shaped cream wooden button with soft bevel and tiny peach paw prints at ends, NO WORDS. Bottom left: scalloped cream felt combo plaque with coral curled ribbon trim, NO WORDS. Bottom right: a small rounded cream wooden pill for level/restart controls, NO WORDS. Tactile subtle felt/wood surface, warm sunlight from upper left, softly shaded edges, true transparent background. Every element entirely inside its own cell, no floor, no baked checkerboard, no digits, no text, no letters.",
+    "refs": [
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/level.png",
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/combo.png",
+      "/workspace/wechat-minigames/games/roll-it-clean/concepts-cats/clay/win.png"
+    ],
+    "path": "/home/box/.codex/generated_images/01a1a650-ad20-7b80-ba1f-6a559e83512b/exec-aa21924d-e884-464e-9f93-7b01e06d6178.png"
+  }
+]

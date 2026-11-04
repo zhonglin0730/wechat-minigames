@@ -1,0 +1,10 @@
+{
+  "first": 600,
+  "second": 1000,
+  "total": 1600,
+  "reloadPersists": true,
+  "soundButtonChecked": true,
+  "soundReloadPersists": true,
+  "externalRequests": [],
+  "pageErrors": []
+}

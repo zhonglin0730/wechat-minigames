@@ -16,6 +16,11 @@ export interface CanvasContext {
  bezierCurveTo(cx1:number,cy1:number,cx2:number,cy2:number,x:number,y:number):void;
  setLineDash(segments:number[]):void; fillText(text:string,x:number,y:number):void;
  createLinearGradient(x1:number,y1:number,x2:number,y2:number):CanvasGradient;
+ drawImage(image:any,...coordinates:number[]):void;
 }
-export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'):void;}
-export interface GameHost {now():number;sound:GameAudio;update():void;}
+export type ArtKey='felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill';
+export interface ArtImage {width:number;height:number;}
+export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
+export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone',combo?:number):void;}
+import type { Records } from '../core/records';
+export interface GameHost {art?:ArtAssets;records?:Records;saveRecords?(records:Records):boolean;now():number;sound:GameAudio;update():void;}

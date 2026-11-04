@@ -1,0 +1,21 @@
+{
+  "reportImages": [
+    {
+      "source": "../artifacts/clay-level-10.png",
+      "ok": true
+    },
+    {
+      "source": "../artifacts/clay-combo.png",
+      "ok": true
+    },
+    {
+      "source": "../artifacts/clay-win.png",
+      "ok": true
+    }
+  ],
+  "reportDesktopAndMobile": true,
+  "reportOverflow": false,
+  "standaloneBytes": 507674,
+  "packageTotalsChecked": true,
+  "pageErrors": []
+}

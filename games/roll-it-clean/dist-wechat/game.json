@@ -1,3 +1,9 @@
 {
-  "deviceOrientation": "portrait"
+  "deviceOrientation": "portrait",
+  "subpackages": [
+    {
+      "name": "clay",
+      "root": "clay/"
+    }
+  ]
 }

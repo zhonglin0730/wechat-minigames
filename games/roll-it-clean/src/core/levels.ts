@@ -1,71 +1,19 @@
 import type { Level, Ribbon } from './game';
-const h = (id: string,x: number,y: number,length: number,color: number,z: number,from: 'start'|'end' = 'start',width = 28): Ribbon => ({id,x,y,length,width,color,z,from,axis:'h'});
-const v = (id: string,x: number,y: number,length: number,color: number,z: number,from: 'start'|'end' = 'start',width = 24): Ribbon => ({id,x,y,length,width,color,z,from,axis:'v'});
-// 独立手工构图。方向同时决定卷边和出路，不能只看交叉点的上下层。
-export const levels: Level[] = [
- {id:1,ribbons:[h('a',52,273,250,0,1),v('b',216,216,144,2,2,'end'),v('c',100,380,85,3,0)]},
- {id:2,ribbons:[h('a',50,280,170,0,1),v('gate',260,266,95,2,0),h('side',45,460,90,5,0,'end')]},
- // 偏心折角：短钥匙打开横梁，横梁释放向上、向下的两条长纸。
- {id:3,ribbons:[
-  v('north',118,155,180,2,0,'end'),v('south',226,292,195,1,1),
-  h('foot',190,456,130,4,0),h('long',70,300,230,0,2),
-  v('key',72,267,78,3,3,'end'),h('side',28,520,95,5,0,'end')
- ]},
- // 左低右高的阶梯；右侧门只挡出路，并不压住横梁。
- {id:4,ribbons:[
-  h('low',36,410,160,1,0,'end'),v('left',96,250,185,4,1,'end'),
-  v('right',235,150,195,2,0,'end'),h('long',64,285,216,0,2),
-  v('key',66,245,82,3,3,'end'),v('gate',313,278,110,5,0),
-  h('side',210,505,115,2,0)
- ]},
- // 竖向主干与两侧横臂，底部出口横闩需从右边先抽走。
- {id:5,ribbons:[
-  h('west',30,205,175,4,0,'end'),h('east',160,325,172,1,0),
-  v('long',174,165,285,0,2),h('key',145,172,100,3,3),
-  h('gate',145,500,150,2,1),v('side',45,430,120,5,0,'end'),
-  v('toe',270,470,100,4,0)
- ]},
- // 两座错位横桥；上桥的出路隔着空隙被右侧竖门截住。
- {id:6,ribbons:[
-  v('north',92,135,175,1,0,'end'),v('middle',200,260,220,4,0),
-  h('heel',170,453,165,2,1),h('long',55,280,220,0,2),
-  v('key',58,240,85,3,4,'end'),v('gate',310,245,145,5,0),
-  h('lower',30,390,210,1,2,'end'),v('lowerKey',35,365,85,2,3,'end'),
-  h('side',245,535,90,4,0)
- ]},
- // 向左出场的长梁与竖向支链交错，出口门还压住一条底纸。
- {id:7,ribbons:[
-  v('north',200,125,170,2,0,'end'),v('south',120,265,220,1,1),
-  h('base',35,455,175,5,0,'end'),h('long',85,270,230,0,3,'end'),
-  v('key',275,225,95,3,4,'end'),v('gate',35,250,120,4,2,'end'),
-  h('spur',23,340,145,2,0,'end'),
-  h('topGate',20,180,120,5,1,'end'),v('topKey',80,150,90,2,2,'end'),h('side',245,525,85,1,0)
- ]},
- // 竖梁向上退出，顶门与右桥分别控制两条依赖链。
- {id:8,ribbons:[
-  h('upperArm',45,240,155,1,0,'end'),h('lowerArm',170,395,160,4,0),
-  v('long',178,195,285,0,3,'end'),h('key',150,435,100,3,4),
-  h('gate',130,125,140,2,2),v('gateFoot',244,70,105,5,0,'end'),
-  v('right',290,310,225,1,1),h('bridge',250,330,85,2,2),
-  v('bridgeKey',310,295,85,4,5,'end'),h('side',25,535,115,5,0,'end')
- ]},
- // 不对称回折：下梁向右，左侧向下；上部横闩连着侧支。
- {id:9,ribbons:[
-  v('north',100,290,200,2,0),v('south',205,110,230,1,0,'end'),
-  h('foot',170,112,155,4,1),h('long',50,297,220,0,3),
-  v('key',55,280,85,3,4),v('gate',310,195,155,5,2),
-  h('arm',230,197,105,2,0),h('lower',30,172,205,1,2,'end'),
-  v('lowerKey',35,155,85,4,3),v('tail',75,65,125,5,0,'end'),
-  h('side',230,37,100,3,0)
- ]},
- // 三段折线：顶门、左门、底桥互相串接，入口分散在两端。
- {id:10,ribbons:[
-  h('west',155,230,175,1,0),h('east',30,385,160,4,0,'end'),
-  v('long',158,190,300,0,3,'end'),h('key',110,450,100,3,4,'end'),
-  h('gate',85,125,150,2,2,'end'),v('gateFoot',91,65,110,5,0,'end'),
-  v('right',36,280,270,1,1),h('bridge',25,320,80,2,3,'end'),
-  v('bridgeKey',21,270,95,4,5,'end'),h('bottom',40,520,265,5,2),
-  v('bottomKey',271,480,90,2,4),v('tail',226,465,130,4,0),
-  h('side',30,580,90,3,0,'end')
- ]}
+// 中点定位便于手工排布旋转纸带；角度是顺时针度数，卷边方向仍由 from 控制。
+function strip(id:string,cx:number,cy:number,length:number,angle:number,z:number,color:number,from:'start'|'end'='start',width=30):Ribbon {
+ const a=angle*Math.PI/180;
+ return {id,x:cx-Math.cos(a)*length/2+Math.sin(a)*width/2,y:cy-Math.sin(a)*length/2-Math.cos(a)*width/2,length,width,angle,axis:'h',z,color,from};
+}
+// 每关独立构图：交叉处错开、端点外露；先辨认入口，再释放成组的支带。
+export const levels:Level[]=[
+ {id:1,ribbons:[strip('base',170,300,230,0,0,0,'start'),strip('key',220,300,110,90,1,2,'end'),strip('side',105,445,105,-15,0,3,'end')]},
+ {id:2,ribbons:[strip('base',180,290,235,12,0,0,'start'),strip('key',210,290,125,-55,1,2,'end'),strip('arm',180,390,170,-18,0,1,'start'),strip('side',275,465,95,70,0,4,'start')]},
+ {id:3,ribbons:[strip('north',140,245,140,-25,0,1,'end'),strip('south',220,370,145,-25,0,4,'start'),strip('spine',180,305,245,65,1,0,'start'),strip('key',160,260,125,-20,2,2,'start'),strip('foot',95,470,120,15,0,3,'start'),strip('side',280,490,95,80,0,5,'start')]},
+ {id:4,ribbons:[strip('left',105,370,180,-55,0,1,'end'),strip('right',245,345,180,55,0,4,'start'),strip('beam',180,330,270,0,1,0,'start'),strip('hinge',220,290,170,-55,2,2,'start'),strip('foot',110,485,155,-10,0,3,'start'),strip('gate',285,445,130,80,1,5,'start'),strip('side',80,170,100,25,0,4,'start')]},
+ {id:5,ribbons:[strip('upper',130,215,145,-20,0,1,'end'),strip('middle',180,310,175,-20,0,4,'start'),strip('lower',230,405,155,-20,0,3,'start'),strip('spine',180,310,300,65,1,0,'start'),strip('bridge',165,275,180,-30,2,2,'end'),strip('key',210,250,220,60,3,5,'end'),strip('foot',90,495,110,15,0,1,'start'),strip('side',280,505,100,80,0,4,'start')]},
+ {id:6,ribbons:[strip('west',100,400,165,-55,0,1,'end'),strip('east',245,400,170,55,0,4,'start'),strip('low',180,380,270,5,1,0,'start'),strip('diagonal',180,305,265,-45,2,2,'start'),strip('upper',175,235,255,15,3,5,'start'),strip('key',245,205,150,-55,4,3,'start'),strip('foot',115,530,160,0,0,1,'start'),strip('side',315,535,95,90,0,4,'start'),strip('top',90,230,180,90,0,3,'end')]},
+ {id:7,ribbons:[strip('upper',120,210,140,-20,0,1,'end'),strip('middle',180,320,190,-20,0,4,'start'),strip('lower',240,425,145,-20,0,3,'start'),strip('spine',180,315,325,65,1,0,'end'),strip('bridge',165,270,175,-30,2,2,'end'),strip('cross',205,250,230,60,3,5,'end'),strip('key',195,205,155,-20,4,3,'start'),strip('foot',80,505,105,10,0,1,'start'),strip('side',280,520,100,75,0,4,'end'),strip('top',85,120,100,-15,0,5,'end')]},
+ {id:8,ribbons:[strip('west',100,425,180,-55,0,1,'end'),strip('east',250,425,180,55,0,4,'start'),strip('low',180,405,275,0,1,0,'start'),strip('rising',180,335,270,-45,2,2,'start'),strip('middle',175,265,255,20,3,5,'start'),strip('falling',185,195,235,-50,4,3,'start'),strip('cap',170,135,240,15,5,1,'start'),strip('key',265,110,110,-55,6,4,'start'),strip('foot',95,550,130,-10,0,3,'start'),strip('side',315,555,85,90,0,4,'start'),strip('top',65,75,85,15,0,5,'start')]},
+ {id:9,ribbons:[strip('left',100,455,175,-55,0,1,'start'),strip('center',180,475,150,-70,0,4,'end'),strip('right',265,450,160,65,0,3,'start'),strip('low',180,425,285,5,1,0,'start'),strip('lowerCross',185,355,265,-45,2,2,'start'),strip('middle',175,285,270,20,3,5,'start'),strip('upperCross',185,215,250,-50,4,3,'start'),strip('cap',170,150,250,15,5,1,'start'),strip('key',245,115,150,-50,6,4,'start'),strip('foot',100,580,140,-5,0,1,'start'),strip('side',315,565,65,90,0,4,'start'),strip('top',65,70,85,60,0,5,'start')]},
+ {id:10,ribbons:[strip('left',85,475,165,-65,0,1,'start'),strip('center',180,490,140,-75,0,4,'start'),strip('right',270,470,165,65,0,3,'end'),strip('low',180,445,290,5,1,0,'start'),strip('lowerCross',190,375,270,-45,2,2,'start'),strip('middle',170,305,270,20,3,5,'start'),strip('upperCross',190,235,255,-50,4,3,'start'),strip('cap',165,170,250,20,5,1,'start'),strip('neck',205,230,250,60,6,4,'end'),strip('key',180,290,250,-20,7,0,'start'),strip('foot',95,585,130,-5,0,1,'start'),strip('side',315,580,45,90,0,4,'start'),strip('top',65,110,85,60,0,5,'start')]}
 ];

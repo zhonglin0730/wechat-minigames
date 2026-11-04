@@ -1,5 +1,5 @@
 import { describe,it,expect } from 'vitest';
-import { levels } from '../src/core/levels';
+import { baselineLevels as levels } from '../src/core/baseline-levels';
 import { available,blockers,solve,tryRemove,validateLevel,overlaps } from '../src/core/game';
 describe('手工关卡',()=>{for(const level of levels){it(`第 ${level.id} 关：合法、有多个入口、可完整清空`,()=>{expect(validateLevel(level)).toEqual([]);expect(available(level,new Set()).length).toBeGreaterThanOrEqual(2);const order=solve(level);expect(order).not.toBeNull();let removed=new Set<string>();for(const id of order!){const result=tryRemove(level,id,removed);expect(result.ok).toBe(true);removed=result.removed;}expect(removed.size).toBe(level.ribbons.length);});}});
 it('被压住时不可移除，不修改原状态',()=>{const state=new Set<string>();const r=tryRemove(levels[0],'a',state);expect(r.ok).toBe(false);expect(r.blockedBy).toEqual(['b']);expect(state.size).toBe(0);expect(r.removed.size).toBe(0);});

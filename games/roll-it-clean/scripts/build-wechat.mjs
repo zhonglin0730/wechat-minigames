@@ -1,7 +1,14 @@
+import { checkBudget } from './wechat-budget.mjs';
 import { build } from 'esbuild';
-import { mkdir, writeFile, stat } from 'node:fs/promises';
+import { mkdir, writeFile, stat, cp,rm } from 'node:fs/promises';
 await mkdir('dist-wechat',{recursive:true});
+await rm('dist-wechat/clay',{recursive:true,force:true});
+await cp('public/assets/clay','dist-wechat/clay',{recursive:true});
+await writeFile('dist-wechat/clay/game.js','// 软陶美术分包，仅资源。\n');
 await build({entryPoints:['src/platform/wechat/index.ts'],outfile:'dist-wechat/game.js',bundle:true,format:'iife',platform:'neutral',target:'es2020',minify:true});
-await writeFile('dist-wechat/game.json',JSON.stringify({deviceOrientation:'portrait'},null,2));
+await writeFile('dist-wechat/game.json',JSON.stringify({deviceOrientation:'portrait',subpackages:[{name:'clay',root:'clay/'}]},null,2));
 await writeFile('dist-wechat/project.config.json',JSON.stringify({appid:'touristappid',projectname:'roll-it-clean',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true}},null,2));
+const sizes=await checkBudget('dist-wechat');
+await mkdir('artifacts',{recursive:true});
+await writeFile('artifacts/clay-package.json',JSON.stringify(sizes,null,2));
 console.log(`微信构建完成：game.js ${(await stat('dist-wechat/game.js')).size} 字节`);

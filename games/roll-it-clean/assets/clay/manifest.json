@@ -1,0 +1,137 @@
+{
+  "generator": "内置 image_gen",
+  "assets": [
+    {
+      "name": "background",
+      "file": "background.webp",
+      "width": 720,
+      "height": 1279,
+      "bytes": 32524,
+      "rgbaBytes": 3683520,
+      "scale": "约 2x",
+      "alpha": false
+    },
+    {
+      "name": "orange",
+      "file": "orange.png",
+      "width": 194,
+      "height": 190,
+      "bytes": 14105,
+      "rgbaBytes": 147440,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "ragdoll",
+      "file": "ragdoll.png",
+      "width": 280,
+      "height": 179,
+      "bytes": 17459,
+      "rgbaBytes": 200480,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "siamese",
+      "file": "siamese.png",
+      "width": 259,
+      "height": 190,
+      "bytes": 16743,
+      "rgbaBytes": 196840,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "black",
+      "file": "black.png",
+      "width": 248,
+      "height": 190,
+      "bytes": 17292,
+      "rgbaBytes": 188480,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "celebration",
+      "file": "celebration.png",
+      "width": 696,
+      "height": 472,
+      "bytes": 129075,
+      "rgbaBytes": 1314048,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "title",
+      "file": "title.png",
+      "width": 372,
+      "height": 170,
+      "bytes": 17738,
+      "rgbaBytes": 252960,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "banner",
+      "file": "banner.png",
+      "width": 664,
+      "height": 221,
+      "bytes": 43000,
+      "rgbaBytes": 586976,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "score",
+      "file": "score.png",
+      "width": 232,
+      "height": 104,
+      "bytes": 6991,
+      "rgbaBytes": 96512,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "button",
+      "file": "button.png",
+      "width": 417,
+      "height": 128,
+      "bytes": 12767,
+      "rgbaBytes": 213504,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "combo",
+      "file": "combo.png",
+      "width": 532,
+      "height": 265,
+      "bytes": 34979,
+      "rgbaBytes": 563920,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "pill",
+      "file": "pill.png",
+      "width": 182,
+      "height": 80,
+      "bytes": 4852,
+      "rgbaBytes": 58240,
+      "scale": "2x",
+      "alpha": true
+    },
+    {
+      "name": "felt",
+      "file": "felt.webp",
+      "width": 768,
+      "height": 128,
+      "bytes": 8470,
+      "rgbaBytes": 393216,
+      "scale": "约 2x",
+      "alpha": false
+    }
+  ],
+  "assetBytes": 355995,
+  "decodedRgbaBytes": 7896136
+}

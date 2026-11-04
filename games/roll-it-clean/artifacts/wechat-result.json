@@ -1,26 +1,66 @@
 {
   "staticCheck": true,
+  "subpackageChecked": true,
   "stubRuns": [
     {
       "mode": "getWindowInfo",
-      "frames": 84,
-      "audio": "无 WebAudio 时静音回退",
+      "assets": "ready",
+      "frames": 90,
+      "loaded": 13,
+      "failed": 0,
+      "drawCalls": 1368,
+      "delayedFallbackChecked": true,
+      "clearAndNextChecked": true,
+      "soundButtonChecked": true,
+      "capsuleChecked": true,
+      "audio": "静音回退",
       "played": 0,
-      "storage": 1
+      "storage": 2
     },
     {
       "mode": "getSystemInfoSync 回退",
-      "frames": 84,
-      "audio": "无 WebAudio 时静音回退",
+      "assets": "subpackageFailure",
+      "frames": 90,
+      "loaded": 0,
+      "failed": 0,
+      "drawCalls": 0,
+      "delayedFallbackChecked": true,
+      "clearAndNextChecked": true,
+      "soundButtonChecked": true,
+      "capsuleChecked": false,
+      "audio": "静音回退",
       "played": 0,
-      "storage": 1
+      "storage": 2
     },
     {
       "mode": "getWindowInfo",
-      "frames": 84,
+      "assets": "partial",
+      "frames": 90,
+      "loaded": 12,
+      "failed": 1,
+      "drawCalls": 1297,
+      "delayedFallbackChecked": true,
+      "clearAndNextChecked": true,
+      "soundButtonChecked": true,
+      "capsuleChecked": true,
       "audio": "缓冲节点合成",
-      "played": 2,
-      "storage": 1
+      "played": 3,
+      "storage": 2
+    },
+    {
+      "mode": "getWindowInfo",
+      "assets": "ready",
+      "frames": 90,
+      "loaded": 13,
+      "failed": 0,
+      "drawCalls": 1368,
+      "delayedFallbackChecked": true,
+      "clearAndNextChecked": true,
+      "soundButtonChecked": true,
+      "capsuleChecked": true,
+      "audio": "缓冲节点合成",
+      "played": 3,
+      "storage": 2
     }
   ],
   "realDevice": false

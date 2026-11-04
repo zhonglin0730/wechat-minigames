@@ -1,5 +1,30 @@
-export class PaperAudio {
- enabled = true; private ctx?: AudioContext;
- unlock(){ if (!this.enabled) return; this.ctx ??= new AudioContext(); void this.ctx.resume(); }
- play(kind:'roll'|'blocked'|'chain') { if(!this.enabled || !this.ctx) return; const c=this.ctx, t=c.currentTime; if(kind==='roll'){const buffer=c.createBuffer(1,c.sampleRate*.26,c.sampleRate);const d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.6);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buffer;f.type='bandpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(700,t+.25);f.Q.value=.65;g.gain.value=.22;s.connect(f).connect(g).connect(c.destination);s.start();} else {const notes=kind==='chain'?[660,880]:[160]; notes.forEach((hz,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t+i*.075);g.gain.linearRampToValueAtTime(kind==='chain'?.055:.035,t+i*.075+.008);g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.14);o.connect(g).connect(c.destination);o.start(t+i*.075);o.stop(t+i*.075+.16);});} }
+import type { GameAudio } from '../../render/types';
+
+/** WebAudio 支持最小缓冲节点时合成；不可用时静音，不下载音频。 */
+export class PaperAudio implements GameAudio {
+ enabled=true; private context?:AudioContext;
+ unlock(){
+  if(!this.enabled||typeof AudioContext==='undefined')return;
+  try{
+   const context=this.context??new AudioContext();
+   if(!context.createBuffer||!context.createBufferSource||!context.createGain){context.close?.();return;}
+   this.context=context;const resumed=context.resume?.();resumed?.catch(()=>{this.context=undefined;});
+  }catch{this.context=undefined;}
+ }
+ play(kind:'roll'|'blocked'|'chain'|'milestone',combo=1){
+  const c=this.context;if(!this.enabled||!c)return;
+  // 缓冲区合成低音量正弦提示，使用缓冲节点保持两个平台音色一致。
+  const duration=kind==='roll'?.26:kind==='chain'?.24:kind==='milestone'?.18:.16;
+  const buffer=c.createBuffer(1,Math.floor(c.sampleRate*duration),c.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++){
+   const time=i/c.sampleRate,envelope=Math.pow(1-i/data.length,1.6);
+   const pitch=1+Math.min(Math.max(combo-1,0),9)*.025;
+   const hz=kind==='chain'?(time<.075?660:880):kind==='milestone'?(time<.09?880:1175):160;
+   data[i]=(kind==='roll'?((Math.random()*2-1)*.18+Math.sin(2*Math.PI*380*pitch*time)*.04):Math.sin(2*Math.PI*hz*time)*.035)*envelope;
+  }
+  const source=c.createBufferSource(),gain=c.createGain();source.buffer=buffer;gain.gain.value=1;
+  if(kind==='roll'&&c.createBiquadFilter){const filter=c.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(2400*(1+Math.min(Math.max(combo-1,0),9)*.025),c.currentTime);filter.frequency.exponentialRampToValueAtTime(700,c.currentTime+.25);source.connect(filter);filter.connect(gain);}
+  else source.connect(gain);
+  gain.connect(c.destination);source.start();
+ }
 }

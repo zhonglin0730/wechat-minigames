@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "command": "npm test",
+      "result": "通过，114 项（含 2 项追加回归）"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "result": "通过"
+    },
+    {
+      "command": "npm run check",
+      "result": "通过，平台隔离 / 无 DOM 编译 / 包体边界与超限"
+    },
+    {
+      "command": "npm run build",
+      "result": "通过"
+    },
+    {
+      "command": "npm run test:browser",
+      "result": "通过，新旧各 10 关、手机/桌面、真实底栏 34500、声音开关及持久化、资源兜底"
+    },
+    {
+      "command": "npm run build:wechat",
+      "result": "通过，主包 25411 字节，严格小于 256 KiB"
+    },
+    {
+      "command": "npm run test:wechat",
+      "result": "通过，4 组桩各 90 帧，含声音开关保存、清关/下一关/胶囊避让"
+    },
+    {
+      "command": "npm run check:levels",
+      "result": "通过，86 项，快照未变"
+    },
+    {
+      "command": "node scripts/build-standalone.mjs",
+      "result": "通过，507674 字节，资源内嵌"
+    },
+    {
+      "command": "node scripts/verify-standalone.mjs",
+      "result": "通过，file:// 两关总分、声音开关与刷新持久化，无外部请求"
+    },
+    {
+      "command": "python3 scripts/compare-clay.py",
+      "result": "通过，已更新三组效果图与真实截图对照"
+    }
+  ],
+  "realWechatDevice": false,
+  "scope": "prompt12 追加两项修复",
+  "coreAndAssetsUnchanged": true,
+  "collectionPlanUnchanged": true,
+  "visualInspected": {
+    "mobile": "390x844",
+    "desktop": "1280x900",
+    "comboTotal": 34500,
+    "winTotal": 43600
+  }
+}

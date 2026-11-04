@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {readdirSync} from 'node:fs';
+const data=Object.fromEntries(readdirSync('public/assets/clay').map(file=>[file,`data:image/${file.endsWith('.webp')?'webp':'png'};base64,${readFileSync('public/assets/clay/'+file).toString('base64')}`]));
+const bundle=await build({entryPoints:['src/platform/web/index.ts'],bundle:true,write:false,minify:true,format:'iife',define:{__CLAY_DATA__:JSON.stringify(data)}});
+let html=readFileSync('index.html','utf8');
+const js=bundle.outputFiles.find(f=>f.path.endsWith('.js'))??bundle.outputFiles[0];
+const css=readFileSync('src/style.css','utf8');
+html=html.replace(/<script type="module" src="[^"]+"><\/script>/,()=>`<style>${css}</style><script>${js.text.replaceAll('</script','<\\/script')}</script>`);
+writeFileSync('/workspace/卷个干净-试玩-v9.html',html);
+console.log('v9 单文件字节数',Buffer.byteLength(html));
