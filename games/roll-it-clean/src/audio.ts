@@ -1,0 +1,5 @@
+export class PaperAudio {
+ enabled = true; private ctx?: AudioContext;
+ unlock(){ if (!this.enabled) return; this.ctx ??= new AudioContext(); void this.ctx.resume(); }
+ play(kind:'roll'|'blocked'|'chain') { if(!this.enabled || !this.ctx) return; const c=this.ctx, t=c.currentTime; if(kind==='roll'){const buffer=c.createBuffer(1,c.sampleRate*.26,c.sampleRate);const d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.6);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buffer;f.type='bandpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(700,t+.25);f.Q.value=.65;g.gain.value=.22;s.connect(f).connect(g).connect(c.destination);s.start();} else {const notes=kind==='chain'?[660,880]:[160]; notes.forEach((hz,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t+i*.075);g.gain.linearRampToValueAtTime(kind==='chain'?.055:.035,t+i*.075+.008);g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.14);o.connect(g).connect(c.destination);o.start(t+i*.075);o.stop(t+i*.075+.16);});} }
+}

@@ -1,0 +1,14 @@
+{
+  "chrome": "/usr/bin/google-chrome",
+  "viewport": "390x844",
+  "firstLevelCleared": true,
+  "secondLevelCleared": true,
+  "tenthLevelCleared": true,
+  "coveredTapRejected": true,
+  "pathBlockedTapRejected": true,
+  "blockersHighlighted": true,
+  "pathTraceShown": true,
+  "longRibbonUnlockedFive": true,
+  "desktopChecked": true,
+  "pageErrors": []
+}

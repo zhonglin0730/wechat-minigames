@@ -1,0 +1,17 @@
+import { _decorator, Component, Graphics, UITransform, Node, EventTouch, Color, Label, Vec3 } from 'cc';
+import { levels } from './core/levels';
+import { bounds, obstruction, exitPath, tryRemove } from './core/game';
+import { copy } from './copy';
+const { ccclass } = _decorator;
+/** 挂在 360 × 620 的 Canvas 子节点上。规则与 Web 同源；此适配器提供基础试玩。 */
+@ccclass('GameRoot')
+export class GameRoot extends Component {
+ private level=0; private removed=new Set<string>(); private graphics!:Graphics; private label!:Label;
+ private feedback={id:'',blocked:[] as string[],path:false,elapsed:1};
+ update(dt:number){if(this.feedback.elapsed<.65){this.feedback.elapsed+=dt;this.paint(this.feedback.elapsed<.65?this.feedback.blocked:[]);}}
+ private palette=['#ce7356','#d8ac55','#8f9c72','#709b9a','#b78b9a','#c6ae78'];
+ onLoad(){ const ui=this.getComponent(UITransform)??this.addComponent(UITransform);ui.setContentSize(360,620);this.graphics=this.getComponent(Graphics)??this.addComponent(Graphics);const title=new Node('Level');title.addComponent(UITransform).setContentSize(320,40);this.node.addChild(title);title.setPosition(new Vec3(0,280));this.label=title.addComponent(Label);this.label.fontSize=20;this.label.color=new Color('#514a3d');this.node.on(Node.EventType.TOUCH_END,this.onTouch,this);this.paint(); }
+ onDestroy(){this.node.off(Node.EventType.TOUCH_END,this.onTouch,this);}
+ private onTouch(e:EventTouch){const p=this.getComponent(UITransform)!.convertToNodeSpaceAR(new Vec3(e.getUILocation().x,e.getUILocation().y));const x=p.x+180,y=310-p.y;if(this.removed.size===levels[this.level].ribbons.length){this.level=(this.level+1)%levels.length;this.removed.clear();this.paint();return;}const hit=[...levels[this.level].ribbons].sort((a,b)=>b.z-a.z).find(r=>{const b=bounds(r);return !this.removed.has(r.id)&&x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;});if(!hit)return;const result=tryRemove(levels[this.level],hit.id,this.removed);if(result.ok)this.removed=result.removed;this.feedback={id:hit.id,blocked:result.blockedBy,path:!result.ok&&obstruction(levels[this.level],hit.id,this.removed).path.length>0,elapsed:result.ok?1:0};this.paint(result.blockedBy);}
+ private paint(blocked:string[]=[]){const g=this.graphics;g.clear();g.fillColor=new Color('#e1cfae');g.rect(-180,-310,360,620);g.fill();if(this.feedback.path&&this.feedback.elapsed<.65){const r=levels[this.level].ribbons.find(r=>r.id===this.feedback.id)!;const p=exitPath(r);g.strokeColor=new Color('#948269');g.lineWidth=1.5;const length=r.axis==='h'?p.w:p.h;for(let d=0;d<length;d+=12){const end=Math.min(d+5,length);if(r.axis==='h'){g.moveTo(p.x+d-180,310-p.y-p.h/2);g.lineTo(p.x+end-180,310-p.y-p.h/2);}else{g.moveTo(p.x+p.w/2-180,310-p.y-d);g.lineTo(p.x+p.w/2-180,310-p.y-end);}g.stroke();}}for(const r of [...levels[this.level].ribbons].sort((a,b)=>a.z-b.z)){if(this.removed.has(r.id))continue;const b=bounds(r),x=b.x-180+(r.id===this.feedback.id&&this.feedback.elapsed<.35?Math.sin(this.feedback.elapsed*75)*3*(1-this.feedback.elapsed/.35):0),y=310-b.y-b.h;g.fillColor=new Color('#9c8869');g.rect(x+2,y-3,b.w,b.h);g.fill();g.fillColor=new Color(this.palette[r.color]);g.rect(x,y,b.w,b.h);g.fill();g.fillColor=new Color('#f0dfba');if(r.axis==='h')g.rect(r.from==='start'?x:x+b.w-7,y,7,b.h);else g.rect(x,r.from==='start'?y+b.h-7:y,b.w,7);g.fill();if(blocked.includes(r.id)){g.strokeColor=new Color('#fff8e1');g.lineWidth=3;g.rect(x-2,y-2,b.w+4,b.h+4);g.stroke();}}this.label.string=this.removed.size===levels[this.level].ribbons.length?`${copy.clear} · ${copy.next}`:copy.level(this.level+1);}
+}
