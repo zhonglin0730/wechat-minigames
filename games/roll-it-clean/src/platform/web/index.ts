@@ -9,7 +9,7 @@ import { PaperAudio } from './audio';
 import { loadWebArt } from './art';
 import type { WholeLevel } from '../../core/content';
 import { emptyWholeProgress,parseWholeProgress } from '../../core/whole-run';
-function launch(whole?:WholeLevel,wholeIndex=0){
+function launch(whole?:WholeLevel,wholeIndex=0,definitions?:WholeLevel[]){
 const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d')!;
 const overlay=document.getElementById('controls')!,status=document.getElementById('status')!;
 const root=document.getElementById('app')!;
@@ -19,8 +19,8 @@ const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'r
 const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,whole?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
 const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
 let wholeProgress=emptyWholeProgress();
-if(wholeStorage){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
-const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio()},levels,whole?{definition:whole,index:wholeIndex,count:2,progress:wholeProgress,save:p=>{try{wholeStorage!.write(p);return true;}catch{return false;}}}:undefined);
+if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
+const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio()},levels,whole?{definition:whole,index:wholeIndex,count:2,progress:wholeProgress,definitions}:undefined);
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  if(signature!==controls){signature=controls;overlay.replaceChildren(...s.controls.map(c=>{
@@ -54,4 +54,4 @@ Object.defineProperty(window,'__game',{get:()=>app.state()});
 
 }
 const fixture=new URLSearchParams(location.search).get('fixture');
-if(fixture==='two-stage'||fixture==='three-stage'){void import('../../diagnostics/whole-fixtures').then(({wholeLevelFixtures})=>launch(wholeLevelFixtures[fixture==='two-stage'?0:1],fixture==='two-stage'?0:1));}else launch();
+if(fixture==='two-stage'||fixture==='three-stage'){void import('../../diagnostics/whole-fixtures').then(({wholeLevelFixtures})=>launch(wholeLevelFixtures[fixture==='two-stage'?0:1],fixture==='two-stage'?0:1,wholeLevelFixtures));}else launch();

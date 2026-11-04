@@ -12,8 +12,8 @@ const clone=<T>(x:T):T=>JSON.parse(JSON.stringify(x));
 function boot(definition:WholeLevel=twoStageFixture){
  let now=0;const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const key of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText','drawImage'] as const)(ctx[key] as unknown)=noop;
- const sessionSave=vi.fn((_p:Progress)=>true),wholeSave=vi.fn(()=>true);
- const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress:parseProgress(undefined,{},'off',definition.stages.length),save:sessionSave,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:false,unlock:noop,play:noop}},definition.stages.map(s=>s.level),{definition,index:0,count:2,progress:emptyWholeProgress(),save:wholeSave});
+ let lastRecord=JSON.stringify(emptyWholeProgress());const wholeSave=vi.fn(()=>true),sessionSave=vi.fn((p:Progress)=>{if(p.wholeProgress&&JSON.stringify(p.wholeProgress)!==lastRecord){lastRecord=JSON.stringify(p.wholeProgress);wholeSave();}return true;});
+ const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress:parseProgress(undefined,{},'off',definition.stages.length),save:sessionSave,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:false,unlock:noop,play:noop}},definition.stages.map(s=>s.level),{definition,index:0,count:2,progress:emptyWholeProgress()});
  app.resize(390,844,8,8);app.activate('start');
  function point(id:string){const s=app.state(),r=s.ribbons.find(r=>r.id===id)!;for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);if(hit?.confirmed&&hit.ribbon.id===id)return boardPoint(p.x,p.y,s.layout);}throw Error('无可见纸面');}
  function tap(id:string){const p=point(id);app.pointerDown(1,p.x,p.y);app.pointerUp(1,p.x,p.y);}
@@ -35,7 +35,7 @@ describe('P1-06真实盘面连续清理',()=>{
  it('中间幕只发stage_completed，无整关最佳/首通/解锁/奖励写入',()=>{
   const t=boot();t.clearStage();const s=t.app.state();expect(s.screen).toBe('stage-transition');expect(s.mistakes.completed).toBe(false);expect(s.mistakes.stars).toBeNull();
   expect(s.whole!.events.map(e=>e.type)).toEqual(['stage_completed']);expect(s.whole!.progress).toEqual(emptyWholeProgress());expect(t.wholeSave).not.toHaveBeenCalled();
-  for(const [p] of t.sessionSave.mock.calls){expect(p.bests).toEqual({});expect(p.unlockedLevel).toBe(1);expect((p.challengeState as {current:unknown}).current).toBeNull();for(const k of ['cats','tickets','decorations','firstComplete'])expect(p).not.toHaveProperty(k);}
+  for(const [p] of t.sessionSave.mock.calls){expect(p.bests).toEqual({});expect(p.unlockedLevel).toBe(1);const snapshot=(p.challengeState as {current:{version:number}|null}).current;if(snapshot)expect(snapshot.version).toBe(2);expect(p.wholeProgress).toEqual(emptyWholeProgress());for(const k of ['cats','tickets','decorations','firstComplete'])expect(p).not.toHaveProperty(k);}
  });
  it('240ms过渡只换盘面，不重建计分/误卷；既有连击和峰值逐字段保留',()=>{
   const t=boot();t.blocked();t.clearStage();const before=carried(t.app.state());expect(before).toMatchObject({score:600,combo:3,maxCombo:3,errors:1,remaining:2});
@@ -55,7 +55,7 @@ describe('P1-06真实盘面连续清理',()=>{
   const t=boot();while(t.app.state().available.length&&t.app.state().removed.length<2)t.tap(t.app.state().available[0]);const id=t.app.state().available[0],p=t.point(id);t.app.pointerDown(42,p.x,p.y);t.tap(id);t.tick(240);t.app.pointerUp(42,p.x,p.y);expect(t.app.state()).toMatchObject({stageIndex:1,removed:[],score:600,combo:3});
  });
  it('过渡暂停冻结，恢复后按剩余240ms切幕',()=>{const t=boot();t.clearStage();t.app.pause();t.tick(5000);expect(t.app.state()).toMatchObject({screen:'pause',stageIndex:0});t.app.activate('resume');t.tick(239);expect(t.app.state().stageIndex).toBe(0);t.tick(1);expect(t.app.state()).toMatchObject({screen:'playing',stageIndex:1,score:600});});
- it('重开创建新挑战并回第一幕；本轮不写跨幕快照/不开放提示',()=>{const t=boot();t.clearStage();t.tick(240);const old=t.app.state().challengeId;t.app.activate('pause');t.app.activate('restart');expect(t.app.state()).toMatchObject({screen:'playing',stageIndex:0,score:0,combo:0,maxCombo:0,mistakes:{errors:0,remaining:3,continueUsed:false},snapshot:null});expect(t.app.state().challengeId).not.toBe(old);expect(t.app.useHint()).toBe(false);});
+ it('重开创建新挑战并回第一幕，P1-07保存整关现场并重置提示',()=>{const t=boot();t.clearStage();t.tick(240);const old=t.app.state().challengeId;t.app.activate('pause');t.app.activate('restart');expect(t.app.state()).toMatchObject({screen:'playing',stageIndex:0,score:0,combo:0,maxCombo:0,mistakes:{errors:0,remaining:3,continueUsed:false}});expect(t.app.state().snapshot).toMatchObject({version:2,stageIndex:0,hint:{used:false}});expect(t.app.state().challengeId).not.toBe(old);expect(t.app.useHint()).toBe(true);});
 });
 describe('整关完成边界与幂等',()=>{
  it('真实清空结果的每幕回调重复100次，终幕只提交一次',()=>{

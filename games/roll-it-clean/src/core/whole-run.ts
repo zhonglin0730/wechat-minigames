@@ -1,5 +1,6 @@
 import { recordAddress,type WholeLevel } from './content';
 export const STAGE_TRANSITION_MS=240;
+export interface WholeCheckpoint {recordKey:string;stageId:string;phase:'playing'|'transition'|'completed';events:WholeEvent[];delta:number;firstComplete:boolean;}
 export interface WholeProgress {version:1;bests:Record<string,number>;completed:string[];unlockedLevel:number;}
 export interface StageResult {score:number;combo:number;maxCombo:number;errors:number;opportunities:number|null;continueUsed:boolean;}
 export interface WholeEvent extends StageResult {type:'stage_completed'|'level_completed';challengeId:string;levelId:string;recordKey:string;stageIndex:number;stageId:string;firstComplete?:boolean;delta?:number;}
@@ -18,6 +19,7 @@ export function createWholeRun(definition:WholeLevel,index:number,count:number,i
  function flush(){if(!dirty)return saved;try{saved=save(progress);}catch{saved=false;}if(saved)dirty=false;return saved;}
  return {
   start(id:string){challengeId=id;stageIndex=0;phase='playing';events=[];delta=0;firstComplete=false;},
+  restore(id:string,index:number,s:WholeCheckpoint){challengeId=id;stageIndex=index;phase=s.phase;events=[...s.events];delta=s.delta;firstComplete=s.firstComplete;dirty=false;saved=true;},
   completeStage(id:string,stage:number,result:StageResult){
    if(!challengeId||id!==challengeId||phase!=='playing'||stage!==stageIndex||result.opportunities===0)return false;
    const last=stage===definition.stages.length-1;
@@ -34,6 +36,6 @@ export function createWholeRun(definition:WholeLevel,index:number,count:number,i
   },
   advance(){if(phase!=='transition')return false;stageIndex++;phase='playing';return true;},
   flush,
-  state:()=>({address,progress,stageIndex,stageCount:definition.stages.length,phase,challengeId,events:[...events],saved,delta,firstComplete,total:Object.values(progress.bests).reduce((a,b)=>a+b,0)}),
+  state:()=>({address,progress,stageIndex,stageCount:definition.stages.length,phase,challengeId,events:[...events],dirty,saved,delta,firstComplete,total:Object.values(progress.bests).reduce((a,b)=>a+b,0)}),
  };
 }

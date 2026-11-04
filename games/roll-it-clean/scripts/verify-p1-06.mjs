@@ -36,7 +36,7 @@ try{
   page=await context.newPage();page.on('pageerror',e=>pageErrors.push(e.message));await page.bringToFront();
   await page.goto(`http://127.0.0.1:5178/?fixture=${count===3?'three':'two'}-stage`);await wait(page,()=>window.__game?.art.status==='ready');
   assert(!(await page.locator('#levels').count()),'fixture被当作主线选关');await control(page,'start');await wait(page,()=>window.__game.screen==='playing');
-  const initial=await state(page),beforeRecord=await page.evaluate(slot=>localStorage.getItem(slot),slot),steps=[],transitions=[];assert(initial.mistakes.remaining===3,'来源教学盘面错误获得保护');let removedTotal=0;
+  const initial=await state(page),beforeRecord=JSON.stringify(initial.whole.progress),steps=[],transitions=[];assert(initial.mistakes.remaining===3,'来源教学盘面错误获得保护');let removedTotal=0;
   // 两个当前合法目标快速连续实触，第二次提交时第一条仍在动画中。
   const firstTwo=initial.available.slice(0,2).map(id=>point(initial,id));
   for(const q of firstTwo){await page.touchscreen.tap(q.x,q.y);removedTotal++;const s=await state(page);steps.push({kind:'tap',stageIndex:s.stageIndex,...carried(s)});}
@@ -51,13 +51,13 @@ try{
     assert(s.score===50*removedTotal*(removedTotal+1)&&s.combo===removedTotal,'跨幕连击/总分被重置');
    }
    if(stage<count-1){
-    assert(s.screen==='stage-transition','缺少明确过渡状态');const before=carried(s);assert(s.whole.events.filter(e=>e.type==='level_completed').length===0,'中间幕发了整关完成');assert(await page.evaluate(slot=>localStorage.getItem(slot),slot)===beforeRecord,'中间幕写了整关成绩/首通');
+    assert(s.screen==='stage-transition','缺少明确过渡状态');const before=carried(s);assert(s.whole.events.filter(e=>e.type==='level_completed').length===0,'中间幕发了整关完成');assert(JSON.stringify((await state(page)).whole.progress)===beforeRecord,'中间幕写了整关成绩/首通');
     if(stage===0)await shot(page,`${count}-stage-transition`);
     await wait(page,index=>window.__game.screen==='playing'&&window.__game.stageIndex===index,stage+1);s=await state(page);const after=carried(s),changed=Object.keys(before).filter(k=>before[k]!==after[k]);transitions.push({from:stage,to:stage+1,before,after,changed});assert(!changed.length,'切幕丢状态');assert(s.removed.length===0,'旧幕removed污染新幕');await shot(page,`${count}-stage-${stage+2}-after`);
    }
   }
   await wait(page,()=>window.__game.screen==='win');s=await state(page);await shot(page,`${count}-stage-final`);
-  assert(s.score===(count===3?7800:4500),'整关分错误');assert(s.whole.events.length===count+1&&s.whole.events.filter(e=>e.type==='level_completed').length===1,'整关完成重复/缺失');assert(s.snapshot===null,'本轮不应伪造跨幕快照');assert(await page.evaluate(key=>localStorage.getItem(key),legacyKey)===legacy,'旧主线存档被改写');
+  assert(s.score===(count===3?7800:4500),'整关分错误');assert(s.whole.events.length===count+1&&s.whole.events.filter(e=>e.type==='level_completed').length===1,'整关完成重复/缺失');assert(s.snapshot?.version===2&&s.snapshot.status==='completed','P1-07终幕回执未保存');assert(await page.evaluate(key=>localStorage.getItem(key),legacyKey)===legacy,'旧主线存档被改写');
   const inputs=await page.evaluate(()=>window.__p106inputs),writes=await page.evaluate(()=>window.__p106writes);assert(inputs.every(i=>i.trusted&&i.type==='touch'),'包含非真实触摸');
   runs.push({fixture:count,steps,transitions,events:s.whole.events,final:carried(s),progress:s.whole.progress,fastPairGapMs:fast[1].time-fast[0].time,inputs,writes,legacyUnchanged:true,snapshot:s.snapshot});
   if(count===3){await page.waitForTimeout(200);const video=page.video();await page.close();const file=await video.path();copyFileSync(file,`${directory}/stage-sequence.webm`);}

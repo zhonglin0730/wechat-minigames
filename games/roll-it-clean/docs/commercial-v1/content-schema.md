@@ -1,6 +1,6 @@
 # P1-05 整关、幕与版本身份合同
 
-本文记录P1-05的数据结构、校验及两个合同fixture。P1-06现已增加独立Web试玩和幕切换，见[幕运行说明](stage-runtime.md)。旧主线仍直接运行原levels，保留P1-04快照与旧数字关号计分；12个正式样板尚未制作。
+本文记录P1-05的数据结构、校验及两个合同fixture。P1-06已增加独立Web试玩和幕切换，见[幕运行说明](stage-runtime.md)；P1-07增加[跨幕保存合同](cross-stage-save.md)，整关快照使用version=2，同条保存本地续玩与整关成绩。旧主线仍直接运行原levels，保留P1-04的version=1快照与旧数字关号计分；12个正式样板尚未制作。
 
 ## 数据形状
 
@@ -62,7 +62,7 @@ interface VersionMap {
 |---|---|---|---|---|
 | legacy | `legacy-single-v1` | `single-v1` | `roll-it-clean:save:v3` | 旧1–20，各1幕；原数字键不动 |
 | 12样板计划 | `commercial-samples-v1.1` | `whole-v1.1` | `roll-it-clean:save:samples:v1.1` | D04身份登记，全部planned，无坐标/未定幕数 |
-| fixture | `fixture-p1-05-v1` | `whole-v1.1` | `roll-it-clean:save:fixtures:p1-05` | 同名同ID的两幕/三幕合同对象，仅tests中定义 |
+| fixture | `fixture-p1-05-v1` | `whole-v1.1` | `roll-it-clean:save:fixtures:p1-05` | 同名同ID的两幕/三幕合同对象；P1-06起由Web动态诊断chunk提供，微信不含fixture |
 
 `whole-v1.1`是多幕合同的独立规则身份，P1-05时未接入玩法，P1-06已在独立fixture档生成整关成绩。`stageCount:null`只能表示计划尚未制作；不是零幕可运行关。重复fixture的levelId按recordKey区分，不能仅将entries按levelId转成字典。
 

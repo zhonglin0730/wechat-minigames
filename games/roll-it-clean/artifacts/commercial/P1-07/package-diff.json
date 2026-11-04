@@ -1,0 +1,37 @@
+{
+  "reference": "3b32415",
+  "before": {
+    "mainBytes": 50818,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 406850
+  },
+  "after": {
+    "mainBytes": 55713,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 411745
+  },
+  "gameJSBeforeBytes": 50528,
+  "gameJSBytes": 55423,
+  "gameJSDeltaBytes": 4895,
+  "mainDeltaBytes": 4895,
+  "remainingMainBudget": 206431,
+  "fixtureInWechat": false,
+  "webFixtureChunks": [
+    {
+      "file": "whole-fixtures-DB71Kt8c.js",
+      "bytes": 385
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "reference": "3b32415",
+  "acceptance": [
+    {
+      "item": "整关快照身份、当前盘面及已提交幕事件",
+      "status": "做到",
+      "evidence": "snapshot-diff.json；src/core/snapshot.ts；tests/whole-snapshot.test.ts（4个指定时点与完成态）"
+    },
+    {
+      "item": "分数、连击峰值、errors、机会与续玩名额恢复不重置",
+      "status": "做到",
+      "evidence": "5组完整字段before=after；resume-summary.json；继续后机会2、combo0、errors3"
+    },
+    {
+      "item": "免费提示每挑战一次，跨幕/恢复不刷新，重开新配额",
+      "status": "做到",
+      "evidence": "tests/whole-snapshot.test.ts；browser-result.json；restart-fresh-hint.png；mobile-320-hint-used.png"
+    },
+    {
+      "item": "提示只指向available，不自动卷/计错/扣星",
+      "status": "做到",
+      "evidence": "定向提示不变性及使用提示零错7800/3星；verify-p1-07实触available断言"
+    },
+    {
+      "item": "待兑付绑定原幕/原challenge，保存退出不是重开",
+      "status": "做到",
+      "evidence": "pending-continue-before/after.png；原请求续玩检查；100次旧回调/原幕恢复/另一fixture拒绝回归"
+    },
+    {
+      "item": "恢复不重播stage_completed/level_completed和已提交记录",
+      "status": "做到",
+      "evidence": "completed-receipt-before/after.png；定向恢复0次save；始终3个stage+1个level/一次首通"
+    },
+    {
+      "item": "本地原子提交、拒写诊断、旧档与未知版本保护",
+      "status": "做到",
+      "evidence": "24项定向含grant/apply中断、拒写、D01重复导入、9类损坏；scope-check/geometry-comparison.json"
+    },
+    {
+      "item": "指定7项命令及专项浏览器脚本",
+      "status": "做到",
+      "evidence": "validation/result.json全部exitCode=0，另加Web构建；350单测、186关卡子集"
+    },
+    {
+      "item": "390×844真实触摸，在4个时点刷新恢复",
+      "status": "做到",
+      "evidence": "snapshot-diff.json source=build-preview；browser-result.json输入全部trusted/touch；另测最终结算刷新"
+    },
+    {
+      "item": "字段对比、恢复前后截图、2MB以内连续恢复录像",
+      "status": "做到",
+      "evidence": "snapshot-diff.json；10张前后图；resume-sequence.webm 387910字节/15.680000秒（完整时段重编码）"
+    },
+    {
+      "item": "game.js字节数和相对50528增量，主包预算",
+      "status": "做到",
+      "evidence": "package-diff.json：55423，+4895；主包55713<262144；微信无fixture"
+    },
+    {
+      "item": "HANDOFF复用坑和范围控制",
+      "status": "做到",
+      "evidence": "HANDOFF.md P1-07；cross-stage-save.md；20关/fixture/13项保护文件未改；无Git写操作"
+    },
+    {
+      "item": "微信真机、正式账号事务与真实广告",
+      "status": "未做（本轮边界）",
+      "evidence": "仅静态+4组API桩；实际微信多幕入口/真机/Cocos未测；P3账号未实现，广告unavailable"
+    },
+    {
+      "item": "代码上传",
+      "status": "未做",
+      "evidence": "未执行git add/commit/push或上传"
+    }
+  ],
+  "unitTests": {
+    "before": 326,
+    "after": 350,
+    "added": 24,
+    "existingRemoved": 0,
+    "levelSubset": 186
+  },
+  "validation": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T23:29:01.439Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T23:29:05.249Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T23:29:07.191Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T23:29:08.462Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/levels.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T23:29:12.069Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T23:29:12.222Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/wechat.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T23:22:42.782Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/browser-regression.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-04T23:29:23.566Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/build.log"
+    },
+    {
+      "command": "node scripts/verify-p1-07.mjs",
+      "startedAt": "2026-11-04T23:29:25.786Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-07/validation/browser-p1-07.log"
+    }
+  ],
+  "video": {
+    "file": "artifacts/commercial/P1-07/resume-sequence.webm",
+    "bytes": 387910,
+    "recompressed": true,
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "vp9",
+          "codec_long_name": "Google VP9",
+          "profile": "Profile 0",
+          "codec_type": "video",
+          "codec_tag_string": "[0][0][0][0]",
+          "codec_tag": "0x0000",
+          "width": 390,
+          "height": 844,
+          "coded_width": 390,
+          "coded_height": 844,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "195:422",
+          "pix_fmt": "yuv420p",
+          "level": -99,
+          "color_range": "tv",
+          "chroma_location": "center",
+          "field_order": "progressive",
+          "refs": 1,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1",
+          "time_base": "1/1000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "eng",
+            "ENCODER": "Lavc61.19.101 libvpx-vp9",
+            "DURATION": "00:00:15.680000000"
+          }
+        }
+      ],
+      "format": {
+        "filename": "artifacts/commercial/P1-07/resume-sequence.webm",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "matroska,webm",
+        "format_long_name": "Matroska / WebM",
+        "start_time": "0.000000",
+        "duration": "15.680000",
+        "size": "387910",
+        "bit_rate": "197913",
+        "probe_score": 100,
+        "tags": {
+          "ENCODER": "Lavf61.7.103"
+        }
+      }
+    }
+  },
+  "package": {
+    "reference": "3b32415",
+    "before": {
+      "mainBytes": 50818,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 406850
+    },
+    "after": {
+      "mainBytes": 55713,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 411745
+    },
+    "gameJSBeforeBytes": 50528,
+    "gameJSBytes": 55423,
+    "gameJSDeltaBytes": 4895,
+    "mainDeltaBytes": 4895,
+    "remainingMainBudget": 206431,
+    "fixtureInWechat": false,
+    "webFixtureChunks": [
+      {
+        "file": "whole-fixtures-DB71Kt8c.js",
+        "bytes": 385
+      }
+    ]
+  }
+}

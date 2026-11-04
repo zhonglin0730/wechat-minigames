@@ -1,0 +1,127 @@
+{
+  "reference": "9a44be7冻结的旧20关全部字段和顺序；P1-05 fixture原值",
+  "allUnchanged": true,
+  "fixtureDefinitionsUnchanged": true,
+  "levels": [
+    {
+      "levelId": 1,
+      "before": "fb0b8fcaf6a09cf6429c0415de6e42f16fca85dcd216f89e893e0816ff5f23b8",
+      "after": "fb0b8fcaf6a09cf6429c0415de6e42f16fca85dcd216f89e893e0816ff5f23b8",
+      "unchanged": true
+    },
+    {
+      "levelId": 2,
+      "before": "318382d5f616a7fb68aaddeb67f2955ef769d02bb46e3a9222a4d86b43e139b1",
+      "after": "318382d5f616a7fb68aaddeb67f2955ef769d02bb46e3a9222a4d86b43e139b1",
+      "unchanged": true
+    },
+    {
+      "levelId": 3,
+      "before": "b9f2292f856df9c9cc1e5f7cba9593b268d9570892c009999940736632697b78",
+      "after": "b9f2292f856df9c9cc1e5f7cba9593b268d9570892c009999940736632697b78",
+      "unchanged": true
+    },
+    {
+      "levelId": 4,
+      "before": "7a8721927b3202c2c76cc8869f07f12ec10d248431c75c6e45704e0a0b920176",
+      "after": "7a8721927b3202c2c76cc8869f07f12ec10d248431c75c6e45704e0a0b920176",
+      "unchanged": true
+    },
+    {
+      "levelId": 5,
+      "before": "b4476e0394a5e874ebd6da2d20f1bdeadc3d23c8866100860f9004d979724602",
+      "after": "b4476e0394a5e874ebd6da2d20f1bdeadc3d23c8866100860f9004d979724602",
+      "unchanged": true
+    },
+    {
+      "levelId": 6,
+      "before": "bf02ba13dde082cb88685d3da1840cdc5a149d7da263c6ee860cae4f2600acf3",
+      "after": "bf02ba13dde082cb88685d3da1840cdc5a149d7da263c6ee860cae4f2600acf3",
+      "unchanged": true
+    },
+    {
+      "levelId": 7,
+      "before": "279e28b482282f8a00b655a334f55040567d9164992c90ee7d440e26db111a21",
+      "after": "279e28b482282f8a00b655a334f55040567d9164992c90ee7d440e26db111a21",
+      "unchanged": true
+    },
+    {
+      "levelId": 8,
+      "before": "bc65cdafc9812ba4730e79677fb7f8569a5b3835a759a018c100803f78ea778e",
+      "after": "bc65cdafc9812ba4730e79677fb7f8569a5b3835a759a018c100803f78ea778e",
+      "unchanged": true
+    },
+    {
+      "levelId": 9,
+      "before": "530cd76bb69b95f4842f0b88991858462b787af7cc83ffd6ba1bc25b5555c8b3",
+      "after": "530cd76bb69b95f4842f0b88991858462b787af7cc83ffd6ba1bc25b5555c8b3",
+      "unchanged": true
+    },
+    {
+      "levelId": 10,
+      "before": "efa9e077f6f40c3ba63b33ac21f2b97663226194801a93f2d563145541e0d362",
+      "after": "efa9e077f6f40c3ba63b33ac21f2b97663226194801a93f2d563145541e0d362",
+      "unchanged": true
+    },
+    {
+      "levelId": 11,
+      "before": "76b0e3eef0194f1caaaf26cc177017c2a90b3b1139a5ce68e5e34effcff09c29",
+      "after": "76b0e3eef0194f1caaaf26cc177017c2a90b3b1139a5ce68e5e34effcff09c29",
+      "unchanged": true
+    },
+    {
+      "levelId": 12,
+      "before": "d16de8a830a0935aa9c2b68864f655f6f111f60c487299f61623e156082ce494",
+      "after": "d16de8a830a0935aa9c2b68864f655f6f111f60c487299f61623e156082ce494",
+      "unchanged": true
+    },
+    {
+      "levelId": 13,
+      "before": "e1b611e94cec4f447acfc52c249f70df3295ba278caccece8a38eec4294139ef",
+      "after": "e1b611e94cec4f447acfc52c249f70df3295ba278caccece8a38eec4294139ef",
+      "unchanged": true
+    },
+    {
+      "levelId": 14,
+      "before": "da62d4d0e2ba998ec1958787114ef0d8ae5b30d296fbb39952ba39b793579ea2",
+      "after": "da62d4d0e2ba998ec1958787114ef0d8ae5b30d296fbb39952ba39b793579ea2",
+      "unchanged": true
+    },
+    {
+      "levelId": 15,
+      "before": "0235275448b785f25aa8fa8dd46d19fe006c433b28545d3b4aa11086ab01b483",
+      "after": "0235275448b785f25aa8fa8dd46d19fe006c433b28545d3b4aa11086ab01b483",
+      "unchanged": true
+    },
+    {
+      "levelId": 16,
+      "before": "0fed0e87997c4e46d806f3f9a82b65b08971874d74380e8a33a61250e45eff72",
+      "after": "0fed0e87997c4e46d806f3f9a82b65b08971874d74380e8a33a61250e45eff72",
+      "unchanged": true
+    },
+    {
+      "levelId": 17,
+      "before": "23af24eca675be6733d1b3d3670f8887127f4a74fd4add471b227d790ae15cdd",
+      "after": "23af24eca675be6733d1b3d3670f8887127f4a74fd4add471b227d790ae15cdd",
+      "unchanged": true
+    },
+    {
+      "levelId": 18,
+      "before": "1f43a533427ea43b7f7d5558b782e80e2d0a631c67a2ef073580ccfc2711ff03",
+      "after": "1f43a533427ea43b7f7d5558b782e80e2d0a631c67a2ef073580ccfc2711ff03",
+      "unchanged": true
+    },
+    {
+      "levelId": 19,
+      "before": "030e1409a507af9453deb7ccd345c8e3068533f77921e6ac5f619d9802e9b1cc",
+      "after": "030e1409a507af9453deb7ccd345c8e3068533f77921e6ac5f619d9802e9b1cc",
+      "unchanged": true
+    },
+    {
+      "levelId": 20,
+      "before": "f5f392a6aef66a32173ccb2204eb65342f58a8153a7d8de5ab1eca79c1f16fd7",
+      "after": "f5f392a6aef66a32173ccb2204eb65342f58a8153a7d8de5ab1eca79c1f16fd7",
+      "unchanged": true
+    }
+  ]
+}

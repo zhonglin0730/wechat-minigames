@@ -1,0 +1,599 @@
+{
+  "checks": [
+    {
+      "name": "原请求续玩",
+      "requestId": "request-1",
+      "snapshot": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 1,
+        "status": "playing",
+        "remaining": [
+          "north",
+          "south",
+          "spine",
+          "foot",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 3,
+        "score": 700,
+        "combo": 0,
+        "maxCombo": 3,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": true,
+          "target": "side"
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "middle",
+          "phase": "playing",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      }
+    },
+    {
+      "name": "重开刷新配额",
+      "snapshot": {
+        "version": 2,
+        "challengeId": "challenge-2",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "base",
+          "key",
+          "side"
+        ],
+        "opportunities": 3,
+        "totalErrors": 0,
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "hint": {
+          "used": true,
+          "target": "key"
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "opening",
+          "phase": "playing",
+          "events": [],
+          "delta": 0,
+          "firstComplete": false
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "time": 464.69999999552965,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 0,
+      "combo": 0,
+      "errors": 0,
+      "remaining": 3
+    },
+    {
+      "time": 581.0999999940395,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 100,
+      "combo": 1,
+      "errors": 0,
+      "remaining": 3
+    },
+    {
+      "time": 696.3999999985099,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 100,
+      "combo": 0,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 921.3999999985099,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 100,
+      "combo": 0,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 1221.5,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 100,
+      "combo": 0,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 1452.2999999970198,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 100,
+      "combo": 0,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 328.30000000447035,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 100,
+      "combo": 0,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 704.8999999985099,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 200,
+      "combo": 1,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 802.6000000014901,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 400,
+      "combo": 2,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 952.2000000029802,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 400,
+      "combo": 2,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 1448.5,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 400,
+      "combo": 2,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 278.30000000447035,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 400,
+      "combo": 2,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 371.5,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 400,
+      "combo": 2,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 813.2000000029802,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 400,
+      "combo": 2,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 1114.1000000014901,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 3,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 1369.3000000044703,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 3,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 1905.9000000059605,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 3,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 2190.3000000044703,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 3,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 281.69999999552965,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 3,
+      "errors": 1,
+      "remaining": 2
+    },
+    {
+      "time": 658.5,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 0,
+      "errors": 2,
+      "remaining": 1
+    },
+    {
+      "time": 1226.0999999940395,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 0,
+      "errors": 3,
+      "remaining": 0
+    },
+    {
+      "time": 1637.2999999970198,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 0,
+      "errors": 3,
+      "remaining": 0
+    },
+    {
+      "time": 2322.1999999955297,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 0,
+      "errors": 3,
+      "remaining": 0
+    },
+    {
+      "time": 262,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 0,
+      "errors": 3,
+      "remaining": 0
+    },
+    {
+      "time": 856.8000000044703,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 700,
+      "combo": 0,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1008.6000000014901,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 800,
+      "combo": 1,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1120.3000000044703,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 1000,
+      "combo": 2,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1232.3000000044703,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 1300,
+      "combo": 3,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1338.1000000014901,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 1700,
+      "combo": 4,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1444,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 1,
+      "score": 2200,
+      "combo": 5,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1776.6000000014901,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 2,
+      "score": 2800,
+      "combo": 6,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1859.6000000014901,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 2,
+      "score": 3500,
+      "combo": 7,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1960.3999999985099,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 2,
+      "score": 4300,
+      "combo": 8,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 3742.5,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 2,
+      "score": 4300,
+      "combo": 8,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 300.09999999403954,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 2,
+      "score": 4300,
+      "combo": 8,
+      "errors": 3,
+      "remaining": 2
+    },
+    {
+      "time": 1343.5999999940395,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 0,
+      "combo": 0,
+      "errors": 0,
+      "remaining": 3
+    },
+    {
+      "time": 1581.6999999955297,
+      "trusted": true,
+      "type": "touch",
+      "target": "app",
+      "stageIndex": 0,
+      "score": 0,
+      "combo": 0,
+      "errors": 0,
+      "remaining": 3
+    }
+  ],
+  "errors": [],
+  "legacyUnchanged": true,
+  "video": {
+    "file": "artifacts/commercial/P1-07/resume-sequence.webm",
+    "bytes": 434990,
+    "recompressed": true,
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "vp9",
+          "codec_long_name": "Google VP9",
+          "profile": "Profile 0",
+          "codec_type": "video",
+          "codec_tag_string": "[0][0][0][0]",
+          "codec_tag": "0x0000",
+          "width": 390,
+          "height": 844,
+          "coded_width": 390,
+          "coded_height": 844,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "195:422",
+          "pix_fmt": "yuv420p",
+          "level": -99,
+          "color_range": "tv",
+          "chroma_location": "center",
+          "field_order": "progressive",
+          "refs": 1,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1",
+          "time_base": "1/1000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "eng",
+            "ENCODER": "Lavc61.19.101 libvpx-vp9",
+            "DURATION": "00:00:14.400000000"
+          }
+        }
+      ],
+      "format": {
+        "filename": "artifacts/commercial/P1-07/resume-sequence.webm",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "matroska,webm",
+        "format_long_name": "Matroska / WebM",
+        "start_time": "0.000000",
+        "duration": "14.400000",
+        "size": "434990",
+        "bit_rate": "241661",
+        "probe_score": 100,
+        "tags": {
+          "ENCODER": "Lavf61.7.103"
+        }
+      }
+    }
+  },
+  "mobile": "390×844/DPR2",
+  "desktop": "1280×900",
+  "wechatRealDevice": false
+}

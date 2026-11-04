@@ -1,0 +1,72 @@
+[
+  {
+    "name": "within-stage",
+    "status": "playing",
+    "stageIndex": 0,
+    "score": 100,
+    "combo": 0,
+    "maxCombo": 1,
+    "errors": 1,
+    "opportunities": 2,
+    "hintUsed": true,
+    "continueUsed": false,
+    "eventCount": 0,
+    "changed": []
+  },
+  {
+    "name": "before-stage-switch",
+    "status": "transition",
+    "stageIndex": 0,
+    "score": 400,
+    "combo": 2,
+    "maxCombo": 2,
+    "errors": 1,
+    "opportunities": 2,
+    "hintUsed": true,
+    "continueUsed": false,
+    "eventCount": 1,
+    "changed": []
+  },
+  {
+    "name": "after-stage-switch",
+    "status": "playing",
+    "stageIndex": 1,
+    "score": 700,
+    "combo": 3,
+    "maxCombo": 3,
+    "errors": 1,
+    "opportunities": 2,
+    "hintUsed": true,
+    "continueUsed": false,
+    "eventCount": 1,
+    "changed": []
+  },
+  {
+    "name": "pending-continue",
+    "status": "pendingContinue",
+    "stageIndex": 1,
+    "score": 700,
+    "combo": 0,
+    "maxCombo": 3,
+    "errors": 3,
+    "opportunities": 0,
+    "hintUsed": true,
+    "continueUsed": false,
+    "eventCount": 1,
+    "changed": []
+  },
+  {
+    "name": "completed-receipt",
+    "status": "completed",
+    "stageIndex": 2,
+    "score": 4300,
+    "combo": 8,
+    "maxCombo": 8,
+    "errors": 3,
+    "opportunities": 2,
+    "hintUsed": true,
+    "continueUsed": true,
+    "eventCount": 4,
+    "changed": []
+  }
+]

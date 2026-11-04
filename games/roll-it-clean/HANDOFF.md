@@ -1,6 +1,15 @@
 # 交接
 
-## 商业 v1.1 P1-06：幕切换与整关完成（当前，Web独立样例）
+## 商业 v1.1 P1-07：跨幕快照与本地恢复（当前，Web独立样例）
+
+- 单幕快照仍为version=1；整关version=2记录stageIndex/当前remaining及whole.recordKey/stageId/phase/有序事件凭证。裸ribbon ID可跨幕复用，不能丢掉幕身份。复用来源Level.id=1/3仍按整挑战ruleLevel=4校验3次机会；累计分数/最高连击上界要按已完成幕条数加当前移除数算，不能拿当前幕条数误判坏档。
+- 整关wholeProgress、快照和continueData现在同一Progress一次写入，禁止恢复P1-06分键双写；保留`:session:p1-06`键以继承挑战/请求序号，旧slot根成绩仅首次只读导入。恢复只装载已提交事件，不调用completeStage/success或重新发奖励；终幕completed凭证须与同条最佳/首通记录一致。P1-06从未保存的旧盘面无法追溯恢复，不能凭旧合同编造remaining。
+- transition保存的是已清空旧幕+事件，恢复重建240ms活动时间过渡；暂停可冻结，切幕后立即保存新幕。动画、手势、400ms去重时间戳不入档。免费提示走共享确认链，每挑战一次，跨幕/恢复不刷新；target卷走或切幕清掉但used保留；重开才给新配额。提示只高亮available，不自动卷/计错/扣星。
+- pending按原challengeId保存失败幕，兑现还核对stageIndex/recordKey。同请求的current和pending即使单独合法，幕归属不同也必须拒绝。迟到回调不能切新局；显式resumePending才回原幕，另一fixture入口拒绝。confirmed落盘后grant拒写，或grant成功但apply前中断，都要重用原请求/凭证；拒写保留最后成功全档，不能预支机会或谎称保存退出成功。未知内容/规则/事件/成绩档阻止覆盖。
+- 微信构建target=es2020，新的共享恢复代码用数组下标取末项，不依赖Array.at（打包转译不提供该运行时方法）。浏览器捕捉切幕前需在240ms内先按暂停冻结，再截图/保存；脚本明确断言status/index，防止截图耗时把“切幕前”偷换成切幕后。普通回归与专项结果文件分名，避免都叫browser-result.json而覆盖证据。
+- 新增24项冷恢复定向测试，326→350；原15项幕运行与27项单幕快照保留，check:levels162→186。Chrome构建产物实触在4个指定时点及最终结算共5次刷新，完整字段全部相同；录屏低于2000000字节，旧20关/fixture及13项规则输入保护文件未变。微信game.js55423字节，相对50528增加4895；主包55713，clay356032不变。复跑`node scripts/validate-p1-07.mjs`、证据复核`node scripts/report-p1-07.mjs`；合同见docs/commercial-v1/cross-stage-save.md。微信仅静态/API桩，真机、实际微信多幕入口、正式账号/广告、Cocos和上传未做，无Git写操作。
+
+## 商业 v1.1 P1-06：幕切换与整关完成（事件边界沿用，保存由P1-07覆盖）
 
 - `render/game.ts`用setBoard/advanceStage只重建盘面，保留同一createScore/createMistakes实例；不能用start切幕，也不能让中间幕走旧mergeBest/onComplete。只有重开创建新挑战/新计分。fixture来源Level.id=1/3只是盘面身份，整个挑战显式ruleLevel=4，保证3次机会；未来教学样板不能照抄来源ID推断规则。
 - `core/whole-run.ts`在真实tryRemove清空后登记本地stage_completed；终幕才登记level_completed并在一次成绩提交内更新最佳/首通键/目录解锁。先关闭phase，再登记/写入，以challengeId+stageIndex拒绝旧/重复回调；100次重复终幕只提交一次。低分重玩仍有整关完成事件，但firstComplete=false且最佳不降。本轮没有猫/券/装饰发放模块，不把stage事件当长期奖励入口。

@@ -1,0 +1,29 @@
+{
+  "missingLinks": [],
+  "linkCount": 46,
+  "pageErrors": [],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "title": "P1-07 跨幕恢复验收",
+      "headings": 6,
+      "bodyOverflow": false,
+      "images": true,
+      "video": 4
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "P1-07 跨幕恢复验收",
+      "headings": 6,
+      "bodyOverflow": false,
+      "images": true,
+      "video": 4
+    }
+  ]
+}

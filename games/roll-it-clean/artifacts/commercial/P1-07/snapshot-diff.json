@@ -1,0 +1,608 @@
+{
+  "source": "vite-dev",
+  "comparisons": [
+    {
+      "name": "within-stage",
+      "before": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "base",
+          "key"
+        ],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": true,
+          "target": "key"
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "opening",
+          "phase": "playing",
+          "events": [],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "after": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "base",
+          "key"
+        ],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": true,
+          "target": "key"
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "opening",
+          "phase": "playing",
+          "events": [],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "changed": []
+    },
+    {
+      "name": "before-stage-switch",
+      "before": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 0,
+        "status": "transition",
+        "remaining": [],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 400,
+        "combo": 2,
+        "maxCombo": 2,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "opening",
+          "phase": "transition",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "after": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 0,
+        "status": "transition",
+        "remaining": [],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 400,
+        "combo": 2,
+        "maxCombo": 2,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "opening",
+          "phase": "transition",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "changed": []
+    },
+    {
+      "name": "after-stage-switch",
+      "before": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 1,
+        "status": "playing",
+        "remaining": [
+          "north",
+          "south",
+          "spine",
+          "foot",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 700,
+        "combo": 3,
+        "maxCombo": 3,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "middle",
+          "phase": "playing",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "after": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 1,
+        "status": "playing",
+        "remaining": [
+          "north",
+          "south",
+          "spine",
+          "foot",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 700,
+        "combo": 3,
+        "maxCombo": 3,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "middle",
+          "phase": "playing",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "changed": []
+    },
+    {
+      "name": "pending-continue",
+      "before": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 1,
+        "status": "pendingContinue",
+        "remaining": [
+          "north",
+          "south",
+          "spine",
+          "foot",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 3,
+        "score": 700,
+        "combo": 0,
+        "maxCombo": 3,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1"
+        },
+        "pendingReward": {
+          "requestId": "request-1",
+          "challengeId": "challenge-1",
+          "key": "challenge-1:continue_index_1",
+          "source": "tutorial",
+          "phase": "confirmed",
+          "applied": false
+        },
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "middle",
+          "phase": "playing",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "after": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 1,
+        "status": "pendingContinue",
+        "remaining": [
+          "north",
+          "south",
+          "spine",
+          "foot",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 3,
+        "score": 700,
+        "combo": 0,
+        "maxCombo": 3,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1"
+        },
+        "pendingReward": {
+          "requestId": "request-1",
+          "challengeId": "challenge-1",
+          "key": "challenge-1:continue_index_1",
+          "source": "tutorial",
+          "phase": "confirmed",
+          "applied": false
+        },
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "middle",
+          "phase": "playing",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            }
+          ],
+          "delta": 0,
+          "firstComplete": false
+        }
+      },
+      "changed": []
+    },
+    {
+      "name": "completed-receipt",
+      "before": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 2,
+        "status": "completed",
+        "remaining": [],
+        "opportunities": 2,
+        "totalErrors": 3,
+        "score": 4300,
+        "combo": 8,
+        "maxCombo": 8,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": true
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "closing",
+          "phase": "completed",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            },
+            {
+              "score": 2200,
+              "combo": 5,
+              "maxCombo": 5,
+              "errors": 3,
+              "opportunities": 2,
+              "continueUsed": true,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 1,
+              "stageId": "middle",
+              "type": "stage_completed"
+            },
+            {
+              "score": 4300,
+              "combo": 8,
+              "maxCombo": 8,
+              "errors": 3,
+              "opportunities": 2,
+              "continueUsed": true,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 2,
+              "stageId": "closing",
+              "type": "stage_completed"
+            },
+            {
+              "score": 4300,
+              "combo": 8,
+              "maxCombo": 8,
+              "errors": 3,
+              "opportunities": 2,
+              "continueUsed": true,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 2,
+              "stageId": "closing",
+              "type": "level_completed",
+              "firstComplete": true,
+              "delta": 4300
+            }
+          ],
+          "delta": 4300,
+          "firstComplete": true
+        }
+      },
+      "after": {
+        "version": 2,
+        "challengeId": "challenge-1",
+        "levelId": 2,
+        "contentVersion": "fixture-p1-05-v1",
+        "rulesVersion": "whole-v1.1",
+        "stageIndex": 2,
+        "status": "completed",
+        "remaining": [],
+        "opportunities": 2,
+        "totalErrors": 3,
+        "score": 4300,
+        "combo": 8,
+        "maxCombo": 8,
+        "hint": {
+          "used": true
+        },
+        "continue": {
+          "used": true
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null,
+        "whole": {
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageId": "closing",
+          "phase": "completed",
+          "events": [
+            {
+              "score": 400,
+              "combo": 2,
+              "maxCombo": 2,
+              "errors": 1,
+              "opportunities": 2,
+              "continueUsed": false,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 0,
+              "stageId": "opening",
+              "type": "stage_completed"
+            },
+            {
+              "score": 2200,
+              "combo": 5,
+              "maxCombo": 5,
+              "errors": 3,
+              "opportunities": 2,
+              "continueUsed": true,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 1,
+              "stageId": "middle",
+              "type": "stage_completed"
+            },
+            {
+              "score": 4300,
+              "combo": 8,
+              "maxCombo": 8,
+              "errors": 3,
+              "opportunities": 2,
+              "continueUsed": true,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 2,
+              "stageId": "closing",
+              "type": "stage_completed"
+            },
+            {
+              "score": 4300,
+              "combo": 8,
+              "maxCombo": 8,
+              "errors": 3,
+              "opportunities": 2,
+              "continueUsed": true,
+              "challengeId": "challenge-1",
+              "levelId": "contract-example",
+              "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "stageIndex": 2,
+              "stageId": "closing",
+              "type": "level_completed",
+              "firstComplete": true,
+              "delta": 4300
+            }
+          ],
+          "delta": 4300,
+          "firstComplete": true
+        }
+      },
+      "changed": []
+    }
+  ],
+  "allEqual": true
+}
