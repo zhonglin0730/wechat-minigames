@@ -1,0 +1,17 @@
+import { parseRecords, type Records } from './records';
+export interface Progress {version:3;bests:Records;currentLevel:number;unlockedLevel:number;tutorialDone:boolean;soundEnabled:boolean;freeContinueUsed:boolean;failureStreaks:Record<number,number>;mistakeRuleSeen:boolean;}
+const boundedLevel=(value:unknown,count:number)=>typeof value==='number'&&Number.isInteger(value)&&value>=1&&value<=count?value:1;
+export function parseProgress(value:unknown,legacy:unknown,legacySound:unknown,count:number):Progress {
+ const row=typeof value==='object'&&value!==null&&!Array.isArray(value)?value as Record<string,unknown>:{};
+ const current=row.version===2||row.version===3;
+ const bests=parseRecords(current?row.bests:legacy);
+ const completed=Object.keys(bests).map(Number).filter(n=>n<=count);
+ const unlockedLevel=Math.min(count,Math.max(1,...completed.map(n=>n+1),current?boundedLevel(row.unlockedLevel,count):1));
+ const failureStreaks:Record<number,number>={};
+ if(row.version===3&&typeof row.failureStreaks==='object'&&row.failureStreaks!==null&&!Array.isArray(row.failureStreaks)){
+  for(const [key,n] of Object.entries(row.failureStreaks))if(/^\d+$/.test(key)&&Number(key)>=11&&Number(key)<=count&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0)failureStreaks[Number(key)]=Math.min(n,2);
+ }
+ // 旧版最后一关已完成时，新内容发布后继续到11；基线十关仍留在10。
+ const currentLevel=row.version===2&&row.currentLevel===10&&bests[10]!==undefined&&count>10?11:current?Math.min(boundedLevel(row.currentLevel,count),unlockedLevel):unlockedLevel;
+ return {version:3,bests,currentLevel,unlockedLevel,tutorialDone:current?row.tutorialDone===true:completed.length>0,soundEnabled:current?row.soundEnabled!==false:legacySound!=='off',freeContinueUsed:row.version===3&&row.freeContinueUsed===true,failureStreaks,mistakeRuleSeen:row.version===3&&row.mistakeRuleSeen===true};
+}

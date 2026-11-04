@@ -28,3 +28,9 @@ describe('触摸命中',()=>{
   expect(ribbons.map(r=>r.id)).toEqual(['bottom','top']);expect(none.size).toBe(0);
  });
 });
+
+it('细纸带可按实际显示比例扩到44像素，仍优先真实纸面',()=>{
+ const ribbons:Ribbon[]=[{id:'thin',x:100,y:100,length:100,width:10,axis:'h',from:'start',z:0,color:0}];
+ expect(hitRibbon(ribbons,new Set(),150,80,44)?.id).toBeUndefined();
+ expect(hitRibbon(ribbons,new Set(),150,84,44)?.id).toBe('thin');
+});

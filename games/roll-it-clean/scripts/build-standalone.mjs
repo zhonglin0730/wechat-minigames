@@ -7,5 +7,5 @@ let html=readFileSync('index.html','utf8');
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js'))??bundle.outputFiles[0];
 const css=readFileSync('src/style.css','utf8');
 html=html.replace(/<script type="module" src="[^"]+"><\/script>/,()=>`<style>${css}</style><script>${js.text.replaceAll('</script','<\\/script')}</script>`);
-writeFileSync('/workspace/卷个干净-试玩-v9.html',html);
-console.log('v9 单文件字节数',Buffer.byteLength(html));
+writeFileSync('/workspace/卷个干净-试玩-v11.html',html);
+console.log('v11 单文件字节数',Buffer.byteLength(html));

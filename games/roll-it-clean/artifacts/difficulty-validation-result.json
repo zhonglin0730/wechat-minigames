@@ -1,0 +1,93 @@
+[
+  {
+    "id": "npm-test",
+    "command": "npm test",
+    "startedAt": "2026-11-04T15:01:33.632Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/npm-test.log"
+  },
+  {
+    "id": "tsc",
+    "command": "npx tsc --noEmit",
+    "startedAt": "2026-11-04T15:01:37.482Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/tsc.log"
+  },
+  {
+    "id": "check",
+    "command": "npm run check",
+    "startedAt": "2026-11-04T15:01:38.852Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/check.log"
+  },
+  {
+    "id": "build",
+    "command": "npm run build",
+    "startedAt": "2026-11-04T15:01:39.932Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/build.log"
+  },
+  {
+    "id": "build-wechat",
+    "command": "npm run build:wechat",
+    "startedAt": "2026-11-04T15:01:41.677Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/build-wechat.log"
+  },
+  {
+    "id": "wechat",
+    "command": "npm run test:wechat",
+    "startedAt": "2026-11-04T15:01:41.858Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/wechat.log"
+  },
+  {
+    "id": "levels",
+    "command": "npm run check:levels",
+    "startedAt": "2026-11-04T15:01:52.905Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/levels.log"
+  },
+  {
+    "id": "report-levels",
+    "command": "npm run report:levels",
+    "startedAt": "2026-11-04T15:01:56.229Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/report-levels.log"
+  },
+  {
+    "id": "standalone-build",
+    "command": "node scripts/build-standalone.mjs",
+    "startedAt": "2026-11-04T15:01:58.713Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/standalone-build.log"
+  },
+  {
+    "id": "standalone",
+    "command": "node scripts/verify-standalone.mjs",
+    "startedAt": "2026-11-04T15:01:58.796Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/standalone.log"
+  },
+  {
+    "id": "browser",
+    "command": "npm run test:browser",
+    "startedAt": "2026-11-04T15:02:02.966Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/browser.log"
+  },
+  {
+    "id": "visual-review",
+    "command": "node scripts/review-difficulty.mjs",
+    "startedAt": "2026-11-04T15:07:37.570Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/visual-review.log"
+  },
+  {
+    "id": "diff-check",
+    "command": "git diff --check",
+    "startedAt": "2026-11-04T15:07:44.359Z",
+    "exitCode": 0,
+    "log": "artifacts/difficulty-validation/diff-check.log"
+  }
+]

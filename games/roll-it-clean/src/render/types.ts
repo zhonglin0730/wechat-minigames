@@ -9,6 +9,7 @@ export interface CanvasContext {
  fillRect(x:number,y:number,w:number,h:number):void;
  strokeRect(x:number,y:number,w:number,h:number):void;
  clearRect(x:number,y:number,w:number,h:number):void;
+ clip():void;
  beginPath():void; closePath():void; fill():void; stroke():void;
  ellipse(x:number,y:number,rx:number,ry:number,rotation:number,start:number,end:number):void;
  moveTo(x:number,y:number):void; lineTo(x:number,y:number):void;
@@ -23,4 +24,4 @@ export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
 export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone',combo?:number):void;}
 import type { Records } from '../core/records';
-export interface GameHost {art?:ArtAssets;records?:Records;saveRecords?(records:Records):boolean;now():number;sound:GameAudio;update():void;}
+export interface GameHost {art?:ArtAssets;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;now():number;sound:GameAudio;update():void;}

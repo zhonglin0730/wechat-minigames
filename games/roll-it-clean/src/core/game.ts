@@ -19,12 +19,14 @@ export function solve(level: Level): string[] | null { if (validateLevel(level).
 
 // 穷举所有合法选择；记忆状态避免重复遍历，验证任意顺序都能清空。
 export function auditOrders(level: Level): {safe:boolean; states:number} {
+ // 阻挡集合静态且移除单调：当前阻挡恰好是初始阻挡减去 removed。
+ const dependencies=new Map(level.ribbons.map(r=>[r.id,blockers(level,r.id,new Set()).map(b=>b.id)]));
  const seen=new Set<string>();
  function visit(removed:Set<string>):boolean {
   const key=level.ribbons.map(r=>removed.has(r.id)?'1':'0').join('');
   if(seen.has(key))return true;seen.add(key);
   if(removed.size===level.ribbons.length)return true;
-  const choices=available(level,removed);
+  const choices=level.ribbons.filter(r=>!removed.has(r.id)&&dependencies.get(r.id)!.every(id=>removed.has(id)));
   return choices.length>0&&choices.every(r=>visit(new Set(removed).add(r.id)));
  }
  return {safe:validateLevel(level).length===0&&visit(new Set()),states:seen.size};

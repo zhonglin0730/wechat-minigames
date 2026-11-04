@@ -2,58 +2,63 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
 const bundle=await build({stdin:{contents:"export * from './src/core/levels';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,available,paperPoint,hitRibbon,boardPoint,stageUnit}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const {levels,available,paperPoint,hitRibbon,fitBoard,productLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const source=readFileSync('dist-wechat/game.js','utf8');
-const forbidden=/\b(document|window|localStorage|AudioContext|ResizeObserver|devicePixelRatio|HTMLElement|HTMLCanvasElement|performance)\b/g;
-const hits=source.match(forbidden);if(hits)throw Error(`微信产物含浏览器专属全局：${hits.join(', ')}`);
+const hits=source.match(/\b(document|window|localStorage|AudioContext|ResizeObserver|devicePixelRatio|HTMLElement|HTMLCanvasElement|performance)\b/g);
+if(hits)throw Error(`微信产物含浏览器专属全局：${hits.join(', ')}`);
 const config=JSON.parse(readFileSync('dist-wechat/game.json','utf8'));
 if(!config.subpackages.some(p=>p.name==='clay'&&p.root==='clay/'))throw Error('缺少 clay 分包声明');
 const manifest=JSON.parse(readFileSync('assets/clay/manifest.json','utf8'));
-async function run(legacy,audioEnabled=false,mode='ready'){
+const assert=(value,message)=>{if(!value)throw Error(message);};
+async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  let played=0,drawn=0,loaded=0,failed=0,frames=0,scheduled,subpackage,now=1000,texts=[];const handlers={},storage=new Map(),pending=[];
- const noop=()=>{};const ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{if(!image.decoded)throw Error('图片未就绪就绘制');drawn++;}};
- for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
+ if(migrate){storage.set('roll-it-clean:records:v1',{1:600,2:1000});storage.set('sound','off');}
+ const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{assert(image.decoded,'图片未就绪就绘制');drawn++;}};
+ for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
  ctx.fillText=text=>texts.push(text);
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
  const wx={loadSubpackage:options=>{subpackage=options;},createImage:()=>{
-  const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>'clay/'+r.file===path);if(!row||!existsSync('dist-wechat/'+path))throw Error('资源路径不存在 '+path);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='black'){failed++;image.onerror();}else{image.decoded=true;loaded++;image.onload();}});}};return image;
- },createCanvas:()=>({getContext:()=>ctx}),getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,v),getSystemInfoSync:()=>info,onTouchStart:f=>handlers.start=f,onWindowResize:f=>handlers.resize=f,onShow:f=>handlers.show=f};
+  const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>'clay/'+r.file===path);assert(row&&existsSync('dist-wechat/'+path),'资源路径不存在 '+path);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='black'){failed++;image.onerror();}else{image.decoded=true;loaded++;image.onload();}});}};return image;
+ },createCanvas:()=>({getContext:()=>ctx}),getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,structuredClone(v)),getSystemInfoSync:()=>info,onTouchStart:f=>handlers.start=f,onWindowResize:f=>handlers.resize=f,onShow:f=>handlers.show=f,onHide:f=>handlers.hide=f};
  if(audioEnabled)wx.createWebAudioContext=()=>({sampleRate:22050,currentTime:0,destination:{},resume:()=>Promise.resolve(),createBuffer:(_,length)=>({getChannelData:()=>new Float32Array(length)}),createBufferSource:()=>({connect:noop,start:()=>played++}),createGain:()=>({gain:{value:0},connect:noop})});
  if(!legacy){wx.getWindowInfo=()=>info;wx.getMenuButtonBoundingClientRect=()=>({bottom:54});}
- const top=legacy?30:62,stageY=top+100,stageHeight=844-stageY-34-84;
+ const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
- function tick(){now+=16;texts=[];const f=scheduled;scheduled=undefined;f(now);}
- for(let i=0;i<10;i++)tick();if(drawn)throw Error('分包返回前不应绘制图片');
- if(mode==='subpackageFailure')subpackage.fail();else{subpackage.success();if(drawn)throw Error('图片解码前不应绘制');pending.forEach(f=>f());await Promise.resolve();await Promise.resolve();}
- for(let i=0;i<3;i++)tick();
- if(mode!=='subpackageFailure'&&(!drawn||loaded+failed!==manifest.assets.length))throw Error('未覆盖图片就绪绘制');
- if(mode==='subpackageFailure'&&drawn)throw Error('分包失败未回退');
- if(!texts.includes('声音开'))throw Error('微信声音开按钮未绘制');
- handlers.start({touches:[{clientX:195,clientY:top+80}]});tick();
- if(!texts.includes('声音关')||storage.get('sound')!=='off')throw Error('微信关闭声音未更新或保存');
- handlers.start({touches:[{clientX:195,clientY:top+80}]});tick();
- if(!texts.includes('声音开')||storage.get('sound')!=='on')throw Error('微信开启声音未更新或保存');
- handlers.start({touches:[{clientX:60,clientY:top+80}]});tick();
- const unit=stageUnit(366,stageHeight),ox=(366-360*unit)/2;
- handlers.start({touches:[{clientX:12+ox+100*unit,clientY:stageY+177*unit}]});tick();
- const r=available(levels[0],new Set())[0];let point;
- for(const u of [.5,.25,.75,.1,.9]){const p=paperPoint(r,r.length*u,r.width/2);if(hitRibbon(levels[0].ribbons,new Set(),p.x,p.y)?.id===r.id){point=p;break;}}
- if(!point)throw Error('未找到微信点按位置');const display=boardPoint(point.x,point.y);
- handlers.start({touches:[{clientX:12+ox+display.x*unit,clientY:stageY+display.y*unit}]});
- const removed=new Set([r.id]);
- while(removed.size<levels[0].ribbons.length){const ribbon=available(levels[0],removed)[0];let target;
-  for(const u of [.5,.25,.75,.1,.9]){const p=paperPoint(ribbon,ribbon.length*u,ribbon.width/2);if(hitRibbon(levels[0].ribbons,removed,p.x,p.y)?.id===ribbon.id){target=p;break;}}
-  if(!target)throw Error('清关点不可见');const q=boardPoint(target.x,target.y);handlers.start({touches:[{clientX:12+ox+q.x*unit,clientY:stageY+q.y*unit}]});removed.add(ribbon.id);
+ function tick(dt=16){now+=dt;texts=[];const f=scheduled;scheduled=undefined;f(now);}
+ const touch=(x,y)=>{handlers.start({touches:[{clientX:x*u,clientY:y*u}]});tick();};
+ const saved=()=>storage.get('roll-it-clean:save:v3');
+ for(let i=0;i<10;i++)tick();assert(!drawn,'分包返回前绘制了图片');
+ if(mode==='subpackageFailure')subpackage.fail();else{subpackage.success();assert(!drawn,'图片解码前绘制');pending.forEach(f=>f());await Promise.resolve();await Promise.resolve();}
+ tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
+ assert(texts.includes('卷个干净')&&texts.includes(migrate?'总分 1600':'总分 0'),'微信首页未渲染或旧总分丢失');
+ // 胶囊下方才允许点按按钮。
+ touch(307,layout.header.y+24);assert(texts.includes('设置'),'设置入口无法点按');
+ assert(texts.includes(migrate?'声音关':'声音开'),'音效迁移错误');touch(180,center-4);assert(saved().soundEnabled===migrate,'声音设置未保存');touch(180,center-4);assert(saved().soundEnabled===!migrate,'声音无法恢复');touch(180,center+58);
+ touch(180,layout.homeCenter+210);assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
+ touch(180,layout.homeCenter+142);assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
+ if(!migrate){assert(texts.includes('跳过教学')&&texts.includes('点一下最上面那条，把它卷走'),'首次教学文字或跳过按钮缺失');touch(180,layout.decoration.y+13);assert(!texts.includes('跳过教学'),'无法跳过教学');}
+ // 从暂停音效开关、重来、继续与切后台恢复。
+ touch(310,layout.header.y+24);assert(texts.includes('继续卷'),'暂停失败');touch(180,center-4);assert(saved().soundEnabled===migrate,'局内音效未保存');touch(180,center-4);touch(180,center+58);assert(texts.includes(migrate?'第 3 关':'第 1 关'),'重来失败');
+ handlers.hide();tick();assert(texts.includes('继续卷'),'切后台未暂停');tick(5000);touch(180,center-66);
+ const startLevel=migrate?3:1;
+ for(let n=startLevel;n<=20;n++){
+  if(texts.includes('知道了'))touch(180,center+76);
+  const level=levels[n-1],removed=new Set(),fit=fitBoard(level.ribbons,layout.board.w,layout.board.h);
+  while(removed.size<level.ribbons.length){const r=available(level,removed)[0];let target;
+   for(const a of [.5,.25,.75,.1,.9])for(const b of [.5,.25,.75]){const p=paperPoint(r,r.length*a,r.width*b);if(hitRibbon(level.ribbons,removed,p.x,p.y)?.id===r.id)target=p;}
+   assert(target,'未找到清关点');touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);removed.add(r.id);
+  }
+  tick(1100);assert(texts.includes('干净了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
+  touch(180,center+207);assert(texts.includes(n===20?'都卷完了':`第 ${n+1} 关`),'下一关/完结无法点按');
  }
- for(let i=0;i<70;i++)tick();
- if(!texts.includes('干净了')||storage.get('roll-it-clean:records:v1')?.[1]!==600)throw Error('微信真实输入未清关保存');
- // 结算隐藏底栏后，按钮位于旧底栏区域，仍必须可点。
- const winUnit=stageUnit(366,844-stageY-34-4);handlers.start({touches:[{clientX:195,clientY:stageY+652*winUnit}]});tick();
- if(!texts.includes('第 2 关'))throw Error('微信结算下一关命中失败');
- handlers.resize();handlers.show();tick();
- if(audioEnabled&&!played)throw Error('未覆盖 WebAudio 播放分支');if(frames<80)throw Error('未运行足够帧');
- return {mode:legacy?'getSystemInfoSync 回退':'getWindowInfo',assets:mode,frames,loaded,failed,drawCalls:drawn,delayedFallbackChecked:true,clearAndNextChecked:true,soundButtonChecked:true,capsuleChecked:!legacy,audio:audioEnabled?'缓冲节点合成':'静音回退',played,storage:storage.size};
+ assert(texts.includes(`总分 ${perfectTotal}`)&&saved().currentLevel===20,'终局总分或进度错误');
+ touch(180,center+188);assert(texts.includes('选择关卡'),'完结选关失败');touch(50,layout.header.y+24);assert(texts.includes('都卷完了'),'选关返回错误');touch(180,center+256);assert(texts.includes('卷个干净'),'完结回首页失败');
+ handlers.resize();handlers.show();tick();if(audioEnabled&&!migrate)assert(played>0,'未覆盖音频分支');
+ // 重载同一构建产物，验证原生对象存档确实恢复。
+ vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${perfectTotal}`),'重启丢失总分');touch(180,layout.homeCenter+142);assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
+ return {windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,migratedLegacyRecords:migrate,frames,loaded,failed,drawCalls:drawn,allTwentyLevels:!migrate,completeFlow:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:layout.cats.every(c=>c.y>layout.board.y+layout.board.h&&c.y+c.h<=layout.height-layout.bottom)};
 }
-const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true)],realDevice:false};
-mkdirSync('artifacts',{recursive:true});writeFileSync('artifacts/wechat-result.json',JSON.stringify(result,null,2));console.log('静态检查、微信图片就绪/延迟/失败桩通过（不是微信真机验证）',result);
+const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true)],realDevice:false};
+mkdirSync('artifacts',{recursive:true});writeFileSync('artifacts/wechat-result.json',JSON.stringify(result,null,2));console.log('微信产物静态与四组API桩完整流程通过（未做微信真机验证）',result);

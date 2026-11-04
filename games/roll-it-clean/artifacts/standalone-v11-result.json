@@ -1,0 +1,11 @@
+{
+  "first": 600,
+  "second": 1000,
+  "total": 1600,
+  "reloadPersists": true,
+  "continueLevel": 3,
+  "tutorialOnce": true,
+  "soundReloadPersists": true,
+  "externalRequests": [],
+  "pageErrors": []
+}

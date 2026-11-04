@@ -1,4 +1,5 @@
-export type RewardedResult = 'rewarded' | 'dismissed' | 'unavailable';
+import type { RewardedResult } from '../core/continue';
+export type { RewardedResult } from '../core/continue';
 export type ContinueReason = 'soft-failure';
 export interface RewardedAds { showRewardedVideo(): Promise<RewardedResult> }
 export function createContinue(ads:RewardedAds){

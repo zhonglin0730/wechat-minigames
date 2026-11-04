@@ -1,0 +1,173 @@
+import { levels as defaultLevels } from '../core/levels';
+import type { Level } from '../core/game';
+import type { RewardedResult } from '../core/continue';
+import type { Progress } from '../core/progress';
+import { totalScore } from '../core/records';
+import { copy, productCopy as words, difficultyCopy as diff } from '../copy';
+import { createGame } from './game';
+import { plaque, sprite } from './clay';
+import { productLayout, type Rect } from './layout';
+import type { ArtAssets, CanvasContext, GameAudio } from './types';
+export type Screen='home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'assist';
+export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;}
+export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;sound:GameAudio;}
+export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels){
+ let progress=host.progress,screen:Screen='home',settingsReturn:Screen='home',levelReturn:Screen='home';
+ let width=390,height=844,layout=productLayout(width,height),tutorial=false,saved=true;
+ let gameTime=0,lastFrame=host.now(),freeContinueAvailable=false;
+ const failureReason='soft-failure' as const;
+ host.sound.enabled=progress.soundEnabled;
+ function persist(){saved=host.save({...progress,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}});}
+ const game=createGame(ctx,{art:host.art,records:progress.bests,now:()=>gameTime,sound:host.sound,update(){},onComplete:bests=>{
+  const level=game.state().level;progress={...progress,bests,currentLevel:Math.min(level+1,levels.length),unlockedLevel:Math.max(progress.unlockedLevel,Math.min(level+1,levels.length)),failureStreaks:{...progress.failureStreaks,[level]:0}};
+  if(tutorial){tutorial=false;game.setTutorial(false);}
+  persist();return saved;
+ }},levels);
+ function resize(w:number,h:number,top=0,bottom=0){width=w;height=h;layout=productLayout(w,h,top,bottom);game.resize(layout.board.w,layout.board.h,layout.unit);}
+ function start(n:number){if(n<1||n>progress.unlockedLevel||n>levels.length)return;progress={...progress,currentLevel:n};tutorial=n===1&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};const assisted=n>=11&&(progress.failureStreaks[n]??0)>=2;
+  const rule=n>=11&&!progress.mistakeRuleSeen;
+  if(rule)progress={...progress,mistakeRuleSeen:true};
+  freeContinueAvailable=false;persist();game.start(n-1,assisted);game.setTutorial(tutorial);screen=assisted?'assist':rule?'rule':'playing';lastFrame=host.now();}
+ function fail(){
+  const level=game.state().level;freeContinueAvailable=!progress.freeContinueUsed;
+  // 首败资格在提供时登记；退出或刷新不能反复领取“第一次”。
+  progress={...progress,freeContinueUsed:true,failureStreaks:{...progress.failureStreaks,[level]:Math.min(2,(progress.failureStreaks[level]??0)+1)}};
+  screen='failure';persist();
+ }
+ function resumeFailure(){if(screen!=='failure')return;game.continueRun();freeContinueAvailable=false;screen='playing';lastFrame=host.now();}
+ // 将来广告入口可把 ads.ts 的三态结果交给此挂点；本轮没有调用者或视频控件。
+ function resolveContinue(result:RewardedResult){if(result==='rewarded')resumeFailure();}
+
+ function pause(){if(screen==='playing'){screen='pause';lastFrame=host.now();}}
+ function controls():Control[]{
+  const y=layout.header.y,center=(layout.top+layout.height-layout.bottom)/2;
+  const button=(id:string,label:string,x:number,y:number,w:number,h=48,primary=false):Control=>({id,label,x,y,w,h,primary});
+  if(screen==='home')return [button('start',Object.keys(progress.bests).length?words.continue:words.start,64,layout.homeCenter+110,232,64,true),button('levels',copy.choose,64,layout.homeCenter+186,232),button('settings',words.settings,266,y,82)];
+  if(screen==='levels'){const columns=levels.length>10?4:2,w=columns===4?76:154,gap=columns===4?8:12;
+   return [button('back',words.back,12,y,76),...levels.map((_,i)=>({...button(`level-${i+1}`,words.levelAccess(i+1,progress.bests[i+1],i+1>progress.unlockedLevel),18+(i%columns)*(w+gap),center-238+Math.floor(i/columns)*92,w,80),disabled:i+1>progress.unlockedLevel}))];}
+  if(screen==='failure')return [...(freeContinueAvailable?[button('free-continue',diff.freeContinue,64,center+20,232,56,true)]:[]),button('restart',diff.restart,64,center+92,232),button('levels',diff.select,64,center+154,232)];
+  if(screen==='rule'||screen==='assist')return [button('understood',diff.understood,72,center+50,216,52,true)];
+  if(screen==='playing')return [button('pause',words.pause,272,y,76),...(tutorial?[button('skip',words.skip,120,layout.decoration.y,120,44)]:[])];
+  if(screen==='pause'||screen==='settings'){
+   const list=[button('sound',progress.soundEnabled?copy.soundOn:copy.soundOff,72,center-28,216)];
+   if(screen==='pause')list.unshift(button('resume',words.resume,72,center-92,216,52,true));
+   if(screen==='pause')list.push(button('restart',copy.restart,72,center+34,216));
+   list.push(button(screen==='pause'?'home':'close',screen==='pause'?words.home:words.back,72,center+(screen==='pause'?96:34),216));
+   return list;
+  }
+  if(screen==='win')return [button('next',game.state().level===levels.length?words.finish:copy.next,64,center+177,232,60,true),button('levels',words.select,36,center+249,138),button('replay',copy.replay,186,center+249,138)];
+  return [button('levels',words.endAction,64,center+158,232,60,true),button('home',words.homeAction,64,center+232,232)];
+ }
+ function activate(id:string){
+  if(!controls().some(c=>c.id===id&&!c.disabled))return;
+  host.sound.unlock();
+  if(id==='free-continue'){resumeFailure();return;}
+  if(id==='understood'){screen='playing';lastFrame=host.now();return;}
+  if(id==='start'){start(progress.currentLevel);return;}
+  if(id.startsWith('level-')){start(Number(id.slice(6)));return;}
+  if(id==='pause'){pause();return;}
+  if(id==='settings'){settingsReturn=screen;screen='settings';return;}
+  if(id==='levels'){levelReturn=screen;screen='levels';return;}
+  if(id==='back'){screen=levelReturn;return;}
+  if(id==='close'){screen=settingsReturn;return;}
+  if(id==='resume'){screen='playing';lastFrame=host.now();return;}
+  if(id==='skip'){tutorial=false;game.setTutorial(false);return;}
+  if(id==='sound'){progress={...progress,soundEnabled:!progress.soundEnabled};host.sound.enabled=progress.soundEnabled;persist();return;}
+  if(id==='home'){screen='home';return;}
+  if(id==='restart'||id==='replay'){start(game.state().level);return;}
+  if(id==='next'){if(game.state().level===levels.length)screen='end';else start(game.state().level+1);}
+ }
+ function input(x:number,y:number){
+  const px=x/layout.unit,py=y/layout.unit;
+  const c=controls().find(c=>px>=c.x&&px<=c.x+c.w&&py>=c.y&&py<=c.y+c.h);
+  if(c){activate(c.id);return;}
+  const b=layout.board;
+  if(screen==='playing'&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){host.sound.unlock();game.input(px-b.x,py-b.y);if(game.state().mistakes.failed)fail();}
+ }
+ function text(label:string,x:number,y:number,size=16,color='#683d26',align='center',bold=true){ctx.fillStyle=color;ctx.font=`${bold?'bold ':''}${size}px "PingFang SC", "Microsoft YaHei", sans-serif`;ctx.textAlign=align;ctx.fillText(label,x,y);}
+ function round(r:Rect,radius=20){const {x,y,w,h}=r;ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,y+h-radius);ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);ctx.lineTo(x+radius,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);ctx.closePath();}
+ function mat(r:Rect){
+  ctx.save();round(r);ctx.shadowColor='#633e2c30';ctx.shadowBlur=6;ctx.shadowOffsetY=3;ctx.fillStyle='#f5d4ab';ctx.fill();ctx.shadowColor='transparent';
+  ctx.save();round(r);ctx.clip();const img=host.art.images.background;
+  // 取毛毡中心，避开原图椭圆边缘；不拉伸整个椭圆来限定游戏空间。
+  if(img)ctx.drawImage(img,img.width*.22,img.height*.32,img.width*.56,img.height*.44,r.x,r.y,r.w,r.h);
+  ctx.restore();round(r);ctx.strokeStyle='#fff3d9a0';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ }
+ function heading(label:string){text(label,180,layout.header.y+31,24);}
+ function stat(label:string,value:string,x:number,y:number){text(label,x,y,14,'#59351f');text(value,x,y+27,26);}
+ function draw(now:number){
+  const elapsed=Math.max(0,now-lastFrame);lastFrame=now;if(screen==='playing')gameTime+=elapsed;
+  ctx.clearRect(0,0,width,height);ctx.save();ctx.scale(layout.unit,layout.unit);
+  const bg=host.art.images.background;
+  if(bg){const ratio=Math.max(360/bg.width,layout.height/bg.height),dw=bg.width*ratio,dh=bg.height*ratio;ctx.drawImage(bg,(360-dw)/2,(layout.height-dh)/2,dw,dh);}
+  else{ctx.fillStyle='#c59b76';ctx.fillRect(0,0,360,layout.height);}
+  const center=(layout.top+layout.height-layout.bottom)/2;
+  if(['playing','pause','failure','rule','assist'].includes(screen)){
+   const b=layout.board;ctx.fillStyle='#fff0d6';ctx.fillRect(0,0,360,b.y-5);ctx.fillRect(0,b.y+b.h+4,360,layout.height-b.y-b.h-4);mat(b);
+   ctx.save();round(b);ctx.clip();ctx.translate(b.x,b.y);game.draw(gameTime);ctx.restore();
+   const s=game.state();
+   text(copy.level(s.level),20,layout.header.y+31,20,'#53301d','left');
+   if(s.mistakes.limit!==null)text(s.mistakes.unlimited?diff.unlimited:diff.remaining(s.mistakes.remaining!),186,layout.header.y+30,14,'#59351f');
+   stat(copy.scoreLabel,String(s.score),67,layout.hud.y+10);stat(copy.comboLabel,`×${s.combo}`,180,layout.hud.y+10);stat(copy.totalLabel,String(s.total),293,layout.hud.y+10);
+   const d=layout.decoration;
+   for(const cat of layout.cats)sprite(ctx,host.art,cat.key,cat.x,cat.y,cat.w,cat.h);
+   if(tutorial)text(words.tutorial,180,b.y+32,14,'#59351f');
+   const feedback=s.effects.label;
+   if(!tutorial&&feedback&&gameTime-feedback.time<850)text(`${copy.combo(feedback.combo)}   ${copy.float(feedback.combo*100)}`,180,d.y+29,16,'#8d351e');
+   else if(!tutorial)text(words.remaining(s.removed.length,s.ribbons.length),180,d.y+29,16,'#59351f');
+   if(screen==='playing'&&s.won)screen='win';
+  }
+  if(screen==='home'){
+   mat(layout.homePanel);const homeCenter=layout.homeCenter;
+   plaque(ctx,host.art,'title',42,homeCenter-281,276,126);text(copy.title,180,homeCenter-202,34);
+   sprite(ctx,host.art,'celebration',35,homeCenter-138,290,206);
+   text(copy.total(totalScore(progress.bests)),180,homeCenter+88,18);
+  }
+  if(screen==='levels'){
+   mat({x:8,y:layout.top+60,w:344,h:layout.height-layout.top-layout.bottom-76});heading(copy.choose);
+   for(const c of controls().filter(c=>c.id.startsWith('level-'))){
+    const n=Number(c.id.slice(6)),best=progress.bests[n];
+    ctx.save();ctx.globalAlpha=c.disabled?.53:1;plaque(ctx,host.art,'score',c.x,c.y,c.w,c.h);
+    text(copy.level(n),c.x+c.w/2,c.y+31,levels.length>10?16:20,c.disabled?'#997e66':'#683d26');
+    text(c.disabled?words.locked:best!==undefined?(levels.length>10?copy.points(best):words.best(best)):words.start,c.x+c.w/2,c.y+58,12,'#8a6041', 'center',false);
+    if(best!==undefined){ctx.strokeStyle='#9a653e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c.x+c.w-26,c.y+15);ctx.lineTo(c.x+c.w-22,c.y+19);ctx.lineTo(c.x+c.w-15,c.y+10);ctx.stroke();}
+    ctx.restore();
+   }
+  }
+  if(screen==='win'||screen==='end'){
+   mat({x:12,y:layout.top+16,w:336,h:layout.height-layout.top-layout.bottom-32});
+   const ending=screen==='end',s=game.state();
+   plaque(ctx,host.art,'banner',30,center-292,300,104);text(ending?copy.allClear:copy.clear,180,center-222,38);
+   sprite(ctx,host.art,'celebration',26,center-184,308,218);
+   if(ending){text(words.end(levels.length),180,center+78,24);text(words.thanks,180,center+110,14,'#8a6041','center',false);text(copy.total(totalScore(progress.bests)),180,center+141,20);}
+   else{
+    const record=s.newRecord?`${copy.newRecordLabel} ${copy.float(s.delta)}`:copy.level(s.level);
+    text(record,180,center+70,16,s.newRecord?'#ad4a2d':'#8a6041');
+    stat(copy.scoreLabel,String(s.score),78,center+106);stat(copy.bestComboLabel,`×${s.maxCombo}`,180,center+106);stat(copy.totalLabel,String(s.total),282,center+106);
+   }
+  }
+  if(screen==='failure'||screen==='rule'||screen==='assist'){
+   ctx.fillStyle='#422d207d';ctx.fillRect(0,0,360,layout.height);
+   mat({x:28,y:center-170,w:304,h:screen==='failure'?396:302});
+   const failure=screen==='failure',assist=screen==='assist';
+   sprite(ctx,host.art,'orange',142,center-151,76,72);
+   text(failure?diff.failed:assist?diff.assistTitle:diff.ruleTitle,180,center-49,24);
+   text(failure?diff.failedDetail:assist?diff.assist:diff.rule,180,center-15,14);
+   if(failure&&freeContinueAvailable)text(diff.freeDetail,180,center+7,14);
+   if(screen==='rule')text(diff.ruleDetail,180,center+12,13);
+  }
+  if(screen==='pause'||screen==='settings'){
+   ctx.fillStyle='#422d2066';ctx.fillRect(0,0,360,layout.height);
+   mat({x:40,y:center-181,w:280,h:screen==='pause'?364:262});
+   text(screen==='pause'?words.pause:words.settings,180,center-128,26);
+  }
+  for(const c of controls()){
+   if(c.id.startsWith('level-'))continue;
+   plaque(ctx,host.art,c.primary?'button':'pill',c.x,c.y,c.w,c.h);
+   text(c.label,c.x+c.w/2,c.y+c.h/2+(c.primary?8:6),c.primary?24:16);
+  }
+  ctx.restore();
+ }
+ function state(){const s=game.state(),b=layout.board;return {...s,screen,tutorial,failure:{reason:failureReason,freeContinueAvailable},progress:{...progress,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved,soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
+ resize(width,height);return {state,resize,input,activate,draw,pause,resolveContinue};
+}

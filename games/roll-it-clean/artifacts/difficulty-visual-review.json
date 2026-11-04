@@ -1,0 +1,12 @@
+{
+  "source": "真实20关通关证据中的最佳分；恢复状态为测试场景初始化，未写入产品",
+  "mobile": "390×844",
+  "desktop": "1280×900",
+  "desktopLevel20": true,
+  "desktopFailure": true,
+  "desktopContinue": true,
+  "desktopSelect20": true,
+  "mobileSelectWithinViewport": true,
+  "mobileLevel20Rechecked": true,
+  "pageErrors": []
+}

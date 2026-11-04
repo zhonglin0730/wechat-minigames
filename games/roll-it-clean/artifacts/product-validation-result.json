@@ -1,0 +1,98 @@
+[
+  {
+    "id": "npm-test",
+    "command": "npm test",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:37:14.996Z",
+    "log": "artifacts/product-validation/npm-test.log",
+    "output": "\n> roll-it-clean@0.1.0 test\n> vitest run\n\n\n RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean\n\n ✓ tests/geometry.test.ts (29 tests) 11ms\n ✓ tests/clay-assets.test.ts (5 tests) 6ms\n ✓ tests/core.test.ts (32 tests) 90ms\n ✓ tests/records.test.ts (8 tests) 46ms\n ✓ tests/score-effects.test.ts (9 tests) 10ms\n ✓ tests/product.test.ts (10 tests) 77ms\n ✓ tests/hit.test.ts (7 tests) 3ms\n ✓ tests/metrics.test.ts (25 tests) 64ms\n\n Test Files  8 passed (8)\n      Tests  125 passed (125)\n   Start at  21:37:15\n   Duration  659ms (transform 608ms, setup 0ms, collect 1.27s, tests 308ms, environment 1ms, prepare 475ms)\n\n"
+  },
+  {
+    "id": "tsc",
+    "command": "npx tsc --noEmit",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:37:16.038Z",
+    "log": "artifacts/product-validation/tsc.log",
+    "output": ""
+  },
+  {
+    "id": "check",
+    "command": "npm run check",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:37:17.288Z",
+    "log": "artifacts/product-validation/check.log",
+    "output": "\n> roll-it-clean@0.1.0 check\n> node scripts/check-architecture.mjs && tsc -p tsconfig.shared.json && node scripts/test-budget.mjs\n\n共享层平台隔离、注入时钟和画布兼容检查通过\n包体预算边界和超限退出检查通过\n"
+  },
+  {
+    "id": "build",
+    "command": "npm run build",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:37:18.209Z",
+    "log": "artifacts/product-validation/build.log",
+    "output": "\n> roll-it-clean@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v6.4.5 building for production...\ntransforming...\n✓ 25 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.52 kB │ gzip:  0.35 kB\ndist/assets/index-m_BhkSOE.css   0.88 kB │ gzip:  0.50 kB\ndist/assets/index-DZ1BIbE-.js   30.61 kB │ gzip: 12.52 kB\n✓ built in 195ms\n"
+  },
+  {
+    "id": "browser",
+    "command": "npm run test:browser",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:54:04.500Z",
+    "log": "artifacts/product-validation/browser.log",
+    "output": "\n> roll-it-clean@0.1.0 test:browser\n> node scripts/test-browser.mjs\n\n首页→教学→首通→选关→顺序解锁10关→完结、基线10关、桌面、存档与兜底验收通过\n"
+  },
+  {
+    "id": "build-wechat",
+    "command": "npm run build:wechat",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:45.171Z",
+    "log": "artifacts/product-validation/build-wechat.log",
+    "output": "\n> roll-it-clean@0.1.0 build:wechat\n> node scripts/build-wechat.mjs\n\n微信主包：26677 字节 / 预算 262144 字节\n微信分包 clay：356032 字节\n微信构建完成：game.js 26387 字节\n"
+  },
+  {
+    "id": "wechat",
+    "command": "npm run test:wechat",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:45.332Z",
+    "log": "artifacts/product-validation/wechat.log",
+    "output": "\n> roll-it-clean@0.1.0 test:wechat\n> node scripts/verify-wechat.mjs\n\n微信产物静态与四组API桩完整流程通过（未做微信真机验证） {\n  staticCheck: true,\n  subpackageChecked: true,\n  stubRuns: [\n    {\n      windowAPI: '新API与胶囊',\n      assets: 'ready',\n      migratedLegacyRecords: false,\n      frames: 138,\n      loaded: 13,\n      failed: 0,\n      drawCalls: 1620,\n      allTenLevels: true,\n      completeFlow: true,\n      settingsPersist: true,\n      reloadPersists: true,\n      audio: '静音回退',\n      played: 0,\n      safeTop: 62,\n      controlTop: 66.33333333333333,\n      footerCatsOutsideBoard: true\n    },\n    {\n      windowAPI: '旧API回退',\n      assets: 'subpackageFailure',\n      migratedLegacyRecords: false,\n      frames: 138,\n      loaded: 0,\n      failed: 0,\n      drawCalls: 0,\n      allTenLevels: true,\n      completeFlow: true,\n      settingsPersist: true,\n      reloadPersists: true,\n      audio: '静音回退',\n      played: 0,\n      safeTop: 30,\n      controlTop: 34.333333333333336,\n      footerCatsOutsideBoard: true\n    },\n    {\n      windowAPI: '新API与胶囊',\n      assets: 'partial',\n      migratedLegacyRecords: false,\n      frames: 138,\n      loaded: 12,\n      failed: 1,\n      drawCalls: 1509,\n      allTenLevels: true,\n      completeFlow: true,\n      settingsPersist: true,\n      reloadPersists: true,\n      audio: '缓冲合成',\n      played: 103,\n      safeTop: 62,\n      controlTop: 66.33333333333333,\n      footerCatsOutsideBoard: true\n    },\n    {\n      windowAPI: '新API与胶囊',\n      assets: 'ready',\n      migratedLegacyRecords: true,\n      frames: 126,\n      loaded: 13,\n      failed: 0,\n      drawCalls: 1535,\n      allTenLevels: false,\n      completeFlow: true,\n      settingsPersist: true,\n      reloadPersists: true,\n      audio: '缓冲合成',\n      played: 0,\n      safeTop: 62,\n      controlTop: 66.33333333333333,\n      footerCatsOutsideBoard: true\n    }\n  ],\n  realDevice: false\n}\n"
+  },
+  {
+    "id": "levels",
+    "command": "npm run check:levels",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:46.216Z",
+    "log": "artifacts/product-validation/levels.log",
+    "output": "\n> roll-it-clean@0.1.0 check:levels\n> vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts\n\n\n RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean\n\n ✓ tests/geometry.test.ts (29 tests) 8ms\n ✓ tests/core.test.ts (32 tests) 69ms\n ✓ tests/metrics.test.ts (25 tests) 63ms\n\n Test Files  3 passed (3)\n      Tests  86 passed (86)\n   Start at  21:38:46\n   Duration  612ms (transform 159ms, setup 0ms, collect 514ms, tests 140ms, environment 0ms, prepare 166ms)\n\n"
+  },
+  {
+    "id": "standalone-build",
+    "command": "node scripts/build-standalone.mjs",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:47.196Z",
+    "log": "artifacts/product-validation/standalone-build.log",
+    "output": "v10 单文件字节数 506232\n"
+  },
+  {
+    "id": "standalone",
+    "command": "node scripts/verify-standalone.mjs",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:47.264Z",
+    "log": "artifacts/product-validation/standalone.log",
+    "output": "v10 file:// 首页、教学、两关通关、设置与刷新继续通过 1600\n"
+  },
+  {
+    "id": "diff-check",
+    "command": "git diff --check",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:51.047Z",
+    "log": "artifacts/product-validation/diff-check.log",
+    "output": ""
+  },
+  {
+    "id": "scope-check",
+    "command": "git diff --exit-code -- src/platform/ads.ts src/platform/web/ads.ts src/platform/wechat/ads.ts src/core/levels.ts src/core/baseline-levels.ts tests/__snapshots__/metrics.test.ts.snap",
+    "exitCode": 0,
+    "startedAt": "2026-11-04T13:38:51.057Z",
+    "log": "artifacts/product-validation/scope-check.log",
+    "output": ""
+  }
+]

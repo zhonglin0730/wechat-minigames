@@ -1,6 +1,6 @@
 # 卷个干净
 
-Canvas 2D + TypeScript 微信小游戏第一阶段原型。保留 10 个手工关卡，无广告、账号、后端、付费或经济系统。`cocos/` 仅保留历史文件，不再使用或维护；不需要 Windows、Wine 或 Cocos 编辑器。
+Canvas 2D + TypeScript 微信小游戏第一阶段原型。共 20 个固定关卡，1–10关无限误卷、11–20关四次误卷软失败，无广告、账号、后端、付费或经济系统。`cocos/` 仅保留历史文件，不再使用或维护；不需要 Windows、Wine 或 Cocos 编辑器。
 
 ## 浏览器试玩
 
@@ -18,7 +18,7 @@ npm run build            # dist/ 浏览器静态包
 npm run test:browser      # 先保持 dev 运行；真实触摸、截图、逐帧与视频
 ```
 
-浏览器验收固定使用 `/usr/bin/google-chrome`、`args: ['--no-sandbox']`。检查 390×844 手机、1280×900 桌面；1/2/6/10 关清空、受压/挡路反馈、第三关长条释放分支。连续帧使用 Playwright 时钟控制，视频记录真实时间操作；视频不含音轨，不代表主观听感通过。
+浏览器验收固定使用 `/usr/bin/google-chrome`、`args: ['--no-sandbox']`。检查 390×844 手机、1280×900 桌面；20关顺序触摸清空、第12关首败免费恢复与两败辅助、受压/挡路反馈、第三关长条释放分支。连续帧使用 Playwright 时钟控制，视频记录真实时间操作；视频不含音轨，不代表主观听感通过。
 
 ## 微信构建与本地加载验证
 
@@ -50,10 +50,12 @@ npm run wechat:upload     # 上传开发版本，之后在公众平台将该版�
 
 ## 源码与验收证据
 
-- `src/core/`：纯 TS 规则、十关布局、求解器，保持不依赖平台。
+- `src/core/`：纯 TS 规则、二十关布局、求解器，保持不依赖平台。
 - `src/render/`：CanvasContext 结构契约、绘制/830ms 动画与会话状态、两轮纯命中函数。
 - `src/platform/web/`、`src/platform/wechat/`：画布、触摸、帧循环、音频、存储、尺寸、安全区和 DPR；Web 保留 DOM 控件，微信控件使用画布。
 - `src/copy.ts`：简体中文玩家文案；设计见 [DESIGN.md](DESIGN.md)，平台依赖表见 [docs/platform-audit.md](docs/platform-audit.md)。
 - `artifacts/browser-result.json`：浏览器验收；`roll-sequence/`：收卷前及 16—860ms 共 12 帧；`roll.webm`：浏览器视频；`blocked.png` / `path-blocked.png`：遮挡与命中反馈；`desktop.png`：桌面。
 
 微信真机触摸/安全区/字体/音频听感、低端设备帧率与功耗仍待验证。npm 安装报告 miniprogram-ci 等开发依赖链存在安全告警，未做超出本次范围的依赖升级；这些 CI 工具不进入游戏 bundle。
+
+第5步交付：`docs/step-5-report.html`；逐关估时与全状态指标：`docs/level-metrics.md`。单文件试玩由 `node scripts/build-standalone.mjs` 生成 `/workspace/卷个干净-试玩-v11.html`。

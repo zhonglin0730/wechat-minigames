@@ -1,0 +1,149 @@
+[
+  {
+    "id": "A1",
+    "requirement": "纸带体量、材质、卷头、包围盒自适应与触区",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-level-10.png\">artifacts/product-level-10.png</a>；第十关平均宽 23.61 → 32.39 CSS px；厚度3.2→4.5、卷头半径6.5→10玩法单位；整关边距≥22，触区目标≥44 CSS px，纸面优先。",
+    "commands": "<a href=\"../artifacts/product-validation/npm-test.log\">npm test（退出码0）</a>：125项；<a href=\"../artifacts/product-validation/levels.log\">npm run check:levels（退出码0）</a>：86项。"
+  },
+  {
+    "id": "A2",
+    "requirement": "小猫移出玩法，不遮挡或抢点击",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-level-10.png\">artifacts/product-level-10.png</a>；游戏区底边 y=779.67px，橘猫顶部 y=784.00px、黑猫顶部 y=790.17px；两只猫均在安全区内且与跳过按钮分离。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：真实触摸与绘图边界断言通过。"
+  },
+  {
+    "id": "A3",
+    "requirement": "紧凑HUD，游戏优先",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-before-after.png\">artifacts/product-before-after.png</a>；HUD 21.33%→12.84%，游戏区57.80%→78.59%，装饰/反馈18.97%→6.67%；安全边距1.90%。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：区域数值由实际布局计算。"
+  },
+  {
+    "id": "A4",
+    "requirement": "连击反馈短时且不遮挡下一次点击",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-combo.png\">artifacts/product-combo.png</a>；反馈基线y=815.42px，完全在游戏区外；显示850ms，900ms后已消失，显示期间下一条触摸成功。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：outsideBoard、nextTapDuringFeedbackRemoved、hiddenAfter900ms均为true。"
+  },
+  {
+    "id": "A5",
+    "requirement": "减少空白与椭圆浪费，统一间距/字号/描边",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-level-10.png\">artifacts/product-level-10.png</a>、<a href=\"../artifacts/product-desktop.png\">artifacts/product-desktop.png</a>；圆角矩形游戏区，面板圆角20、描边2逻辑单位；标签14、数字26逻辑单位，普通/主操作各使用固定字号，整局缩放不随清除跳动。",
+    "commands": "<a href=\"../artifacts/product-validation/npm-test.log\">npm test（退出码0）</a>：包围盒、边距、安全区约束通过；<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：手机/桌面绘字检查通过。"
+  },
+  {
+    "id": "A6",
+    "requirement": "胜利页比例统一，新纪录归入成绩",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-win.png\">artifacts/product-win.png</a>；“新纪录 +9100”居中x=195.00px，本关9100、最高连击13、总分43600。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：实际Canvas绘字与居中断言通过。"
+  },
+  {
+    "id": "A适配",
+    "requirement": "1280×900桌面与微信安全区/胶囊",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-desktop.png\">artifacts/product-desktop.png</a>；手机390×844；微信新API安全顶边62px、首个控件顶部66.33px，旧API回退安全顶边30px。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>与<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：4组桩通过；真机未做。"
+  },
+  {
+    "id": "B1",
+    "requirement": "首页标题、继续/开始、选关、设置与总分",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-home.png\">artifacts/product-home.png</a>；刷新可继续当前关；单文件连通两关600+1000=1600，刷新继续第3关。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>；<a href=\"../artifacts/product-validation/standalone.log\">node scripts/verify-standalone.mjs（退出码0）</a>：continueLevel=3，reloadPersists=true。"
+  },
+  {
+    "id": "B2",
+    "requirement": "10关、最佳成绩/通关标记、顺序解锁、返回",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-levels-locked.png\">artifacts/product-levels-locked.png</a>、<a href=\"../artifacts/product-levels.png\">artifacts/product-levels.png</a>；新用户只开放第1关，第一关通过只再解锁第2关；十关全部显示实际最佳分与勾选。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：sequentialUnlock=true，锁关禁用与返回通过。"
+  },
+  {
+    "id": "B3",
+    "requirement": "首次点按教学、可跳过、仅一次、存档记录",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-tutorial.png\">artifacts/product-tutorial.png</a>；手势和短句同屏；跳过实际可点，刷新不再出现，老通关用户迁移后不重教。",
+    "commands": "<a href=\"../artifacts/product-validation/npm-test.log\">npm test（退出码0）</a>与<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：tutorialOnce/skippedTutorialPersists通过。"
+  },
+  {
+    "id": "B4-局内",
+    "requirement": "暂停/继续、音效开关、返回首页、重来",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-pause.png\">artifacts/product-pause.png</a>；暂停5000ms不推进收卷/结算；切后台自动暂停；音效设置刷新保留。",
+    "commands": "<a href=\"../artifacts/product-validation/npm-test.log\">npm test（退出码0）</a>与<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：完整流程、音效与重启存储通过。"
+  },
+  {
+    "id": "B4-胜利",
+    "requirement": "下一关、选关、重玩",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-win.png\">artifacts/product-win.png</a>；真实触摸逐关清空；同分重玩delta=0，总分仍43600。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：replayDoesNotInflateTotal=true。"
+  },
+  {
+    "id": "B4-完结",
+    "requirement": "第10关后感谢/总分，流程可继续操作",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-end.png\">artifacts/product-end.png</a>；“完成”进入完结页，总分43600，可选关/返回首页；没有越界第11关或页面异常。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：pageErrors=[]；<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：completeFlow=true。"
+  },
+  {
+    "id": "B5",
+    "requirement": "进度/总分/设置/教学持久化与旧纪录迁移",
+    "status": "已达成",
+    "evidence": "v2复用原Web/微信存储适配，保留v1旧键；旧1关600+2关1000迁移总分1600并继续第3关；最终总分43600重启保留。<a href=\"../artifacts/standalone-v10-result.json\">file://存档证据</a>。",
+    "commands": "<a href=\"../artifacts/product-validation/npm-test.log\">npm test（退出码0）</a>：4项产品迁移用例；<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：migratedLegacyRecords=true。"
+  },
+  {
+    "id": "B6",
+    "requirement": "微信共用功能、主包<256KiB、软陶素材分包",
+    "status": "已达成",
+    "evidence": "主包26,677字节 <262,144；clay分包356,032字节，总包382,709字节；复用13张原软陶资源，未新增素材。<a href=\"../artifacts/clay-package.json\">字节数据</a>。",
+    "commands": "<a href=\"../artifacts/product-validation/build-wechat.log\">npm run build:wechat（退出码0）</a>与<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：4组构建产物API桩通过；微信真机未做。"
+  },
+  {
+    "id": "审阅1",
+    "requirement": "HUD文字可读，有底板或加深",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-level-10.png\">artifacts/product-level-10.png</a>；实际像素底色#fff0d6，关卡号对比度10.33:1，三标签9.56:1，标签实际15.17px。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：手机/桌面实际Canvas字号、颜色和背景像素检查；<a href=\"../artifacts/product-self-review.json\">实际绘字/像素/坐标数据</a>。"
+  },
+  {
+    "id": "审阅2",
+    "requirement": "底部进度变大加深，跳过教学做按钮",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-tutorial.png\">artifacts/product-tutorial.png</a>、<a href=\"../artifacts/product-level-10.png\">artifacts/product-level-10.png</a>；进度17.33px、对比度9.56:1；跳过按钮130.00×47.66px，使用可见软陶底板。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：实际底板绘制、DOM命中尺寸和真实点按通过。"
+  },
+  {
+    "id": "审阅3",
+    "requirement": "教学增加一句文字提示",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-tutorial.png\">artifacts/product-tutorial.png</a>；“点一下最上面那条，把它卷走”，实际15.17px；文字下边到最近纸面间隔136.85px。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>与<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：确实绘出该句且不挡纸带。"
+  },
+  {
+    "id": "审阅4",
+    "requirement": "首页整组内容居中或下移",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-home.png\">artifacts/product-home.png</a>；内容相对底板上下留白89.54/89.55px，中心偏差0.005px；整组下移49.29px，按内容包围盒居中。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：真实标题图片位置、按钮DOM位置与底板边界测量通过。"
+  },
+  {
+    "id": "审阅5",
+    "requirement": "底部两猫适当放大，仍不进游戏区",
+    "status": "已达成",
+    "evidence": "<a href=\"../artifacts/product-level-10.png\">artifacts/product-level-10.png</a>；橘猫实际48.67×47.67px，黑猫54.17×41.50px；距游戏区至少4.33px。",
+    "commands": "<a href=\"../artifacts/product-validation/browser.log\">npm run test:browser（退出码0）</a>：两张实际drawImage边界通过；<a href=\"../artifacts/product-validation/wechat.log\">npm run test:wechat（退出码0）</a>：footerCatsOutsideBoard=true。"
+  },
+  {
+    "id": "范围约束",
+    "requirement": "不做猫收集、广告、软失败，保持原广告三态接口",
+    "status": "已达成",
+    "evidence": "没有新增入口、SDK或机制；广告接口、两套关卡源与指标快照相对HEAD无差异。",
+    "commands": "<a href=\"../artifacts/product-validation/scope-check.log\">git diff --exit-code -- src/platform/ads.ts src/platform/web/ads.ts src/platform/wechat/ads.ts src/core/levels.ts src/core/baseline-levels.ts tests/__snapshots__/metrics.test.ts.snap（退出码0）</a>：无差异输出；<a href=\"../artifacts/product-validation/diff-check.log\">git diff --check（退出码0）</a>：无空白错误。"
+  }
+]

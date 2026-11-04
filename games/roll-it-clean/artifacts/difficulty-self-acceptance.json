@@ -1,0 +1,140 @@
+[
+  {
+    "item": "A1",
+    "requirement": "旧1–10关id、几何、最佳分兼容",
+    "status": "已达成",
+    "evidence": "原指标快照未变；旧十关仍43,600分；v2迁移测试"
+  },
+  {
+    "item": "A2",
+    "requirement": "新增11–20关、固定递进、复用规则",
+    "status": "已达成",
+    "evidence": "16→34条；完整依赖8→17边；局部3→7层；game.ts规则不变，无随机布局"
+  },
+  {
+    "item": "A3",
+    "requirement": "纸带、出口、选择与密度维度",
+    "status": "已达成",
+    "evidence": "平均可选1.515–1.738，低于10关2.058；条数/遮挡链/盲点尝试递增；可选数不强行宣称逐关单调"
+  },
+  {
+    "item": "A4",
+    "requirement": "估时目标与可复现模型",
+    "status": "已达成",
+    "evidence": "1–2关38.2/46.3秒；3–10关60.5–116.7秒；11–15关138.2–199.8秒；16–20关215.3–277.1秒；真人待测"
+  },
+  {
+    "item": "A5",
+    "requirement": "几何/求解器/全合法可达穷举",
+    "status": "已达成",
+    "evidence": "全20关0死局；新增每关34–131状态；全部状态缓存choices与原available一致；check:levels118项"
+  },
+  {
+    "item": "A6",
+    "requirement": "390×844可读可点下限",
+    "status": "已达成",
+    "evidence": "30设计单位纸面；实际宽度≥30px，沿纸面30×30px可见区、可选触点间距≥44px，触区扩展约44px"
+  },
+  {
+    "item": "B1",
+    "requirement": "1–10无限、11–20误卷上限/HUD",
+    "status": "已达成",
+    "evidence": "新关统一4次；后段不收紧到3；diff-level-15.png / diff-level-20.png"
+  },
+  {
+    "item": "B2",
+    "requirement": "真实在场受阻才扣，其他免扣",
+    "status": "已达成",
+    "evidence": "mistakes.test.ts含实际输入链、扩展区/收卷残影/空白/按钮/已移除目标"
+  },
+  {
+    "item": "B3",
+    "requirement": "同条同局面650ms合并",
+    "status": "已达成",
+    "evidence": "649/650ms边界、不同目标、新局面单测；browser-result.json blockedMergeChecked"
+  },
+  {
+    "item": "B4",
+    "requirement": "耗尽失败、软陶面板、保留现场",
+    "status": "已达成",
+    "evidence": "diff-fail.png；失败保留score/removed，combo=0，免费重来/返回选关"
+  },
+  {
+    "item": "B5",
+    "requirement": "每位玩家首败免费继续一次",
+    "status": "已达成",
+    "evidence": "diff-continue.png；保留进度/分、不补连击、本局不限、当前available高亮；第12关恢复后实触通关"
+  },
+  {
+    "item": "B6",
+    "requirement": "首次资格登记与同关两败辅助",
+    "status": "已达成",
+    "evidence": "资格首次提供即登记；两败下一局说明不限；diff-assist.png；刷新保留资格/连败测试"
+  },
+  {
+    "item": "B7",
+    "requirement": "预留广告三态挂点、不接广告",
+    "status": "已达成",
+    "evidence": "resolveContinue接rewarded/dismissed/unavailable；createContinue兼容，无视频控件或showRewardedVideo调用"
+  },
+  {
+    "item": "B8",
+    "requirement": "计分不变、失败不记最佳、总分求和",
+    "status": "已达成",
+    "evidence": "178项单测；100×连击；失败断连击；20关全连击合计385,100分；低分重玩不增总分"
+  },
+  {
+    "item": "B9",
+    "requirement": "v3迁移与新增字段不丢旧档",
+    "status": "已达成",
+    "evidence": "save:v3优先读v2/v1，旧键保留；freeContinueUsed/failureStreaks/mistakeRuleSeen，声音/教学不丢"
+  },
+  {
+    "item": "C1",
+    "requirement": "20关选关与顺序解锁",
+    "status": "已达成",
+    "evidence": "diff-levels-select.png；原生触摸逐关解锁1–20；未解锁disabled"
+  },
+  {
+    "item": "C2",
+    "requirement": "20关完结与首页继续",
+    "status": "已达成",
+    "evidence": "product-end.png；首页继续20；已过旧末关v2升级继续11"
+  },
+  {
+    "item": "C3",
+    "requirement": "新误卷规则首次简短说明",
+    "status": "已达成",
+    "evidence": "diff-rule.png；mistakeRuleSeen持久化，重开不重复"
+  },
+  {
+    "item": "验收1",
+    "requirement": "所有指定命令与新增针对性测试",
+    "status": "已达成",
+    "evidence": "npm test178；tsc/check/build/browser/build:wechat/test:wechat/check:levels全部退出0；原125项保留，新增21+32"
+  },
+  {
+    "item": "验收2",
+    "requirement": "手机11/15/20清空、12关两条失败路径",
+    "status": "已达成",
+    "evidence": "browser-result.json all20Touched、firstFreeContinueCleared、repeatedFailureRestart、twoFailureAssistCleared"
+  },
+  {
+    "item": "验收3",
+    "requirement": "六个指定图片产物",
+    "status": "已达成",
+    "evidence": "diff-level-15/20/fail/continue/levels-select.png、difficulty-curve.png均为真实运行/标准绘图"
+  },
+  {
+    "item": "验收4",
+    "requirement": "单文件v11与主/分包预算",
+    "status": "已达成",
+    "evidence": "v11 511,322字节；主包31,758<262,144；clay356,032字节"
+  },
+  {
+    "item": "验收5",
+    "requirement": "自我验收、HANDOFF、无Git写操作",
+    "status": "已达成",
+    "evidence": "本表逐项；HANDOFF记录命中、迁移、几何循环和通关回调约束；仅Git只读检查"
+  }
+]
