@@ -1,0 +1,351 @@
+{
+  "chrome": "/usr/bin/google-chrome",
+  "mobile": "390×844/DPR2",
+  "desktop": "1280×900",
+  "method": "真实触摸+整页刷新；只读状态钩子；存储边界注入拒写/未知版本",
+  "checks": [
+    {
+      "name": "保存退出拒写真实报错并保留最近有效记录",
+      "diagnostic": {
+        "issue": "write-failed",
+        "writeBlocked": false,
+        "restored": true
+      }
+    },
+    {
+      "name": "重开新ID、3次机会和新提示",
+      "snapshot": {
+        "version": 1,
+        "challengeId": "challenge-5",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "left",
+          "right",
+          "beam",
+          "hinge",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 3,
+        "totalErrors": 0,
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null
+      }
+    },
+    {
+      "name": "未知版本只读保护",
+      "diagnostic": {
+        "issue": "unsupported-snapshot",
+        "writeBlocked": true,
+        "restored": false
+      }
+    }
+  ],
+  "comparisons": 5,
+  "inputs": [
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 267.4505615234375,
+      "y": 366.2095642089844
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 198.18179321289062,
+      "y": 366.2095642089844
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 108.13236236572266,
+      "y": 567.0890502929688
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "next",
+      "x": 194.99000549316406,
+      "y": 646.25
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 190.1326446533203,
+      "y": 471.3909606933594
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 230.19142150878906,
+      "y": 337.8616943359375
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 190.1326446533203,
+      "y": 337.8616943359375
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 316.9854431152344,
+      "y": 571.5379028320312
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "next",
+      "x": 194.99000549316406,
+      "y": 646.25
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 185.25537109375,
+      "y": 323.3385009765625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 329.77569580078125,
+      "y": 600.3358154296875
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 209.34210205078125,
+      "y": 377.53363037109375
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 161.1686553955078,
+      "y": 305.2734680175781
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 257.5155334472656,
+      "y": 455.8154602050781
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 106.9735336303711,
+      "y": 576.2490844726562
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "next",
+      "x": 194.99000549316406,
+      "y": 646.25
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "understood",
+      "x": 195,
+      "y": 504.32000732421875
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 249.79200744628906,
+      "y": 409.1659851074219
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 204.44126892089844,
+      "y": 454.5167236328125
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "pause",
+      "x": 335.82000732421875,
+      "y": 38.31999969482422
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "home",
+      "x": 195,
+      "y": 552
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "pause",
+      "x": 335.82000732421875,
+      "y": 38.31999969482422
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "home",
+      "x": 195,
+      "y": 552
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "retry-save",
+      "x": 195,
+      "y": 489.1600036621094
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "free-continue",
+      "x": 194.99000549316406,
+      "y": 473.9800109863281
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "free-continue",
+      "x": 194.99000549316406,
+      "y": 473.9800109863281
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "game",
+      "x": 119.40863800048828,
+      "y": 499.8674621582031
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "restart",
+      "x": 194.99000549316406,
+      "y": 547.6500244140625
+    },
+    {
+      "type": "touch",
+      "trusted": true,
+      "target": "start",
+      "x": 194.99000549316406,
+      "y": 625.1099853515625
+    }
+  ],
+  "pageErrors": [],
+  "video": false,
+  "wechatRealDevice": false
+}

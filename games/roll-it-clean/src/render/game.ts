@@ -10,9 +10,10 @@ import { localPoint } from '../core/geometry';
 import { BLOCKED_MERGE_MS, createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
 import type { CanvasContext, GameHost } from './types';
+import type { ChallengeSnapshot } from '../core/snapshot';
 export function createGame(ctx:CanvasContext,host:GameHost,levels:Level[]=defaultLevels){
 let won=false, chainSoundAt=Infinity;
-let mistakes=createMistakes(levels[0].id),continueHint:string|undefined;
+let mistakes=createMistakes(levels[0].id),continueHint:string|undefined,hintUsed=false,hintTarget:string|undefined;
 let bests=host.records??{},delta=0,newRecord=false,storageSaved=true;
 let scoring=createScore();const effects=createEffects();
 const colors=['#ee927f','#edc34f','#a9be78','#72bfc1','#bc98ce','#859fce'];
@@ -22,8 +23,8 @@ let pixelScale=1;
 let width=360,height=620,layout=fitBoard(levels[0].ribbons,width,height);
 let tutorial=false;
 function setTutorial(value:boolean){tutorial=value;}
-function start(n:number){mistakes=createMistakes(levels[n].id);continueHint=undefined;delta=0;newRecord=false;scoring=createScore();effects.clear();pathHint=undefined;index=n;removed=new Set();rolls.clear();highlights.clear();winAt=Infinity;shake.time=-9999;layout=fitBoard(levels[index].ribbons,width,height);host.update();}
-function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=obstruction(levels[index],r.id,removed).path.length?{r,time:now}:undefined;for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return;}mistakes.changed();continueHint=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=now+1000;host.update();}}
+function start(n:number,snapshot?:ChallengeSnapshot){mistakes=createMistakes(levels[n].id,snapshot);continueHint=snapshot?.continue.target;hintUsed=snapshot?.hint.used??false;hintTarget=snapshot?.hint.target;delta=0;newRecord=false;scoring=createScore(snapshot);effects.clear();pathHint=undefined;index=n;removed=new Set(snapshot?levels[n].ribbons.filter(r=>!snapshot.remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();highlights.clear();winAt=Infinity;shake.time=-9999;layout=fitBoard(levels[index].ribbons,width,height);host.update();}
+function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return false;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=obstruction(levels[index],r.id,removed).path.length?{r,time:now}:undefined;for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return true;}mistakes.changed();continueHint=undefined;hintTarget=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=now+1000;host.update();}return true;}
 // 使用基础路径而非较新的 roundRect，保持小游戏 Canvas 兼容。
 function roundedRect(x:number,y:number,w:number,h:number,r:number){
  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -46,7 +47,7 @@ function ribbon(r:Ribbon,now:number){const rolling=rolls.has(r.id),elapsed=(now-
  }
  // 纸卷横截面随着收纸增厚；阴影、纸芯和两道弧线表达实体厚度。
  const cx=move+3;ctx.shadowColor='#382d234d';ctx.shadowBlur=4;ctx.shadowOffsetX=2;ctx.shadowOffsetY=3;const g=ctx.createLinearGradient(cx-radius,0,cx+radius,0);g.addColorStop(0,'#765640');g.addColorStop(.22,colors[r.color]);g.addColorStop(.6,colors[r.color]);g.addColorStop(.82,'#f6e8c4');g.addColorStop(1,colors[r.color]);ctx.fillStyle=g;ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.fillStyle=colors[r.color];ctx.beginPath();ctx.ellipse(cx,r.width+1,radius,5,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#624b3f99';ctx.lineWidth=1;ctx.stroke();ctx.strokeStyle='#fff1cd99';ctx.beginPath();ctx.ellipse(cx,r.width+1,radius*.58,3,0,0,Math.PI*1.7);ctx.stroke();ctx.fillStyle='#725438';ctx.beginPath();ctx.ellipse(cx,r.width+1,Math.max(1.2,radius*.2),.9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff5d580';ctx.fillRect(cx+radius*.25,1,1.4,r.width-3);ctx.restore();
- const hi=r.id===continueHint?now-BLOCKED_MERGE_MS/2:highlights.get(r.id);if(hi!==undefined&&now-hi<BLOCKED_MERGE_MS){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=Math.sin((now-hi)/BLOCKED_MERGE_MS*Math.PI);ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
+ const hi=r.id===continueHint||r.id===hintTarget?now-BLOCKED_MERGE_MS/2:highlights.get(r.id);if(hi!==undefined&&now-hi<BLOCKED_MERGE_MS){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=Math.sin((now-hi)/BLOCKED_MERGE_MS*Math.PI);ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
 function hand(now:number){if(!tutorial)return;const r=available(levels[index],removed)[0];if(!r)return;const b=bounds(r),pulse=(Math.sin(now/380)+1)/2;ctx.save();ctx.translate(b.x+b.w/2+5,b.y+b.h/2+15+pulse*5);ctx.rotate(-.3);ctx.fillStyle='#fff8e8';ctx.strokeStyle='#8d7960';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(-5,-12);ctx.quadraticCurveTo(0,-19,5,-12);ctx.lineTo(5,0);ctx.bezierCurveTo(18,-5,23,5,19,17);ctx.lineTo(14,27);ctx.lineTo(0,27);ctx.lineTo(-11,16);ctx.quadraticCurveTo(-15,8,-9,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
 function draw(now:number){
  ctx.save();ctx.translate(layout.boardX,layout.boardY);ctx.scale(layout.boardScale,layout.boardScale);
@@ -68,14 +69,14 @@ function targetAt(x:number,y:number){
   return hit.ribbon;
  }
 }
-function input(x:number,y:number){const target=targetAt(x,y);if(target)tap(target,host.now());}
+function input(x:number,y:number){const target=targetAt(x,y);return target?tap(target,host.now()):false;}
 
 // 诊断几何仅在切关或移除后重算；绘帧、HUD 与平台状态复用同一结果。
 let geometryCache:{index:number;removed:ReadonlySet<string>;available:string[];blockers:{id:string;by:string[]}[]}|undefined;
 function state(){
  if(!geometryCache||geometryCache.index!==index||geometryCache.removed!==removed)geometryCache={index,removed,available:available(levels[index],removed).map(r=>r.id),blockers:levels[index].ribbons.map(r=>({id:r.id,by:blockers(levels[index],r.id,removed).map(b=>b.id)}))};
- return {mistakes:mistakes.state(),continueHint,layout,art:{status:host.art?.status??'failed',loaded:Object.keys(host.art?.images??{}),failed:host.art?.failed??[]},...scoring.state(),total:totalScore(bests),bests,delta,newRecord,storageSaved,effects:effects.state(),level:index+1,won,removed:[...removed],feedback:{shaken:shake.id,highlighted:[...highlights.keys()],path:pathHint?.r.id},ribbons:levels[index].ribbons,available:geometryCache.available,blockers:geometryCache.blockers};
+ return {mistakes:mistakes.state(),continueHint,hint:{used:hintUsed,target:hintTarget},layout,art:{status:host.art?.status??'failed',loaded:Object.keys(host.art?.images??{}),failed:host.art?.failed??[]},...scoring.state(),total:totalScore(bests),bests,delta,newRecord,storageSaved,effects:effects.state(),level:index+1,won,removed:[...removed],feedback:{shaken:shake.id,highlighted:[...highlights.keys()],path:pathHint?.r.id},ribbons:levels[index].ribbons,available:geometryCache.available,blockers:geometryCache.blockers};
 }
 
-return {setTutorial,continueRun(){if(!mistakes.continue())return false;continueHint=available(levels[index],removed)[0]?.id;host.update();return true;},start:(n:number)=>{won=false;chainSoundAt=Infinity;start(n);},resize,input,targetAt,state,draw:(now:number)=>{if(now>=chainSoundAt){chainSoundAt=Infinity;host.sound.play('chain');}draw(now);}};
+return {setTutorial,useHint(){if(hintUsed||mistakes.state().failed||mistakes.state().completed)return false;const r=available(levels[index],removed)[0];if(!r)return false;hintUsed=true;hintTarget=r.id;host.update();return true;},continueRun(){if(!mistakes.continue())return false;continueHint=available(levels[index],removed)[0]?.id;host.update();return true;},start:(n:number,snapshot?:ChallengeSnapshot)=>{won=false;chainSoundAt=Infinity;start(n,snapshot);},resize,input,targetAt,state,draw:(now:number)=>{if(now>=chainSoundAt){chainSoundAt=Infinity;host.sound.play('chain');}draw(now);}};
 }

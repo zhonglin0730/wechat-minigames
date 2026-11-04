@@ -25,7 +25,7 @@ describe('产品存档迁移',()=>{
  it('旧纪录、总分和声音保留，进度推导为下一关',()=>{expect(parseProgress(undefined,{1:600,2:1000},'off',10)).toEqual({version:3,freeContinueUsed:false,failureStreaks:{},mistakeRuleSeen:false,bests:{1:600,2:1000},currentLevel:3,unlockedLevel:3,tutorialDone:true,soundEnabled:false,continueData:initial().continueData});});
  it('新用户从第一关开始；损坏字段独立恢复、当前关不得越过解锁',()=>{expect(initial()).toMatchObject({currentLevel:1,unlockedLevel:1,tutorialDone:false});expect(parseProgress({version:2,bests:{1:600,bad:5},currentLevel:10,unlockedLevel:0,tutorialDone:true,soundEnabled:false},{},'on',10)).toMatchObject({bests:{1:600},currentLevel:2,unlockedLevel:2,tutorialDone:true,soundEnabled:false});});
  it('新版存档往返，十关后继续入口仍在第十关',()=>{const p={...initial(),bests:{10:9100},currentLevel:10,unlockedLevel:10,tutorialDone:true};expect(parseProgress(p,{},'off',10)).toEqual(p);});
- it('存储异常隔离并如实返回保存失败',()=>{const s={read(){throw Error('读失败');},write(){throw Error('写失败');}};expect(loadProgress(s,s,()=>{throw Error();},10)).toEqual(initial());expect(saveProgress(s,initial())).toBe(false);});
+ it('存储异常隔离并如实返回保存失败',()=>{const s={read(){throw Error('读失败');},write(){throw Error('写失败');}};expect(loadProgress(s,s,()=>{throw Error();},10)).toEqual({...initial(),loadIssue:'read-failed'});expect(saveProgress(s,initial())).toBe(false);});
 });
 describe('完整产品流程',()=>{
  it('首页、锁关、一次性教学、暂停、设置、重来和返回',()=>{

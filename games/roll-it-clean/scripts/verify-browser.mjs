@@ -140,8 +140,8 @@ try{
  writeFileSync('artifacts/browser-result.json',JSON.stringify({chrome:'/usr/bin/google-chrome',mobile:'390×844，真实触摸事件',desktop:'1280×900',cleared,difficulty:{all20Touched:true,firstFailureLevel:12,firstFreeContinueCleared:true,repeatedFailureRestart:true,twoFailuresKeepThreeChances:true,blockedMergeChecked:true,perfectTotal},homeTutorialWinLevelsEnd:true,sequentialUnlock:true,skippedTutorialPersists:true,settingsPersist:true,resumeRestartHome:true,recordsSurviveReload:true,replayDoesNotInflateTotal:true,canvasTextChecked:true,selfReview:review,mouseTapChecked:true,blankPreservesCombo:true,blockedBreaksCombo:true,pathBlockedTapRejected:true,assetDelayChecked:true,assetFailureChecked:true,baselineUrlChecked:true,pageErrors:errors,proportions},null,2));
  console.log('首页→教学→首通→选关→顺序解锁20关→完结、基线10关、桌面、存档与兜底验收通过');
 }catch(error){
- mkdirSync('artifacts/commercial/P1-03',{recursive:true});
- writeFileSync('artifacts/commercial/P1-03/browser-regression-failure.json',JSON.stringify(await state(page),null,2));
- await page.screenshot({path:'artifacts/commercial/P1-03/browser-regression-failure.png'});
+ mkdirSync('artifacts/commercial/P1-04',{recursive:true});
+ writeFileSync('artifacts/commercial/P1-04/browser-regression-failure.json',JSON.stringify(await state(page),null,2));
+ await page.screenshot({path:'artifacts/commercial/P1-04/browser-regression-failure.png'});
  throw error;
 }finally{await context.close();await browser.close();}

@@ -1,0 +1,30 @@
+{
+  "before": {
+    "mainBytes": 40487,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 396519
+  },
+  "after": {
+    "mainBytes": 47347,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 403379
+  },
+  "mainDeltaBytes": 6860,
+  "gameJSBeforeBytes": 40197,
+  "gameJSAfterBytes": 47057,
+  "remainingBudgetBytes": 214797,
+  "newAssets": false,
+  "newSDK": false
+}

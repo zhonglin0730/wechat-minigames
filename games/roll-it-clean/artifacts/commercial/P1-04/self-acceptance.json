@@ -1,0 +1,316 @@
+{
+  "task": "商业v1.1 P1-04 单幕挑战快照、重开与保存退出",
+  "date": "2026-11-05",
+  "tests": {
+    "before": 255,
+    "after": 282,
+    "added": 27,
+    "removed": 0,
+    "levelSubset": 118,
+    "reason": "新增tests/snapshot.test.ts；保留既有用例并修正同关重进/失败刷新不再自动新开的旧断言。"
+  },
+  "validation": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T20:10:14.290Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T20:10:18.179Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T20:10:19.727Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T20:10:20.921Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/levels.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-04T20:10:24.411Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/build.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T20:10:26.276Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T20:10:26.442Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/wechat.log"
+    },
+    {
+      "command": "node scripts/verify-p1-04.mjs",
+      "startedAt": "2026-11-04T20:10:39.216Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/browser-p1-04.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T20:11:02.401Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-04/validation/browser-regression.log"
+    }
+  ],
+  "package": {
+    "before": {
+      "mainBytes": 40487,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 396519
+    },
+    "after": {
+      "mainBytes": 47347,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 403379
+    },
+    "mainDeltaBytes": 6860,
+    "gameJSBeforeBytes": 40197,
+    "gameJSAfterBytes": 47057,
+    "remainingBudgetBytes": 214797,
+    "newAssets": false,
+    "newSDK": false
+  },
+  "browser": {
+    "inputs": 41,
+    "trustedTouchOnly": true,
+    "comparisons": 5,
+    "allEqual": true,
+    "pageErrors": [],
+    "sizes": [
+      "390×844/DPR2",
+      "1280×900",
+      "320×844"
+    ],
+    "video": false
+  },
+  "scope": {
+    "protectedFiles": 9,
+    "allUnchanged": true
+  },
+  "criteria": [
+    {
+      "id": "R01",
+      "requirement": "完整单幕快照字段与幕字段预留",
+      "status": "做到",
+      "result": "version=1；challengeId/levelId/contentVersion/rulesVersion/stageIndex=0、remaining、opportunities、totalErrors、score/combo/maxCombo、hint/continue、failureResolution、pendingReward全部持久化；关卡坐标和ID未改。",
+      "evidence": [
+        "src/core/snapshot.ts:4",
+        "src/render/product.ts:32",
+        "tests/snapshot.test.ts:27",
+        "snapshot-diff.json",
+        "scope-check.json"
+      ]
+    },
+    {
+      "id": "R02",
+      "requirement": "playing冷启动恢复，无重复计分/补机会",
+      "status": "做到",
+      "result": "新建产品实例3次恢复相同字段，不调用保存或重放得分；实触刷新保留score=200、combo=maxCombo=1、errors=1、机会=2、remaining=5和原ID。",
+      "evidence": [
+        "tests/snapshot.test.ts:28",
+        "playing-resume.png",
+        "snapshot-diff.json"
+      ]
+    },
+    {
+      "id": "R03",
+      "requirement": "failed冷启动恢复与原A04回归",
+      "status": "做到",
+      "result": "同ID、原盘、score=200、combo=0、errors=3、机会=0；重新打开不能变成新挑战或补3次。",
+      "evidence": [
+        "tests/snapshot.test.ts:34",
+        "failed-resume.png",
+        "snapshot-diff.json"
+      ]
+    },
+    {
+      "id": "R04",
+      "requirement": "pendingContinue冷启动恢复，无重复兑付/多给机会",
+      "status": "做到",
+      "result": "拒绝grant写入后保留同请求confirmed和0机会；刷新逐字段一致；成功恢复为2，不加2、不补连击；100次重复回调与grant已提交/应用前中断均不重发。unknown/requested继续待确认。",
+      "evidence": [
+        "tests/snapshot.test.ts:35",
+        "tests/snapshot.test.ts:43",
+        "tests/snapshot.test.ts:45",
+        "pending-resume.png",
+        "snapshot-diff.json"
+      ]
+    },
+    {
+      "id": "R05",
+      "requirement": "保存退出保留ID，重开新ID和新配额",
+      "status": "做到",
+      "result": "暂停“保存退出”成功才离开，首页/同关继续保持原ID；重开清盘、清分、3次机会、errors=0、hint未用、continue未用。第1至3关继续沿用教学保护。",
+      "evidence": [
+        "src/render/product.ts:48",
+        "src/render/product.ts:54",
+        "src/render/product.ts:56",
+        "tests/snapshot.test.ts:46",
+        "browser-result.json"
+      ]
+    },
+    {
+      "id": "R06",
+      "requirement": "已续玩后的机会、累计失误和唯一名额保留",
+      "status": "做到",
+      "result": "定向测试恢复1次机会/errors=4后，下一错失败且不可再续；实触验证恢复2次/errors=3后再错2次，刷新仍0次/errors=5，只剩重开和返回。",
+      "evidence": [
+        "tests/snapshot.test.ts:47",
+        "continued-resume.png",
+        "continued-failed-resume.png",
+        "snapshot-diff.json"
+      ]
+    },
+    {
+      "id": "R07",
+      "requirement": "原请求只恢复原失败，旧回调不影响新局",
+      "status": "做到",
+      "result": "旧请求归档携带原失败盘面；重开后收到100次迟到回调不切新局/不补机会；显式resumePending(requestId)才恢复原ID、remaining和分数，再应用原凭证。界面没有新增历史列表。",
+      "evidence": [
+        "src/render/product.ts:37",
+        "src/render/product.ts:219",
+        "tests/snapshot.test.ts:49"
+      ]
+    },
+    {
+      "id": "R08",
+      "requirement": "最近有效快照、拒写诊断与旧记录保护",
+      "status": "做到",
+      "result": "整条progress与账本同步提交；拒写保留最后成功字节和当前内存现场，退出停留save-error，重试成功才离开；冷恢复得到最后成功的盘面。",
+      "evidence": [
+        "src/render/product.ts:44",
+        "src/render/product.ts:56",
+        "tests/snapshot.test.ts:57",
+        "save-error.png",
+        "browser-result.json"
+      ]
+    },
+    {
+      "id": "R09",
+      "requirement": "未知版本/坏快照/读取失败诊断，不能覆盖原档",
+      "status": "做到",
+      "result": "7类未知版本、6类坏快照和主存储读异常均覆盖；writeBlocked阻止所有持久写入（包括设置）。实触未知规则版本及320宽检查原字节不变。",
+      "evidence": [
+        "src/core/snapshot.ts:24",
+        "src/core/progress.ts:18",
+        "src/platform/progress.ts:3",
+        "tests/snapshot.test.ts:58",
+        "tests/snapshot.test.ts:59",
+        "tests/snapshot.test.ts:60",
+        "unknown-version.png",
+        "mobile-320-unknown-version.png"
+      ]
+    },
+    {
+      "id": "R10",
+      "requirement": "旧档可读，多次导入不重复迁移",
+      "status": "做到",
+      "result": "保持save:v3键和旧历史；重复解析20次迁移ID仍1个；领取成功后再次导入不恢复免费资格，历史最佳原值保留。v2和legacy读取继续由原有用例及微信桩覆盖。",
+      "evidence": [
+        "tests/snapshot.test.ts:61",
+        "tests/product.test.ts",
+        "tests/continue-ledger.test.ts",
+        "wechat-input-checks.json"
+      ]
+    },
+    {
+      "id": "R11",
+      "requirement": "通关恢复不重复计分/解锁",
+      "status": "做到",
+      "result": "本关完成时最佳分/解锁与清current快照同次写入；冷启动不重播本关，level4满分2800保留并进入level5。原全流程重玩不刷总分继续通过。",
+      "evidence": [
+        "tests/snapshot.test.ts:48",
+        "browser-regression-result.json"
+      ]
+    },
+    {
+      "id": "R12",
+      "requirement": "指定命令、专项实触刷新脚本和截图",
+      "status": "做到",
+      "result": "7条指定命令、Web构建和专项脚本共9项退出码0；5组前后比对changed=[]；41次可信触摸；3张指定截图齐全，无页面异常、不录视频。",
+      "evidence": [
+        "validation/result.json",
+        "browser-result.json",
+        "snapshot-diff.json",
+        "playing-resume.png",
+        "failed-resume.png",
+        "pending-resume.png"
+      ]
+    },
+    {
+      "id": "R13",
+      "requirement": "主包预算和增量",
+      "status": "做到",
+      "result": "微信主包47347字节，较P1-03的40487增加6860；game.js 47057字节（原40197）；clay分包356032不变；距262144预算剩214797字节。没有新增素材、SDK或远程依赖。",
+      "evidence": [
+        "package-before.json",
+        "package-diff.json",
+        "validation/build-wechat.log"
+      ]
+    },
+    {
+      "id": "R14",
+      "requirement": "范围限制、HANDOFF与不执行Git写操作",
+      "status": "做到",
+      "result": "仅单幕快照/最小流程和回归；stageIndex固定0，多幕P1-05至07未做；9项保护文件哈希不变；HANDOFF记录原子保存、元数据键顺序与刷新夹具陷阱；未add/commit/push/上传。",
+      "evidence": [
+        "scope-check.json",
+        "../../../HANDOFF.md",
+        "../../../scripts/verify-p1-04.mjs"
+      ]
+    },
+    {
+      "id": "U01",
+      "requirement": "微信真机与实际杀微信进程",
+      "status": "没做到（未测范围）",
+      "result": "本地仅微信API桩4组及共享规则冷实例测试；未用设备、开发者工具或真实SDK，待钟麟真机。",
+      "evidence": [
+        "wechat-input-checks.json"
+      ]
+    },
+    {
+      "id": "U02",
+      "requirement": "多幕、真实广告、账号/跨设备权益与真机P95",
+      "status": "没做到（本轮范围外）",
+      "result": "未实现/未测；不将本地请求合同与页面刷新称为正式账号事务或实际微信进程验证。免费提示仅单幕共享状态接口，无新增提示产品入口。",
+      "evidence": [
+        "../../../HANDOFF.md",
+        "src/core/snapshot.ts:5"
+      ]
+    }
+  ],
+  "notTested": [
+    "微信真机/实际杀微信进程",
+    "真实广告SDK/服务器账本/跨设备恢复",
+    "多幕/跨幕提示",
+    "真机P95/低端性能"
+  ],
+  "gitWrites": false,
+  "uploaded": false,
+  "suggestedCommit": "feat(roll-it-clean): 保存并恢复单幕挑战快照"
+}

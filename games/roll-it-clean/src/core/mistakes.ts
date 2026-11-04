@@ -5,9 +5,9 @@ export function completionStars(errors:number,continueUsed:boolean):1|2|3 {
  return errors===0?3:2;
 }
 /** 次数挑战独立于几何；一次成功就是新局面，受阻从不修改纸带集合。 */
-export function createMistakes(level:number){
+export function createMistakes(level:number,initial?:{opportunities:number|null;totalErrors:number;continue:{used:boolean}}){
  const limit=mistakeLimit(level);
- let remaining=limit,errors=0,continueUsed=false,failed=false,completed=false;
+ let remaining=initial?initial.opportunities:limit,errors=initial?.totalErrors??0,continueUsed=initial?.continue.used??false,failed=remaining===0,completed=false;
  const chargedAt=new Map<string,number>();
  return {
   blocked(id:string,now:number,confirmed:boolean){

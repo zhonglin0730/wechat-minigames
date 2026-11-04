@@ -1,0 +1,59 @@
+{
+  "allUnchanged": true,
+  "files": [
+    {
+      "file": "src/core/game.ts",
+      "before": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "after": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/geometry.ts",
+      "before": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "after": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/levels.ts",
+      "before": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "after": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty-levels.ts",
+      "before": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "after": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/baseline-levels.ts",
+      "before": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "after": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/gestures.ts",
+      "before": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "after": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/hit.ts",
+      "before": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "after": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "unchanged": true
+    },
+    {
+      "file": "tests/__snapshots__/metrics.test.ts.snap",
+      "before": "1ee14f6a8fc590b2da95b5b22f3c83c139e7f8aaf56210f39130aeda5007a75d",
+      "after": "1ee14f6a8fc590b2da95b5b22f3c83c139e7f8aaf56210f39130aeda5007a75d",
+      "unchanged": true
+    },
+    {
+      "file": "tests/__snapshots__/difficulty.test.ts.snap",
+      "before": "adf798bf40e1a5db49eb7284812c59cf2a5a90ab98d69c5e99e2a93d0aa11735",
+      "after": "adf798bf40e1a5db49eb7284812c59cf2a5a90ab98d69c5e99e2a93d0aa11735",
+      "unchanged": true
+    }
+  ]
+}

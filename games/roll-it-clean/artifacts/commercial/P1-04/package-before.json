@@ -1,0 +1,11 @@
+{
+  "mainBytes": 40487,
+  "budget": 262144,
+  "subpackages": [
+    {
+      "root": "clay",
+      "bytes": 356032
+    }
+  ],
+  "totalBytes": 396519
+}

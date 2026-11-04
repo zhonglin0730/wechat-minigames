@@ -1,6 +1,7 @@
 import { levels as defaultLevels } from '../core/levels';
 import type { Level } from '../core/game';
-import { createContinueLedger,type ContinueSource,type ContinueResponse,type VideoAvailability } from '../core/continue-ledger';
+import { createContinueLedger,type ContinueData,type ContinueSource,type ContinueResponse,type VideoAvailability } from '../core/continue-ledger';
+import { inspectChallengeStore,contentVersion,withResolution,type ChallengeSnapshot,type ChallengeStore,type SnapshotIssue } from '../core/snapshot';
 import type { Progress } from '../core/progress';
 import { createGestures } from '../core/gestures';
 import { totalScore } from '../core/records';
@@ -9,13 +10,17 @@ import { createGame } from './game';
 import { plaque, sprite } from './clay';
 import { productLayout, type Rect } from './layout';
 import type { ArtAssets, CanvasContext, GameAudio } from './types';
-export type Screen='home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule';
+export type Screen='home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice';
 export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;}
 export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;sound:GameAudio;}
 export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels){
  let progress=host.progress,screen:Screen='home',settingsReturn:Screen='home',levelReturn:Screen='home';
  let width=390,height=844,layout=productLayout(width,height),tutorial=false,saved=true;
  let gameTime=0,lastFrame=host.now(),challengeId:string|undefined;
+ const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData),writeBlocked=!!(progress.loadIssue||loaded.issue);
+ let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
+ const versions=new Map(levels.map(l=>[l.id,contentVersion(l)]));
+ saved=!writeBlocked;
  const failureReason='soft-failure' as const;
  host.sound.enabled=progress.soundEnabled;
  function persist(){ledger.flush();}
@@ -24,16 +29,31 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(tutorial){tutorial=false;game.setTutorial(false);}
   persist();return saved;
  }},levels);
+ function liveSnapshot(data:ContinueData):ChallengeSnapshot|null {
+  if(!challengeId)return store.current?withResolution(store.current,data):null;
+  const s=game.state();if(s.mistakes.completed)return null;
+  return withResolution({version:1,challengeId,levelId:levels[s.level-1].id,contentVersion:versions.get(levels[s.level-1].id)!,rulesVersion:1,stageIndex:0,status:'playing',remaining:s.ribbons.filter(r=>!s.removed.includes(r.id)).map(r=>r.id),opportunities:s.mistakes.remaining,totalErrors:s.mistakes.errors,score:s.score,combo:s.combo,maxCombo:s.maxCombo,hint:s.hint,continue:{used:s.mistakes.continueUsed,target:s.continueHint},failureResolution:null,pendingReward:null},data);
+ }
+ function projectStore(data:ContinueData):ChallengeStore {
+  const current=liveSnapshot(data),pending:ChallengeStore['pending']={};
+  for(const [id,s] of Object.entries(store.pending)){const next=withResolution(s,data);if(next.pendingReward)pending[id]=next;}
+  if(current){if(current.pendingReward)pending[current.challengeId]=current;else delete pending[current.challengeId];}
+  return {version:1,current,pending};
+ }
  const ledger=createContinueLedger(progress.continueData,{serverDay:host.serverDay,
-  save(continueData){const next={...progress,continueData,freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};try{saved=host.save(next);}catch{saved=false;}if(saved)progress=next;return saved;},
+  save(continueData){if(writeBlocked){saved=false;return false;}const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;}return saved;},
   canApply:id=>id===challengeId&&screen==='failure'&&game.state().mistakes.canContinue,
   apply(id){if(id!==challengeId||screen!=='failure'||!game.continueRun())return false;screen='playing';lastFrame=host.now();return true;},
  });
  const gestures=createGestures(targetAt,({x,y})=>input(x,y));
  function resize(w:number,h:number,top=0,bottom=0){gestures.cancelAll();width=w;height=h;layout=productLayout(w,h,top,bottom);game.resize(layout.board.w,layout.board.h,layout.unit);}
  function start(n:number){if(n<1||n>progress.unlockedLevel||n>levels.length)return;progress={...progress,currentLevel:n};tutorial=n===1&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};const rule=n>=4&&!progress.mistakeRuleSeen;
+  if(writeBlocked){screen='storage-notice';return;}
   if(rule)progress={...progress,mistakeRuleSeen:true};
-  challengeId=ledger.newChallenge();game.start(n-1);game.setTutorial(tutorial);screen=rule?'rule':'playing';lastFrame=host.now();}
+  challengeId=ledger.newChallenge();game.start(n-1);game.setTutorial(tutorial);screen=rule?'rule':'playing';restored=false;lastFrame=host.now();persist();}
+ function restore(s:ChallengeSnapshot){if(writeBlocked){screen='storage-notice';return;}challengeId=s.challengeId;gameTime=0;tutorial=false;game.start(levels.findIndex(l=>l.id===s.levelId),s);game.setTutorial(false);screen=s.status==='playing'?'playing':'failure';restored=true;lastFrame=host.now();}
+ function openLevel(n:number){if(writeBlocked){screen='storage-notice';return;}if(store.current?.levelId===levels[n-1]?.id)restore(store.current);else start(n);}
+ function saveExit(destination:'home'|'levels'){exitTo=destination;const from=screen==='save-error'?exitReturn:screen;persist();if(!saved){exitReturn=from;screen='save-error';return;}if(destination==='levels')levelReturn=from;screen=destination;}
  function fail(){
   gestures.cancelAll();
   screen='failure';ledger.fail(challengeId!);
@@ -44,11 +64,13 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  // 回调必须携带原请求/挑战身份；真实广告仍不可用，界面不提供视频入口。
  function resolveContinue(response:ContinueResponse){return ledger.resolve(response);}
 
- function pause(){gestures.cancelAll();if(screen==='playing'){screen='pause';lastFrame=host.now();}}
+ function pause(){gestures.cancelAll();if(screen==='playing'){screen='pause';lastFrame=host.now();}if(challengeId)persist();}
  function controls():Control[]{
   const y=layout.header.y,center=(layout.top+layout.height-layout.bottom)/2;
   const button=(id:string,label:string,x:number,y:number,w:number,h=48,primary=false):Control=>({id,label,x,y,w,h,primary});
-  if(screen==='home')return [button('start',Object.keys(progress.bests).length?words.continue:words.start,64,layout.homeCenter+110,232,64,true),button('levels',copy.choose,64,layout.homeCenter+186,232),button('settings',words.settings,266,y,82)];
+  if(screen==='home')return [button('start',store.current||Object.keys(progress.bests).length?words.continue:words.start,64,layout.homeCenter+110,232,64,true),button('levels',copy.choose,64,layout.homeCenter+186,232),button('settings',words.settings,266,y,82)];
+  if(screen==='save-error')return [button('retry-save',words.retrySave,72,center+36,216,52,true),button('cancel-save',words.back,72,center+106,216)];
+  if(screen==='storage-notice')return [button('notice-home',words.back,72,center+66,216)];
   if(screen==='levels'){const columns=levels.length>10?4:2,w=columns===4?76:154,gap=columns===4?8:12;
    return [button('back',words.back,12,y,76),...levels.map((_,i)=>({...button(`level-${i+1}`,words.levelAccess(i+1,progress.bests[i+1],i+1>progress.unlockedLevel),18+(i%columns)*(w+gap),center-238+Math.floor(i/columns)*92,w,80),disabled:i+1>progress.unlockedLevel}))];}
   if(screen==='failure')return [...(continueOffer()?[button('free-continue',saved?diff.freeContinue:diff.retryContinue,64,center+20,232,56,true)]:[]),button('restart',diff.restart,64,center+92,232),button('levels',diff.select,64,center+154,232)];
@@ -58,7 +80,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    const list=[button('sound',progress.soundEnabled?copy.soundOn:copy.soundOff,72,center-28,216)];
    if(screen==='pause')list.unshift(button('resume',words.resume,72,center-92,216,52,true));
    if(screen==='pause')list.push(button('restart',copy.restart,72,center+34,216));
-   list.push(button(screen==='pause'?'home':'close',screen==='pause'?words.home:words.back,72,center+(screen==='pause'?96:34),216));
+   list.push(button(screen==='pause'?'home':'close',screen==='pause'?words.saveExit:words.back,72,center+(screen==='pause'?96:34),216));
    return list;
   }
   if(screen==='win')return [button('next',game.state().level===levels.length?words.finish:copy.next,64,center+177,232,60,true),button('levels',words.select,36,center+249,138),button('replay',copy.replay,186,center+249,138)];
@@ -68,19 +90,22 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!controls().some(c=>c.id===id&&!c.disabled))return;
   gestures.cancelAll();
   host.sound.unlock();
+  if(id==='retry-save'){saveExit(exitTo);return;}
+  if(id==='cancel-save'){screen=exitReturn;return;}
+  if(id==='notice-home'){screen='home';return;}
   if(id==='free-continue'){resumeFailure();return;}
   if(id==='understood'){screen='playing';lastFrame=host.now();return;}
-  if(id==='start'){start(progress.currentLevel);return;}
-  if(id.startsWith('level-')){start(Number(id.slice(6)));return;}
+  if(id==='start'){openLevel(store.current?levels.findIndex(l=>l.id===store.current!.levelId)+1:progress.currentLevel);return;}
+  if(id.startsWith('level-')){openLevel(Number(id.slice(6)));return;}
   if(id==='pause'){pause();return;}
   if(id==='settings'){settingsReturn=screen;screen='settings';return;}
-  if(id==='levels'){levelReturn=screen;screen='levels';return;}
+  if(id==='levels'){if(screen==='failure'){saveExit('levels');return;}levelReturn=screen;screen='levels';return;}
   if(id==='back'){screen=levelReturn;return;}
   if(id==='close'){screen=settingsReturn;return;}
   if(id==='resume'){screen='playing';lastFrame=host.now();return;}
   if(id==='skip'){tutorial=false;game.setTutorial(false);return;}
   if(id==='sound'){progress={...progress,soundEnabled:!progress.soundEnabled};host.sound.enabled=progress.soundEnabled;persist();return;}
-  if(id==='home'){screen='home';return;}
+  if(id==='home'){if(challengeId&&!game.state().mistakes.completed)saveExit('home');else screen='home';return;}
   if(id==='restart'||id==='replay'){start(game.state().level);return;}
   if(id==='next'){if(game.state().level===levels.length)screen='end';else start(game.state().level+1);}
  }
@@ -96,7 +121,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const c=controls().find(c=>!c.disabled&&px>=c.x&&px<=c.x+c.w&&py>=c.y&&py<=c.y+c.h);
   if(c){activate(c.id);return;}
   const b=layout.board;
-  if(screen==='playing'&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){host.sound.unlock();game.input(px-b.x,py-b.y);if(game.state().mistakes.failed)fail();}
+  if(screen==='playing'&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){host.sound.unlock();if(game.input(px-b.x,py-b.y)){if(game.state().mistakes.failed)fail();else if(!game.state().mistakes.completed)persist();}}
  }
  function text(label:string,x:number,y:number,size=16,color='#683d26',align='center',bold=true){ctx.fillStyle=color;ctx.font=`${bold?'bold ':''}${size}px "PingFang SC", "Microsoft YaHei", sans-serif`;ctx.textAlign=align;ctx.fillText(label,x,y);}
  function round(r:Rect,radius=20){const {x,y,w,h}=r;ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,y+h-radius);ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);ctx.lineTo(x+radius,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);ctx.closePath();}
@@ -168,13 +193,19 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    sprite(ctx,host.art,'orange',142,center-151,76,72);
    text(failure?diff.failed:diff.ruleTitle,180,center-49,24);
    text(failure?diff.failedDetail:diff.rule,180,center-15,14);
-   if(failure&&continueOffer())text(!saved?diff.continueSaveFailed:continueOffer()==='emergency'?diff.emergencyDetail:continueOffer()==='video'?diff.recoverDetail:diff.freeDetail,180,center+7,14);
+   const pending=failure?liveSnapshot(ledger.state().data)?.pendingReward:null;
+   if(failure&&(continueOffer()||pending))text(!saved?diff.continueSaveFailed:pending?(pending.phase==='requested'?words.pendingContinue:diff.recoverDetail):continueOffer()==='emergency'?diff.emergencyDetail:diff.freeDetail,180,center+7,14);
    if(screen==='rule')text(diff.ruleDetail,180,center+12,13);
   }
   if(screen==='pause'||screen==='settings'){
    ctx.fillStyle='#422d2066';ctx.fillRect(0,0,360,layout.height);
    mat({x:40,y:center-181,w:280,h:screen==='pause'?364:262});
    text(screen==='pause'?words.pause:words.settings,180,center-128,26);
+  }
+  if(screen==='save-error'||screen==='storage-notice'){
+   ctx.fillStyle='#422d207d';ctx.fillRect(0,0,360,layout.height);mat({x:28,y:center-150,w:304,h:330});
+   text(screen==='save-error'?words.saveFailed:words.storageUnsupported,180,center-84,24);
+   text(screen==='save-error'?words.saveRetryDetail:words.storagePreserved,180,center-40,14);
   }
   for(const c of controls()){
    if(c.id.startsWith('level-'))continue;
@@ -183,6 +214,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   ctx.restore();
  }
- function state(){const s=game.state(),b=layout.board;return {...s,challengeId,gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?ledger.state().data.failures[challengeId]:undefined},progress:{...progress,continueData:ledger.state().data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved,soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
- resize(width,height);return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,requestContinue,resolveContinue};
+ function state(){const s=game.state(),b=layout.board,data=ledger.state().data;return {...s,challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...progress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved,soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
+ function useHint(){if(screen!=='playing'||!game.useHint())return false;persist();return true;}
+ function resumePending(requestId:string){const s=store.pending[ledger.state().data.requests[requestId]?.challengeId];if(!s||s.pendingReward?.requestId!==requestId||writeBlocked)return false;restore(s);persist();return saved;}
+ resize(width,height);return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,requestContinue,resolveContinue,useHint,resumePending};
 }

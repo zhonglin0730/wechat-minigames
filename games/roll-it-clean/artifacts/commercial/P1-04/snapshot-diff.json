@@ -1,0 +1,367 @@
+{
+  "comparisons": [
+    {
+      "name": "playing",
+      "before": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 200,
+        "combo": 1,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null
+      },
+      "after": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 1,
+        "score": 200,
+        "combo": 1,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null
+      },
+      "changed": []
+    },
+    {
+      "name": "failed",
+      "before": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "failed",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 3,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false
+        },
+        "pendingReward": null
+      },
+      "after": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "failed",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 3,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false
+        },
+        "pendingReward": null
+      },
+      "changed": []
+    },
+    {
+      "name": "pendingContinue",
+      "before": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "pendingContinue",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 3,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1"
+        },
+        "pendingReward": {
+          "requestId": "request-1",
+          "challengeId": "challenge-4",
+          "key": "challenge-4:continue_index_1",
+          "source": "tutorial",
+          "phase": "confirmed",
+          "applied": false
+        }
+      },
+      "after": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "pendingContinue",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 3,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1"
+        },
+        "pendingReward": {
+          "requestId": "request-1",
+          "challengeId": "challenge-4",
+          "key": "challenge-4:continue_index_1",
+          "source": "tutorial",
+          "phase": "confirmed",
+          "applied": false
+        }
+      },
+      "changed": []
+    },
+    {
+      "name": "continued-playing",
+      "before": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 3,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": true,
+          "target": "gate"
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null
+      },
+      "after": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 2,
+        "totalErrors": 3,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": true,
+          "target": "gate"
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null
+      },
+      "changed": []
+    },
+    {
+      "name": "failed-after-continue",
+      "before": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "failed",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 5,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": true,
+          "target": "gate"
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null
+      },
+      "after": {
+        "version": 1,
+        "challengeId": "challenge-4",
+        "levelId": 4,
+        "contentVersion": "single-v1:bf5dad52",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "failed",
+        "remaining": [
+          "left",
+          "right",
+          "foot",
+          "gate",
+          "side"
+        ],
+        "opportunities": 0,
+        "totalErrors": 5,
+        "score": 200,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": true,
+          "target": "gate"
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null
+      },
+      "changed": []
+    }
+  ],
+  "allEqual": true
+}

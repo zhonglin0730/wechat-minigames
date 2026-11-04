@@ -1,0 +1,4 @@
+$ node scripts/verify-p1-04.mjs
+P1-04浏览器通过：5组刷新前后字段完全一致；playing/failed/pendingContinue同ID恢复，拒写和未知版本保护通过，不录视频。
+
+退出码：0
