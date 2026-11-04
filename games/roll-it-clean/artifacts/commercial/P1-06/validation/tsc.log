@@ -1,0 +1,4 @@
+$ npx tsc --noEmit
+ROLL_IT_CLEAN_SCREENSHOTS=0（原主线回归不重拍，专项独立截图录屏）
+
+退出码：0

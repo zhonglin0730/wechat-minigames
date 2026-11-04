@@ -97,6 +97,7 @@ describe('载入边界与D04样板清单',()=>{
   for(const entry of ['src/platform/web/index.ts','src/platform/wechat/index.ts']){
    const result=await build({entryPoints:[entry],bundle:true,write:false,metafile:true,platform:'neutral',format:'iife'}),inputs=Object.keys(result.metafile!.inputs);
    expect(inputs.some(i=>i.includes('tests/'))).toBe(false);
+   if(entry.includes('wechat'))expect(inputs.some(i=>i.includes('diagnostics/'))).toBe(false);
   }
  });
 });

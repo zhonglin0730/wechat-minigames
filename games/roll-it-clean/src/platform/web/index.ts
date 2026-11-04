@@ -7,14 +7,20 @@ import { createRecordStorage } from './records';
 import { createProduct } from '../../render/product';
 import { PaperAudio } from './audio';
 import { loadWebArt } from './art';
+import type { WholeLevel } from '../../core/content';
+import { emptyWholeProgress,parseWholeProgress } from '../../core/whole-run';
+function launch(whole?:WholeLevel,wholeIndex=0){
 const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d')!;
 const overlay=document.getElementById('controls')!,status=document.getElementById('status')!;
 const root=document.getElementById('app')!;
-const levels=new URLSearchParams(location.search).get('levels')==='baseline'?baselineLevels:defaultLevels;
+const levels=whole?whole.stages.map(s=>s.level):new URLSearchParams(location.search).get('levels')==='baseline'?baselineLevels:defaultLevels;
 const suffix=levels===baselineLevels?':baseline':'';
-const storage=createRecordStorage('roll-it-clean:save:v3'+suffix),legacy=createRecordStorage('roll-it-clean:records:v1'+suffix);
-const progress=loadProgress(storage,legacy,()=>localStorage.getItem('sound'),levels.length,createRecordStorage('roll-it-clean:save:v2'+suffix));
-const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio()},levels);
+const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix),legacy=whole?{read:()=>undefined,write(){}}:createRecordStorage('roll-it-clean:records:v1'+suffix);
+const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,whole?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
+const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
+let wholeProgress=emptyWholeProgress();
+if(wholeStorage){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
+const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio()},levels,whole?{definition:whole,index:wholeIndex,count:2,progress:wholeProgress,save:p=>{try{wholeStorage!.write(p);return true;}catch{return false;}}}:undefined);
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  if(signature!==controls){signature=controls;overlay.replaceChildren(...s.controls.map(c=>{
@@ -22,8 +28,8 @@ function update(){const s=app.state();const controls=JSON.stringify(s.controls);
   const u=s.viewport.unit;Object.assign(button.style,{left:`${c.x*u}px`,top:`${c.y*u}px`,width:`${c.w*u}px`,height:`${c.h*u}px`});
   return button;
  }));}
- status.textContent=`${copy.level(s.level)}，${copy.score(s.score,s.combo,s.total)}`;
- canvas.setAttribute('aria-label',s.screen==='playing'?`${copy.title}，${copy.level(s.level)}`:copy.title);
+ status.textContent=`${s.levelLabel}，${copy.score(s.score,s.combo,s.total)}`;
+ canvas.setAttribute('aria-label',s.screen==='playing'?`${copy.title}，${s.levelLabel}`:copy.title);
 }
 function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const style=getComputedStyle(document.documentElement);app.resize(r.width,r.height,parseFloat(style.getPropertyValue('--safe-top'))||8,parseFloat(style.getPropertyValue('--safe-bottom'))||8);signature='';update();}
 new ResizeObserver(resize).observe(canvas);
@@ -45,3 +51,7 @@ document.title=copy.title;
 function frame(now:number){app.draw(now);update();requestAnimationFrame(frame);}
 resize();requestAnimationFrame(frame);
 Object.defineProperty(window,'__game',{get:()=>app.state()});
+
+}
+const fixture=new URLSearchParams(location.search).get('fixture');
+if(fixture==='two-stage'||fixture==='three-stage'){void import('../../diagnostics/whole-fixtures').then(({wholeLevelFixtures})=>launch(wholeLevelFixtures[fixture==='two-stage'?0:1],fixture==='two-stage'?0:1));}else launch();

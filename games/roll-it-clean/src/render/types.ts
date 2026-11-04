@@ -24,4 +24,4 @@ export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
 export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone',combo?:number):void;}
 import type { Records } from '../core/records';
-export interface GameHost {art?:ArtAssets;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;now():number;sound:GameAudio;update():void;}
+export interface GameHost {art?:ArtAssets;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}

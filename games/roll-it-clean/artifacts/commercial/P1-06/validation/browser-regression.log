@@ -1,0 +1,9 @@
+$ npm run test:browser
+ROLL_IT_CLEAN_SCREENSHOTS=0（原主线回归不重拍，专项独立截图录屏）
+
+> roll-it-clean@0.1.0 test:browser
+> node scripts/test-browser.mjs
+
+首页→教学→首通→选关→顺序解锁20关→完结、基线10关、桌面、存档与兜底验收通过
+
+退出码：0

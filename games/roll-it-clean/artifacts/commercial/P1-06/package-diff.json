@@ -1,0 +1,34 @@
+{
+  "before": {
+    "mainBytes": 47347,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 403379
+  },
+  "after": {
+    "mainBytes": 50818,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 406850
+  },
+  "mainDeltaBytes": 3471,
+  "gameJSBytes": 50528,
+  "remainingMainBudget": 211326,
+  "fixtureInWechat": false,
+  "webFixtureChunks": [
+    {
+      "file": "whole-fixtures-Di_mu9AZ.js",
+      "bytes": 385
+    }
+  ]
+}

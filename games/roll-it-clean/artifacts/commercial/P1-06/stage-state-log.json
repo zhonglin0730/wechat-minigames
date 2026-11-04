@@ -1,0 +1,3335 @@
+{
+  "source": "vite-dev",
+  "runs": [
+    {
+      "fixture": 3,
+      "steps": [
+        {
+          "kind": "tap",
+          "stageIndex": 0,
+          "score": 100,
+          "combo": 1,
+          "maxCombo": 1,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 0,
+          "score": 300,
+          "combo": 2,
+          "maxCombo": 2,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 0,
+          "score": 600,
+          "combo": 3,
+          "maxCombo": 3,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 1000,
+          "combo": 4,
+          "maxCombo": 4,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 1500,
+          "combo": 5,
+          "maxCombo": 5,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 2100,
+          "combo": 6,
+          "maxCombo": 6,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 2800,
+          "combo": 7,
+          "maxCombo": 7,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 3600,
+          "combo": 8,
+          "maxCombo": 8,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 4500,
+          "combo": 9,
+          "maxCombo": 9,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 2,
+          "score": 5500,
+          "combo": 10,
+          "maxCombo": 10,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 2,
+          "score": 6600,
+          "combo": 11,
+          "maxCombo": 11,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 2,
+          "score": 7800,
+          "combo": 12,
+          "maxCombo": 12,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        }
+      ],
+      "transitions": [
+        {
+          "from": 0,
+          "to": 1,
+          "before": {
+            "score": 600,
+            "combo": 3,
+            "maxCombo": 3,
+            "errors": 0,
+            "remaining": 3,
+            "continueUsed": false
+          },
+          "after": {
+            "score": 600,
+            "combo": 3,
+            "maxCombo": 3,
+            "errors": 0,
+            "remaining": 3,
+            "continueUsed": false
+          },
+          "changed": []
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "before": {
+            "score": 4500,
+            "combo": 9,
+            "maxCombo": 9,
+            "errors": 0,
+            "remaining": 3,
+            "continueUsed": false
+          },
+          "after": {
+            "score": 4500,
+            "combo": 9,
+            "maxCombo": 9,
+            "errors": 0,
+            "remaining": 3,
+            "continueUsed": false
+          },
+          "changed": []
+        }
+      ],
+      "events": [
+        {
+          "score": 600,
+          "combo": 3,
+          "maxCombo": 3,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-1",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageIndex": 0,
+          "stageId": "opening",
+          "type": "stage_completed"
+        },
+        {
+          "score": 4500,
+          "combo": 9,
+          "maxCombo": 9,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-1",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageIndex": 1,
+          "stageId": "middle",
+          "type": "stage_completed"
+        },
+        {
+          "score": 7800,
+          "combo": 12,
+          "maxCombo": 12,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-1",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageIndex": 2,
+          "stageId": "closing",
+          "type": "stage_completed"
+        },
+        {
+          "score": 7800,
+          "combo": 12,
+          "maxCombo": 12,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-1",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "stageIndex": 2,
+          "stageId": "closing",
+          "type": "level_completed",
+          "firstComplete": true,
+          "delta": 7800
+        }
+      ],
+      "final": {
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "progress": {
+        "version": 1,
+        "bests": {
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800
+        },
+        "completed": [
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]"
+        ],
+        "unlockedLevel": 2
+      },
+      "fastPairGapMs": 83,
+      "inputs": [
+        {
+          "time": 503.20000000298023,
+          "trusted": true,
+          "type": "touch",
+          "x": 194.99000549316406,
+          "y": 625.1099853515625,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 0,
+          "combo": 0,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": []
+        },
+        {
+          "time": 671.6000000014901,
+          "trusted": true,
+          "type": "touch",
+          "x": 267.4505615234375,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 100,
+          "combo": 1,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 754.6000000014901,
+          "trusted": true,
+          "type": "touch",
+          "x": 108.13236236572266,
+          "y": 567.0890502929688,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 300,
+          "combo": 2,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 1125.6000000014901,
+          "trusted": true,
+          "type": "touch",
+          "x": 198.18179321289062,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "stage-transition",
+          "score": 600,
+          "combo": 3,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "base"
+          ]
+        },
+        {
+          "time": 1843.3000000044703,
+          "trusted": true,
+          "type": "touch",
+          "x": 185.25537109375,
+          "y": 323.3385009765625,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1000,
+          "combo": 4,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 1981,
+          "trusted": true,
+          "type": "touch",
+          "x": 329.77569580078125,
+          "y": 600.3358154296875,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1500,
+          "combo": 5,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 2109.2000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 209.34210205078125,
+          "y": 377.53363037109375,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2100,
+          "combo": 6,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine"
+          ]
+        },
+        {
+          "time": 2230.3000000044703,
+          "trusted": true,
+          "type": "touch",
+          "x": 161.1686553955078,
+          "y": 305.2734680175781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2800,
+          "combo": 7,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north"
+          ]
+        },
+        {
+          "time": 2350.89999999851,
+          "trusted": true,
+          "type": "touch",
+          "x": 257.5155334472656,
+          "y": 455.8154602050781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 3600,
+          "combo": 8,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "time": 2680.2000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 106.9735336303711,
+          "y": 576.2490844726562,
+          "stageIndex": 1,
+          "screen": "stage-transition",
+          "score": 4500,
+          "combo": 9,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "side",
+            "spine",
+            "north",
+            "south",
+            "foot"
+          ]
+        },
+        {
+          "time": 3260.7000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 267.4505615234375,
+          "y": 366.2095642089844,
+          "stageIndex": 2,
+          "screen": "playing",
+          "score": 5500,
+          "combo": 10,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 3359.7000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 198.18179321289062,
+          "y": 366.2095642089844,
+          "stageIndex": 2,
+          "screen": "playing",
+          "score": 6600,
+          "combo": 11,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "base"
+          ]
+        },
+        {
+          "time": 3695.60000000149,
+          "trusted": true,
+          "type": "touch",
+          "x": 108.13236236572266,
+          "y": 567.0890502929688,
+          "stageIndex": 2,
+          "screen": "playing",
+          "score": 7800,
+          "combo": 12,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "base",
+            "side"
+          ]
+        }
+      ],
+      "writes": [
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 1,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05",
+          "value": {
+            "version": 1,
+            "bests": {
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800
+            },
+            "completed": [
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]"
+            ],
+            "unlockedLevel": 2
+          }
+        }
+      ],
+      "legacyUnchanged": true,
+      "snapshot": null
+    },
+    {
+      "fixture": 2,
+      "steps": [
+        {
+          "kind": "tap",
+          "stageIndex": 0,
+          "score": 100,
+          "combo": 1,
+          "maxCombo": 1,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 0,
+          "score": 300,
+          "combo": 2,
+          "maxCombo": 2,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 0,
+          "score": 600,
+          "combo": 3,
+          "maxCombo": 3,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 1000,
+          "combo": 4,
+          "maxCombo": 4,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 1500,
+          "combo": 5,
+          "maxCombo": 5,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 2100,
+          "combo": 6,
+          "maxCombo": 6,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 2800,
+          "combo": 7,
+          "maxCombo": 7,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 3600,
+          "combo": 8,
+          "maxCombo": 8,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        },
+        {
+          "kind": "tap",
+          "stageIndex": 1,
+          "score": 4500,
+          "combo": 9,
+          "maxCombo": 9,
+          "errors": 0,
+          "remaining": 3,
+          "continueUsed": false
+        }
+      ],
+      "transitions": [
+        {
+          "from": 0,
+          "to": 1,
+          "before": {
+            "score": 600,
+            "combo": 3,
+            "maxCombo": 3,
+            "errors": 0,
+            "remaining": 3,
+            "continueUsed": false
+          },
+          "after": {
+            "score": 600,
+            "combo": 3,
+            "maxCombo": 3,
+            "errors": 0,
+            "remaining": 3,
+            "continueUsed": false
+          },
+          "changed": []
+        }
+      ],
+      "events": [
+        {
+          "score": 600,
+          "combo": 3,
+          "maxCombo": 3,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-2",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]",
+          "stageIndex": 0,
+          "stageId": "opening",
+          "type": "stage_completed"
+        },
+        {
+          "score": 4500,
+          "combo": 9,
+          "maxCombo": 9,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-2",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]",
+          "stageIndex": 1,
+          "stageId": "closing",
+          "type": "stage_completed"
+        },
+        {
+          "score": 4500,
+          "combo": 9,
+          "maxCombo": 9,
+          "errors": 0,
+          "opportunities": 3,
+          "continueUsed": false,
+          "challengeId": "challenge-2",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]",
+          "stageIndex": 1,
+          "stageId": "closing",
+          "type": "level_completed",
+          "firstComplete": true,
+          "delta": 4500
+        }
+      ],
+      "final": {
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "progress": {
+        "version": 1,
+        "bests": {
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800,
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]": 4500
+        },
+        "completed": [
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+        ],
+        "unlockedLevel": 2
+      },
+      "fastPairGapMs": 80.80000000447035,
+      "inputs": [
+        {
+          "time": 385.40000000596046,
+          "trusted": true,
+          "type": "touch",
+          "x": 194.99000549316406,
+          "y": 625.1099853515625,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 0,
+          "combo": 0,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": []
+        },
+        {
+          "time": 539,
+          "trusted": true,
+          "type": "touch",
+          "x": 267.4505615234375,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 100,
+          "combo": 1,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 619.8000000044703,
+          "trusted": true,
+          "type": "touch",
+          "x": 108.13236236572266,
+          "y": 567.0890502929688,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 300,
+          "combo": 2,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 991.7000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 198.18179321289062,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "stage-transition",
+          "score": 600,
+          "combo": 3,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "base"
+          ]
+        },
+        {
+          "time": 1669.2000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 185.25537109375,
+          "y": 323.3385009765625,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1000,
+          "combo": 4,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 1788.6000000014901,
+          "trusted": true,
+          "type": "touch",
+          "x": 329.77569580078125,
+          "y": 600.3358154296875,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1500,
+          "combo": 5,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 1906.4000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 209.34210205078125,
+          "y": 377.53363037109375,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2100,
+          "combo": 6,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine"
+          ]
+        },
+        {
+          "time": 2027.8000000044703,
+          "trusted": true,
+          "type": "touch",
+          "x": 161.1686553955078,
+          "y": 305.2734680175781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2800,
+          "combo": 7,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north"
+          ]
+        },
+        {
+          "time": 2154.60000000149,
+          "trusted": true,
+          "type": "touch",
+          "x": 257.5155334472656,
+          "y": 455.8154602050781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 3600,
+          "combo": 8,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "time": 2492.4000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 106.9735336303711,
+          "y": 576.2490844726562,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 4500,
+          "combo": 9,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "side",
+            "spine",
+            "north",
+            "south",
+            "foot"
+          ]
+        }
+      ],
+      "writes": [
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05",
+          "value": {
+            "version": 1,
+            "bests": {
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800,
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]": 4500
+            },
+            "completed": [
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+            ],
+            "unlockedLevel": 2
+          }
+        }
+      ],
+      "legacyUnchanged": true,
+      "snapshot": null
+    },
+    {
+      "kind": "cross-stage-failure-continue",
+      "failed": {
+        "score": 600,
+        "combo": 0,
+        "maxCombo": 3,
+        "errors": 3,
+        "remaining": 0,
+        "continueUsed": false
+      },
+      "final": {
+        "score": 2700,
+        "combo": 6,
+        "maxCombo": 6,
+        "errors": 3,
+        "remaining": 2,
+        "continueUsed": true
+      },
+      "events": [
+        {
+          "score": 600,
+          "combo": 3,
+          "maxCombo": 3,
+          "errors": 1,
+          "opportunities": 2,
+          "continueUsed": false,
+          "challengeId": "challenge-3",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]",
+          "stageIndex": 0,
+          "stageId": "opening",
+          "type": "stage_completed"
+        },
+        {
+          "score": 2700,
+          "combo": 6,
+          "maxCombo": 6,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-3",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]",
+          "stageIndex": 1,
+          "stageId": "closing",
+          "type": "stage_completed"
+        },
+        {
+          "score": 2700,
+          "combo": 6,
+          "maxCombo": 6,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-3",
+          "levelId": "contract-example",
+          "recordKey": "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]",
+          "stageIndex": 1,
+          "stageId": "closing",
+          "type": "level_completed",
+          "firstComplete": false,
+          "delta": 0
+        }
+      ],
+      "progress": {
+        "version": 1,
+        "bests": {
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800,
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]": 4500
+        },
+        "completed": [
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+          "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+        ],
+        "unlockedLevel": 2
+      },
+      "inputs": [
+        {
+          "time": 385.40000000596046,
+          "trusted": true,
+          "type": "touch",
+          "x": 194.99000549316406,
+          "y": 625.1099853515625,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 0,
+          "combo": 0,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": []
+        },
+        {
+          "time": 539,
+          "trusted": true,
+          "type": "touch",
+          "x": 267.4505615234375,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 100,
+          "combo": 1,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 619.8000000044703,
+          "trusted": true,
+          "type": "touch",
+          "x": 108.13236236572266,
+          "y": 567.0890502929688,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 300,
+          "combo": 2,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 991.7000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 198.18179321289062,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "stage-transition",
+          "score": 600,
+          "combo": 3,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "base"
+          ]
+        },
+        {
+          "time": 1669.2000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 185.25537109375,
+          "y": 323.3385009765625,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1000,
+          "combo": 4,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 1788.6000000014901,
+          "trusted": true,
+          "type": "touch",
+          "x": 329.77569580078125,
+          "y": 600.3358154296875,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1500,
+          "combo": 5,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 1906.4000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 209.34210205078125,
+          "y": 377.53363037109375,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2100,
+          "combo": 6,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine"
+          ]
+        },
+        {
+          "time": 2027.8000000044703,
+          "trusted": true,
+          "type": "touch",
+          "x": 161.1686553955078,
+          "y": 305.2734680175781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2800,
+          "combo": 7,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north"
+          ]
+        },
+        {
+          "time": 2154.60000000149,
+          "trusted": true,
+          "type": "touch",
+          "x": 257.5155334472656,
+          "y": 455.8154602050781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 3600,
+          "combo": 8,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "time": 2492.4000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 106.9735336303711,
+          "y": 576.2490844726562,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 4500,
+          "combo": 9,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": [
+            "side",
+            "spine",
+            "north",
+            "south",
+            "foot"
+          ]
+        },
+        {
+          "time": 4058.2000000029802,
+          "trusted": true,
+          "type": "touch",
+          "x": 194.99000549316406,
+          "y": 646.25,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 0,
+          "combo": 0,
+          "errors": 0,
+          "opportunities": 3,
+          "rolling": []
+        },
+        {
+          "time": 4176.20000000298,
+          "trusted": true,
+          "type": "touch",
+          "x": 198.18179321289062,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 0,
+          "combo": 0,
+          "errors": 1,
+          "opportunities": 2,
+          "rolling": []
+        },
+        {
+          "time": 4291.4000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 267.4505615234375,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 100,
+          "combo": 1,
+          "errors": 1,
+          "opportunities": 2,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 4376.60000000149,
+          "trusted": true,
+          "type": "touch",
+          "x": 198.18179321289062,
+          "y": 366.2095642089844,
+          "stageIndex": 0,
+          "screen": "playing",
+          "score": 300,
+          "combo": 2,
+          "errors": 1,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "base"
+          ]
+        },
+        {
+          "time": 4475.5,
+          "trusted": true,
+          "type": "touch",
+          "x": 108.13236236572266,
+          "y": 567.0890502929688,
+          "stageIndex": 0,
+          "screen": "stage-transition",
+          "score": 600,
+          "combo": 3,
+          "errors": 1,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "base",
+            "side"
+          ]
+        },
+        {
+          "time": 4832.5,
+          "trusted": true,
+          "type": "touch",
+          "x": 130.60667419433594,
+          "y": 319.5247497558594,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 600,
+          "combo": 0,
+          "errors": 2,
+          "opportunities": 1,
+          "rolling": []
+        },
+        {
+          "time": 5412,
+          "trusted": true,
+          "type": "touch",
+          "x": 130.60667419433594,
+          "y": 319.5247497558594,
+          "stageIndex": 1,
+          "screen": "failure",
+          "score": 600,
+          "combo": 0,
+          "errors": 3,
+          "opportunities": 0,
+          "rolling": []
+        },
+        {
+          "time": 6179.20000000298,
+          "trusted": true,
+          "type": "touch",
+          "x": 194.99000549316406,
+          "y": 473.9800109863281,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 600,
+          "combo": 0,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": []
+        },
+        {
+          "time": 6327.9000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 185.25537109375,
+          "y": 323.3385009765625,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 700,
+          "combo": 1,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": [
+            "key"
+          ]
+        },
+        {
+          "time": 6451.80000000447,
+          "trusted": true,
+          "type": "touch",
+          "x": 329.77569580078125,
+          "y": 600.3358154296875,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 900,
+          "combo": 2,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "side"
+          ]
+        },
+        {
+          "time": 6581.4000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 209.34210205078125,
+          "y": 377.53363037109375,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1200,
+          "combo": 3,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "side",
+            "spine"
+          ]
+        },
+        {
+          "time": 6706.9000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 161.1686553955078,
+          "y": 305.2734680175781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 1600,
+          "combo": 4,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north"
+          ]
+        },
+        {
+          "time": 6820.9000000059605,
+          "trusted": true,
+          "type": "touch",
+          "x": 257.5155334472656,
+          "y": 455.8154602050781,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2100,
+          "combo": 5,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "time": 6940.5,
+          "trusted": true,
+          "type": "touch",
+          "x": 106.9735336303711,
+          "y": 576.2490844726562,
+          "stageIndex": 1,
+          "screen": "playing",
+          "score": 2700,
+          "combo": 6,
+          "errors": 3,
+          "opportunities": 2,
+          "rolling": [
+            "key",
+            "side",
+            "spine",
+            "north",
+            "south",
+            "foot"
+          ]
+        }
+      ],
+      "writes": [
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 2,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05",
+          "value": {
+            "version": 1,
+            "bests": {
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800,
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]": 4500
+            },
+            "completed": [
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+            ],
+            "unlockedLevel": 2
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {},
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": true,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 0,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false
+                }
+              },
+              "requests": {},
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": true,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "requested",
+                  "applied": false
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": false,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": true,
+                "claimed": false
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "confirmed",
+                  "applied": false
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": false,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": true,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": true,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": true,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": true,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": true,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05:session:p1-06",
+          "value": {
+            "version": 3,
+            "bests": {},
+            "currentLevel": 1,
+            "unlockedLevel": 1,
+            "tutorialDone": false,
+            "soundEnabled": true,
+            "freeContinueUsed": true,
+            "failureStreaks": {},
+            "mistakeRuleSeen": false,
+            "continueData": {
+              "version": 1,
+              "migrationIds": [
+                "commercial-v1.1-teaching-continue-v1"
+              ],
+              "tutorial": {
+                "eligible": false,
+                "claimed": true
+              },
+              "challengeSequence": 3,
+              "requestSequence": 1,
+              "failures": {
+                "challenge-3": {
+                  "branch": "tutorial",
+                  "cancelledVideo": false,
+                  "pendingRequestId": "request-1",
+                  "redemptionRequestId": "request-1"
+                }
+              },
+              "requests": {
+                "request-1": {
+                  "requestId": "request-1",
+                  "challengeId": "challenge-3",
+                  "key": "challenge-3:continue_index_1",
+                  "source": "tutorial",
+                  "phase": "granted",
+                  "applied": true,
+                  "grantedDay": "2026-11-05"
+                }
+              },
+              "emergencyDays": {}
+            },
+            "challengeState": {
+              "version": 1,
+              "current": null,
+              "pending": {}
+            }
+          }
+        },
+        {
+          "key": "roll-it-clean:save:fixtures:p1-05",
+          "value": {
+            "version": 1,
+            "bests": {
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]": 7800,
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]": 4500
+            },
+            "completed": [
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"middle\",3,\"single-v1:d2510047\"],[\"closing\",1,\"single-v1:b585cf24\"]]]",
+              "[1,\"whole-v1.1\",\"fixture-p1-05-v1\",\"contract-example\",[[\"opening\",1,\"single-v1:b585cf24\"],[\"closing\",3,\"single-v1:d2510047\"]]]"
+            ],
+            "unlockedLevel": 2
+          }
+        }
+      ],
+      "legacyUnchanged": true
+    }
+  ],
+  "pageErrors": [],
+  "transitionMs": 240,
+  "video": {
+    "path": "artifacts/commercial/P1-06/stage-sequence.webm",
+    "bytes": 747625,
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "vp9",
+          "codec_long_name": "Google VP9",
+          "profile": "Profile 0",
+          "codec_type": "video",
+          "codec_tag_string": "[0][0][0][0]",
+          "codec_tag": "0x0000",
+          "width": 390,
+          "height": 844,
+          "coded_width": 390,
+          "coded_height": 844,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "195:422",
+          "pix_fmt": "yuv420p",
+          "level": -99,
+          "color_range": "tv",
+          "chroma_location": "center",
+          "field_order": "progressive",
+          "refs": 1,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1",
+          "time_base": "1/1000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "eng",
+            "ENCODER": "Lavc61.3.100 libvpx-vp9",
+            "DURATION": "00:00:06.280000000"
+          }
+        }
+      ],
+      "format": {
+        "filename": "artifacts/commercial/P1-06/stage-sequence.webm",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "matroska,webm",
+        "format_long_name": "Matroska / WebM",
+        "start_time": "0.000000",
+        "duration": "6.280000",
+        "size": "747625",
+        "bit_rate": "952388",
+        "probe_score": 100,
+        "tags": {
+          "creation_time": "2026-11-04T22:47:43.042000Z",
+          "ENCODER": "Lavf61.1.100"
+        }
+      }
+    }
+  },
+  "wechatRealDevice": false
+}

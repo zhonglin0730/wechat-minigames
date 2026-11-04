@@ -1,6 +1,6 @@
 # P1-05 整关、幕与版本身份合同
 
-本轮仅有数据结构、校验及两个合同 fixture。现有 Web/微信仍直接运行旧 `levels`，不加载本目录清单，不切幕，不改变 P1-04 的快照或旧数字关号计分。12 个正式样板尚未制作。
+本文记录P1-05的数据结构、校验及两个合同fixture。P1-06现已增加独立Web试玩和幕切换，见[幕运行说明](stage-runtime.md)。旧主线仍直接运行原levels，保留P1-04快照与旧数字关号计分；12个正式样板尚未制作。
 
 ## 数据形状
 
@@ -64,7 +64,7 @@ interface VersionMap {
 | 12样板计划 | `commercial-samples-v1.1` | `whole-v1.1` | `roll-it-clean:save:samples:v1.1` | D04身份登记，全部planned，无坐标/未定幕数 |
 | fixture | `fixture-p1-05-v1` | `whole-v1.1` | `roll-it-clean:save:fixtures:p1-05` | 同名同ID的两幕/三幕合同对象，仅tests中定义 |
 
-`whole-v1.1` 是多幕合同的独立规则身份，本轮没有接入玩法或生成新版分数。`stageCount:null` 只能表示计划尚未制作；不是零幕可运行关。重复 fixture 的 levelId 按 recordKey 区分，不能仅将 `entries` 按 levelId 转成字典。
+`whole-v1.1`是多幕合同的独立规则身份，P1-05时未接入玩法，P1-06已在独立fixture档生成整关成绩。`stageCount:null`只能表示计划尚未制作；不是零幕可运行关。重复fixture的levelId按recordKey区分，不能仅将entries按levelId转成字典。
 
 ## D04样板清单
 
@@ -82,4 +82,4 @@ interface VersionMap {
 
 `npx vitest run tests/content.test.ts`；`node scripts/report-p1-05.mjs`。后者导出20关SHA-256逐关比对、5幕几何/求解/全状态审计、版本映射、样板清单及两端esbuild依赖输入。SHA-256覆盖原始Level所有字段及顺序，比只比几何参数更严格；基线冻结自已验收9a44be7。
 
-fixture只在 `tests/fixtures/whole-levels.ts`，新包装目录也未接入平台入口。依赖图有自动断言，防止以后误将fixture打进主包。本轮没有UI变化；全流程浏览器可用 `ROLL_IT_CLEAN_SCREENSHOTS=0` 关闭原脚本默认截图，仍执行全部真实交互断言，不录视频。
+P1-05时fixture只在tests目录，未接平台；P1-06将同一定义移至`src/diagnostics/whole-fixtures.ts`供Web动态导入，原测试路径转导出，微信包仍禁止包含fixture。全流程主线回归可用`ROLL_IT_CLEAN_SCREENSHOTS=0`关闭默认截图；P1-06专项另行保存真实切幕截图及小于2MB的录屏。

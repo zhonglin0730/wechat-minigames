@@ -1,0 +1,346 @@
+{
+  "task": "P1-06 幕切换与整关完成事件",
+  "date": "2026-11-05",
+  "criteria": [
+    {
+      "id": "A01",
+      "requirement": "复用真实单幕判定，切幕不调用旧start",
+      "status": "做到",
+      "result": "tryRemove判定清空；setBoard/advanceStage只换盘面与瞬态，同一计分/误卷对象保留。",
+      "evidence": [
+        "src/render/game.ts:27",
+        "tests/whole-run.test.ts",
+        "geometry-comparison.json"
+      ]
+    },
+    {
+      "id": "A02",
+      "requirement": "跨幕保留score/combo/maxCombo/errors/机会/续玩名额",
+      "status": "做到",
+      "result": "3组实触前后逐字段相同；定向测试另覆盖已有1错和已续玩、剩1次机会跨幕，第三幕再失败没有续玩入口。",
+      "evidence": [
+        "stage-state-log.json",
+        "tests/whole-run.test.ts"
+      ]
+    },
+    {
+      "id": "A03",
+      "requirement": "中间幕只发stage_completed，终幕才合并最佳/整关完成/解锁",
+      "status": "做到",
+      "result": "中间幕整关成绩档无写入，未写首通/目录解锁；终幕一次提交字符串最佳、完成键和独立目录解锁字段。fixture不解锁旧主线；无猫/券/装饰发放模块或新增长期奖励调用。",
+      "evidence": [
+        "src/core/whole-run.ts:21",
+        "tests/whole-run.test.ts",
+        "stage-state-log.json",
+        "../../../docs/commercial-v1/stage-runtime.md"
+      ]
+    },
+    {
+      "id": "A04",
+      "requirement": "2/3幕零错按整关Ntotal累计计分",
+      "status": "做到",
+      "result": "两幕9条=4500（非2700）；三幕12条=7800（非3300），当前/最高连击分别9/12。",
+      "evidence": [
+        "2-stage-final.png",
+        "3-stage-final.png",
+        "stage-state-log.json",
+        "tests/whole-run.test.ts"
+      ]
+    },
+    {
+      "id": "A05",
+      "requirement": "第1幕错1次、第2幕再错2次即失败",
+      "status": "做到",
+      "result": "真实触摸累计errors=3、机会0、combo0、保留score600；续玩后2次机会/errors3、继续通关2700，已存4500最佳保持。",
+      "evidence": [
+        "cross-stage-failure.png",
+        "stage-state-log.json",
+        "tests/whole-run.test.ts"
+      ]
+    },
+    {
+      "id": "A06",
+      "requirement": "终幕重复回调只完成一次",
+      "status": "做到",
+      "result": "每幕及终幕回调重复100次，终幕成绩只提交1次、level_completed仅1条；旧挑战/乱序/失败结果拒绝，拒写重试不重发事件。",
+      "evidence": [
+        "src/core/whole-run.ts:21",
+        "tests/whole-run.test.ts"
+      ]
+    },
+    {
+      "id": "A07",
+      "requirement": "动画期间仍可卷其他合法目标，过渡短且明确",
+      "status": "做到",
+      "result": "保留830ms卷动，实触两组间隔均小于105ms且第二次提交时rolling有2条；仅清空后进入240ms stage-transition。过渡暂停冻结，切幕清悬挂手势；180–360ms动画映射未提前实施。",
+      "evidence": [
+        "3-stage-transition.png",
+        "stage-state-log.json",
+        "tests/whole-run.test.ts",
+        "stage-sequence.webm"
+      ]
+    },
+    {
+      "id": "A08",
+      "requirement": "P1-05 fixture独立可玩入口，不上主线",
+      "status": "做到",
+      "result": "/?fixture=two-stage或three-stage；Web动态chunk、独立成绩和续玩合同档。与P1-05两份fixture严格相同；原20关定义不变，实触保留已有旧档原字节。",
+      "evidence": [
+        "../../../src/diagnostics/whole-fixtures.ts",
+        "runtime-inputs.json",
+        "geometry-comparison.json",
+        "stage-state-log.json",
+        "../../../docs/commercial-v1/stage-runtime.md"
+      ]
+    },
+    {
+      "id": "A09",
+      "requirement": "本轮不做跨幕快照/免费提示",
+      "status": "做到（范围约束）",
+      "result": "fixture snapshot=null，刷新/返回首页再开始从第一幕重建挑战；暂停页说明刷新重来，未用保存退出文案，提示接口不开放。旧主线单幕P1-04恢复用例仍通过。",
+      "evidence": [
+        "mobile-320-pause.png",
+        "tests/whole-run.test.ts",
+        "validation/npm-test.log"
+      ]
+    },
+    {
+      "id": "A10",
+      "requirement": "指定7项、专项浏览器全部通过",
+      "status": "做到",
+      "result": "按指定顺序7项、Web构建、构建预览专项共9项退出0；311→326新增15项，无删除旧用例；check:levels147→162是全量子集。",
+      "evidence": [
+        "validation/result.json",
+        "validation/npm-test.log",
+        "validation/levels.log",
+        "browser-result.json",
+        "wechat-input-checks.json"
+      ]
+    },
+    {
+      "id": "A11",
+      "requirement": "主包字节数和增量，fixture不进微信",
+      "status": "做到",
+      "result": "主包50818字节，较47347增加3471；game.js50528；clay356032不变，低于262144预算；微信输入图无diagnostics/tests。",
+      "evidence": [
+        "package-diff.json",
+        "runtime-inputs.json",
+        "validation/build-wechat.log"
+      ]
+    },
+    {
+      "id": "A12",
+      "requirement": "幕间日志、前后/结算截图和小于2MB连续录屏",
+      "status": "做到",
+      "result": "构建产物390×844实触，3组切幕字段changed=[]；截图含手机/桌面/320宽。三幕连续录屏6.320000秒/757588字节，未剪接拼接。",
+      "evidence": [
+        "stage-state-log.json",
+        "3-stage-1-before.png",
+        "3-stage-2-after.png",
+        "3-stage-final.png",
+        "2-stage-final.png",
+        "desktop-final.png",
+        "stage-sequence.webm"
+      ]
+    },
+    {
+      "id": "A13",
+      "requirement": "HANDOFF与禁止Git写操作",
+      "status": "做到",
+      "result": "记录盘面来源ID不能推断教学保护、切幕不可start/提前结算、幕内归属/旧手势、字符串成绩键/旧档隔离与快照边界。未git add/commit/push或上传。",
+      "evidence": [
+        "../../../HANDOFF.md",
+        "scope-check.json"
+      ]
+    },
+    {
+      "id": "U01",
+      "requirement": "微信真机/Cocos编辑器/真实广告/跨设备",
+      "status": "没做到（未测范围）",
+      "result": "微信仅4组API桩；当前fixture可玩入口只在Web，未做微信多幕真机。无真实广告、后端或跨设备权益；不把浏览器触摸模拟当真机。",
+      "evidence": [
+        "wechat-input-checks.json"
+      ]
+    }
+  ],
+  "tests": {
+    "before": 311,
+    "after": 326,
+    "added": 15,
+    "removed": 0,
+    "levelSubsetBefore": 147,
+    "levelSubsetAfter": 162
+  },
+  "validation": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-04T21:54:46.299Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-04T21:54:51.366Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-04T21:54:52.876Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-04T21:54:54.150Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/levels.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-04T21:54:57.621Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-04T21:54:57.796Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/wechat.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-04T21:55:11.293Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/browser-regression.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-04T22:01:58.206Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/build.log"
+    },
+    {
+      "command": "node scripts/verify-p1-06.mjs",
+      "startedAt": "2026-11-04T22:02:00.272Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-06/validation/browser-p1-06.log"
+    }
+  ],
+  "package": {
+    "before": {
+      "mainBytes": 47347,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 403379
+    },
+    "after": {
+      "mainBytes": 50818,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 406850
+    },
+    "mainDeltaBytes": 3471,
+    "gameJSBytes": 50528,
+    "remainingMainBudget": 211326,
+    "fixtureInWechat": false,
+    "webFixtureChunks": [
+      {
+        "file": "whole-fixtures-Di_mu9AZ.js",
+        "bytes": 385
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "fixture": 3,
+      "from": 0,
+      "to": 1,
+      "before": {
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "after": {
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "changed": []
+    },
+    {
+      "fixture": 3,
+      "from": 1,
+      "to": 2,
+      "before": {
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "after": {
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "changed": []
+    },
+    {
+      "fixture": 2,
+      "from": 0,
+      "to": 1,
+      "before": {
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "after": {
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "errors": 0,
+        "remaining": 3,
+        "continueUsed": false
+      },
+      "changed": []
+    }
+  ],
+  "video": {
+    "bytes": 757588,
+    "seconds": 6.32,
+    "file": "stage-sequence.webm",
+    "continuous": true
+  },
+  "browserSource": "build-preview",
+  "protectedFiles": 15,
+  "legacyGeometryUnchanged": 20,
+  "fixtureDefinitionsUnchanged": true,
+  "wechatRealDevice": false,
+  "uploaded": false,
+  "gitWrites": false,
+  "suggestedCommit": "feat(roll-it-clean): 支持跨幕计分与整关完成事件"
+}

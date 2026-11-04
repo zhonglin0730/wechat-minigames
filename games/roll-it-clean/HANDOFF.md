@@ -1,6 +1,16 @@
 # 交接
 
-## 商业 v1.1 P1-05：整关/幕数据与版本身份（当前，仅数据）
+## 商业 v1.1 P1-06：幕切换与整关完成（当前，Web独立样例）
+
+- `render/game.ts`用setBoard/advanceStage只重建盘面，保留同一createScore/createMistakes实例；不能用start切幕，也不能让中间幕走旧mergeBest/onComplete。只有重开创建新挑战/新计分。fixture来源Level.id=1/3只是盘面身份，整个挑战显式ruleLevel=4，保证3次机会；未来教学样板不能照抄来源ID推断规则。
+- `core/whole-run.ts`在真实tryRemove清空后登记本地stage_completed；终幕才登记level_completed并在一次成绩提交内更新最佳/首通键/目录解锁。先关闭phase，再登记/写入，以challengeId+stageIndex拒绝旧/重复回调；100次重复终幕只提交一次。低分重玩仍有整关完成事件，但firstComplete=false且最佳不降。本轮没有猫/券/装饰发放模块，不把stage事件当长期奖励入口。
+- 跨幕保留分数、当前/最高连击、errors、机会和continueUsed；removed、动画残影、高亮和去重时间表属于新幕局面，必须清理。原纸带ID可重复，切幕要取消悬挂手势，旧幕抬起不能命中新幕同名纸带。stage-transition为240ms活动时间，暂停/后台冻结；只换盘时短暂关闭输入，普通830ms收卷仍可连续点合法目标，180–360ms动画映射留给P1-08。遮罩需沿原毛毡圆角clip，避免方形白角露出。
+- Web入口为`?fixture=two-stage`/`?fixture=three-stage`，均不上主线选关。P1-05的同一定义移到src/diagnostics/whole-fixtures.ts，tests/fixtures旧路径转导出；Web动态chunk、微信依赖图禁止diagnostics/tests。旧20关与两份原fixture值均已严格比对不变。P1-05下方仅测试目录的描述是当轮历史状态，由本节覆盖。
+- 整关字符串成绩键用独立slot根键存WholeProgress(version=1)，不能经旧parseRecords数字键过滤。slot加`:session:p1-06`存本地续玩合同/设置，不导入旧主线v2/legacy。fixture自己的目录解锁不改旧主线；未知/坏成绩档不能默认空档覆盖。跨幕快照/免费提示未实现，snapshot=null；返回首页再开始或刷新回第一幕，暂停页明示刷新重来，不使用“保存退出”承诺。旧主线P1-04单幕快照仍保留；P1-07应完成跨幕局面与待兑付的一致恢复，不能把当前幕快照伪装成整关。
+- 15项新定向用例使311→326，旧用例无删除；check:levels147→162为全量子集。两幕9条零错4500，三幕12条7800；跨幕1+2错失败，续玩后的2次额度/唯一名额也跨幕保持。中间幕整关成绩档无写入；终幕回调100次幂等、拒写重试不重发事件均覆盖。
+- 最终按指定顺序的7项、Web构建和构建产物专项共9项退出0，另运行report-p1-06证据复核。Chrome真实触摸与构建preview通过，两幕/三幕连续清空、跨幕失败/续玩保最佳；录屏6.32秒、757588字节，小于2000000。主包50818字节，比P1-05的47347增加3471；clay356032不变，新增资源/广告SDK为0。15项规则/几何/输入/存档保护文件未变。证据在artifacts/commercial/P1-06，复跑node scripts/validate-p1-06.mjs；说明见docs/commercial-v1/stage-runtime.md。微信仅4组API桩，真机/实际多幕微信入口、Cocos编辑器和代码上传未做，无Git写操作。
+
+## 商业 v1.1 P1-05：整关/幕数据与版本身份（数据合同沿用）
 
 - `core/content.ts` 定义WholeLevel/stages/stageId及交换边界校验，单幕仍调用原 `validateLevel/solve`。`content-catalog.ts`将旧1–20包装为legacy，每幕持有原Level/ribbons引用，不复制/改坐标。平台入口、计分、机会/续玩和P1-04快照未改；切幕和跨幕恢复仍分别归P1-06/07。
 - 裸ribbonId只在幕内唯一；同一个Level对象或同名纸带可跨幕复用，必须带整关成绩地址+stageId+ribbonId。stageId只在同整关内唯一，不能用可重复的Level.id代替；同幕重复纸带ID/同关重复stageId报错必须带幕路径，不能靠转Map悄悄覆盖。
