@@ -8,7 +8,8 @@
   "pathBlockedTapRejected": true,
   "blockersHighlighted": true,
   "pathTraceShown": true,
-  "longRibbonUnlockedFive": true,
+  "longRibbonUnlockedBranches": true,
+  "sixthLevelCleared": true,
   "desktopChecked": true,
   "pageErrors": []
 }
