@@ -1,0 +1,847 @@
+{
+  "artifact_type": "game_design_override_specification",
+  "title": "卷个干净 修订参数与决策覆盖说明",
+  "design_version": "1.1",
+  "design_date": "2026-11-04",
+  "timezone": "Asia/Shanghai",
+  "not_runtime_configuration": true,
+  "current_repo_verified": false,
+  "status": "recommended_parameters_for_prototype_playtest",
+  "confirmed_user_directions": [
+    "需要明确失败机制，并让失败与广告续玩形成合理关系。",
+    "需要实际难度与可玩性，不能让120关轻易快速耗尽。"
+  ],
+  "parameter_authority_note": "除上述明确方向外，本文件的次数、时长、门槛、概率权重、奖励和频控都是建议样测参数，不冒充已获用户逐项确认或已经实现的规则。",
+  "repository_evidence_note": "协作者报告已有误卷软失败自测通过；本次没有读取或独立验证游戏源码、构建或真机，不能将该报告等同于本文件参数已通过验收。",
+  "override_scope": {
+    "base_design_version": "1.0",
+    "conflict_precedence": "仅下列冲突主题以本修订为建议基线；其余质量、透明发奖与分期验收原则可继续沿用。",
+    "topics": [
+      "failure_and_continue",
+      "level_duration_and_multistage_structure",
+      "stars",
+      "cat_acquisition",
+      "free_recruitment_tickets",
+      "decor_rewards",
+      "daily_featured_and_daily_ticket",
+      "ad_placements_and_frequency",
+      "obsolete_economy_and_completion_estimates"
+    ],
+    "implementation_requires_repo_mapping": true,
+    "does_not_authorize_new_slot_gravity_move_limit_or_forced_timer_mechanics": true,
+    "base_120_level_briefs_require_rebudgeting": true,
+    "base_40_to_62_person_day_estimate_not_revalidated": true
+  },
+  "core_preserved": {
+    "technology_direction": [
+      "TypeScript",
+      "Canvas 2D",
+      "WeChat native mini-game"
+    ],
+    "successful_action": "点击合法卷端，沿已有方向有厚度地卷走纸带。",
+    "removal_geometry": "沿用经实际仓库确认的纸带几何和阻挡判定。",
+    "score_per_success": "100 * combo_after_success",
+    "blocked_attempt_resets_combo": true,
+    "blank_tap_penalty": false,
+    "idle_observation_decays_combo": false,
+    "cat_breed_affects_gameplay_or_score": false,
+    "fixed_blocker_graph_is_unverified": true,
+    "strategy_boundary": "误卷失败增加准确性风险与容错管理，不自动产生合法顺序之间的策略后果；是否存在真正顺序策略仍须核对阻挡性质。"
+  },
+  "failure": {
+    "tutorial_main_levels": [
+      1,
+      2,
+      3
+    ],
+    "tutorial_errors_are_recorded": true,
+    "tutorial_errors_can_reset_combo": true,
+    "tutorial_error_count_does_not_trigger_failure": true,
+    "enabled_from_main_level": 4,
+    "initial_valid_misroll_budget": 3,
+    "failure_on_valid_misroll_number": 3,
+    "valid_misroll_definition": "可交互状态下，一次独立手势命中真实可见且可交互的纸带卷端，核心判定返回受阻；由同一手势产生的重复事件不得重复计数。",
+    "do_not_count_as_misroll": [
+      "blank_or_noninteractive_decoration_tap",
+      "same_gesture_duplicate_callback",
+      "tap_on_already_rolling_or_removed_target",
+      "input_during_ad_or_transition_lock",
+      "asset_loading_or_system_error",
+      "drag_gesture_without_valid_tap",
+      "ambiguous_hit_without_unique_visible_target"
+    ],
+    "misroll_does_not_remove_ribbon": true,
+    "failure_freezes_current_challenge": true,
+    "free_restart_limit": null,
+    "free_restart_creates_new_challenge": true,
+    "free_restart_starts_at_stage": 1,
+    "free_restart_has_no_energy_cost": true,
+    "failure_screen_must_show_free_restart_and_exit": true,
+    "failed_or_abandoned_challenge_has_no_completion_reward": true,
+    "blocked_target_feedback_dedup_ms": 400,
+    "other_legal_targets_remain_responsive_during_feedback": true
+  },
+  "continue": {
+    "max_redemptions_per_challenge": 1,
+    "shared_by_all_sources": true,
+    "additional_valid_misroll_opportunities": 2,
+    "restored_remaining_misroll_budget": 2,
+    "resume_same_failed_stage_and_remaining_board": true,
+    "preserve_score_and_removed_ribbons": true,
+    "preserve_total_errors_and_max_combo_so_far": true,
+    "combo_after_resume": 0,
+    "does_not_restore_broken_combo": true,
+    "does_not_duplicate_stage_or_level_rewards": true,
+    "first_failure_lifetime_free": {
+      "max_per_account_lifetime": 1,
+      "available_at_first_actual_failure": true,
+      "tutorial_protection_is_not_actual_failure": true,
+      "consumed_only_when_continue_is_granted": true,
+      "priority_before_rewarded_ad": true,
+      "not_an_ad_impression_or_completion": true,
+      "unclaimed_grant_remains_available_after_first_actual_failure": true
+    },
+    "emergency_free": {
+      "max_per_account_per_server_day": 1,
+      "eligible_reasons": [
+        "verified_no_fill",
+        "actual_ad_technical_failure",
+        "account_ad_frequency_limit"
+      ],
+      "requires_actual_failure_and_unused_challenge_continue": true,
+      "voluntary_ad_dismissal_is_eligible": false,
+      "cannot_convert_dismissal_to_emergency_by_retrying_same_failure": true,
+      "only_for_continue_not_recruitment": true,
+      "server_atomic_daily_quota": true,
+      "not_an_ad_completion_or_ad_revenue": true,
+      "consume_daily_quota_only_when_entitlement_granted": true
+    },
+    "redemption_unique_key": [
+      "account_id",
+      "challenge_id",
+      "continue_index_1"
+    ],
+    "reward_request_idempotency": true,
+    "delayed_ad_callback_after_free_continue_never_grants_second_continue": true,
+    "cancelled_or_failed_request_does_not_consume_challenge_continue_before_actual_grant": true,
+    "failure_resolution_persisted_across_close_and_resume": true,
+    "voluntary_cancel_blocks_emergency_conversion_for_same_failure": true,
+    "confirmed_ad_completion_save_failure_is_original_reward_recovery_not_emergency": true,
+    "late_callback_must_bind_original_challenge_not_new_restart": true,
+    "preserve_original_snapshot_for_confirmed_pending_continue": true
+  },
+  "level_structure": {
+    "formal_level_target_active_minutes": [
+      2,
+      4
+    ],
+    "target_excludes_ad_time_loading_and_background_time": true,
+    "formal_level_stage_count": [
+      2,
+      3
+    ],
+    "tutorial_may_use_shorter_structure": true,
+    "misroll_budget_carries_across_stages": true,
+    "score_carries_across_stages": true,
+    "combo_carries_across_stages": true,
+    "errors_and_max_combo_carry_across_stages": true,
+    "continue_limit_is_whole_challenge_not_per_stage": true,
+    "free_hints_per_challenge": 1,
+    "free_hint_does_not_reset_on_stage_transition_or_resume": true,
+    "free_restart_starts_new_free_hint_allowance": true,
+    "award_completion_only_after_all_stages_clear": true,
+    "intermediate_stage_does_not_advance_main_or_daily_completion": true,
+    "perfect_score_formula": "50 * total_ribbons_across_all_stages * (total_ribbons_across_all_stages + 1)",
+    "do_not_extend_duration_by_slow_animation_or_forced_wait": true,
+    "stages_need_new_playable_layouts_and_validation": true,
+    "target_excludes_long_idle_time": true,
+    "skilled_players_can_finish_faster_than_target": true,
+    "transitional_and_relief_levels_may_be_shorter": true
+  },
+  "stars": {
+    "award_only_on_whole_level_completion": true,
+    "three_stars": "total_valid_misrolls == 0 and continue_redemptions == 0",
+    "two_stars": "1 <= total_valid_misrolls <= 2 and continue_redemptions == 0",
+    "one_star": "continue_redemptions >= 1 or (tutorial_failure_protection and total_valid_misrolls >= 3)",
+    "all_continue_sources_count_as_continue": true,
+    "failed_challenge_has_no_star_award": true,
+    "stars_lock_main_progression": false,
+    "stars_lock_cat_eligibility": false
+  },
+  "cat_collection": {
+    "cat_count": 8,
+    "pool_cat_count": 6,
+    "cats": [
+      {
+        "id": "orange",
+        "name": "小橘",
+        "acquisition": "initial_owned",
+        "unlock_main_level": 0,
+        "pool_weight": 0
+      },
+      {
+        "id": "calico",
+        "name": "花花",
+        "acquisition": "first_clear_direct_grant",
+        "unlock_main_level": 1,
+        "pool_weight": 0
+      },
+      {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlock_main_level": 3,
+        "pool_weight": 25
+      },
+      {
+        "id": "tabby",
+        "name": "阿狸",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlock_main_level": 10,
+        "pool_weight": 25
+      },
+      {
+        "id": "british",
+        "name": "团团",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlock_main_level": 20,
+        "pool_weight": 15
+      },
+      {
+        "id": "siamese",
+        "name": "点点",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlock_main_level": 40,
+        "pool_weight": 15
+      },
+      {
+        "id": "american",
+        "name": "银豆",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlock_main_level": 70,
+        "pool_weight": 15
+      },
+      {
+        "id": "ragdoll",
+        "name": "糯糯",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlock_main_level": 100,
+        "pool_weight": 5
+      }
+    ],
+    "unlock_is_permanent_after_whole_main_level_completion": true,
+    "ad_can_skip_achievement_gate": false,
+    "ad_reward": "一次额外招募机会，与免费券使用同一奖池和保底。",
+    "first_release_unowned_cat_timed_trial": false,
+    "no_power_levels_hunger_or_breed_specific_continue": true,
+    "normal_pool": {
+      "eligible": "已解锁的六只池猫，普通抽取包含已拥有猫。",
+      "individual_probability": "cat_weight / sum(weights_of_currently_unlocked_pool_cats)",
+      "all_six_unlocked_probabilities_percent": {
+        "black": 25,
+        "tabby": 25,
+        "british": 15,
+        "siamese": 15,
+        "american": 15,
+        "ragdoll": 5
+      },
+      "initial_and_gift_cats_excluded": true,
+      "locked_cat_probability": 0
+    },
+    "pity": {
+      "trigger": "连续两次实际抽取为重复猫后，下一次实际抽取必出已解锁、未拥有猫。",
+      "consecutive_duplicate_threshold": 2,
+      "guaranteed_draw_number_after_last_new": 3,
+      "guaranteed_pool": "已解锁且未拥有的池猫，按其权重重新归一。",
+      "new_cat_resets_counter": true,
+      "free_and_ad_draws_share_counter": true,
+      "direct_grants_and_exchanges_reset_counter": false,
+      "unavailable_or_cancelled_ad_changes_counter": false
+    },
+    "duplicate_exchange": {
+      "duplicate_marks_per_duplicate": 1,
+      "marks_per_selected_cat": 3,
+      "eligible_selection": "任意已解锁、未拥有的池猫，不受稀有度限制。",
+      "player_selects_cat": true,
+      "does_not_reset_pity": true,
+      "deduct_marks_and_grant_ownership_atomically": true
+    },
+    "all_current_candidates_owned": {
+      "disable_draw": true,
+      "disable_recruitment_ad_entry": true,
+      "do_not_consume_ticket": true,
+      "preserve_tickets_marks_and_pity": true,
+      "show_next_achievement_goal": true
+    },
+    "transactions": {
+      "freeze_pool_version_and_reward_request": true,
+      "same_request_returns_same_result": true,
+      "grant_ownership_or_duplicate_mark_once": true,
+      "probability_and_pity_must_be_disclosed": true,
+      "platform_random_reward_requirements_need_separate_verification": true
+    },
+    "worst_case_bound": {
+      "all_six_pool_cats_unlocked": true,
+      "starting_owned_pool_cats": 0,
+      "starting_duplicate_marks": 0,
+      "starting_pity_counter": 0,
+      "with_prompt_exchange_max_draws": 10,
+      "without_any_exchange_max_draws": 16,
+      "prompt_exchange_assumption": "每当有3枚重复猫爪印且有未拥有候选时，及时选取一只未拥有猫进行兑换。",
+      "ten_draw_witness": [
+        "new",
+        "duplicate",
+        "duplicate",
+        "new",
+        "duplicate",
+        "duplicate",
+        "new",
+        "duplicate",
+        "duplicate",
+        "new"
+      ],
+      "exchange_after_draws_in_witness": [
+        5,
+        9
+      ],
+      "proof_summary": "前10抽至少4次新猫；4新加6重复可兑换2只，5新加5重复可兑换1只，因此至多10抽集齐。若不兑换，首抽必新，其余每只最多3抽，合16抽。",
+      "bound_does_not_skip_unlock_conditions_or_predict_calendar_days": true,
+      "math_checked_by_finite_state_enumeration": true
+    }
+  },
+  "free_recruitment_tickets": {
+    "currency_field": "draw_tickets",
+    "permanent_first_recruitment_grant": {
+      "on_main_first_clear": 3,
+      "tickets": 1,
+      "max_per_account": 1
+    },
+    "daily_two_distinct_level_grant": {
+      "tickets": 1,
+      "required_distinct_completed_content_sets": 2,
+      "max_claims_per_account_day": 1,
+      "unlocks_after_main_level": 3,
+      "can_include_same_day_completions_before_task_unlock": true,
+      "allowed_modes": [
+        "main",
+        "replay",
+        "daily_featured"
+      ],
+      "different_entries_for_same_underlying_layout_set_count_once": true,
+      "reward_day": "server_Beijing_calendar_day_of_whole_challenge_completion",
+      "reward_unique_key": [
+        "account_id",
+        "completion_day_key",
+        "daily_two_distinct_ticket"
+      ]
+    },
+    "chapter_first_clear_tickets": [
+      {
+        "main_level": 20,
+        "tickets": 1
+      },
+      {
+        "main_level": 40,
+        "tickets": 1
+      },
+      {
+        "main_level": 60,
+        "tickets": 1
+      },
+      {
+        "main_level": 80,
+        "tickets": 1
+      },
+      {
+        "main_level": 100,
+        "tickets": 1
+      },
+      {
+        "main_level": 120,
+        "tickets": 1
+      }
+    ],
+    "tickets_expire": false,
+    "sharing_awards_tickets": false,
+    "paid_ticket_sales_in_test_baseline": false
+  },
+  "daily_featured": {
+    "levels_offered_per_day": 1,
+    "replaces_v1_0_daily_three_questions": true,
+    "separate_currency_reward_for_featured_completion": false,
+    "completion_can_count_toward_daily_two_distinct_ticket": true,
+    "featured_question_date_frozen_at_challenge_start": true,
+    "frozen_question_date_is_not_daily_ticket_reward_day": true,
+    "daily_task_uses_completion_day": true,
+    "cross_midnight_example": "11月4日开局的精选题在11月5日完成：题目仍是冻结的11月4日版本，日券任务计入服务器11月5日；同日同底层布局集合只计一次。",
+    "dedup_identity": "canonical identity of the underlying layout set",
+    "identity_ignores": [
+      "entry_mode",
+      "display_date",
+      "retry_id",
+      "skin_or_palette",
+      "order_of_the_same_layout_set"
+    ],
+    "main_record_and_daily_record_namespaces_separate": true,
+    "featured_replay_does_not_award_main_first_clear_or_chapter_rewards": true,
+    "whole_challenge_only": true,
+    "offline_completion_day_policy_requires_implementation_resolution": true
+  },
+  "decorations": {
+    "count": 24,
+    "grant_pattern": "每章第5、10、15、20关首次完成各直接获得一件。",
+    "costs_recruitment_tickets": false,
+    "costs_duplicate_marks": false,
+    "separate_decoration_currency_in_this_baseline": false,
+    "items": [
+      {
+        "id": "decor_c1_1",
+        "name": "猫爪杯垫",
+        "chapter_id": 1,
+        "scene": "阳光窗台",
+        "slot_index": 1,
+        "grant_on_main_first_clear": 5,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c1_2",
+        "name": "小陶花瓶",
+        "chapter_id": 1,
+        "scene": "阳光窗台",
+        "slot_index": 2,
+        "grant_on_main_first_clear": 10,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c1_3",
+        "name": "月牙抱枕",
+        "chapter_id": 1,
+        "scene": "阳光窗台",
+        "slot_index": 3,
+        "grant_on_main_first_clear": 15,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c1_4",
+        "name": "条纹软毯",
+        "chapter_id": 1,
+        "scene": "阳光窗台",
+        "slot_index": 4,
+        "grant_on_main_first_clear": 20,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c2_1",
+        "name": "彩色笔筒",
+        "chapter_id": 2,
+        "scene": "手作书桌",
+        "slot_index": 1,
+        "grant_on_main_first_clear": 25,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c2_2",
+        "name": "纸卷托盘",
+        "chapter_id": 2,
+        "scene": "手作书桌",
+        "slot_index": 2,
+        "grant_on_main_first_clear": 30,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c2_3",
+        "name": "小木书架",
+        "chapter_id": 2,
+        "scene": "手作书桌",
+        "slot_index": 3,
+        "grant_on_main_first_clear": 35,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c2_4",
+        "name": "蘑菇台灯",
+        "chapter_id": 2,
+        "scene": "手作书桌",
+        "slot_index": 4,
+        "grant_on_main_first_clear": 40,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c3_1",
+        "name": "毛线篮",
+        "chapter_id": 3,
+        "scene": "软垫客厅",
+        "slot_index": 1,
+        "grant_on_main_first_clear": 45,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c3_2",
+        "name": "猫掌靠垫",
+        "chapter_id": 3,
+        "scene": "软垫客厅",
+        "slot_index": 2,
+        "grant_on_main_first_clear": 50,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c3_3",
+        "name": "低脚茶几",
+        "chapter_id": 3,
+        "scene": "软垫客厅",
+        "slot_index": 3,
+        "grant_on_main_first_clear": 55,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c3_4",
+        "name": "云朵猫窝",
+        "chapter_id": 3,
+        "scene": "软垫客厅",
+        "slot_index": 4,
+        "grant_on_main_first_clear": 60,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c4_1",
+        "name": "陶土花盆",
+        "chapter_id": 4,
+        "scene": "绿植阳台",
+        "slot_index": 1,
+        "grant_on_main_first_clear": 65,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c4_2",
+        "name": "小风铃",
+        "chapter_id": 4,
+        "scene": "绿植阳台",
+        "slot_index": 2,
+        "grant_on_main_first_clear": 70,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c4_3",
+        "name": "藤编坐垫",
+        "chapter_id": 4,
+        "scene": "绿植阳台",
+        "slot_index": 3,
+        "grant_on_main_first_clear": 75,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c4_4",
+        "name": "阳光吊床",
+        "chapter_id": 4,
+        "scene": "绿植阳台",
+        "slot_index": 4,
+        "grant_on_main_first_clear": 80,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c5_1",
+        "name": "陶瓷茶杯",
+        "chapter_id": 5,
+        "scene": "暖灯茶室",
+        "slot_index": 1,
+        "grant_on_main_first_clear": 85,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c5_2",
+        "name": "饼干盘",
+        "chapter_id": 5,
+        "scene": "暖灯茶室",
+        "slot_index": 2,
+        "grant_on_main_first_clear": 90,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c5_3",
+        "name": "磨砂暖灯",
+        "chapter_id": 5,
+        "scene": "暖灯茶室",
+        "slot_index": 3,
+        "grant_on_main_first_clear": 95,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c5_4",
+        "name": "格纹软椅",
+        "chapter_id": 5,
+        "scene": "暖灯茶室",
+        "slot_index": 4,
+        "grant_on_main_first_clear": 100,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c6_1",
+        "name": "星星摆件",
+        "chapter_id": 6,
+        "scene": "屋顶星夜",
+        "slot_index": 1,
+        "grant_on_main_first_clear": 105,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c6_2",
+        "name": "小夜灯",
+        "chapter_id": 6,
+        "scene": "屋顶星夜",
+        "slot_index": 2,
+        "grant_on_main_first_clear": 110,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c6_3",
+        "name": "月亮软垫",
+        "chapter_id": 6,
+        "scene": "屋顶星夜",
+        "slot_index": 3,
+        "grant_on_main_first_clear": 115,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      },
+      {
+        "id": "decor_c6_4",
+        "name": "星光帐篷",
+        "chapter_id": 6,
+        "scene": "屋顶星夜",
+        "slot_index": 4,
+        "grant_on_main_first_clear": 120,
+        "acquisition": "milestone_direct_grant",
+        "price": null,
+        "stars_required": null,
+        "affects_removability_or_score": false
+      }
+    ],
+    "scene_background_free_on_chapter_open": true,
+    "fixed_display_slots": true
+  },
+  "ads": {
+    "primary_placement": "failure_continue",
+    "secondary_placement": "extra_recruitment",
+    "paid_hint_ad_in_this_baseline": false,
+    "result_extra_currency_ad_in_this_baseline": false,
+    "eligibility": {
+      "first_three_main_levels_completed": true,
+      "lifetime_five_minute_play_gate": false
+    },
+    "placement_daily_show_caps": {
+      "failure_continue": 3,
+      "extra_recruitment": 2
+    },
+    "global_daily_show_cap": 5,
+    "minimum_seconds_between_actual_show_starts": 120,
+    "rolling_window_seconds": 600,
+    "maximum_actual_shows_in_rolling_window": 2,
+    "scope": "account_across_devices_and_all_placements",
+    "day_source": "server_Beijing_calendar_date",
+    "quota_charged_at": "actual_ad_display_start",
+    "dismissal_after_show_counts_toward_show_caps": true,
+    "load_failure_before_show_counts_toward_show_caps": false,
+    "cross_midnight_show_counted_once_on_show_start_day": true,
+    "cross_midnight_does_not_reset_recent_interval_or_window": true,
+    "simultaneous_reward_request_lock": true,
+    "voluntary_click_required": true,
+    "normal_ad_reward_requires_verified_completion_event": true,
+    "fallback_free_continue_never_reported_as_ad_completion": true,
+    "recruitment_unavailable_does_not_consume_ticket_or_change_pity": true,
+    "cancel_never_autoplays_another_ad": true
+  },
+  "reward_consistency": {
+    "main_first_clear_unique_key": [
+      "account_id",
+      "permanent_main_level_id"
+    ],
+    "chapter_reward_unique_key": [
+      "account_id",
+      "chapter_id",
+      "reward_kind"
+    ],
+    "daily_ticket_unique_key": [
+      "account_id",
+      "completion_day_key",
+      "daily_two_distinct_ticket"
+    ],
+    "decor_grant_unique_key": [
+      "account_id",
+      "decor_id"
+    ],
+    "draw_commit_unique_key": [
+      "account_id",
+      "draw_request_id"
+    ],
+    "continue_redemption_unique_key": [
+      "account_id",
+      "challenge_id",
+      "continue_index_1"
+    ],
+    "resume_does_not_replay_already_committed_rewards": true,
+    "no_global_leaderboard_assumption": true,
+    "completion_records_progression_and_rewards_not_committed_at_intermediate_stages": true,
+    "running_score_and_snapshot_still_persist_between_stages": true,
+    "lifetime_grant_daily_quota_and_challenge_continue_atomically_redeemed": true
+  },
+  "v1_0_rules_invalidated": [
+    "无失败主线与仅靠星级提供挑战的方案。",
+    "普通完整关30至90秒以及以单盘纸带直接等同一整关的时长预算。",
+    "六只猫固定花80、100、120、150、180、220爪印兑换，合计850。",
+    "24件装饰购买总价1680，以及全收藏2530爪印总消耗。",
+    "主线首通10爪印、章奖40爪印、每日三题30爪印加两关40爪印的70每日收入模型。",
+    "结算看视频多拿20爪印作为主广告位，提示视频作为副广告位。",
+    "完成5关且累计有效游玩5分钟才开广告，以及全局每日4次展示上限。",
+    "无广告16天、每日一次广告14天、每日两次广告13天的全收藏预测表。",
+    "将原先广告观看量假设、免费币产出和内容消耗速度直接作为新版预测。",
+    "原120关简报与42每日题直接当作已满足多幕长关内容量的成品。"
+  ],
+  "v1_0_retained_principles": [
+    "保留合法卷端、遮挡可读性、连续有厚度卷起、无空白误触惩罚等基础体验。",
+    "保留阶段性小任务与独立验收，不进行一次性大重构。",
+    "保留免费重开、广告主动选择、明确奖励、无填充可正常继续的用户选择。",
+    "保留存档迁移、请求幂等、真机验收和账号实际广告准入核对。",
+    "广告收入公式仍可用，但曝光、续玩选择与留存必须重新测量。"
+  ],
+  "implementation_checks_required": [
+    "先核对已有软失败实现与本文件的误卷、计数和恢复语义，不因旧文档无失败直接删除已做模块。",
+    "核实阻挡是否固定，不能把三次误卷失败写成已证明存在顺序策略。",
+    "验证三幕共用容错和连击，切幕不补机会、不重置免费提示、不提前结算。",
+    "验证续玩后再触发两次有效误卷会终止本挑战，不能再次领取任一种续玩。",
+    "验证首次免费、每日应急和视频继续共享唯一兑付键，延迟回调不再补机会。",
+    "验证主动取消不能在同一失败中通过冷却或再次点击转成应急免费。",
+    "验证每日任务按完成日、题目按开局冻结日，两个入口的同一布局集合不能重复计数。",
+    "已有权益如曾发放，先核对真实账本，禁止把旧通关爪印余额按1比1当成重复猫爪印。",
+    "概率、保底、重复兑换、公示和平台随机奖励适用要求须在正式接入前落实。",
+    "旧分数按关卡内容版本处理，不直接混合同名但不同幕数关卡的最高分；新出现的具体接口或字段仍需核对实际仓库。",
+    "P0只读核对现有行为与代码证据及目标差异，不要求在P0先实现全部目标；必要软失败补齐进入P1的小任务。"
+  ],
+  "validation_status": {
+    "json_structure_checked": true,
+    "eight_cats_and_six_pool_weights_checked": true,
+    "twenty_four_decor_milestones_checked": true,
+    "worst_draw_bounds_math_checked": true,
+    "game_source_verified": false,
+    "game_tests_run": false,
+    "playable_geometry_produced": false,
+    "wechat_sdk_or_real_device_tested": false,
+    "note": "这里的检查仅为设计文件内部一致性和数学边界，不代表游戏实现、难度、广告回调或真机性能已经通过测试。"
+  },
+  "amends_design_version": "1.0",
+  "prototype_validation": {
+    "stage": "P1",
+    "cross_progression_sample_levels": 12,
+    "not_a_contiguous_first_12_levels": true,
+    "distribution": {
+      "tutorial": 2,
+      "ordinary": 3,
+      "mid_late": 3,
+      "challenge": 2,
+      "relief": 2
+    },
+    "provisional_natural_first_attempt_pass_rate": {
+      "tutorial_min": 0.9,
+      "ordinary": [
+        0.65,
+        0.8
+      ],
+      "challenge": [
+        0.4,
+        0.6
+      ]
+    },
+    "not_industry_benchmarks": true,
+    "natural_win": "First challenge completed without any continue; one free hint is allowed and tracked separately.",
+    "denominator": "All first starts, including abandonment, restarts and continued attempts; saved resumes are the same attempt. Use a fixed observation window and separate immature samples.",
+    "stop_scaling_if": "Mid-late samples only lengthen the search for a removable target without sustained player interest.",
+    "static_order_claim_assumptions": [
+      "fixed_dependencies",
+      "initially_solvable_or_acyclic",
+      "legal_removal_only_reduces_blocking"
+    ],
+    "repo_rule_proof_required": true,
+    "layout_budget_if_all_120_use_2_to_3_stages": [
+      240,
+      360
+    ],
+    "layout_budget_excludes_tutorial_relief_exceptions_and_requires_reestimate": true,
+    "one_successful_pass_hours_if_all_120_take_2_to_4_minutes": [
+      4,
+      8
+    ],
+    "observation_window": {
+      "fixed_before_test": true,
+      "example_hours": 24,
+      "example_is_not_a_fixed_product_constant": true,
+      "maturity_based_on_elapsed_time_not_challenge_completion": true,
+      "unfinished_after_window_is_nonpass_not_excluded": true
+    }
+  }
+}
