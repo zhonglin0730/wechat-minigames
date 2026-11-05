@@ -1,0 +1,62 @@
+[
+  {
+    "requirement": "12个独立ID与2/3/3/2/2分类",
+    "status": "做到",
+    "evidence": "samples-v1.json；check-samples-v1.mjs及负向用例；与P1-05身份对应。"
+  },
+  {
+    "requirement": "每样板进度档、类型、幕数、候选条数、结构、对照归属及成功/停止指标",
+    "status": "做到",
+    "evidence": "samples-v1.md总览及12份逐项简报。"
+  },
+  {
+    "requirement": "一句话体验目标与四项具体观察",
+    "status": "做到",
+    "evidence": "每份简报的目标和自然上手/理解失败/学习迁移/自愿继续；MD正文与JSON自动校对。"
+  },
+  {
+    "requirement": "多幕逐幕说明新观察重点及无价值幕删改条件",
+    "status": "做到",
+    "evidence": "23个候选幕均有observationFocus、structureGoal、retentionGate；文本不同不代表已验证有趣。"
+  },
+  {
+    "requirement": "A/B至少两对、控制变量/混杂/推断边界",
+    "status": "做到",
+    "evidence": "A=O1/O2，16+16对16+16；B=M1/M2，18+18对12+12+12，总36；披露切幕及密度变化，不声称因果。"
+  },
+  {
+    "requirement": "D05窗口/分母/有效时间与无额外奖励继续观察",
+    "status": "做到",
+    "evidence": "24小时、20–30新人、30秒闲置；未完成/重开/退出/续玩不丢分母；首尝与主持人介入/提示分开。"
+  },
+  {
+    "requirement": "样板、旧1–20及诊断身份隔离，不伪造100关或发正式权益",
+    "status": "做到",
+    "evidence": "样板独立contentVersion/progressSlot；sourceProgress仅抽样；运行清单仍planned，诊断另取ID/槽。"
+  },
+  {
+    "requirement": "按顺序跑完四项指定检查",
+    "status": "做到",
+    "evidence": "validation/result.json与逐命令日志；未运行时不得写通过。"
+  },
+  {
+    "requirement": "不制作坐标、不改玩法源码，微信包体不变",
+    "status": "做到",
+    "evidence": "90项文件指纹一致，game.js 59883字节，增量0；只读重新打包字节一致。"
+  },
+  {
+    "requirement": "HANDOFF记录可复用问题",
+    "status": "做到",
+    "evidence": "HANDOFF.md的P1-10节。"
+  },
+  {
+    "requirement": "12样板真实坐标、可解性、手感和真人通过率",
+    "status": "没做到",
+    "evidence": "本轮仅设计冻结；P1-11至17制作和验证，不将候选条数/时长目标冒充成品或实测。"
+  },
+  {
+    "requirement": "未执行git add/commit/push，附建议提交信息",
+    "status": "做到",
+    "evidence": "仅Git只读核对；建议 docs(roll-it-clean): 冻结12个样板设计与A/B对照合同。"
+  }
+]

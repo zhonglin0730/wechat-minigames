@@ -1,0 +1,552 @@
+{
+  "reference": "d3d95dec45380a48adf4ef53fcb0e9a28a0d767d",
+  "baselineGameJSBytes": 59883,
+  "gameJSBytes": 59883,
+  "deltaBytes": 0,
+  "sourceUnchanged": true,
+  "rebuiltBytes": 59883,
+  "bundleMatches": true,
+  "designExcluded": true,
+  "files": [
+    {
+      "file": "assets/clay/felt-prompt.json",
+      "sha256": "26e0cd184990100429037f4e2d8e1047442a390a78a0569ecd869db77d2d5bd1",
+      "after": "26e0cd184990100429037f4e2d8e1047442a390a78a0569ecd869db77d2d5bd1",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/manifest.json",
+      "sha256": "90da49b81b4b3bd8399eb72ab56ec9138186d79d888b3a305860c7c42d4bec3f",
+      "after": "90da49b81b4b3bd8399eb72ab56ec9138186d79d888b3a305860c7c42d4bec3f",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/prompts.json",
+      "sha256": "e45b2de4ecdc9ce02ca650cc2c8c2451dbbad49d734954b14219fa5a0650a442",
+      "after": "e45b2de4ecdc9ce02ca650cc2c8c2451dbbad49d734954b14219fa5a0650a442",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/background.png",
+      "sha256": "7419fd2fd013b0216e4a09dca9e20ac357b91e1e9b673426aed545047e1ee86d",
+      "after": "7419fd2fd013b0216e4a09dca9e20ac357b91e1e9b673426aed545047e1ee86d",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/black.png",
+      "sha256": "8cb9800ae2f8c5e1125f31338e6a13141559837256cbe4369852f5ac8e5f3603",
+      "after": "8cb9800ae2f8c5e1125f31338e6a13141559837256cbe4369852f5ac8e5f3603",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/celebration.png",
+      "sha256": "f13232612a1185ce429c84dc6ac911caeb7abe682c2a5a88ffc95a0c1fc3be5c",
+      "after": "f13232612a1185ce429c84dc6ac911caeb7abe682c2a5a88ffc95a0c1fc3be5c",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/felt.png",
+      "sha256": "5dd56f76cedfcd00dba137d65a129c80884a13866cd0993c1db764e71917e876",
+      "after": "5dd56f76cedfcd00dba137d65a129c80884a13866cd0993c1db764e71917e876",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/orange.png",
+      "sha256": "cb41ce85eee7529c779f3d1b5278d0f8ab981d8fa31d6d56781bbf545671b389",
+      "after": "cb41ce85eee7529c779f3d1b5278d0f8ab981d8fa31d6d56781bbf545671b389",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/ragdoll.png",
+      "sha256": "b9adea158201661910f3dfaec61d4dd7eb3bb9a7990e7cd8a6b2749531d1b8e0",
+      "after": "b9adea158201661910f3dfaec61d4dd7eb3bb9a7990e7cd8a6b2749531d1b8e0",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/siamese.png",
+      "sha256": "4f5fd5737e4465d73812fbee9d5df5f63ed90e14a8ec2ab3808cfc40391a7877",
+      "after": "4f5fd5737e4465d73812fbee9d5df5f63ed90e14a8ec2ab3808cfc40391a7877",
+      "unchanged": true
+    },
+    {
+      "file": "assets/clay/source/ui.png",
+      "sha256": "32320429bfc6aae1a157eeda81aa41723e947d8c2dea71040998d6f441e86a73",
+      "after": "32320429bfc6aae1a157eeda81aa41723e947d8c2dea71040998d6f441e86a73",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/background.webp",
+      "sha256": "cd3b29c931a41922fd2844dc6265b982ed7987e05f5082738adc0e19715df8cf",
+      "after": "cd3b29c931a41922fd2844dc6265b982ed7987e05f5082738adc0e19715df8cf",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/banner.png",
+      "sha256": "fc99199c40a5b9d9ed7a003d40a0b2368e3491a75931df212befef0d02331506",
+      "after": "fc99199c40a5b9d9ed7a003d40a0b2368e3491a75931df212befef0d02331506",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/black.png",
+      "sha256": "cc9c800d869eb7eae7db25d9273f6d68479dda9526a6e6d63af1ff986a435404",
+      "after": "cc9c800d869eb7eae7db25d9273f6d68479dda9526a6e6d63af1ff986a435404",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/button.png",
+      "sha256": "fd3412cf622f7cf82e02fa1c5e6d35312194a35543daf16fc42281211ef0ee68",
+      "after": "fd3412cf622f7cf82e02fa1c5e6d35312194a35543daf16fc42281211ef0ee68",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/celebration.png",
+      "sha256": "0cb971bd93c1cdbcc37f817a4f1904a5d0b71f71fc6746bc21ea97ecc241e2ea",
+      "after": "0cb971bd93c1cdbcc37f817a4f1904a5d0b71f71fc6746bc21ea97ecc241e2ea",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/combo.png",
+      "sha256": "99fea82166517b2d927d62feb861cdd9cd20a4a4d2971e42810f17fa888241ce",
+      "after": "99fea82166517b2d927d62feb861cdd9cd20a4a4d2971e42810f17fa888241ce",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/felt.webp",
+      "sha256": "fb2c1f217b70e72bf46270a3e9ebd69851cef23470bbb022070949aa49395e4a",
+      "after": "fb2c1f217b70e72bf46270a3e9ebd69851cef23470bbb022070949aa49395e4a",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/game.js",
+      "sha256": "5feb423d12fa545d687f1b5edea4f2eb3749f69905e8bbb3ef26e59fb3a76822",
+      "after": "5feb423d12fa545d687f1b5edea4f2eb3749f69905e8bbb3ef26e59fb3a76822",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/orange.png",
+      "sha256": "dd39b4a7ce88bed6a0f74ec474979a179699921dc830de31977ed6bf2b0034c3",
+      "after": "dd39b4a7ce88bed6a0f74ec474979a179699921dc830de31977ed6bf2b0034c3",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/pill.png",
+      "sha256": "9622873eef438e0245dcb9a30d1fb19656a81fa454b1233a43e2bef7fe27f2fc",
+      "after": "9622873eef438e0245dcb9a30d1fb19656a81fa454b1233a43e2bef7fe27f2fc",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/ragdoll.png",
+      "sha256": "bb30a7f2f982bd4d82f86a929694b50b2d11a378131231f758a475d2d189e77e",
+      "after": "bb30a7f2f982bd4d82f86a929694b50b2d11a378131231f758a475d2d189e77e",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/score.png",
+      "sha256": "9fa4d6ae7e669d2b1533bcbef8d11ae48ac95b32f0ef8bc9b0bec9f14fe45901",
+      "after": "9fa4d6ae7e669d2b1533bcbef8d11ae48ac95b32f0ef8bc9b0bec9f14fe45901",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/siamese.png",
+      "sha256": "f4c09e4609b90b4ad3f08e9c0ee646144d3448fbfd81d7eb30f39a205f970a72",
+      "after": "f4c09e4609b90b4ad3f08e9c0ee646144d3448fbfd81d7eb30f39a205f970a72",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/clay/title.png",
+      "sha256": "77c659d3c6039ff0195339f7b68a96ce1d43cb70378ee94ce93a1417b24c1b8c",
+      "after": "77c659d3c6039ff0195339f7b68a96ce1d43cb70378ee94ce93a1417b24c1b8c",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/game.js",
+      "sha256": "235696be8044401d49c53722e5fd0a5d4d2498590d9c20207e7b1c09db15031a",
+      "after": "235696be8044401d49c53722e5fd0a5d4d2498590d9c20207e7b1c09db15031a",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/game.json",
+      "sha256": "adff13293ffa143b3c6783099b6182dbe09502a42c086e64920010a0f4d10efc",
+      "after": "adff13293ffa143b3c6783099b6182dbe09502a42c086e64920010a0f4d10efc",
+      "unchanged": true
+    },
+    {
+      "file": "dist-wechat/project.config.json",
+      "sha256": "2d97debc84fc31a87adc0af13b7b8a52af4ff74ac6162c8c975f0d75933f3411",
+      "after": "2d97debc84fc31a87adc0af13b7b8a52af4ff74ac6162c8c975f0d75933f3411",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/background.webp",
+      "sha256": "cd3b29c931a41922fd2844dc6265b982ed7987e05f5082738adc0e19715df8cf",
+      "after": "cd3b29c931a41922fd2844dc6265b982ed7987e05f5082738adc0e19715df8cf",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/banner.png",
+      "sha256": "fc99199c40a5b9d9ed7a003d40a0b2368e3491a75931df212befef0d02331506",
+      "after": "fc99199c40a5b9d9ed7a003d40a0b2368e3491a75931df212befef0d02331506",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/black.png",
+      "sha256": "cc9c800d869eb7eae7db25d9273f6d68479dda9526a6e6d63af1ff986a435404",
+      "after": "cc9c800d869eb7eae7db25d9273f6d68479dda9526a6e6d63af1ff986a435404",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/button.png",
+      "sha256": "fd3412cf622f7cf82e02fa1c5e6d35312194a35543daf16fc42281211ef0ee68",
+      "after": "fd3412cf622f7cf82e02fa1c5e6d35312194a35543daf16fc42281211ef0ee68",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/celebration.png",
+      "sha256": "0cb971bd93c1cdbcc37f817a4f1904a5d0b71f71fc6746bc21ea97ecc241e2ea",
+      "after": "0cb971bd93c1cdbcc37f817a4f1904a5d0b71f71fc6746bc21ea97ecc241e2ea",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/combo.png",
+      "sha256": "99fea82166517b2d927d62feb861cdd9cd20a4a4d2971e42810f17fa888241ce",
+      "after": "99fea82166517b2d927d62feb861cdd9cd20a4a4d2971e42810f17fa888241ce",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/felt.webp",
+      "sha256": "fb2c1f217b70e72bf46270a3e9ebd69851cef23470bbb022070949aa49395e4a",
+      "after": "fb2c1f217b70e72bf46270a3e9ebd69851cef23470bbb022070949aa49395e4a",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/orange.png",
+      "sha256": "dd39b4a7ce88bed6a0f74ec474979a179699921dc830de31977ed6bf2b0034c3",
+      "after": "dd39b4a7ce88bed6a0f74ec474979a179699921dc830de31977ed6bf2b0034c3",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/pill.png",
+      "sha256": "9622873eef438e0245dcb9a30d1fb19656a81fa454b1233a43e2bef7fe27f2fc",
+      "after": "9622873eef438e0245dcb9a30d1fb19656a81fa454b1233a43e2bef7fe27f2fc",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/ragdoll.png",
+      "sha256": "bb30a7f2f982bd4d82f86a929694b50b2d11a378131231f758a475d2d189e77e",
+      "after": "bb30a7f2f982bd4d82f86a929694b50b2d11a378131231f758a475d2d189e77e",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/score.png",
+      "sha256": "9fa4d6ae7e669d2b1533bcbef8d11ae48ac95b32f0ef8bc9b0bec9f14fe45901",
+      "after": "9fa4d6ae7e669d2b1533bcbef8d11ae48ac95b32f0ef8bc9b0bec9f14fe45901",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/siamese.png",
+      "sha256": "f4c09e4609b90b4ad3f08e9c0ee646144d3448fbfd81d7eb30f39a205f970a72",
+      "after": "f4c09e4609b90b4ad3f08e9c0ee646144d3448fbfd81d7eb30f39a205f970a72",
+      "unchanged": true
+    },
+    {
+      "file": "public/assets/clay/title.png",
+      "sha256": "77c659d3c6039ff0195339f7b68a96ce1d43cb70378ee94ce93a1417b24c1b8c",
+      "after": "77c659d3c6039ff0195339f7b68a96ce1d43cb70378ee94ce93a1417b24c1b8c",
+      "unchanged": true
+    },
+    {
+      "file": "src/copy.ts",
+      "sha256": "96a387d3ef68c1d74807da43713d8fa9a231b5d12e066ac0b827502ba6b67b96",
+      "after": "96a387d3ef68c1d74807da43713d8fa9a231b5d12e066ac0b827502ba6b67b96",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/baseline-levels.ts",
+      "sha256": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "after": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/content-catalog.ts",
+      "sha256": "3b45e8e21e17fa5f09dfe330771bc025a8631c786c9264e70d87aa0ac370f0f9",
+      "after": "3b45e8e21e17fa5f09dfe330771bc025a8631c786c9264e70d87aa0ac370f0f9",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/content.ts",
+      "sha256": "0e82baf960f71b4f91dce311dda1ae0da63e1e185505e52445d99cfe5a954ed3",
+      "after": "0e82baf960f71b4f91dce311dda1ae0da63e1e185505e52445d99cfe5a954ed3",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/continue-ledger.ts",
+      "sha256": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "after": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/continue.ts",
+      "sha256": "e3ec5d394f86cfb73c493cc4078d3d018354705cec02619f16c269574298a382",
+      "after": "e3ec5d394f86cfb73c493cc4078d3d018354705cec02619f16c269574298a382",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty-levels.ts",
+      "sha256": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "after": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty.ts",
+      "sha256": "a76c0eddf933f9b298f379d42e2a4229f84e974f04739af32d48fcbcd630d963",
+      "after": "a76c0eddf933f9b298f379d42e2a4229f84e974f04739af32d48fcbcd630d963",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/game.ts",
+      "sha256": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "after": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/geometry.ts",
+      "sha256": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "after": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/gestures.ts",
+      "sha256": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "after": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/levels.ts",
+      "sha256": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "after": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/metrics.ts",
+      "sha256": "584690d641016d9784f70d923869426d1851cf04194e8080ade06b8d643c4e58",
+      "after": "584690d641016d9784f70d923869426d1851cf04194e8080ade06b8d643c4e58",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/mistakes.ts",
+      "sha256": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "after": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/progress.ts",
+      "sha256": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f",
+      "after": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/records.ts",
+      "sha256": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "after": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/score.ts",
+      "sha256": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "after": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/snapshot.ts",
+      "sha256": "273d075b7030d8c49753b9ba1e2ac144f8874acecb08a7818f422d1aaa982efa",
+      "after": "273d075b7030d8c49753b9ba1e2ac144f8874acecb08a7818f422d1aaa982efa",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/whole-run.ts",
+      "sha256": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511",
+      "after": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511",
+      "unchanged": true
+    },
+    {
+      "file": "src/diagnostics/hit-fixtures.ts",
+      "sha256": "11746980c5d6813e5df7c747627dbb46a276b9f9b416b0a1ad48de519fb55499",
+      "after": "11746980c5d6813e5df7c747627dbb46a276b9f9b416b0a1ad48de519fb55499",
+      "unchanged": true
+    },
+    {
+      "file": "src/diagnostics/whole-fixtures.ts",
+      "sha256": "33d9b1e12e2baf67a6a40c7eb928f82f1a331e8abda06c5c7200465d48fe15da",
+      "after": "33d9b1e12e2baf67a6a40c7eb928f82f1a331e8abda06c5c7200465d48fe15da",
+      "unchanged": true
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "739727d0658181a05a2708d1d1f801dfadd775b55a625c9df7fca676be9a0199",
+      "after": "739727d0658181a05a2708d1d1f801dfadd775b55a625c9df7fca676be9a0199",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/ads.ts",
+      "sha256": "4052666bea06cff7132ec6b54bef1d5cd84937b34922c01118cda900b1f93dc4",
+      "after": "4052666bea06cff7132ec6b54bef1d5cd84937b34922c01118cda900b1f93dc4",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/clay.ts",
+      "sha256": "28bc554145a0b07917736f75929ae6ab55d32aa5c528da77a4e9e986811b4991",
+      "after": "28bc554145a0b07917736f75929ae6ab55d32aa5c528da77a4e9e986811b4991",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/day.ts",
+      "sha256": "1cbe3ce337387678848d55309cedc761616b3998467f624c371a98bfb2a96257",
+      "after": "1cbe3ce337387678848d55309cedc761616b3998467f624c371a98bfb2a96257",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/progress.ts",
+      "sha256": "2ede091c2786f0c7bd0162189840b72c4a15513c2870b4c49aa48f9af102589c",
+      "after": "2ede091c2786f0c7bd0162189840b72c4a15513c2870b4c49aa48f9af102589c",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/records.ts",
+      "sha256": "ce148322935f675523036822a262bec5458fe9d7dfbe3eeccb8453b7aa479008",
+      "after": "ce148322935f675523036822a262bec5458fe9d7dfbe3eeccb8453b7aa479008",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/ads.ts",
+      "sha256": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "after": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/art.ts",
+      "sha256": "db90f9ed4ec8cd0eeb4b9c48de8c1e6cd52a14cf4fd68705ae1373aa1a360044",
+      "after": "db90f9ed4ec8cd0eeb4b9c48de8c1e6cd52a14cf4fd68705ae1373aa1a360044",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/audio.ts",
+      "sha256": "84f4d46003d895bea6fe0034275df939d8f06630949d764a135f66b74a6cd278",
+      "after": "84f4d46003d895bea6fe0034275df939d8f06630949d764a135f66b74a6cd278",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/index.ts",
+      "sha256": "b64e00ebbb6f001a3fd95883b39e81e23334933534c652e94f34828b82f91743",
+      "after": "b64e00ebbb6f001a3fd95883b39e81e23334933534c652e94f34828b82f91743",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/web/records.ts",
+      "sha256": "51f72d1489577c7587676710af2d5597b4d8406392c40a5485acb75fd416f26f",
+      "after": "51f72d1489577c7587676710af2d5597b4d8406392c40a5485acb75fd416f26f",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/ads.ts",
+      "sha256": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "after": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/art.ts",
+      "sha256": "a17f35bb64dbf31326285db55859cbad1520723b21c2a1bc87fde754bdeab972",
+      "after": "a17f35bb64dbf31326285db55859cbad1520723b21c2a1bc87fde754bdeab972",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/audio.ts",
+      "sha256": "4097f2bc4c6b6135d7f1e03adccafde13a0f3935a77623a56aee305ba6940bcd",
+      "after": "4097f2bc4c6b6135d7f1e03adccafde13a0f3935a77623a56aee305ba6940bcd",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/index.ts",
+      "sha256": "b170848d4861ed34835cad10a05ea114deca542381621b82716b20d82999390c",
+      "after": "b170848d4861ed34835cad10a05ea114deca542381621b82716b20d82999390c",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/records.ts",
+      "sha256": "0d34fb897614a78c7dc556543715c107634e5d99dd956f9bc80a0d0de0560a67",
+      "after": "0d34fb897614a78c7dc556543715c107634e5d99dd956f9bc80a0d0de0560a67",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/art.ts",
+      "sha256": "bc5ea896584f0780fd75934050a30492c13fc26c64189874ad37d91bedfabd9c",
+      "after": "bc5ea896584f0780fd75934050a30492c13fc26c64189874ad37d91bedfabd9c",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/clay.ts",
+      "sha256": "b3c89e473f6fac117922ad8a314a636cfda54e2b6fc9c2b4a5c6188f6d24b2ef",
+      "after": "b3c89e473f6fac117922ad8a314a636cfda54e2b6fc9c2b4a5c6188f6d24b2ef",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/effects.ts",
+      "sha256": "e3fee00c9517410ef71fc9bb5284091f77e719d5dbb492ea63f757c247503608",
+      "after": "e3fee00c9517410ef71fc9bb5284091f77e719d5dbb492ea63f757c247503608",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/game.ts",
+      "sha256": "78ad256715d2697f27fa8acdd8a51f425ac3b6fb1a08dde40bc69a7b1de6be59",
+      "after": "78ad256715d2697f27fa8acdd8a51f425ac3b6fb1a08dde40bc69a7b1de6be59",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/hit.ts",
+      "sha256": "8988473bd05a954e3aa956c419969f73feaf40472a1e94d790cf0efc76fd5404",
+      "after": "8988473bd05a954e3aa956c419969f73feaf40472a1e94d790cf0efc76fd5404",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/layout.ts",
+      "sha256": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "after": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/motion.ts",
+      "sha256": "9623f32200ece727a5f276d2b5916ec5bb38bf6a993b62a725e81afd4aab4886",
+      "after": "9623f32200ece727a5f276d2b5916ec5bb38bf6a993b62a725e81afd4aab4886",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/product.ts",
+      "sha256": "13e5a1eaca5fe517c3f949d3b0bdd081bb2de04b1a071b2111e266a8f486c99a",
+      "after": "13e5a1eaca5fe517c3f949d3b0bdd081bb2de04b1a071b2111e266a8f486c99a",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/types.ts",
+      "sha256": "61b4a8fe04426b5291811b2ac52d0bd86c45d932680e2674ea924eff4b0a502d",
+      "after": "61b4a8fe04426b5291811b2ac52d0bd86c45d932680e2674ea924eff4b0a502d",
+      "unchanged": true
+    },
+    {
+      "file": "src/style.css",
+      "sha256": "40ee682e2718429ad661c3a5e974619b20a5dc016ce3f44be835f7324d1e3910",
+      "after": "40ee682e2718429ad661c3a5e974619b20a5dc016ce3f44be835f7324d1e3910",
+      "unchanged": true
+    },
+    {
+      "file": "tests/fixtures/legacy-geometry.json",
+      "sha256": "7e21bdeedf50b20e7ffbc6ad7021894eb3e476ac230199667f843bc922db4ac1",
+      "after": "7e21bdeedf50b20e7ffbc6ad7021894eb3e476ac230199667f843bc922db4ac1",
+      "unchanged": true
+    },
+    {
+      "file": "tests/fixtures/whole-levels.ts",
+      "sha256": "8a95caefc66176d317573ddb8fcb7b0a065648494b3c79a7806f35c66b7f9c7e",
+      "after": "8a95caefc66176d317573ddb8fcb7b0a065648494b3c79a7806f35c66b7f9c7e",
+      "unchanged": true
+    }
+  ]
+}

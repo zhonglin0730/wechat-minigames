@@ -1,0 +1,26 @@
+[
+  {
+    "command": "npm test",
+    "startedAt": "2026-11-05T03:27:11.628Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-10/validation/npm-test.log"
+  },
+  {
+    "command": "npx tsc --noEmit",
+    "startedAt": "2026-11-05T03:27:24.344Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-10/validation/tsc.log"
+  },
+  {
+    "command": "npm run check",
+    "startedAt": "2026-11-05T03:27:26.062Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-10/validation/check.log"
+  },
+  {
+    "command": "npm run check:levels",
+    "startedAt": "2026-11-05T03:27:27.197Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-10/validation/levels.log"
+  }
+]
