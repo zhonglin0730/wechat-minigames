@@ -1,0 +1,246 @@
+{
+  "stageIndex": 0,
+  "stageCleared": false,
+  "rolling": [],
+  "mistakes": {
+    "limit": null,
+    "remaining": null,
+    "errors": 0,
+    "continueUsed": false,
+    "failed": false,
+    "completed": false,
+    "canContinue": false,
+    "stars": null
+  },
+  "hint": {
+    "used": false
+  },
+  "layout": {
+    "boardX": -30.63146164950698,
+    "boardY": 35.207663923121544,
+    "boardScale": 1.136718578887159
+  },
+  "art": {
+    "status": "ready",
+    "loaded": [
+      "felt",
+      "background",
+      "orange",
+      "ragdoll",
+      "siamese",
+      "black",
+      "celebration",
+      "title",
+      "banner",
+      "score",
+      "button",
+      "combo",
+      "pill"
+    ],
+    "failed": []
+  },
+  "combo": 0,
+  "score": 0,
+  "maxCombo": 0,
+  "total": 0,
+  "bests": {},
+  "delta": 0,
+  "newRecord": false,
+  "storageSaved": true,
+  "effects": {
+    "floats": [],
+    "bursts": []
+  },
+  "level": 1,
+  "won": false,
+  "removed": [],
+  "feedback": {
+    "shaken": "",
+    "highlighted": []
+  },
+  "ribbons": [
+    {
+      "id": "base",
+      "x": 55,
+      "y": 285,
+      "length": 230,
+      "width": 30,
+      "angle": 0,
+      "axis": "h",
+      "z": 0,
+      "color": 0,
+      "from": "start"
+    },
+    {
+      "id": "key",
+      "x": 235,
+      "y": 245,
+      "length": 110,
+      "width": 30,
+      "angle": 90,
+      "axis": "h",
+      "z": 1,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "side",
+      "x": 50.4066084432861,
+      "y": 444.0991124735463,
+      "length": 105,
+      "width": 30,
+      "angle": -15,
+      "axis": "h",
+      "z": 0,
+      "color": 3,
+      "from": "end"
+    }
+  ],
+  "available": [
+    "key",
+    "side"
+  ],
+  "blockers": [
+    {
+      "id": "base",
+      "by": [
+        "key"
+      ]
+    },
+    {
+      "id": "key",
+      "by": []
+    },
+    {
+      "id": "side",
+      "by": []
+    }
+  ],
+  "levelLabel": "第 1 关",
+  "snapshot": null,
+  "snapshotDiagnostic": {
+    "writeBlocked": false,
+    "restored": false
+  },
+  "gestures": {
+    "submissions": 0,
+    "active": []
+  },
+  "screen": "home",
+  "tutorial": false,
+  "failure": {
+    "reason": "soft-failure",
+    "freeContinueAvailable": false
+  },
+  "progress": {
+    "version": 3,
+    "bests": {},
+    "currentLevel": 1,
+    "unlockedLevel": 20,
+    "tutorialDone": true,
+    "soundEnabled": false,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": true,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": false
+      },
+      "challengeSequence": 0,
+      "requestSequence": 0,
+      "failures": {},
+      "requests": {},
+      "emergencyDays": {}
+    }
+  },
+  "soundEnabled": false,
+  "viewport": {
+    "width": 320,
+    "canvasHeight": 844,
+    "unit": 0.8888888888888888,
+    "height": 949.5,
+    "header": {
+      "x": 12,
+      "y": 13,
+      "w": 336,
+      "h": 48
+    },
+    "hud": {
+      "x": 16,
+      "y": 63,
+      "w": 328,
+      "h": 44
+    },
+    "board": {
+      "x": 8,
+      "y": 109,
+      "w": 344,
+      "h": 779.5
+    },
+    "decoration": {
+      "x": 12,
+      "y": 892.5,
+      "w": 336,
+      "h": 44
+    },
+    "cats": [
+      {
+        "key": "orange",
+        "x": 12,
+        "y": 892.5,
+        "w": 50,
+        "h": 44
+      },
+      {
+        "key": "black",
+        "x": 298,
+        "y": 892.5,
+        "w": 50,
+        "h": 44
+      }
+    ],
+    "homePanel": {
+      "x": 12,
+      "y": 73,
+      "w": 336,
+      "h": 847.5
+    },
+    "homeCenter": 520.25,
+    "top": 9,
+    "bottom": 9
+  },
+  "controls": [
+    {
+      "id": "start",
+      "label": "开始游戏",
+      "x": 64,
+      "y": 630.25,
+      "w": 232,
+      "h": 64,
+      "primary": true
+    },
+    {
+      "id": "levels",
+      "label": "选择关卡",
+      "x": 64,
+      "y": 706.25,
+      "w": 232,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "settings",
+      "label": "设置",
+      "x": 266,
+      "y": 13,
+      "w": 82,
+      "h": 48,
+      "primary": false
+    }
+  ]
+}

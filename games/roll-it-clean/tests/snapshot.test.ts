@@ -1,3 +1,4 @@
+import { visibleEndPoint } from '../src/render/hit';
 import { describe,it,expect,vi } from 'vitest';
 import { createProduct } from '../src/render/product';
 import { parseProgress,type Progress } from '../src/core/progress';
@@ -18,7 +19,7 @@ function boot(value:unknown=initial(),alreadyLoaded=false){
  const progress=alreadyLoaded?clone(value) as Progress:parseProgress(clone(value),{},'off',20),app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress,save,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:false,unlock:noop,play:noop}});
  app.resize(390,844,8,8);
  const tick=(dt=16)=>{now+=dt;app.draw(now);};
- function tap(id:string){const s=app.state(),r=s.ribbons.find(r=>r.id===id)!;for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);if(hit?.confirmed&&hit.ribbon.id===id){const q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);return;}}throw Error('无可见纸面');}
+ function tap(id:string){const s=app.state(),r=s.ribbons.find(r=>r.id===id)!;const p=visibleEndPoint(s.ribbons,new Set(s.removed),id),q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);}
  function blocked(){const s=app.state();for(const r of s.ribbons.filter(r=>!s.removed.includes(r.id)&&!s.available.includes(r.id))){try{tap(r.id);return;}catch{}}throw Error('无受阻纸面');}
  const next=()=>tap(app.state().available[0]);
  function fail(){for(let i=0;i<3&&!app.state().mistakes.failed;i++){tick(900);blocked();}expect(app.state().mistakes.failed).toBe(true);}

@@ -1,3 +1,4 @@
+import { visibleEndPoint } from '../src/render/hit';
 import {describe,it,expect,vi} from 'vitest';
 import {createProduct} from '../src/render/product';
 import {parseProgress,type Progress} from '../src/core/progress';
@@ -15,7 +16,7 @@ function boot(definition:WholeLevel=twoStageFixture){
  let lastRecord=JSON.stringify(emptyWholeProgress());const wholeSave=vi.fn(()=>true),sessionSave=vi.fn((p:Progress)=>{if(p.wholeProgress&&JSON.stringify(p.wholeProgress)!==lastRecord){lastRecord=JSON.stringify(p.wholeProgress);wholeSave();}return true;});
  const app=createProduct(ctx,{art:{status:'failed',images:{},failed:[]},progress:parseProgress(undefined,{},'off',definition.stages.length),save:sessionSave,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:false,unlock:noop,play:noop}},definition.stages.map(s=>s.level),{definition,index:0,count:2,progress:emptyWholeProgress()});
  app.resize(390,844,8,8);app.activate('start');
- function point(id:string){const s=app.state(),r=s.ribbons.find(r=>r.id===id)!;for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);if(hit?.confirmed&&hit.ribbon.id===id)return boardPoint(p.x,p.y,s.layout);}throw Error('无可见纸面');}
+ function point(id:string){const s=app.state(),r=s.ribbons.find(r=>r.id===id)!;const p=visibleEndPoint(s.ribbons,new Set(s.removed),id);return boardPoint(p.x,p.y,s.layout);}
  function tap(id:string){const p=point(id);app.pointerDown(1,p.x,p.y);app.pointerUp(1,p.x,p.y);}
  function blocked(){const s=app.state();for(const r of s.ribbons.filter(r=>!s.removed.includes(r.id)&&!s.available.includes(r.id))){try{point(r.id);}catch{continue;}tap(r.id);return;}throw Error('无受阻纸面');}
  function clearStage(){const initial=app.state();for(let i=0;i<initial.ribbons.length&&app.state().removed.length<initial.ribbons.length;i++)tap(app.state().available[0]);expect(app.state().removed).toHaveLength(initial.ribbons.length);}

@@ -4,12 +4,13 @@ import {spawn,spawnSync} from 'node:child_process';
 import {mkdirSync,writeFileSync,readFileSync,copyFileSync,statSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-const directory='artifacts/commercial/P1-08';mkdirSync(directory,{recursive:true});
+const baselineDirectory='artifacts/commercial/P1-08',directory=process.env.ROLL_IT_CLEAN_P1_08_OUT??baselineDirectory;mkdirSync(directory,{recursive:true});
 const assert=(ok,message)=>{if(!ok)throw Error(message);};
 const output=(file,data)=>writeFileSync(`${directory}/${file}`,JSON.stringify(data,null,2)+'\n');
+if(directory!==baselineDirectory)for(const name of ['before-states.json',... [1,3,6,10].map(id=>`level-${id}-before.png`)])copyFileSync(`${baselineDirectory}/${name}`,`${directory}/${name}`);
 const before=process.argv.includes('--before'),preview=process.env.ROLL_IT_CLEAN_PREVIEW==='1',port=5180;
 const bundle=await build({stdin:{contents:"export * from './src/core/geometry';export * from './src/render/hit';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {paperPoint,pickRibbon}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const {paperPoint,pickRibbon,visibleEndPoint}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js',...(preview?['preview']:[]),'--host','127.0.0.1','--port',String(port),'--strictPort'],{stdio:['ignore','pipe','pipe']});
 let browser,page,serverOutput='';const errors=[];
 const seed={version:3,bests:{},currentLevel:1,unlockedLevel:20,tutorialDone:true,mistakeRuleSeen:true,soundEnabled:false};
@@ -17,7 +18,7 @@ async function fresh(options={}){const context=await browser.newContext({viewpor
 const state=p=>p.evaluate(()=>window.__game);
 const wait=(p,fn,arg)=>p.waitForFunction(fn,arg,{polling:20});
 async function open(p,id=1,fixture){await p.goto(`http://127.0.0.1:${port}/${fixture?'?fixture='+fixture:''}`);await wait(p,()=>window.__game?.art.status==='ready');if(fixture||id===1)await p.locator('#start').tap();else{await p.locator('#levels').tap();await p.locator(`#level-${id}`).tap();}await wait(p,()=>window.__game.screen==='playing');}
-function point(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.2,.8,.1,.9])for(const v of [.5,.25,.75]){const q=paperPoint(r,r.length*u,r.width*v),hit=pickRibbon(s.ribbons,new Set(s.removed),q.x,q.y);if(hit?.confirmed&&hit.ribbon.id===id)return {x:s.layout.boardX+q.x*s.layout.boardScale,y:s.layout.boardY+q.y*s.layout.boardScale};}throw Error(`没有可见纸面${id}`);}
+function point(s,id){const q=visibleEndPoint(s.ribbons,new Set(s.removed),id);return {x:s.layout.boardX+q.x*s.layout.boardScale,y:s.layout.boardY+q.y*s.layout.boardScale};}
 async function tap(p,id){const q=point(await state(p),id);await p.touchscreen.tap(q.x,q.y);return state(p);}
 async function capture(suffix){const states=[];for(const id of [1,3,6,10]){const {context,p}=await fresh();page=p;await open(p,id);await p.waitForTimeout(80);await p.screenshot({path:`${directory}/level-${id}-${suffix}.png`});states.push({id,ribbons:(await state(p)).ribbons});if(id===10){await p.setViewportSize({width:1280,height:900});await p.waitForTimeout(80);await p.screenshot({path:`${directory}/desktop-level-10-${suffix}.png`});}await context.close();}output(`${suffix}-states.json`,states);}
 // 只在测试页安装：不进入运行时代码。确认手势从pointerup计时，检查实际Canvas像素。

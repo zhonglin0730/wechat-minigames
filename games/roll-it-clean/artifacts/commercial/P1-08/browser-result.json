@@ -4,10 +4,10 @@
     "source": "vite-dev",
     "device": "Chrome 390×844 DPR2真实触摸；非微信真机",
     "sampleCount": 248,
-    "firstFeedbackP95Ms": 79.89999999850988,
-    "commitToRemovalFrameP95Ms": 48.399999998509884,
-    "firstFeedbackMaxMs": 98.29999999701977,
-    "commitToRemovalFrameMaxMs": 64.89999999850988,
+    "firstFeedbackP95Ms": 77.20000000298023,
+    "commitToRemovalFrameP95Ms": 19.30000000447035,
+    "firstFeedbackMaxMs": 103.70000000298023,
+    "commitToRemovalFrameMaxMs": 26.299999997019768,
     "drawP95Ms": 0.7000000029802322,
     "thresholdMs": 80,
     "method": "pointerup原始event.timeStamp→分数区首次像素变化帧完成；commitObserved在同root应用监听器后记录→removed已提交且原触点6×6设备像素纸面首次变化的盘面帧。两个检测独立；移除帧不是卷轴完全离屏。无逐样本截图，不删异常值/预热样本。浏览器Canvas像素就绪不等于真机屏幕扫描时刻。",
@@ -31,15 +31,15 @@
   "recordings": [
     {
       "file": "artifacts/commercial/P1-08/parallel-rolling.webm",
-      "bytes": 415804,
-      "duration": "3.680000",
+      "bytes": 337786,
+      "duration": "3.320000",
       "recompressed": false,
       "peakParallel": 2
     },
     {
       "file": "artifacts/commercial/P1-08/two-stage-continuous.webm",
-      "bytes": 441534,
-      "duration": "3.080000",
+      "bytes": 386496,
+      "duration": "3.000000",
       "recompressed": false
     }
   ],

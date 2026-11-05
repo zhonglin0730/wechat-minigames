@@ -1,0 +1,82 @@
+[
+  {
+    "requirement": "仅可见卷端及合理扩展，约44 CSS px",
+    "status": "做到",
+    "evidence": "src/render/hit.ts；dimensions.json；三尺寸卷端命中图。上层遮挡/扩展歧义会扣除可接受区域，不宣称处处有44px完整方形。"
+  },
+  {
+    "requirement": "交叉真实层级、不穿透、不按available代选",
+    "status": "做到",
+    "evidence": "tests/hit.test.ts / tests/end-fairness.test.ts；browser-result.json中受压、出口、上层遮卷端和一个available一个受阻的扩展歧义。实体侧沿也遮挡，阴影不拥有输入。"
+  },
+  {
+    "requirement": "P1-02手势、A07/A08真实链、残影取消不改连击/机会",
+    "status": "做到",
+    "evidence": "tests/gestures.test.ts；browser-result.json及三份touch-events.json。原A07/A08坐标作为不再可点的纸面取消；另在真实卷端复现同点重击，核对实触时间窗。"
+  },
+  {
+    "requirement": "可见、相邻、受压/出口、残影、扩展歧义分别回归",
+    "status": "做到",
+    "evidence": "tests/end-fairness.test.ts三种CSS宽度及专项浏览器三种尺寸。"
+  },
+  {
+    "requirement": "不改20关/基线/旧fixture几何，不放宽误卷或手势规则",
+    "status": "做到",
+    "evidence": "scope-protection.json：18项文件对2b89948逐字节比对。新增盘面仅Web诊断动态chunk；真实关卡和规则不变。"
+  },
+  {
+    "requirement": "全部指定检查按顺序完成",
+    "status": "做到",
+    "evidence": "validation/result.json；10/10项退出0，含Web构建和P1-08复跑。"
+  },
+  {
+    "requirement": "P1-08测量方法保持不变",
+    "status": "做到",
+    "evidence": "scope-protection.json中探针/样本采集函数哈希相同；仅迁移卷端触点、支持独立产物目录。"
+  },
+  {
+    "requirement": "P1-08延迟P95不退步且≤80ms",
+    "status": "做到",
+    "evidence": "248次真实触摸：输入→反馈75.60ms（上次79.90）；提交→移除帧18.40ms（上次48.40）。原始样本全部保留。"
+  },
+  {
+    "requirement": "三尺寸命中图、数值JSON、2MB以内实触录屏",
+    "status": "做到",
+    "evidence": "三尺寸level-10/fairness命中图；dimensions.json / exposure-audit.json；320-touch.webm / 390-touch.webm / desktop-touch.webm。"
+  },
+  {
+    "requirement": "卷端暴露独立验收，不以纸面30×30冒充",
+    "status": "做到",
+    "evidence": "三尺寸各20关、1012个完整合法状态；每个available检查实际卷端。旧30×30用例明确只验证历史纸面可读性。"
+  },
+  {
+    "requirement": "推荐暴露阈值和依据，标待样板审阅后固化",
+    "status": "做到",
+    "evidence": "exposure-audit.json：沿卷向≥12 CSS px、横向≥24 CSS px、实际卷轴面积≥50%；保留可辨认卷曲形状，44px只补操作容错；不进入误卷判定。"
+  },
+  {
+    "requirement": "样板审阅后正式固化最小暴露阈值",
+    "status": "没做到",
+    "evidence": "待样板审阅后固化；未伪称已获真人视觉确认。"
+  },
+  {
+    "requirement": "报告微信game.js字节数及相对56497增量",
+    "status": "做到",
+    "evidence": "game.js 59883字节，增加3386字节；package-and-latency.json。"
+  },
+  {
+    "requirement": "HANDOFF记录复用问题与约束",
+    "status": "做到",
+    "evidence": "HANDOFF.md的P1-09节。"
+  },
+  {
+    "requirement": "微信真机触摸、P95及低端设备",
+    "status": "没做到",
+    "evidence": "待真机；微信验证仅产物静态检查与四组API桩，浏览器为系统Chrome真实触摸模拟。"
+  },
+  {
+    "requirement": "未执行git add/commit/push，提供建议提交信息",
+    "status": "做到",
+    "evidence": "仅Git只读比对；建议：feat(roll-it-clean): 收敛卷端命中并补齐 P1-09 公平性回归。"
+  }
+]

@@ -1,3 +1,4 @@
+import { visibleEndPoint } from '../src/render/hit';
 import { describe,it,expect,vi } from 'vitest';
 import { parseProgress } from '../src/core/progress';
 import { loadProgress,saveProgress } from '../src/platform/progress';
@@ -16,8 +17,7 @@ function setup(progress=initial(),cache=false){
  const app=createProduct(ctx,{art,progress,save,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:true,unlock:noop,play},createSurface:cache?createSurface:undefined},levels.slice(0,10));
  const tick=(dt=16)=>{now+=dt;app.draw(now);};
  function tapNext(){const s=app.state(),r=s.ribbons.find(r=>r.id===s.available[0])!;
-  for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),p.x,p.y)?.id===r.id){const q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);return;}}
-  throw Error('找不到可见目标');
+  const p=visibleEndPoint(s.ribbons,new Set(s.removed),r.id),q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);
  }
  function clear(){if(app.state().screen==='rule')app.activate('understood');while(app.state().removed.length<app.state().ribbons.length)tapNext();tick(1100);}
  return {app,tick,clear,tapNext,save,play,art,createSurface,surfaceCtx};

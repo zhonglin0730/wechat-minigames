@@ -1,3 +1,4 @@
+import { visibleEndPoint } from '../src/render/hit';
 import { boardPoint } from '../src/render/layout';
 import { describe,it,expect,vi } from 'vitest';
 import { mergeBest,totalScore,parseRecords } from '../src/core/records';
@@ -20,9 +21,9 @@ it('仅清空关卡时保存纪录，重开与同分重玩不重复保存',async
  const {createGame}=await import('../src/render/game');
  const save=vi.fn(()=>true);
  const g=createGame({} as import('../src/render/types').CanvasContext,{now:()=>0,sound:{enabled:false,unlock(){},play(){}},update(){},records:{2:300},saveRecords:save},[{id:1,ribbons:[{id:'a',x:100,y:100,length:100,width:24,axis:'h',from:'start',z:0,color:0}]}]);
- g.resize(360,700);g.start(0);expect(save).not.toHaveBeenCalled();g.input(boardPoint(150,112,g.state().layout).x,boardPoint(150,112,g.state().layout).y);
+ g.resize(360,700);g.start(0);expect(save).not.toHaveBeenCalled();g.input(boardPoint(103,112,g.state().layout).x,boardPoint(103,112,g.state().layout).y);
  expect(g.state()).toMatchObject({total:400,delta:100,newRecord:true});expect(save).toHaveBeenCalledWith({1:100,2:300});
- g.start(0);expect(g.state()).toMatchObject({total:400,score:0,delta:0,newRecord:false});g.input(boardPoint(150,112,g.state().layout).x,boardPoint(150,112,g.state().layout).y);expect(save).toHaveBeenCalledTimes(1);expect(g.state()).toMatchObject({total:400,delta:0,newRecord:false});
+ g.start(0);expect(g.state()).toMatchObject({total:400,score:0,delta:0,newRecord:false});g.input(boardPoint(103,112,g.state().layout).x,boardPoint(103,112,g.state().layout).y);expect(save).toHaveBeenCalledTimes(1);expect(g.state()).toMatchObject({total:400,delta:0,newRecord:false});
 });
 
 it('载入前九关纪录后，第十关十连击仍为历史总分，完成才合并本关分',async()=>{
@@ -34,11 +35,7 @@ it('载入前九关纪录后，第十关十连击仍为历史总分，完成才�
  game.resize(360,700);game.start(9);
  function tapNext(){
   const s=game.state(),r=s.ribbons.find(r=>r.id===s.available[0])!;
-  for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){
-   const p=paperPoint(r,r.length*u,r.width*v);
-   if(hitRibbon(s.ribbons,new Set(s.removed),p.x,p.y)?.id===r.id){const point=boardPoint(p.x,p.y,game.state().layout);game.input(point.x,point.y);return;}
-  }
-  throw Error('没有可见的合法点按位置');
+  const p=visibleEndPoint(s.ribbons,new Set(s.removed),r.id),point=boardPoint(p.x,p.y,s.layout);game.input(point.x,point.y);
  }
  expect(game.state()).toMatchObject({score:0,combo:0,total:34500});
  for(let i=0;i<10;i++)tapNext();

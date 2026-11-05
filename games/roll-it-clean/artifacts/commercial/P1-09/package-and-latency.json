@@ -1,0 +1,80 @@
+{
+  "gameJSBytes": 59883,
+  "baselineGameJSBytes": 56497,
+  "deltaBytes": 3386,
+  "packageData": {
+    "mainBytes": 60173,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 416205
+  },
+  "latency": {
+    "baseline": {
+      "source": "vite-dev",
+      "device": "Chrome 390×844 DPR2真实触摸；非微信真机",
+      "sampleCount": 248,
+      "firstFeedbackP95Ms": 79.89999999850988,
+      "commitToRemovalFrameP95Ms": 48.399999998509884,
+      "firstFeedbackMaxMs": 98.29999999701977,
+      "commitToRemovalFrameMaxMs": 64.89999999850988,
+      "drawP95Ms": 0.7000000029802322,
+      "thresholdMs": 80,
+      "method": "pointerup原始event.timeStamp→分数区首次像素变化帧完成；commitObserved在同root应用监听器后记录→removed已提交且原触点6×6设备像素纸面首次变化的盘面帧。两个检测独立；移除帧不是卷轴完全离屏。无逐样本截图，不删异常值/预热样本。浏览器Canvas像素就绪不等于真机屏幕扫描时刻。",
+      "wechatP95": "待真机",
+      "canvasAttributes": {
+        "alpha": false,
+        "colorSpace": "srgb",
+        "colorType": "unorm8",
+        "desynchronized": true,
+        "toneMapping": {
+          "mode": "standard"
+        },
+        "willReadFrequently": false
+      },
+      "cachedMat": {
+        "width": 789,
+        "height": 1370,
+        "rgbaBytes": 4323720
+      }
+    },
+    "current": {
+      "source": "build-preview",
+      "device": "Chrome 390×844 DPR2真实触摸；非微信真机",
+      "sampleCount": 248,
+      "firstFeedbackP95Ms": 75.60000000149012,
+      "commitToRemovalFrameP95Ms": 18.399999998509884,
+      "firstFeedbackMaxMs": 89.60000000149012,
+      "commitToRemovalFrameMaxMs": 22.899999998509884,
+      "drawP95Ms": 0.6999999955296516,
+      "thresholdMs": 80,
+      "method": "pointerup原始event.timeStamp→分数区首次像素变化帧完成；commitObserved在同root应用监听器后记录→removed已提交且原触点6×6设备像素纸面首次变化的盘面帧。两个检测独立；移除帧不是卷轴完全离屏。无逐样本截图，不删异常值/预热样本。浏览器Canvas像素就绪不等于真机屏幕扫描时刻。",
+      "wechatP95": "待真机",
+      "canvasAttributes": {
+        "alpha": false,
+        "colorSpace": "srgb",
+        "colorType": "unorm8",
+        "desynchronized": true,
+        "toneMapping": {
+          "mode": "standard"
+        },
+        "willReadFrequently": false
+      },
+      "cachedMat": {
+        "width": 789,
+        "height": 1370,
+        "rgbaBytes": 4323720
+      }
+    },
+    "firstFeedbackDeltaMs": -4.299999997019768,
+    "removalDeltaMs": -30,
+    "within80Ms": true,
+    "notRegressed": true
+  },
+  "scopeUnchanged": true,
+  "measurementUnchanged": true
+}

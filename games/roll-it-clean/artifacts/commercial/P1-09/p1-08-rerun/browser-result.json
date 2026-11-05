@@ -1,0 +1,115 @@
+{
+  "source": "build-preview",
+  "metrics": {
+    "source": "build-preview",
+    "device": "Chrome 390×844 DPR2真实触摸；非微信真机",
+    "sampleCount": 248,
+    "firstFeedbackP95Ms": 75.60000000149012,
+    "commitToRemovalFrameP95Ms": 18.399999998509884,
+    "firstFeedbackMaxMs": 89.60000000149012,
+    "commitToRemovalFrameMaxMs": 22.899999998509884,
+    "drawP95Ms": 0.6999999955296516,
+    "thresholdMs": 80,
+    "method": "pointerup原始event.timeStamp→分数区首次像素变化帧完成；commitObserved在同root应用监听器后记录→removed已提交且原触点6×6设备像素纸面首次变化的盘面帧。两个检测独立；移除帧不是卷轴完全离屏。无逐样本截图，不删异常值/预热样本。浏览器Canvas像素就绪不等于真机屏幕扫描时刻。",
+    "wechatP95": "待真机",
+    "canvasAttributes": {
+      "alpha": false,
+      "colorSpace": "srgb",
+      "colorType": "unorm8",
+      "desynchronized": true,
+      "toneMapping": {
+        "mode": "standard"
+      },
+      "willReadFrequently": false
+    },
+    "cachedMat": {
+      "width": 789,
+      "height": 1370,
+      "rgbaBytes": 4323720
+    }
+  },
+  "recordings": [
+    {
+      "file": "artifacts/commercial/P1-09/p1-08-rerun/parallel-rolling.webm",
+      "bytes": 464619,
+      "duration": "3.320000",
+      "recompressed": false,
+      "peakParallel": 2
+    },
+    {
+      "file": "artifacts/commercial/P1-09/p1-08-rerun/two-stage-continuous.webm",
+      "bytes": 385135,
+      "duration": "2.720000",
+      "recompressed": false
+    }
+  ],
+  "assets": [
+    {
+      "mode": "loading",
+      "before": {
+        "status": "loading",
+        "loaded": [],
+        "failed": []
+      },
+      "after": {
+        "status": "loading",
+        "loaded": [],
+        "failed": []
+      },
+      "score": 100,
+      "available": [
+        "base",
+        "side"
+      ]
+    },
+    {
+      "mode": "failed",
+      "before": {
+        "status": "failed",
+        "loaded": [],
+        "failed": [
+          "felt",
+          "background",
+          "orange",
+          "ragdoll",
+          "siamese",
+          "black",
+          "celebration",
+          "title",
+          "banner",
+          "score",
+          "button",
+          "combo",
+          "pill"
+        ]
+      },
+      "after": {
+        "status": "failed",
+        "loaded": [],
+        "failed": [
+          "felt",
+          "background",
+          "orange",
+          "ragdoll",
+          "siamese",
+          "black",
+          "celebration",
+          "title",
+          "banner",
+          "score",
+          "button",
+          "combo",
+          "pill"
+        ]
+      },
+      "score": 100,
+      "available": [
+        "base",
+        "side"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "wechatRealDevice": "待真机",
+  "geometryScreenshotsEqual": true
+}

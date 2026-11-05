@@ -20,7 +20,7 @@ const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getI
 const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
 let wholeProgress=emptyWholeProgress();
 if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
-const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio(),createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:2,progress:wholeProgress,definitions}:undefined);
+const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio(),createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  if(signature!==controls){signature=controls;overlay.replaceChildren(...s.controls.map(c=>{
@@ -54,4 +54,6 @@ Object.defineProperty(window,'__game',{get:()=>app.state()});
 
 }
 const fixture=new URLSearchParams(location.search).get('fixture');
-if(fixture==='two-stage'||fixture==='three-stage'){void import('../../diagnostics/whole-fixtures').then(({wholeLevelFixtures})=>launch(wholeLevelFixtures[fixture==='two-stage'?0:1],fixture==='two-stage'?0:1,wholeLevelFixtures));}else launch();
+if(fixture==='two-stage'||fixture==='three-stage'){void import('../../diagnostics/whole-fixtures').then(({wholeLevelFixtures})=>launch(wholeLevelFixtures[fixture==='two-stage'?0:1],fixture==='two-stage'?0:1,wholeLevelFixtures));}
+else if(fixture==='p1-09'){void import('../../diagnostics/hit-fixtures').then(({hitFixtures})=>{const index=hitFixtures.findIndex(f=>f.id===(new URLSearchParams(location.search).get('case')??'fairness'));if(index<0)throw Error('未知卷端样例');launch(hitFixtures[index],index,hitFixtures);});}
+else launch();

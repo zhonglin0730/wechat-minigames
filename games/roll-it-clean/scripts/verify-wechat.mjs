@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
 const bundle=await build({stdin:{contents:"export * from './src/core/levels';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,available,paperPoint,hitRibbon,fitBoard,productLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const {levels,available,paperPoint,hitRibbon,visibleEndPoint,fitBoard,productLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const source=readFileSync('dist-wechat/game.js','utf8');
 const hits=source.match(/\b(document|window|localStorage|AudioContext|ResizeObserver|devicePixelRatio|HTMLElement|HTMLCanvasElement|performance)\b/g);
@@ -58,7 +58,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
   if(texts.includes('知道了'))touch(180,center+76);
   const level=levels[n-1],removed=new Set(),fit=fitBoard(level.ribbons,layout.board.w,layout.board.h);
   while(removed.size<level.ribbons.length){const r=available(level,removed)[0];let target;
-   for(const a of [.5,.25,.75,.1,.9])for(const b of [.5,.25,.75]){const p=paperPoint(r,r.length*a,r.width*b);if(hitRibbon(level.ribbons,removed,p.x,p.y)?.id===r.id)target=p;}
+   target=visibleEndPoint(level.ribbons,removed,r.id);
    assert(target,'未找到清关点');touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);removed.add(r.id);
   }
   tick(1100);assert(texts.includes('干净了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');

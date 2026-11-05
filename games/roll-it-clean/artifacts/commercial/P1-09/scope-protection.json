@@ -1,0 +1,160 @@
+{
+  "reference": "2b89948",
+  "files": [
+    {
+      "file": "src/core/levels.ts",
+      "before": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "after": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/baseline-levels.ts",
+      "before": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "after": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/game.ts",
+      "before": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "after": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/geometry.ts",
+      "before": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "after": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/gestures.ts",
+      "before": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "after": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/mistakes.ts",
+      "before": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "after": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/score.ts",
+      "before": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "after": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/records.ts",
+      "before": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "after": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/progress.ts",
+      "before": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f",
+      "after": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/snapshot.ts",
+      "before": "273d075b7030d8c49753b9ba1e2ac144f8874acecb08a7818f422d1aaa982efa",
+      "after": "273d075b7030d8c49753b9ba1e2ac144f8874acecb08a7818f422d1aaa982efa",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty-levels.ts",
+      "before": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "after": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/whole-run.ts",
+      "before": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511",
+      "after": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/continue-ledger.ts",
+      "before": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "after": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/content.ts",
+      "before": "0e82baf960f71b4f91dce311dda1ae0da63e1e185505e52445d99cfe5a954ed3",
+      "after": "0e82baf960f71b4f91dce311dda1ae0da63e1e185505e52445d99cfe5a954ed3",
+      "unchanged": true
+    },
+    {
+      "file": "src/diagnostics/whole-fixtures.ts",
+      "before": "33d9b1e12e2baf67a6a40c7eb928f82f1a331e8abda06c5c7200465d48fe15da",
+      "after": "33d9b1e12e2baf67a6a40c7eb928f82f1a331e8abda06c5c7200465d48fe15da",
+      "unchanged": true
+    },
+    {
+      "file": "tests/fixtures/whole-levels.ts",
+      "before": "8a95caefc66176d317573ddb8fcb7b0a065648494b3c79a7806f35c66b7f9c7e",
+      "after": "8a95caefc66176d317573ddb8fcb7b0a065648494b3c79a7806f35c66b7f9c7e",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/layout.ts",
+      "before": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "after": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/product.ts",
+      "before": "13e5a1eaca5fe517c3f949d3b0bdd081bb2de04b1a071b2111e266a8f486c99a",
+      "after": "13e5a1eaca5fe517c3f949d3b0bdd081bb2de04b1a071b2111e266a8f486c99a",
+      "unchanged": true
+    }
+  ],
+  "p1_08Measurement": [
+    {
+      "section": "function installProbe()",
+      "before": "b8b3f03aa68ad6a5aefabf424b90a31cb6bc6046faf13c4cc09172e08e9b4a8e",
+      "after": "b8b3f03aa68ad6a5aefabf424b90a31cb6bc6046faf13c4cc09172e08e9b4a8e",
+      "unchanged": true
+    },
+    {
+      "section": "async function sampleLatency()",
+      "before": "60389213712fd657bf144a4bcff45b2927c2555f1ee5b7bad0404d4ec8d52770",
+      "after": "60389213712fd657bf144a4bcff45b2927c2555f1ee5b7bad0404d4ec8d52770",
+      "unchanged": true
+    }
+  ],
+  "wechatInputs": [
+    "src/platform/day.ts",
+    "src/core/records.ts",
+    "src/core/continue-ledger.ts",
+    "src/core/progress.ts",
+    "src/platform/progress.ts",
+    "src/platform/wechat/records.ts",
+    "src/core/difficulty-levels.ts",
+    "src/core/levels.ts",
+    "src/core/geometry.ts",
+    "src/core/game.ts",
+    "src/core/mistakes.ts",
+    "src/core/snapshot.ts",
+    "src/core/content.ts",
+    "src/core/whole-run.ts",
+    "src/core/gestures.ts",
+    "src/copy.ts",
+    "src/core/score.ts",
+    "src/render/effects.ts",
+    "src/render/hit.ts",
+    "src/render/layout.ts",
+    "src/render/motion.ts",
+    "src/render/game.ts",
+    "src/render/art.ts",
+    "src/render/clay.ts",
+    "src/render/product.ts",
+    "src/platform/wechat/audio.ts",
+    "src/platform/clay.ts",
+    "src/platform/wechat/art.ts",
+    "src/platform/wechat/index.ts"
+  ],
+  "wechatClean": true,
+  "wechatArtifactMatches": true
+}

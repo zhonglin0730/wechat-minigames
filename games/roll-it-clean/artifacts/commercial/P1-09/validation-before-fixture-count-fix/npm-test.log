@@ -1,0 +1,49 @@
+$ npm test
+
+> roll-it-clean@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/content.test.ts (29 tests) 191ms
+ ✓ tests/snapshot.test.ts (27 tests) 312ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 321ms
+ ✓ tests/product.test.ts (12 tests) 395ms
+   ✓ 完整产品流程 > 逐关清空、结算三入口、顺序解锁、总分、完结与重玩不重复累计  349ms
+ ✓ tests/whole-run.test.ts (16 tests) 182ms
+ ✓ tests/gestures.test.ts (20 tests) 80ms
+ ✓ tests/records.test.ts (8 tests) 116ms
+ ✓ tests/hit.test.ts (26 tests) 81ms
+ ✓ tests/core.test.ts (32 tests) 76ms
+ ✓ tests/motion.test.ts (14 tests) 56ms
+ ✓ tests/score-effects.test.ts (9 tests) 37ms
+ ✓ tests/geometry.test.ts (29 tests) 31ms
+ ✓ tests/continue-ledger.test.ts (33 tests) 28ms
+ ✓ tests/clay-assets.test.ts (5 tests) 8ms
+ ✓ tests/metrics.test.ts (25 tests) 53ms
+ ✓ tests/mistakes.test.ts (45 tests) 1314ms
+   ✓ 失败、一次恢复与成绩 > 20关通关后完结，20关控件均在390×844内且大于44px  494ms
+ ✓ tests/difficulty.test.ts (32 tests) 446ms
+ ✓ tests/end-fairness.test.ts (80 tests) 10744ms
+   ✓ P1-09真实产品输入的公平性 > 新卷端实际像素优先于旧目标空白扩展，密集第20关可零等待连续清空  498ms
+   ✓ 320px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  358ms
+   ✓ 320px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  443ms
+   ✓ 320px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  566ms
+   ✓ 320px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  659ms
+   ✓ 390px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  355ms
+   ✓ 390px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  429ms
+   ✓ 390px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  539ms
+   ✓ 390px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  676ms
+   ✓ 460px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  354ms
+   ✓ 460px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  473ms
+   ✓ 460px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  572ms
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  674ms
+
+ Test Files  18 passed (18)
+      Tests  466 passed (466)
+   Start at  10:24:36
+   Duration  11.15s (transform 753ms, setup 0ms, collect 4.33s, tests 14.47s, environment 2ms, prepare 887ms)
+
+
+退出码：0

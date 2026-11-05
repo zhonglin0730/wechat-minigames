@@ -1,0 +1,6231 @@
+{
+  "source": "vite-dev",
+  "checks": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端1",
+      "point": {
+        "x": 59.226743692622186,
+        "y": 440.68949089027456
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "control:levels:level-10",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "key"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:10:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端2",
+      "point": {
+        "x": 237.41183252497973,
+        "y": 442.89410058075816
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "key"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:10:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "key",
+          "neck"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:10:neck",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端3",
+      "point": {
+        "x": 45.33446022436741,
+        "y": 260.4791933158751
+      },
+      "before": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "key",
+          "neck"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:10:neck",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      },
+      "after": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "key",
+          "neck",
+          "cap"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:10:cap",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端4",
+      "point": {
+        "x": 99.12086703348909,
+        "y": 439.22725357320996
+      },
+      "before": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "key",
+          "neck",
+          "cap"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:10:cap",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      },
+      "after": {
+        "screen": "playing",
+        "score": 1000,
+        "combo": 4,
+        "maxCombo": 4,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:10:upperCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 6
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端5",
+      "point": {
+        "x": 41.439842246334976,
+        "y": 377.02721455124663
+      },
+      "before": {
+        "screen": "playing",
+        "score": 1000,
+        "combo": 4,
+        "maxCombo": 4,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:10:upperCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 6
+      },
+      "after": {
+        "screen": "playing",
+        "score": 1500,
+        "combo": 5,
+        "maxCombo": 5,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 7,
+          "target": "ribbon:10:middle",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 7
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端6",
+      "point": {
+        "x": 87.27828792473835,
+        "y": 561.4884949727207
+      },
+      "before": {
+        "screen": "playing",
+        "score": 1500,
+        "combo": 5,
+        "maxCombo": 5,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 7,
+          "target": "ribbon:10:middle",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 7
+      },
+      "after": {
+        "screen": "playing",
+        "score": 2100,
+        "combo": 6,
+        "maxCombo": 6,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 8,
+          "target": "ribbon:10:lowerCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 8
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端7",
+      "point": {
+        "x": 35.09306132859568,
+        "y": 530.110365547319
+      },
+      "before": {
+        "screen": "playing",
+        "score": 2100,
+        "combo": 6,
+        "maxCombo": 6,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 8,
+          "target": "ribbon:10:lowerCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 8
+      },
+      "after": {
+        "screen": "playing",
+        "score": 2800,
+        "combo": 7,
+        "maxCombo": 7,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 9,
+          "target": "ribbon:10:low",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 9
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端8",
+      "point": {
+        "x": 47.36521902988316,
+        "y": 630.9576042472364
+      },
+      "before": {
+        "screen": "playing",
+        "score": 2800,
+        "combo": 7,
+        "maxCombo": 7,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 9,
+          "target": "ribbon:10:low",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 9
+      },
+      "after": {
+        "screen": "playing",
+        "score": 3600,
+        "combo": 8,
+        "maxCombo": 8,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 10,
+          "target": "ribbon:10:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 10
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端9",
+      "point": {
+        "x": 145.96518533763253,
+        "y": 637.6023592565938
+      },
+      "before": {
+        "screen": "playing",
+        "score": 3600,
+        "combo": 8,
+        "maxCombo": 8,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 10,
+          "target": "ribbon:10:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 10
+      },
+      "after": {
+        "screen": "playing",
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 11,
+          "target": "ribbon:10:center",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 11
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端10",
+      "point": {
+        "x": 276.84630094366435,
+        "y": 618.2587283418333
+      },
+      "before": {
+        "screen": "playing",
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 11,
+          "target": "ribbon:10:center",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 11
+      },
+      "after": {
+        "screen": "playing",
+        "score": 5500,
+        "combo": 10,
+        "maxCombo": 10,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 12,
+          "target": "ribbon:10:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 12
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端11",
+      "point": {
+        "x": 279.1611856322555,
+        "y": 642.4954266400001
+      },
+      "before": {
+        "screen": "playing",
+        "score": 5500,
+        "combo": 10,
+        "maxCombo": 10,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 12,
+          "target": "ribbon:10:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 12
+      },
+      "after": {
+        "screen": "playing",
+        "score": 6600,
+        "combo": 11,
+        "maxCombo": 11,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 13,
+          "target": "ribbon:10:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 13
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端12",
+      "point": {
+        "x": 30.549016675956132,
+        "y": 669.8652546867652
+      },
+      "before": {
+        "screen": "playing",
+        "score": 6600,
+        "combo": 11,
+        "maxCombo": 11,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 13,
+          "target": "ribbon:10:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 13
+      },
+      "after": {
+        "screen": "playing",
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 14,
+          "target": "ribbon:10:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 14
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "第10关合法卷端13",
+      "point": {
+        "x": 40.34630221975778,
+        "y": 213.60371770687073
+      },
+      "before": {
+        "screen": "playing",
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 14,
+          "target": "ribbon:10:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 14
+      },
+      "after": {
+        "screen": "playing",
+        "score": 9100,
+        "combo": 13,
+        "maxCombo": 13,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot",
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": true,
+          "canContinue": false,
+          "stars": 3
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 15,
+          "target": "ribbon:10:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 15
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "可见卷端",
+      "point": {
+        "x": 222.22222222222226,
+        "y": 412.22222222222223
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "原A08纸面坐标取消",
+      "point": {
+        "x": 215.55555555555557,
+        "y": 315.55555555555554
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "原A07扩展坐标取消",
+      "point": {
+        "x": 271.11111111111114,
+        "y": 298.8888888888889
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "free",
+      "point": {
+        "x": 90,
+        "y": 597.7777777777778
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "扩展歧义，一个available一个受阻",
+      "point": {
+        "x": 101.66666666666667,
+        "y": 487.77777777777777
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "明确受压卷端",
+      "point": {
+        "x": 118.88888888888889,
+        "y": 322.22222222222223
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 1,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "base",
+          "highlighted": [
+            "middle",
+            "top"
+          ]
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "明确出口阻挡卷端",
+      "point": {
+        "x": 113.33333333333334,
+        "y": 488.8888888888889
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 1,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "base",
+          "highlighted": [
+            "middle",
+            "top"
+          ]
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:adjacent-right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "相邻合法卷端",
+      "point": {
+        "x": 90,
+        "y": 486.6666666666667
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:adjacent-right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      },
+      "after": {
+        "screen": "playing",
+        "score": 200,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free",
+          "adjacent-left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:1:adjacent-left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "上层纸面遮卷端禁止穿透",
+      "point": {
+        "x": 118.88888888888889,
+        "y": 332.22222222222223
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "cover",
+      "point": {
+        "x": 133.33333333333334,
+        "y": 434.44444444444446
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "cover"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:1:cover",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "真实上层移除后露出",
+      "point": {
+        "x": 118.88888888888889,
+        "y": 333.33333333333337
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "cover"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:1:cover",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "cover",
+          "base"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "label": "A08真实残影重击/available下层",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "times": [
+        206.20000000298023,
+        244.79999999701977,
+        259.70000000298023
+      ],
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:upper",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "残影期间其他目标立即响应",
+      "point": {
+        "x": 102.66666666666666,
+        "y": 608.6666666666666
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "upper",
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "残影结束重新确认",
+      "point": {
+        "x": 137.33333333333331,
+        "y": 278
+      },
+      "before": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "upper",
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "upper",
+          "free",
+          "lower"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": true,
+          "canContinue": false,
+          "stars": 3
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:1:lower",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端1",
+      "point": {
+        "x": 72.18259387538329,
+        "y": 444.7778170225221
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "control:levels:level-10",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "key"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:10:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端2",
+      "point": {
+        "x": 289.3456708898191,
+        "y": 447.464685082799
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "key"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:10:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "key",
+          "neck"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:10:neck",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端3",
+      "point": {
+        "x": 55.25137339844778,
+        "y": 225.14651685372286
+      },
+      "before": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "key",
+          "neck"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:10:neck",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      },
+      "after": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "key",
+          "neck",
+          "cap"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:10:cap",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端4",
+      "point": {
+        "x": 120.80355669706483,
+        "y": 442.99571529234976
+      },
+      "before": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "key",
+          "neck",
+          "cap"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:10:cap",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      },
+      "after": {
+        "screen": "playing",
+        "score": 1000,
+        "combo": 4,
+        "maxCombo": 4,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:10:upperCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 6
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端5",
+      "point": {
+        "x": 50.504807737720746,
+        "y": 367.18941773433187
+      },
+      "before": {
+        "screen": "playing",
+        "score": 1000,
+        "combo": 4,
+        "maxCombo": 4,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:10:upperCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 6
+      },
+      "after": {
+        "screen": "playing",
+        "score": 1500,
+        "combo": 5,
+        "maxCombo": 5,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 7,
+          "target": "ribbon:10:middle",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 7
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端6",
+      "point": {
+        "x": 106.37041340827486,
+        "y": 592.0016032480034
+      },
+      "before": {
+        "screen": "playing",
+        "score": 1500,
+        "combo": 5,
+        "maxCombo": 5,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 7,
+          "target": "ribbon:10:middle",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 7
+      },
+      "after": {
+        "screen": "playing",
+        "score": 2100,
+        "combo": 6,
+        "maxCombo": 6,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 8,
+          "target": "ribbon:10:lowerCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 8
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端7",
+      "point": {
+        "x": 42.76966849422598,
+        "y": 553.7595080107951
+      },
+      "before": {
+        "screen": "playing",
+        "score": 2100,
+        "combo": 6,
+        "maxCombo": 6,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 8,
+          "target": "ribbon:10:lowerCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 8
+      },
+      "after": {
+        "screen": "playing",
+        "score": 2800,
+        "combo": 7,
+        "maxCombo": 7,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 9,
+          "target": "ribbon:10:low",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 9
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端8",
+      "point": {
+        "x": 57.7263606926701,
+        "y": 676.6670801763196
+      },
+      "before": {
+        "screen": "playing",
+        "score": 2800,
+        "combo": 7,
+        "maxCombo": 7,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 9,
+          "target": "ribbon:10:low",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 9
+      },
+      "after": {
+        "screen": "playing",
+        "score": 3600,
+        "combo": 8,
+        "maxCombo": 8,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 10,
+          "target": "ribbon:10:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 10
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端9",
+      "point": {
+        "x": 177.89506963023968,
+        "y": 684.7653753439738
+      },
+      "before": {
+        "screen": "playing",
+        "score": 3600,
+        "combo": 8,
+        "maxCombo": 8,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 10,
+          "target": "ribbon:10:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 10
+      },
+      "after": {
+        "screen": "playing",
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 11,
+          "target": "ribbon:10:center",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 11
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端10",
+      "point": {
+        "x": 337.406429275091,
+        "y": 661.1903251666095
+      },
+      "before": {
+        "screen": "playing",
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 11,
+          "target": "ribbon:10:center",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 11
+      },
+      "after": {
+        "screen": "playing",
+        "score": 5500,
+        "combo": 10,
+        "maxCombo": 10,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 12,
+          "target": "ribbon:10:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 12
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端11",
+      "point": {
+        "x": 340.2276949893115,
+        "y": 690.7288012175003
+      },
+      "before": {
+        "screen": "playing",
+        "score": 5500,
+        "combo": 10,
+        "maxCombo": 10,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 12,
+          "target": "ribbon:10:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 12
+      },
+      "after": {
+        "screen": "playing",
+        "score": 6600,
+        "combo": 11,
+        "maxCombo": 11,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 13,
+          "target": "ribbon:10:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 13
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端12",
+      "point": {
+        "x": 37.23161407382153,
+        "y": 724.0857791494952
+      },
+      "before": {
+        "screen": "playing",
+        "score": 6600,
+        "combo": 11,
+        "maxCombo": 11,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 13,
+          "target": "ribbon:10:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 13
+      },
+      "after": {
+        "screen": "playing",
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 14,
+          "target": "ribbon:10:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 14
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "第10关合法卷端13",
+      "point": {
+        "x": 49.172055830329796,
+        "y": 168.01703095524874
+      },
+      "before": {
+        "screen": "playing",
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 14,
+          "target": "ribbon:10:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 14
+      },
+      "after": {
+        "screen": "playing",
+        "score": 9100,
+        "combo": 13,
+        "maxCombo": 13,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot",
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": true,
+          "canContinue": false,
+          "stars": 3
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 15,
+          "target": "ribbon:10:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 15
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "可见卷端",
+      "point": {
+        "x": 270.8333333333333,
+        "y": 410.0833333333333
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "原A08纸面坐标取消",
+      "point": {
+        "x": 262.7083333333333,
+        "y": 292.2708333333333
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "原A07扩展坐标取消",
+      "point": {
+        "x": 330.41666666666663,
+        "y": 271.95833333333337
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "free",
+      "point": {
+        "x": 109.6875,
+        "y": 636.2291666666666
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "扩展歧义，一个available一个受阻",
+      "point": {
+        "x": 123.90624999999999,
+        "y": 502.16666666666663
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "明确受压卷端",
+      "point": {
+        "x": 144.89583333333331,
+        "y": 300.3958333333333
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 1,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "base",
+          "highlighted": [
+            "middle",
+            "top"
+          ]
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "明确出口阻挡卷端",
+      "point": {
+        "x": 138.12499999999997,
+        "y": 503.5208333333333
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 1,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "base",
+          "highlighted": [
+            "middle",
+            "top"
+          ]
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:adjacent-right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "相邻合法卷端",
+      "point": {
+        "x": 109.6875,
+        "y": 500.8125
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:adjacent-right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      },
+      "after": {
+        "screen": "playing",
+        "score": 200,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free",
+          "adjacent-left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:1:adjacent-left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "上层纸面遮卷端禁止穿透",
+      "point": {
+        "x": 144.89583333333331,
+        "y": 312.58333333333337
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cover",
+      "point": {
+        "x": 162.49999999999997,
+        "y": 437.1666666666667
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "cover"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:1:cover",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "真实上层移除后露出",
+      "point": {
+        "x": 144.89583333333331,
+        "y": 313.9375
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "cover"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:1:cover",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "cover",
+          "base"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "label": "A08真实残影重击/available下层",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "times": [
+        192.30000000447035,
+        216.89999999850988,
+        241.20000000298023
+      ],
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:upper",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "残影期间其他目标立即响应",
+      "point": {
+        "x": 125.125,
+        "y": 649.5
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "upper",
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "残影结束重新确认",
+      "point": {
+        "x": 167.375,
+        "y": 246.50000000000006
+      },
+      "before": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "upper",
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "upper",
+          "free",
+          "lower"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": true,
+          "canContinue": false,
+          "stars": 3
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:1:lower",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端1",
+      "point": {
+        "x": 506.49743178433556,
+        "y": 477.16415251718513
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "control:levels:level-10",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "key"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:10:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端2",
+      "point": {
+        "x": 742.5537809440527,
+        "y": 480.0847791435092
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "key"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:10:key",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "key",
+          "neck"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:10:neck",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端3",
+      "point": {
+        "x": 488.0931885421109,
+        "y": 238.42484382889305
+      },
+      "before": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "key",
+          "neck"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:10:neck",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      },
+      "after": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "key",
+          "neck",
+          "cap"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:10:cap",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端4",
+      "point": {
+        "x": 559.3484372780251,
+        "y": 475.22700724350796
+      },
+      "before": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "key",
+          "neck",
+          "cap"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:10:cap",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      },
+      "after": {
+        "screen": "playing",
+        "score": 1000,
+        "combo": 4,
+        "maxCombo": 4,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:10:upperCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 6
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端5",
+      "point": {
+        "x": 482.93366982317315,
+        "y": 392.8255323202578
+      },
+      "before": {
+        "screen": "playing",
+        "score": 1000,
+        "combo": 4,
+        "maxCombo": 4,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:10:upperCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 6
+      },
+      "after": {
+        "screen": "playing",
+        "score": 1500,
+        "combo": 5,
+        "maxCombo": 5,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 7,
+          "target": "ribbon:10:middle",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 7
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端6",
+      "point": {
+        "x": 543.6596049107054,
+        "y": 637.1964653930411
+      },
+      "before": {
+        "screen": "playing",
+        "score": 1500,
+        "combo": 5,
+        "maxCombo": 5,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 7,
+          "target": "ribbon:10:middle",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 7
+      },
+      "after": {
+        "screen": "playing",
+        "score": 2100,
+        "combo": 6,
+        "maxCombo": 6,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 8,
+          "target": "ribbon:10:lowerCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 8
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端7",
+      "point": {
+        "x": 474.525570457644,
+        "y": 595.6272929995522
+      },
+      "before": {
+        "screen": "playing",
+        "score": 2100,
+        "combo": 6,
+        "maxCombo": 6,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 8,
+          "target": "ribbon:10:lowerCross",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 8
+      },
+      "after": {
+        "screen": "playing",
+        "score": 2800,
+        "combo": 7,
+        "maxCombo": 7,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 9,
+          "target": "ribbon:10:low",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 9
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端8",
+      "point": {
+        "x": 490.7835006933426,
+        "y": 729.2278717367448
+      },
+      "before": {
+        "screen": "playing",
+        "score": 2800,
+        "combo": 7,
+        "maxCombo": 7,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 9,
+          "target": "ribbon:10:low",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 9
+      },
+      "after": {
+        "screen": "playing",
+        "score": 3600,
+        "combo": 8,
+        "maxCombo": 8,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 10,
+          "target": "ribbon:10:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 10
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端9",
+      "point": {
+        "x": 621.4069340367267,
+        "y": 738.0307217330504
+      },
+      "before": {
+        "screen": "playing",
+        "score": 3600,
+        "combo": 8,
+        "maxCombo": 8,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 10,
+          "target": "ribbon:10:left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 10
+      },
+      "after": {
+        "screen": "playing",
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 11,
+          "target": "ribbon:10:center",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 11
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端10",
+      "point": {
+        "x": 794.7958439975266,
+        "y": 712.4046330229708
+      },
+      "before": {
+        "screen": "playing",
+        "score": 4500,
+        "combo": 9,
+        "maxCombo": 9,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 11,
+          "target": "ribbon:10:center",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 11
+      },
+      "after": {
+        "screen": "playing",
+        "score": 5500,
+        "combo": 10,
+        "maxCombo": 10,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 12,
+          "target": "ribbon:10:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 12
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端11",
+      "point": {
+        "x": 797.8625609259486,
+        "y": 744.5129679764838
+      },
+      "before": {
+        "screen": "playing",
+        "score": 5500,
+        "combo": 10,
+        "maxCombo": 10,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 12,
+          "target": "ribbon:10:right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 12
+      },
+      "after": {
+        "screen": "playing",
+        "score": 6600,
+        "combo": 11,
+        "maxCombo": 11,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 13,
+          "target": "ribbon:10:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 13
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端12",
+      "point": {
+        "x": 468.50570314916223,
+        "y": 780.7720159596018
+      },
+      "before": {
+        "screen": "playing",
+        "score": 6600,
+        "combo": 11,
+        "maxCombo": 11,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 13,
+          "target": "ribbon:10:side",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 13
+      },
+      "after": {
+        "screen": "playing",
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 14,
+          "target": "ribbon:10:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 14
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "第10关合法卷端13",
+      "point": {
+        "x": 481.48496798159147,
+        "y": 176.32507044214515
+      },
+      "before": {
+        "screen": "playing",
+        "score": 7800,
+        "combo": 12,
+        "maxCombo": 12,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 14,
+          "target": "ribbon:10:foot",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 14
+      },
+      "after": {
+        "screen": "playing",
+        "score": 9100,
+        "combo": 13,
+        "maxCombo": 13,
+        "removed": [
+          "key",
+          "neck",
+          "cap",
+          "upperCross",
+          "middle",
+          "lowerCross",
+          "low",
+          "left",
+          "center",
+          "right",
+          "side",
+          "foot",
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": true,
+          "canContinue": false,
+          "stars": 3
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 15,
+          "target": "ribbon:10:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 15
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "可见卷端",
+      "point": {
+        "x": 729.4444444444445,
+        "y": 435.94444444444446
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "原A08纸面坐标取消",
+      "point": {
+        "x": 719.8611111111111,
+        "y": 296.9861111111112
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:top",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "原A07扩展坐标取消",
+      "point": {
+        "x": 799.7222222222222,
+        "y": 273.0277777777778
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "top"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "free",
+      "point": {
+        "x": 539.375,
+        "y": 702.6805555555557
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "扩展歧义，一个available一个受阻",
+      "point": {
+        "x": 556.1458333333334,
+        "y": 544.5555555555555
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "明确受压卷端",
+      "point": {
+        "x": 580.9027777777778,
+        "y": 306.56944444444446
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 1,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "base",
+          "highlighted": [
+            "middle",
+            "top"
+          ]
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "明确出口阻挡卷端",
+      "point": {
+        "x": 572.9166666666667,
+        "y": 546.1527777777778
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 2,
+          "errors": 1,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "base",
+          "highlighted": [
+            "middle",
+            "top"
+          ]
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:adjacent-right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "相邻合法卷端",
+      "point": {
+        "x": 539.375,
+        "y": 542.9583333333334
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "removed": [
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:adjacent-right",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      },
+      "after": {
+        "screen": "playing",
+        "score": 200,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "free",
+          "adjacent-left"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 1,
+          "errors": 2,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "adjacent-right",
+          "highlighted": [
+            "middle",
+            "top",
+            "gate"
+          ],
+          "path": "adjacent-right"
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:1:adjacent-left",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 5
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "上层纸面遮卷端禁止穿透",
+      "point": {
+        "x": 580.9027777777778,
+        "y": 320.94444444444446
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 1,
+          "target": "control:home:start",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "cover",
+      "point": {
+        "x": 601.6666666666667,
+        "y": 467.8888888888889
+      },
+      "before": {
+        "screen": "playing",
+        "score": 0,
+        "combo": 0,
+        "maxCombo": 0,
+        "removed": [],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 1
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "cover"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:1:cover",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "真实上层移除后露出",
+      "point": {
+        "x": 580.9027777777778,
+        "y": 322.5416666666667
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "cover"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 3,
+          "target": "ribbon:1:cover",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "cover",
+          "base"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "target": "ribbon:1:base",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "label": "A08真实残影重击/available下层",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "times": [
+        206.80000000447035,
+        254.80000000447035,
+        285.80000000447035
+      ],
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 2,
+          "target": "ribbon:1:upper",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "残影期间其他目标立即响应",
+      "point": {
+        "x": 557.5833333333333,
+        "y": 718.3333333333333
+      },
+      "before": {
+        "screen": "playing",
+        "score": 100,
+        "combo": 1,
+        "maxCombo": 1,
+        "removed": [
+          "upper"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 4,
+          "distance": 0,
+          "reason": "unconfirmed"
+        },
+        "submissions": 2
+      },
+      "after": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "upper",
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "label": "残影结束重新确认",
+      "point": {
+        "x": 607.4166666666666,
+        "y": 243.00000000000006
+      },
+      "before": {
+        "screen": "playing",
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "removed": [
+          "upper",
+          "free"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": false,
+          "canContinue": false,
+          "stars": null
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 5,
+          "target": "ribbon:1:free",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 3
+      },
+      "after": {
+        "screen": "playing",
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "removed": [
+          "upper",
+          "free",
+          "lower"
+        ],
+        "mistakes": {
+          "limit": 3,
+          "remaining": 3,
+          "errors": 0,
+          "continueUsed": false,
+          "failed": false,
+          "completed": true,
+          "canContinue": false,
+          "stars": 3
+        },
+        "feedback": {
+          "shaken": "",
+          "highlighted": []
+        },
+        "gesture": {
+          "gestureId": 6,
+          "target": "ribbon:1:lower",
+          "distance": 0,
+          "reason": "confirmed"
+        },
+        "submissions": 4
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "file": "artifacts/commercial/P1-09/320-touch.webm",
+      "bytes": 137363,
+      "seconds": 6.24,
+      "recompressed": true
+    },
+    {
+      "file": "artifacts/commercial/P1-09/390-touch.webm",
+      "bytes": 141966,
+      "seconds": 7.12,
+      "recompressed": true
+    },
+    {
+      "file": "artifacts/commercial/P1-09/desktop-touch.webm",
+      "bytes": 208956,
+      "seconds": 8.12,
+      "recompressed": true
+    }
+  ],
+  "pageErrors": [],
+  "wechatRealDevice": "待真机"
+}

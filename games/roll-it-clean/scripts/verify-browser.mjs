@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import { build } from 'esbuild';
 import { writeFileSync,mkdirSync } from 'node:fs';
 const bundle=await build({stdin:{contents:"export * from './src/core/geometry';export * from './src/render/hit';export * from './src/core/levels';export * from './src/core/metrics';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {paperPoint,paperPolygon,hitRibbon,levels,measureLevel,stageUnit}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const {paperPoint,paperPolygon,hitRibbon,visibleEndPoint,levels,measureLevel,stageUnit}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const metrics=levels.map(measureLevel),perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0),errors=[],cleared={current:[],baseline:[]};
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
@@ -31,7 +31,7 @@ function captureText(){
  CanvasRenderingContext2D.prototype.drawImage=function(...args){if(this.canvas.id==='game'){const dpr=this.canvas.width/this.canvas.clientWidth,t=this.getTransform(),rect=args.slice(-4),key=String(args[0].src??'').split('/').pop();window.__canvasImages.push({key,x:(t.a*rect[0]+t.c*rect[1]+t.e)/dpr,y:(t.b*rect[0]+t.d*rect[1]+t.f)/dpr,w:rect[2]*t.a/dpr,h:rect[3]*t.d/dpr});}return draw.apply(this,args);};
 }
 async function drawn(p,labels){await p.waitForFunction(labels=>labels.every(text=>window.__canvasText.includes(text)),labels);}
-function visiblePoint(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const point=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),point.x,point.y)?.id===id)return point;}throw Error(`没有可见纸面 ${id}`);}
+function visiblePoint(s,id){return visibleEndPoint(s.ribbons,new Set(s.removed),id);}
 async function tap(p,x,y,mouse=false){const {b,s}=await p.evaluate(()=>{const r=document.querySelector('#game').getBoundingClientRect();return {b:{x:r.x,y:r.y},s:window.__game};}),l=s.layout;const px=b.x+l.boardX+x*l.boardScale,py=b.y+l.boardY+y*l.boardScale;if(mouse)await p.mouse.click(px,py);else await p.touchscreen.tap(px,py);}
 async function ribbon(p,id,mouse=false){const s=await state(p),point=visiblePoint(s,id);await tap(p,point.x,point.y,mouse);return state(p);}
 async function clear(p,order){let s=await state(p),step=0;while(s.removed.length<s.ribbons.length){const id=order?order[step++]:s.available[0];s=await ribbon(p,id);assert(s.removed.includes(id),`触摸未移除 ${id}`);}await screen(p,'win');}

@@ -1,0 +1,36 @@
+[
+  {
+    "width": 390,
+    "bodyWidth": 390,
+    "images": true,
+    "videos": [
+      {
+        "ready": 4
+      },
+      {
+        "ready": 4
+      },
+      {
+        "ready": 4
+      }
+    ],
+    "rows": 32
+  },
+  {
+    "width": 1280,
+    "bodyWidth": 1216,
+    "images": true,
+    "videos": [
+      {
+        "ready": 4
+      },
+      {
+        "ready": 4
+      },
+      {
+        "ready": 4
+      }
+    ],
+    "rows": 32
+  }
+]

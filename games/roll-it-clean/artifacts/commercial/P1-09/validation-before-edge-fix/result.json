@@ -1,0 +1,32 @@
+[
+  {
+    "command": "npm test",
+    "startedAt": "2026-11-05T02:22:42.255Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-09/validation/npm-test.log"
+  },
+  {
+    "command": "npx tsc --noEmit",
+    "startedAt": "2026-11-05T02:22:54.208Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-09/validation/tsc.log"
+  },
+  {
+    "command": "npm run check",
+    "startedAt": "2026-11-05T02:22:55.857Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-09/validation/check.log"
+  },
+  {
+    "command": "npm run check:levels",
+    "startedAt": "2026-11-05T02:22:57.034Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-09/validation/levels.log"
+  },
+  {
+    "command": "npm run build:wechat",
+    "startedAt": "2026-11-05T02:23:08.329Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-09/validation/build-wechat.log"
+  }
+]

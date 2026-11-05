@@ -1,0 +1,1143 @@
+[
+  {
+    "type": "pointerdown",
+    "time": 398.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 776.4609375,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerup",
+    "time": 398.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 776.4609375,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 611.8000000044703,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 588.8828125,
+    "y": 432.109375,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 611.8000000044703,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 588.8828125,
+    "y": 432.109375,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 1753.1000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 506.4974365234375,
+    "y": 477.1641540527344,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 1753.1000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 506.4974365234375,
+    "y": 477.1641540527344,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "key"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 2072.39999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 742.5537719726562,
+    "y": 480.08477783203125,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "key"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 2072.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 742.5537719726562,
+    "y": 480.08477783203125,
+    "score": 300,
+    "combo": 2,
+    "removed": [
+      "key",
+      "neck"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 2394.39999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 488.09320068359375,
+    "y": 238.4248504638672,
+    "score": 300,
+    "combo": 2,
+    "removed": [
+      "key",
+      "neck"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 2394.39999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 488.09320068359375,
+    "y": 238.4248504638672,
+    "score": 600,
+    "combo": 3,
+    "removed": [
+      "key",
+      "neck",
+      "cap"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 2664.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 559.3484497070312,
+    "y": 475.2270202636719,
+    "score": 600,
+    "combo": 3,
+    "removed": [
+      "key",
+      "neck",
+      "cap"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 2664.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 559.3484497070312,
+    "y": 475.2270202636719,
+    "score": 1000,
+    "combo": 4,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 2916.60000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 482.93365478515625,
+    "y": 392.8255310058594,
+    "score": 1000,
+    "combo": 4,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 2916.60000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 482.93365478515625,
+    "y": 392.8255310058594,
+    "score": 1500,
+    "combo": 5,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3144.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 543.6596069335938,
+    "y": 637.1964721679688,
+    "score": 1500,
+    "combo": 5,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3144.60000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 543.6596069335938,
+    "y": 637.1964721679688,
+    "score": 2100,
+    "combo": 6,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3376.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 474.52557373046875,
+    "y": 595.6273193359375,
+    "score": 2100,
+    "combo": 6,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3376.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 474.52557373046875,
+    "y": 595.6273193359375,
+    "score": 2800,
+    "combo": 7,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3531.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 490.78350830078125,
+    "y": 729.2278442382812,
+    "score": 2800,
+    "combo": 7,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3531.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 490.78350830078125,
+    "y": 729.2278442382812,
+    "score": 3600,
+    "combo": 8,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3656.60000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 621.4069213867188,
+    "y": 738.0307006835938,
+    "score": 3600,
+    "combo": 8,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3656.60000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 621.4069213867188,
+    "y": 738.0307006835938,
+    "score": 4500,
+    "combo": 9,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3775.10000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 794.7958374023438,
+    "y": 712.4046630859375,
+    "score": 4500,
+    "combo": 9,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3775.10000000149,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 794.7958374023438,
+    "y": 712.4046630859375,
+    "score": 5500,
+    "combo": 10,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3874.39999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 797.862548828125,
+    "y": 744.512939453125,
+    "score": 5500,
+    "combo": 10,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3874.39999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 797.862548828125,
+    "y": 744.512939453125,
+    "score": 6600,
+    "combo": 11,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right",
+      "side"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 3941.39999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 468.5057067871094,
+    "y": 780.7720336914062,
+    "score": 6600,
+    "combo": 11,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right",
+      "side"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 3941.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 468.5057067871094,
+    "y": 780.7720336914062,
+    "score": 7800,
+    "combo": 12,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right",
+      "side",
+      "foot"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 4003.89999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 481.4849548339844,
+    "y": 176.3250732421875,
+    "score": 7800,
+    "combo": 12,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right",
+      "side",
+      "foot"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 4003.89999999851,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 481.4849548339844,
+    "y": 176.3250732421875,
+    "score": 9100,
+    "combo": 13,
+    "removed": [
+      "key",
+      "neck",
+      "cap",
+      "upperCross",
+      "middle",
+      "lowerCross",
+      "low",
+      "left",
+      "center",
+      "right",
+      "side",
+      "foot",
+      "top"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 280.20000000298023,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerup",
+    "time": 280.20000000298023,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerdown",
+    "time": 466.6000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 729.4444580078125,
+    "y": 435.9444580078125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 466.6000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 729.4444580078125,
+    "y": 435.9444580078125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 927.3000000044703,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 719.861083984375,
+    "y": 296.9861145019531,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "top"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 927.3000000044703,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 719.861083984375,
+    "y": 296.9861145019531,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "top"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 965.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 799.7222290039062,
+    "y": 273.02777099609375,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "top"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 965.2000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 799.7222290039062,
+    "y": 273.02777099609375,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "top"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 62.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerup",
+    "time": 62.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerdown",
+    "time": 546.1000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 539.375,
+    "y": 702.6805419921875,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 546.1000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 539.375,
+    "y": 702.6805419921875,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 610.6000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 556.1458129882812,
+    "y": 544.5555419921875,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "free"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 610.6000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 556.1458129882812,
+    "y": 544.5555419921875,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "free"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 663.7999999970198,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 580.9027709960938,
+    "y": 306.5694580078125,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "free"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 663.7999999970198,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 580.9027709960938,
+    "y": 306.5694580078125,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "free"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 727.7000000029802,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 572.9166870117188,
+    "y": 546.1527709960938,
+    "score": 100,
+    "combo": 0,
+    "removed": [
+      "free"
+    ],
+    "errors": 1,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 727.7999999970198,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 572.9166870117188,
+    "y": 546.1527709960938,
+    "score": 100,
+    "combo": 0,
+    "removed": [
+      "free"
+    ],
+    "errors": 1,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 782.3999999985099,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 539.375,
+    "y": 542.9583129882812,
+    "score": 100,
+    "combo": 0,
+    "removed": [
+      "free"
+    ],
+    "errors": 2,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 782.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 539.375,
+    "y": 542.9583129882812,
+    "score": 100,
+    "combo": 0,
+    "removed": [
+      "free"
+    ],
+    "errors": 2,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 64.10000000149012,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerup",
+    "time": 64.20000000298023,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerdown",
+    "time": 250.29999999701977,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 580.9027709960938,
+    "y": 320.9444580078125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 250.29999999701977,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 580.9027709960938,
+    "y": 320.9444580078125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 316.1000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 601.6666870117188,
+    "y": 467.8888854980469,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 316.1000000014901,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 601.6666870117188,
+    "y": 467.8888854980469,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 381.8999999985099,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 580.9027709960938,
+    "y": 322.5416564941406,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "cover"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 381.8999999985099,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 580.9027709960938,
+    "y": 322.5416564941406,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "cover"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 65.40000000596046,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerup",
+    "time": 65.40000000596046,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 639.984375,
+    "y": 689.5703125,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0
+  },
+  {
+    "type": "pointerdown",
+    "time": 206.70000000298023,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 241.0833282470703,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 206.80000000447035,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 241.0833282470703,
+    "score": 0,
+    "combo": 0,
+    "removed": [],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 254.80000000447035,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 241.0833282470703,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "upper"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 254.80000000447035,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 241.0833282470703,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "upper"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 285.80000000447035,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 241.0833282470703,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "upper"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 285.80000000447035,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 241.0833282470703,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "upper"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 345.70000000298023,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 557.5833129882812,
+    "y": 718.3333129882812,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "upper"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 345.80000000447035,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 557.5833129882812,
+    "y": 718.3333129882812,
+    "score": 100,
+    "combo": 1,
+    "removed": [
+      "upper"
+    ],
+    "errors": 0,
+    "reason": "unconfirmed"
+  },
+  {
+    "type": "pointerdown",
+    "time": 628.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 243,
+    "score": 300,
+    "combo": 2,
+    "removed": [
+      "upper",
+      "free"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  },
+  {
+    "type": "pointerup",
+    "time": 628.5,
+    "trusted": true,
+    "pointerType": "touch",
+    "x": 607.4166870117188,
+    "y": 243,
+    "score": 300,
+    "combo": 2,
+    "removed": [
+      "upper",
+      "free"
+    ],
+    "errors": 0,
+    "reason": "confirmed"
+  }
+]

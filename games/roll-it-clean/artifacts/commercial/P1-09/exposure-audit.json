@@ -1,0 +1,1590 @@
+{
+  "method": "真实卷轴曲线多边形减去更高层纸面/卷轴，面积去重；穷举全部合法状态，每个available须有实际卷端触点。非纸面中心30×30指标；扩展不反向改变真实规则。",
+  "recommended": {
+    "alongCssPx": 12,
+    "acrossCssPx": 24,
+    "visibleFraction": 0.5,
+    "status": "待样板审阅后固化",
+    "basis": "卷轴实体原宽20玩法单位；窄屏缩放后完整实体约18–30px，12px沿卷向和24px横向保留可辨认的卷曲形状；至少半数实体可见，44px触区只补操作容错，不补视觉辨认。阈值不进入误卷判定。"
+  },
+  "report": [
+    {
+      "viewport": {
+        "name": "320",
+        "width": 320,
+        "height": 844
+      },
+      "canvasWidthCssPx": 320,
+      "rows": [
+        {
+          "level": 1,
+          "states": 6,
+          "availableTargetObservations": 7,
+          "minAlongCssPx": 22.73437157774318,
+          "minAcrossCssPx": 42.058587418824864,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [],
+            "point": {
+              "x": 221,
+              "y": 352
+            }
+          }
+        },
+        {
+          "level": 2,
+          "states": 8,
+          "availableTargetObservations": 10,
+          "minAlongCssPx": 21.912492377458634,
+          "minAcrossCssPx": 40.538110898298456,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [
+              "arm"
+            ],
+            "point": {
+              "x": 243.30864591859824,
+              "y": 240.6868769284539
+            }
+          }
+        },
+        {
+          "level": 3,
+          "states": 14,
+          "availableTargetObservations": 21,
+          "minAlongCssPx": 19.76346297065328,
+          "minAcrossCssPx": 36.562406495708565,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "foot",
+            "removed": [
+              "key",
+              "side",
+              "spine",
+              "north",
+              "south"
+            ],
+            "point": {
+              "x": 39.683408856420584,
+              "y": 456.2132402554453
+            }
+          }
+        },
+        {
+          "level": 4,
+          "states": 23,
+          "availableTargetObservations": 41,
+          "minAlongCssPx": 18.605430214690347,
+          "minAcrossCssPx": 34.42004589717715,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "hinge",
+            "removed": [],
+            "point": {
+              "x": 173.78588426350322,
+              "y": 357.74404406804837
+            }
+          }
+        },
+        {
+          "level": 5,
+          "states": 25,
+          "availableTargetObservations": 46,
+          "minAlongCssPx": 19.396430150670504,
+          "minAcrossCssPx": 35.883395778740436,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "foot",
+            "removed": [
+              "key",
+              "bridge",
+              "side",
+              "spine",
+              "upper",
+              "middle",
+              "lower"
+            ],
+            "point": {
+              "x": 39.51303798786592,
+              "y": 482.50733548095803
+            }
+          }
+        },
+        {
+          "level": 6,
+          "states": 32,
+          "availableTargetObservations": 59,
+          "minAlongCssPx": 18.079096045197712,
+          "minAcrossCssPx": 33.446327683615785,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "east",
+            "removed": [
+              "key",
+              "upper",
+              "diagonal",
+              "low",
+              "side"
+            ],
+            "point": {
+              "x": 197.14758017492522,
+              "y": 333.4031088046538
+            }
+          }
+        },
+        {
+          "level": 7,
+          "states": 16,
+          "availableTargetObservations": 21,
+          "minAlongCssPx": 18.54652203739567,
+          "minAcrossCssPx": 34.31106576918195,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [],
+            "point": {
+              "x": 125.3349198947755,
+              "y": 231.42019329854818
+            }
+          }
+        },
+        {
+          "level": 8,
+          "states": 28,
+          "availableTargetObservations": 46,
+          "minAlongCssPx": 17.207957305809973,
+          "minAcrossCssPx": 31.834721015748464,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "east",
+            "removed": [
+              "key",
+              "cap",
+              "falling",
+              "middle",
+              "rising",
+              "low",
+              "side"
+            ],
+            "point": {
+              "x": 199.27969799317,
+              "y": 354.3073485832087
+            }
+          }
+        },
+        {
+          "level": 9,
+          "states": 38,
+          "availableTargetObservations": 66,
+          "minAlongCssPx": 17.71630426841753,
+          "minAcrossCssPx": 32.77516289657242,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "low",
+            "removed": [
+              "key",
+              "cap",
+              "upperCross",
+              "middle",
+              "lowerCross"
+            ],
+            "point": {
+              "x": 40.943683873453836,
+              "y": 413.8379685847935
+            }
+          }
+        },
+        {
+          "level": 10,
+          "states": 53,
+          "availableTargetObservations": 107,
+          "minAlongCssPx": 17.715184626347185,
+          "minAcrossCssPx": 32.77309155874225,
+          "minVisibleFraction": 0.9431084287233503,
+          "worstAlong": {
+            "id": "center",
+            "removed": [
+              "key",
+              "neck",
+              "cap",
+              "upperCross",
+              "middle",
+              "lowerCross",
+              "low",
+              "left"
+            ],
+            "point": {
+              "x": 163.62504980442017,
+              "y": 554.9758494064702
+            }
+          }
+        },
+        {
+          "level": 11,
+          "states": 34,
+          "availableTargetObservations": 50,
+          "minAlongCssPx": 21.333333333333304,
+          "minAcrossCssPx": 39.466666666666654,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-6",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "bridge-1",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5",
+              "bridge-2"
+            ],
+            "point": {
+              "x": 90.13484260565936,
+              "y": 528.3827552339037
+            }
+          }
+        },
+        {
+          "level": 12,
+          "states": 43,
+          "availableTargetObservations": 66,
+          "minAlongCssPx": 21.33333333333327,
+          "minAcrossCssPx": 39.46666666666659,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-5",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "bridge-1",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4"
+            ],
+            "point": {
+              "x": 106.55747455927472,
+              "y": 408.99732954992515
+            }
+          }
+        },
+        {
+          "level": 13,
+          "states": 50,
+          "availableTargetObservations": 78,
+          "minAlongCssPx": 21.33333333333327,
+          "minAcrossCssPx": 39.46666666666664,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-6",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5"
+            ],
+            "point": {
+              "x": 96.69145859769674,
+              "y": 437.91901018783625
+            }
+          }
+        },
+        {
+          "level": 14,
+          "states": 57,
+          "availableTargetObservations": 90,
+          "minAlongCssPx": 21.333333333333304,
+          "minAcrossCssPx": 39.46666666666666,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-1",
+            "removed": [
+              "left-1"
+            ],
+            "point": {
+              "x": 236.80688407251273,
+              "y": 156.6208312952107
+            }
+          }
+        },
+        {
+          "level": 15,
+          "states": 68,
+          "availableTargetObservations": 110,
+          "minAlongCssPx": 21.33333333333327,
+          "minAcrossCssPx": 39.46666666666664,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-4",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1"
+            ],
+            "point": {
+              "x": 123.24918322688539,
+              "y": 291.9952337948316
+            }
+          }
+        },
+        {
+          "level": 16,
+          "states": 81,
+          "availableTargetObservations": 134,
+          "minAlongCssPx": 21.33333333333327,
+          "minAcrossCssPx": 39.46666666666656,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-5",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1",
+              "left-4",
+              "right-4"
+            ],
+            "point": {
+              "x": 106.55747455927472,
+              "y": 318.39992695252266
+            }
+          }
+        },
+        {
+          "level": 17,
+          "states": 90,
+          "availableTargetObservations": 150,
+          "minAlongCssPx": 21.333333333333304,
+          "minAcrossCssPx": 39.466666666666654,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-12",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "bridge-2",
+              "left-11",
+              "right-11",
+              "left-12"
+            ],
+            "point": {
+              "x": 273.56383875357216,
+              "y": 564.5991694056664
+            }
+          }
+        },
+        {
+          "level": 18,
+          "states": 99,
+          "availableTargetObservations": 166,
+          "minAlongCssPx": 21.33333333333321,
+          "minAcrossCssPx": 39.46666666666666,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-13",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "bridge-2",
+              "left-11",
+              "right-11",
+              "left-12",
+              "right-12",
+              "left-13"
+            ],
+            "point": {
+              "x": 236.80688407251273,
+              "y": 559.082369756749
+            }
+          }
+        },
+        {
+          "level": 19,
+          "states": 116,
+          "availableTargetObservations": 198,
+          "minAlongCssPx": 21.33333333333327,
+          "minAcrossCssPx": 39.46666666666664,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-12",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5",
+              "bridge-1",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "left-11",
+              "right-11"
+            ],
+            "point": {
+              "x": 88.69145859769672,
+              "y": 507.9904387592648
+            }
+          }
+        },
+        {
+          "level": 20,
+          "states": 131,
+          "availableTargetObservations": 226,
+          "minAlongCssPx": 21.333333333333304,
+          "minAcrossCssPx": 39.46666666666664,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-9",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8"
+            ],
+            "point": {
+              "x": 91.17673167166095,
+              "y": 391.67390871583046
+            }
+          }
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "name": "390",
+        "width": 390,
+        "height": 844
+      },
+      "canvasWidthCssPx": 390,
+      "rows": [
+        {
+          "level": 1,
+          "states": 6,
+          "availableTargetObservations": 7,
+          "minAlongCssPx": 27.707515360374497,
+          "minAcrossCssPx": 51.2589034166928,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [],
+            "point": {
+              "x": 221,
+              "y": 352
+            }
+          }
+        },
+        {
+          "level": 2,
+          "states": 8,
+          "availableTargetObservations": 10,
+          "minAlongCssPx": 26.70585008502771,
+          "minAcrossCssPx": 49.40582265730124,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [
+              "arm"
+            ],
+            "point": {
+              "x": 243.30864591859824,
+              "y": 240.6868769284539
+            }
+          }
+        },
+        {
+          "level": 3,
+          "states": 14,
+          "availableTargetObservations": 21,
+          "minAlongCssPx": 24.086720495483686,
+          "minAcrossCssPx": 44.56043291664482,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "foot",
+            "removed": [
+              "key",
+              "side",
+              "spine",
+              "north",
+              "south"
+            ],
+            "point": {
+              "x": 39.683408856420584,
+              "y": 456.2132402554453
+            }
+          }
+        },
+        {
+          "level": 4,
+          "states": 23,
+          "availableTargetObservations": 41,
+          "minAlongCssPx": 22.675368074153862,
+          "minAcrossCssPx": 41.94943093718465,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "hinge",
+            "removed": [],
+            "point": {
+              "x": 173.78588426350322,
+              "y": 357.74404406804837
+            }
+          }
+        },
+        {
+          "level": 5,
+          "states": 25,
+          "availableTargetObservations": 46,
+          "minAlongCssPx": 23.639399246129674,
+          "minAcrossCssPx": 43.7328886053399,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "foot",
+            "removed": [
+              "key",
+              "bridge",
+              "side",
+              "spine",
+              "upper",
+              "middle",
+              "lower"
+            ],
+            "point": {
+              "x": 39.51303798786592,
+              "y": 482.50733548095803
+            }
+          }
+        },
+        {
+          "level": 6,
+          "states": 32,
+          "availableTargetObservations": 59,
+          "minAlongCssPx": 22.033898305084712,
+          "minAcrossCssPx": 40.76271186440674,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "east",
+            "removed": [
+              "key",
+              "upper",
+              "diagonal",
+              "low",
+              "side"
+            ],
+            "point": {
+              "x": 197.14758017492522,
+              "y": 333.4031088046538
+            }
+          }
+        },
+        {
+          "level": 7,
+          "states": 16,
+          "availableTargetObservations": 21,
+          "minAlongCssPx": 22.603573733075972,
+          "minAcrossCssPx": 41.8166114061905,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [],
+            "point": {
+              "x": 125.3349198947755,
+              "y": 231.42019329854818
+            }
+          }
+        },
+        {
+          "level": 8,
+          "states": 28,
+          "availableTargetObservations": 46,
+          "minAlongCssPx": 20.9721979664559,
+          "minAcrossCssPx": 38.79856623794344,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "east",
+            "removed": [
+              "key",
+              "cap",
+              "falling",
+              "middle",
+              "rising",
+              "low",
+              "side"
+            ],
+            "point": {
+              "x": 199.27969799317,
+              "y": 354.3073485832087
+            }
+          }
+        },
+        {
+          "level": 9,
+          "states": 38,
+          "availableTargetObservations": 66,
+          "minAlongCssPx": 21.401469415159056,
+          "minAcrossCssPx": 39.59271841804424,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "low",
+            "removed": [
+              "key",
+              "cap",
+              "upperCross",
+              "middle",
+              "lowerCross"
+            ],
+            "point": {
+              "x": 40.943683873453836,
+              "y": 413.8379685847935
+            }
+          }
+        },
+        {
+          "level": 10,
+          "states": 53,
+          "availableTargetObservations": 107,
+          "minAlongCssPx": 21.590381263360634,
+          "minAcrossCssPx": 39.94220533721712,
+          "minVisibleFraction": 0.9431084287233503,
+          "worstAlong": {
+            "id": "center",
+            "removed": [
+              "key",
+              "neck",
+              "cap",
+              "upperCross",
+              "middle",
+              "lowerCross",
+              "low",
+              "left"
+            ],
+            "point": {
+              "x": 163.62504980442017,
+              "y": 554.9758494064702
+            }
+          }
+        },
+        {
+          "level": 11,
+          "states": 34,
+          "availableTargetObservations": 50,
+          "minAlongCssPx": 21.240983234946974,
+          "minAcrossCssPx": 39.295818984651945,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-6",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "bridge-1",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5",
+              "bridge-2"
+            ],
+            "point": {
+              "x": 90.13484260565936,
+              "y": 528.3827552339037
+            }
+          }
+        },
+        {
+          "level": 12,
+          "states": 43,
+          "availableTargetObservations": 66,
+          "minAlongCssPx": 21.018260846633694,
+          "minAcrossCssPx": 38.88378256627237,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-5",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "bridge-1",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4"
+            ],
+            "point": {
+              "x": 106.55747455927472,
+              "y": 408.99732954992515
+            }
+          }
+        },
+        {
+          "level": 13,
+          "states": 50,
+          "availableTargetObservations": 78,
+          "minAlongCssPx": 21.235531439908005,
+          "minAcrossCssPx": 39.2857331638299,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-6",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5"
+            ],
+            "point": {
+              "x": 96.69145859769674,
+              "y": 437.91901018783625
+            }
+          }
+        },
+        {
+          "level": 14,
+          "states": 57,
+          "availableTargetObservations": 90,
+          "minAlongCssPx": 21.02314081487193,
+          "minAcrossCssPx": 38.89281050751312,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-1",
+            "removed": [
+              "left-1"
+            ],
+            "point": {
+              "x": 236.80688407251273,
+              "y": 156.6208312952107
+            }
+          }
+        },
+        {
+          "level": 15,
+          "states": 68,
+          "availableTargetObservations": 110,
+          "minAlongCssPx": 21.234071906415576,
+          "minAcrossCssPx": 39.28303302686891,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-4",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1"
+            ],
+            "point": {
+              "x": 123.24918322688539,
+              "y": 291.9952337948316
+            }
+          }
+        },
+        {
+          "level": 16,
+          "states": 81,
+          "availableTargetObservations": 134,
+          "minAlongCssPx": 20.991153816325504,
+          "minAcrossCssPx": 38.83363456020219,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-5",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1",
+              "left-4",
+              "right-4"
+            ],
+            "point": {
+              "x": 106.55747455927472,
+              "y": 318.39992695252266
+            }
+          }
+        },
+        {
+          "level": 17,
+          "states": 90,
+          "availableTargetObservations": 150,
+          "minAlongCssPx": 21.25482433051269,
+          "minAcrossCssPx": 39.32142501144852,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-12",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "bridge-2",
+              "left-11",
+              "right-11",
+              "left-12"
+            ],
+            "point": {
+              "x": 273.56383875357216,
+              "y": 564.5991694056664
+            }
+          }
+        },
+        {
+          "level": 18,
+          "states": 99,
+          "availableTargetObservations": 166,
+          "minAlongCssPx": 21.017028930990175,
+          "minAcrossCssPx": 38.88150352233203,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-13",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "bridge-2",
+              "left-11",
+              "right-11",
+              "left-12",
+              "right-12",
+              "left-13"
+            ],
+            "point": {
+              "x": 236.80688407251273,
+              "y": 559.082369756749
+            }
+          }
+        },
+        {
+          "level": 19,
+          "states": 116,
+          "availableTargetObservations": 198,
+          "minAlongCssPx": 21.235531439908005,
+          "minAcrossCssPx": 39.2857331638299,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-12",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5",
+              "bridge-1",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "left-11",
+              "right-11"
+            ],
+            "point": {
+              "x": 88.69145859769672,
+              "y": 507.9904387592648
+            }
+          }
+        },
+        {
+          "level": 20,
+          "states": 131,
+          "availableTargetObservations": 226,
+          "minAlongCssPx": 21.03638253915158,
+          "minAcrossCssPx": 38.91730769743046,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-9",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8"
+            ],
+            "point": {
+              "x": 91.17673167166095,
+              "y": 391.67390871583046
+            }
+          }
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900
+      },
+      "canvasWidthCssPx": 460,
+      "rows": [
+        {
+          "level": 1,
+          "states": 6,
+          "availableTargetObservations": 7,
+          "minAlongCssPx": 32.68065914300582,
+          "minAcrossCssPx": 60.45921941456074,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [],
+            "point": {
+              "x": 221,
+              "y": 352
+            }
+          }
+        },
+        {
+          "level": 2,
+          "states": 8,
+          "availableTargetObservations": 10,
+          "minAlongCssPx": 31.49920779259679,
+          "minAcrossCssPx": 58.27353441630404,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [
+              "arm"
+            ],
+            "point": {
+              "x": 243.30864591859824,
+              "y": 240.6868769284539
+            }
+          }
+        },
+        {
+          "level": 3,
+          "states": 14,
+          "availableTargetObservations": 21,
+          "minAlongCssPx": 28.40997802031409,
+          "minAcrossCssPx": 52.55845933758106,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "foot",
+            "removed": [
+              "key",
+              "side",
+              "spine",
+              "north",
+              "south"
+            ],
+            "point": {
+              "x": 39.683408856420584,
+              "y": 456.2132402554453
+            }
+          }
+        },
+        {
+          "level": 4,
+          "states": 23,
+          "availableTargetObservations": 41,
+          "minAlongCssPx": 26.74530593361737,
+          "minAcrossCssPx": 49.47881597719214,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "hinge",
+            "removed": [],
+            "point": {
+              "x": 173.78588426350322,
+              "y": 357.74404406804837
+            }
+          }
+        },
+        {
+          "level": 5,
+          "states": 25,
+          "availableTargetObservations": 46,
+          "minAlongCssPx": 27.882368341588844,
+          "minAcrossCssPx": 51.58238143193937,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "foot",
+            "removed": [
+              "key",
+              "bridge",
+              "side",
+              "spine",
+              "upper",
+              "middle",
+              "lower"
+            ],
+            "point": {
+              "x": 39.51303798786592,
+              "y": 482.50733548095803
+            }
+          }
+        },
+        {
+          "level": 6,
+          "states": 32,
+          "availableTargetObservations": 59,
+          "minAlongCssPx": 25.98870056497171,
+          "minAcrossCssPx": 48.07909604519769,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "east",
+            "removed": [
+              "key",
+              "upper",
+              "diagonal",
+              "low",
+              "side"
+            ],
+            "point": {
+              "x": 197.14758017492522,
+              "y": 333.4031088046538
+            }
+          }
+        },
+        {
+          "level": 7,
+          "states": 16,
+          "availableTargetObservations": 21,
+          "minAlongCssPx": 26.419701305221736,
+          "minAcrossCssPx": 48.876447414660156,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "key",
+            "removed": [],
+            "point": {
+              "x": 125.3349198947755,
+              "y": 231.42019329854818
+            }
+          }
+        },
+        {
+          "level": 8,
+          "states": 28,
+          "availableTargetObservations": 46,
+          "minAlongCssPx": 23.122942470977407,
+          "minAcrossCssPx": 42.777443571308226,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "east",
+            "removed": [
+              "key",
+              "cap",
+              "falling",
+              "middle",
+              "rising",
+              "low",
+              "side"
+            ],
+            "point": {
+              "x": 199.27969799317,
+              "y": 354.3073485832087
+            }
+          }
+        },
+        {
+          "level": 9,
+          "states": 38,
+          "availableTargetObservations": 66,
+          "minAlongCssPx": 22.023313229604216,
+          "minAcrossCssPx": 40.743129474767784,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "low",
+            "removed": [
+              "key",
+              "cap",
+              "upperCross",
+              "middle",
+              "lowerCross"
+            ],
+            "point": {
+              "x": 40.943683873453836,
+              "y": 413.8379685847935
+            }
+          }
+        },
+        {
+          "level": 10,
+          "states": 53,
+          "availableTargetObservations": 107,
+          "minAlongCssPx": 23.46875282880839,
+          "minAcrossCssPx": 43.417192733295465,
+          "minVisibleFraction": 0.9431084287233503,
+          "worstAlong": {
+            "id": "center",
+            "removed": [
+              "key",
+              "neck",
+              "cap",
+              "upperCross",
+              "middle",
+              "lowerCross",
+              "low",
+              "left"
+            ],
+            "point": {
+              "x": 163.62504980442017,
+              "y": 554.9758494064702
+            }
+          }
+        },
+        {
+          "level": 11,
+          "states": 34,
+          "availableTargetObservations": 50,
+          "minAlongCssPx": 21.85816394254966,
+          "minAcrossCssPx": 40.43760329371691,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-6",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "bridge-1",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5",
+              "bridge-2"
+            ],
+            "point": {
+              "x": 90.13484260565936,
+              "y": 528.3827552339037
+            }
+          }
+        },
+        {
+          "level": 12,
+          "states": 43,
+          "availableTargetObservations": 66,
+          "minAlongCssPx": 21.628970104224027,
+          "minAcrossCssPx": 40.013594692814486,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-5",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "bridge-1",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4"
+            ],
+            "point": {
+              "x": 106.55747455927472,
+              "y": 408.99732954992515
+            }
+          }
+        },
+        {
+          "level": 13,
+          "states": 50,
+          "availableTargetObservations": 78,
+          "minAlongCssPx": 21.852553739461374,
+          "minAcrossCssPx": 40.42722441800363,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-6",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5"
+            ],
+            "point": {
+              "x": 96.69145859769674,
+              "y": 437.91901018783625
+            }
+          }
+        },
+        {
+          "level": 14,
+          "states": 57,
+          "availableTargetObservations": 90,
+          "minAlongCssPx": 21.63399186543941,
+          "minAcrossCssPx": 40.022884951062956,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-1",
+            "removed": [
+              "left-1"
+            ],
+            "point": {
+              "x": 236.80688407251273,
+              "y": 156.6208312952107
+            }
+          }
+        },
+        {
+          "level": 15,
+          "states": 68,
+          "availableTargetObservations": 110,
+          "minAlongCssPx": 21.851051797578346,
+          "minAcrossCssPx": 40.42444582552003,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-4",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1"
+            ],
+            "point": {
+              "x": 123.24918322688539,
+              "y": 291.9952337948316
+            }
+          }
+        },
+        {
+          "level": 16,
+          "states": 81,
+          "availableTargetObservations": 134,
+          "minAlongCssPx": 21.601075448599175,
+          "minAcrossCssPx": 39.96198957990848,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-5",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "bridge-1",
+              "left-4",
+              "right-4"
+            ],
+            "point": {
+              "x": 106.55747455927472,
+              "y": 318.39992695252266
+            }
+          }
+        },
+        {
+          "level": 17,
+          "states": 90,
+          "availableTargetObservations": 150,
+          "minAlongCssPx": 21.87240720674668,
+          "minAcrossCssPx": 40.4639533324814,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-12",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "bridge-2",
+              "left-11",
+              "right-11",
+              "left-12"
+            ],
+            "point": {
+              "x": 273.56383875357216,
+              "y": 564.5991694056664
+            }
+          }
+        },
+        {
+          "level": 18,
+          "states": 99,
+          "availableTargetObservations": 166,
+          "minAlongCssPx": 21.627702393883048,
+          "minAcrossCssPx": 40.01124942868386,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "right-13",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "bridge-2",
+              "left-11",
+              "right-11",
+              "left-12",
+              "right-12",
+              "left-13"
+            ],
+            "point": {
+              "x": 236.80688407251273,
+              "y": 559.082369756749
+            }
+          }
+        },
+        {
+          "level": 19,
+          "states": 116,
+          "availableTargetObservations": 198,
+          "minAlongCssPx": 21.852553739461374,
+          "minAcrossCssPx": 40.42722441800363,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-12",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "left-5",
+              "right-5",
+              "bridge-1",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8",
+              "left-9",
+              "right-9",
+              "left-10",
+              "right-10",
+              "left-11",
+              "right-11"
+            ],
+            "point": {
+              "x": 88.69145859769672,
+              "y": 507.9904387592648
+            }
+          }
+        },
+        {
+          "level": 20,
+          "states": 131,
+          "availableTargetObservations": 226,
+          "minAlongCssPx": 21.647618342942128,
+          "minAcrossCssPx": 40.04809393444297,
+          "minVisibleFraction": 1,
+          "worstAlong": {
+            "id": "left-9",
+            "removed": [
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3",
+              "left-4",
+              "right-4",
+              "bridge-1",
+              "left-5",
+              "right-5",
+              "left-6",
+              "right-6",
+              "left-7",
+              "right-7",
+              "left-8",
+              "right-8"
+            ],
+            "point": {
+              "x": 91.17673167166095,
+              "y": 391.67390871583046
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

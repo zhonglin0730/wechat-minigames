@@ -6,8 +6,8 @@ import { hitRibbon } from '../src/render/hit';
 for(const angle of [-150,-90,-45,-20,0,25,60,135,180]){
   it(`${angle} 度：坐标往返、纸面命中与边缘接触`,()=>{
     const r:Ribbon={id:'a',x:180,y:300,length:80,width:24,axis:'h',from:'start',color:0,z:0,angle};
-    const p=paperPoint(r,40,12),local=localPoint(r,p.x,p.y);
-    expect(local.x).toBeCloseTo(40);expect(local.y).toBeCloseTo(12);
+    const p=paperPoint(r,3,12),local=localPoint(r,p.x,p.y);
+    expect(local.x).toBeCloseTo(3);expect(local.y).toBeCloseTo(12);
     expect(hitRibbon([r],new Set(),p.x,p.y)?.id).toBe('a');
     const outside=paperPoint(r,40,34);
     expect(hitRibbon([r],new Set(),outside.x,outside.y)).toBeUndefined();
@@ -40,7 +40,7 @@ it('斜条交叉真实纸面命中最上层，旋转越界与同层压叠不能�
   const low:Ribbon={id:'low',x:100,y:200,length:160,width:30,axis:'h',from:'start',color:0,z:0,angle:25};
   const center=paperPoint(low,80,15);
   const top={...low,id:'top',x:center.x+15,y:center.y-60,angle:90,z:2,length:120};
-  expect(hitRibbon([top,low],new Set(),center.x,center.y)?.id).toBe('top');
+  expect(hitRibbon([top,low],new Set(),center.x,center.y)).toBeUndefined(); // 上层纸面不是卷端，不能穿透
   expect(validateLevel({id:99,ribbons:[low,{...top,z:0}]})).toContain('重叠层级不明确: low/top');
   expect(validateLevel({id:99,ribbons:[{...low,x:13,angle:90}]})).toContain('无效尺寸: low');
 });

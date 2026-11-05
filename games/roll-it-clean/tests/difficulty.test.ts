@@ -4,7 +4,8 @@ import { measureDifficulty } from '../src/core/difficulty';
 import { auditOrders,available,blockers,solve,validateLevel } from '../src/core/game';
 import { fitBoard,productLayout } from '../src/render/layout';
 import { localPoint,paperPoint } from '../src/core/geometry';
-import { hitRibbon } from '../src/render/hit';
+// 历史纸面可读性指标只看真实纸面，不代表P1-09卷端验收。
+function paperOwner(level:typeof levels[number],removed:Set<string>,x:number,y:number){return level.ribbons.filter(r=>!removed.has(r.id)).sort((a,b)=>b.z-a.z).find(r=>{const p=localPoint(r,x,y);return p.x>=-1e-7&&p.x<=r.length+1e-7&&p.y>=-1e-7&&p.y<=r.width+1e-7;});}
 const metrics=levels.map(measureDifficulty);
 it('固定20关编号，估时与全部几何指标有审查快照',()=>{
  expect(levels.map(l=>l.id)).toEqual(Array.from({length:20},(_,i)=>i+1));
@@ -27,7 +28,7 @@ for(const level of levels.slice(10))describe(`新增第 ${level.id} 关`,()=>{
   expect(m.expectedSeconds).toBeGreaterThanOrEqual(level.id<16?120:180);
   expect(m.expectedSeconds).toBeLessThanOrEqual(level.id<16?240:300);
  });
- it('390×844实际纸面宽度至少30px，可选目标可容纳至少30px方形且中心间距至少44px',()=>{
+ it('历史纸面可读性：390×844纸宽/可见方形30px、中心间距44px（不作卷端合格结论）',()=>{
   const p=productLayout(390,844,8,8),l=fitBoard(level.ribbons,p.board.w,p.board.h),scale=l.boardScale*p.unit;
   expect(Math.min(...level.ribbons.map(r=>r.width*scale))).toBeGreaterThanOrEqual(30);
   // 每个可卷条上均有完整30px方形可见触区；遍历每个合法状态，防止只验开局。
@@ -37,7 +38,7 @@ for(const level of levels.slice(10))describe(`新增第 ${level.id} 关`,()=>{
    expect(choices.map(r=>r.id)).toEqual(available(level,removed).map(r=>r.id));
    for(const r of choices){let target:{x:number;y:number}|undefined;
     for(const u of [.5,.3,.7,.15,.85]){const point=paperPoint(r,r.length*u,r.width/2);let good=true;
-     for(const dx of [-15,0,15])for(const dy of [-15,0,15]){const {x,y}=paperPoint(r,r.length*u+dx/scale,r.width/2+dy/scale),local=localPoint(r,x,y);if(local.x<0||local.x>r.length||local.y<0||local.y>r.width||hitRibbon(level.ribbons,removed,x,y)?.id!==r.id)good=false;}
+     for(const dx of [-15,0,15])for(const dy of [-15,0,15]){const {x,y}=paperPoint(r,r.length*u+dx/scale,r.width/2+dy/scale),local=localPoint(r,x,y);if(local.x<0||local.x>r.length||local.y<0||local.y>r.width||paperOwner(level,removed,x,y)?.id!==r.id)good=false;}
      if(good){target=point;break;}
     }
     expect(target,`第${level.id}关 ${r.id} 缺完整可见触区`).toBeDefined();centers.push(target!);

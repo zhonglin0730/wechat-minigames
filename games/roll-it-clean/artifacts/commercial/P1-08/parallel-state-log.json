@@ -37,12 +37,12 @@
         "ragdoll",
         "siamese",
         "black",
-        "celebration",
         "title",
-        "banner",
+        "celebration",
         "score",
         "button",
         "combo",
+        "banner",
         "pill"
       ],
       "failed": []
@@ -61,19 +61,19 @@
           "combo": 1,
           "x": 180,
           "y": 290.00000000000006,
-          "time": 316.5999999999999
+          "time": 266.70000000000005
         },
         {
           "combo": 2,
           "x": 315,
           "y": 580,
-          "time": 316.5999999999999
+          "time": 266.70000000000005
         }
       ],
       "bursts": [],
       "label": {
         "combo": 2,
-        "time": 316.5999999999999
+        "time": 266.70000000000005
       }
     },
     "level": 10,
@@ -573,12 +573,12 @@
         "ragdoll",
         "siamese",
         "black",
-        "celebration",
         "title",
-        "banner",
+        "celebration",
         "score",
         "button",
         "combo",
+        "banner",
         "pill"
       ],
       "failed": []
@@ -597,25 +597,25 @@
           "combo": 4,
           "x": 165,
           "y": 170,
-          "time": 1066.6000000000001
+          "time": 1016.5999999999999
         },
         {
           "combo": 5,
           "x": 190,
           "y": 235,
-          "time": 1233.3
+          "time": 1199.9
         }
       ],
       "bursts": [
         {
           "x": 190,
           "y": 235,
-          "time": 1233.3
+          "time": 1199.9
         }
       ],
       "label": {
         "combo": 5,
-        "time": 1233.3
+        "time": 1199.9
       }
     },
     "level": 10,

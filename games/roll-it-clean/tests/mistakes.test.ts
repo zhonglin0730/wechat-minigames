@@ -1,3 +1,4 @@
+import { visibleEndPoint } from '../src/render/hit';
 import { it,expect,vi,describe } from 'vitest';
 import { createMistakes } from '../src/core/mistakes';
 import { parseProgress,type Progress } from '../src/core/progress';
@@ -19,8 +20,7 @@ function setup(progress=initial()){
  const tick=(dt=16)=>{now+=dt;app.draw(now);};
  function start(n=11){app.activate('levels');app.activate(`level-${n}`);if(app.state().screen==='rule')app.activate('understood');}
  function tap(id:string){const s=app.state(),r=s.ribbons.find(r=>r.id===id)!;
-  for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),p.x,p.y)?.id===id){const q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);return;}}
-  throw Error(`无可见纸面 ${id}`);
+  const p=visibleEndPoint(s.ribbons,new Set(s.removed),id),q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);if(s.screen==='playing'&&s.available.includes(id)&&!app.state().removed.includes(id))throw Error(`未移除 ${id}`);
  }
  const next=()=>tap(app.state().available[0]);
  function blocked(){const s=app.state();for(const r of s.ribbons.filter(r=>!s.removed.includes(r.id)&&!s.available.includes(r.id))){try{tap(r.id);return r.id;}catch{}}throw Error('没有可见受阻纸面');}
@@ -33,7 +33,7 @@ describe('误卷计数与合并',()=>{
  it('同一纸带同一局面400ms内合并，不滑动延长窗口',()=>{const m=createMistakes(11);expect(m.blocked('a',0,true)).toBe(true);expect(m.blocked('a',399,true)).toBe(false);expect(m.blocked('a',400,true)).toBe(true);expect(m.state().remaining).toBe(1);});
  it('不同目标独立扣次数，成功后新局面立即重新计算',()=>{const m=createMistakes(11);m.blocked('a',0,true);m.blocked('b',10,true);m.changed();m.blocked('a',20,true);expect(m.state().remaining).toBe(0);});
  it('扩展命中不能扣，失败后不为负，续玩恢复2次且继续计误卷',()=>{const m=createMistakes(11);expect(m.blocked('a',0,false)).toBe(false);for(let i=0;i<8;i++)m.blocked('a',i*700,true);expect(m.state().remaining).toBe(0);m.continue();m.blocked('a',9000,true);expect(m.state()).toMatchObject({continueUsed:true,failed:false,remaining:1,errors:4});});
- it('实际纸面/扩展命中有明确标记，优先实际高层',()=>{const r=levels[0].ribbons[0],p=paperPoint(r,80,-5);expect(pickRibbon([r],new Set(),p.x,p.y)).toMatchObject({confirmed:false,ribbon:r});const q=paperPoint(r,80,15);expect(pickRibbon([r],new Set(),q.x,q.y)?.confirmed).toBe(true);expect(pickRibbon([r],new Set([r.id]),q.x,q.y)).toBeUndefined();});
+ it('仅可见卷端及明确扩展有确认标记，纸面中段不再命中',()=>{const r=levels[0].ribbons[0],p=visibleEndPoint([r],new Set(),r.id);expect(pickRibbon([r],new Set(),p.x,p.y)).toMatchObject({confirmed:true,kind:'end',ribbon:r});const q=paperPoint(r,r.length/2,15);expect(pickRibbon([r],new Set(),q.x,q.y)).toBeUndefined();expect(pickRibbon([r],new Set([r.id]),p.x,p.y)).toBeUndefined();});
  it('产品层空白与按钮不扣，真实受阻扣且断连击，不扣既有分',()=>{const t=setup();t.start();t.next();t.tick(900);const before=t.app.state();t.app.pointerDown(1,12,before.viewport.board.y*before.viewport.unit+3);t.app.pointerUp(1,12,before.viewport.board.y*before.viewport.unit+3);t.app.activate('pause');t.app.activate('resume');expect(t.app.state().mistakes.remaining).toBe(3);t.blocked();expect(t.app.state()).toMatchObject({score:100,combo:0,mistakes:{remaining:2,errors:1},removed:before.removed});});
  it('同局面合并点击不重复播放受阻反馈，400ms边界重新反馈且可立即卷其他合法条',()=>{const t=setup();t.start(4);const id=t.blocked();t.tick(399);t.tap(id);expect(t.play.mock.calls.filter(([kind])=>kind==='blocked')).toHaveLength(1);expect(t.app.state().mistakes.errors).toBe(1);t.tick(1);t.tap(id);expect(t.play.mock.calls.filter(([kind])=>kind==='blocked')).toHaveLength(2);expect(t.app.state().mistakes.errors).toBe(2);t.next();expect(t.app.state()).toMatchObject({score:100,combo:1,mistakes:{remaining:1,errors:2}});});
 });
@@ -85,7 +85,7 @@ it('运行命中链：扩展区受阻和已移除条的收卷残影免扣，残�
  const game=createGame({} as CanvasContext,{now:()=>now,sound:{enabled:false,unlock(){},play(){}},update(){}},[{id:12,ribbons}]);game.start(0);
  const tap=(x:number,y:number)=>{const q=boardPoint(x,y,game.state().layout);game.input(q.x,q.y);};
  tap(240,145);expect(game.state().mistakes.remaining).toBe(3); // 扩展区受阻
- tap(190,140);expect(game.state().removed).toEqual(['top']);
- tap(190,160);expect(game.state()).toMatchObject({combo:1,mistakes:{remaining:3}}); // 残影下受阻操作完整取消，不断连击
- now=831;tap(190,160);expect(game.state().mistakes.remaining).toBe(2);
+ tap(195,247);expect(game.state().removed).toEqual(['top']);
+ tap(195,247);expect(game.state()).toMatchObject({combo:1,mistakes:{remaining:3}}); // 残影下受阻操作完整取消，不断连击
+ now=831;tap(103,165);expect(game.state().mistakes.remaining).toBe(2);
 });
