@@ -4,11 +4,12 @@ import { createScore } from '../core/score';
 import { createEffects } from './effects';
 import { frame, paperPolygon, pathPolygon } from '../core/geometry';
 import type { Level } from '../core/game';
-import { available, blockers, obstruction, bounds, tryRemove, type Ribbon } from '../core/game';
+import { available, blockers, obstruction, bounds, overlaps, tryRemove, type Ribbon } from '../core/game';
 import { pickRibbon } from './hit';
 import { localPoint } from '../core/geometry';
 import { BLOCKED_MERGE_MS, createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
+import { rollDuration } from './motion';
 import type { CanvasContext, GameHost } from './types';
 import type { ChallengeSnapshot } from '../core/snapshot';
 export function createGame(ctx:CanvasContext,host:GameHost,levels:Level[]=defaultLevels){
@@ -19,15 +20,17 @@ let scoring=createScore();const effects=createEffects();
 const colors=['#ee927f','#edc34f','#a9be78','#72bfc1','#bc98ce','#859fce'];
 let index=0,removed=new Set<string>(),rolls=new Map<string,number>(),shake={id:'',time:-9999},highlights=new Map<string,number>(),winAt=Infinity;
 let pathHint: {r:Ribbon;time:number}|undefined;
+let ordered:Ribbon[]=[],contacts=new Map<string,Ribbon[]>();
 let pixelScale=1;
 let width=360,height=620,layout=fitBoard(levels[0].ribbons,width,height);
 let tutorial=false;
 function setTutorial(value:boolean){tutorial=value;}
 // 只重建盘面和瞬态；跨幕时沿用同一计分/误卷实例。
-function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();highlights.clear();pathHint=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height);}
+function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();highlights.clear();pathHint=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));}
 function start(n:number,snapshot?:ChallengeSnapshot){mistakes=createMistakes(host.staged?.ruleLevel??levels[n].id,snapshot);hintUsed=snapshot?.hint.used??false;delta=0;newRecord=false;scoring=createScore(snapshot);setBoard(n,snapshot?.remaining);continueHint=snapshot?.continue.target;hintTarget=snapshot?.hint.target;if(snapshot?.whole){stageCleared=!snapshot.remaining.length;if(snapshot.whole.phase==='completed'){mistakes.complete();won=true;}}host.update();}
 function advanceStage(){if(!host.staged||!stageCleared||index+1>=levels.length||mistakes.state().failed)return false;setBoard(index+1);mistakes.changed();hintTarget=undefined;host.update();return true;}
-function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return false;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=obstruction(levels[index],r.id,removed).path.length?{r,time:now}:undefined;for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return true;}mistakes.changed();continueHint=undefined;hintTarget=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){stageCleared=true;if(host.staged){if(index===levels.length-1){mistakes.complete();winAt=now+1000;}host.staged.onStageComplete(index);}else{mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=now+1000;}host.update();}return true;}
+function rollsFinishAt(){return Math.max(...ordered.filter(r=>rolls.has(r.id)).map(r=>rolls.get(r.id)!+rollDuration(r.length)));}
+function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return false;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=obstruction(levels[index],r.id,removed).path.length?{r,time:now}:undefined;for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return true;}mistakes.changed();continueHint=undefined;hintTarget=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){stageCleared=true;if(host.staged){if(index===levels.length-1){mistakes.complete();winAt=rollsFinishAt();}host.staged.onStageComplete(index);}else{mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=rollsFinishAt();}host.update();}return true;}
 // 使用基础路径而非较新的 roundRect，保持小游戏 Canvas 兼容。
 function roundedRect(x:number,y:number,w:number,h:number,r:number){
  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -36,10 +39,10 @@ function roundedRect(x:number,y:number,w:number,h:number,r:number){
  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
 }
 const ease=(t:number)=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function ribbon(r:Ribbon,now:number){const rolling=rolls.has(r.id),elapsed=(now-(rolls.get(r.id)??0))/830;if(rolling&&elapsed>=1){rolls.delete(r.id);return;}let move=0,radius=10,length=r.length;const t=Math.max(0,Math.min(1,elapsed));if(rolling){const p=ease(Math.min(t/.76,1));move=p*r.length;length=Math.max(0,r.length-move);radius=10+Math.sqrt(p*r.length*.18);}
+function ribbon(r:Ribbon,now:number){const rolling=rolls.has(r.id),elapsed=(now-(rolls.get(r.id)??0))/rollDuration(r.length);if(rolling&&elapsed>=1){rolls.delete(r.id);return;}let move=0,radius=10,length=r.length;const t=Math.max(0,Math.min(1,elapsed));if(rolling){const p=1-Math.pow(1-Math.min(t/.76,1),3);move=p*r.length;length=Math.max(0,r.length-move);radius=10+Math.sqrt(p*r.length*.18);}
  const f=frame(r);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(r.from==='end'){ctx.translate(r.length,r.width);ctx.rotate(Math.PI);}const dt=now-shake.time;if(r.id===shake.id&&dt<350)ctx.translate(Math.sin(dt*.075)*3*(1-dt/350),0);
  if(rolling&&t>.76){const p=(t-.76)/.24;ctx.translate(ease(p)*480, -Math.sin(p*Math.PI)*8);ctx.globalAlpha=1-p*p;}
- ctx.shadowColor='#38271970';ctx.shadowBlur=3+Math.min(r.z,4)*.6;ctx.shadowOffsetY=2.5+Math.min(r.z,4)*.65;ctx.shadowOffsetX=1.5;ctx.fillStyle=colors[r.color];if(length>.1)ctx.fillRect(move,0,length,r.width);ctx.shadowColor='transparent';
+ ctx.shadowColor='transparent';ctx.fillStyle='#38271950';if(length>.1)ctx.fillRect(move+1.5,2.5+Math.min(r.z,4)*.65,length,r.width);ctx.fillStyle=colors[r.color];if(length>.1)ctx.fillRect(move,0,length,r.width);
  if(length>.1){
   ctx.fillStyle='#714a3c66';ctx.fillRect(move,r.width,length,4.5);
   const texture=host.art?.images.felt;
@@ -49,13 +52,22 @@ function ribbon(r:Ribbon,now:number){const rolling=rolls.has(r.id),elapsed=(now-
 
  }
  // 纸卷横截面随着收纸增厚；阴影、纸芯和两道弧线表达实体厚度。
- const cx=move+3;ctx.shadowColor='#382d234d';ctx.shadowBlur=4;ctx.shadowOffsetX=2;ctx.shadowOffsetY=3;const g=ctx.createLinearGradient(cx-radius,0,cx+radius,0);g.addColorStop(0,'#765640');g.addColorStop(.22,colors[r.color]);g.addColorStop(.6,colors[r.color]);g.addColorStop(.82,'#f6e8c4');g.addColorStop(1,colors[r.color]);ctx.fillStyle=g;ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.fillStyle=colors[r.color];ctx.beginPath();ctx.ellipse(cx,r.width+1,radius,5,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#624b3f99';ctx.lineWidth=1;ctx.stroke();ctx.strokeStyle='#fff1cd99';ctx.beginPath();ctx.ellipse(cx,r.width+1,radius*.58,3,0,0,Math.PI*1.7);ctx.stroke();ctx.fillStyle='#725438';ctx.beginPath();ctx.ellipse(cx,r.width+1,Math.max(1.2,radius*.2),.9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff5d580';ctx.fillRect(cx+radius*.25,1,1.4,r.width-3);ctx.restore();
+ const cx=move+3;ctx.shadowColor='#382d234d';ctx.shadowBlur=0;ctx.shadowOffsetX=2;ctx.shadowOffsetY=3;const g=ctx.createLinearGradient(cx-radius,0,cx+radius,0);g.addColorStop(0,'#765640');g.addColorStop(.22,colors[r.color]);g.addColorStop(.6,colors[r.color]);g.addColorStop(.82,'#f6e8c4');g.addColorStop(1,colors[r.color]);ctx.fillStyle=g;ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.fillStyle=colors[r.color];ctx.beginPath();ctx.ellipse(cx,r.width+1,radius,5,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#624b3f99';ctx.lineWidth=1;ctx.stroke();ctx.strokeStyle='#fff1cd99';ctx.beginPath();ctx.ellipse(cx,r.width+1,radius*.58,3,0,0,Math.PI*1.7);ctx.stroke();ctx.fillStyle='#725438';ctx.beginPath();ctx.ellipse(cx,r.width+1,Math.max(1.2,radius*.2),.9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff5d580';ctx.fillRect(cx+radius*.25,1,1.4,r.width-3);ctx.restore();
  const hi=r.id===continueHint||r.id===hintTarget?now-BLOCKED_MERGE_MS/2:highlights.get(r.id);if(hi!==undefined&&now-hi<BLOCKED_MERGE_MS){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=Math.sin((now-hi)/BLOCKED_MERGE_MS*Math.PI);ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
 function hand(now:number){if(!tutorial)return;const r=available(levels[index],removed)[0];if(!r)return;const b=bounds(r),pulse=(Math.sin(now/380)+1)/2;ctx.save();ctx.translate(b.x+b.w/2+5,b.y+b.h/2+15+pulse*5);ctx.rotate(-.3);ctx.fillStyle='#fff8e8';ctx.strokeStyle='#8d7960';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(-5,-12);ctx.quadraticCurveTo(0,-19,5,-12);ctx.lineTo(5,0);ctx.bezierCurveTo(18,-5,23,5,19,17);ctx.lineTo(14,27);ctx.lineTo(0,27);ctx.lineTo(-11,16);ctx.quadraticCurveTo(-15,8,-9,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
+function paperPath(r:Ribbon){paperPolygon(r).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();}
+function contactShadow(r:Ribbon){
+ const lower=contacts.get(r.id)!.filter(b=>!removed.has(b.id));if(!lower.length)return;
+ // 阴影只落在实际相交的下层纸面，不能把出口阻挡或邻近空白画成压叠。
+ ctx.save();ctx.beginPath();for(const b of lower)paperPath(b);ctx.clip();ctx.beginPath();paperPath(r);
+ ctx.strokeStyle='#49312418';ctx.lineWidth=12;ctx.stroke();ctx.strokeStyle='#49312430';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#39291f80';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+}
 function draw(now:number){
  ctx.save();ctx.translate(layout.boardX,layout.boardY);ctx.scale(layout.boardScale,layout.boardScale);
  if(pathHint&&now-pathHint.time<BLOCKED_MERGE_MS){const points=pathPolygon(pathHint.r);ctx.save();ctx.globalAlpha=.5*(1-(now-pathHint.time)/BLOCKED_MERGE_MS);ctx.strokeStyle='#65543c';ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}
- for(const r of [...levels[index].ribbons].sort((a,b)=>a.z-b.z))if(!removed.has(r.id)||rolls.has(r.id))ribbon(r,now);
+ // removed立即退出在场层；收卷残影单独放底层，下一条当帧露出且可操作。
+ for(const r of ordered)if(rolls.has(r.id))ribbon(r,now);
+ for(const r of ordered)if(!removed.has(r.id)){contactShadow(r);ribbon(r,now);}
  hand(now);ctx.restore();effects.advance(now);
  if(now>winAt){winAt=Infinity;won=true;host.update();}
 }
@@ -67,7 +79,7 @@ function targetAt(x:number,y:number){
  const hit=pickRibbon(levels[index].ribbons,removed,px,py,44/(layout.boardScale*pixelScale));
  if(hit?.confirmed){
   // 残影下受阻的下层无法确认归属，取消整次操作；已经合法的下一目标仍可立即卷走。
-  const afterimage=levels[index].ribbons.some(r=>{const time=rolls.get(r.id);if(time===undefined||now-time>=830)return false;const p=localPoint(r,px,py);return p.x>=0&&p.x<=r.length&&p.y>=0&&p.y<=r.width;});
+  const afterimage=levels[index].ribbons.some(r=>{const time=rolls.get(r.id);if(time===undefined||now-time>=rollDuration(r.length))return false;const p=localPoint(r,px,py);return p.x>=0&&p.x<=r.length&&p.y>=0&&p.y<=r.width;});
   if(afterimage&&blockers(levels[index],hit.ribbon.id,removed).length)return;
   return hit.ribbon;
  }

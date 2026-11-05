@@ -1,0 +1,37 @@
+{
+  "reference": "cc00594",
+  "before": {
+    "mainBytes": 55713,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 411745
+  },
+  "after": {
+    "mainBytes": 56787,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 412819
+  },
+  "gameJSBeforeBytes": 55423,
+  "gameJSBytes": 56497,
+  "gameJSDeltaBytes": 1074,
+  "mainDeltaBytes": 1074,
+  "remainingMainBudget": 205357,
+  "fixtureInWechat": false,
+  "webFixtureChunks": [
+    {
+      "file": "whole-fixtures-DCCpNO6l.js",
+      "bytes": 385
+    }
+  ]
+}

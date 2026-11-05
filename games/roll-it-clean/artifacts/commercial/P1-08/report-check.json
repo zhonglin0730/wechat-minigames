@@ -1,0 +1,33 @@
+{
+  "linkCount": 45,
+  "missingLinks": [],
+  "pageErrors": [],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "title": "P1-08 短卷动与延迟验收",
+      "overflow": false,
+      "images": true,
+      "videos": [
+        4,
+        4
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "title": "P1-08 短卷动与延迟验收",
+      "overflow": false,
+      "images": true,
+      "videos": [
+        4,
+        4
+      ]
+    }
+  ]
+}

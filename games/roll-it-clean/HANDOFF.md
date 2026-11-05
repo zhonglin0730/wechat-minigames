@@ -1,6 +1,18 @@
 # 交接
 
-## 商业 v1.1 P1-07：跨幕快照与本地恢复（当前，Web独立样例）
+## 商业 v1.1 P1-08：接触阴影与短卷动（当前，Web独立样例）
+
+- `render/motion.ts`按真实玩法长度固定映射：≤60为180ms、≥300为360ms，中间线性；不按关卡极值/视口/DPR重映射。rolls各自起止，不加输入锁。逻辑removed立即提交，先画已移除残影、再按z画在场条，不能让旧上层残影继续盖住已释放目标；A08保护寿命也跟随各条时长，命中几何仍留P1-09。
+- 接触阴影缓存排序/真实相交对，逐帧剔除已移除条；裁切在实际下层纸面，三层宽度/透明度压暗交界。不能拿blockers当相交集合，它包含不接触的出口阻挡。纸面用偏移矩形投影，卷轴保留清晰短投影，减少逐帧模糊栅格化；Web请求alpha=false/desynchronized=true低延迟画布提示，实际属性随样本导出，不能承诺微信同样生效。
+- Web仅缓存一张静态毛毡底板，背景素材身份变化/resize时重建，不缓存纸带/分数；绘制路径和round裁切必须传入缓存画布自身的context，不能误用主画布闭包。平台只注入可选createSurface，微信缺省走原路径；有素材后到/resize/独立context回归。新增缓冲的RGBA容量随浏览器样本导出，不把包体没变等同于内存无增量。
+- 末条较短时，要等当前并行长条也结束才显示结算，最多360ms，不固定等1000ms，也不只按末条时长截断长条。暂停冻结仍是活动时间；旧测试500ms仍playing的断言改为180ms前/360ms后边界，保留暂停回归。过渡顶栏/横幅统一显示目标幕，真实stageIndex和事件仍在旧幕，240ms换盘时才推进，不为了修标签改快照身份。
+- 延迟探针只在专项页面，pointerup原始event.timeStamp保留派发排队；不能改用监听器开始时间掩盖瓶颈。分数区首像素变化与原触点6×6设备像素纸面变化分开测，后者还要removed已提交；不是卷轴完全离屏时间。无样本剔除/首样本丢弃，Chrome像素就绪不等于物理屏幕扫描或微信真机。首轮未达标原始样本保留，P95脚本自动拦截超标。
+- 180–360ms动画下，多轮远程state/坐标查询会把两次点按拖出并行窗口；录屏用真实CDP两指touchStart/touchEnd验证并行，仍走同一确认链，不调用移除接口。素材loading验证必须goto等待domcontentloaded而非load，否则被延迟图片早已加载完；loading/全失败均实触验证。改前1/3/6/10先留存，不能在新版本重跑--before冒充旧图。
+- 密集关回归曾在Canvas已visible且局面正常时卡住locator.boundingBox；纸带坐标改为同一次evaluate读取真实getBoundingClientRect和状态，再真实touchscreen.tap，保留全部移除/分数断言与原30秒超时，不硬编码坐标或靠延长超时通过。失败局面/日志另存diagnostics，不混入最终通过结果。
+- 说明见docs/commercial-v1/rolling-feedback.md；复跑`node scripts/validate-p1-08.mjs`，证据复核`node scripts/report-p1-08.mjs`。微信真机视频/P95、实际微信多幕入口、低端设备、Cocos和代码上传均未做，标待真机；不接广告、不新增资源或SDK，不执行Git写操作。
+- 最终367项单测（350+17；14项motion、1项幕编号、2项底板生命周期；旧测试未删）、187项关卡子集及指定7项/Web构建/专项共9项退出0。构建产物248次可信触摸，像素读取确认后计时，反馈P95=76.1ms、原触点移除帧P95=47.8ms；并行/两幕录像422912/395750字节。game.js56497字节，相对55423增加1074；主包56787，clay356032不变；Web底板789×1370 RGBA4323720字节。证据在artifacts/commercial/P1-08，20关/fixture和18项规则、输入、存档保护文件指纹不变。
+
+## 商业 v1.1 P1-07：跨幕快照与本地恢复（保存合同沿用）
 
 - 单幕快照仍为version=1；整关version=2记录stageIndex/当前remaining及whole.recordKey/stageId/phase/有序事件凭证。裸ribbon ID可跨幕复用，不能丢掉幕身份。复用来源Level.id=1/3仍按整挑战ruleLevel=4校验3次机会；累计分数/最高连击上界要按已完成幕条数加当前移除数算，不能拿当前幕条数误判坏档。
 - 整关wholeProgress、快照和continueData现在同一Progress一次写入，禁止恢复P1-06分键双写；保留`:session:p1-06`键以继承挑战/请求序号，旧slot根成绩仅首次只读导入。恢复只装载已提交事件，不调用completeStage/success或重新发奖励；终幕completed凭证须与同条最佳/首通记录一致。P1-06从未保存的旧盘面无法追溯恢复，不能凭旧合同编造remaining。

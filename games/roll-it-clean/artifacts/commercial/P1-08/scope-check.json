@@ -1,0 +1,114 @@
+{
+  "reference": "cc00594",
+  "allUnchanged": true,
+  "files": [
+    {
+      "file": "src/core/progress.ts",
+      "before": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f",
+      "after": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/snapshot.ts",
+      "before": "273d075b7030d8c49753b9ba1e2ac144f8874acecb08a7818f422d1aaa982efa",
+      "after": "273d075b7030d8c49753b9ba1e2ac144f8874acecb08a7818f422d1aaa982efa",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/whole-run.ts",
+      "before": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511",
+      "after": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/content.ts",
+      "before": "0e82baf960f71b4f91dce311dda1ae0da63e1e185505e52445d99cfe5a954ed3",
+      "after": "0e82baf960f71b4f91dce311dda1ae0da63e1e185505e52445d99cfe5a954ed3",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/content-catalog.ts",
+      "before": "3b45e8e21e17fa5f09dfe330771bc025a8631c786c9264e70d87aa0ac370f0f9",
+      "after": "3b45e8e21e17fa5f09dfe330771bc025a8631c786c9264e70d87aa0ac370f0f9",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/game.ts",
+      "before": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "after": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/geometry.ts",
+      "before": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "after": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/levels.ts",
+      "before": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "after": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/difficulty-levels.ts",
+      "before": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "after": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/baseline-levels.ts",
+      "before": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "after": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/gestures.ts",
+      "before": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "after": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "unchanged": true
+    },
+    {
+      "file": "src/render/hit.ts",
+      "before": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "after": "fbde32f40306896d7ea8077275e15eb58481e69cd78fc40820d087aec3e94170",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/score.ts",
+      "before": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "after": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/mistakes.ts",
+      "before": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "after": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "unchanged": true
+    },
+    {
+      "file": "src/core/continue-ledger.ts",
+      "before": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "after": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32",
+      "unchanged": true
+    },
+    {
+      "file": "src/platform/wechat/index.ts",
+      "before": "b170848d4861ed34835cad10a05ea114deca542381621b82716b20d82999390c",
+      "after": "b170848d4861ed34835cad10a05ea114deca542381621b82716b20d82999390c",
+      "unchanged": true
+    },
+    {
+      "file": "tests/__snapshots__/metrics.test.ts.snap",
+      "before": "1ee14f6a8fc590b2da95b5b22f3c83c139e7f8aaf56210f39130aeda5007a75d",
+      "after": "1ee14f6a8fc590b2da95b5b22f3c83c139e7f8aaf56210f39130aeda5007a75d",
+      "unchanged": true
+    },
+    {
+      "file": "tests/__snapshots__/difficulty.test.ts.snap",
+      "before": "adf798bf40e1a5db49eb7284812c59cf2a5a90ab98d69c5e99e2a93d0aa11735",
+      "after": "adf798bf40e1a5db49eb7284812c59cf2a5a90ab98d69c5e99e2a93d0aa11735",
+      "unchanged": true
+    }
+  ]
+}

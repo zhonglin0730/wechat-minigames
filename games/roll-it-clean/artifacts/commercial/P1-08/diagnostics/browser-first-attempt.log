@@ -1,0 +1,28 @@
+$ npm run test:browser
+ROLL_IT_CLEAN_SCREENSHOTS=0（原主线回归不重拍，专项独立截图录屏）
+
+> roll-it-clean@0.1.0 test:browser
+> node scripts/test-browser.mjs
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.boundingBox: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#game')
+    - locator resolved to visible <canvas id="game" width="780" height="1688" aria-label="卷个干净，第 19 关"></canvas>
+
+    at tap (/workspace/wechat-minigames/games/roll-it-clean/scripts/verify-browser.mjs:35:72)
+    at ribbon (/workspace/wechat-minigames/games/roll-it-clean/scripts/verify-browser.mjs:36:95)
+    at async file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-browser.mjs:84:6 {
+  log: [
+    "  - waiting for locator('#game')",
+    '    - locator resolved to visible <canvas id="game" width="780" height="1688" aria-label="卷个干净，第 19 关"></canvas>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+
+退出码：1

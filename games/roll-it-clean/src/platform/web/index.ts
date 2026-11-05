@@ -10,7 +10,7 @@ import { loadWebArt } from './art';
 import type { WholeLevel } from '../../core/content';
 import { emptyWholeProgress,parseWholeProgress } from '../../core/whole-run';
 function launch(whole?:WholeLevel,wholeIndex=0,definitions?:WholeLevel[]){
-const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d')!;
+const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d',{alpha:false,desynchronized:true})!;
 const overlay=document.getElementById('controls')!,status=document.getElementById('status')!;
 const root=document.getElementById('app')!;
 const levels=whole?whole.stages.map(s=>s.level):new URLSearchParams(location.search).get('levels')==='baseline'?baselineLevels:defaultLevels;
@@ -20,7 +20,7 @@ const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getI
 const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
 let wholeProgress=emptyWholeProgress();
 if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
-const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio()},levels,whole?{definition:whole,index:wholeIndex,count:2,progress:wholeProgress,definitions}:undefined);
+const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay:()=>localServerDay(Date.now()),sound:new PaperAudio(),createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:2,progress:wholeProgress,definitions}:undefined);
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  if(signature!==controls){signature=controls;overlay.replaceChildren(...s.controls.map(c=>{

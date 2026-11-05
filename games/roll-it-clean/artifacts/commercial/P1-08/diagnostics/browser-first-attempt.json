@@ -1,0 +1,1055 @@
+{
+  "stageIndex": 18,
+  "stageCleared": false,
+  "rolling": [],
+  "mistakes": {
+    "limit": 3,
+    "remaining": 3,
+    "errors": 0,
+    "continueUsed": false,
+    "failed": false,
+    "completed": false,
+    "canContinue": false,
+    "stars": null
+  },
+  "hint": {
+    "used": false
+  },
+  "layout": {
+    "boardX": 3.880217040827399,
+    "boardY": 118.34625833665989,
+    "boardScale": 1.0617765719954033
+  },
+  "art": {
+    "status": "ready",
+    "loaded": [
+      "felt",
+      "background",
+      "orange",
+      "ragdoll",
+      "siamese",
+      "black",
+      "celebration",
+      "title",
+      "banner",
+      "score",
+      "button",
+      "combo",
+      "pill"
+    ],
+    "failed": []
+  },
+  "combo": 3,
+  "score": 600,
+  "maxCombo": 3,
+  "total": 272800,
+  "bests": {
+    "1": 600,
+    "2": 1000,
+    "3": 2100,
+    "4": 2800,
+    "5": 3600,
+    "6": 4500,
+    "7": 5500,
+    "8": 6600,
+    "9": 7800,
+    "10": 9100,
+    "11": 13600,
+    "12": 17100,
+    "13": 21000,
+    "14": 25300,
+    "15": 30000,
+    "16": 35100,
+    "17": 40600,
+    "18": 46500
+  },
+  "delta": 0,
+  "newRecord": false,
+  "storageSaved": true,
+  "effects": {
+    "floats": [],
+    "bursts": [],
+    "label": {
+      "combo": 3,
+      "time": 133918.099999997
+    }
+  },
+  "level": 19,
+  "won": false,
+  "removed": [
+    "left-1",
+    "right-1",
+    "left-2"
+  ],
+  "feedback": {
+    "shaken": "",
+    "highlighted": []
+  },
+  "ribbons": [
+    {
+      "id": "left-1",
+      "x": 89.31068968597205,
+      "y": 20.55084742451941,
+      "length": 142,
+      "width": 30,
+      "angle": 68,
+      "axis": "h",
+      "z": 15,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "right-1",
+      "x": 298.5048259510316,
+      "y": 31.78904522699677,
+      "length": 142,
+      "width": 30,
+      "angle": 112,
+      "axis": "h",
+      "z": 15,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "left-2",
+      "x": 111.50425283242348,
+      "y": 44.88876331539813,
+      "length": 154,
+      "width": 30,
+      "angle": 83,
+      "axis": "h",
+      "z": 14,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "right-2",
+      "x": 278.27213171681615,
+      "y": 48.54484361755255,
+      "length": 154,
+      "width": 30,
+      "angle": 97,
+      "axis": "h",
+      "z": 14,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "left-3",
+      "x": 126.73531119928819,
+      "y": 86.06427791946376,
+      "length": 142,
+      "width": 30,
+      "angle": 98,
+      "axis": "h",
+      "z": 13,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "right-3",
+      "x": 262.9727308629589,
+      "y": 81.8890848906618,
+      "length": 142,
+      "width": 30,
+      "angle": 82,
+      "axis": "h",
+      "z": 13,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "left-4",
+      "x": 83.0630501254766,
+      "y": 108.41631572569014,
+      "length": 154,
+      "width": 30,
+      "angle": 68,
+      "axis": "h",
+      "z": 12,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "right-4",
+      "x": 304.752465511527,
+      "y": 119.6545135281675,
+      "length": 154,
+      "width": 30,
+      "angle": 112,
+      "axis": "h",
+      "z": 12,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "left-5",
+      "x": 108.23546889285436,
+      "y": 144.2726116538175,
+      "length": 142,
+      "width": 30,
+      "angle": 83,
+      "axis": "h",
+      "z": 11,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "right-5",
+      "x": 281.54091565638527,
+      "y": 147.92869195597189,
+      "length": 142,
+      "width": 30,
+      "angle": 97,
+      "axis": "h",
+      "z": 11,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "left-6",
+      "x": 131.57034980504858,
+      "y": 173.5512409355858,
+      "length": 154,
+      "width": 30,
+      "angle": 98,
+      "axis": "h",
+      "z": 10,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "right-6",
+      "x": 258.1376922571985,
+      "y": 169.37604790678384,
+      "length": 154,
+      "width": 30,
+      "angle": 82,
+      "axis": "h",
+      "z": 10,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "left-7",
+      "x": 89.31068968597205,
+      "y": 207.40799028166228,
+      "length": 142,
+      "width": 30,
+      "angle": 68,
+      "axis": "h",
+      "z": 9,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "right-7",
+      "x": 298.5048259510316,
+      "y": 218.64618808413965,
+      "length": 142,
+      "width": 30,
+      "angle": 112,
+      "axis": "h",
+      "z": 9,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "left-8",
+      "x": 103.50425283242348,
+      "y": 231.745906172541,
+      "length": 154,
+      "width": 30,
+      "angle": 83,
+      "axis": "h",
+      "z": 8,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "right-8",
+      "x": 286.27213171681615,
+      "y": 235.4019864746954,
+      "length": 154,
+      "width": 30,
+      "angle": 97,
+      "axis": "h",
+      "z": 8,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "left-9",
+      "x": 126.73531119928819,
+      "y": 272.92142077660657,
+      "length": 142,
+      "width": 30,
+      "angle": 98,
+      "axis": "h",
+      "z": 7,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "right-9",
+      "x": 262.9727308629589,
+      "y": 268.7462277478046,
+      "length": 142,
+      "width": 30,
+      "angle": 82,
+      "axis": "h",
+      "z": 7,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "left-10",
+      "x": 91.0630501254766,
+      "y": 295.273458582833,
+      "length": 154,
+      "width": 30,
+      "angle": 68,
+      "axis": "h",
+      "z": 6,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "right-10",
+      "x": 296.752465511527,
+      "y": 306.5116563853103,
+      "length": 154,
+      "width": 30,
+      "angle": 112,
+      "axis": "h",
+      "z": 6,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "left-11",
+      "x": 108.23546889285436,
+      "y": 331.12975451096037,
+      "length": 142,
+      "width": 30,
+      "angle": 83,
+      "axis": "h",
+      "z": 5,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "right-11",
+      "x": 281.54091565638527,
+      "y": 334.78583481311483,
+      "length": 142,
+      "width": 30,
+      "angle": 97,
+      "axis": "h",
+      "z": 5,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "left-12",
+      "x": 123.57034980504858,
+      "y": 360.4083837927286,
+      "length": 154,
+      "width": 30,
+      "angle": 98,
+      "axis": "h",
+      "z": 4,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "right-12",
+      "x": 266.1376922571985,
+      "y": 356.2331907639267,
+      "length": 154,
+      "width": 30,
+      "angle": 82,
+      "axis": "h",
+      "z": 4,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "left-13",
+      "x": 89.31068968597205,
+      "y": 394.26513313880514,
+      "length": 142,
+      "width": 30,
+      "angle": 68,
+      "axis": "h",
+      "z": 3,
+      "color": 1,
+      "from": "end"
+    },
+    {
+      "id": "right-13",
+      "x": 298.5048259510316,
+      "y": 405.50333094128246,
+      "length": 142,
+      "width": 30,
+      "angle": 112,
+      "axis": "h",
+      "z": 3,
+      "color": 2,
+      "from": "end"
+    },
+    {
+      "id": "left-14",
+      "x": 111.50425283242348,
+      "y": 418.6030490296838,
+      "length": 154,
+      "width": 30,
+      "angle": 83,
+      "axis": "h",
+      "z": 2,
+      "color": 3,
+      "from": "end"
+    },
+    {
+      "id": "right-14",
+      "x": 278.27213171681615,
+      "y": 422.25912933183827,
+      "length": 154,
+      "width": 30,
+      "angle": 97,
+      "axis": "h",
+      "z": 2,
+      "color": 4,
+      "from": "end"
+    },
+    {
+      "id": "left-15",
+      "x": 126.73531119928819,
+      "y": 459.77856363374946,
+      "length": 142,
+      "width": 30,
+      "angle": 98,
+      "axis": "h",
+      "z": 1,
+      "color": 5,
+      "from": "end"
+    },
+    {
+      "id": "right-15",
+      "x": 262.9727308629589,
+      "y": 455.6033706049475,
+      "length": 142,
+      "width": 30,
+      "angle": 82,
+      "axis": "h",
+      "z": 1,
+      "color": 0,
+      "from": "end"
+    },
+    {
+      "id": "bridge-1",
+      "x": 55,
+      "y": 209,
+      "length": 250,
+      "width": 30,
+      "angle": 0,
+      "axis": "h",
+      "z": 10.961467889908256,
+      "color": 0,
+      "from": "start"
+    },
+    {
+      "id": "bridge-2",
+      "x": 55,
+      "y": 427,
+      "length": 250,
+      "width": 30,
+      "angle": 0,
+      "axis": "h",
+      "z": 3.961467889908257,
+      "color": 3,
+      "from": "end"
+    }
+  ],
+  "available": [
+    "right-2",
+    "left-3"
+  ],
+  "blockers": [
+    {
+      "id": "left-1",
+      "by": []
+    },
+    {
+      "id": "right-1",
+      "by": []
+    },
+    {
+      "id": "left-2",
+      "by": []
+    },
+    {
+      "id": "right-2",
+      "by": []
+    },
+    {
+      "id": "left-3",
+      "by": []
+    },
+    {
+      "id": "right-3",
+      "by": [
+        "right-2"
+      ]
+    },
+    {
+      "id": "left-4",
+      "by": [
+        "left-3"
+      ]
+    },
+    {
+      "id": "right-4",
+      "by": [
+        "right-2",
+        "right-3"
+      ]
+    },
+    {
+      "id": "left-5",
+      "by": [
+        "left-3",
+        "left-4"
+      ]
+    },
+    {
+      "id": "right-5",
+      "by": [
+        "right-2",
+        "right-3",
+        "right-4"
+      ]
+    },
+    {
+      "id": "left-6",
+      "by": [
+        "left-3",
+        "left-4",
+        "left-5",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-6",
+      "by": [
+        "right-2",
+        "right-3",
+        "right-4",
+        "right-5",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-7",
+      "by": [
+        "left-3",
+        "left-5",
+        "left-6",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-7",
+      "by": [
+        "right-3",
+        "right-5",
+        "right-6",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-8",
+      "by": [
+        "left-4",
+        "left-5",
+        "left-6",
+        "left-7",
+        "bridge-1",
+        "left-3"
+      ]
+    },
+    {
+      "id": "right-8",
+      "by": [
+        "right-4",
+        "right-5",
+        "right-6",
+        "right-7",
+        "bridge-1",
+        "right-3"
+      ]
+    },
+    {
+      "id": "left-9",
+      "by": [
+        "left-5",
+        "left-6",
+        "left-7",
+        "left-8",
+        "left-3",
+        "left-4",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-9",
+      "by": [
+        "right-5",
+        "right-6",
+        "right-7",
+        "right-8",
+        "right-2",
+        "right-3",
+        "right-4",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-10",
+      "by": [
+        "left-6",
+        "left-8",
+        "left-9",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-10",
+      "by": [
+        "right-6",
+        "right-8",
+        "right-9",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-11",
+      "by": [
+        "left-7",
+        "left-8",
+        "left-9",
+        "left-10",
+        "left-3",
+        "left-4",
+        "left-5",
+        "left-6",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-11",
+      "by": [
+        "right-7",
+        "right-8",
+        "right-9",
+        "right-10",
+        "right-3",
+        "right-4",
+        "right-5",
+        "right-6",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-12",
+      "by": [
+        "left-8",
+        "left-9",
+        "left-10",
+        "left-11",
+        "left-4",
+        "left-5",
+        "left-6",
+        "left-7",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-12",
+      "by": [
+        "right-8",
+        "right-9",
+        "right-10",
+        "right-11",
+        "right-2",
+        "right-4",
+        "right-5",
+        "right-6",
+        "right-7",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-13",
+      "by": [
+        "left-9",
+        "left-11",
+        "left-12",
+        "bridge-2"
+      ]
+    },
+    {
+      "id": "right-13",
+      "by": [
+        "right-9",
+        "right-11",
+        "right-12",
+        "bridge-2"
+      ]
+    },
+    {
+      "id": "left-14",
+      "by": [
+        "left-10",
+        "left-11",
+        "left-12",
+        "left-13",
+        "bridge-2",
+        "left-3",
+        "left-4",
+        "left-6",
+        "left-7",
+        "left-8",
+        "left-9",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-14",
+      "by": [
+        "right-10",
+        "right-11",
+        "right-12",
+        "right-13",
+        "bridge-2",
+        "right-3",
+        "right-4",
+        "right-6",
+        "right-7",
+        "right-8",
+        "right-9",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "left-15",
+      "by": [
+        "left-11",
+        "left-12",
+        "left-13",
+        "left-14",
+        "bridge-2",
+        "left-4",
+        "left-5",
+        "left-7",
+        "left-8",
+        "left-9",
+        "left-10",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "right-15",
+      "by": [
+        "right-11",
+        "right-12",
+        "right-13",
+        "right-14",
+        "bridge-2",
+        "right-4",
+        "right-5",
+        "right-7",
+        "right-8",
+        "right-9",
+        "right-10",
+        "bridge-1"
+      ]
+    },
+    {
+      "id": "bridge-1",
+      "by": [
+        "left-3",
+        "right-3",
+        "left-4",
+        "right-4",
+        "left-5",
+        "right-5"
+      ]
+    },
+    {
+      "id": "bridge-2",
+      "by": [
+        "left-10",
+        "right-10",
+        "left-11",
+        "right-11",
+        "left-12",
+        "right-12"
+      ]
+    }
+  ],
+  "levelLabel": "第 19 关",
+  "challengeId": "challenge-20",
+  "snapshot": {
+    "version": 1,
+    "challengeId": "challenge-20",
+    "levelId": 19,
+    "contentVersion": "single-v1:30e4b833",
+    "rulesVersion": 1,
+    "stageIndex": 0,
+    "status": "playing",
+    "remaining": [
+      "right-2",
+      "left-3",
+      "right-3",
+      "left-4",
+      "right-4",
+      "left-5",
+      "right-5",
+      "left-6",
+      "right-6",
+      "left-7",
+      "right-7",
+      "left-8",
+      "right-8",
+      "left-9",
+      "right-9",
+      "left-10",
+      "right-10",
+      "left-11",
+      "right-11",
+      "left-12",
+      "right-12",
+      "left-13",
+      "right-13",
+      "left-14",
+      "right-14",
+      "left-15",
+      "right-15",
+      "bridge-1",
+      "bridge-2"
+    ],
+    "opportunities": 3,
+    "totalErrors": 0,
+    "score": 600,
+    "combo": 3,
+    "maxCombo": 3,
+    "hint": {
+      "used": false
+    },
+    "continue": {
+      "used": false
+    },
+    "failureResolution": null,
+    "pendingReward": null
+  },
+  "snapshotDiagnostic": {
+    "writeBlocked": false,
+    "restored": false
+  },
+  "gestures": {
+    "submissions": 299,
+    "last": {
+      "gestureId": 299,
+      "target": "ribbon:19:left-2",
+      "distance": 0,
+      "reason": "confirmed"
+    },
+    "active": []
+  },
+  "screen": "playing",
+  "tutorial": false,
+  "failure": {
+    "reason": "soft-failure",
+    "freeContinueAvailable": false
+  },
+  "progress": {
+    "version": 3,
+    "bests": {
+      "1": 600,
+      "2": 1000,
+      "3": 2100,
+      "4": 2800,
+      "5": 3600,
+      "6": 4500,
+      "7": 5500,
+      "8": 6600,
+      "9": 7800,
+      "10": 9100,
+      "11": 13600,
+      "12": 17100,
+      "13": 21000,
+      "14": 25300,
+      "15": 30000,
+      "16": 35100,
+      "17": 40600,
+      "18": 46500
+    },
+    "currentLevel": 19,
+    "unlockedLevel": 19,
+    "tutorialDone": true,
+    "soundEnabled": false,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": true,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": false
+      },
+      "challengeSequence": 20,
+      "requestSequence": 0,
+      "failures": {},
+      "requests": {},
+      "emergencyDays": {}
+    },
+    "challengeState": {
+      "version": 1,
+      "current": {
+        "version": 1,
+        "challengeId": "challenge-20",
+        "levelId": 19,
+        "contentVersion": "single-v1:30e4b833",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "right-2",
+          "left-3",
+          "right-3",
+          "left-4",
+          "right-4",
+          "left-5",
+          "right-5",
+          "left-6",
+          "right-6",
+          "left-7",
+          "right-7",
+          "left-8",
+          "right-8",
+          "left-9",
+          "right-9",
+          "left-10",
+          "right-10",
+          "left-11",
+          "right-11",
+          "left-12",
+          "right-12",
+          "left-13",
+          "right-13",
+          "left-14",
+          "right-14",
+          "left-15",
+          "right-15",
+          "bridge-1",
+          "bridge-2"
+        ],
+        "opportunities": 3,
+        "totalErrors": 0,
+        "score": 600,
+        "combo": 3,
+        "maxCombo": 3,
+        "hint": {
+          "used": false
+        },
+        "continue": {
+          "used": false
+        },
+        "failureResolution": null,
+        "pendingReward": null
+      },
+      "pending": {}
+    }
+  },
+  "soundEnabled": false,
+  "viewport": {
+    "width": 390,
+    "canvasHeight": 844,
+    "unit": 1.0833333333333333,
+    "height": 779.0769230769231,
+    "header": {
+      "x": 12,
+      "y": 11.384615384615385,
+      "w": 336,
+      "h": 48
+    },
+    "hud": {
+      "x": 16,
+      "y": 61.38461538461539,
+      "w": 328,
+      "h": 44
+    },
+    "board": {
+      "x": 8,
+      "y": 107.38461538461539,
+      "w": 344,
+      "h": 612.3076923076924
+    },
+    "decoration": {
+      "x": 12,
+      "y": 723.6923076923077,
+      "w": 336,
+      "h": 44
+    },
+    "cats": [
+      {
+        "key": "orange",
+        "x": 12,
+        "y": 723.6923076923077,
+        "w": 50,
+        "h": 44
+      },
+      {
+        "key": "black",
+        "x": 298,
+        "y": 723.6923076923077,
+        "w": 50,
+        "h": 44
+      }
+    ],
+    "homePanel": {
+      "x": 12,
+      "y": 71.38461538461539,
+      "w": 336,
+      "h": 680.3076923076924
+    },
+    "homeCenter": 435.03846153846155,
+    "top": 7.384615384615385,
+    "bottom": 7.384615384615385
+  },
+  "controls": [
+    {
+      "id": "hint",
+      "label": "提示",
+      "x": 224,
+      "y": 11.384615384615385,
+      "w": 56,
+      "h": 50,
+      "primary": false,
+      "disabled": false
+    },
+    {
+      "id": "pause",
+      "label": "暂停",
+      "x": 288,
+      "y": 11.384615384615385,
+      "w": 60,
+      "h": 50,
+      "primary": false
+    }
+  ]
+}

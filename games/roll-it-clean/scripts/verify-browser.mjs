@@ -32,7 +32,7 @@ function captureText(){
 }
 async function drawn(p,labels){await p.waitForFunction(labels=>labels.every(text=>window.__canvasText.includes(text)),labels);}
 function visiblePoint(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.25,.75,.1,.9])for(const v of [.5,.25,.75]){const point=paperPoint(r,r.length*u,r.width*v);if(hitRibbon(s.ribbons,new Set(s.removed),point.x,point.y)?.id===id)return point;}throw Error(`没有可见纸面 ${id}`);}
-async function tap(p,x,y,mouse=false){const b=await p.locator('#game').boundingBox(),s=await state(p),l=s.layout;const px=b.x+l.boardX+x*l.boardScale,py=b.y+l.boardY+y*l.boardScale;if(mouse)await p.mouse.click(px,py);else await p.touchscreen.tap(px,py);}
+async function tap(p,x,y,mouse=false){const {b,s}=await p.evaluate(()=>{const r=document.querySelector('#game').getBoundingClientRect();return {b:{x:r.x,y:r.y},s:window.__game};}),l=s.layout;const px=b.x+l.boardX+x*l.boardScale,py=b.y+l.boardY+y*l.boardScale;if(mouse)await p.mouse.click(px,py);else await p.touchscreen.tap(px,py);}
 async function ribbon(p,id,mouse=false){const s=await state(p),point=visiblePoint(s,id);await tap(p,point.x,point.y,mouse);return state(p);}
 async function clear(p,order){let s=await state(p),step=0;while(s.removed.length<s.ribbons.length){const id=order?order[step++]:s.available[0];s=await ribbon(p,id);assert(s.removed.includes(id),`触摸未移除 ${id}`);}await screen(p,'win');}
 async function choose(p,n){await control(p,'levels');await control(p,`level-${n}`);}

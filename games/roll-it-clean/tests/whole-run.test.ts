@@ -55,6 +55,7 @@ describe('P1-06真实盘面连续清理',()=>{
   const t=boot();while(t.app.state().available.length&&t.app.state().removed.length<2)t.tap(t.app.state().available[0]);const id=t.app.state().available[0],p=t.point(id);t.app.pointerDown(42,p.x,p.y);t.tap(id);t.tick(240);t.app.pointerUp(42,p.x,p.y);expect(t.app.state()).toMatchObject({stageIndex:1,removed:[],score:600,combo:3});
  });
  it('过渡暂停冻结，恢复后按剩余240ms切幕',()=>{const t=boot();t.clearStage();t.app.pause();t.tick(5000);expect(t.app.state()).toMatchObject({screen:'pause',stageIndex:0});t.app.activate('resume');t.tick(239);expect(t.app.state().stageIndex).toBe(0);t.tick(1);expect(t.app.state()).toMatchObject({screen:'playing',stageIndex:1,score:600});});
+ it('过渡顶栏与横幅都显示即将进入的幕，暂停恢复也不回退编号',()=>{const t=boot();t.clearStage();expect(t.app.state()).toMatchObject({stageIndex:0,levelLabel:'第 2 / 2 幕'});t.app.pause();expect(t.app.state().levelLabel).toBe('第 2 / 2 幕');t.app.activate('resume');t.tick(240);expect(t.app.state()).toMatchObject({stageIndex:1,levelLabel:'第 2 / 2 幕'});});
  it('重开创建新挑战并回第一幕，P1-07保存整关现场并重置提示',()=>{const t=boot();t.clearStage();t.tick(240);const old=t.app.state().challengeId;t.app.activate('pause');t.app.activate('restart');expect(t.app.state()).toMatchObject({screen:'playing',stageIndex:0,score:0,combo:0,maxCombo:0,mistakes:{errors:0,remaining:3,continueUsed:false}});expect(t.app.state().snapshot).toMatchObject({version:2,stageIndex:0,hint:{used:false}});expect(t.app.state().challengeId).not.toBe(old);expect(t.app.useHint()).toBe(true);});
 });
 describe('整关完成边界与幂等',()=>{

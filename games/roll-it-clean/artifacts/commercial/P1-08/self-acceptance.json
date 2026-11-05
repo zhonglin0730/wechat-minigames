@@ -1,0 +1,214 @@
+{
+  "reference": "cc00594",
+  "acceptance": [
+    {
+      "item": "长度单调映射180–360ms",
+      "status": "做到",
+      "evidence": "motion.test.ts：60/300端点、45/325钳制、全区间单调；独立180/360ms寿命"
+    },
+    {
+      "item": "交界接触阴影与压暗",
+      "status": "做到",
+      "evidence": "1/3/6/10改前改后和before-after-sheet.png；测试真实/斜向交叠、出口不伪造压叠、移除即清阴影"
+    },
+    {
+      "item": "逻辑即时、多条并行、下一目标及时露出",
+      "status": "做到",
+      "evidence": "同步计分/移除与绘制层顺序测试；parallel-rolling.webm峰值2条；不加输入锁"
+    },
+    {
+      "item": "真实单幕几何、ID与历史分数规则不改",
+      "status": "做到",
+      "evidence": "geometry-comparison.json的20关/fixture全同；scope-check.json；350项旧测试保留"
+    },
+    {
+      "item": "素材loading/failed仍可玩",
+      "status": "做到",
+      "evidence": "assets-loading.png、assets-failed.png；真实触摸score=100，base已释放"
+    },
+    {
+      "item": "切幕顶栏与横幅编号一致",
+      "status": "做到",
+      "evidence": "新增定向回归；stage-transition.png与stage-state-log.json实际绘制文案均2/2"
+    },
+    {
+      "item": "至少200次真实触摸，分别测两种P95≤80ms",
+      "status": "做到",
+      "evidence": "248次；输入→反馈76.10ms，提交→移除帧47.80ms；latency-samples.json"
+    },
+    {
+      "item": "规定检查与专项浏览器",
+      "status": "做到",
+      "evidence": "validation/result.json：7项规定命令+Web构建+verify-p1-08全部退出0"
+    },
+    {
+      "item": "1/3/6/10图、并排sheet、两段录像及延迟原始样本",
+      "status": "做到",
+      "evidence": "parallel-rolling.webm=422912字节/3.520000秒；two-stage-continuous.webm=395750字节/3.080000秒；各<2000000字节"
+    },
+    {
+      "item": "game.js体积与相对55423增量",
+      "status": "做到",
+      "evidence": "package-diff.json：game.js56497（+1074），主包56787<262144；fixture不进微信"
+    },
+    {
+      "item": "HANDOFF及范围边界",
+      "status": "做到",
+      "evidence": "HANDOFF.md P1-08；rolling-feedback.md；未执行Git写操作"
+    },
+    {
+      "item": "微信真机视频和P95",
+      "status": "待真机",
+      "evidence": "仅浏览器实触/像素采样及微信静态+4组API桩；没有微信真机结果"
+    },
+    {
+      "item": "代码上传",
+      "status": "未做",
+      "evidence": "未执行git add/commit/push或上传"
+    }
+  ],
+  "unitTests": {
+    "before": 350,
+    "after": 367,
+    "added": 17,
+    "existingRemoved": 0,
+    "levelSubset": 187
+  },
+  "metrics": {
+    "source": "build-preview",
+    "device": "Chrome 390×844 DPR2真实触摸；非微信真机",
+    "sampleCount": 248,
+    "firstFeedbackP95Ms": 76.09999999403954,
+    "commitToRemovalFrameP95Ms": 47.79999999701977,
+    "firstFeedbackMaxMs": 89.80000000447035,
+    "commitToRemovalFrameMaxMs": 49.69999999552965,
+    "drawP95Ms": 0.6000000014901161,
+    "thresholdMs": 80,
+    "method": "pointerup原始event.timeStamp→分数区首次像素变化帧完成；commitObserved在同root应用监听器后记录→removed已提交且原触点6×6设备像素纸面首次变化的盘面帧。两个检测独立；移除帧不是卷轴完全离屏。无逐样本截图，不删异常值/预热样本。浏览器Canvas像素就绪不等于真机屏幕扫描时刻。",
+    "wechatP95": "待真机",
+    "canvasAttributes": {
+      "alpha": false,
+      "colorSpace": "srgb",
+      "colorType": "unorm8",
+      "desynchronized": true,
+      "toneMapping": {
+        "mode": "standard"
+      },
+      "willReadFrequently": false
+    },
+    "cachedMat": {
+      "width": 789,
+      "height": 1370,
+      "rgbaBytes": 4323720
+    }
+  },
+  "validation": [
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-05T01:11:53.330Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/npm-test.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-05T01:11:56.768Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/tsc.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-11-05T01:11:58.456Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/check.log"
+    },
+    {
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-05T01:11:59.642Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/levels.log"
+    },
+    {
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-05T01:12:03.135Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/build-wechat.log"
+    },
+    {
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-05T01:12:03.306Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/wechat.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-11-05T01:12:14.091Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/browser-regression.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-05T01:14:10.026Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/build.log"
+    },
+    {
+      "command": "node scripts/verify-p1-08.mjs",
+      "startedAt": "2026-11-05T01:14:12.161Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-08/validation/browser-p1-08.log"
+    }
+  ],
+  "package": {
+    "reference": "cc00594",
+    "before": {
+      "mainBytes": 55713,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 411745
+    },
+    "after": {
+      "mainBytes": 56787,
+      "budget": 262144,
+      "subpackages": [
+        {
+          "root": "clay",
+          "bytes": 356032
+        }
+      ],
+      "totalBytes": 412819
+    },
+    "gameJSBeforeBytes": 55423,
+    "gameJSBytes": 56497,
+    "gameJSDeltaBytes": 1074,
+    "mainDeltaBytes": 1074,
+    "remainingMainBudget": 205357,
+    "fixtureInWechat": false,
+    "webFixtureChunks": [
+      {
+        "file": "whole-fixtures-DCCpNO6l.js",
+        "bytes": 385
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "file": "artifacts/commercial/P1-08/parallel-rolling.webm",
+      "bytes": 422912,
+      "duration": "3.520000",
+      "recompressed": false,
+      "peakParallel": 2
+    },
+    {
+      "file": "artifacts/commercial/P1-08/two-stage-continuous.webm",
+      "bytes": 395750,
+      "duration": "3.080000",
+      "recompressed": false
+    }
+  ],
+  "wechatRealDevice": "待真机"
+}

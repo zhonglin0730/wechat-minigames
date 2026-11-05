@@ -1,0 +1,18 @@
+$ node scripts/verify-p1-08.mjs
+ROLL_IT_CLEAN_SCREENSHOTS=0（原主线回归不重拍，专项独立截图录屏）
+触摸采样2/8轮，已收62条
+触摸采样4/8轮，已收124条
+触摸采样6/8轮，已收186条
+触摸采样8/8轮，已收248条
+file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-08.mjs:8
+const assert=(ok,message)=>{if(!ok)throw Error(message);};
+                                         ^
+
+Error: P95超标 {"source":"build-preview","device":"Chrome 390×844 DPR2真实触摸；非微信真机","sampleCount":248,"firstFeedbackP95Ms":82.10000000149012,"commitToRemovalFrameP95Ms":31.399999998509884,"firstFeedbackMaxMs":224.70000000298023,"commitToRemovalFrameMaxMs":46.5,"drawP95Ms":0.6000000014901161,"thresholdMs":80,"method":"pointerup原始event.timeStamp→分数区首次像素变化帧完成；commitObserved在同root应用监听器后记录→removed已提交且原触点6×6设备像素纸面首次变化的盘面帧。两个检测独立；移除帧不是卷轴完全离屏。无逐样本截图，不删异常值/预热样本。浏览器Canvas像素就绪不等于真机屏幕扫描时刻。","wechatP95":"待真机","canvasAttributes":{"alpha":false,"colorSpace":"srgb","colorType":"unorm8","desynchronized":true,"toneMapping":{"mode":"standard"},"willReadFrequently":false}}
+    at assert (file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-08.mjs:8:42)
+    at sampleLatency (file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-08.mjs:60:93)
+    at async file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-08.mjs:78:274
+
+Node.js v24.22.1
+
+退出码：1
