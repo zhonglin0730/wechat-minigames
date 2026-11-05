@@ -1,0 +1,20 @@
+{
+  "authority": "规则逐字段核对revision.json的cat_collection与永久关3券。只实现关3首通1券、max_per_account=1的单机合同；章券/日券未实现。",
+  "identity": "默认正式levels的onComplete是真实单幕整关清空，将level_completed/首次bests事实交给同一完成适配；多幕只有whole-run末幕的level_completed且firstComplete=true才调用completeMainLevel(index+1)。多幕正式档位为mainIdentity.progressSlot，样板/fixture/其他槽与baseline入口均无招募账本，不用sourceProgress或幕内几何ID当主线关号。正式多幕接线由真实盘面测试验证，当前平台可玩内容仍为旧1–20和原样板。",
+  "queue": [
+    "completeMainLevel先把唯一关号合并到pendingMainLevels；无prepared则在同次替换中推进最高关、关1赠花花、关3发券并置firstRecruitmentTicketGranted。较高关事实不推断低关赠品。重复完成与已排队事实不重复写入。",
+    "prepared期间只持久化队列，highestMainLevelCleared/所有权/券/奖池均保持冻结；成功排队返回ok，另一个抽取/兑换仍busy。resolveDraw的rewarded/dismissed/unavailable终态在同次提交中清队列并补进度和赠品；取消仍不授予抽卡结果。",
+    "Progress.version=3追加recruitmentData.version=2；招募准备、授予、完成队列与wholeProgress/challengeState/continueData使用原存储键的一次同步整条替换，不分键先标首通再发赠品。两平台仍使用既有同步存储适配。",
+    "主线完成拒写时不提交整关半档，关号保留在当前实例completionIntents；所有Progress保存经recruitment.flush合并重试事实，避免firstComplete已在内存消耗后丢掉赠品。grant拒写保留已存prepared+队列，重载补原结果，不取新随机。持续拒写且杀进程，只能恢复最后成功快照，未提交的新操作不能承诺跨进程保留。"
+  ],
+  "visibility": "beginDraw、同ID重放、拒写回包及state().data.draws只在phase=granted时包含catId/reward；prepared和dismissed/unavailable都剔除。Product公开progress移除原始recruitmentData，单独暴露已脱敏recruitment。内部save参数保留候选供恢复；P2-B必须消费此公开视图，视频只能在准备保存成功后启动。D07本地档可被开发工具读取，不声称客户端存储或随机可信。",
+  "persistence": "仅recruitmentData字段确实缺失时初始化新合同，不据旧数字bests推发历史猫券。已存在字段为null/坏结构、未知版本/规则时阻止所有写入，不用空档覆盖。A1无正式存档接线，本片不迁移其version=1内存合同，也不实现P2-D历史权益迁移。",
+  "proof": "保留P2-A1同随机/同请求/保底/兑换/全拥有停抽回归；离线证明通过host.save捕获内部快照，不能为证明重新开放UI原始候选。六池全开放、0拥有/0印/0保底且资源足够下，不兑换16抽、及时兑换10抽；不保证任何日历天数。",
+  "performance": "无每帧账本写入或随机取样；仅既有输入/保存/完成及招募动作触发同步替换。无新资源/SDK；game.js体积与主包预算见wechat-build.json。未测微信真机及低端设备耗时，历史draw回执随本地操作累积，本片不预建裁剪/云同步机制。",
+  "validation": "相关旧回归→tsc→check→P2-A/A2定向→Web构建→Chrome既有全流程→微信构建/四组桩→恢复旧证据→报告→Chrome报告320/390/1280实渲染。旧validate-p2-a.mjs为本门兼容入口，只写P2-A2目录；P2-A1旧报告保持原字节。",
+  "boundaries": [
+    "D07仍为单实例单机本地合同，无真实广告、云账号、服务端或跨设备可消费正式权益。",
+    "无P2-B图鉴/招募UI、章券/日券、历史奖励迁移、P4或12样板坐标修改；离线证明未进默认微信包。",
+    "微信真机、低端设备性能、Cocos编辑器、真实广告与生产部署没做到；Chrome及API桩不能代替这些验收。"
+  ]
+}

@@ -1,0 +1,21 @@
+$ node scripts/report-p2-a2.mjs
+node:fs:621
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '"docs/commercial-v1/\345\215\267\344\270\252\345\271\262\345\207\200-\345\225\206\344\270\232\345\256\214\346\225\264\347\211\210\350\256\276\350\256\241-v1.0.docx"'
+    at Object.openSync (node:fs:621:18)
+    at readFileSync (node:fs:487:35)
+    at file:///workspace/wechat-minigames/games/roll-it-clean/scripts/report-p2-a2.mjs:51:123
+    at Array.map (<anonymous>)
+    at file:///workspace/wechat-minigames/games/roll-it-clean/scripts/report-p2-a2.mjs:51:97
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '"docs/commercial-v1/\\345\\215\\267\\344\\270\\252\\345\\271\\262\\345\\207\\200-\\345\\225\\206\\344\\270\\232\\345\\256\\214\\346\\225\\264\\347\\211\\210\\350\\256\\276\\350\\256\\241-v1.0.docx"'
+}
+
+Node.js v24.22.1
+
+退出码：1

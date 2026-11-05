@@ -1,4 +1,4 @@
-import {CAT_COLLECTION_PLAYTEST_V1_1, initialCatCollection, recruitmentPool, selectRecruitmentCat,
+import {CAT_COLLECTION_PLAYTEST_V1_1, PERMANENT_FIRST_RECRUITMENT_GRANT, initialCatCollection, recruitmentPool, selectRecruitmentCat,
   type CatCollection, type CatCollectionRules, type CatId} from './cat-collection';
 import type {RewardedResult} from './continue';
 
@@ -15,19 +15,24 @@ export interface DrawRequest {
 }
 export interface ExchangeReceipt {exchange_request_id: string; catId: CatId; marksSpent: number;}
 export interface RecruitmentData {
-  version: 1;
+  version: 2;
   rulesVersion: string;
   collection: CatCollection;
   draws: Record<string, DrawRequest>;
   exchanges: Record<string, ExchangeReceipt>;
+  firstRecruitmentTicketGranted: boolean;
+  pendingMainLevels: number[];
 }
+export type DrawView = Omit<DrawRequest, 'catId' | 'reward' | 'phase'> &
+  ({phase: 'granted'; catId: CatId; reward: DrawRequest['reward']} | {phase: Exclude<DrawRequest['phase'], 'granted'>; catId?: never; reward?: never});
+export type RecruitmentView = Omit<RecruitmentData, 'draws'> & {draws: Record<string, DrawView>};
 export interface RecruitmentHost {
   random(): number;
   /** 单次同步替换整条本地合同；返回 false 或抛错都表示整条未提交。 */
   save(data: RecruitmentData): boolean;
 }
 export type RecruitmentStatus = 'ok' | 'write-failed' | 'stopped' | 'no-ticket' | 'busy' | 'unknown-request' | 'ineligible-cat' | 'insufficient-marks';
-export interface DrawReply {status: RecruitmentStatus; request?: DrawRequest;}
+export interface DrawReply {status: RecruitmentStatus; request?: DrawView;}
 export interface ExchangeReply {status: RecruitmentStatus; receipt?: ExchangeReceipt;}
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 const isCounter = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
@@ -39,13 +44,14 @@ function object(value: unknown): Record<string, unknown> {
 }
 
 export function emptyRecruitmentData(rules = CAT_COLLECTION_PLAYTEST_V1_1): RecruitmentData {
-  return {version: 1, rulesVersion: rules.version, collection: initialCatCollection(rules), draws: {}, exchanges: {}};
+  return {version: 2, rulesVersion: rules.version, collection: initialCatCollection(rules), draws: {}, exchanges: {},
+    firstRecruitmentTicketGranted: false, pendingMainLevels: []};
 }
 
 /** 只在载入边界校验；未知版本或坏档不降级成空档，也不写入原有正式进度。 */
 export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAYTEST_V1_1): RecruitmentData {
   const row = object(value);
-  if (row.version !== 1 || row.rulesVersion !== rules.version) throw Error('unsupported-recruitment-version');
+  if (row.version !== 2 || row.rulesVersion !== rules.version) throw Error('unsupported-recruitment-version');
   const collection = object(row.collection), draws = object(row.draws), exchanges = object(row.exchanges);
   const ownedCats = collection.ownedCats, highestMainLevelCleared = collection.highestMainLevelCleared;
   const ids = rules.cats.map(cat => cat.id);
@@ -55,6 +61,11 @@ export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAY
     || new Set(ownedCats).size !== ownedCats.length
     || rules.cats.some(cat => cat.acquisition === 'initial_owned' && !ownedCats.includes(cat.id)
       || cat.acquisition === 'achievement_unlocked_recruitment_pool' && ownedCats.includes(cat.id) && cat.unlockMainLevel > highestMainLevelCleared)) throw Error('invalid-recruitment-collection');
+  const pendingMainLevels = row.pendingMainLevels;
+  if (typeof row.firstRecruitmentTicketGranted !== 'boolean'
+    || row.firstRecruitmentTicketGranted && highestMainLevelCleared < PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear
+    || !Array.isArray(pendingMainLevels) || !pendingMainLevels.every(level => isCounter(level) && level > 0)
+    || new Set(pendingMainLevels).size !== pendingMainLevels.length) throw Error('invalid-recruitment-completions');
   const data = clone(row) as unknown as RecruitmentData;
   let pending = 0;
   for (const [id, raw] of Object.entries(draws)) {
@@ -78,6 +89,7 @@ export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAY
     }
   }
   if (pending > 1) throw Error('multiple-prepared-recruitment-requests');
+  if (!pending && data.pendingMainLevels.length) throw Error('invalid-recruitment-completions');
   for (const [id, raw] of Object.entries(exchanges)) {
     const receipt = object(raw), cat = rules.cats.find(cat => cat.id === receipt.catId);
     if (!isId(id) || receipt.exchange_request_id !== id || receipt.marksSpent !== rules.exchangeCost
@@ -91,19 +103,45 @@ export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAY
 export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost, suppliedRules = CAT_COLLECTION_PLAYTEST_V1_1) {
   const rules = clone(suppliedRules);
   let data = parseRecruitmentData(initial, rules), saved = true;
+  const completionIntents = new Set<number>();
   const pending = () => Object.values(data.draws).some(request => request.phase === 'prepared');
+  function view(request: DrawRequest): DrawView {
+    if (request.phase === 'granted') return {...request, phase: 'granted'};
+    const {catId, reward, ...visible} = request;
+    return {...visible, phase: request.phase};
+  }
   function write(next: RecruitmentData) {
     try {saved = host.save(clone(next));} catch {saved = false;}
     if (saved) data = next;
     return saved;
+  }
+  function settleCompletions(next: RecruitmentData) {
+    for (const mainLevel of next.pendingMainLevels) {
+      next.collection.highestMainLevelCleared = Math.max(next.collection.highestMainLevelCleared, mainLevel);
+      for (const cat of rules.cats) if (cat.acquisition === 'first_clear_direct_grant' && cat.unlockMainLevel === mainLevel && !next.collection.ownedCats.includes(cat.id)) next.collection.ownedCats.push(cat.id);
+      if (mainLevel === PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear && !next.firstRecruitmentTicketGranted) {
+        next.collection.freeTickets += PERMANENT_FIRST_RECRUITMENT_GRANT.tickets;
+        next.firstRecruitmentTicketGranted = true;
+      }
+    }
+    next.pendingMainLevels = [];
+  }
+  function flush() {
+    const next = clone(data);
+    next.pendingMainLevels = [...new Set([...next.pendingMainLevels, ...completionIntents])];
+    if (!pending()) settleCompletions(next);
+    if (!write(next)) return false;
+    completionIntents.clear();
+    return true;
   }
   function beginDraw(draw_request_id: string, source: DrawSource): DrawReply {
     if (!isId(draw_request_id) || source !== 'ticket' && source !== 'video') throw Error('invalid-draw-request');
     const existing = own(data.draws, draw_request_id);
     if (existing) {
       if (existing.source !== source) throw Error('draw-request-conflict');
-      return {status: saved || write(data) ? 'ok' : 'write-failed', request: clone(existing)};
+      return {status: saved || flush() ? 'ok' : 'write-failed', request: view(existing)};
     }
+    if (completionIntents.size && !flush()) return {status: 'write-failed'};
     if (pending()) return {status: 'busy'};
     const pool = recruitmentPool(data.collection, rules);
     if (!pool.canDraw) return {status: 'stopped'};
@@ -113,15 +151,15 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
       mainLevelAtRequest: data.collection.highestMainLevelCleared, catId,
       reward: data.collection.ownedCats.includes(catId) ? 'duplicate-mark' : 'new-cat', pity: pool.pity, phase: 'prepared'};
     data = {...data, draws: {...data.draws, [draw_request_id]: request}};
-    return {status: write(data) ? 'ok' : 'write-failed', request: clone(request)};
+    return {status: write(data) ? 'ok' : 'write-failed', request: view(request)};
   }
   function resolveDraw(draw_request_id: string, result?: RewardedResult): DrawReply {
     const request = own(data.draws, draw_request_id);
     if (!request) return {status: 'unknown-request'};
-    if (request.phase !== 'prepared') return {status: 'ok', request: clone(request)};
+    if (request.phase !== 'prepared') return {status: 'ok', request: view(request)};
     const resolution = result ?? (request.source === 'ticket' ? 'rewarded' : undefined);
     if (!resolution || !['rewarded', 'dismissed', 'unavailable'].includes(resolution) || request.source === 'ticket' && resolution !== 'rewarded') throw Error('invalid-draw-resolution');
-    if (!saved && !write(data)) return {status: 'write-failed', request: clone(request)};
+    if ((!saved || completionIntents.size) && !flush()) return {status: 'write-failed', request: view(request)};
     const next = clone(data), receipt = next.draws[draw_request_id], collection = next.collection;
     receipt.phase = resolution === 'rewarded' ? 'granted' : resolution;
     if (resolution === 'rewarded') {
@@ -134,7 +172,8 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
         collection.consecutiveDuplicates++;
       }
     }
-    return write(next) ? {status: 'ok', request: clone(receipt)} : {status: 'write-failed', request: clone(request)};
+    settleCompletions(next);
+    return write(next) ? {status: 'ok', request: view(receipt)} : {status: 'write-failed', request: view(request)};
   }
   function exchange(exchange_request_id: string, catId: CatId): ExchangeReply {
     if (!isId(exchange_request_id)) throw Error('invalid-exchange-request');
@@ -144,6 +183,7 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
       return {status: 'ok', receipt: clone(existing)};
     }
     if (pending()) return {status: 'busy'};
+    if (completionIntents.size && !flush()) return {status: 'write-failed'};
     if (!recruitmentPool(data.collection, rules).unowned.some(cat => cat.id === catId)) return {status: 'ineligible-cat'};
     if (data.collection.duplicateMarks < rules.exchangeCost) return {status: 'insufficient-marks'};
     const next = clone(data), receipt = {exchange_request_id, catId, marksSpent: rules.exchangeCost};
@@ -154,16 +194,18 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
   }
   function completeMainLevel(mainLevel: number): RecruitmentStatus {
     if (!Number.isSafeInteger(mainLevel) || mainLevel < 1) throw Error('invalid-main-level-completion');
-    if (pending()) return 'busy';
     const gifts = rules.cats.filter(cat => cat.acquisition === 'first_clear_direct_grant' && cat.unlockMainLevel === mainLevel && !data.collection.ownedCats.includes(cat.id));
-    if (mainLevel <= data.collection.highestMainLevelCleared && gifts.length === 0) return 'ok';
-    const next = clone(data);
-    next.collection.highestMainLevelCleared = Math.max(next.collection.highestMainLevelCleared, mainLevel);
-    next.collection.ownedCats.push(...gifts.map(cat => cat.id));
-    return write(next) ? 'ok' : 'write-failed';
+    const ticket = mainLevel === PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear && !data.firstRecruitmentTicketGranted;
+    if (mainLevel <= data.collection.highestMainLevelCleared && gifts.length === 0 && !ticket && !completionIntents.size) return 'ok';
+    if (data.pendingMainLevels.includes(mainLevel) && !completionIntents.size) return 'ok';
+    completionIntents.add(mainLevel);
+    return flush() ? 'ok' : 'write-failed';
   }
-  return {beginDraw, resolveDraw, exchange, completeMainLevel,
-    state: () => ({data: clone(data), saved}),
+  return {beginDraw, resolveDraw, exchange, completeMainLevel, flush,
+    state: (): {data: RecruitmentView; saved: boolean; pendingMainLevels: number[]} => ({
+      data: {...clone(data), draws: Object.fromEntries(Object.entries(data.draws).map(([id, request]) => [id, view(request)]))},
+      saved, pendingMainLevels: [...new Set([...data.pendingMainLevels, ...completionIntents])],
+    }),
     pool: () => recruitmentPool(clone(data.collection), clone(rules)),
   };
 }

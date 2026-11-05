@@ -35,7 +35,11 @@ function fixture(state: ProofState): RecruitmentData {
 }
 const stateOf = (data: RecruitmentData): ProofState => ({owned: data.collection.ownedCats.filter(id => cats.some(cat => cat.id === id)),
   marks: data.collection.duplicateMarks, pity: data.collection.consecutiveDuplicates});
-const ledger = (data: RecruitmentData, sample = 0) => createRecruitmentLedger(data, {random: () => sample, save: () => true}, rules);
+function ledger(data: RecruitmentData, random = () => 0) {
+  let durable = data;
+  const local = createRecruitmentLedger(data, {random, save: next => {durable = next; return true;}}, rules);
+  return {...local, durable: () => durable};
+}
 
 /** 正权重候选的每个区间都取中点；兑换枚举全部可选猫，按状态合并而不按概率采样。 */
 export function proveRecruitmentBound(promptExchange: boolean): RecruitmentProof {
@@ -48,7 +52,7 @@ export function proveRecruitmentBound(promptExchange: boolean): RecruitmentProof
       exchangeBranches++;
       const local = ledger(data);
       if (local.exchange(`exchange-${Object.keys(data.exchanges).length}`, cat.id).status !== 'ok') throw Error('proof-exchange-failed');
-      return promptExchanges(local.state().data).map(next => ({...next, exchanges: [cat.id, ...next.exchanges]}));
+      return promptExchanges(local.durable()).map(next => ({...next, exchanges: [cat.id, ...next.exchanges]}));
     });
   }
   function visit(state: ProofState): {draws: number; witness: ProofStep[]} {
@@ -64,11 +68,11 @@ export function proveRecruitmentBound(promptExchange: boolean): RecruitmentProof
       drawBranches++;
       const sample = (offset + candidate.weight / 2) / total;
       offset += candidate.weight;
-      const local = ledger(data, sample), requestId = 'proof-draw';
+      const local = ledger(data, () => sample), requestId = 'proof-draw';
       if (local.beginDraw(requestId, 'ticket').status !== 'ok') throw Error('proof-prepare-failed');
       const drawn = local.resolveDraw(requestId);
       if (drawn.status !== 'ok' || drawn.request?.catId !== candidate.catId) throw Error('proof-draw-failed');
-      for (const exchanged of promptExchanges(local.state().data)) {
+      for (const exchanged of promptExchanges(local.durable())) {
         const after = stateOf(exchanged.data), rest = visit(after);
         if (1 + rest.draws > longest.draws) longest = {draws: 1 + rest.draws, witness: [
           {draw: 0, sample, catId: candidate.catId, outcome: drawn.request.reward, pityUsed: drawn.request.pity,
@@ -87,7 +91,7 @@ export function proveRecruitmentBound(promptExchange: boolean): RecruitmentProof
 /** 用一个持续账本回放见证，检查枚举合并没有掩盖请求、资源或保底问题。 */
 export function replayRecruitmentWitness(proof: RecruitmentProof) {
   let sample = 0;
-  const local = createRecruitmentLedger(fixture({owned: [], marks: 0, pity: 0}), {random: () => sample, save: () => true}, rules);
+  const local = ledger(fixture({owned: [], marks: 0, pity: 0}), () => sample);
   let exchangeIndex = 0;
   for (const step of proof.witness) {
     sample = step.sample;
@@ -96,9 +100,9 @@ export function replayRecruitmentWitness(proof: RecruitmentProof) {
     const reply = local.resolveDraw(requestId);
     if (reply.status !== 'ok' || reply.request?.catId !== step.catId || reply.request.reward !== step.outcome || reply.request.pity !== step.pityUsed) throw Error('witness-draw-mismatch');
     for (const catId of step.exchanges) if (local.exchange(`witness-exchange-${++exchangeIndex}`, catId).status !== 'ok') throw Error('witness-exchange-failed');
-    const after = stateOf(local.state().data);
+    const after = stateOf(local.durable());
     if (key(after) !== key({owned: step.ownedAfter, marks: step.marksAfter, pity: step.pityAfter})) throw Error('witness-state-mismatch');
   }
   if (local.pool().canDraw || local.pool().unowned.length) throw Error('witness-not-complete');
-  return local.state().data;
+  return local.durable();
 }

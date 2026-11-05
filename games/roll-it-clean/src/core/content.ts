@@ -10,6 +10,7 @@ export interface WholeLevel extends ContentIdentity {
 /** 整关显式选规则，不从幕内几何号或抽样进度推断教学保护。 */
 export function wholeRuleLevel(whole:WholeLevel){return whole.rulesPolicy==='tutorial-protected'?1:4;}
 export const legacyIdentity:ContentIdentity={contentVersion:'legacy-single-v1',rulesVersion:'single-v1',progressSlot:'roll-it-clean:save:v3'};
+export const mainIdentity:ContentIdentity={contentVersion:'commercial-main-v1.1',rulesVersion:'whole-v1.1',progressSlot:'roll-it-clean:save:main:v1.1'};
 export const sampleIdentity:ContentIdentity={contentVersion:'commercial-samples-v1.1',rulesVersion:'whole-v1.1',progressSlot:'roll-it-clean:save:samples:v1.1'};
 export const fixtureIdentity:ContentIdentity={contentVersion:'fixture-p1-05-v1',rulesVersion:'whole-v1.1',progressSlot:'roll-it-clean:save:fixtures:p1-05'};
 

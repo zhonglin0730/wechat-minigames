@@ -93,7 +93,8 @@ describe('P2-A1 猫咪模型与样测参数权威', () => {
     const data = fixture(10, ['black']); data.rulesVersion = adjusted.version;
     const local = createRecruitmentLedger(data, {random: () => 0, save: () => true}, adjusted);
     local.beginDraw('duplicate', 'ticket'); local.resolveDraw('duplicate');
-    expect(local.beginDraw('adjusted-pity', 'ticket').request).toMatchObject({pity: true, catId: 'tabby'});
+    expect(local.beginDraw('adjusted-pity', 'ticket').request).toMatchObject({pity: true});
+    expect(local.resolveDraw('adjusted-pity').request).toMatchObject({pity: true, catId: 'tabby'});
     expect(() => parseRecruitmentData(local.state().data)).toThrow('unsupported-recruitment-version');
   });
 });
@@ -169,14 +170,17 @@ describe('P2-A1 本地请求冻结、幂等和拒写恢复', () => {
     expect(() => t.local.beginDraw('old', 'video')).toThrow('draw-request-conflict');
     expect(t.local.resolveDraw('old').request).toEqual(old);
   });
-  it('未决请求串行冻结拥有/解锁/兑换；不同请求不能抢同一券或保底', () => {
+  it('未决请求冻结拥有/奖池/兑换，主线完成排队；不同请求不能抢同一券或保底', () => {
     const t = setup(fixture(10, ['black'], 3, 2)), first = t.local.beginDraw('pending', 'video').request!;
     expect(t.local.beginDraw('other', 'ticket').status).toBe('busy');
     expect(t.local.exchange('exchange', 'tabby').status).toBe('busy');
-    expect(t.local.completeMainLevel(100)).toBe('busy');
+    expect(t.local.completeMainLevel(100)).toBe('ok');
+    expect(t.durable().pendingMainLevels).toEqual([100]);
+    expect(t.local.state().data.collection.highestMainLevelCleared).toBe(10);
     const cold = setup(t.durable(), [.99]);
     expect(cold.local.beginDraw('pending', 'video').request).toEqual(first);
     expect(cold.local.resolveDraw('pending', 'rewarded').request).toMatchObject({catId: 'tabby', pity: true, phase: 'granted'});
+    expect(cold.local.state().data.collection.highestMainLevelCleared).toBe(100);
     expect(cold.random).not.toHaveBeenCalled();
   });
   it('准备写失败保留同ID/结果、不能发奖，写成功后只用原随机一次', () => {
@@ -188,11 +192,12 @@ describe('P2-A1 本地请求冻结、幂等和拒写恢复', () => {
     expect(t.durable()).toEqual(before); expect(t.local.state().data.collection).toEqual(before.collection);
     t.policy(() => true);
     expect(t.local.beginDraw('save-failed', 'ticket').request).toEqual(first.request);
-    expect(t.local.resolveDraw('save-failed').request!.catId).toBe(first.request!.catId);
+    expect(t.local.resolveDraw('save-failed').request!.catId).toBe('black');
     expect(t.random).toHaveBeenCalledTimes(1);
   });
   it.each([false, true])('授予写失败/抛错（throw=%s）不扣资源；重载prepared补原结果，不重新随机', throws => {
-    const t = setup(fixture(10), [.75]), first = t.local.beginDraw('grant-failed', 'ticket').request!;
+    const t = setup(fixture(10), [.75]); t.local.beginDraw('grant-failed', 'ticket');
+    const first = t.durable().draws['grant-failed'];
     t.policy(next => {if (next.draws['grant-failed'].phase !== 'granted') return true; if (throws) throw Error('拒写'); return false;});
     expect(t.local.resolveDraw('grant-failed').status).toBe('write-failed');
     expect(t.local.state()).toMatchObject({saved: false, data: {collection: fixture(10).collection}});
@@ -291,7 +296,7 @@ describe('P2-A1 载入边界与规则版本', () => {
     expect(parseRecruitmentData(clone(data))).toEqual(data);
     expect(parseRecruitmentData({...data, draws: {roundtrip: Object.fromEntries(Object.entries(request).reverse())}})).toEqual(data);
     t.save.mockClear();
-    for (const bad of [{...data, version: 2}, {...data, rulesVersion: 'unknown'}]) expect(() => createRecruitmentLedger(bad, {random: () => 0, save: t.save})).toThrow('unsupported-recruitment-version');
+    for (const bad of [{...data, version: 99}, {...data, rulesVersion: 'unknown'}]) expect(() => createRecruitmentLedger(bad, {random: () => 0, save: t.save})).toThrow('unsupported-recruitment-version');
     expect(t.save).not.toHaveBeenCalled();
   });
   it.each([

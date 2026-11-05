@@ -2,8 +2,9 @@ import { levels as defaultLevels } from '../core/levels';
 import type { Level } from '../core/game';
 import { createContinueLedger,type ContinueData,type ContinueSource,type ContinueResponse,type VideoAvailability } from '../core/continue-ledger';
 import { inspectChallengeStore,contentVersion,withResolution,type ChallengeSnapshot,type ChallengeStore,type SnapshotIssue } from '../core/snapshot';
-import { createWholeRun,parseWholeProgress,STAGE_TRANSITION_MS,type WholeProgress } from '../core/whole-run';
-import { recordAddress,wholeRuleLevel,sampleIdentity,type WholeLevel } from '../core/content';
+import { createWholeRun,parseWholeProgress,STAGE_TRANSITION_MS,type WholeProgress,type WholeEvent } from '../core/whole-run';
+import { recordAddress,wholeRuleLevel,mainIdentity,sampleIdentity,type WholeLevel } from '../core/content';
+import { createRecruitmentLedger,emptyRecruitmentData,type RecruitmentData } from '../core/recruitment';
 import type { Progress } from '../core/progress';
 import { createGestures } from '../core/gestures';
 import { totalScore } from '../core/records';
@@ -14,32 +15,47 @@ import { productLayout, type Rect } from './layout';
 import type { ArtAssets, CanvasContext, GameAudio } from './types';
 export type Screen='home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition';
 export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;}
-export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;sound:GameAudio;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
+export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;random?():number;sound:GameAudio;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
 export interface WholeMode {definition:WholeLevel;index:number;count:number;progress:WholeProgress;definitions?:WholeLevel[];}
 export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels,mode?:WholeMode){
  const sampleMode=mode?.definition.progressSlot===sampleIdentity.progressSlot;
+ const mainMode=mode?mode.definition.progressSlot===mainIdentity.progressSlot:levels===defaultLevels;
  let progress=host.progress,screen:Screen='home',settingsReturn:Screen='home',levelReturn:Screen='home';
  let width=390,height=844,layout=productLayout(width,height),tutorial=false,saved=true;
  let matSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,matBackground=host.art.images.background;
  let gameTime=0,lastFrame=host.now(),challengeId:string|undefined,transitionAt=Infinity,pauseReturn:'playing'|'stage-transition'='playing';
  let wholeProgress=mode?.progress,wholeIssue:SnapshotIssue|undefined;
  if(mode&&progress.wholeProgress!==undefined){try{wholeProgress=parseWholeProgress(progress.wholeProgress);}catch{wholeIssue='unsupported-save';}}
- const wholeRun=mode?createWholeRun(mode.definition,mode.index,mode.count,wholeProgress!,()=>ledger.flush()):undefined;
+ const wholeRun=mode?createWholeRun(mode.definition,mode.index,mode.count,wholeProgress!,():boolean=>{
+  const events=wholeRun!.state().events;return saveCompletion(events[events.length-1],mode.index+1);
+ }):undefined;
  const definitions=mode?(mode.definitions??[mode.definition]).map((definition,i)=>({definition,recordKey:recordAddress(definition).key,levelId:mode.definitions?i+1:mode.index+1})):[];
- const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||wholeIssue||loaded.issue);
- let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??wholeIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
+ let recruitment:ReturnType<typeof createRecruitmentLedger>|undefined,recruitmentIssue:SnapshotIssue|undefined,continueForSave:ContinueData|undefined;
+ if(mainMode){try{recruitment=createRecruitmentLedger(progress.recruitmentData===undefined?emptyRecruitmentData():progress.recruitmentData,{
+  random(){if(!host.random)throw Error('missing-recruitment-random');return host.random();},
+  save:data=>commitProgress(continueForSave??ledger.state().data,data),
+ });}catch{recruitmentIssue='unsupported-save';}}
+ const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||wholeIssue||recruitmentIssue||loaded.issue);
+ let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??wholeIssue??recruitmentIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
  const versions=new Map(levels.map(l=>[l.id,contentVersion(l)]));
  saved=!writeBlocked;
  const failureReason='soft-failure' as const;
  host.sound.enabled=progress.soundEnabled;
  function persist(){return wholeRun?.state().dirty?wholeRun.flush():ledger.flush();}
+ function saveCompletion(event:Pick<WholeEvent,'type'|'firstComplete'>|undefined,mainLevel:number):boolean{
+  if(mainMode&&event?.type==='level_completed'&&event.firstComplete){
+   const before=progress;if(recruitment!.completeMainLevel(mainLevel)==='write-failed')return false;
+   if(progress!==before)return true;
+  }
+  return ledger.flush();
+ }
  const game=createGame(ctx,{art:host.art,records:progress.bests,now:()=>gameTime,sound:host.sound,update(){},staged:wholeRun?{ruleLevel:wholeRuleLevel(mode!.definition),onStageComplete(index){
   const s=game.state(),m=s.mistakes;
   if(wholeRun.completeStage(challengeId!,index,{score:s.score,combo:s.combo,maxCombo:s.maxCombo,errors:m.errors,opportunities:m.remaining,continueUsed:m.continueUsed})&&wholeRun.state().phase==='transition'){gestures.cancelAll();screen='stage-transition';transitionAt=gameTime+STAGE_TRANSITION_MS;}
  } }:undefined,onComplete:bests=>{
-  const level=game.state().level;progress={...progress,bests,currentLevel:Math.min(level+1,levels.length),unlockedLevel:Math.max(progress.unlockedLevel,Math.min(level+1,levels.length))};
+  const level=game.state().level,firstComplete=progress.bests[level]===undefined;progress={...progress,bests,currentLevel:Math.min(level+1,levels.length),unlockedLevel:Math.max(progress.unlockedLevel,Math.min(level+1,levels.length))};
   if(tutorial){tutorial=false;game.setTutorial(false);}
-  persist();return saved;
+  return saveCompletion({type:'level_completed',firstComplete},level);
  }},levels);
  function liveSnapshot(data:ContinueData):ChallengeSnapshot|null {
   if(!challengeId)return store.current?withResolution(store.current,data):null;
@@ -54,8 +70,9 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(current){if(current.pendingReward)pending[current.challengeId]=current;else delete pending[current.challengeId];}
   return {version:1,current,pending};
  }
+ function commitProgress(continueData:ContinueData,recruitmentData?:RecruitmentData){if(writeBlocked){saved=false;return false;}const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;}return saved;}
  const ledger=createContinueLedger(progress.continueData,{serverDay:host.serverDay,
-  save(continueData){if(writeBlocked){saved=false;return false;}const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;}return saved;},
+  save(continueData){if(!recruitment)return commitProgress(continueData);continueForSave=continueData;try{return recruitment.flush();}finally{continueForSave=undefined;}},
   canApply:id=>id===challengeId&&screen==='failure'&&game.state().mistakes.canContinue&&originalStage(id),
   apply(id){if(id!==challengeId||screen!=='failure'||!game.continueRun())return false;screen='playing';lastFrame=host.now();return true;},
  });
@@ -253,8 +270,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function gameView(){const s=game.state(),w=wholeRun?.state();return {...s,...(w?{total:w.total,delta:w.delta,newRecord:w.delta>0}:{})};}
  function levelLabel(){if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
- function state(){const s=gameView(),b=layout.board,data=ledger.state().data;return {...s,whole:wholeRun?.state(),levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...progress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
+ function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,...publicProgress}=progress;return {...s,whole:wholeRun?.state(),recruitment:recruitment?.state(),levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...publicProgress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
  function useHint(){if(screen!=='playing'||!game.useHint())return false;persist();return true;}
  function resumePending(requestId:string){const s=store.pending[ledger.state().data.requests[requestId]?.challengeId];if(!s||s.pendingReward?.requestId!==requestId||writeBlocked||!restore(s))return false;persist();return saved;}
- resize(width,height);return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,requestContinue,resolveContinue,useHint,resumePending};
+ resize(width,height);return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,requestContinue,resolveContinue,useHint,resumePending,recruitment};
 }

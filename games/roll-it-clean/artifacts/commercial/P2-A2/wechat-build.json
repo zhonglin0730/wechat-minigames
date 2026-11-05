@@ -1,0 +1,53 @@
+{
+  "mainBytes": 72085,
+  "budget": 262144,
+  "subpackages": [
+    {
+      "root": "clay",
+      "bytes": 356032
+    }
+  ],
+  "totalBytes": 428117,
+  "baseline": "2fd1f87",
+  "baselineGameJSBytes": 61764,
+  "gameJSBytes": 71795,
+  "deltaBytes": 10031,
+  "sha256": "0a93628bdd00685f6294333bdb1fc3ea8bd9cab8f31b7344603b9f16753a6bf3",
+  "buildMode": "真实构建并跑微信桩后恢复旧产物；再以write:false比对已验证构建",
+  "matchesVerifiedBundle": true,
+  "offlineExcluded": true,
+  "recruitmentWired": true,
+  "wechatInputs": [
+    "src/platform/day.ts",
+    "src/core/records.ts",
+    "src/core/continue-ledger.ts",
+    "src/core/progress.ts",
+    "src/platform/progress.ts",
+    "src/platform/wechat/records.ts",
+    "src/core/difficulty-levels.ts",
+    "src/core/levels.ts",
+    "src/core/geometry.ts",
+    "src/core/game.ts",
+    "src/core/mistakes.ts",
+    "src/core/content.ts",
+    "src/core/snapshot.ts",
+    "src/core/whole-run.ts",
+    "src/core/cat-collection.ts",
+    "src/core/recruitment.ts",
+    "src/core/gestures.ts",
+    "src/copy.ts",
+    "src/core/score.ts",
+    "src/render/effects.ts",
+    "src/render/hit.ts",
+    "src/render/layout.ts",
+    "src/render/motion.ts",
+    "src/render/game.ts",
+    "src/render/art.ts",
+    "src/render/clay.ts",
+    "src/render/product.ts",
+    "src/platform/wechat/audio.ts",
+    "src/platform/clay.ts",
+    "src/platform/wechat/art.ts",
+    "src/platform/wechat/index.ts"
+  ]
+}

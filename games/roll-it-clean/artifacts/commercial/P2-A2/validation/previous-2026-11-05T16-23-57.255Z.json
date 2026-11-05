@@ -1,0 +1,97 @@
+{
+  "task": "P2-A2",
+  "entry": "/workspace/wechat-minigames/games/roll-it-clean/scripts/validate-p2-a.mjs",
+  "reference": "2fd1f87",
+  "status": "failed",
+  "startedAt": "2026-11-05T16:23:57.255Z",
+  "completedAt": "2026-11-05T16:26:51.466Z",
+  "requiredOrder": [
+    "related-tests",
+    "tsc",
+    "check",
+    "p2-a-tests",
+    "web-build",
+    "browser-regression",
+    "wechat-build",
+    "wechat-stubs",
+    "report",
+    "verify-report"
+  ],
+  "jobs": [
+    {
+      "id": "related-tests",
+      "command": "npx vitest run tests/continue-ledger.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/snapshot.test.ts tests/product.test.ts tests/records.test.ts tests/content.test.ts tests/p1-17-evidence.test.mjs",
+      "startedAt": "2026-11-05T16:23:58.803Z",
+      "completedAt": "2026-11-05T16:24:00.214Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/related-tests.log"
+    },
+    {
+      "id": "tsc",
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-05T16:24:00.215Z",
+      "completedAt": "2026-11-05T16:24:02.313Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/tsc.log"
+    },
+    {
+      "id": "check",
+      "command": "npm run check",
+      "startedAt": "2026-11-05T16:24:02.313Z",
+      "completedAt": "2026-11-05T16:24:03.567Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/check.log"
+    },
+    {
+      "id": "p2-a-tests",
+      "command": "npx vitest run tests/recruitment.test.ts tests/recruitment-proof.test.ts tests/recruitment-integration.test.ts --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-A2/validation/tests.json",
+      "startedAt": "2026-11-05T16:24:03.567Z",
+      "completedAt": "2026-11-05T16:24:04.789Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/p2-a-tests.log"
+    },
+    {
+      "id": "web-build",
+      "command": "npm run build",
+      "startedAt": "2026-11-05T16:24:04.789Z",
+      "completedAt": "2026-11-05T16:24:07.324Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/web-build.log"
+    },
+    {
+      "id": "browser-regression",
+      "command": "node scripts/test-browser.mjs",
+      "startedAt": "2026-11-05T16:24:07.324Z",
+      "completedAt": "2026-11-05T16:26:17.351Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/browser-regression.log"
+    },
+    {
+      "id": "wechat-build",
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-05T16:26:17.351Z",
+      "completedAt": "2026-11-05T16:26:17.542Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/wechat-build.log"
+    },
+    {
+      "id": "wechat-stubs",
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-05T16:26:17.543Z",
+      "completedAt": "2026-11-05T16:26:49.247Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A2/validation/wechat-stubs.log"
+    },
+    {
+      "id": "report",
+      "command": "node scripts/report-p2-a2.mjs",
+      "startedAt": "2026-11-05T16:26:50.246Z",
+      "completedAt": "2026-11-05T16:26:50.618Z",
+      "exitCode": 1,
+      "log": "artifacts/commercial/P2-A2/validation/report.log"
+    }
+  ],
+  "errors": [
+    "Error: report失败，见artifacts/commercial/P2-A2/validation/report.log"
+  ]
+}

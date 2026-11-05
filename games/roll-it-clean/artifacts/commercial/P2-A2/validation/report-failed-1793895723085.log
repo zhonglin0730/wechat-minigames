@@ -1,0 +1,57 @@
+$ node scripts/report-p2-a2.mjs
+node:internal/child_process:1191
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync git ENOBUFS
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at file:///workspace/wechat-minigames/games/roll-it-clean/scripts/report-p2-a2.mjs:51:25
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: -105,
+  code: 'ENOBUFS',
+  syscall: 'spawnSync git',
+  path: 'git',
+  spawnargs: [
+    'show',
+    '2fd1f87:games/roll-it-clean/assets/clay/source/background.png'
+  ],
+  error: [Circular *1],
+  status: null,
+  signal: 'SIGTERM',
+  output: [
+    null,
+    Buffer(1064960) [Uint8Array] [
+      137,  80, 78, 71,  13,  10,  26,  10,   0,   0,   0,  13,
+       73,  72, 68, 82,   0,   0,   3, 173,   0,   0,   6, 136,
+        8,   2,  0,  0,   0, 224, 158, 175, 170,   0,   0,  85,
+      121,  99, 97, 66,  88,   0,   0,  85, 121, 106, 117, 109,
+       98,   0,  0,  0,  30, 106, 117, 109, 100,  99,  50, 112,
+       97,   0, 17,  0,  16, 128,   0,   0, 170,   0,  56, 155,
+      113,   3, 99, 50, 112,  97,   0,   0,   0,  85,  83, 106,
+      117, 109, 98,  0,   0,   0,  71, 106, 117, 109, 100,  99,
+       50, 109, 97,  0,
+      ... 1064860 more items
+    ],
+    Buffer(0) [Uint8Array] []
+  ],
+  pid: 883767,
+  stdout: Buffer(1064960) [Uint8Array] [
+    137,  80, 78, 71,  13,  10,  26,  10,   0,   0,   0,  13,
+     73,  72, 68, 82,   0,   0,   3, 173,   0,   0,   6, 136,
+      8,   2,  0,  0,   0, 224, 158, 175, 170,   0,   0,  85,
+    121,  99, 97, 66,  88,   0,   0,  85, 121, 106, 117, 109,
+     98,   0,  0,  0,  30, 106, 117, 109, 100,  99,  50, 112,
+     97,   0, 17,  0,  16, 128,   0,   0, 170,   0,  56, 155,
+    113,   3, 99, 50, 112,  97,   0,   0,   0,  85,  83, 106,
+    117, 109, 98,  0,   0,   0,  71, 106, 117, 109, 100,  99,
+     50, 109, 97,  0,
+    ... 1064860 more items
+  ],
+  stderr: Buffer(0) [Uint8Array] []
+}
+
+Node.js v24.22.1
+
+退出码：1

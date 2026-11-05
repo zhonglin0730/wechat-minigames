@@ -1,0 +1,111 @@
+{
+  "beginPublic": {
+    "status": "ok",
+    "request": {
+      "draw_request_id": "p2-a2-frozen",
+      "source": "video",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+      "mainLevelAtRequest": 10,
+      "pity": false,
+      "phase": "prepared"
+    }
+  },
+  "preparedInternal": {
+    "draw_request_id": "p2-a2-frozen",
+    "source": "video",
+    "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+    "mainLevelAtRequest": 10,
+    "catId": "tabby",
+    "reward": "new-cat",
+    "pity": false,
+    "phase": "prepared"
+  },
+  "queued": {
+    "version": 2,
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "collection": {
+      "highestMainLevelCleared": 10,
+      "ownedCats": [
+        "orange"
+      ],
+      "freeTickets": 0,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0
+    },
+    "draws": {
+      "p2-a2-frozen": {
+        "draw_request_id": "p2-a2-frozen",
+        "source": "video",
+        "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+        "mainLevelAtRequest": 10,
+        "catId": "tabby",
+        "reward": "new-cat",
+        "pity": false,
+        "phase": "prepared"
+      }
+    },
+    "exchanges": {},
+    "firstRecruitmentTicketGranted": false,
+    "pendingMainLevels": [
+      1,
+      3,
+      100
+    ]
+  },
+  "failedPublic": {
+    "status": "write-failed",
+    "request": {
+      "draw_request_id": "p2-a2-frozen",
+      "source": "video",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+      "mainLevelAtRequest": 10,
+      "pity": false,
+      "phase": "prepared"
+    }
+  },
+  "resolvedPublic": {
+    "status": "ok",
+    "request": {
+      "draw_request_id": "p2-a2-frozen",
+      "source": "video",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+      "mainLevelAtRequest": 10,
+      "catId": "tabby",
+      "reward": "new-cat",
+      "pity": false,
+      "phase": "granted"
+    }
+  },
+  "final": {
+    "version": 2,
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "collection": {
+      "highestMainLevelCleared": 100,
+      "ownedCats": [
+        "orange",
+        "tabby",
+        "calico"
+      ],
+      "freeTickets": 1,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0
+    },
+    "draws": {
+      "p2-a2-frozen": {
+        "draw_request_id": "p2-a2-frozen",
+        "source": "video",
+        "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+        "mainLevelAtRequest": 10,
+        "catId": "tabby",
+        "reward": "new-cat",
+        "pity": false,
+        "phase": "granted"
+      }
+    },
+    "exchanges": {},
+    "firstRecruitmentTicketGranted": true,
+    "pendingMainLevels": []
+  },
+  "randomCalls": 1,
+  "repeatedCallbacks": 100
+}

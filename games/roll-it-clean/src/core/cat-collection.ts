@@ -15,6 +15,8 @@ export interface CatCollectionRules {
   readonly exchangeCost: number;
 }
 
+export const PERMANENT_FIRST_RECRUITMENT_GRANT = {onMainFirstClear: 3, tickets: 1, maxPerAccount: 1} as const;
+
 /** revision.json 的 v1.1 样测基线；调整参数须升版并重新验证，不是永久产品常量。 */
 export const CAT_COLLECTION_PLAYTEST_V1_1: CatCollectionRules = {
   version: 'cat-collection-v1.1-playtest-2026-11-04',

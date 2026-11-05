@@ -1,6 +1,17 @@
 # 交接
 
-## 商业 v1.1 P2-A1：招募与保底纯规则（当前，本地合同，无UI）
+## 商业 v1.1 P2-A2：主线首通接招募账本与关3券（当前，无UI）
+
+- 默认旧1–20为单幕整关，由真实`onComplete`转换`level_completed/firstComplete`；多幕只接`whole-run`终幕首通。正式多幕槽显式用`mainIdentity.progressSlot`、关号取正式目录`index+1`；样板/fixture/其他槽和baseline不建招募档，不拿`sourceProgress`或幕内几何ID发正式猫券。没有新增正式多幕内容或修改12样板坐标。
+- `Progress.version=3`追加`recruitmentData.version=2`，仍用原两端同步存储键；`continueForSave`仅在续玩保存调用栈中携带本次候选，统一把招募、整关成绩、快照和续玩合同整条替换。关1花花与关3券不清保底，关3的`firstRecruitmentTicketGranted`回执在扣券后仍保留，反复首通不能再发；较高关事实不推断低关赠品。章券/日券/历史权益迁移未做。
+- prepared期间`completeMainLevel`成功是“完成事实已入持久队列”，不是立即改奖池。`pendingMainLevels`去重保存关号；抽卡的rewarded/dismissed/unavailable终态同次补最高关/花花/关3券并清队列，原抽取仍用冻结候选。完成拒写另留实例内`completionIntents`，后续任意Progress保存经`recruitment.flush`补记，不能因内存里的firstComplete已变false就忘掉赠品。授予拒写保留已存prepared和队列，冷恢复不重新随机。持续拒写且杀进程只保证最近成功快照，不能承诺从未提交的新操作跨进程保留。
+- `beginDraw`、重放、拒写回包及`state().data.draws`只有granted才含`catId/reward`；取消终态也隐藏。Product公开progress剔除原始`recruitmentData`，另给脱敏招募视图；UI不能拿公开视图反存内部合同。证明工具改从注入的`host.save`捕获内账，不为离线分析重新开放候选。D07下本地开发工具仍能读档，不是可信随机或正式账号事务。
+- 仅字段缺失初始化新档；null/坏结构/未知schema或规则版阻止设置、开局及所有写入，不降级空档。A1没有正式存档接线，其version=1内存合同不在本片迁移；旧bests不自动补发历史猫券，留P2-D。队列只能与prepared共存，载入校验拒绝无未决抽取却有待补队列的半档。
+- `node scripts/validate-p2-a2.mjs`为新验收门，旧`validate-p2-a.mjs`兼容转入同一门，产物统一写`artifacts/commercial/P2-A2/`。用P1-17保护器涵盖开工已有未跟踪/忽略产物；本次微信构建及桩完成后先恢复旧证据，再生成报告，finally再次核对。主包按新game.js重算并与实际验证构建哈希对照，不能拿已恢复的旧clay-package数字冒充本次包体。
+- 源码范围校验包含原始大图，不能把每个`git show`二进制结果塞进默认1MiB同步子进程缓冲区。用`git diff --relative -z --name-only <基线>`核对允许变化的文件，再登记未改文件SHA-256；`ls-tree`和`diff`都以NUL分隔，不能把Git默认转义的中文文件名当真实路径。`p2-a2-scope.test.mjs`锁住仓库真实中文文档与>1MiB大图；旧产物仍逐文件对开工SHA-256验原字节，不缩小保护范围绕过问题。
+- 本片门最终10步通过：152项相关回归、107项招募（64旧规则＋3旧证明＋40新合同）、tsc/check、Web构建/Chrome全流程、微信构建/四组桩、报告三尺寸实渲染；237份未改旧源码/配置与1159份旧产物受保护。game.js71795字节，较`2fd1f87`的61764增加10031；主包72085/262144字节，clay356032字节。旧dist-wechat保持原字节，新构建哈希/包体保存在本轮证据。无P2-B UI、真实广告/云账号、章券/日券、P4、新依赖或资源；微信真机与低端性能未验，不执行Git写操作。
+
+## 商业 v1.1 P2-A1：招募与保底纯规则（历史，本地合同，无UI，接线由P2-A2覆盖）
 
 - `core/cat-collection.ts`保存有版本的v1.1样测基线，单测逐字段核对`revision.json.cat_collection`；权重、门槛、保底和兑换价不是永久产品常量。小橘初始拥有，花花只在`completeMainLevel(1)`本地事实直赠；接口尚未接P1运行事件，调用方不能传样板`sourceProgress`、单幕完成或失败/弃局来冒充正式主线整关通关。不发关3券、章券、日券，不做P2-D迁移。
 - `core/recruitment.ts`只做D07单实例串行本地合同。`beginDraw`一次取注入随机、冻结`poolVersion/draw_request_id`和候选，保存成功后才可启动视频；prepared不算实际抽取。`resolveDraw`把扣券、猫或1印、保底和granted回执整条同步替换；视频必须明确传入完成/取消/不可用信号，缺信号不默认完成。prepared期间其他抽取/兑换/主线完成返回busy，避免冻结候选被并发所有权变化破坏；不是跨设备锁或可信随机。

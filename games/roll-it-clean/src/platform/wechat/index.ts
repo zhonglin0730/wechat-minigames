@@ -10,7 +10,7 @@ declare const wx:any;
 declare function requestAnimationFrame(callback:(time:number)=>void):number;
 const canvas=wx.createCanvas(),ctx=canvas.getContext('2d');
 const storage=createRecordStorage('roll-it-clean:save:v3'),legacy=createRecordStorage('roll-it-clean:records:v1');
-const app=createProduct(ctx as CanvasContext,{art:loadWechatArt(),progress:loadProgress(storage,legacy,()=>wx.getStorageSync('sound'),levels.length,createRecordStorage('roll-it-clean:save:v2')),save:p=>saveProgress(storage,p),now:()=>Date.now(),serverDay:()=>localServerDay(Date.now()),sound:new WechatAudio()});
+const app=createProduct(ctx as CanvasContext,{art:loadWechatArt(),progress:loadProgress(storage,legacy,()=>wx.getStorageSync('sound'),levels.length,createRecordStorage('roll-it-clean:save:v2')),save:p=>saveProgress(storage,p),now:()=>Date.now(),serverDay:()=>localServerDay(Date.now()),random:()=>Math.random(),sound:new WechatAudio()});
 function resize(){const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();
  const width=info.windowWidth,height=info.windowHeight,menu=wx.getMenuButtonBoundingClientRect?.();
  const top=Math.max(info.safeArea?.top??8,menu?menu.bottom+8:8),bottom=Math.max(8,height-(info.safeArea?.bottom??height));

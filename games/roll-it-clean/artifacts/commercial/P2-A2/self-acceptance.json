@@ -1,0 +1,52 @@
+[
+  {
+    "requirement": "关1花花与关3永久券幂等",
+    "status": "通过",
+    "evidence": "recruitment-integration：各100次、冷恢复、耗券后重放、规则逐字段对照；章20/40等不额外发券。"
+  },
+  {
+    "requirement": "主线level_completed且firstComplete推进及池资格",
+    "status": "通过",
+    "evidence": "产品真实清空默认1–3和正式两幕；中间幕/退出/已存完成恢复/重玩不补发，关3开放墨墨资格。"
+  },
+  {
+    "requirement": "样板/fixture槽隔离",
+    "status": "通过",
+    "evidence": "三种非主线槽index=99清空不创建招募档；scope-comparison核对12样板原坐标。"
+  },
+  {
+    "requirement": "prepared及写失败不丢已完成事实",
+    "status": "通过",
+    "evidence": "持久化pendingMainLevels；三种终态+重载、直接完成/排队/授予拒写与保存重试。queue-witness记录固定候选和补记。"
+  },
+  {
+    "requirement": "视频前公开结果隐藏",
+    "status": "通过",
+    "evidence": "两来源、同ID100次、拒写与取消终态均无catId/reward；Product移除原始存档字段；granted才可读。"
+  },
+  {
+    "requirement": "同请求/保底/兑换及16/10上界回归",
+    "status": "通过",
+    "evidence": "旧64规则+3证明回归保留，新增40项；bounds.json重放全部最长见证。"
+  },
+  {
+    "requirement": "整条同步存档、坏档/未知版本不覆盖",
+    "status": "通过",
+    "evidence": "两平台真实适配往返；原存储键追加version=2合同，坏档阻止开局及设置写入；不推发旧档历史权益。"
+  },
+  {
+    "requirement": "新旧验收门与旧证据保护",
+    "status": "通过",
+    "evidence": "1159份既有产物哈希一致；P2-A兼容入口指向A2门，methods/日志/逐条表在本目录。"
+  },
+  {
+    "requirement": "微信包体、预算及离线工具排除",
+    "status": "通过",
+    "evidence": "game.js 71795字节，较2fd1f87增加10031；主包72085/262144字节；当前构建四组桩已验证。"
+  },
+  {
+    "requirement": "真人/微信真机/低端性能与真实广告",
+    "status": "未验证",
+    "evidence": "超出本片范围；本地合同通过不代表正式账号事务、广告链路或真机性能完成。"
+  }
+]
