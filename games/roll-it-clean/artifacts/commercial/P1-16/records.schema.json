@@ -1,0 +1,1089 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1-16 离线试玩记录合同",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "set",
+    "contentVersion",
+    "rulesVersion",
+    "dataKind",
+    "participantId",
+    "priorExperience",
+    "plannedOrder",
+    "events",
+    "observations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "set": {
+      "const": "revision-1.1"
+    },
+    "contentVersion": {
+      "const": "commercial-samples-v1.1"
+    },
+    "rulesVersion": {
+      "const": "whole-v1.1"
+    },
+    "dataKind": {
+      "type": "string",
+      "enum": [
+        "template",
+        "human-observation",
+        "synthetic-contract-example"
+      ]
+    },
+    "participantId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priorExperience": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plannedOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "first_start"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "restart"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "previousChallengeId"
+                ],
+                "properties": {
+                  "previousChallengeId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "resumed"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "from"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "enum": [
+                      "snapshot",
+                      "pending-original"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "stage_started"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "stage_completed"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "level_completed"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "input"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "outcome",
+                  "ribbonId",
+                  "reason"
+                ],
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "removed",
+                      "blocked",
+                      "cancelled",
+                      "blank"
+                    ]
+                  },
+                  "ribbonId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "covered",
+                      "exit",
+                      "both",
+                      null
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "failed"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "continue_granted"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "requestId",
+                  "delivery"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "tutorial",
+                      "emergency",
+                      "video"
+                    ]
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "delivery": {
+                    "type": "string",
+                    "enum": [
+                      "initial",
+                      "pending-original"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "hint_used"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "host_intervention"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "note"
+                ],
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "choice"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "choice",
+                  "extraReward"
+                ],
+                "properties": {
+                  "choice": {
+                    "type": "string",
+                    "enum": [
+                      "restart",
+                      "continue",
+                      "finish",
+                      "next-level",
+                      "replay"
+                    ]
+                  },
+                  "extraReward": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "saved_exit"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "abandoned"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "activity"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "checkpoint"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "eventId",
+              "sessionId",
+              "atMs",
+              "levelId",
+              "stageId",
+              "challengeId",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "const": "timing_state"
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "levelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "challengeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "foreground",
+                  "advertising",
+                  "loading",
+                  "transition",
+                  "rolling"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "observation",
+                      "operation",
+                      "paused"
+                    ]
+                  },
+                  "foreground": {
+                    "type": "boolean"
+                  },
+                  "advertising": {
+                    "type": "boolean"
+                  },
+                  "loading": {
+                    "type": "boolean"
+                  },
+                  "transition": {
+                    "type": "boolean"
+                  },
+                  "rolling": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "levelId",
+          "stageId",
+          "naturalStart",
+          "failureUnderstanding",
+          "transfer",
+          "voluntaryContinuation",
+          "diagnosticOnly",
+          "fatigue"
+        ],
+        "properties": {
+          "levelId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "naturalStart": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "failureUnderstanding": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transfer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "voluntaryContinuation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "diagnosticOnly": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "fatigue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$comment": "结构schema与parsePrototypeRecords共享字段定义；跨字段归属、时间及挑战生命周期另由summarizeRecords校验。"
+}

@@ -14,7 +14,8 @@
     "wechat:preview": "node scripts/wechat-preview.mjs preview",
     "wechat:upload": "node scripts/wechat-preview.mjs upload",
     "check": "node scripts/check-architecture.mjs && tsc -p tsconfig.shared.json && node scripts/test-budget.mjs",
-    "report:levels": "node scripts/report-levels.mjs"
+    "report:levels": "node scripts/report-levels.mjs",
+    "report:prototype": "node scripts/report-prototype.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",

@@ -1,0 +1,1290 @@
+[
+  {
+    "levelId": "T1",
+    "stageId": "T1-s1",
+    "sourceTask": "P1-11",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-11/T1-320-initial.png",
+        "href": "../P1-11/T1-320-initial.png",
+        "bytes": 376457,
+        "sha256": "204eb8958b8a95346e71fe73ade085a3a2dc802cd3a8afb502bd4572fb2ac2f6"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-11/T1-320-completed.png",
+        "href": "../P1-11/T1-320-completed.png",
+        "bytes": 763869,
+        "sha256": "d4d8f5dfb7636c3ee4498bd8d94af822a480c0c2306afe3d1e1db32ef3b907b2"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-11/T1-390-initial.png",
+        "href": "../P1-11/T1-390-initial.png",
+        "bytes": 447593,
+        "sha256": "5280c14383b4448ae3f237b07fb329466d44c0a2bd9b367095712ee80ef6a72a"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-11/T1-390-completed.png",
+        "href": "../P1-11/T1-390-completed.png",
+        "bytes": 994688,
+        "sha256": "87495460d808e9f460fc382778e4a6e0b369514852723972562c76919da05164"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-11/T1-1280-initial.png",
+        "href": "../P1-11/T1-1280-initial.png",
+        "bytes": 595280,
+        "sha256": "bc0b3f527ef8538e8966c80c50155e6013226ab1e181cbf9af1b482fdcbc9756"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-11/T1-1280-completed.png",
+        "href": "../P1-11/T1-1280-completed.png",
+        "bytes": 1323080,
+        "sha256": "c4a16b1ee4b8485d9f8ddfbe75777d33492da9cd20dab811816a865b583179e9"
+      }
+    ]
+  },
+  {
+    "levelId": "T2",
+    "stageId": "T2-s1",
+    "sourceTask": "P1-11",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-11/T2-320-initial.png",
+        "href": "../P1-11/T2-320-initial.png",
+        "bytes": 442558,
+        "sha256": "be1b99da35e5ac3c6703836ce4861e7b3454d00b87122d2045aa035931a4e335"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-11/T2-320-completed.png",
+        "href": "../P1-11/T2-320-completed.png",
+        "bytes": 765542,
+        "sha256": "94daab7cf57302c7f34ccd76c5013fea6ef7a7380ca38ef269239a22f9cc67f3"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-11/T2-390-initial.png",
+        "href": "../P1-11/T2-390-initial.png",
+        "bytes": 542097,
+        "sha256": "c87b2adaf8321c4a9eea090e86f703df1beb774b9614addea401649856a54f52"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-11/T2-390-completed.png",
+        "href": "../P1-11/T2-390-completed.png",
+        "bytes": 996666,
+        "sha256": "50fd52360bd88aededfe32279941a18028af8f8237e2c74ad90da0417d3b8111"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-11/T2-1280-initial.png",
+        "href": "../P1-11/T2-1280-initial.png",
+        "bytes": 725808,
+        "sha256": "4ac011cf7e555c09aaebb68eae19442c8dfe3d3361b64c143c028a3033dc9233"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-11/T2-1280-completed.png",
+        "href": "../P1-11/T2-1280-completed.png",
+        "bytes": 1324660,
+        "sha256": "ca622ab8ae6e19e56ae97ae387e36f56a5d06dfeb44666a46aaf8a4ed4e1643b"
+      }
+    ]
+  },
+  {
+    "levelId": "O1",
+    "stageId": "O1-s1",
+    "sourceTask": "P1-12",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O1-320-s1-initial.png",
+        "href": "../P1-12/O1-320-s1-initial.png",
+        "bytes": 500567,
+        "sha256": "bf187ef691a611a92288f09bc7fc18ab0a61fc6f1c88408947f6b950ef21c832"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O1-320-s1-completed.png",
+        "href": "../P1-12/O1-320-s1-completed.png",
+        "bytes": 312422,
+        "sha256": "03deb3eafa7532fbfe5a65bce9188bb47fa85e78f4ba3ef889e4a7bbd4393747"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O1-390-s1-initial.png",
+        "href": "../P1-12/O1-390-s1-initial.png",
+        "bytes": 618265,
+        "sha256": "13ee50ca2b8b49615812cd379d2b8b7aeb05638a8299d03acbec034f978cd8b9"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O1-390-s1-completed.png",
+        "href": "../P1-12/O1-390-s1-completed.png",
+        "bytes": 378173,
+        "sha256": "0a5939a715f574174638f4446da415218a796e6055b238bcca23b9025ada95c1"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O1-1280-s1-initial.png",
+        "href": "../P1-12/O1-1280-s1-initial.png",
+        "bytes": 839405,
+        "sha256": "e39266d4af1afedde7b41210625da5bbd8784c7cdec785f55d67033eba8b1607"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O1-1280-s1-completed.png",
+        "href": "../P1-12/O1-1280-s1-completed.png",
+        "bytes": 433574,
+        "sha256": "47178877b20fbd282c4fe8d63f9ade4a71462d1aa5d74a002273691093a9e284"
+      }
+    ]
+  },
+  {
+    "levelId": "O1",
+    "stageId": "O1-s2",
+    "sourceTask": "P1-12",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O1-320-s2-initial.png",
+        "href": "../P1-12/O1-320-s2-initial.png",
+        "bytes": 504437,
+        "sha256": "c772b1db9fd6f05aad8b675481f86df55e89d5e56697436c3923716fd2569d7c"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O1-320-s2-completed.png",
+        "href": "../P1-12/O1-320-s2-completed.png",
+        "bytes": 767488,
+        "sha256": "2eb7bb17986b8bf93a1578fece949d3ccd63113b7837adf256ba99198d7a2eb3"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O1-390-s2-initial.png",
+        "href": "../P1-12/O1-390-s2-initial.png",
+        "bytes": 626874,
+        "sha256": "66e6792a3756497fb89d22d932c518a65f4b2d453b518d3f604060514a8ebb9a"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O1-390-s2-completed.png",
+        "href": "../P1-12/O1-390-s2-completed.png",
+        "bytes": 998698,
+        "sha256": "f2a8c189534c883f4a88ab4a27e13b4a03747e66e8b95c3bfbd6bbee4b99e38a"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O1-1280-s2-initial.png",
+        "href": "../P1-12/O1-1280-s2-initial.png",
+        "bytes": 855094,
+        "sha256": "7f862dea74fa5e7426f18ab488355acef03dfe7661599e0c46b2da5e3ef96eb6"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O1-1280-s2-completed.png",
+        "href": "../P1-12/O1-1280-s2-completed.png",
+        "bytes": 1328116,
+        "sha256": "4228ee1929dda7361581f9979a2a0c15e8f14cf30010ca65e5ef6ca6cac4fb19"
+      }
+    ]
+  },
+  {
+    "levelId": "O2",
+    "stageId": "O2-s1",
+    "sourceTask": "P1-12",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O2-320-s1-initial.png",
+        "href": "../P1-12/O2-320-s1-initial.png",
+        "bytes": 548192,
+        "sha256": "5682ed8cd083b12d2c346d41bf4135ceaa4f47e24948ff1931c7c180f4523326"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O2-320-s1-completed.png",
+        "href": "../P1-12/O2-320-s1-completed.png",
+        "bytes": 311370,
+        "sha256": "c32be31abd3db8b545ddf990999df160a4bd4d8d0c5983e6b3adaabc3c0cef2a"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O2-390-s1-initial.png",
+        "href": "../P1-12/O2-390-s1-initial.png",
+        "bytes": 689604,
+        "sha256": "96a03e6ef44baede5838088cbb8cd11ea320decf4b49bf3a32027883ec806e2a"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O2-390-s1-completed.png",
+        "href": "../P1-12/O2-390-s1-completed.png",
+        "bytes": 386495,
+        "sha256": "2388c1cff66f020754334413c6bbcd6de44a9652e2bf95e405c973d1e57f399f"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O2-1280-s1-initial.png",
+        "href": "../P1-12/O2-1280-s1-initial.png",
+        "bytes": 872557,
+        "sha256": "452c44472a6d3c176d48608ca388cffec2280db8d8a1327d0422e6e9391496e5"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O2-1280-s1-completed.png",
+        "href": "../P1-12/O2-1280-s1-completed.png",
+        "bytes": 442480,
+        "sha256": "fcbc61e40deea703552dd8fe031d553ad94dd30987d5e38efe2c649f08cc07e1"
+      }
+    ]
+  },
+  {
+    "levelId": "O2",
+    "stageId": "O2-s2",
+    "sourceTask": "P1-12",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O2-320-s2-initial.png",
+        "href": "../P1-12/O2-320-s2-initial.png",
+        "bytes": 508662,
+        "sha256": "d22855369c9c2114944d9ffcb00e2bc46245993ebed935eb9d849aa14e106eda"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O2-320-s2-completed.png",
+        "href": "../P1-12/O2-320-s2-completed.png",
+        "bytes": 767488,
+        "sha256": "2eb7bb17986b8bf93a1578fece949d3ccd63113b7837adf256ba99198d7a2eb3"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O2-390-s2-initial.png",
+        "href": "../P1-12/O2-390-s2-initial.png",
+        "bytes": 633642,
+        "sha256": "2f796270188caf06cf9c39fb47c20af9f8a135aba25ba49feadc7572848071a3"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O2-390-s2-completed.png",
+        "href": "../P1-12/O2-390-s2-completed.png",
+        "bytes": 998698,
+        "sha256": "f2a8c189534c883f4a88ab4a27e13b4a03747e66e8b95c3bfbd6bbee4b99e38a"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O2-1280-s2-initial.png",
+        "href": "../P1-12/O2-1280-s2-initial.png",
+        "bytes": 810040,
+        "sha256": "12424a8c9ebbca5f41b7713d3cda0cacdae7ea913661f4f531695bf16965db5f"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O2-1280-s2-completed.png",
+        "href": "../P1-12/O2-1280-s2-completed.png",
+        "bytes": 1328116,
+        "sha256": "4228ee1929dda7361581f9979a2a0c15e8f14cf30010ca65e5ef6ca6cac4fb19"
+      }
+    ]
+  },
+  {
+    "levelId": "O3",
+    "stageId": "O3-s1",
+    "sourceTask": "P1-12",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O3-320-s1-initial.png",
+        "href": "../P1-12/O3-320-s1-initial.png",
+        "bytes": 581031,
+        "sha256": "c3a9d1f05e165ae9d68289ca9a44f79a6e44ed111d45829b33a2312e03c18d84"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O3-320-s1-completed.png",
+        "href": "../P1-12/O3-320-s1-completed.png",
+        "bytes": 309444,
+        "sha256": "fc55008c998c8a02d3a774e543e1a4ee2587b05ffc174d70456018743cfc87e4"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O3-390-s1-initial.png",
+        "href": "../P1-12/O3-390-s1-initial.png",
+        "bytes": 732169,
+        "sha256": "08a813e2a982faf027281531b119cbba21f0cb593d97533a963760cb168ab544"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O3-390-s1-completed.png",
+        "href": "../P1-12/O3-390-s1-completed.png",
+        "bytes": 359718,
+        "sha256": "8843cbbd833b839eda5053128e0cc966b85f20e887d174635af42ac4de428c59"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O3-1280-s1-initial.png",
+        "href": "../P1-12/O3-1280-s1-initial.png",
+        "bytes": 995194,
+        "sha256": "8e30d5f3ba0b3cfd384f549b9429a91380ade9ed3581487c18374ec7588d41de"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O3-1280-s1-completed.png",
+        "href": "../P1-12/O3-1280-s1-completed.png",
+        "bytes": 429338,
+        "sha256": "a658652d67e87b568a167dccdd4ec19e37373eee2aaaf65b666cb2c26971086a"
+      }
+    ]
+  },
+  {
+    "levelId": "O3",
+    "stageId": "O3-s2",
+    "sourceTask": "P1-12",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O3-320-s2-initial.png",
+        "href": "../P1-12/O3-320-s2-initial.png",
+        "bytes": 501309,
+        "sha256": "dfd5cac0fc19f40b9af4934cb398a0c748884075695354123ad636ac8fede8d9"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O3-320-s2-completed.png",
+        "href": "../P1-12/O3-320-s2-completed.png",
+        "bytes": 768046,
+        "sha256": "3eebc4222947ff490435738eda519b4a824c739d1adb6708a35a594dfae5d425"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O3-390-s2-initial.png",
+        "href": "../P1-12/O3-390-s2-initial.png",
+        "bytes": 620185,
+        "sha256": "74ab233c291823e00e714defd41b16804f1f34dc2dd44be7576585a7751c1e2b"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O3-390-s2-completed.png",
+        "href": "../P1-12/O3-390-s2-completed.png",
+        "bytes": 999519,
+        "sha256": "f29c99a573bebc5f5cf29850032d9717cce9432ddccebe24e2acf998d0f9ff7d"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-12/O3-1280-s2-initial.png",
+        "href": "../P1-12/O3-1280-s2-initial.png",
+        "bytes": 842980,
+        "sha256": "50864a426ee93c96465db57a66738678f081291e147ecbf9f40b7e52f8e1161a"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-12/O3-1280-s2-completed.png",
+        "href": "../P1-12/O3-1280-s2-completed.png",
+        "bytes": 1329533,
+        "sha256": "1ebd75927681688ba0b349f4fd6c87cba4ab230c2f7bfa8402c4ec3e0a635282"
+      }
+    ]
+  },
+  {
+    "levelId": "M1",
+    "stageId": "M1-s1",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M1-320-s1-initial.png",
+        "href": "../P1-13/M1-320-s1-initial.png",
+        "bytes": 600900,
+        "sha256": "bef76904714d676febaf8d39040cce402644f497a670dc2d56222f4aaf85c3c1"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M1-320-s1-completed.png",
+        "href": "../P1-13/M1-320-s1-completed.png",
+        "bytes": 311588,
+        "sha256": "1f50e69a6d87ce0482af75beaaa9971dd24c88cf32127a2f05da7a29f8b3041e"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M1-390-s1-initial.png",
+        "href": "../P1-13/M1-390-s1-initial.png",
+        "bytes": 763369,
+        "sha256": "c202ad3c19d6b3fa56c859507fc724a7f98b10ad1a125c05824076ef41593788"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M1-390-s1-completed.png",
+        "href": "../P1-13/M1-390-s1-completed.png",
+        "bytes": 372334,
+        "sha256": "064658b3581ae23837c4c885ec903085bd8c910b688e9100b2fadf03717cdc96"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M1-1280-s1-initial.png",
+        "href": "../P1-13/M1-1280-s1-initial.png",
+        "bytes": 1029887,
+        "sha256": "e0797d6c6086a23132f9f848b46e8e7612bfb39df3e36c9e57598e7c5da9ae9d"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M1-1280-s1-completed.png",
+        "href": "../P1-13/M1-1280-s1-completed.png",
+        "bytes": 440529,
+        "sha256": "bc4b691539468f4837e1d585244a5a1f5e47d5c779844b51eb8e732d6892deb7"
+      }
+    ]
+  },
+  {
+    "levelId": "M1",
+    "stageId": "M1-s2",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M1-320-s2-initial.png",
+        "href": "../P1-13/M1-320-s2-initial.png",
+        "bytes": 798432,
+        "sha256": "f2a5902fec663d31fb8f462fb3de7a9b0cb62c36b863408c824c8899789ad48c"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M1-320-s2-completed.png",
+        "href": "../P1-13/M1-320-s2-completed.png",
+        "bytes": 770081,
+        "sha256": "e189acecff8b1c679cdaa66530bb24fc1ced969d83bcef5413f3db8a8a056930"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M1-390-s2-initial.png",
+        "href": "../P1-13/M1-390-s2-initial.png",
+        "bytes": 817060,
+        "sha256": "0dbfd0e395dc67c24c73e15e3cfec5dec17659460d9f70bb5b8be3cfa0327c64"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M1-390-s2-completed.png",
+        "href": "../P1-13/M1-390-s2-completed.png",
+        "bytes": 1001917,
+        "sha256": "75dfaf5b51207c2f74f3f4ed9b48aafb64ece27ba99f3a9ebe7a0dcea9b6177c"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M1-1280-s2-initial.png",
+        "href": "../P1-13/M1-1280-s2-initial.png",
+        "bytes": 982928,
+        "sha256": "c92820c0c8121b5668db9e557a6e179e62c45f579b8243c21f6698419ce3cbbc"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M1-1280-s2-completed.png",
+        "href": "../P1-13/M1-1280-s2-completed.png",
+        "bytes": 1332563,
+        "sha256": "49e20eee3f421081bc9eed5f3f55a487a1f57474e724fdb0d5683ddb3bf0e60b"
+      }
+    ]
+  },
+  {
+    "levelId": "M2",
+    "stageId": "M2-s1",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-320-s1-initial.png",
+        "href": "../P1-13/M2-320-s1-initial.png",
+        "bytes": 786875,
+        "sha256": "097534d046e475b7f8c0dd3df53434e50f7fb3c12c988aef9315a3629c728721"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-320-s1-completed.png",
+        "href": "../P1-13/M2-320-s1-completed.png",
+        "bytes": 344993,
+        "sha256": "5c6198c3d5991f7ece8deab4f739bb051644c4ac2246e4a9c3956e37d9c98980"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-390-s1-initial.png",
+        "href": "../P1-13/M2-390-s1-initial.png",
+        "bytes": 860747,
+        "sha256": "c4dba22062ed44ad50da0e81542296a0229a0c1ad22d8240723da5450d156825"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-390-s1-completed.png",
+        "href": "../P1-13/M2-390-s1-completed.png",
+        "bytes": 408549,
+        "sha256": "89aba53988d017b0f850227736284828943e2906d09761b839b7a8e002683b67"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-1280-s1-initial.png",
+        "href": "../P1-13/M2-1280-s1-initial.png",
+        "bytes": 1037178,
+        "sha256": "aed4c6d19bddc19ebddf8c38959991b8bd485a64753d349ce9f376d94e906312"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-1280-s1-completed.png",
+        "href": "../P1-13/M2-1280-s1-completed.png",
+        "bytes": 475213,
+        "sha256": "daa51f90428bf5cf302a58c6a1a8c39331c8b6e87e1533eb8474d04299fd9f74"
+      }
+    ]
+  },
+  {
+    "levelId": "M2",
+    "stageId": "M2-s2",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-320-s2-initial.png",
+        "href": "../P1-13/M2-320-s2-initial.png",
+        "bytes": 512859,
+        "sha256": "ff8170f75113459acddec1f1e71e16f6afe688da2faf42a807f0433853ad0db6"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-320-s2-completed.png",
+        "href": "../P1-13/M2-320-s2-completed.png",
+        "bytes": 309572,
+        "sha256": "08c004d2dd8880870494dd48af33dcff07e92dfc36c1395efb080dc81ca9ae9c"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-390-s2-initial.png",
+        "href": "../P1-13/M2-390-s2-initial.png",
+        "bytes": 641305,
+        "sha256": "f89b509278863c15ad7acee29edd11f22b29bfb62897248a465d1bd64aa6148e"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-390-s2-completed.png",
+        "href": "../P1-13/M2-390-s2-completed.png",
+        "bytes": 366603,
+        "sha256": "21317e4c5977204bbe5b0cf0e2ae1f9342c17b0d35a4c9ed8119c1e2f13d4bca"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-1280-s2-initial.png",
+        "href": "../P1-13/M2-1280-s2-initial.png",
+        "bytes": 820014,
+        "sha256": "9f0ca249cd161b4ef8c160d3e4beae994ce99c60934bc017f8c2c7ff311d5261"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-1280-s2-completed.png",
+        "href": "../P1-13/M2-1280-s2-completed.png",
+        "bytes": 426956,
+        "sha256": "8e8d76e387939e7ec4891510627f96e9d1247ca686f204dac734a17dc07ac2e1"
+      }
+    ]
+  },
+  {
+    "levelId": "M2",
+    "stageId": "M2-s3",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-320-s3-initial.png",
+        "href": "../P1-13/M2-320-s3-initial.png",
+        "bytes": 454269,
+        "sha256": "7e43d2d6151af66b91af6132f6323131f38d512b203215daa72fa18598a391d3"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-320-s3-completed.png",
+        "href": "../P1-13/M2-320-s3-completed.png",
+        "bytes": 768482,
+        "sha256": "3faa8a399906389c986fd58ef1667946f4b3126550761261fa62f7085be1c6fd"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-390-s3-initial.png",
+        "href": "../P1-13/M2-390-s3-initial.png",
+        "bytes": 557266,
+        "sha256": "5e69ab4592e09c65c4bfc78f4f9c906b93991232c893f413f94371b0b52425fc"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-390-s3-completed.png",
+        "href": "../P1-13/M2-390-s3-completed.png",
+        "bytes": 999642,
+        "sha256": "1d756f85e7d8b7094aa3cc269aff44349ff54a516a5744eeb77cb2915b0f4091"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-1280-s3-initial.png",
+        "href": "../P1-13/M2-1280-s3-initial.png",
+        "bytes": 701684,
+        "sha256": "10f2a333913352cc0875eae71135da718434e49e58db57a4e4290ef2e2ec6a04"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-1280-s3-completed.png",
+        "href": "../P1-13/M2-1280-s3-completed.png",
+        "bytes": 1330095,
+        "sha256": "f8621bd6a7280eb1e9cab70a0d370bc08412255d6ffa5f54461e70e7cf7a3d68"
+      }
+    ]
+  },
+  {
+    "levelId": "M3",
+    "stageId": "M3-s1",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M3-320-s1-initial.png",
+        "href": "../P1-13/M3-320-s1-initial.png",
+        "bytes": 579474,
+        "sha256": "080a5c3e747e772d70094fd000d6130e32a9db1a4c8bebc0ff1725445f886665"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M3-320-s1-completed.png",
+        "href": "../P1-13/M3-320-s1-completed.png",
+        "bytes": 304527,
+        "sha256": "fc62e8be7836cb18494246bae84f45a8ee1a26a9fc002e77e9ecb5f6f852b6d8"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M3-390-s1-initial.png",
+        "href": "../P1-13/M3-390-s1-initial.png",
+        "bytes": 732706,
+        "sha256": "1fa46c2e5ccb100a7532380beed847d12222c77b21d674b2600b032a15d08f3f"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M3-390-s1-completed.png",
+        "href": "../P1-13/M3-390-s1-completed.png",
+        "bytes": 368213,
+        "sha256": "01a0dd760e3610637c25ed9f47d82cf8063a8ecb440246b5e0baab379f7eb30e"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M3-1280-s1-initial.png",
+        "href": "../P1-13/M3-1280-s1-initial.png",
+        "bytes": 1001157,
+        "sha256": "0bdebc40562cf59b575f21aec4f389b4666c931a7a83c093c9e523eae8583656"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M3-1280-s1-completed.png",
+        "href": "../P1-13/M3-1280-s1-completed.png",
+        "bytes": 441537,
+        "sha256": "33f47303c0f85e200b769bf6ff33428a52541b76abd59205bb12089e96aa9b09"
+      }
+    ]
+  },
+  {
+    "levelId": "M3",
+    "stageId": "M3-s2",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M3-320-s2-initial.png",
+        "href": "../P1-13/M3-320-s2-initial.png",
+        "bytes": 607227,
+        "sha256": "a0b72cdf12083c773228a63f0d1926bf6974ceb82549a7b9eb116f94ae6eaa32"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M3-320-s2-completed.png",
+        "href": "../P1-13/M3-320-s2-completed.png",
+        "bytes": 770081,
+        "sha256": "e189acecff8b1c679cdaa66530bb24fc1ced969d83bcef5413f3db8a8a056930"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M3-390-s2-initial.png",
+        "href": "../P1-13/M3-390-s2-initial.png",
+        "bytes": 769019,
+        "sha256": "b5a6efbde313fad34f14863a9ac6a0e39535d7f02e62209d5dad927ed11075d7"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M3-390-s2-completed.png",
+        "href": "../P1-13/M3-390-s2-completed.png",
+        "bytes": 1001917,
+        "sha256": "75dfaf5b51207c2f74f3f4ed9b48aafb64ece27ba99f3a9ebe7a0dcea9b6177c"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M3-1280-s2-initial.png",
+        "href": "../P1-13/M3-1280-s2-initial.png",
+        "bytes": 1021940,
+        "sha256": "1f636346cd32c58b9bbb1755f1de7a9045c49d2a1ec09ce0d3915491b1c8e9a2"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M3-1280-s2-completed.png",
+        "href": "../P1-13/M3-1280-s2-completed.png",
+        "bytes": 1332563,
+        "sha256": "49e20eee3f421081bc9eed5f3f55a487a1f57474e724fdb0d5683ddb3bf0e60b"
+      }
+    ]
+  },
+  {
+    "levelId": "C1",
+    "stageId": "C1-s1",
+    "sourceTask": "P1-14",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-320-s1-initial.png",
+        "href": "../P1-14/C1-320-s1-initial.png",
+        "bytes": 610816,
+        "sha256": "22d60b9f84fd524ac05c6ef2bae68ce715c0a1f96df2f9b1661fc77b8d1f76a9"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-320-s1-completed.png",
+        "href": "../P1-14/C1-320-s1-completed.png",
+        "bytes": 327212,
+        "sha256": "c15557efe4801e36ff8b9fb532b35c65d40c213477ffbf21e8044c0f782e86cf"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-390-s1-initial.png",
+        "href": "../P1-14/C1-390-s1-initial.png",
+        "bytes": 778070,
+        "sha256": "ae7f164dfbb07900a0918ab5615462539f3c8f0d38638babfa84a0d585016f61"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-390-s1-completed.png",
+        "href": "../P1-14/C1-390-s1-completed.png",
+        "bytes": 398985,
+        "sha256": "ac7e0af207731616163a60f68e18aff17e571d2278d703a64a59f771a6cd8e45"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-1280-s1-initial.png",
+        "href": "../P1-14/C1-1280-s1-initial.png",
+        "bytes": 1056259,
+        "sha256": "c02348af22dbd859da7cdb3840627a44461e3cc661ca768887d5cc83af98bcaf"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-1280-s1-completed.png",
+        "href": "../P1-14/C1-1280-s1-completed.png",
+        "bytes": 479804,
+        "sha256": "d884fa2c04016195d4bed81f476b5f401fee3d9c73b11a813be4c36366c182ac"
+      }
+    ]
+  },
+  {
+    "levelId": "C1",
+    "stageId": "C1-s2",
+    "sourceTask": "P1-14",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-320-s2-initial.png",
+        "href": "../P1-14/C1-320-s2-initial.png",
+        "bytes": 591705,
+        "sha256": "a33357213e71a63ddb53a2c7814c35f7d942f0ecfe238b7ddc1920dbb1827a2d"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-320-s2-completed.png",
+        "href": "../P1-14/C1-320-s2-completed.png",
+        "bytes": 768630,
+        "sha256": "7064d3a37d274949590726aa6a1306902fdc85f2be6036f3abfcb64dd3681839"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-390-s2-initial.png",
+        "href": "../P1-14/C1-390-s2-initial.png",
+        "bytes": 748061,
+        "sha256": "16dac5f854a4c133122e2e5be47d6f5635942ae541d501f939f42190f4915a68"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-390-s2-completed.png",
+        "href": "../P1-14/C1-390-s2-completed.png",
+        "bytes": 1000022,
+        "sha256": "55e0a5b1238195e840dc3d0a5bbdf52507c8ecc7fd8279e571de2142a892ec28"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-1280-s2-initial.png",
+        "href": "../P1-14/C1-1280-s2-initial.png",
+        "bytes": 912758,
+        "sha256": "1538398b905fbb023990fc2a213da288c130ba83839d71685638c49e6ddc0b2f"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-1280-s2-completed.png",
+        "href": "../P1-14/C1-1280-s2-completed.png",
+        "bytes": 1330335,
+        "sha256": "51107b861567b888f246f2924deecfdd48c0419e19e23023049a141a31442088"
+      }
+    ]
+  },
+  {
+    "levelId": "C2",
+    "stageId": "C2-s1",
+    "sourceTask": "P1-14",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-320-s1-initial.png",
+        "href": "../P1-14/C2-320-s1-initial.png",
+        "bytes": 590609,
+        "sha256": "039eba89adeb360dca9fadbe20c4ccfe666cf2fa33e6676e3f428b7e0b5e93bd"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-320-s1-completed.png",
+        "href": "../P1-14/C2-320-s1-completed.png",
+        "bytes": 314143,
+        "sha256": "b95c11c0f66c1c7bec24afd9fe952a0cf32e07f709a34e8b0a656ae72f5b7a6a"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-390-s1-initial.png",
+        "href": "../P1-14/C2-390-s1-initial.png",
+        "bytes": 748937,
+        "sha256": "31c60194f86af6b25079991a761307a51a4b38adf3af8a7384cf0c9aba421369"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-390-s1-completed.png",
+        "href": "../P1-14/C2-390-s1-completed.png",
+        "bytes": 379420,
+        "sha256": "3f9306e8dcc35bd036ec9f4a24811c466181ad6947ac7b0f55a6e288691f5a5b"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-1280-s1-initial.png",
+        "href": "../P1-14/C2-1280-s1-initial.png",
+        "bytes": 1005973,
+        "sha256": "9ae7c5ef0f78c619f0aaeb3387f673ca84e1a869ba3b9fe90f96fd384cd20b8b"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-1280-s1-completed.png",
+        "href": "../P1-14/C2-1280-s1-completed.png",
+        "bytes": 447930,
+        "sha256": "05374b6d280bc8a11a279ca06126429d9a301af0775aadb38a5c5d05dd7576b5"
+      }
+    ]
+  },
+  {
+    "levelId": "C2",
+    "stageId": "C2-s2",
+    "sourceTask": "P1-14",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-320-s2-initial.png",
+        "href": "../P1-14/C2-320-s2-initial.png",
+        "bytes": 540343,
+        "sha256": "c370100c053fd1ee4fc76963a3d776fea7bd708d6ebce0bfad8c47b2a680e776"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-320-s2-completed.png",
+        "href": "../P1-14/C2-320-s2-completed.png",
+        "bytes": 318378,
+        "sha256": "c802a21abb13a10a4de5e9a1d47f83e056465213eea7a62d784e1c4c3ec19c4d"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-390-s2-initial.png",
+        "href": "../P1-14/C2-390-s2-initial.png",
+        "bytes": 683558,
+        "sha256": "266ae2080f4697c855b56119e09244c09e5ddfb3ab7f1048deaaa193dfa750e2"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-390-s2-completed.png",
+        "href": "../P1-14/C2-390-s2-completed.png",
+        "bytes": 368712,
+        "sha256": "9066e944d06c3882c7c1675043aae337e8374f9c3b3cd854f0dfb940f37c18d5"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-1280-s2-initial.png",
+        "href": "../P1-14/C2-1280-s2-initial.png",
+        "bytes": 926336,
+        "sha256": "0111eafdc8e765145652f494f649cc6769ccf0f72b930c3235e421f8907a306a"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-1280-s2-completed.png",
+        "href": "../P1-14/C2-1280-s2-completed.png",
+        "bytes": 439165,
+        "sha256": "641b4668f0d938f6d3982a197093611d1f29e670474449f252bbf5f9ea3053e7"
+      }
+    ]
+  },
+  {
+    "levelId": "C2",
+    "stageId": "C2-s3",
+    "sourceTask": "P1-14",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-320-s3-initial.png",
+        "href": "../P1-14/C2-320-s3-initial.png",
+        "bytes": 542008,
+        "sha256": "1bc8df35498b96493e51f6b83022c236659a82b4adeb5f2a7f7f9856ec9d2561"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-320-s3-completed.png",
+        "href": "../P1-14/C2-320-s3-completed.png",
+        "bytes": 769127,
+        "sha256": "344eb54bb0ed797f6c7571c732067c2a8bba63e9d9852b1e428b6fc6dcdf5b0e"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-390-s3-initial.png",
+        "href": "../P1-14/C2-390-s3-initial.png",
+        "bytes": 676453,
+        "sha256": "d0d69ae4f94b6e22f1b15596527d0f224aa310bd41401061f25846508aca7af6"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-390-s3-completed.png",
+        "href": "../P1-14/C2-390-s3-completed.png",
+        "bytes": 1000581,
+        "sha256": "429688fb0e2870c5cb2684657faaebd24277f349ff1ed64952ecb73a2fe432b1"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C2-1280-s3-initial.png",
+        "href": "../P1-14/C2-1280-s3-initial.png",
+        "bytes": 919907,
+        "sha256": "65d7f9877cd5bafc3bd2ad640eb3b303703ef775091f3965d739ff4c1ac603eb"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C2-1280-s3-completed.png",
+        "href": "../P1-14/C2-1280-s3-completed.png",
+        "bytes": 1330494,
+        "sha256": "53a1a12476714a5394b3e7f1e6a14ce14e369bea54c6391767dac6e281010d6f"
+      }
+    ]
+  },
+  {
+    "levelId": "R1",
+    "stageId": "R1-s1",
+    "sourceTask": "P1-15",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R1-320-s1-initial.png",
+        "href": "../P1-15/R1-320-s1-initial.png",
+        "bytes": 469814,
+        "sha256": "b02d0aafa2acf490af851f0ca8aab24923082d2160363f6b5872b8647600d6b6"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R1-320-s1-completed.png",
+        "href": "../P1-15/R1-320-s1-completed.png",
+        "bytes": 766168,
+        "sha256": "08a2e332f94800abc54c0b4e22806e23d9812601b4c927ba67eff2a9cf201bfa"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R1-390-s1-initial.png",
+        "href": "../P1-15/R1-390-s1-initial.png",
+        "bytes": 583390,
+        "sha256": "2b7d1e846b4e9129e9caab2dfe04c74008da47a47a5a498f62e5d57dc2172208"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R1-390-s1-completed.png",
+        "href": "../P1-15/R1-390-s1-completed.png",
+        "bytes": 997299,
+        "sha256": "bd17a1c3d4908f2888af89287d691630af431120a36e6245f4e47030a68d7527"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R1-1280-s1-initial.png",
+        "href": "../P1-15/R1-1280-s1-initial.png",
+        "bytes": 787192,
+        "sha256": "e4eb8796c2699dabaa887094795a50470b64c2d5e4e8156becb984da9aaa31ae"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R1-1280-s1-completed.png",
+        "href": "../P1-15/R1-1280-s1-completed.png",
+        "bytes": 1326289,
+        "sha256": "225029a9a75d8f80c158deedce7ca2cf70d41a9965890a2c869673736d4ac4fc"
+      }
+    ]
+  },
+  {
+    "levelId": "R2",
+    "stageId": "R2-s1",
+    "sourceTask": "P1-15",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-320-s1-initial.png",
+        "href": "../P1-15/R2-320-s1-initial.png",
+        "bytes": 503318,
+        "sha256": "25828af17b3630cc13a50e76a02ae940d6ea71acbb649e93ad1fa8ece952f9ea"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-320-s1-completed.png",
+        "href": "../P1-15/R2-320-s1-completed.png",
+        "bytes": 314857,
+        "sha256": "dd77df17b3611223f4733562bacb0e19c441c9987641816f3068422696345c18"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-390-s1-initial.png",
+        "href": "../P1-15/R2-390-s1-initial.png",
+        "bytes": 620711,
+        "sha256": "6bdd28a69d6d60aadbf60d1f5ad197b6acb13a4ce02374f4c6609d20a8dcda4c"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-390-s1-completed.png",
+        "href": "../P1-15/R2-390-s1-completed.png",
+        "bytes": 378713,
+        "sha256": "88084f967d3534c624b6c3c383121da163911821f7c56840f1d3015f373e89f8"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-1280-s1-initial.png",
+        "href": "../P1-15/R2-1280-s1-initial.png",
+        "bytes": 779605,
+        "sha256": "49643c08b58ed289a8c318979866a1e70d46a67ece7c20c20aa66f9c01dd8bc3"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-1280-s1-completed.png",
+        "href": "../P1-15/R2-1280-s1-completed.png",
+        "bytes": 433192,
+        "sha256": "058b28d7de3fdac5cb4bf609314c63120f987d323cef3889f5ed66d33c25277f"
+      }
+    ]
+  },
+  {
+    "levelId": "R2",
+    "stageId": "R2-s2",
+    "sourceTask": "P1-15",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-320-s2-initial.png",
+        "href": "../P1-15/R2-320-s2-initial.png",
+        "bytes": 499025,
+        "sha256": "aa5804d71bd6874c887cfbeb94abee858b977263e7edb921580d4cf35cb9faf3"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-320-s2-completed.png",
+        "href": "../P1-15/R2-320-s2-completed.png",
+        "bytes": 764772,
+        "sha256": "975e2d0aaa8c009c18ec75d9718266267c1cead13f69e8fbf520a6338c76493c"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-390-s2-initial.png",
+        "href": "../P1-15/R2-390-s2-initial.png",
+        "bytes": 597901,
+        "sha256": "b7071fdc8c36ad6e365f094462755c0c754f5fb37fb306874530d10fc97dc632"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-390-s2-completed.png",
+        "href": "../P1-15/R2-390-s2-completed.png",
+        "bytes": 995614,
+        "sha256": "e5c793dde294565d9641540f2e83d37bd592691c85cb27aa45a5d78647791abc"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-1280-s2-initial.png",
+        "href": "../P1-15/R2-1280-s2-initial.png",
+        "bytes": 742731,
+        "sha256": "6e306460748f340f0eab3b7344dbb5d64dface082b1630052fbde12eab65f29f"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-1280-s2-completed.png",
+        "href": "../P1-15/R2-1280-s2-completed.png",
+        "bytes": 1323885,
+        "sha256": "35f7adf2c6b12819768752ec2b6d815192b8211e3262fc049353069bf05cf0ec"
+      }
+    ]
+  }
+]

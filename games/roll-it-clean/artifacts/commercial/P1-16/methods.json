@@ -1,0 +1,25 @@
+{
+  "states": {
+    "kind": "exhaustive-reachable-states",
+    "estimated": false,
+    "truncated": false,
+    "assumptions": "固定真实纸面、z及出口；移除不改变其他纸带位置，当前阻挡严格等于初始obstruction减去removed。缓存选择等价于真实available。",
+    "distribution": "全部合法可达状态各计一次，含空盘0入口；单入口比例分母排除空盘，不是玩家访问概率。",
+    "limit": "本导出器穷举1–20条的样板；超出直接报错，不静默截断或改用抽样。"
+  },
+  "crossings": "全在场真实纸面斜交（|sin夹角|>0.15）；交集减去比交叉上条更高的全部纸面联合遮挡，容斥精确计算，无网格或状态抽样。",
+  "crossingLimit": "可见纸面交叉面积代理，不含卷轴、实体侧沿、阴影或人眼辨认；不等同于可读交界数量，须结合三尺寸截图审阅。",
+  "exposure": "复用P1-12 exposureAudit/createHitMap；全在场、固定fitBoard的卷端暴露下界，移除只减少上层实体裁切。不是逐状态几何穷举。",
+  "occupancy": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+  "timing": {
+    "observationWindowMs": 86400000,
+    "idleAfterMs": 30000,
+    "status": "D05暂定，仅用于测量，不改变玩法、失败或动画",
+    "clock": "atMs为同一观察批次的UTC毫秒；同时间按数组顺序处理，禁止倒序；跨进程保留原时间轴。",
+    "precedence": "后台 > 广告 > 加载 > 暂停 > 闲置 > 切幕 > 观察/操作；每段只计一类。",
+    "idle": "最后一次真实活动后前30秒仍计观察/操作；第30秒起计闲置，下一次活动恢复。长思考也可能被截断，保留此测量局限。",
+    "overlays": "rolling仅统计有效观察/操作内动画区间的并集，不从有效用时再扣。切幕独立计时；同时给出含切幕的前台有效总时。",
+    "missingLifecycle": "跨session恢复而缺少离开标记，间隔记unobservedMs，不猜测为观察、广告或后台。计时止于最后一条事件，不外推到asOfMs。"
+  },
+  "depth": "按幕独立；幕切换是流程先后，不生成跨幕依赖边或整关相加深度。"
+}

@@ -1,0 +1,1668 @@
+{
+  "levelId": "C1",
+  "stageId": "C1-s1",
+  "N": 18,
+  "dependencies": {
+    "nodes": [
+      "left-wing-0",
+      "left-wing-1",
+      "left-wing-2",
+      "left-wing-3",
+      "left-upper-cross",
+      "left-lower-cross",
+      "right-wing-0",
+      "right-wing-1",
+      "right-wing-2",
+      "right-wing-3",
+      "right-upper-cross",
+      "right-lower-cross",
+      "body-upper",
+      "body-lower",
+      "antenna-left",
+      "antenna-right",
+      "tail-left",
+      "tail-right"
+    ],
+    "edges": [
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "left-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-upper-cross",
+        "dependent": "left-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-0",
+        "dependent": "left-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "body-upper",
+        "dependent": "left-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "antenna-left",
+        "dependent": "left-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "antenna-right",
+        "dependent": "left-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "antenna-right",
+        "dependent": "left-wing-1",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-lower-cross",
+        "dependent": "left-wing-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-2",
+        "dependent": "left-wing-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-3",
+        "dependent": "left-wing-2",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-lower-cross",
+        "dependent": "left-wing-2",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "body-lower",
+        "dependent": "left-wing-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "tail-right",
+        "dependent": "left-wing-2",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-2",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-lower-cross",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-2",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-wing-3",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-lower-cross",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "body-lower",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "tail-left",
+        "dependent": "left-wing-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "left-upper-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-2",
+        "dependent": "left-lower-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-3",
+        "dependent": "left-lower-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-wing-0",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-upper-cross",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-wing-0",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-wing-1",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "body-upper",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "antenna-right",
+        "dependent": "left-lower-cross",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "right-wing-0",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-upper-cross",
+        "dependent": "right-wing-0",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "antenna-left",
+        "dependent": "right-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "antenna-right",
+        "dependent": "right-wing-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-wing-0",
+        "dependent": "right-wing-1",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "right-wing-1",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-upper-cross",
+        "dependent": "right-wing-1",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-wing-0",
+        "dependent": "right-wing-1",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "body-upper",
+        "dependent": "right-wing-1",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "antenna-left",
+        "dependent": "right-wing-1",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-3",
+        "dependent": "right-wing-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "body-lower",
+        "dependent": "right-wing-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "body-lower",
+        "dependent": "right-wing-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-wing-0",
+        "dependent": "right-upper-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "right-upper-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-0",
+        "dependent": "right-upper-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-1",
+        "dependent": "right-upper-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-2",
+        "dependent": "right-lower-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-3",
+        "dependent": "right-lower-cross",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "tail-right",
+        "dependent": "right-lower-cross",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "body-upper",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-0",
+        "dependent": "body-upper",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "antenna-left",
+        "dependent": "body-upper",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "antenna-right",
+        "dependent": "body-upper",
+        "covered": true,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-0",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-wing-1",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-wing-0",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "right-wing-1",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "body-upper",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "antenna-left",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "antenna-right",
+        "dependent": "body-lower",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "left-lower-cross",
+        "dependent": "tail-left",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "right-wing-3",
+        "dependent": "tail-right",
+        "covered": true,
+        "exit": true
+      }
+    ],
+    "edgeCount": 63,
+    "nodeCount": 18,
+    "direction": "prerequisite必须先移除，dependent随后才可能available；保留全部直接几何边，不做传递约简。",
+    "depthEdges": 12,
+    "depthNodes": 13,
+    "longestChain": [
+      "antenna-right",
+      "left-wing-1",
+      "left-upper-cross",
+      "right-wing-0",
+      "body-upper",
+      "left-wing-0",
+      "right-wing-1",
+      "body-lower",
+      "right-wing-3",
+      "right-wing-2",
+      "left-lower-cross",
+      "left-wing-2",
+      "left-wing-3"
+    ],
+    "coverDepthEdges": 7,
+    "coverDepthNodes": 8,
+    "longestCoverChain": [
+      "antenna-right",
+      "left-wing-1",
+      "left-upper-cross",
+      "right-wing-0",
+      "body-upper",
+      "left-wing-0",
+      "right-wing-1",
+      "right-upper-cross"
+    ]
+  },
+  "entries": {
+    "initialEntries": [
+      "antenna-left",
+      "antenna-right"
+    ],
+    "initialAvailableRatio": 0.1111111111111111,
+    "histogram": {
+      "0": 1,
+      "1": 18,
+      "2": 18,
+      "3": 6
+    },
+    "reachableStates": 43,
+    "nonemptyStates": 42,
+    "singleEntryStates": 18,
+    "singleEntryStateRatio": 0.42857142857142855,
+    "maxRelease": 2,
+    "method": {
+      "kind": "exhaustive-reachable-states",
+      "estimated": false,
+      "truncated": false,
+      "assumptions": "固定真实纸面、z及出口；移除不改变其他纸带位置，当前阻挡严格等于初始obstruction减去removed。缓存选择等价于真实available。",
+      "distribution": "全部合法可达状态各计一次，含空盘0入口；单入口比例分母排除空盘，不是玩家访问概率。",
+      "limit": "本导出器穷举1–20条的样板；超出直接报错，不静默截断或改用抽样。"
+    }
+  },
+  "solution": {
+    "solvable": true,
+    "minMoves": 18,
+    "deadStates": 0,
+    "terminalDeadStates": 0
+  },
+  "shape": {
+    "bbox": {
+      "x": 14.653805413578601,
+      "y": 114.25156562429763,
+      "w": 330.6923895864214,
+      "h": 432.41748149435716
+    },
+    "lengths": [
+      75,
+      75,
+      100,
+      100,
+      130,
+      150,
+      180,
+      180,
+      180,
+      180,
+      230,
+      230,
+      230,
+      230,
+      230,
+      230,
+      250,
+      250
+    ],
+    "widths": [
+      32
+    ],
+    "angles": [
+      20,
+      20,
+      25,
+      25,
+      45,
+      65,
+      70,
+      75,
+      90,
+      90,
+      105,
+      110,
+      115,
+      135,
+      155,
+      155,
+      160,
+      160
+    ],
+    "paperAreaSum": 103360,
+    "bboxArea": 142997.17025431115,
+    "ribbonBboxes": [
+      {
+        "x": 14.653805413578601,
+        "y": 125.893206,
+        "w": 245.8677997828985,
+        "h": 115.57519969656626
+      },
+      {
+        "x": 19.050731,
+        "y": 176.9517960350962,
+        "w": 227.07394736718032,
+        "h": 108.73479683005286
+      },
+      {
+        "x": 20.26502362429762,
+        "y": 318.802706,
+        "w": 221.97457539413188,
+        "h": 126.20404938553366
+      },
+      {
+        "x": 25.265024,
+        "y": 359.9932447996391,
+        "w": 221.97457539413188,
+        "h": 126.20404938553366
+      },
+      {
+        "x": 76.25147255874981,
+        "y": 128.925571,
+        "w": 77.49705455970391,
+        "h": 182.14885817531297
+      },
+      {
+        "x": 64.18310533623055,
+        "y": 319.9553414135786,
+        "w": 91.63378966376943,
+        "h": 180.08931632788494
+      },
+      {
+        "x": 99.47839521710155,
+        "y": 125.89320613485093,
+        "w": 245.8677997828985,
+        "h": 115.57519969656629
+      },
+      {
+        "x": 113.87532121924104,
+        "y": 176.95179616994716,
+        "w": 227.07394736718035,
+        "h": 108.73479683005286
+      },
+      {
+        "x": 117.76040060586814,
+        "y": 318.8027058148272,
+        "w": 221.97457539413188,
+        "h": 126.20404938553366
+      },
+      {
+        "x": 112.76040098157048,
+        "y": 359.99324461446633,
+        "w": 221.97457539413185,
+        "h": 126.20404938553366
+      },
+      {
+        "x": 206.25147244029608,
+        "y": 128.92557055671935,
+        "w": 77.49705455970394,
+        "h": 182.14885817531294
+      },
+      {
+        "x": 204.18310513485093,
+        "y": 319.955342,
+        "w": 91.63378966376942,
+        "h": 180.08931632788494
+      },
+      {
+        "x": 164,
+        "y": 175,
+        "w": 32,
+        "h": 150
+      },
+      {
+        "x": 164,
+        "y": 350,
+        "w": 32,
+        "h": 130
+      },
+      {
+        "x": 113.65089081482719,
+        "y": 114.251566,
+        "w": 60.698218815725255,
+        "h": 81.49686840345112
+      },
+      {
+        "x": 185.65089018427474,
+        "y": 114.25156562429763,
+        "w": 60.698218815725255,
+        "h": 81.49686840345115
+      },
+      {
+        "x": 53.330952002030486,
+        "y": 453.330952,
+        "w": 93.33809511662427,
+        "h": 93.33809511662423
+      },
+      {
+        "x": 213.3309528833757,
+        "y": 453.3309520020305,
+        "w": 93.33809511662429,
+        "h": 93.33809511662434
+      }
+    ],
+    "maxStackLayers": 5,
+    "occupancy": {
+      "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+      "estimated": true,
+      "grid": 96,
+      "ratio": 0.4828559027777778
+    }
+  },
+  "crossings": {
+    "method": "全在场真实纸面斜交（|sin夹角|>0.15）；交集减去比交叉上条更高的全部纸面联合遮挡，容斥精确计算，无网格或状态抽样。",
+    "limitation": "可见纸面交叉面积代理，不含卷轴、实体侧沿、阴影或人眼辨认；不等同于可读交界数量，须结合三尺寸截图审阅。",
+    "geometricPairs": 44,
+    "visiblePaperPairs": 43,
+    "pairs": [
+      {
+        "lower": "left-wing-0",
+        "upper": "left-wing-1",
+        "paperArea": 1592.3922122709591,
+        "visiblePaperArea": 1586.8381321248344,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-0",
+        "upper": "left-upper-cross",
+        "paperArea": 1250.073178891731,
+        "visiblePaperArea": 1250.073178891731,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-0",
+        "upper": "right-wing-0",
+        "paperArea": 1593.0611987050615,
+        "visiblePaperArea": 693.5818758416463,
+        "visible": true
+      },
+      {
+        "lower": "right-upper-cross",
+        "upper": "left-wing-0",
+        "paperArea": 879.2475292686468,
+        "visiblePaperArea": 794.0930712050867,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-0",
+        "upper": "body-upper",
+        "paperArea": 1089.7180390153335,
+        "visiblePaperArea": 27.389817165896602,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-0",
+        "upper": "antenna-left",
+        "paperArea": 605.1579964658285,
+        "visiblePaperArea": 605.1579964658285,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-0",
+        "upper": "antenna-right",
+        "paperArea": 5.554080146124761,
+        "visiblePaperArea": 5.554080146124761,
+        "visible": true
+      },
+      {
+        "lower": "left-upper-cross",
+        "upper": "left-wing-1",
+        "paperArea": 1027.911513644387,
+        "visiblePaperArea": 1027.911513644387,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-1",
+        "upper": "left-wing-1",
+        "paperArea": 1593.0611987050615,
+        "visiblePaperArea": 1593.0611987050615,
+        "visible": true
+      },
+      {
+        "lower": "right-upper-cross",
+        "upper": "left-wing-1",
+        "paperArea": 200.5350421222538,
+        "visiblePaperArea": 200.5350421222538,
+        "visible": true
+      },
+      {
+        "lower": "body-upper",
+        "upper": "left-wing-1",
+        "paperArea": 1089.7180390153371,
+        "visiblePaperArea": 1089.7180390153371,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-1",
+        "upper": "antenna-right",
+        "paperArea": 113.258843882566,
+        "visiblePaperArea": 113.258843882566,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-3",
+        "upper": "left-wing-2",
+        "paperArea": 1336.7370642762544,
+        "visiblePaperArea": 4.038711547058483,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-2",
+        "upper": "left-lower-cross",
+        "paperArea": 1027.9115136443907,
+        "visiblePaperArea": 442.8693307025751,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-2",
+        "upper": "right-wing-2",
+        "paperArea": 1336.737064276247,
+        "visiblePaperArea": 40.40424599443213,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-2",
+        "upper": "right-lower-cross",
+        "paperArea": 44.2731831419369,
+        "visiblePaperArea": 0,
+        "visible": false
+      },
+      {
+        "lower": "left-wing-2",
+        "upper": "body-lower",
+        "paperArea": 1129.8589890175863,
+        "visiblePaperArea": 1129.8589890175863,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-3",
+        "upper": "left-lower-cross",
+        "paperArea": 1448.15468787005,
+        "visiblePaperArea": 1403.8815001698786,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-3",
+        "upper": "right-wing-3",
+        "paperArea": 1336.7370642762507,
+        "visiblePaperArea": 445.62759623401143,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-3",
+        "upper": "right-lower-cross",
+        "paperArea": 616.6081751287202,
+        "visiblePaperArea": 31.565969377668807,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-3",
+        "upper": "body-lower",
+        "paperArea": 1129.858989017579,
+        "visiblePaperArea": 1129.858989017579,
+        "visible": true
+      },
+      {
+        "lower": "left-wing-3",
+        "upper": "tail-left",
+        "paperArea": 293.0716455844813,
+        "visiblePaperArea": 180.16540902025008,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-0",
+        "upper": "left-upper-cross",
+        "paperArea": 879.2475001810399,
+        "visiblePaperArea": 396.9005043508769,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-1",
+        "upper": "left-upper-cross",
+        "paperArea": 200.53503900902615,
+        "visiblePaperArea": 200.53503900902615,
+        "visible": true
+      },
+      {
+        "lower": "left-lower-cross",
+        "upper": "right-wing-2",
+        "paperArea": 44.27318770016791,
+        "visiblePaperArea": 44.27318770016791,
+        "visible": true
+      },
+      {
+        "lower": "left-lower-cross",
+        "upper": "right-wing-3",
+        "paperArea": 616.6081634503207,
+        "visiblePaperArea": 616.6081634503207,
+        "visible": true
+      },
+      {
+        "lower": "tail-left",
+        "upper": "left-lower-cross",
+        "paperArea": 944.8489307158306,
+        "visiblePaperArea": 944.8489307158306,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-1",
+        "upper": "right-wing-0",
+        "paperArea": 1592.3922127373044,
+        "visiblePaperArea": 607.7584367751297,
+        "visible": true
+      },
+      {
+        "lower": "right-upper-cross",
+        "upper": "right-wing-0",
+        "paperArea": 1250.0731788917292,
+        "visiblePaperArea": 1215.833258480001,
+        "visible": true
+      },
+      {
+        "lower": "body-upper",
+        "upper": "right-wing-0",
+        "paperArea": 1089.7180390153335,
+        "visiblePaperArea": 412.45059718254197,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-0",
+        "upper": "antenna-left",
+        "paperArea": 5.554080389772935,
+        "visiblePaperArea": 5.554080389772935,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-0",
+        "upper": "antenna-right",
+        "paperArea": 605.1579654867128,
+        "visiblePaperArea": 605.1579654867128,
+        "visible": true
+      },
+      {
+        "lower": "right-upper-cross",
+        "upper": "right-wing-1",
+        "paperArea": 1027.9115136443907,
+        "visiblePaperArea": 545.5645163206791,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-1",
+        "upper": "body-upper",
+        "paperArea": 1089.7180390153371,
+        "visiblePaperArea": 93.17638453824475,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-1",
+        "upper": "antenna-left",
+        "paperArea": 113.2588470370938,
+        "visiblePaperArea": 113.2588470370938,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-2",
+        "upper": "right-wing-3",
+        "paperArea": 1336.7370642762617,
+        "visiblePaperArea": 449.66630778108083,
+        "visible": true
+      },
+      {
+        "lower": "right-lower-cross",
+        "upper": "right-wing-2",
+        "paperArea": 1027.9115136443943,
+        "visiblePaperArea": 1027.9115136443943,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-2",
+        "upper": "body-lower",
+        "paperArea": 1129.8589890176008,
+        "visiblePaperArea": 1129.8589890176008,
+        "visible": true
+      },
+      {
+        "lower": "right-lower-cross",
+        "upper": "right-wing-3",
+        "paperArea": 1448.1546878700537,
+        "visiblePaperArea": 1448.1546878700537,
+        "visible": true
+      },
+      {
+        "lower": "right-wing-3",
+        "upper": "body-lower",
+        "paperArea": 1129.8589890176008,
+        "visiblePaperArea": 1129.8589890176008,
+        "visible": true
+      },
+      {
+        "lower": "tail-right",
+        "upper": "right-wing-3",
+        "paperArea": 293.07163442902674,
+        "visiblePaperArea": 293.07163442902674,
+        "visible": true
+      },
+      {
+        "lower": "right-lower-cross",
+        "upper": "tail-right",
+        "paperArea": 944.8489464785962,
+        "visiblePaperArea": 831.9427170293347,
+        "visible": true
+      },
+      {
+        "lower": "body-upper",
+        "upper": "antenna-left",
+        "paperArea": 87.57082269814055,
+        "visiblePaperArea": 87.57082269814055,
+        "visible": true
+      },
+      {
+        "lower": "body-upper",
+        "upper": "antenna-right",
+        "paperArea": 87.57082230709784,
+        "visiblePaperArea": 87.57082230709784,
+        "visible": true
+      }
+    ]
+  },
+  "exposure": {
+    "method": "复用P1-12 exposureAudit/createHitMap；全在场、固定fitBoard的卷端暴露下界，移除只减少上层实体裁切。不是逐状态几何穷举。",
+    "thresholds": {
+      "alongCssPx": 12,
+      "acrossCssPx": 24,
+      "visibleFraction": 0.5,
+      "status": "推荐值，待样板审阅固化"
+    },
+    "viewports": [
+      {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "canvasWidth": 320,
+        "scale": 0.8063888830346891,
+        "minAlongCssPx": 16.127777660693784,
+        "minAcrossCssPx": 31.438262651190495,
+        "minVisibleFraction": 0.7932582000486216,
+        "targets": [
+          {
+            "id": "antenna-left",
+            "alongCssPx": 16.127777660693795,
+            "acrossCssPx": 31.449166438352876,
+            "visibleFraction": 1,
+            "point": {
+              "x": 159.48663803978067,
+              "y": 185.84500059274924
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "antenna-right",
+            "alongCssPx": 16.127777660693816,
+            "acrossCssPx": 31.449166438352865,
+            "visibleFraction": 1,
+            "point": {
+              "x": 202.32597734911994,
+              "y": 186.69023674052832
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-1",
+            "alongCssPx": 16.12777766069383,
+            "acrossCssPx": 31.438262651190495,
+            "visibleFraction": 0.9444711679642701,
+            "point": {
+              "x": 240.2230478751876,
+              "y": 194.59542989822552
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-upper-cross",
+            "alongCssPx": 16.127777660693784,
+            "acrossCssPx": 31.449166438352893,
+            "visibleFraction": 1,
+            "point": {
+              "x": 138.48318258881014,
+              "y": 303.77672792970293
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-0",
+            "alongCssPx": 16.1277776606938,
+            "acrossCssPx": 31.449166438352886,
+            "visibleFraction": 1,
+            "point": {
+              "x": 336.7127747011059,
+              "y": 141.01465587661656
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "body-upper",
+            "alongCssPx": 16.127777660693784,
+            "acrossCssPx": 31.449166438352876,
+            "visibleFraction": 1,
+            "point": {
+              "x": 181,
+              "y": 322
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-0",
+            "alongCssPx": 16.127777660693805,
+            "acrossCssPx": 31.449166438352886,
+            "visibleFraction": 0.9953309968595153,
+            "point": {
+              "x": 252.80466107963053,
+              "y": 227.15042235220864
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-1",
+            "alongCssPx": 16.127777660693805,
+            "acrossCssPx": 31.449166438352893,
+            "visibleFraction": 1,
+            "point": {
+              "x": 332.99988857417867,
+              "y": 268.68575801666253
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-upper-cross",
+            "alongCssPx": 16.12777766069383,
+            "acrossCssPx": 31.449166438352854,
+            "visibleFraction": 1,
+            "point": {
+              "x": 223.44866862251777,
+              "y": 304.2943655766273
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "body-lower",
+            "alongCssPx": 16.127777660693784,
+            "acrossCssPx": 31.449166438352876,
+            "visibleFraction": 1,
+            "point": {
+              "x": 181,
+              "y": 477
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-3",
+            "alongCssPx": 16.12777766069383,
+            "acrossCssPx": 31.449166438352844,
+            "visibleFraction": 1,
+            "point": {
+              "x": 121.8185982687909,
+              "y": 376.6683317793115
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-2",
+            "alongCssPx": 16.127777660693805,
+            "acrossCssPx": 31.449166438352893,
+            "visibleFraction": 1,
+            "point": {
+              "x": 127.66383441657,
+              "y": 430.1442836095889
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "tail-right",
+            "alongCssPx": 16.127777660693795,
+            "acrossCssPx": 31.449166438352933,
+            "visibleFraction": 1,
+            "point": {
+              "x": 227.4730885071067,
+              "y": 533.9411250572969
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-lower-cross",
+            "alongCssPx": 16.12777766069383,
+            "acrossCssPx": 31.449166438352883,
+            "visibleFraction": 1,
+            "point": {
+              "x": 81.18394031956798,
+              "y": 492.0952777292207
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-lower-cross",
+            "alongCssPx": 16.127777660693816,
+            "acrossCssPx": 31.449166438352886,
+            "visibleFraction": 0.9696202238327286,
+            "point": {
+              "x": 215.49430228598177,
+              "y": 334.52983578307226
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-2",
+            "alongCssPx": 16.127777660693795,
+            "acrossCssPx": 31.449166438352886,
+            "visibleFraction": 1,
+            "point": {
+              "x": 29.323220911518064,
+              "y": 335.4777931648451
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "tail-left",
+            "alongCssPx": 16.12777766069381,
+            "acrossCssPx": 31.449166438352883,
+            "visibleFraction": 0.7932582000486216,
+            "point": {
+              "x": 61.981653053402155,
+              "y": 469.41063022868815
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-3",
+            "alongCssPx": 16.127777660693802,
+            "acrossCssPx": 31.44916643835293,
+            "visibleFraction": 0.9894467564892546,
+            "point": {
+              "x": 33.78911443571214,
+              "y": 476.0051988202023
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "canvasWidth": 390,
+        "scale": 0.9827864511985275,
+        "minAlongCssPx": 19.65572902397055,
+        "minAcrossCssPx": 38.31538260613842,
+        "minVisibleFraction": 0.7932582000486216,
+        "targets": [
+          {
+            "id": "antenna-left",
+            "alongCssPx": 19.655729023970565,
+            "acrossCssPx": 38.32867159674257,
+            "visibleFraction": 1,
+            "point": {
+              "x": 159.48663803978067,
+              "y": 185.84500059274924
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "antenna-right",
+            "alongCssPx": 19.65572902397059,
+            "acrossCssPx": 38.32867159674256,
+            "visibleFraction": 1,
+            "point": {
+              "x": 202.32597734911994,
+              "y": 186.69023674052832
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-1",
+            "alongCssPx": 19.655729023970604,
+            "acrossCssPx": 38.31538260613842,
+            "visibleFraction": 0.9444711679642701,
+            "point": {
+              "x": 240.2230478751876,
+              "y": 194.59542989822552
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-upper-cross",
+            "alongCssPx": 19.65572902397055,
+            "acrossCssPx": 38.328671596742595,
+            "visibleFraction": 1,
+            "point": {
+              "x": 138.48318258881014,
+              "y": 303.77672792970293
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-0",
+            "alongCssPx": 19.655729023970572,
+            "acrossCssPx": 38.32867159674259,
+            "visibleFraction": 1,
+            "point": {
+              "x": 336.7127747011059,
+              "y": 141.01465587661656
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "body-upper",
+            "alongCssPx": 19.65572902397055,
+            "acrossCssPx": 38.32867159674257,
+            "visibleFraction": 1,
+            "point": {
+              "x": 181,
+              "y": 322
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-0",
+            "alongCssPx": 19.655729023970576,
+            "acrossCssPx": 38.32867159674259,
+            "visibleFraction": 0.9953309968595153,
+            "point": {
+              "x": 252.80466107963053,
+              "y": 227.15042235220864
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-1",
+            "alongCssPx": 19.655729023970576,
+            "acrossCssPx": 38.328671596742595,
+            "visibleFraction": 1,
+            "point": {
+              "x": 332.99988857417867,
+              "y": 268.68575801666253
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-upper-cross",
+            "alongCssPx": 19.655729023970604,
+            "acrossCssPx": 38.328671596742545,
+            "visibleFraction": 1,
+            "point": {
+              "x": 223.44866862251777,
+              "y": 304.2943655766273
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "body-lower",
+            "alongCssPx": 19.65572902397055,
+            "acrossCssPx": 38.32867159674257,
+            "visibleFraction": 1,
+            "point": {
+              "x": 181,
+              "y": 477
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-3",
+            "alongCssPx": 19.655729023970604,
+            "acrossCssPx": 38.32867159674253,
+            "visibleFraction": 1,
+            "point": {
+              "x": 121.8185982687909,
+              "y": 376.6683317793115
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-2",
+            "alongCssPx": 19.655729023970576,
+            "acrossCssPx": 38.328671596742595,
+            "visibleFraction": 1,
+            "point": {
+              "x": 127.66383441657,
+              "y": 430.1442836095889
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "tail-right",
+            "alongCssPx": 19.655729023970565,
+            "acrossCssPx": 38.328671596742645,
+            "visibleFraction": 1,
+            "point": {
+              "x": 227.4730885071067,
+              "y": 533.9411250572969
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-lower-cross",
+            "alongCssPx": 19.655729023970604,
+            "acrossCssPx": 38.32867159674258,
+            "visibleFraction": 1,
+            "point": {
+              "x": 81.18394031956798,
+              "y": 492.0952777292207
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-lower-cross",
+            "alongCssPx": 19.65572902397059,
+            "acrossCssPx": 38.32867159674259,
+            "visibleFraction": 0.9696202238327286,
+            "point": {
+              "x": 215.49430228598177,
+              "y": 334.52983578307226
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-2",
+            "alongCssPx": 19.655729023970565,
+            "acrossCssPx": 38.32867159674259,
+            "visibleFraction": 1,
+            "point": {
+              "x": 29.323220911518064,
+              "y": 335.4777931648451
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "tail-left",
+            "alongCssPx": 19.65572902397058,
+            "acrossCssPx": 38.32867159674258,
+            "visibleFraction": 0.7932582000486216,
+            "point": {
+              "x": 61.981653053402155,
+              "y": 469.41063022868815
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-3",
+            "alongCssPx": 19.655729023970576,
+            "acrossCssPx": 38.32867159674264,
+            "visibleFraction": 0.9894467564892546,
+            "point": {
+              "x": 33.78911443571214,
+              "y": 476.0051988202023
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "canvasWidth": 460,
+        "scale": 1.1591840193623657,
+        "minAlongCssPx": 23.183680387247314,
+        "minAcrossCssPx": 45.19250256108634,
+        "minVisibleFraction": 0.7932582000486216,
+        "targets": [
+          {
+            "id": "antenna-left",
+            "alongCssPx": 23.183680387247332,
+            "acrossCssPx": 45.208176755132264,
+            "visibleFraction": 1,
+            "point": {
+              "x": 159.48663803978067,
+              "y": 185.84500059274924
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "antenna-right",
+            "alongCssPx": 23.183680387247364,
+            "acrossCssPx": 45.20817675513224,
+            "visibleFraction": 1,
+            "point": {
+              "x": 202.32597734911994,
+              "y": 186.69023674052832
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-1",
+            "alongCssPx": 23.18368038724738,
+            "acrossCssPx": 45.19250256108634,
+            "visibleFraction": 0.9444711679642701,
+            "point": {
+              "x": 240.2230478751876,
+              "y": 194.59542989822552
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-upper-cross",
+            "alongCssPx": 23.183680387247314,
+            "acrossCssPx": 45.208176755132286,
+            "visibleFraction": 1,
+            "point": {
+              "x": 138.48318258881014,
+              "y": 303.77672792970293
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-0",
+            "alongCssPx": 23.18368038724734,
+            "acrossCssPx": 45.20817675513228,
+            "visibleFraction": 1,
+            "point": {
+              "x": 336.7127747011059,
+              "y": 141.01465587661656
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "body-upper",
+            "alongCssPx": 23.183680387247314,
+            "acrossCssPx": 45.208176755132264,
+            "visibleFraction": 1,
+            "point": {
+              "x": 181,
+              "y": 322
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-0",
+            "alongCssPx": 23.183680387247346,
+            "acrossCssPx": 45.20817675513228,
+            "visibleFraction": 0.9953309968595153,
+            "point": {
+              "x": 252.80466107963053,
+              "y": 227.15042235220864
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-1",
+            "alongCssPx": 23.183680387247346,
+            "acrossCssPx": 45.208176755132286,
+            "visibleFraction": 1,
+            "point": {
+              "x": 332.99988857417867,
+              "y": 268.68575801666253
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-upper-cross",
+            "alongCssPx": 23.18368038724738,
+            "acrossCssPx": 45.20817675513223,
+            "visibleFraction": 1,
+            "point": {
+              "x": 223.44866862251777,
+              "y": 304.2943655766273
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "body-lower",
+            "alongCssPx": 23.183680387247314,
+            "acrossCssPx": 45.208176755132264,
+            "visibleFraction": 1,
+            "point": {
+              "x": 181,
+              "y": 477
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-3",
+            "alongCssPx": 23.18368038724738,
+            "acrossCssPx": 45.208176755132214,
+            "visibleFraction": 1,
+            "point": {
+              "x": 121.8185982687909,
+              "y": 376.6683317793115
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-wing-2",
+            "alongCssPx": 23.183680387247346,
+            "acrossCssPx": 45.208176755132286,
+            "visibleFraction": 1,
+            "point": {
+              "x": 127.66383441657,
+              "y": 430.1442836095889
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "tail-right",
+            "alongCssPx": 23.183680387247332,
+            "acrossCssPx": 45.20817675513234,
+            "visibleFraction": 1,
+            "point": {
+              "x": 227.4730885071067,
+              "y": 533.9411250572969
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-lower-cross",
+            "alongCssPx": 23.18368038724738,
+            "acrossCssPx": 45.20817675513227,
+            "visibleFraction": 1,
+            "point": {
+              "x": 81.18394031956798,
+              "y": 492.0952777292207
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "right-lower-cross",
+            "alongCssPx": 23.183680387247364,
+            "acrossCssPx": 45.20817675513228,
+            "visibleFraction": 0.9696202238327286,
+            "point": {
+              "x": 215.49430228598177,
+              "y": 334.52983578307226
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-2",
+            "alongCssPx": 23.183680387247332,
+            "acrossCssPx": 45.20817675513228,
+            "visibleFraction": 1,
+            "point": {
+              "x": 29.323220911518064,
+              "y": 335.4777931648451
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "tail-left",
+            "alongCssPx": 23.18368038724735,
+            "acrossCssPx": 45.20817675513227,
+            "visibleFraction": 0.7932582000486216,
+            "point": {
+              "x": 61.981653053402155,
+              "y": 469.41063022868815
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "left-wing-3",
+            "alongCssPx": 23.183680387247342,
+            "acrossCssPx": 45.208176755132335,
+            "visibleFraction": 0.9894467564892546,
+            "point": {
+              "x": 33.78911443571214,
+              "y": 476.0051988202023
+            },
+            "ownsPoint": true
+          }
+        ]
+      }
+    ]
+  },
+  "playtest": {
+    "levelId": "C1",
+    "stageId": "C1-s1",
+    "status": "待真人观察",
+    "firstTouch": null,
+    "firstThreeInputs": null,
+    "misrolls": null,
+    "failureStage": null,
+    "continueSources": null,
+    "timing": null
+  },
+  "screenshots": {
+    "levelId": "C1",
+    "stageId": "C1-s1",
+    "sourceTask": "P1-14",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-320-s1-initial.png",
+        "href": "../P1-14/C1-320-s1-initial.png",
+        "bytes": 610816,
+        "sha256": "22d60b9f84fd524ac05c6ef2bae68ce715c0a1f96df2f9b1661fc77b8d1f76a9"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-320-s1-completed.png",
+        "href": "../P1-14/C1-320-s1-completed.png",
+        "bytes": 327212,
+        "sha256": "c15557efe4801e36ff8b9fb532b35c65d40c213477ffbf21e8044c0f782e86cf"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-390-s1-initial.png",
+        "href": "../P1-14/C1-390-s1-initial.png",
+        "bytes": 778070,
+        "sha256": "ae7f164dfbb07900a0918ab5615462539f3c8f0d38638babfa84a0d585016f61"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-390-s1-completed.png",
+        "href": "../P1-14/C1-390-s1-completed.png",
+        "bytes": 398985,
+        "sha256": "ac7e0af207731616163a60f68e18aff17e571d2278d703a64a59f771a6cd8e45"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-14/C1-1280-s1-initial.png",
+        "href": "../P1-14/C1-1280-s1-initial.png",
+        "bytes": 1056259,
+        "sha256": "c02348af22dbd859da7cdb3840627a44461e3cc661ca768887d5cc83af98bcaf"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-14/C1-1280-s1-completed.png",
+        "href": "../P1-14/C1-1280-s1-completed.png",
+        "bytes": 479804,
+        "sha256": "d884fa2c04016195d4bed81f476b5f401fee3d9c73b11a813be4c36366c182ac"
+      }
+    ]
+  }
+}

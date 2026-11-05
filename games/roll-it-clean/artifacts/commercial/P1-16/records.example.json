@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "set": "revision-1.1",
+  "contentVersion": "commercial-samples-v1.1",
+  "rulesVersion": "whole-v1.1",
+  "dataKind": "synthetic-contract-example",
+  "participantId": "合同示例，非真人",
+  "priorExperience": null,
+  "plannedOrder": [],
+  "events": [
+    {
+      "eventId": "example-1",
+      "type": "first_start",
+      "sessionId": "example-session-1",
+      "atMs": 1793836800000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {}
+    },
+    {
+      "eventId": "example-2",
+      "type": "input",
+      "sessionId": "example-session-1",
+      "atMs": 1793836801000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {
+        "outcome": "removed",
+        "ribbonId": "cover",
+        "reason": null
+      }
+    },
+    {
+      "eventId": "example-3",
+      "type": "saved_exit",
+      "sessionId": "example-session-1",
+      "atMs": 1793836802000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {}
+    },
+    {
+      "eventId": "example-4",
+      "type": "resumed",
+      "sessionId": "example-session-2",
+      "atMs": 1793836805000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {
+        "from": "snapshot"
+      }
+    },
+    {
+      "eventId": "example-5",
+      "type": "input",
+      "sessionId": "example-session-2",
+      "atMs": 1793836806000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {
+        "outcome": "removed",
+        "ribbonId": "lower",
+        "reason": null
+      }
+    },
+    {
+      "eventId": "example-6",
+      "type": "input",
+      "sessionId": "example-session-2",
+      "atMs": 1793836807000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {
+        "outcome": "removed",
+        "ribbonId": "free",
+        "reason": null
+      }
+    },
+    {
+      "eventId": "example-7",
+      "type": "stage_completed",
+      "sessionId": "example-session-2",
+      "atMs": 1793836808000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {}
+    },
+    {
+      "eventId": "example-8",
+      "type": "level_completed",
+      "sessionId": "example-session-2",
+      "atMs": 1793836808000,
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "challengeId": "example-challenge-1",
+      "data": {}
+    }
+  ],
+  "observations": [
+    {
+      "levelId": "T1",
+      "stageId": "T1-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "T2",
+      "stageId": "T2-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "O1",
+      "stageId": "O1-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "O1",
+      "stageId": "O1-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "O2",
+      "stageId": "O2-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "O2",
+      "stageId": "O2-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "O3",
+      "stageId": "O3-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "O3",
+      "stageId": "O3-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M1",
+      "stageId": "M1-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M1",
+      "stageId": "M1-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M2",
+      "stageId": "M2-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M2",
+      "stageId": "M2-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M2",
+      "stageId": "M2-s3",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M3",
+      "stageId": "M3-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "M3",
+      "stageId": "M3-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "C1",
+      "stageId": "C1-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "C1",
+      "stageId": "C1-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "C2",
+      "stageId": "C2-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "C2",
+      "stageId": "C2-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "C2",
+      "stageId": "C2-s3",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "R1",
+      "stageId": "R1-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "R2",
+      "stageId": "R2-s1",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    },
+    {
+      "levelId": "R2",
+      "stageId": "R2-s2",
+      "naturalStart": null,
+      "failureUnderstanding": null,
+      "transfer": null,
+      "voluntaryContinuation": null,
+      "diagnosticOnly": null,
+      "fatigue": null
+    }
+  ]
+}

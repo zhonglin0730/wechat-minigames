@@ -1,0 +1,15 @@
+{
+  "gameJSBytes": 61764,
+  "baselineGameJSBytes": 61764,
+  "sha256": "95a47eb85b6d8d745e38eea20666a4a40cf29a51af16192a8e7eb54e69d1caa9",
+  "mainBytes": 62054,
+  "budget": 262144,
+  "subpackages": [
+    {
+      "root": "clay",
+      "bytes": 356032
+    }
+  ],
+  "totalBytes": 418086,
+  "artifactPolicy": "验证期间使用本次构建，结束恢复原已跟踪产物；本文件保留本次包体证据。"
+}

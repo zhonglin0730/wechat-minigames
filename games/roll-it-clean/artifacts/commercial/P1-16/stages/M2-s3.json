@@ -1,0 +1,883 @@
+{
+  "levelId": "M2",
+  "stageId": "M2-s3",
+  "N": 12,
+  "dependencies": {
+    "nodes": [
+      "step-0",
+      "link-0",
+      "step-1",
+      "link-1",
+      "step-2",
+      "link-2",
+      "step-3",
+      "link-3",
+      "step-4",
+      "link-4",
+      "step-5",
+      "link-5"
+    ],
+    "edges": [
+      {
+        "prerequisite": "link-0",
+        "dependent": "step-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-1",
+        "dependent": "link-0",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "link-1",
+        "dependent": "step-1",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-2",
+        "dependent": "link-1",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-3",
+        "dependent": "link-1",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "step-2",
+        "dependent": "link-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-3",
+        "dependent": "link-2",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-4",
+        "dependent": "link-2",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "link-3",
+        "dependent": "step-3",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-5",
+        "dependent": "link-3",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "link-3",
+        "dependent": "step-4",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "link-4",
+        "dependent": "step-4",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-5",
+        "dependent": "link-4",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "step-5",
+        "dependent": "link-5",
+        "covered": true,
+        "exit": false
+      }
+    ],
+    "edgeCount": 14,
+    "nodeCount": 12,
+    "direction": "prerequisite必须先移除，dependent随后才可能available；保留全部直接几何边，不做传递约简。",
+    "depthEdges": 6,
+    "depthNodes": 7,
+    "longestChain": [
+      "step-5",
+      "link-3",
+      "step-3",
+      "link-1",
+      "step-1",
+      "link-0",
+      "step-0"
+    ],
+    "coverDepthEdges": 4,
+    "coverDepthNodes": 5,
+    "longestCoverChain": [
+      "step-2",
+      "link-1",
+      "step-1",
+      "link-0",
+      "step-0"
+    ]
+  },
+  "entries": {
+    "initialEntries": [
+      "step-2",
+      "step-5"
+    ],
+    "initialAvailableRatio": 0.16666666666666666,
+    "histogram": {
+      "0": 1,
+      "1": 12,
+      "2": 30,
+      "3": 22,
+      "4": 3
+    },
+    "reachableStates": 68,
+    "nonemptyStates": 67,
+    "singleEntryStates": 12,
+    "singleEntryStateRatio": 0.1791044776119403,
+    "maxRelease": 3,
+    "method": {
+      "kind": "exhaustive-reachable-states",
+      "estimated": false,
+      "truncated": false,
+      "assumptions": "固定真实纸面、z及出口；移除不改变其他纸带位置，当前阻挡严格等于初始obstruction减去removed。缓存选择等价于真实available。",
+      "distribution": "全部合法可达状态各计一次，含空盘0入口；单入口比例分母排除空盘，不是玩家访问概率。",
+      "limit": "本导出器穷举1–20条的样板；超出直接报错，不静默截断或改用抽样。"
+    }
+  },
+  "solution": {
+    "solvable": true,
+    "minMoves": 12,
+    "deadStates": 0,
+    "terminalDeadStates": 0
+  },
+  "shape": {
+    "bbox": {
+      "x": 30,
+      "y": 35,
+      "w": 300,
+      "h": 560
+    },
+    "lengths": [
+      100,
+      110,
+      120,
+      120,
+      120,
+      120,
+      120,
+      180,
+      180,
+      180,
+      180,
+      180
+    ],
+    "widths": [
+      32
+    ],
+    "angles": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "paperAreaSum": 54720,
+    "bboxArea": 168000,
+    "ribbonBboxes": [
+      {
+        "x": 30,
+        "y": 50,
+        "w": 120,
+        "h": 32
+      },
+      {
+        "x": 95,
+        "y": 35,
+        "w": 32.000000000000014,
+        "h": 180
+      },
+      {
+        "x": 70,
+        "y": 140,
+        "w": 120,
+        "h": 32
+      },
+      {
+        "x": 135,
+        "y": 125,
+        "w": 32,
+        "h": 180
+      },
+      {
+        "x": 110,
+        "y": 230,
+        "w": 120,
+        "h": 32
+      },
+      {
+        "x": 175,
+        "y": 215,
+        "w": 32,
+        "h": 180
+      },
+      {
+        "x": 150,
+        "y": 320,
+        "w": 120,
+        "h": 32
+      },
+      {
+        "x": 215,
+        "y": 305,
+        "w": 32,
+        "h": 180
+      },
+      {
+        "x": 190,
+        "y": 410,
+        "w": 120,
+        "h": 32
+      },
+      {
+        "x": 255,
+        "y": 395,
+        "w": 32,
+        "h": 180
+      },
+      {
+        "x": 230,
+        "y": 500,
+        "w": 100,
+        "h": 32
+      },
+      {
+        "x": 295,
+        "y": 485,
+        "w": 32,
+        "h": 110
+      }
+    ],
+    "maxStackLayers": 2,
+    "occupancy": {
+      "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+      "estimated": true,
+      "grid": 96,
+      "ratio": 0.2568359375
+    }
+  },
+  "crossings": {
+    "method": "全在场真实纸面斜交（|sin夹角|>0.15）；交集减去比交叉上条更高的全部纸面联合遮挡，容斥精确计算，无网格或状态抽样。",
+    "limitation": "可见纸面交叉面积代理，不含卷轴、实体侧沿、阴影或人眼辨认；不等同于可读交界数量，须结合三尺寸截图审阅。",
+    "geometricPairs": 11,
+    "visiblePaperPairs": 11,
+    "pairs": [
+      {
+        "lower": "step-0",
+        "upper": "link-0",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "link-0",
+        "upper": "step-1",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "step-1",
+        "upper": "link-1",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "link-1",
+        "upper": "step-2",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "link-2",
+        "upper": "step-2",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "link-2",
+        "upper": "step-3",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "step-3",
+        "upper": "link-3",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "step-4",
+        "upper": "link-3",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "step-4",
+        "upper": "link-4",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "link-4",
+        "upper": "step-5",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      },
+      {
+        "lower": "link-5",
+        "upper": "step-5",
+        "paperArea": 1024,
+        "visiblePaperArea": 1024,
+        "visible": true
+      }
+    ]
+  },
+  "exposure": {
+    "method": "复用P1-12 exposureAudit/createHitMap；全在场、固定fitBoard的卷端暴露下界，移除只减少上层实体裁切。不是逐状态几何穷举。",
+    "thresholds": {
+      "alongCssPx": 12,
+      "acrossCssPx": 24,
+      "visibleFraction": 0.5,
+      "status": "推荐值，待样板审阅固化"
+    },
+    "viewports": [
+      {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "canvasWidth": 320,
+        "scale": 0.8888888888888888,
+        "minAlongCssPx": 15.555555555555555,
+        "minAcrossCssPx": 32.444444444444436,
+        "minVisibleFraction": 0.886531797893257,
+        "targets": [
+          {
+            "id": "step-5",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 233,
+              "y": 516.9999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-3",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 230,
+              "y": 308
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-4",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 270,
+              "y": 398
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-2",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 227,
+              "y": 245
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-5",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 310,
+              "y": 488
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-3",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 153,
+              "y": 337
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-1",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 150,
+              "y": 127.99999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-1",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 73,
+              "y": 157
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-4",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 307,
+              "y": 425
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-0",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 32.444444444444436,
+            "visibleFraction": 0.9591577676622334,
+            "point": {
+              "x": 112,
+              "y": 212
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-2",
+            "alongCssPx": 15.555555555555555,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 0.886531797893257,
+            "point": {
+              "x": 190,
+              "y": 214.7622222222222
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-0",
+            "alongCssPx": 17.77777777777778,
+            "acrossCssPx": 34.666666666666664,
+            "visibleFraction": 1,
+            "point": {
+              "x": 147,
+              "y": 65
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "canvasWidth": 390,
+        "scale": 1.0833333333333333,
+        "minAlongCssPx": 18.958333333333332,
+        "minAcrossCssPx": 39.54166666666666,
+        "minVisibleFraction": 0.886531797893257,
+        "targets": [
+          {
+            "id": "step-5",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 233,
+              "y": 516.9999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-3",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 230,
+              "y": 308
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-4",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 270,
+              "y": 398
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-2",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 227,
+              "y": 245
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-5",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 310,
+              "y": 488
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-3",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 153,
+              "y": 337
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-1",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 150,
+              "y": 127.99999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-1",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 73,
+              "y": 157
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-4",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 307,
+              "y": 425
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-0",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 39.54166666666666,
+            "visibleFraction": 0.9591577676622334,
+            "point": {
+              "x": 112,
+              "y": 212
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-2",
+            "alongCssPx": 18.958333333333332,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 0.886531797893257,
+            "point": {
+              "x": 190,
+              "y": 214.7622222222222
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-0",
+            "alongCssPx": 21.666666666666664,
+            "acrossCssPx": 42.25,
+            "visibleFraction": 1,
+            "point": {
+              "x": 147,
+              "y": 65
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "canvasWidth": 460,
+        "scale": 1.1313492063492065,
+        "minAlongCssPx": 19.798611111111114,
+        "minAcrossCssPx": 41.294246031746034,
+        "minVisibleFraction": 0.886531797893257,
+        "targets": [
+          {
+            "id": "step-5",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 233,
+              "y": 516.9999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-3",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 230,
+              "y": 308
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-4",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 270,
+              "y": 398
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-2",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 227,
+              "y": 245
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-5",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 310,
+              "y": 488
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-3",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 153,
+              "y": 337
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-1",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 150,
+              "y": 127.99999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-1",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 73,
+              "y": 157
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-4",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 307,
+              "y": 425
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-0",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 41.294246031746034,
+            "visibleFraction": 0.9591577676622334,
+            "point": {
+              "x": 112,
+              "y": 212
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "link-2",
+            "alongCssPx": 19.798611111111114,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 0.886531797893257,
+            "point": {
+              "x": 190,
+              "y": 214.7622222222222
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "step-0",
+            "alongCssPx": 22.62698412698413,
+            "acrossCssPx": 44.122619047619054,
+            "visibleFraction": 1,
+            "point": {
+              "x": 147,
+              "y": 65
+            },
+            "ownsPoint": true
+          }
+        ]
+      }
+    ]
+  },
+  "playtest": {
+    "levelId": "M2",
+    "stageId": "M2-s3",
+    "status": "待真人观察",
+    "firstTouch": null,
+    "firstThreeInputs": null,
+    "misrolls": null,
+    "failureStage": null,
+    "continueSources": null,
+    "timing": null
+  },
+  "screenshots": {
+    "levelId": "M2",
+    "stageId": "M2-s3",
+    "sourceTask": "P1-13",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-320-s3-initial.png",
+        "href": "../P1-13/M2-320-s3-initial.png",
+        "bytes": 454269,
+        "sha256": "7e43d2d6151af66b91af6132f6323131f38d512b203215daa72fa18598a391d3"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-320-s3-completed.png",
+        "href": "../P1-13/M2-320-s3-completed.png",
+        "bytes": 768482,
+        "sha256": "3faa8a399906389c986fd58ef1667946f4b3126550761261fa62f7085be1c6fd"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-390-s3-initial.png",
+        "href": "../P1-13/M2-390-s3-initial.png",
+        "bytes": 557266,
+        "sha256": "5e69ab4592e09c65c4bfc78f4f9c906b93991232c893f413f94371b0b52425fc"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-390-s3-completed.png",
+        "href": "../P1-13/M2-390-s3-completed.png",
+        "bytes": 999642,
+        "sha256": "1d756f85e7d8b7094aa3cc269aff44349ff54a516a5744eeb77cb2915b0f4091"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-13/M2-1280-s3-initial.png",
+        "href": "../P1-13/M2-1280-s3-initial.png",
+        "bytes": 701684,
+        "sha256": "10f2a333913352cc0875eae71135da718434e49e58db57a4e4290ef2e2ec6a04"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-13/M2-1280-s3-completed.png",
+        "href": "../P1-13/M2-1280-s3-completed.png",
+        "bytes": 1330095,
+        "sha256": "f8621bd6a7280eb1e9cab70a0d370bc08412255d6ffa5f54461e70e7cf7a3d68"
+      }
+    ]
+  }
+}

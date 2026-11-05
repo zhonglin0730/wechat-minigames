@@ -1,0 +1,676 @@
+{
+  "levelId": "R2",
+  "stageId": "R2-s2",
+  "N": 10,
+  "dependencies": {
+    "nodes": [
+      "ray-0",
+      "ray-1",
+      "ray-2",
+      "ray-3",
+      "ray-4",
+      "ray-5",
+      "ray-6",
+      "release",
+      "upper-free",
+      "lower-free"
+    ],
+    "edges": [
+      {
+        "prerequisite": "release",
+        "dependent": "ray-0",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "release",
+        "dependent": "ray-1",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "release",
+        "dependent": "ray-2",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "release",
+        "dependent": "ray-3",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "release",
+        "dependent": "ray-4",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "release",
+        "dependent": "ray-5",
+        "covered": false,
+        "exit": true
+      },
+      {
+        "prerequisite": "release",
+        "dependent": "ray-6",
+        "covered": false,
+        "exit": true
+      }
+    ],
+    "edgeCount": 7,
+    "nodeCount": 10,
+    "direction": "prerequisite必须先移除，dependent随后才可能available；保留全部直接几何边，不做传递约简。",
+    "depthEdges": 1,
+    "depthNodes": 2,
+    "longestChain": [
+      "release",
+      "ray-0"
+    ],
+    "coverDepthEdges": 0,
+    "coverDepthNodes": 1,
+    "longestCoverChain": [
+      "ray-0"
+    ]
+  },
+  "entries": {
+    "initialEntries": [
+      "release",
+      "upper-free",
+      "lower-free"
+    ],
+    "initialAvailableRatio": 0.3,
+    "histogram": {
+      "0": 1,
+      "1": 10,
+      "2": 38,
+      "3": 85,
+      "4": 126,
+      "5": 126,
+      "6": 84,
+      "7": 36,
+      "8": 9,
+      "9": 1
+    },
+    "reachableStates": 516,
+    "nonemptyStates": 515,
+    "singleEntryStates": 10,
+    "singleEntryStateRatio": 0.019417475728155338,
+    "maxRelease": 7,
+    "method": {
+      "kind": "exhaustive-reachable-states",
+      "estimated": false,
+      "truncated": false,
+      "assumptions": "固定真实纸面、z及出口；移除不改变其他纸带位置，当前阻挡严格等于初始obstruction减去removed。缓存选择等价于真实available。",
+      "distribution": "全部合法可达状态各计一次，含空盘0入口；单入口比例分母排除空盘，不是玩家访问概率。",
+      "limit": "本导出器穷举1–20条的样板；超出直接报错，不静默截断或改用抽样。"
+    }
+  },
+  "solution": {
+    "solvable": true,
+    "minMoves": 10,
+    "deadStates": 0,
+    "terminalDeadStates": 0
+  },
+  "shape": {
+    "bbox": {
+      "x": 25,
+      "y": 67,
+      "w": 245,
+      "h": 486
+    },
+    "lengths": [
+      65,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+    ],
+    "widths": [
+      36
+    ],
+    "angles": [
+      0,
+      0,
+      0,
+      0,
+      20,
+      40,
+      60,
+      120,
+      140,
+      160
+    ],
+    "paperAreaSum": 25020,
+    "bboxArea": 119070,
+    "ribbonBboxes": [
+      {
+        "x": 129.411543,
+        "y": 145.11542773508927,
+        "w": 66.17691453623979,
+        "h": 78.62177826491072
+      },
+      {
+        "x": 162.694712,
+        "y": 180.50943032194223,
+        "w": 76.76346496704386,
+        "h": 72.57273263034097
+      },
+      {
+        "x": 187.209826,
+        "y": 231.52190696720317,
+        "w": 78.09120861473767,
+        "h": 57.7703443810895
+      },
+      {
+        "x": 200,
+        "y": 292,
+        "w": 70,
+        "h": 36
+      },
+      {
+        "x": 187.20982584027593,
+        "y": 330.707749,
+        "w": 78.09120861473764,
+        "h": 57.7703443810895
+      },
+      {
+        "x": 162.6947120512846,
+        "y": 366.917837,
+        "w": 76.76346496704386,
+        "h": 72.57273263034097
+      },
+      {
+        "x": 129.4115424637602,
+        "y": 396.262794,
+        "w": 66.17691453623979,
+        "h": 78.62177826491069
+      },
+      {
+        "x": 50.5,
+        "y": 292,
+        "w": 65,
+        "h": 36
+      },
+      {
+        "x": 25,
+        "y": 67,
+        "w": 70,
+        "h": 36
+      },
+      {
+        "x": 25,
+        "y": 517,
+        "w": 70,
+        "h": 36
+      }
+    ],
+    "maxStackLayers": 1,
+    "occupancy": {
+      "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+      "estimated": true,
+      "grid": 96,
+      "ratio": 0.2131076388888889
+    }
+  },
+  "crossings": {
+    "method": "全在场真实纸面斜交（|sin夹角|>0.15）；交集减去比交叉上条更高的全部纸面联合遮挡，容斥精确计算，无网格或状态抽样。",
+    "limitation": "可见纸面交叉面积代理，不含卷轴、实体侧沿、阴影或人眼辨认；不等同于可读交界数量，须结合三尺寸截图审阅。",
+    "geometricPairs": 0,
+    "visiblePaperPairs": 0,
+    "pairs": []
+  },
+  "exposure": {
+    "method": "复用P1-12 exposureAudit/createHitMap；全在场、固定fitBoard的卷端暴露下界，移除只减少上层实体裁切。不是逐状态几何穷举。",
+    "thresholds": {
+      "alongCssPx": 12,
+      "acrossCssPx": 24,
+      "visibleFraction": 0.5,
+      "status": "推荐值，待样板审阅固化"
+    },
+    "viewports": [
+      {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "canvasWidth": 320,
+        "scale": 1.0884353741496597,
+        "minAlongCssPx": 21.76870748299318,
+        "minAcrossCssPx": 46.80272108843534,
+        "minVisibleFraction": 1,
+        "targets": [
+          {
+            "id": "release",
+            "alongCssPx": 21.768707482993193,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 112.5,
+              "y": 309
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "lower-free",
+            "alongCssPx": 21.768707482993193,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 92,
+              "y": 533.9999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "upper-free",
+            "alongCssPx": 21.768707482993193,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 92,
+              "y": 84
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-6",
+            "alongCssPx": 21.768707482993232,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 179.3660251356646,
+              "y": 462.7864960535574
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-5",
+            "alongCssPx": 21.76870748299318,
+            "acrossCssPx": 46.80272108843539,
+            "visibleFraction": 1,
+            "point": {
+              "x": 226.2326543243004,
+              "y": 423.00736238202074
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-4",
+            "alongCssPx": 21.768707482993193,
+            "acrossCssPx": 46.80272108843539,
+            "visibleFraction": 1,
+            "point": {
+              "x": 256.6676141561195,
+              "y": 369.5978731561802
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-3",
+            "alongCssPx": 21.768707482993193,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 267.00000000000006,
+              "y": 309
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-2",
+            "alongCssPx": 21.768707482993218,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 255.98357402919225,
+              "y": 248.52274195054065
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-1",
+            "alongCssPx": 21.76870748299321,
+            "acrossCssPx": 46.80272108843534,
+            "visibleFraction": 1,
+            "point": {
+              "x": 224.9470790536427,
+              "y": 195.46054868402447
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-0",
+            "alongCssPx": 21.768707482993193,
+            "acrossCssPx": 46.80272108843537,
+            "visibleFraction": 1,
+            "point": {
+              "x": 177.63397486433544,
+              "y": 156.21350394644261
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "canvasWidth": 390,
+        "scale": 1.2668038408779152,
+        "minAlongCssPx": 25.336076817558286,
+        "minAcrossCssPx": 54.47256515775032,
+        "minVisibleFraction": 1,
+        "targets": [
+          {
+            "id": "release",
+            "alongCssPx": 25.336076817558304,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 112.5,
+              "y": 309
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "lower-free",
+            "alongCssPx": 25.336076817558304,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 92,
+              "y": 533.9999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "upper-free",
+            "alongCssPx": 25.336076817558304,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 92,
+              "y": 84
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-6",
+            "alongCssPx": 25.33607681755835,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 179.3660251356646,
+              "y": 462.7864960535574
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-5",
+            "alongCssPx": 25.336076817558286,
+            "acrossCssPx": 54.47256515775038,
+            "visibleFraction": 1,
+            "point": {
+              "x": 226.2326543243004,
+              "y": 423.00736238202074
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-4",
+            "alongCssPx": 25.336076817558304,
+            "acrossCssPx": 54.47256515775038,
+            "visibleFraction": 1,
+            "point": {
+              "x": 256.6676141561195,
+              "y": 369.5978731561802
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-3",
+            "alongCssPx": 25.336076817558304,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 267.00000000000006,
+              "y": 309
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-2",
+            "alongCssPx": 25.336076817558332,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 255.98357402919225,
+              "y": 248.52274195054065
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-1",
+            "alongCssPx": 25.33607681755832,
+            "acrossCssPx": 54.47256515775032,
+            "visibleFraction": 1,
+            "point": {
+              "x": 224.9470790536427,
+              "y": 195.46054868402447
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-0",
+            "alongCssPx": 25.336076817558304,
+            "acrossCssPx": 54.47256515775035,
+            "visibleFraction": 1,
+            "point": {
+              "x": 177.63397486433544,
+              "y": 156.21350394644261
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "canvasWidth": 460,
+        "scale": 1.3036122542295383,
+        "minAlongCssPx": 26.072245084590747,
+        "minAcrossCssPx": 56.05532693187011,
+        "minVisibleFraction": 1,
+        "targets": [
+          {
+            "id": "release",
+            "alongCssPx": 26.072245084590765,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 112.5,
+              "y": 309
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "lower-free",
+            "alongCssPx": 26.072245084590765,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 92,
+              "y": 533.9999999999999
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "upper-free",
+            "alongCssPx": 26.072245084590765,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 92,
+              "y": 84
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-6",
+            "alongCssPx": 26.07224508459081,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 179.3660251356646,
+              "y": 462.7864960535574
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-5",
+            "alongCssPx": 26.072245084590747,
+            "acrossCssPx": 56.05532693187018,
+            "visibleFraction": 1,
+            "point": {
+              "x": 226.2326543243004,
+              "y": 423.00736238202074
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-4",
+            "alongCssPx": 26.072245084590765,
+            "acrossCssPx": 56.05532693187018,
+            "visibleFraction": 1,
+            "point": {
+              "x": 256.6676141561195,
+              "y": 369.5978731561802
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-3",
+            "alongCssPx": 26.072245084590765,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 267.00000000000006,
+              "y": 309
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-2",
+            "alongCssPx": 26.072245084590794,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 255.98357402919225,
+              "y": 248.52274195054065
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-1",
+            "alongCssPx": 26.072245084590783,
+            "acrossCssPx": 56.05532693187011,
+            "visibleFraction": 1,
+            "point": {
+              "x": 224.9470790536427,
+              "y": 195.46054868402447
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "ray-0",
+            "alongCssPx": 26.072245084590765,
+            "acrossCssPx": 56.05532693187015,
+            "visibleFraction": 1,
+            "point": {
+              "x": 177.63397486433544,
+              "y": 156.21350394644261
+            },
+            "ownsPoint": true
+          }
+        ]
+      }
+    ]
+  },
+  "playtest": {
+    "levelId": "R2",
+    "stageId": "R2-s2",
+    "status": "待真人观察",
+    "firstTouch": null,
+    "firstThreeInputs": null,
+    "misrolls": null,
+    "failureStage": null,
+    "continueSources": null,
+    "timing": null
+  },
+  "screenshots": {
+    "levelId": "R2",
+    "stageId": "R2-s2",
+    "sourceTask": "P1-15",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-320-s2-initial.png",
+        "href": "../P1-15/R2-320-s2-initial.png",
+        "bytes": 499025,
+        "sha256": "aa5804d71bd6874c887cfbeb94abee858b977263e7edb921580d4cf35cb9faf3"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-320-s2-completed.png",
+        "href": "../P1-15/R2-320-s2-completed.png",
+        "bytes": 764772,
+        "sha256": "975e2d0aaa8c009c18ec75d9718266267c1cead13f69e8fbf520a6338c76493c"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-390-s2-initial.png",
+        "href": "../P1-15/R2-390-s2-initial.png",
+        "bytes": 597901,
+        "sha256": "b7071fdc8c36ad6e365f094462755c0c754f5fb37fb306874530d10fc97dc632"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-390-s2-completed.png",
+        "href": "../P1-15/R2-390-s2-completed.png",
+        "bytes": 995614,
+        "sha256": "e5c793dde294565d9641540f2e83d37bd592691c85cb27aa45a5d78647791abc"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-1280-s2-initial.png",
+        "href": "../P1-15/R2-1280-s2-initial.png",
+        "bytes": 742731,
+        "sha256": "6e306460748f340f0eab3b7344dbb5d64dface082b1630052fbde12eab65f29f"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-1280-s2-completed.png",
+        "href": "../P1-15/R2-1280-s2-completed.png",
+        "bytes": 1323885,
+        "sha256": "35f7adf2c6b12819768752ec2b6d815192b8211e3262fc049353069bf05cf0ec"
+      }
+    ]
+  }
+}

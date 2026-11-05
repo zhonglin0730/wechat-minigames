@@ -1,0 +1,677 @@
+{
+  "levelId": "R2",
+  "stageId": "R2-s1",
+  "N": 10,
+  "dependencies": {
+    "nodes": [
+      "island-0-base",
+      "island-0-key",
+      "island-0-free",
+      "island-1-base",
+      "island-1-key",
+      "island-1-free",
+      "island-2-base",
+      "island-2-key",
+      "island-2-free",
+      "island-2-tip"
+    ],
+    "edges": [
+      {
+        "prerequisite": "island-0-key",
+        "dependent": "island-0-base",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "island-1-key",
+        "dependent": "island-1-base",
+        "covered": true,
+        "exit": false
+      },
+      {
+        "prerequisite": "island-2-key",
+        "dependent": "island-2-base",
+        "covered": true,
+        "exit": false
+      }
+    ],
+    "edgeCount": 3,
+    "nodeCount": 10,
+    "direction": "prerequisite必须先移除，dependent随后才可能available；保留全部直接几何边，不做传递约简。",
+    "depthEdges": 1,
+    "depthNodes": 2,
+    "longestChain": [
+      "island-0-key",
+      "island-0-base"
+    ],
+    "coverDepthEdges": 1,
+    "coverDepthNodes": 2,
+    "longestCoverChain": [
+      "island-0-key",
+      "island-0-base"
+    ]
+  },
+  "entries": {
+    "initialEntries": [
+      "island-0-key",
+      "island-0-free",
+      "island-1-key",
+      "island-1-free",
+      "island-2-key",
+      "island-2-free",
+      "island-2-tip"
+    ],
+    "initialAvailableRatio": 0.7,
+    "histogram": {
+      "0": 1,
+      "1": 10,
+      "2": 42,
+      "3": 96,
+      "4": 129,
+      "5": 102,
+      "6": 44,
+      "7": 8
+    },
+    "reachableStates": 432,
+    "nonemptyStates": 431,
+    "singleEntryStates": 10,
+    "singleEntryStateRatio": 0.02320185614849188,
+    "maxRelease": 1,
+    "method": {
+      "kind": "exhaustive-reachable-states",
+      "estimated": false,
+      "truncated": false,
+      "assumptions": "固定真实纸面、z及出口；移除不改变其他纸带位置，当前阻挡严格等于初始obstruction减去removed。缓存选择等价于真实available。",
+      "distribution": "全部合法可达状态各计一次，含空盘0入口；单入口比例分母排除空盘，不是玩家访问概率。",
+      "limit": "本导出器穷举1–20条的样板；超出直接报错，不静默截断或改用抽样。"
+    }
+  },
+  "solution": {
+    "solvable": true,
+    "minMoves": 10,
+    "deadStates": 0,
+    "terminalDeadStates": 0
+  },
+  "shape": {
+    "bbox": {
+      "x": 32.385707376309256,
+      "y": 41.911543,
+      "w": 285.2285846236907,
+      "h": 523.6837303482927
+    },
+    "lengths": [
+      70,
+      70,
+      70,
+      80,
+      80,
+      80,
+      80,
+      120,
+      120,
+      120
+    ],
+    "widths": [
+      36
+    ],
+    "angles": [
+      15,
+      30,
+      30,
+      55,
+      55,
+      65,
+      150,
+      160,
+      165,
+      165
+    ],
+    "paperAreaSum": 32040,
+    "bboxArea": 149369.56919769803,
+    "ribbonBboxes": [
+      {
+        "x": 32.385707376309256,
+        "y": 112.084192,
+        "w": 125.22858477837894,
+        "h": 65.83161515870896
+      },
+      {
+        "x": 61.781729666680604,
+        "y": 101.14056,
+        "w": 66.43654127257534,
+        "h": 87.71888038559717
+      },
+      {
+        "x": 85.689111,
+        "y": 41.911543,
+        "w": 78.62177826491072,
+        "h": 66.17691453623979
+      },
+      {
+        "x": 192.38570722162103,
+        "y": 277.0841922535936,
+        "w": 125.22858477837894,
+        "h": 65.83161515870893
+      },
+      {
+        "x": 217.31220609191632,
+        "y": 266.909542748243,
+        "w": 75.3755885024874,
+        "h": 86.18091525175703
+      },
+      {
+        "x": 185.68911073508926,
+        "y": 206.9115424637602,
+        "w": 78.62177826491072,
+        "h": 66.17691453623979
+      },
+      {
+        "x": 37.385708,
+        "y": 462.0841925876975,
+        "w": 125.22858477837894,
+        "h": 65.83161515870898
+      },
+      {
+        "x": 62.31220540559629,
+        "y": 451.909542,
+        "w": 75.37558850248739,
+        "h": 86.18091525175691
+      },
+      {
+        "x": 90.689111,
+        "y": 391.911543,
+        "w": 78.62177826491072,
+        "h": 66.17691453623979
+      },
+      {
+        "x": 191.255933,
+        "y": 504.4047275339465,
+        "w": 87.48813482259678,
+        "h": 61.190545814346194
+      }
+    ],
+    "maxStackLayers": 2,
+    "occupancy": {
+      "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+      "estimated": true,
+      "grid": 96,
+      "ratio": 0.1851128472222222
+    }
+  },
+  "crossings": {
+    "method": "全在场真实纸面斜交（|sin夹角|>0.15）；交集减去比交叉上条更高的全部纸面联合遮挡，容斥精确计算，无网格或状态抽样。",
+    "limitation": "可见纸面交叉面积代理，不含卷轴、实体侧沿、阴影或人眼辨认；不等同于可读交界数量，须结合三尺寸截图审阅。",
+    "geometricPairs": 3,
+    "visiblePaperPairs": 3,
+    "pairs": [
+      {
+        "lower": "island-0-base",
+        "upper": "island-0-key",
+        "paperArea": 1691.8078469746342,
+        "visiblePaperArea": 1691.8078469746342,
+        "visible": true
+      },
+      {
+        "lower": "island-1-base",
+        "upper": "island-1-key",
+        "paperArea": 1379.1743931287856,
+        "visiblePaperArea": 1379.1743931287856,
+        "visible": true
+      },
+      {
+        "lower": "island-2-base",
+        "upper": "island-2-key",
+        "paperArea": 1379.1743931287783,
+        "visiblePaperArea": 1379.1743931287783,
+        "visible": true
+      }
+    ]
+  },
+  "exposure": {
+    "method": "复用P1-12 exposureAudit/createHitMap；全在场、固定fitBoard的卷端暴露下界，移除只减少上层实体裁切。不是逐状态几何穷举。",
+    "thresholds": {
+      "alongCssPx": 12,
+      "acrossCssPx": 24,
+      "visibleFraction": 0.5,
+      "status": "推荐值，待样板审阅固化"
+    },
+    "viewports": [
+      {
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "canvasWidth": 320,
+        "scale": 0.9349226586756259,
+        "minAlongCssPx": 18.698453173512497,
+        "minAcrossCssPx": 40.16109787368783,
+        "minVisibleFraction": 0.9645919908801116,
+        "targets": [
+          {
+            "id": "island-2-key",
+            "alongCssPx": 18.698453173512544,
+            "acrossCssPx": 40.20167432305194,
+            "visibleFraction": 1,
+            "point": {
+              "x": 122.0414798461177,
+              "y": 524.7350488282202
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-key",
+            "alongCssPx": 18.69845317351252,
+            "acrossCssPx": 40.20167432305188,
+            "visibleFraction": 1,
+            "point": {
+              "x": 232.9585201538823,
+              "y": 280.2649511717799
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-key",
+            "alongCssPx": 18.69845317351253,
+            "acrossCssPx": 40.2016743230519,
+            "visibleFraction": 1,
+            "point": {
+              "x": 111.54318377441082,
+              "y": 178.11077005141397
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-tip",
+            "alongCssPx": 18.698453173512497,
+            "acrossCssPx": 40.20167432305201,
+            "visibleFraction": 1,
+            "point": {
+              "x": 200.57339358554543,
+              "y": 548.5944383649553
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-free",
+            "alongCssPx": 18.69845317351253,
+            "acrossCssPx": 40.20167432305191,
+            "visibleFraction": 1,
+            "point": {
+              "x": 158.21281305355745,
+              "y": 440.13397486433547
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-base",
+            "alongCssPx": 18.69845317351253,
+            "acrossCssPx": 40.16109787368783,
+            "visibleFraction": 0.9645919908801116,
+            "point": {
+              "x": 154.07844714994866,
+              "y": 483.5177161962765
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-free",
+            "alongCssPx": 18.698453173512537,
+            "acrossCssPx": 40.201674323051925,
+            "visibleFraction": 1,
+            "point": {
+              "x": 197.78718694644257,
+              "y": 256.86602513566453
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-base",
+            "alongCssPx": 18.69845317351255,
+            "acrossCssPx": 40.201674323051975,
+            "visibleFraction": 1,
+            "point": {
+              "x": 309.79895266418487,
+              "y": 294.28138843581524
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-free",
+            "alongCssPx": 18.69845317351252,
+            "acrossCssPx": 40.20167432305193,
+            "visibleFraction": 1,
+            "point": {
+              "x": 153.21281305355745,
+              "y": 90.13397486433547
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-base",
+            "alongCssPx": 18.698453173512544,
+            "acrossCssPx": 40.201674323051925,
+            "visibleFraction": 1,
+            "point": {
+              "x": 150.31659090907814,
+              "y": 158.78675932390908
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "canvasWidth": 390,
+        "scale": 1.139436990260919,
+        "minAlongCssPx": 22.788739805218356,
+        "minAcrossCssPx": 48.94633803355704,
+        "minVisibleFraction": 0.9645919908801116,
+        "targets": [
+          {
+            "id": "island-2-key",
+            "alongCssPx": 22.788739805218412,
+            "acrossCssPx": 48.995790581219545,
+            "visibleFraction": 1,
+            "point": {
+              "x": 122.0414798461177,
+              "y": 524.7350488282202
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-key",
+            "alongCssPx": 22.788739805218377,
+            "acrossCssPx": 48.99579058121948,
+            "visibleFraction": 1,
+            "point": {
+              "x": 232.9585201538823,
+              "y": 280.2649511717799
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-key",
+            "alongCssPx": 22.788739805218395,
+            "acrossCssPx": 48.995790581219495,
+            "visibleFraction": 1,
+            "point": {
+              "x": 111.54318377441082,
+              "y": 178.11077005141397
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-tip",
+            "alongCssPx": 22.788739805218356,
+            "acrossCssPx": 48.99579058121964,
+            "visibleFraction": 1,
+            "point": {
+              "x": 200.57339358554543,
+              "y": 548.5944383649553
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-free",
+            "alongCssPx": 22.788739805218395,
+            "acrossCssPx": 48.99579058121952,
+            "visibleFraction": 1,
+            "point": {
+              "x": 158.21281305355745,
+              "y": 440.13397486433547
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-base",
+            "alongCssPx": 22.788739805218395,
+            "acrossCssPx": 48.94633803355704,
+            "visibleFraction": 0.9645919908801116,
+            "point": {
+              "x": 154.07844714994866,
+              "y": 483.5177161962765
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-free",
+            "alongCssPx": 22.788739805218402,
+            "acrossCssPx": 48.99579058121953,
+            "visibleFraction": 1,
+            "point": {
+              "x": 197.78718694644257,
+              "y": 256.86602513566453
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-base",
+            "alongCssPx": 22.78873980521842,
+            "acrossCssPx": 48.995790581219595,
+            "visibleFraction": 1,
+            "point": {
+              "x": 309.79895266418487,
+              "y": 294.28138843581524
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-free",
+            "alongCssPx": 22.788739805218377,
+            "acrossCssPx": 48.99579058121954,
+            "visibleFraction": 1,
+            "point": {
+              "x": 153.21281305355745,
+              "y": 90.13397486433547
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-base",
+            "alongCssPx": 22.788739805218412,
+            "acrossCssPx": 48.99579058121953,
+            "visibleFraction": 1,
+            "point": {
+              "x": 150.31659090907814,
+              "y": 158.78675932390908
+            },
+            "ownsPoint": true
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "canvasWidth": 460,
+        "scale": 1.209805687746284,
+        "minAlongCssPx": 24.19611375492565,
+        "minAcrossCssPx": 51.96913796329346,
+        "minVisibleFraction": 0.9645919908801116,
+        "targets": [
+          {
+            "id": "island-2-key",
+            "alongCssPx": 24.19611375492571,
+            "acrossCssPx": 52.02164457309024,
+            "visibleFraction": 1,
+            "point": {
+              "x": 122.0414798461177,
+              "y": 524.7350488282202
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-key",
+            "alongCssPx": 24.19611375492568,
+            "acrossCssPx": 52.02164457309018,
+            "visibleFraction": 1,
+            "point": {
+              "x": 232.9585201538823,
+              "y": 280.2649511717799
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-key",
+            "alongCssPx": 24.196113754925697,
+            "acrossCssPx": 52.02164457309019,
+            "visibleFraction": 1,
+            "point": {
+              "x": 111.54318377441082,
+              "y": 178.11077005141397
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-tip",
+            "alongCssPx": 24.19611375492565,
+            "acrossCssPx": 52.02164457309034,
+            "visibleFraction": 1,
+            "point": {
+              "x": 200.57339358554543,
+              "y": 548.5944383649553
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-free",
+            "alongCssPx": 24.196113754925697,
+            "acrossCssPx": 52.02164457309021,
+            "visibleFraction": 1,
+            "point": {
+              "x": 158.21281305355745,
+              "y": 440.13397486433547
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-2-base",
+            "alongCssPx": 24.196113754925697,
+            "acrossCssPx": 51.96913796329346,
+            "visibleFraction": 0.9645919908801116,
+            "point": {
+              "x": 154.07844714994866,
+              "y": 483.5177161962765
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-free",
+            "alongCssPx": 24.196113754925705,
+            "acrossCssPx": 52.02164457309023,
+            "visibleFraction": 1,
+            "point": {
+              "x": 197.78718694644257,
+              "y": 256.86602513566453
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-1-base",
+            "alongCssPx": 24.196113754925722,
+            "acrossCssPx": 52.0216445730903,
+            "visibleFraction": 1,
+            "point": {
+              "x": 309.79895266418487,
+              "y": 294.28138843581524
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-free",
+            "alongCssPx": 24.19611375492568,
+            "acrossCssPx": 52.021644573090235,
+            "visibleFraction": 1,
+            "point": {
+              "x": 153.21281305355745,
+              "y": 90.13397486433547
+            },
+            "ownsPoint": true
+          },
+          {
+            "id": "island-0-base",
+            "alongCssPx": 24.19611375492571,
+            "acrossCssPx": 52.02164457309023,
+            "visibleFraction": 1,
+            "point": {
+              "x": 150.31659090907814,
+              "y": 158.78675932390908
+            },
+            "ownsPoint": true
+          }
+        ]
+      }
+    ]
+  },
+  "playtest": {
+    "levelId": "R2",
+    "stageId": "R2-s1",
+    "status": "待真人观察",
+    "firstTouch": null,
+    "firstThreeInputs": null,
+    "misrolls": null,
+    "failureStage": null,
+    "continueSources": null,
+    "timing": null
+  },
+  "screenshots": {
+    "levelId": "R2",
+    "stageId": "R2-s1",
+    "sourceTask": "P1-15",
+    "source": "P1-11～15已验收的构建实渲染截图；本命令索引旧证据，不冒充新截图。",
+    "images": [
+      {
+        "viewportWidth": 320,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-320-s1-initial.png",
+        "href": "../P1-15/R2-320-s1-initial.png",
+        "bytes": 503318,
+        "sha256": "25828af17b3630cc13a50e76a02ae940d6ea71acbb649e93ad1fa8ece952f9ea"
+      },
+      {
+        "viewportWidth": 320,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-320-s1-completed.png",
+        "href": "../P1-15/R2-320-s1-completed.png",
+        "bytes": 314857,
+        "sha256": "dd77df17b3611223f4733562bacb0e19c441c9987641816f3068422696345c18"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-390-s1-initial.png",
+        "href": "../P1-15/R2-390-s1-initial.png",
+        "bytes": 620711,
+        "sha256": "6bdd28a69d6d60aadbf60d1f5ad197b6acb13a4ce02374f4c6609d20a8dcda4c"
+      },
+      {
+        "viewportWidth": 390,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-390-s1-completed.png",
+        "href": "../P1-15/R2-390-s1-completed.png",
+        "bytes": 378713,
+        "sha256": "88084f967d3534c624b6c3c383121da163911821f7c56840f1d3015f373e89f8"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "initial",
+        "path": "artifacts/commercial/P1-15/R2-1280-s1-initial.png",
+        "href": "../P1-15/R2-1280-s1-initial.png",
+        "bytes": 779605,
+        "sha256": "49643c08b58ed289a8c318979866a1e70d46a67ece7c20c20aa66f9c01dd8bc3"
+      },
+      {
+        "viewportWidth": 1280,
+        "kind": "completed",
+        "path": "artifacts/commercial/P1-15/R2-1280-s1-completed.png",
+        "href": "../P1-15/R2-1280-s1-completed.png",
+        "bytes": 433192,
+        "sha256": "058b28d7de3fdac5cb4bf609314c63120f987d323cef3889f5ed66d33c25277f"
+      }
+    ]
+  }
+}

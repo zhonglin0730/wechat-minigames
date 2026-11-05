@@ -1,0 +1,878 @@
+{
+  "ids": [
+    "M1",
+    "M2"
+  ],
+  "constants": {
+    "ribbonWidth": 32,
+    "opportunities": 3,
+    "uniqueContinue": "整挑战一次，恢复2次机会",
+    "freeHint": "整挑战一次",
+    "hit": "P1-09真实卷端、约44 CSS px、歧义/残影取消",
+    "animation": "相同长度映射180–360ms",
+    "rewards": "无额外猫券；实际素材和设备/顺序/经验须在观察中记录"
+  },
+  "stages": [
+    {
+      "levelId": "M1",
+      "stageId": "M1-s1",
+      "N": 18,
+      "totalN": 36,
+      "stageCount": 2,
+      "transitionCount": 1,
+      "nominalTransitionMs": 240,
+      "depthEdges": 7,
+      "coverDepthEdges": 6,
+      "initialEntries": [
+        "upper-edge-1",
+        "lower-edge-4"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "histogram": {
+        "0": 1,
+        "1": 18,
+        "2": 87,
+        "3": 54,
+        "4": 8
+      },
+      "singleEntryStateRatio": 0.10778443113772455,
+      "maxRelease": 2,
+      "maxStackLayers": 3,
+      "lengths": [
+        110,
+        110,
+        110,
+        110,
+        155,
+        155,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        180,
+        180,
+        180,
+        180
+      ],
+      "widths": [
+        32
+      ],
+      "angles": {
+        "0": 6,
+        "60": 6,
+        "120": 6
+      },
+      "rollDirections": [
+        {
+          "id": "upper-edge-0",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "upper-edge-1",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-2",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-3",
+          "angle": 120,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-4",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-5",
+          "angle": 60,
+          "from": "end"
+        },
+        {
+          "id": "upper-cross-a",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "upper-cross-b",
+          "angle": 60,
+          "from": "end"
+        },
+        {
+          "id": "upper-cross-c",
+          "angle": 120,
+          "from": "start"
+        },
+        {
+          "id": "lower-edge-0",
+          "angle": 120,
+          "from": "start"
+        },
+        {
+          "id": "lower-edge-1",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "lower-edge-2",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "lower-edge-3",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "lower-edge-4",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "lower-edge-5",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "lower-cross-a",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "lower-cross-b",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "lower-cross-c",
+          "angle": 120,
+          "from": "end"
+        }
+      ],
+      "bbox": {
+        "x": 16.143594,
+        "y": 49.41669739448983,
+        "w": 322.712812,
+        "h": 521.1666052110204
+      },
+      "occupancy": {
+        "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+        "estimated": true,
+        "grid": 96,
+        "ratio": 0.4009331597222222
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "canvasWidth": 320,
+          "scale": 0.8263281058288651,
+          "minAlongCssPx": 16.483818665263005,
+          "minAcrossCssPx": 30.47421661546459,
+          "minVisibleFraction": 0.5874932863324561
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "canvasWidth": 390,
+          "scale": 1.0070873789789294,
+          "minAlongCssPx": 20.08965399828929,
+          "minAcrossCssPx": 37.14045150009747,
+          "minVisibleFraction": 0.5874932863324561
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "canvasWidth": 460,
+          "scale": 1.1878466521289937,
+          "minAlongCssPx": 23.69548933131557,
+          "minAcrossCssPx": 43.806686384730355,
+          "minVisibleFraction": 0.5874932863324561
+        }
+      ]
+    },
+    {
+      "levelId": "M1",
+      "stageId": "M1-s2",
+      "N": 18,
+      "totalN": 36,
+      "stageCount": 2,
+      "transitionCount": 1,
+      "nominalTransitionMs": 240,
+      "depthEdges": 10,
+      "coverDepthEdges": 8,
+      "initialEntries": [
+        "left-1",
+        "left-5"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "histogram": {
+        "0": 1,
+        "1": 18,
+        "2": 41,
+        "3": 22,
+        "4": 3
+      },
+      "singleEntryStateRatio": 0.21428571428571427,
+      "maxRelease": 2,
+      "maxStackLayers": 4,
+      "lengths": [
+        100,
+        100,
+        100,
+        100,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        137,
+        145,
+        145,
+        145,
+        175,
+        175,
+        175,
+        175
+      ],
+      "widths": [
+        32
+      ],
+      "angles": {
+        "25": 6,
+        "70": 3,
+        "110": 3,
+        "155": 6
+      },
+      "rollDirections": [
+        {
+          "id": "stem-0",
+          "angle": 70,
+          "from": "end"
+        },
+        {
+          "id": "left-0",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-0",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-1",
+          "angle": 110,
+          "from": "end"
+        },
+        {
+          "id": "left-1",
+          "angle": 25,
+          "from": "end"
+        },
+        {
+          "id": "right-1",
+          "angle": 155,
+          "from": "end"
+        },
+        {
+          "id": "stem-2",
+          "angle": 70,
+          "from": "end"
+        },
+        {
+          "id": "left-2",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-2",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-3",
+          "angle": 110,
+          "from": "end"
+        },
+        {
+          "id": "left-3",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-3",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-4",
+          "angle": 70,
+          "from": "end"
+        },
+        {
+          "id": "left-4",
+          "angle": 25,
+          "from": "end"
+        },
+        {
+          "id": "right-4",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-5",
+          "angle": 110,
+          "from": "start"
+        },
+        {
+          "id": "left-5",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-5",
+          "angle": 155,
+          "from": "end"
+        }
+      ],
+      "bbox": {
+        "x": 66.43617662429763,
+        "y": 18.447657,
+        "w": 227.1276473757024,
+        "h": 579.104685702168
+      },
+      "occupancy": {
+        "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+        "estimated": true,
+        "grid": 96,
+        "ratio": 0.4332682291666667
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "canvasWidth": 320,
+          "scale": 1.1289457569922237,
+          "minAlongCssPx": 22.57891513984441,
+          "minAcrossCssPx": 44.028884522696686,
+          "minVisibleFraction": 0.9129158184303261
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "canvasWidth": 390,
+          "scale": 1.063135356814057,
+          "minAlongCssPx": 21.262707136281076,
+          "minAcrossCssPx": 41.46227891574818,
+          "minVisibleFraction": 0.9129158184303261
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "canvasWidth": 460,
+          "scale": 1.0940259528160536,
+          "minAlongCssPx": 21.88051905632101,
+          "minAcrossCssPx": 42.66701215982605,
+          "minVisibleFraction": 0.9129158184303261
+        }
+      ]
+    },
+    {
+      "levelId": "M2",
+      "stageId": "M2-s1",
+      "N": 12,
+      "totalN": 36,
+      "stageCount": 3,
+      "transitionCount": 2,
+      "nominalTransitionMs": 480,
+      "depthEdges": 5,
+      "coverDepthEdges": 5,
+      "initialEntries": [
+        "upper-down-1",
+        "lower-down-1"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "histogram": {
+        "0": 1,
+        "1": 12,
+        "2": 36
+      },
+      "singleEntryStateRatio": 0.25,
+      "maxRelease": 1,
+      "maxStackLayers": 2,
+      "lengths": [
+        160,
+        160,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "widths": [
+        32
+      ],
+      "angles": {
+        "30": 3,
+        "70": 3,
+        "120": 3,
+        "160": 3
+      },
+      "rollDirections": [
+        {
+          "id": "upper-across-0",
+          "angle": 30,
+          "from": "start"
+        },
+        {
+          "id": "upper-down-0",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "upper-across-1",
+          "angle": 30,
+          "from": "start"
+        },
+        {
+          "id": "upper-down-1",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "upper-across-2",
+          "angle": 30,
+          "from": "start"
+        },
+        {
+          "id": "upper-down-2",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "lower-across-0",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "lower-down-0",
+          "angle": 70,
+          "from": "start"
+        },
+        {
+          "id": "lower-across-1",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "lower-down-1",
+          "angle": 70,
+          "from": "start"
+        },
+        {
+          "id": "lower-across-2",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "lower-down-2",
+          "angle": 70,
+          "from": "start"
+        }
+      ],
+      "bbox": {
+        "x": 63.397459999999995,
+        "y": 43.39746000000001,
+        "w": 233.20508075688772,
+        "h": 531.093010743603
+      },
+      "occupancy": {
+        "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+        "estimated": true,
+        "grid": 96,
+        "ratio": 0.4512803819444444
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "canvasWidth": 320,
+          "scale": 1.143485664210987,
+          "minAlongCssPx": 22.869713284219706,
+          "minAcrossCssPx": 44.595940904228456,
+          "minVisibleFraction": 1
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "canvasWidth": 390,
+          "scale": 1.1592445281941275,
+          "minAlongCssPx": 23.184890563882515,
+          "minAcrossCssPx": 45.210536599570936,
+          "minVisibleFraction": 1
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "canvasWidth": 460,
+          "scale": 1.1929276844906904,
+          "minAlongCssPx": 23.858553689813775,
+          "minAcrossCssPx": 46.524179695136894,
+          "minVisibleFraction": 1
+        }
+      ]
+    },
+    {
+      "levelId": "M2",
+      "stageId": "M2-s2",
+      "N": 12,
+      "totalN": 36,
+      "stageCount": 3,
+      "transitionCount": 2,
+      "nominalTransitionMs": 480,
+      "depthEdges": 7,
+      "coverDepthEdges": 0,
+      "initialEntries": [
+        "outer-top",
+        "outer-bottom"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "histogram": {
+        "0": 1,
+        "1": 12,
+        "2": 29,
+        "3": 16
+      },
+      "singleEntryStateRatio": 0.21052631578947367,
+      "maxRelease": 3,
+      "maxStackLayers": 1,
+      "lengths": [
+        76,
+        105,
+        120,
+        164,
+        180,
+        208,
+        252,
+        275,
+        290,
+        320,
+        430,
+        450
+      ],
+      "widths": [
+        32
+      ],
+      "angles": {
+        "0": 6,
+        "90": 6
+      },
+      "rollDirections": [
+        {
+          "id": "outer-top",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "outer-right",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "outer-bottom",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "outer-left",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "middle-top",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "middle-right",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "middle-bottom",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "middle-left",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "inner-top",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "inner-right",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "inner-bottom",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "inner-left",
+          "angle": 90,
+          "from": "start"
+        }
+      ],
+      "bbox": {
+        "x": 16,
+        "y": 25,
+        "w": 320,
+        "h": 582
+      },
+      "occupancy": {
+        "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+        "estimated": true,
+        "grid": 96,
+        "ratio": 0.4911024305555556
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "canvasWidth": 320,
+          "scale": 0.8333333333333333,
+          "minAlongCssPx": 16.666666666666664,
+          "minAcrossCssPx": 32.5,
+          "minVisibleFraction": 1
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "canvasWidth": 390,
+          "scale": 1.015625,
+          "minAlongCssPx": 20.3125,
+          "minAcrossCssPx": 39.609375,
+          "minVisibleFraction": 1
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "canvasWidth": 460,
+          "scale": 1.0885834287896146,
+          "minAlongCssPx": 21.77166857579229,
+          "minAcrossCssPx": 42.45475372279497,
+          "minVisibleFraction": 1
+        }
+      ]
+    },
+    {
+      "levelId": "M2",
+      "stageId": "M2-s3",
+      "N": 12,
+      "totalN": 36,
+      "stageCount": 3,
+      "transitionCount": 2,
+      "nominalTransitionMs": 480,
+      "depthEdges": 6,
+      "coverDepthEdges": 4,
+      "initialEntries": [
+        "step-2",
+        "step-5"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "histogram": {
+        "0": 1,
+        "1": 12,
+        "2": 30,
+        "3": 22,
+        "4": 3
+      },
+      "singleEntryStateRatio": 0.1791044776119403,
+      "maxRelease": 3,
+      "maxStackLayers": 2,
+      "lengths": [
+        100,
+        110,
+        120,
+        120,
+        120,
+        120,
+        120,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "widths": [
+        32
+      ],
+      "angles": {
+        "0": 6,
+        "90": 6
+      },
+      "rollDirections": [
+        {
+          "id": "step-0",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "link-0",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "step-1",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "link-1",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-2",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "link-2",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-3",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "link-3",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-4",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "link-4",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-5",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "link-5",
+          "angle": 90,
+          "from": "start"
+        }
+      ],
+      "bbox": {
+        "x": 30,
+        "y": 35,
+        "w": 300,
+        "h": 560
+      },
+      "occupancy": {
+        "method": "96×96包围盒中心网格估计联合纸面占用，沿用P1-12/13；非可见层密度，不参与状态分布。",
+        "estimated": true,
+        "grid": 96,
+        "ratio": 0.2568359375
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "canvasWidth": 320,
+          "scale": 0.8888888888888888,
+          "minAlongCssPx": 15.555555555555555,
+          "minAcrossCssPx": 32.444444444444436,
+          "minVisibleFraction": 0.886531797893257
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "canvasWidth": 390,
+          "scale": 1.0833333333333333,
+          "minAlongCssPx": 18.958333333333332,
+          "minAcrossCssPx": 39.54166666666666,
+          "minVisibleFraction": 0.886531797893257
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "canvasWidth": 460,
+          "scale": 1.1313492063492065,
+          "minAlongCssPx": 19.798611111111114,
+          "minAcrossCssPx": 41.294246031746034,
+          "minVisibleFraction": 0.886531797893257
+        }
+      ]
+    }
+  ],
+  "confounds": [
+    "单幕18→12条（减少三分之一），2→3幕，切幕1→2次；标称固定活动过渡240→480ms，不是玩家实测耗时。每次重新定位的负荷待真人测。",
+    "M1同处最多3/4层，M2为2/1/2层；覆盖/出口/二者并存配额未对齐。为保持七种轮廓和M2辨层→出口→合用，没有把门框长段拆成更多条，也没有用更多重叠把关系配额凑齐。只能比较具体样板，不能隔离纯幕数效应。",
+    "方向/长度分布、包围盒、联合纸面占用、显示比例及物理卷端暴露仍有差异；共用32单位宽度与同一12/24px/50%下限不等于物理可读性完全相同，详见逐幕、三尺寸实值。",
+    "M1/M2都至少成功移除36条，但误卷/取消/重开后的输入数不强行配36。专项人为安排首次3错续玩，M2第三幕另加1次出口诊断，不能当成真人错误率或集中位置。",
+    "教学经验、先后顺序、提示、主持人介入、疲劳、重试记忆与幸存者偏差仍须分层。观察/操作/切幕时间以及一次成功/累计重试用时不能混算。"
+  ]
+}

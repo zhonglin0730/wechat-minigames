@@ -1,0 +1,242 @@
+{
+  "browser": "系统Google Chrome，file://真实打开",
+  "pages": [
+    {
+      "file": "ab-controls.html",
+      "links": 2,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "records-contract.html",
+      "links": 6,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "report.html",
+      "links": 30,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "self-acceptance.html",
+      "links": 4,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "stages/C1-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/C1-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/C2-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/C2-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/C2-s3.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M1-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M1-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M2-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M2-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M2-s3.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M3-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/M3-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/O1-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/O1-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/O2-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/O2-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/O3-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/O3-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/R1-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/R2-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/R2-s2.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/T1-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "stages/T2-s1.html",
+      "links": 11,
+      "imagesDecoded": 3
+    }
+  ],
+  "checks": [
+    {
+      "file": "report.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "report-390.png"
+    },
+    {
+      "file": "ab-controls.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "ab-controls-390.png"
+    },
+    {
+      "file": "records-contract.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "records-contract-390.png"
+    },
+    {
+      "file": "stages/C2-s1.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "stages-C2-s1-390.png"
+    },
+    {
+      "file": "report.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "report-1280.png"
+    },
+    {
+      "file": "ab-controls.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "ab-controls-1280.png"
+    },
+    {
+      "file": "records-contract.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "records-contract-1280.png"
+    },
+    {
+      "file": "stages/C2-s1.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "stages-C2-s1-1280.png"
+    }
+  ],
+  "pageErrors": [],
+  "network": [],
+  "totalScreenshotIndex": 138,
+  "source": "生成的离线HTML；游戏截图引用P1-11～15原证据"
+}

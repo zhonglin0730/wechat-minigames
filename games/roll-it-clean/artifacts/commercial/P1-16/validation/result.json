@@ -1,0 +1,517 @@
+[
+  {
+    "command": "npm test",
+    "startedAt": "2026-11-05T13:58:29.931Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/npm-test.log"
+  },
+  {
+    "command": "npx tsc --noEmit",
+    "startedAt": "2026-11-05T13:58:42.130Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/tsc.log"
+  },
+  {
+    "command": "npm run check",
+    "startedAt": "2026-11-05T13:58:44.056Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/check.log"
+  },
+  {
+    "command": "npm run check:levels",
+    "startedAt": "2026-11-05T13:58:45.277Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/levels.log"
+  },
+  {
+    "command": "npm run build:wechat",
+    "startedAt": "2026-11-05T13:58:57.578Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/build-wechat.log"
+  },
+  {
+    "command": "npm run test:wechat",
+    "startedAt": "2026-11-05T13:58:57.732Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/wechat.log"
+  },
+  {
+    "command": "npm run test:browser",
+    "startedAt": "2026-11-05T13:59:19.499Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/browser-regression.log"
+  },
+  {
+    "command": "node scripts/check-samples-v1.mjs",
+    "startedAt": "2026-11-05T14:01:10.010Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/samples.log"
+  },
+  {
+    "command": "npm run build",
+    "startedAt": "2026-11-05T14:01:10.042Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/build.log"
+  },
+  {
+    "command": "node scripts/verify-p1-11.mjs",
+    "startedAt": "2026-11-05T14:01:12.307Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/browser-p1-11.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "sample": "T1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 1,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 324936
+        },
+        {
+          "sample": "T2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 269648
+        },
+        {
+          "sample": "T1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 1,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 390102
+        },
+        {
+          "sample": "T2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 523590
+        },
+        {
+          "sample": "T1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 1,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 882887
+        },
+        {
+          "sample": "T2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1268028
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时证据已删除，仅保留命令日志与结果摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-12.mjs",
+    "startedAt": "2026-11-05T14:01:27.572Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/browser-p1-12.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "sample": "O1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 537484
+        },
+        {
+          "sample": "O2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 504206
+        },
+        {
+          "sample": "O3",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 533637
+        },
+        {
+          "sample": "O1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 637502
+        },
+        {
+          "sample": "O2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 607982
+        },
+        {
+          "sample": "O3",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 934775
+        },
+        {
+          "sample": "O1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1719094
+        },
+        {
+          "sample": "O2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1407075
+        },
+        {
+          "sample": "O3",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 240791
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时证据已删除，仅保留命令日志与结果摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-13.mjs",
+    "startedAt": "2026-11-05T14:02:26.268Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/browser-p1-13.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "sample": "M1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 973130
+        },
+        {
+          "sample": "M2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 875406
+        },
+        {
+          "sample": "M3",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 770935
+        },
+        {
+          "sample": "M1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1273424
+        },
+        {
+          "sample": "M2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1254798
+        },
+        {
+          "sample": "M3",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1060199
+        },
+        {
+          "sample": "M1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 330553
+        },
+        {
+          "sample": "M2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 337366
+        },
+        {
+          "sample": "M3",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 328720
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时证据已删除，仅保留命令日志与结果摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-14.mjs",
+    "startedAt": "2026-11-05T14:04:19.088Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/browser-p1-14.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "sample": "C1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 922229
+        },
+        {
+          "sample": "C2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 975659
+        },
+        {
+          "sample": "C1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1280113
+        },
+        {
+          "sample": "C2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1561111
+        },
+        {
+          "sample": "C1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 348804
+        },
+        {
+          "sample": "C2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 392626
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时证据已删除，仅保留命令日志与结果摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-15.mjs",
+    "startedAt": "2026-11-05T14:05:45.822Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-16/validation/browser-p1-15.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "sample": "R1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 308823
+        },
+        {
+          "sample": "R2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 395336
+        },
+        {
+          "sample": "R1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 522076
+        },
+        {
+          "sample": "R2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 670625
+        },
+        {
+          "sample": "R1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1246373
+        },
+        {
+          "sample": "R2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1565487
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时证据已删除，仅保留命令日志与结果摘要"
+    }
+  }
+]

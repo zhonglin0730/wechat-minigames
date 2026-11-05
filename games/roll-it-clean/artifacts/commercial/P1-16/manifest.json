@@ -1,0 +1,356 @@
+[
+  {
+    "id": "T1",
+    "name": "先卷走一条",
+    "sourceProgress": 1,
+    "category": "tutorial",
+    "contrastGroup": null,
+    "goal": "发现移走上层卷端会露出下一条，并享受第一次连续卷走的即时反馈。",
+    "entry": "?sample=T1",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 3,
+    "stageCount": 1,
+    "stages": [
+      {
+        "stageId": "T1-s1",
+        "N": 3,
+        "report": "stages/T1-s1.html",
+        "data": "stages/T1-s1.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "T2",
+    "name": "换个方向也看得懂",
+    "sourceProgress": 3,
+    "category": "tutorial",
+    "contrastGroup": null,
+    "goal": "练习把上下关系迁移到斜向交叉，并区分卷端被压与出口被挡。",
+    "entry": "?sample=T2",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 6,
+    "stageCount": 1,
+    "stages": [
+      {
+        "stageId": "T2-s1",
+        "N": 6,
+        "report": "stages/T2-s1.html",
+        "data": "stages/T2-s1.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "O1",
+    "name": "分开看，连着卷",
+    "sourceProgress": 12,
+    "category": "regular",
+    "contrastGroup": "A",
+    "goal": "练习把两个独立区域分别看清，再把每个区域释放出的短段连续卷完。",
+    "entry": "?sample=O1",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 32,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "O1-s1",
+        "N": 16,
+        "report": "stages/O1-s1.html",
+        "data": "stages/O1-s1.json"
+      },
+      {
+        "stageId": "O1-s2",
+        "N": 16,
+        "report": "stages/O1-s2.html",
+        "data": "stages/O1-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "O2",
+    "name": "看见一个入口带来的变化",
+    "sourceProgress": 28,
+    "category": "regular",
+    "contrastGroup": "A",
+    "goal": "发现共享阻挡被移走时多个分支同时露出，并学会从新释放的卷端继续判断。",
+    "entry": "?sample=O2",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 32,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "O2-s1",
+        "N": 16,
+        "report": "stages/O2-s1.html",
+        "data": "stages/O2-s1.json"
+      },
+      {
+        "stageId": "O2-s2",
+        "N": 16,
+        "report": "stages/O2-s2.html",
+        "data": "stages/O2-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "O3",
+    "name": "在分区间换一种看法",
+    "sourceProgress": 45,
+    "category": "regular",
+    "contrastGroup": null,
+    "goal": "练习先在本区确认上下关系，再沿出口识别来自另一区的阻挡。",
+    "entry": "?sample=O3",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 36,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "O3-s1",
+        "N": 18,
+        "report": "stages/O3-s1.html",
+        "data": "stages/O3-s1.json"
+      },
+      {
+        "stageId": "O3-s2",
+        "N": 18,
+        "report": "stages/O3-s2.html",
+        "data": "stages/O3-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "M1",
+    "name": "看清一片，再接下一片",
+    "sourceProgress": 60,
+    "category": "midlate",
+    "contrastGroup": "B",
+    "goal": "练习在较大的单幕内连续辨认同类局部关系，并在清空一片后自主转向下一片。",
+    "entry": "?sample=M1",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 36,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "M1-s1",
+        "N": 18,
+        "report": "stages/M1-s1.html",
+        "data": "stages/M1-s1.json"
+      },
+      {
+        "stageId": "M1-s2",
+        "N": 18,
+        "report": "stages/M1-s2.html",
+        "data": "stages/M1-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "M2",
+    "name": "每次换盘都有新重点",
+    "sourceProgress": 75,
+    "category": "midlate",
+    "contrastGroup": "B",
+    "goal": "练习在较小盘面中先辨层、再查出口，最后把两种观察合用。",
+    "entry": "?sample=M2",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 36,
+    "stageCount": 3,
+    "stages": [
+      {
+        "stageId": "M2-s1",
+        "N": 12,
+        "report": "stages/M2-s1.html",
+        "data": "stages/M2-s1.json"
+      },
+      {
+        "stageId": "M2-s2",
+        "N": 12,
+        "report": "stages/M2-s2.html",
+        "data": "stages/M2-s2.json"
+      },
+      {
+        "stageId": "M2-s3",
+        "N": 12,
+        "report": "stages/M2-s3.html",
+        "data": "stages/M2-s3.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "M3",
+    "name": "跨区判断还能连起来",
+    "sourceProgress": 90,
+    "category": "midlate",
+    "contrastGroup": null,
+    "goal": "练习在多个区域之间追认真实挡路关系，再从新露出的卷端接起连续清理。",
+    "entry": "?sample=M3",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 36,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "M3-s1",
+        "N": 18,
+        "report": "stages/M3-s1.html",
+        "data": "stages/M3-s1.json"
+      },
+      {
+        "stageId": "M3-s2",
+        "N": 18,
+        "report": "stages/M3-s2.html",
+        "data": "stages/M3-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "C1",
+    "name": "交叉看准，出口看全",
+    "sourceProgress": 100,
+    "category": "challenge",
+    "contrastGroup": null,
+    "goal": "练习在复杂但清楚的交叉中持续辨层，再把判断延伸到整条出口通道。",
+    "entry": "?sample=C1",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 36,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "C1-s1",
+        "N": 18,
+        "report": "stages/C1-s1.html",
+        "data": "stages/C1-s1.json"
+      },
+      {
+        "stageId": "C1-s2",
+        "N": 18,
+        "report": "stages/C1-s2.html",
+        "data": "stages/C1-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "C2",
+    "name": "把会的判断接成一段",
+    "sourceProgress": 115,
+    "category": "challenge",
+    "contrastGroup": null,
+    "goal": "练习在不同阻挡关系之间自主切换，并享受综合判断后整片展开的连续清理。",
+    "entry": "?sample=C2",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 48,
+    "stageCount": 3,
+    "stages": [
+      {
+        "stageId": "C2-s1",
+        "N": 16,
+        "report": "stages/C2-s1.html",
+        "data": "stages/C2-s1.json"
+      },
+      {
+        "stageId": "C2-s2",
+        "N": 16,
+        "report": "stages/C2-s2.html",
+        "data": "stages/C2-s2.json"
+      },
+      {
+        "stageId": "C2-s3",
+        "N": 16,
+        "report": "stages/C2-s3.html",
+        "data": "stages/C2-s3.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "R1",
+    "name": "自己挑一片，顺手清干净",
+    "sourceProgress": 20,
+    "category": "calm",
+    "contrastGroup": null,
+    "goal": "享受浅层关系中自选入口、连续卷走并看见局面变清爽的一段操作。",
+    "entry": "?sample=R1",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 12,
+    "stageCount": 1,
+    "stages": [
+      {
+        "stageId": "R1-s1",
+        "N": 12,
+        "report": "stages/R1-s1.html",
+        "data": "stages/R1-s1.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  },
+  {
+    "id": "R2",
+    "name": "换一片，还能顺着卷",
+    "sourceProgress": 80,
+    "category": "calm",
+    "contrastGroup": null,
+    "goal": "享受从分散小片转到一次短释放后整片展开的两段不同清理节奏。",
+    "entry": "?sample=R2",
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "progressSlot": "roll-it-clean:save:samples:v1.1",
+    "totalN": 20,
+    "stageCount": 2,
+    "stages": [
+      {
+        "stageId": "R2-s1",
+        "N": 10,
+        "report": "stages/R2-s1.html",
+        "data": "stages/R2-s1.json"
+      },
+      {
+        "stageId": "R2-s2",
+        "N": 10,
+        "report": "stages/R2-s2.html",
+        "data": "stages/R2-s2.json"
+      }
+    ],
+    "humanStatus": "待真人观察；目标时长与首尝率不作为实测",
+    "designBudgetMatches": true
+  }
+]

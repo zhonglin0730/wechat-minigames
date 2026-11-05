@@ -1,0 +1,50 @@
+[
+  {
+    "path": "package.json",
+    "reason": "注册用户指定的report:prototype命令。"
+  },
+  {
+    "path": "src/analysis/prototype-metrics.ts",
+    "reason": "离线复用原依赖/几何/暴露审计，补齐完整图、链、代理口径和逐幕合同。"
+  },
+  {
+    "path": "src/analysis/prototype-records.ts",
+    "reason": "离线结构Schema、一次解析边界、真实输入复核、挑战生命周期与D05计时汇总。"
+  },
+  {
+    "path": "scripts/report-prototype.mjs",
+    "reason": "实现可执行导出、23幕报告/旧截图索引、A/B实值控制表和记录模板/示例。"
+  },
+  {
+    "path": "scripts/validate-p1-16.mjs",
+    "reason": "按指定顺序完整回归，将旧输出隔离到临时目录并恢复/核对旧产物。"
+  },
+  {
+    "path": "scripts/verify-p1-16.mjs",
+    "reason": "检查实际命令产物、示例往返、旧口径对齐及手机/桌面真实HTML渲染。"
+  },
+  {
+    "path": "scripts/report-p1-16.mjs",
+    "reason": "仅从通过的检查证据生成逐条自验，避免手工填全过。"
+  },
+  {
+    "path": "tests/prototype-report.test.ts",
+    "reason": "节点/边/覆盖、跨幕不串、23幕逐状态真实available、可见交叉及估计声明回归。"
+  },
+  {
+    "path": "tests/prototype-records.test.ts",
+    "reason": "字段边界、互斥计时、窗口成熟、冷恢复/重开、来源和输入原因回归。"
+  },
+  {
+    "path": "docs/commercial-v1/prototype-report.md",
+    "reason": "说明离线合同、填写与导入方式、指标前提和验证边界。"
+  },
+  {
+    "path": "HANDOFF.md",
+    "reason": "保留可复用的计时/身份/几何口径和旧证据保护约束。"
+  },
+  {
+    "path": "artifacts/commercial/P1-16/",
+    "reason": "仅保留本任务报告/索引/模板、验证日志、包体和保护指纹；不复制旧录像目录。"
+  }
+]

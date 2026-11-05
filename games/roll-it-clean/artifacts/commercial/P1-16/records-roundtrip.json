@@ -1,0 +1,11 @@
+{
+  "dataKind": "synthetic-contract-example",
+  "trials": 1,
+  "mature": true,
+  "naturalFirst": "passed",
+  "resumed": 1,
+  "firstThreeInputs": 3,
+  "inputCollisionRejected": true,
+  "inputUnchanged": true,
+  "temporaryOutputRemoved": true
+}
