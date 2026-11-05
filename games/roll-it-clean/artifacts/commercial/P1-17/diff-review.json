@@ -1,0 +1,28 @@
+{
+  "reviewedAt": "2026-11-05T14:52:59.389Z",
+  "reasons": {
+    "HANDOFF.md": "记录旧产物隔离、强制中断核对、移动端表格阅读性和观察边界的可复用约束。",
+    "scripts/verify-p1-16.mjs": "仅增加临时输出目录环境变量，避免集中回归覆盖已验收报告/截图；原默认和断言保持。",
+    "scripts/p1-17-evidence.mjs": "备份/还原已有旧证据和微信产物，涵盖未跟踪文件、被删除文件与误写新增文件。",
+    "scripts/validate-p1-17.mjs": "按顺序运行16项指定命令和验收包2项检查；保存日志、包体、保护指纹与结果。",
+    "scripts/report-p1-17.mjs": "只生成本轮离线验收材料，复用经当前源码对照的P1-16指标与截图索引；没有运行时接线。",
+    "scripts/verify-p1-17.mjs": "核对12关/23幕/333条、空模板零分母、四项已知披露、138图哈希和17页/51项真实渲染。",
+    "tests/p1-17-evidence.test.mjs": "失败路径回归：改写截图、删除旧文件、重建微信包及误写新证据后仍能按原字节恢复。",
+    "artifacts/commercial/P1-17/": "本轮验收清单、合同模板、扩量决策草稿、包体、日志、渲染截图和自验材料。"
+  },
+  "changedOldEvidence": [],
+  "runtimeDiff": "",
+  "frozenDesignDiff": "",
+  "trackedDiff": [
+    "games/roll-it-clean/HANDOFF.md",
+    "games/roll-it-clean/scripts/verify-p1-16.mjs"
+  ],
+  "diffCheck": "",
+  "visualReview": "visual-review.json",
+  "unverified": [
+    "真人时长、首尝与四项体验",
+    "微信样板真机、主观声音与低端性能",
+    "真实广告和扩量决定"
+  ],
+  "gitWritesPerformed": false
+}

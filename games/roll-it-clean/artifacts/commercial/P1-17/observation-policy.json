@@ -1,0 +1,9 @@
+{
+  "basis": "D05样测基线，可在批次开始前修改并冻结",
+  "observationWindowHours": 24,
+  "idleAfterSeconds": 30,
+  "participantPlan": "后续建议20–30位新人，本任务未招募",
+  "actualParticipants": 0,
+  "deviations": null,
+  "analysisBoundary": "此文件是观察协议，不是P1-16分析器配置；P1-16仍固定24h/30s。改值须另行适配并验证分析口径，或人工按新协议计算并标注，不能用默认导出冒充新口径。"
+}

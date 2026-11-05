@@ -1,0 +1,681 @@
+{
+  "status": "passed",
+  "browser": "系统Google Chrome，file://真实渲染",
+  "pages": [
+    {
+      "file": "four-principles.html",
+      "links": 18,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "index.html",
+      "links": 26,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "methods.html",
+      "links": 8,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "observation.html",
+      "links": 12,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "stop-expansion.html",
+      "links": 8,
+      "imagesDecoded": 0
+    },
+    {
+      "file": "levels/T1.html",
+      "links": 18,
+      "imagesDecoded": 1
+    },
+    {
+      "file": "levels/T2.html",
+      "links": 18,
+      "imagesDecoded": 1
+    },
+    {
+      "file": "levels/O1.html",
+      "links": 29,
+      "imagesDecoded": 2
+    },
+    {
+      "file": "levels/O2.html",
+      "links": 29,
+      "imagesDecoded": 2
+    },
+    {
+      "file": "levels/O3.html",
+      "links": 28,
+      "imagesDecoded": 2
+    },
+    {
+      "file": "levels/M1.html",
+      "links": 29,
+      "imagesDecoded": 2
+    },
+    {
+      "file": "levels/M2.html",
+      "links": 39,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "levels/M3.html",
+      "links": 28,
+      "imagesDecoded": 2
+    },
+    {
+      "file": "levels/C1.html",
+      "links": 28,
+      "imagesDecoded": 2
+    },
+    {
+      "file": "levels/C2.html",
+      "links": 38,
+      "imagesDecoded": 3
+    },
+    {
+      "file": "levels/R1.html",
+      "links": 18,
+      "imagesDecoded": 1
+    },
+    {
+      "file": "levels/R2.html",
+      "links": 28,
+      "imagesDecoded": 2
+    }
+  ],
+  "checks": [
+    {
+      "file": "four-principles.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "index.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "methods.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "observation.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "stop-expansion.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/T1.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/T2.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/O1.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/O2.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/O3.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/M1.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/M2.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/M3.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/C1.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/C2.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/R1.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "levels/R2.html",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": {
+        "width": 320,
+        "documentWidth": 320
+      }
+    },
+    {
+      "file": "four-principles.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "four-principles-390.png"
+    },
+    {
+      "file": "index.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "index-390.png"
+    },
+    {
+      "file": "methods.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "methods-390.png"
+    },
+    {
+      "file": "observation.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "observation-390.png"
+    },
+    {
+      "file": "stop-expansion.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "stop-expansion-390.png"
+    },
+    {
+      "file": "levels/T1.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/T2.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/O1.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/O2.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "levels-O2-390.png"
+    },
+    {
+      "file": "levels/O3.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/M1.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/M2.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/M3.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/C1.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/C2.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "levels-C2-390.png"
+    },
+    {
+      "file": "levels/R1.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "file": "levels/R2.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "image": "levels-R2-390.png"
+    },
+    {
+      "file": "four-principles.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "four-principles-1280.png"
+    },
+    {
+      "file": "index.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "index-1280.png"
+    },
+    {
+      "file": "methods.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "methods-1280.png"
+    },
+    {
+      "file": "observation.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "observation-1280.png"
+    },
+    {
+      "file": "stop-expansion.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "stop-expansion-1280.png"
+    },
+    {
+      "file": "levels/T1.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/T2.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/O1.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/O2.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "levels-O2-1280.png"
+    },
+    {
+      "file": "levels/O3.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/M1.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/M2.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/M3.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/C1.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/C2.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "levels-C2-1280.png"
+    },
+    {
+      "file": "levels/R1.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      }
+    },
+    {
+      "file": "levels/R2.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "overflow": {
+        "width": 1280,
+        "documentWidth": 1280
+      },
+      "image": "levels-R2-1280.png"
+    }
+  ],
+  "pageErrors": [],
+  "network": [],
+  "screenshotIndex": 138,
+  "principles": {
+    "levels": 12,
+    "pendingItems": 48,
+    "editableChecked": true,
+    "probePersisted": false
+  },
+  "emptyTemplateTrials": 0,
+  "limits": "仅离线验收文档渲染及机器合同检查；真人/微信真机/低端性能待测"
+}

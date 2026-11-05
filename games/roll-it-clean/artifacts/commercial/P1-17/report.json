@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "task": "P1-17",
+  "scope": "工程准备与机器回归；不是真人或真机验收结论",
+  "runtimeConfig": false,
+  "requiredMachineJobsPassed": true,
+  "actualParticipants": 0,
+  "humanStatus": "待真人",
+  "deviceStatus": "待真机",
+  "levels": 12,
+  "stages": 23,
+  "totalN": 333,
+  "reachableStates": 22214,
+  "screenshotIndex": 138,
+  "package": {
+    "mainBytes": 62054,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 418086,
+    "gameJSBytes": 61764,
+    "baselineGameJSBytes": 61764,
+    "sha256": "95a47eb85b6d8d745e38eea20666a4a40cf29a51af16192a8e7eb54e69d1caa9",
+    "artifactPolicy": "验证使用本次构建；finally恢复原dist-wechat和包体报告，保留本轮测量。"
+  },
+  "knownIssues": [
+    {
+      "scope": "C2-s1",
+      "levelId": "C2",
+      "detail": "C2-s1开局为单入口（1/16）；第0步没有多入口选区。首条cross-key移走后才出现两个分支。待真人/待真机，不改盘。"
+    },
+    {
+      "scope": "C2-s2",
+      "levelId": "C2",
+      "detail": "C2-s2开局为单入口（1/16）；第0步没有多入口选区。须观察初次进入是否能理解该入口，不能借首幕披露代替本幕。待真人/待真机，不改盘。"
+    },
+    {
+      "scope": "C2-s3",
+      "levelId": "C2",
+      "detail": "C2-s3开局为单入口（1/16）；第0步没有多入口选区。须观察初次进入是否能理解该入口，不能借首幕披露代替本幕。待真人/待真机，不改盘。"
+    },
+    {
+      "scope": "R2-s2",
+      "levelId": "R2",
+      "detail": "R2-s2释放后自由尾偏松：共享release新增7个入口，剩余9条全部available；是否仍有舒缓节奏与主动继续待真人摸。"
+    },
+    {
+      "scope": "O1",
+      "levelId": "O1",
+      "detail": "O组轮廓偏梳子、深度偏浅；低轮廓IoU不能排除同类梳形。是否重画仍待对照与Mika/钟麟审阅后决定，本轮不改盘。"
+    },
+    {
+      "scope": "O2",
+      "levelId": "O2",
+      "detail": "O组轮廓偏梳子、深度偏浅；低轮廓IoU不能排除同类梳形。是否重画仍待对照与Mika/钟麟审阅后决定，本轮不改盘。"
+    },
+    {
+      "scope": "O3",
+      "levelId": "O3",
+      "detail": "O组轮廓偏梳子、深度偏浅；低轮廓IoU不能排除同类梳形。是否重画仍待对照与Mika/钟麟审阅后决定，本轮不改盘。"
+    }
+  ],
+  "methods": "methods.json",
+  "checklist": "checklist.json",
+  "decision": "stop-expansion.json",
+  "sources": {
+    "artifacts/commercial/P1-16/report.json": "75ae13be16767c2702db72c93b6e87b559d2673d0e5d5d6ef4524e0880222649",
+    "artifacts/commercial/P1-16/screenshots.json": "c312de0b7cd01d1f3fbbc38fe4937ef907c9bdcdae746e979f967ed2650153b9",
+    "artifacts/commercial/P1-16/ab-controls.json": "a16665a2e6b4fb194dc4d257a1dc6715b41a410e3e17d64a2c8a40a1689ce146",
+    "artifacts/commercial/P1-16/records.schema.json": "ff1480b5438808c023e6bcb81738caaaed33d291dfca9f61b8d215ed3db60eb9",
+    "artifacts/commercial/P1-16/records.template.json": "2fa83e9665175080f372fa51bf9d5ed7481ab710175e903baa1ef38cb2b099ee",
+    "docs/commercial-v1/design-principles.md": "5f4eac127888f8e2a75cca8c19070d78d1ffda55faa7eaa2fe5b90edd317fada",
+    "docs/commercial-v1/decisions-v1.1.md": "9b3da717509666970c4f16cacbd2051ba19b60a62985d4c89611249bf32b7b85",
+    "docs/commercial-v1/backlog.md": "63727d7337c14faab2f58c46d3a1be25da3f2c39b14ec402910d6275efe2b29c",
+    "docs/commercial-v1/samples-v1.json": "72f4e14a37dcb4cae180f574118104410c6672752bde7e169a017a84ba67194d",
+    "docs/commercial-v1/prototype-report.md": "db358862a83ad964873503a2957b2719cb1283f2a95d17af2ca1e66954bac248"
+  }
+}

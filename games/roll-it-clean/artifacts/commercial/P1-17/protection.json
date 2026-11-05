@@ -1,0 +1,8 @@
+{
+  "protectedFiles": 1058,
+  "restored": [],
+  "removed": [],
+  "mismatches": [],
+  "unchanged": true,
+  "policy": "包含开工时已有未跟踪和忽略文件；旧证据及微信构建产物按原字节恢复，新回归证据写临时目录。"
+}

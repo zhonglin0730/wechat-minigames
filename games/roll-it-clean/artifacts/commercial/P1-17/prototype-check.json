@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "manifest": true,
+    "stages": true,
+    "controls": true,
+    "recordsSchema": true,
+    "recordsTemplate": true,
+    "screenshots": true,
+    "package": true
+  },
+  "levels": 12,
+  "stages": 23,
+  "reachableStates": 22214,
+  "source": "当前源码重新导出并逐项对照P1-16；临时报告已清理"
+}

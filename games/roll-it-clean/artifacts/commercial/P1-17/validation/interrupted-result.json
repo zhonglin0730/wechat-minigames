@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "task": "P1-17",
+  "status": "interrupted",
+  "startedAt": "2026-11-05T14:20:09.313Z",
+  "completedAt": null,
+  "requiredOrder": [
+    "npm-test",
+    "tsc",
+    "check",
+    "levels",
+    "build",
+    "build-wechat",
+    "wechat",
+    "browser-regression",
+    "samples",
+    "prototype",
+    "verify-p1-11",
+    "verify-p1-12",
+    "verify-p1-13",
+    "verify-p1-14",
+    "verify-p1-15",
+    "verify-p1-16"
+  ],
+  "jobs": [
+    {
+      "id": "npm-test",
+      "command": "npm test",
+      "startedAt": "2026-11-05T14:20:10.541Z",
+      "completedAt": "2026-11-05T14:20:24.204Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/npm-test.log"
+    },
+    {
+      "id": "tsc",
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-05T14:20:24.205Z",
+      "completedAt": "2026-11-05T14:20:26.081Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/tsc.log"
+    },
+    {
+      "id": "check",
+      "command": "npm run check",
+      "startedAt": "2026-11-05T14:20:26.082Z",
+      "completedAt": "2026-11-05T14:20:27.316Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/check.log"
+    },
+    {
+      "id": "levels",
+      "command": "npm run check:levels",
+      "startedAt": "2026-11-05T14:20:27.316Z",
+      "completedAt": "2026-11-05T14:20:41.424Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/levels.log"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "startedAt": "2026-11-05T14:20:41.425Z",
+      "completedAt": "2026-11-05T14:20:43.778Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/build.log"
+    },
+    {
+      "id": "build-wechat",
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-05T14:20:43.779Z",
+      "completedAt": "2026-11-05T14:20:43.950Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/build-wechat.log"
+    },
+    {
+      "id": "wechat",
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-05T14:20:43.951Z",
+      "completedAt": "2026-11-05T14:21:07.542Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/wechat.log"
+    }
+  ],
+  "errors": [],
+  "humanStatus": "待真人",
+  "deviceStatus": "待真机",
+  "interruption": "网络中断后原进程已终止；仅完成前7项，不能记整轮通过。"
+}

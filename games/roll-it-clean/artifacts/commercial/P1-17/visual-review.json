@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "startedAt": "2026-11-05T14:46:37.979Z",
+  "reason": "移动端多列表格改为局部横向滚动、合并重复O组披露并明确R2-s2身份；只改离线报告生成器，不改游戏或记录分析。",
+  "before": {
+    "path": "scripts/report-p1-17.mjs",
+    "sha256": "aa0bb688f09a6db5dff51ac91ab16a9616225fadce0b2d638b33575950139f60"
+  },
+  "after": {
+    "path": "scripts/report-p1-17.mjs",
+    "sha256": "850475ca0d8403b0ffbb1f06d518263c0e3fec913d34d769460241589de09ac0"
+  },
+  "jobs": [
+    {
+      "command": "node scripts/report-p1-17.mjs",
+      "startedAt": "2026-11-05T14:46:37.980Z",
+      "completedAt": "2026-11-05T14:46:38.069Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/report-p1-17-visual-review.log"
+    },
+    {
+      "command": "node scripts/verify-p1-17.mjs",
+      "startedAt": "2026-11-05T14:46:38.070Z",
+      "completedAt": "2026-11-05T14:46:44.233Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P1-17/validation/verify-p1-17-visual-review.log"
+    }
+  ],
+  "oldEvidenceChanged": [],
+  "sourceChanges": [
+    "scripts/report-p1-17.mjs"
+  ],
+  "completedAt": "2026-11-05T14:46:44.853Z"
+}

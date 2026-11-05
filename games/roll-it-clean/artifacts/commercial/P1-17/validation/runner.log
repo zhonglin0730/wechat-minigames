@@ -1,0 +1,122 @@
+执行：npm test
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  715ms
+
+ Test Files  27 passed (27)
+      Tests  922 passed (922)
+   Start at  22:25:34
+   Duration  12.55s (transform 987ms, setup 0ms, collect 5.27s, tests 29.21s, environment 4ms, prepare 1.38s)
+退出码：0
+执行：npx tsc --noEmit
+
+退出码：0
+执行：npm run check
+> roll-it-clean@0.1.0 check
+> node scripts/check-architecture.mjs && tsc -p tsconfig.shared.json && node scripts/test-budget.mjs
+
+共享层平台隔离、注入时钟和画布兼容检查通过
+包体预算边界和超限退出检查通过
+退出码：0
+执行：npm run check:levels
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  729ms
+
+ Test Files  13 passed (13)
+      Tests  642 passed (642)
+   Start at  22:25:51
+   Duration  12.39s (transform 783ms, setup 0ms, collect 4.54s, tests 23.32s, environment 2ms, prepare 707ms)
+退出码：0
+执行：npm run build
+dist/assets/index-Tn6CrQDU.css             0.89 kB │ gzip:  0.50 kB
+dist/assets/whole-fixtures-Bkv70pp3.js     0.39 kB │ gzip:  0.23 kB
+dist/assets/hit-fixtures-B108Llkp.js       1.02 kB │ gzip:  0.54 kB
+dist/assets/playable-samples-Dlh_v_mf.js  29.11 kB │ gzip:  7.06 kB
+dist/assets/index-CvufOCv7.js             69.88 kB │ gzip: 26.22 kB
+✓ built in 318ms
+退出码：0
+执行：npm run build:wechat
+> roll-it-clean@0.1.0 build:wechat
+> node scripts/build-wechat.mjs
+
+微信主包：62054 字节 / 预算 262144 字节
+微信分包 clay：356032 字节
+微信构建完成：game.js 61764 字节
+退出码：0
+执行：npm run test:wechat
+      controlTop: 66.33333333333333,
+      footerCatsOutsideBoard: true
+    }
+  ],
+  realDevice: false
+}
+退出码：0
+执行：npm run test:browser
+> roll-it-clean@0.1.0 test:browser
+> node scripts/test-browser.mjs
+
+首页→教学→首通→选关→顺序解锁20关→完结、基线10关、桌面、存档与兜底验收通过
+退出码：0
+执行：node scripts/check-samples-v1.mjs
+P1-10设计校验通过：12个独立样板，2/3/3/2/2分类；23幕/333条均为候选预算；一句话目标、四项观察、逐幕重点和A/B边界完整；不是运行时配置。
+退出码：0
+执行：npm run report:prototype -- --set revision-1.1 --out /tmp/roll-p117-job-rcxHLi/prototype
+  "totalN": 333,
+  "reachableStates": 22214,
+  "images": 138,
+  "issues": 4,
+  "gameJSBytes": 61764
+}
+退出码：0
+执行：node scripts/verify-p1-11.mjs
+T2-320 实触通过：提示可选其他入口，2次误卷不失败，连续清空/冷恢复/正式档隔离。
+T1-390 实触通过：提示可选其他入口，1次误卷不失败，连续清空/冷恢复/正式档隔离。
+T2-390 实触通过：提示可选其他入口，2次误卷不失败，连续清空/冷恢复/正式档隔离。
+T1-1280 实触通过：提示可选其他入口，1次误卷不失败，连续清空/冷恢复/正式档隔离。
+T2-1280 实触通过：提示可选其他入口，2次误卷不失败，连续清空/冷恢复/正式档隔离。
+P1-11：T1/T2 × 320/390/桌面，真实卷端输入与推荐暴露阈值全部通过。
+退出码：0
+执行：node scripts/verify-p1-12.mjs
+O2-390：实触连续清两幕，跨幕误卷/连击/提示保持，正式档隔离，录像756904字节。
+O3-390：实触连续清两幕，跨幕误卷/连击/提示保持，正式档隔离，录像908846字节。
+O1-1280：实触连续清两幕，跨幕误卷/连击/提示保持，正式档隔离，录像1712669字节。
+O2-1280：实触连续清两幕，跨幕误卷/连击/提示保持，正式档隔离，录像1675491字节。
+O3-1280：实触连续清两幕，跨幕误卷/连击/提示保持，正式档隔离，录像258566字节。
+P1-12：O1/O2/O3 × 320/390/桌面全部通过。
+退出码：0
+执行：node scripts/verify-p1-13.mjs
+M2-390：实触清完3幕，唯一续玩/误卷/连击/提示跨幕保持，录像1125963字节。
+M3-390：实触清完2幕，唯一续玩/误卷/连击/提示跨幕保持，录像1204462字节。
+M1-1280：实触清完2幕，唯一续玩/误卷/连击/提示跨幕保持，录像322040字节。
+M2-1280：实触清完3幕，唯一续玩/误卷/连击/提示跨幕保持，录像324185字节。
+M3-1280：实触清完2幕，唯一续玩/误卷/连击/提示跨幕保持，录像302614字节。
+P1-13：七幕 × 三尺寸实触、M2合用/冷恢复、跨两幕续玩耗尽、63对相似度全部通过。
+退出码：0
+执行：node scripts/verify-p1-14.mjs
+C2-320：实触清完3幕，唯一续玩/误卷/连击/提示跨幕保持，录像1017472字节。
+C1-390：实触清完2幕，唯一续玩/误卷/连击/提示跨幕保持，录像1294534字节。
+C2-390：实触清完3幕，唯一续玩/误卷/连击/提示跨幕保持，录像1575314字节。
+C1-1280：实触清完2幕，唯一续玩/误卷/连击/提示跨幕保持，录像344176字节。
+C2-1280：实触清完3幕，唯一续玩/误卷/连击/提示跨幕保持，录像385186字节。
+P1-14：五幕 × 三尺寸实触、C2合用/自由尾段/冷恢复、跨两幕续玩耗尽、85对相似度全部通过。
+退出码：0
+执行：node scripts/verify-p1-15.mjs
+R2-320：实触清完2幕，3错失败→一次续玩→通关，录像490858字节。
+R1-390：实触清完1幕，3错失败→一次续玩→通关，录像431795字节。
+R2-390：实触清完2幕，3错失败→一次续玩→通关，录像608209字节。
+R1-1280：实触清完1幕，3错失败→一次续玩→通关，录像1230854字节。
+R2-1280：实触清完2幕，3错失败→一次续玩→通关，录像1578771字节。
+P1-15：三幕×三尺寸实触、短释放/自由尾段/冷恢复、跨幕续玩耗尽、连卷指标及63对相似度通过。
+退出码：0
+执行：node scripts/verify-p1-16.mjs
+  "screenshotIndex": 138,
+  "htmlPagesChecked": 26,
+  "renderChecks": 8,
+  "recordsRoundtrip": true,
+  "gameJSBytes": 61764
+}
+退出码：0
+执行：node scripts/report-p1-17.mjs
+P1-17验收包：12关清单、138项旧截图索引、观察模板、48项体验勾选、停止扩量草稿；game.js 61764字节，主包62054字节。
+退出码：0
+执行：node scripts/verify-p1-17.mjs
+P1-17：17页本地链接/图片通过，51项320/390/1280渲染检查，48项体验默认待真人；记录Schema同源，旧截图138项哈希一致。
+退出码：0
+P1-17：18项命令全绿；旧证据已还原；真人待测，微信待真机。

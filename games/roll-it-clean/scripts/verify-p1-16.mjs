@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
-const directory = 'artifacts/commercial/P1-16';
+const directory = process.env.ROLL_IT_CLEAN_P1_16_OUT ?? 'artifacts/commercial/P1-16';
 mkdirSync(`${directory}/validation`, {recursive: true});
 const read = name => JSON.parse(readFileSync(`${directory}/${name}`, 'utf8'));
 const output = (name, value) => writeFileSync(`${directory}/${name}`, JSON.stringify(value, null, 2) + '\n');

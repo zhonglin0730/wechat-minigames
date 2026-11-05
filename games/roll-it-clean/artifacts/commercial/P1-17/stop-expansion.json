@@ -1,0 +1,208 @@
+{
+  "status": "待真人与Mika/钟麟审阅",
+  "decision": null,
+  "owners": [
+    "Mika",
+    "钟麟"
+  ],
+  "condition": "若中后期主要反馈只是“更久找目标”，不进P4批产，须另立单一规则研究任务供Mika批准。",
+  "machineEvidence": [
+    {
+      "levelId": "T1",
+      "totalN": 3,
+      "stageCount": 1,
+      "depthEdges": [
+        1
+      ],
+      "openingEntries": [
+        "2/3"
+      ]
+    },
+    {
+      "levelId": "T2",
+      "totalN": 6,
+      "stageCount": 1,
+      "depthEdges": [
+        1
+      ],
+      "openingEntries": [
+        "4/6"
+      ]
+    },
+    {
+      "levelId": "O1",
+      "totalN": 32,
+      "stageCount": 2,
+      "depthEdges": [
+        6,
+        2
+      ],
+      "openingEntries": [
+        "2/16",
+        "2/16"
+      ]
+    },
+    {
+      "levelId": "O2",
+      "totalN": 32,
+      "stageCount": 2,
+      "depthEdges": [
+        2,
+        2
+      ],
+      "openingEntries": [
+        "2/16",
+        "2/16"
+      ]
+    },
+    {
+      "levelId": "O3",
+      "totalN": 36,
+      "stageCount": 2,
+      "depthEdges": [
+        3,
+        9
+      ],
+      "openingEntries": [
+        "2/18",
+        "3/18"
+      ]
+    },
+    {
+      "levelId": "M1",
+      "totalN": 36,
+      "stageCount": 2,
+      "depthEdges": [
+        7,
+        10
+      ],
+      "openingEntries": [
+        "2/18",
+        "2/18"
+      ]
+    },
+    {
+      "levelId": "M2",
+      "totalN": 36,
+      "stageCount": 3,
+      "depthEdges": [
+        5,
+        7,
+        6
+      ],
+      "openingEntries": [
+        "2/12",
+        "2/12",
+        "2/12"
+      ]
+    },
+    {
+      "levelId": "M3",
+      "totalN": 36,
+      "stageCount": 2,
+      "depthEdges": [
+        9,
+        7
+      ],
+      "openingEntries": [
+        "2/18",
+        "2/18"
+      ]
+    },
+    {
+      "levelId": "C1",
+      "totalN": 36,
+      "stageCount": 2,
+      "depthEdges": [
+        12,
+        8
+      ],
+      "openingEntries": [
+        "2/18",
+        "2/18"
+      ]
+    },
+    {
+      "levelId": "C2",
+      "totalN": 48,
+      "stageCount": 3,
+      "depthEdges": [
+        11,
+        9,
+        4
+      ],
+      "openingEntries": [
+        "1/16",
+        "1/16",
+        "1/16"
+      ]
+    },
+    {
+      "levelId": "R1",
+      "totalN": 12,
+      "stageCount": 1,
+      "depthEdges": [
+        1
+      ],
+      "openingEntries": [
+        "4/12"
+      ]
+    },
+    {
+      "levelId": "R2",
+      "totalN": 20,
+      "stageCount": 2,
+      "depthEdges": [
+        1,
+        1
+      ],
+      "openingEntries": [
+        "7/10",
+        "3/10"
+      ]
+    }
+  ],
+  "knownIssues": [
+    {
+      "scope": "C2-s1",
+      "levelId": "C2",
+      "detail": "C2-s1开局为单入口（1/16）；第0步没有多入口选区。首条cross-key移走后才出现两个分支。待真人/待真机，不改盘。"
+    },
+    {
+      "scope": "C2-s2",
+      "levelId": "C2",
+      "detail": "C2-s2开局为单入口（1/16）；第0步没有多入口选区。须观察初次进入是否能理解该入口，不能借首幕披露代替本幕。待真人/待真机，不改盘。"
+    },
+    {
+      "scope": "C2-s3",
+      "levelId": "C2",
+      "detail": "C2-s3开局为单入口（1/16）；第0步没有多入口选区。须观察初次进入是否能理解该入口，不能借首幕披露代替本幕。待真人/待真机，不改盘。"
+    },
+    {
+      "scope": "R2-s2",
+      "levelId": "R2",
+      "detail": "R2-s2释放后自由尾偏松：共享release新增7个入口，剩余9条全部available；是否仍有舒缓节奏与主动继续待真人摸。"
+    },
+    {
+      "scope": "O1",
+      "levelId": "O1",
+      "detail": "O组轮廓偏梳子、深度偏浅；低轮廓IoU不能排除同类梳形。是否重画仍待对照与Mika/钟麟审阅后决定，本轮不改盘。"
+    },
+    {
+      "scope": "O2",
+      "levelId": "O2",
+      "detail": "O组轮廓偏梳子、深度偏浅；低轮廓IoU不能排除同类梳形。是否重画仍待对照与Mika/钟麟审阅后决定，本轮不改盘。"
+    },
+    {
+      "scope": "O3",
+      "levelId": "O3",
+      "detail": "O组轮廓偏梳子、深度偏浅；低轮廓IoU不能排除同类梳形。是否重画仍待对照与Mika/钟麟审阅后决定，本轮不改盘。"
+    }
+  ],
+  "controls": "ab-controls.json",
+  "humanEvidence": null,
+  "hardwareEvidence": null,
+  "nextResearch": "独立任务只检验一个明确规则假设；本任务不选择或实现新规则，不同轮叠加容量/配额等多套机制。",
+  "ownerNotes": null,
+  "reviewedAt": null
+}

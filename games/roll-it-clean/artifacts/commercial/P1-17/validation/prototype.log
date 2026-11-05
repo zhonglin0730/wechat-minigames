@@ -1,0 +1,18 @@
+$ npm run report:prototype -- --set revision-1.1 --out /tmp/roll-p117-job-XZndt4/prototype
+
+> roll-it-clean@0.1.0 report:prototype
+> node scripts/report-prototype.mjs --set revision-1.1 --out /tmp/roll-p117-job-XZndt4/prototype
+
+{
+  "set": "revision-1.1",
+  "output": "/tmp/roll-p117-job-XZndt4/prototype",
+  "levels": 12,
+  "stages": 23,
+  "totalN": 333,
+  "reachableStates": 22214,
+  "images": 138,
+  "issues": 4,
+  "gameJSBytes": 61764
+}
+
+退出码：0
