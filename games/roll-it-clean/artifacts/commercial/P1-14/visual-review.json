@@ -1,0 +1,136 @@
+{
+  "source": "Chrome真实渲染；游戏5幕三尺寸原图与HTML手机/桌面审阅",
+  "game": "五幕均无裁边、HUD遮挡或完全隐藏卷端；整体轮廓分别为蝶翼、月牙、菱翼飘带、拱桥、扇冠弯柄，Mika一眼辨形与手感待样板审阅",
+  "checks": [
+    "320/390/桌面游戏实图已审阅，保持原控件和画布比例",
+    "C2-s1卷端局部几何改善后再次渲染，最小可见93.14%",
+    "HTML本地链接均存在，图片有尺寸，视频无解码错误，无全页横向溢出；表格可横向滚动"
+  ],
+  "human": "约3–4分钟、自然首尝40%–60%与四项观察待校准",
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "tables": 3,
+      "images": [
+        {
+          "src": "C1-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C1-320-s2-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C2-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C2-320-s2-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C2-320-s3-initial.png",
+          "width": 640
+        }
+      ],
+      "videos": [
+        {
+          "src": "C1-320.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-320.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C1-390.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-390.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C1-1280.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-1280.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-390-refailure.webm",
+          "readyState": 4
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "documentWidth": 1280,
+      "viewportWidth": 1280,
+      "tables": 3,
+      "images": [
+        {
+          "src": "C1-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C1-320-s2-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C2-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C2-320-s2-initial.png",
+          "width": 640
+        },
+        {
+          "src": "C2-320-s3-initial.png",
+          "width": 640
+        }
+      ],
+      "videos": [
+        {
+          "src": "C1-320.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-320.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C1-390.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-390.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C1-1280.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-1280.webm",
+          "readyState": 4
+        },
+        {
+          "src": "C2-390-refailure.webm",
+          "readyState": 4
+        }
+      ],
+      "pageErrors": []
+    }
+  ]
+}

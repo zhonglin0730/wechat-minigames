@@ -1,0 +1,16 @@
+{
+  "initial": {
+    "status": "未通过",
+    "error": "page.goto: Timeout 30000ms exceeded; waiting until load",
+    "url": "file:///workspace/wechat-minigames/games/roll-it-clean/artifacts/commercial/P1-14/report.html"
+  },
+  "resolution": "改按DOMContentLoaded进入，保留30秒超时，随后逐图decode、检查video.error与所有本地链接；不把媒体load等待当游戏回归。",
+  "final": {
+    "status": "通过",
+    "viewports": [
+      390,
+      1280
+    ],
+    "evidence": "../visual-review.json"
+  }
+}

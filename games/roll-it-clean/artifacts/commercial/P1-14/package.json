@@ -1,0 +1,16 @@
+{
+  "gameJSBytes": 61632,
+  "baselineGameJSBytes": 61512,
+  "deltaBytes": 120,
+  "mainBytes": 61922,
+  "budget": 262144,
+  "subpackages": [
+    {
+      "root": "clay",
+      "bytes": 356032
+    }
+  ],
+  "totalBytes": 417954,
+  "newAssets": 0,
+  "newSDKs": 0
+}

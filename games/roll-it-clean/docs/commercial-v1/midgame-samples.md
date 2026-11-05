@@ -1,6 +1,6 @@
 # P1-13 三关中后期样板
 
-M1为18＋18，M2为12＋12＋12，M3为18＋18，共7个真实盘面。冻结目标以[samples-v1.md](samples-v1.md)为准，设计JSON/旧1–20/T/O几何均未改。启动`npm run dev`后使用`?sample=M1`、`?sample=M2`、`?sample=M3`；只在旧五关后追加，内部1201–1207不是正式进度。沿用独立槽，不发正式猫券，C1/C2/R1/R2仍未制作。
+M1为18＋18，M2为12＋12＋12，M3为18＋18，共7个真实盘面。冻结目标以[samples-v1.md](samples-v1.md)为准，设计JSON/旧1–20/T/O几何均未改。启动`npm run dev`后使用`?sample=M1`、`?sample=M2`、`?sample=M3`；只在旧五关后追加，内部1201–1207不是正式进度。沿用独立槽，不发正式猫券，C1/C2已在P1-14追加，见[挑战样板](challenge-samples.md)；R1/R2仍未制作。
 
 ## M1
 

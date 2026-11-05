@@ -1,0 +1,92 @@
+[
+  {
+    "requirement": "预算、身份、独立入口",
+    "status": "做到",
+    "evidence": "C1 18＋18；C2 16＋16＋16，1301–1305仅幕内号。?sample=C1/C2、稳定目录8/9；runtime-samples.json。"
+  },
+  {
+    "requirement": "五幕轮廓及对旧15幕相似度检查",
+    "status": "做到",
+    "evidence": "五种轮廓实渲染；85对IoU最高0.4552＜0.70；主梳骨0。similarity.json；Mika一眼识别判断仍待审阅。"
+  },
+  {
+    "requirement": "持续辨认、完整出口与自主切换",
+    "status": "做到",
+    "evidence": "C1-s1斜交辨层；C1-s2覆盖消失仍查出口；C2-s2跨桥查出口；C2-s3合用。未改规则、hit、手势、布局、动画或旧几何，scope-comparison.json。"
+  },
+  {
+    "requirement": "开局比例、深度、入口直方图、单入口占比",
+    "status": "做到",
+    "evidence": "C1 2/18，C2 1/16，均≤M最紧2/18；深度12/8/11/9/4，depth-entries.md/json完整披露，状态分布不是玩家概率。"
+  },
+  {
+    "requirement": "C2首幕从第0步就多个合法入口选区",
+    "status": "没做到",
+    "evidence": "为守住≤2/18，新16条幕只留1入口；cross-key首手后才有kite-upper-left/spine-upper两个选择。冻结简报字面未完全满足，需样板审阅入口约束。"
+  },
+  {
+    "requirement": "C2末幕合用＋真实自由尾段",
+    "status": "做到",
+    "evidence": "handle-link-b由两类阻挡转为出口；shared新增释放6条，剩余8条全部available，实触反序清完，level-audit.json/browser-result.json。"
+  },
+  {
+    "requirement": "合法、可清空、任意合法顺序无硬死局",
+    "status": "做到",
+    "evidence": "C1-s1 18步/43状态/死局0；C1-s2 18步/204状态/死局0；C2-s1 16步/36状态/死局0；C2-s2 16步/66状态/死局0；C2-s3 16步/671状态/死局0；level-audit.json。"
+  },
+  {
+    "requirement": "卷端推荐12/24 CSS px/50%",
+    "status": "做到",
+    "evidence": "三尺寸全部84条卷端下界≥15.89/26.73px/74.40%；含受阻目标。exposure-audit.json；待样板审阅后固化。"
+  },
+  {
+    "requirement": "跨幕误卷/机会/连击/提示/唯一续玩保持",
+    "status": "做到",
+    "evidence": "6组可信touch：3错失败→唯一续玩2次→跨幕连续通关，末次出口诊断后1次机会；同一challenge/grant，browser-result.json。"
+  },
+  {
+    "requirement": "完整再次失败路径与一次冷恢复",
+    "status": "做到",
+    "evidence": "quota-regression.json：C2两次切幕后再错2次，累计5错失败且无续玩；cold-restore.json：第三幕正连击/1次机会/提示/唯一grant逐字段恢复。"
+  },
+  {
+    "requirement": "两关三尺寸实触、每幕开局/通关截图和整关录像",
+    "status": "做到",
+    "evidence": "320/390/1280真实Chrome touch；30张逐幕图（手机20张）、6份通关录像＋1份再次失败录像，每份＜2MB，最大1615763字节。"
+  },
+  {
+    "requirement": "指定11项检查按顺序全通过",
+    "status": "做到",
+    "evidence": "validation/result.json；另有Web构建和本轮专项，共13项退出0。旧P1-11六组、P1-12九组、P1-13九组通过。"
+  },
+  {
+    "requirement": "game.js字节与包体预算",
+    "status": "做到",
+    "evidence": "game.js 61632字节，较61512增加120；主包61922/262144；坐标/离线分析器不进微信默认包，新素材/SDK 0。package.json。"
+  },
+  {
+    "requirement": "正式存档、旧关、冻结简报和旧产物保护",
+    "status": "做到",
+    "evidence": "795份原有产物含未跟踪文件哈希不变，正式槽哨兵及所有写入核对通过；旧回归临时目录删除，只留日志摘要，无旧整套复制。"
+  },
+  {
+    "requirement": "HANDOFF记录与差异逐处自审",
+    "status": "做到",
+    "evidence": "HANDOFF.md、diff-review.md记录几何小交叠、卷端余量、主梳骨、真实自由尾段和入口约束边界。"
+  },
+  {
+    "requirement": "约3–4分钟、自然首尝40%–60%和四项真人观察",
+    "status": "没做到",
+    "evidence": "待校准。已列具体观察与停止条件；不以诊断脚本时长/人为误卷冒充真人结果。"
+  },
+  {
+    "requirement": "Mika视觉手感、微信样板真机及低端性能",
+    "status": "没做到",
+    "evidence": "手机/桌面Chrome实渲染已检查；Mika审阅和微信样板真机/低端性能未做，仅默认微信静态/API桩。"
+  },
+  {
+    "requirement": "不执行Git写操作，附建议提交信息",
+    "status": "做到",
+    "evidence": "未git add/commit/push。commit message: feat(roll-it-clean): 实现C组五幕挑战样板与续玩公平性验证"
+  }
+]

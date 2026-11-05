@@ -1,0 +1,365 @@
+[
+  {
+    "command": "npm test",
+    "startedAt": "2026-11-05T10:21:53.552Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/npm-test.log"
+  },
+  {
+    "command": "npx tsc --noEmit",
+    "startedAt": "2026-11-05T10:22:05.741Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/tsc.log"
+  },
+  {
+    "command": "npm run check",
+    "startedAt": "2026-11-05T10:22:07.473Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/check.log"
+  },
+  {
+    "command": "npm run check:levels",
+    "startedAt": "2026-11-05T10:22:10.395Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/levels.log"
+  },
+  {
+    "command": "npm run build:wechat",
+    "startedAt": "2026-11-05T10:22:21.933Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/build-wechat.log"
+  },
+  {
+    "command": "npm run test:wechat",
+    "startedAt": "2026-11-05T10:22:22.106Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/wechat.log"
+  },
+  {
+    "command": "npm run test:browser",
+    "startedAt": "2026-11-05T10:22:44.071Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/browser-regression.log"
+  },
+  {
+    "command": "node scripts/check-samples-v1.mjs",
+    "startedAt": "2026-11-05T10:24:33.965Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/samples.log"
+  },
+  {
+    "command": "npm run build",
+    "startedAt": "2026-11-05T10:24:34.005Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/build.log"
+  },
+  {
+    "command": "node scripts/verify-p1-11.mjs",
+    "startedAt": "2026-11-05T10:24:36.240Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/browser-p1-11.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "id": "T1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 1,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 307392
+        },
+        {
+          "id": "T2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 309415
+        },
+        {
+          "id": "T1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 1,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 371287
+        },
+        {
+          "id": "T2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 476898
+        },
+        {
+          "id": "T1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 1,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 764230
+        },
+        {
+          "id": "T2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1056458
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时目录已删除，仅保留日志摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-12.mjs",
+    "startedAt": "2026-11-05T10:24:51.634Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/browser-p1-12.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "id": "O1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 520932
+        },
+        {
+          "id": "O2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 568902
+        },
+        {
+          "id": "O3",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 583964
+        },
+        {
+          "id": "O1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 749793
+        },
+        {
+          "id": "O2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 782767
+        },
+        {
+          "id": "O3",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 954399
+        },
+        {
+          "id": "O1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1615399
+        },
+        {
+          "id": "O2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1532492
+        },
+        {
+          "id": "O3",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 2,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 236257
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时目录已删除，仅保留日志摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-13.mjs",
+    "startedAt": "2026-11-05T10:25:52.913Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/browser-p1-13.log",
+    "summary": {
+      "source": "build-preview",
+      "runs": [
+        {
+          "id": "M1",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1220274
+        },
+        {
+          "id": "M2",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1013584
+        },
+        {
+          "id": "M3",
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 726923
+        },
+        {
+          "id": "M1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1310905
+        },
+        {
+          "id": "M2",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1267826
+        },
+        {
+          "id": "M3",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 1149359
+        },
+        {
+          "id": "M1",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 326668
+        },
+        {
+          "id": "M2",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 4,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 357108
+        },
+        {
+          "id": "M3",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screen": "win",
+          "errors": 3,
+          "officialStorageUnchanged": true,
+          "recordingBytes": 309517
+        }
+      ],
+      "pageErrors": [],
+      "artifacts": "临时目录已删除，仅保留日志摘要"
+    }
+  },
+  {
+    "command": "node scripts/verify-p1-14.mjs",
+    "startedAt": "2026-11-05T10:27:45.373Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-14/validation/browser-p1-14.log"
+  }
+]

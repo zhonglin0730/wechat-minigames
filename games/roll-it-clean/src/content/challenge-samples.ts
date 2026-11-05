@@ -1,0 +1,107 @@
+import {defineWholeLevel,sampleIdentity} from '../core/content';
+import type {Level} from '../core/game';
+import {sampleCopy} from '../copy';
+
+const boards:Level[]=[
+ {"id":1301,"ribbons":[
+  {"id":"left-wing-0","x":25.59845,"y":125.893206,"length":250,"width":32,"axis":"h","angle":20,"from":"end","z":12,"color":2},
+  {"id":"left-wing-1","x":19.050731,"y":255.616429,"length":230,"width":32,"axis":"h","angle":-20,"from":"end","z":16,"color":1},
+  {"id":"left-wing-2","x":33.788808,"y":318.802706,"length":230,"width":32,"axis":"h","angle":25,"from":"start","z":3,"color":0},
+  {"id":"left-wing-3","x":25.265024,"y":457.195445,"length":230,"width":32,"axis":"h","angle":-25,"from":"start","z":1,"color":5},
+  {"id":"left-upper-cross","x":107.161099,"y":128.925571,"length":180,"width":32,"axis":"h","angle":75,"from":"end","z":15,"color":4},
+  {"id":"left-lower-cross","x":155.816895,"y":330.899986,"length":180,"width":32,"axis":"h","angle":110,"from":"end","z":5,"color":3},
+  {"id":"right-wing-0","x":345.346195,"y":155.96337,"length":250,"width":32,"axis":"h","angle":160,"from":"start","z":14,"color":2},
+  {"id":"right-wing-1","x":330.004624,"y":285.686593,"length":230,"width":32,"axis":"h","angle":200,"from":"start","z":11,"color":1},
+  {"id":"right-wing-2","x":339.734976,"y":347.804555,"length":230,"width":32,"axis":"h","angle":155,"from":"end","z":7,"color":0},
+  {"id":"right-wing-3","x":321.211192,"y":486.197294,"length":230,"width":32,"axis":"h","angle":205,"from":"end","z":8,"color":5},
+  {"id":"right-upper-cross","x":283.748527,"y":137.20778,"length":180,"width":32,"axis":"h","angle":105,"from":"end","z":10,"color":4},
+  {"id":"right-lower-cross","x":234.253269,"y":319.955342,"length":180,"width":32,"axis":"h","angle":70,"from":"start","z":4,"color":3},
+  {"id":"body-upper","x":196,"y":175,"length":150,"width":32,"axis":"h","angle":90,"from":"end","z":13,"color":2},
+  {"id":"body-lower","x":196,"y":350,"length":130,"width":32,"axis":"h","angle":90,"from":"end","z":9,"color":1},
+  {"id":"antenna-left","x":142.65274,"y":114.251566,"length":75,"width":32,"axis":"h","angle":65,"from":"end","z":18,"color":0},
+  {"id":"antenna-right","x":246.349109,"y":127.77535,"length":75,"width":32,"axis":"h","angle":115,"from":"end","z":17,"color":5},
+  {"id":"tail-left","x":75.958369,"y":453.330952,"length":100,"width":32,"axis":"h","angle":45,"from":"start","z":2,"color":4},
+  {"id":"tail-right","x":306.669048,"y":475.958369,"length":100,"width":32,"axis":"h","angle":135,"from":"end","z":6,"color":3}
+ ]},
+ 
+  {"id":1302,"ribbons":[
+  {"id":"outer-0","x":281.336868,"y":496.601057,"length":70.723693,"width":32,"axis":"h","angle":134.253578,"from":"end","z":18,"color":2},
+  {"id":"outer-1","x":206.940571,"y":557.822198,"length":53.881142,"width":32,"axis":"h","angle":180,"from":"end","z":16,"color":1},
+  {"id":"outer-2","x":128.016614,"y":547.257494,"length":70.723693,"width":32,"axis":"h","angle":-134.253578,"from":"end","z":14,"color":0},
+  {"id":"outer-3","x":66.851931,"y":477.038884,"length":97.120505,"width":32,"axis":"h","angle":-107.991699,"from":"end","z":10,"color":5},
+  {"id":"outer-4","x":33.600013,"y":364.116571,"length":108.233142,"width":32,"axis":"h","angle":-90.0,"from":"end","z":8,"color":4},
+  {"id":"outer-5","x":36.853427,"y":235.332552,"length":97.120505,"width":32,"axis":"h","angle":-72.008301,"from":"start","z":1,"color":3},
+  {"id":"outer-6","x":90.663132,"y":123.398943,"length":70.723693,"width":32,"axis":"h","angle":-45.746422,"from":"start","z":2,"color":2},
+  {"id":"outer-7","x":153.059429,"y":62.177802,"length":53.881142,"width":32,"axis":"h","angle":0.0,"from":"start","z":3,"color":1},
+  {"id":"outer-8","x":231.983386,"y":72.742506,"length":70.723693,"width":32,"axis":"h","angle":45.746422,"from":"start","z":5,"color":0},
+  {"id":"inner-0","x":231.261611,"y":489.399906,"length":32.273574,"width":32,"axis":"h","angle":-174.699301,"from":"end","z":17,"color":5},
+  {"id":"inner-1","x":174.816697,"y":471.292842,"length":57.012175,"width":32,"axis":"h","angle":-121.520062,"from":"end","z":15,"color":4},
+  {"id":"inner-2","x":149.466951,"y":407.942934,"length":82.57549,"width":32,"axis":"h","angle":-98.439738,"from":"end","z":12,"color":3},
+  {"id":"inner-3","x":125.34742,"y":299.738328,"length":82.57549,"width":32,"axis":"h","angle":-81.560262,"from":"end","z":9,"color":2},
+  {"id":"inner-4","x":145.010899,"y":197.307595,"length":57.012175,"width":32,"axis":"h","angle":-58.479938,"from":"end","z":6,"color":1},
+  {"id":"inner-5","x":211.126053,"y":133.581615,"length":32.273574,"width":32,"axis":"h","angle":-5.300699,"from":"start","z":4,"color":0},
+  {"id":"upper-link","x":78.887302,"y":126.259885,"length":120,"width":32,"axis":"h","angle":45,"from":"start","z":7,"color":5},
+  {"id":"middle-link","x":19,"y":294,"length":122,"width":32,"axis":"h","angle":0,"from":"end","z":11,"color":4},
+  {"id":"lower-link","x":169.39697,"y":403.230447,"length":136,"width":32,"axis":"h","angle":135,"from":"start","z":13,"color":3}
+ ]},
+ 
+  {"id":1303,"ribbons":[
+  {"id":"kite-upper-left","x":161.508981,"y":50.620004,"length":267.882942,"width":32,"axis":"h","angle":115.201124,"from":"start","z":15,"color":2},
+  {"id":"kite-lower-left","x":39.551246,"y":208.204982,"length":302.036033,"width":32,"axis":"h","angle":54.162347,"from":"end","z":14,"color":1},
+  {"id":"kite-lower-right","x":143.60951,"y":447.05932,"length":302.036033,"width":32,"axis":"h","angle":-54.162347,"from":"start","z":13,"color":0},
+  {"id":"kite-upper-right","x":312.554782,"y":299.005501,"length":267.882942,"width":32,"axis":"h","angle":-115.201124,"from":"start","z":9,"color":5},
+  {"id":"spine-upper","x":196,"y":105,"length":140,"width":32,"axis":"h","angle":90,"from":"end","z":12,"color":4},
+  {"id":"spine-lower","x":196,"y":200,"length":310,"width":32,"axis":"h","angle":90,"from":"end","z":11,"color":3},
+  {"id":"cross-upper","x":26,"y":240,"length":320,"width":32,"axis":"h","angle":0,"from":"end","z":10,"color":2},
+  {"id":"cross-lower","x":49,"y":290,"length":250,"width":32,"axis":"h","angle":0,"from":"start","z":6,"color":1},
+  {"id":"tail-a","x":185.314911,"y":421.896085,"length":80.207973,"width":32,"axis":"h","angle":48.366461,"from":"end","z":3,"color":0},
+  {"id":"tail-b","x":237.871378,"y":491.050939,"length":91.063352,"width":32,"axis":"h","angle":140.710593,"from":"end","z":2,"color":5},
+  {"id":"tail-c","x":172.765803,"y":512.804294,"length":74.083269,"width":32,"axis":"h","angle":56.309932,"from":"end","z":1,"color":4},
+  {"id":"vein-left","x":101.426557,"y":195.188488,"length":95,"width":32,"axis":"h","angle":65,"from":"end","z":8,"color":3},
+  {"id":"vein-right","x":287.575292,"y":208.712272,"length":95,"width":32,"axis":"h","angle":115,"from":"end","z":7,"color":2},
+  {"id":"vein-lower-left","x":57.03741,"y":327.545568,"length":210,"width":32,"axis":"h","angle":15,"from":"start","z":5,"color":1},
+  {"id":"vein-lower-right","x":311.244799,"y":358.455194,"length":210,"width":32,"axis":"h","angle":165,"from":"start","z":4,"color":0},
+  {"id":"cross-key","x":70,"y":94,"length":220,"width":32,"axis":"h","angle":0,"from":"start","z":16,"color":5}
+ ]},
+ {"id":1304,"ribbons":[
+  {"id":"arch-left","x":114.366931,"y":231.9915,"length":165,"width":32,"axis":"h","angle":115,"from":"end","z":11,"color":2},
+  {"id":"arch-left-upper","x":162.57895,"y":170.048467,"length":145,"width":32,"axis":"h","angle":135,"from":"start","z":16,"color":1},
+  {"id":"arch-crown-left","x":216.926283,"y":163.631575,"length":130,"width":32,"axis":"h","angle":165,"from":"start","z":15,"color":0},
+  {"id":"arch-crown-right","x":151.355926,"y":132.721949,"length":130,"width":32,"axis":"h","angle":15,"from":"end","z":14,"color":5},
+  {"id":"arch-right-upper","x":220.048467,"y":147.42105,"length":145,"width":32,"axis":"h","angle":45,"from":"end","z":10,"color":4},
+  {"id":"arch-right","x":274.634918,"y":218.467715,"length":165,"width":32,"axis":"h","angle":65,"from":"end","z":3,"color":3},
+  {"id":"road-left","x":25,"y":374,"length":100,"width":32,"axis":"h","angle":0,"from":"end","z":7,"color":2},
+  {"id":"road-middle","x":140,"y":374,"length":80,"width":32,"axis":"h","angle":0,"from":"end","z":5,"color":1},
+  {"id":"road-right","x":235,"y":374,"length":100,"width":32,"axis":"h","angle":0,"from":"start","z":2,"color":0},
+  {"id":"foot-left","x":81,"y":415,"length":140,"width":32,"axis":"h","angle":90,"from":"end","z":6,"color":5},
+  {"id":"foot-right","x":311,"y":415,"length":140,"width":32,"axis":"h","angle":90,"from":"end","z":1,"color":4},
+  {"id":"brace-left","x":146.197294,"y":278.788808,"length":150,"width":32,"axis":"h","angle":115,"from":"end","z":12,"color":3},
+  {"id":"brace-mid-left","x":134.917646,"y":279.796563,"length":140,"width":32,"axis":"h","angle":65,"from":"end","z":9,"color":2},
+  {"id":"brace-mid-right","x":254.084203,"y":293.320347,"length":140,"width":32,"axis":"h","angle":115,"from":"start","z":8,"color":1},
+  {"id":"brace-right","x":242.804555,"y":265.265024,"length":150,"width":32,"axis":"h","angle":65,"from":"end","z":4,"color":0},
+  {"id":"arch-key","x":196,"y":85,"length":140,"width":32,"axis":"h","angle":90,"from":"end","z":13,"color":5}
+ ]},
+ 
+  {"id":1305,"ribbons":[
+  {"id":"petal-0","x":30.624007,"y":298.304956,"length":78,"width":32,"axis":"h","angle":35,"from":"end","z":0,"color":2},
+  {"id":"petal-1","x":68.856406,"y":221.39746,"length":135,"width":32,"axis":"h","angle":60,"from":"end","z":0,"color":1},
+  {"id":"petal-2","x":155.429975,"y":160.19533,"length":190,"width":32,"axis":"h","angle":85,"from":"end","z":0,"color":0},
+  {"id":"petal-3","x":236.448255,"y":162.984314,"length":190,"width":32,"axis":"h","angle":95,"from":"end","z":0,"color":5},
+  {"id":"petal-4","x":318.856406,"y":237.39746,"length":135,"width":32,"axis":"h","angle":120,"from":"end","z":0,"color":4},
+  {"id":"petal-5","x":347.730439,"y":324.517821,"length":78,"width":32,"axis":"h","angle":145,"from":"end","z":0,"color":3},
+  {"id":"shared","x":25,"y":300,"length":323,"width":32,"axis":"h","from":"start","z":6,"color":2},
+  {"id":"cover","x":148.471456,"y":135.383006,"length":180,"width":32,"axis":"h","angle":70,"from":"end","z":11,"color":1},
+  {"id":"top-key","x":20,"y":240,"length":320,"width":32,"axis":"h","from":"start","z":12,"color":0},
+  {"id":"exit-gate","x":315,"y":200,"length":370,"width":32,"axis":"v","from":"end","z":16,"color":5},
+  {"id":"handle-a","x":107.718893,"y":373.369187,"length":210,"width":32,"axis":"h","angle":15,"from":"start","z":15,"color":4},
+  {"id":"handle-b","x":140,"y":460,"length":170,"width":32,"axis":"h","from":"start","z":14,"color":3},
+  {"id":"handle-c","x":119.095942,"y":545.132996,"length":190,"width":32,"axis":"h","angle":-15,"from":"start","z":13,"color":2},
+  {"id":"handle-link-b","x":207.513861,"y":372.562604,"length":100,"width":32,"axis":"h","angle":75,"from":"start","z":8,"color":1},
+  {"id":"handle-link-c","x":309.237096,"y":411.50306,"length":200,"width":32,"axis":"h","angle":110,"from":"start","z":10,"color":0},
+  {"id":"hook","x":217.778138,"y":585.102051,"length":80,"width":32,"axis":"h","angle":165,"from":"end","z":9,"color":5}
+ ]}
+];
+export const challengeSamples=[
+ defineWholeLevel(sampleIdentity,'C1',sampleCopy.c1,[{stageId:'C1-s1',level:boards[0]},{stageId:'C1-s2',level:boards[1]}]),
+ defineWholeLevel(sampleIdentity,'C2',sampleCopy.c2,[{stageId:'C2-s1',level:boards[2]},{stageId:'C2-s2',level:boards[3]},{stageId:'C2-s3',level:boards[4]}]),
+];
