@@ -1,0 +1,92 @@
+[
+  {
+    "sample": "R1",
+    "stageId": "R1-s1",
+    "width": 320,
+    "height": 844,
+    "scale": 0.8736502458245343,
+    "minAlongCssPx": 17.47300491649069,
+    "minAcrossCssPx": 37.56696057045496,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "R2",
+    "stageId": "R2-s1",
+    "width": 320,
+    "height": 844,
+    "scale": 0.9349226586756259,
+    "minAlongCssPx": 18.698453173512497,
+    "minAcrossCssPx": 40.16109787368783,
+    "minVisibleFraction": 0.9645919908801116
+  },
+  {
+    "sample": "R2",
+    "stageId": "R2-s2",
+    "width": 320,
+    "height": 844,
+    "scale": 1.0884353741496597,
+    "minAlongCssPx": 21.76870748299318,
+    "minAcrossCssPx": 46.80272108843534,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "R1",
+    "stageId": "R1-s1",
+    "width": 390,
+    "height": 844,
+    "scale": 1.0647612370986512,
+    "minAlongCssPx": 21.29522474197303,
+    "minAcrossCssPx": 45.78473319524198,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "R2",
+    "stageId": "R2-s1",
+    "width": 390,
+    "height": 844,
+    "scale": 1.139436990260919,
+    "minAlongCssPx": 22.788739805218356,
+    "minAcrossCssPx": 48.94633803355704,
+    "minVisibleFraction": 0.9645919908801116
+  },
+  {
+    "sample": "R2",
+    "stageId": "R2-s2",
+    "width": 390,
+    "height": 844,
+    "scale": 1.2668038408779152,
+    "minAlongCssPx": 25.336076817558286,
+    "minAcrossCssPx": 54.47256515775032,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "R1",
+    "stageId": "R1-s1",
+    "width": 460,
+    "height": 900,
+    "scale": 1.2558722283727681,
+    "minAlongCssPx": 25.11744456745537,
+    "minAcrossCssPx": 54.002505820029,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "R2",
+    "stageId": "R2-s1",
+    "width": 460,
+    "height": 900,
+    "scale": 1.209805687746284,
+    "minAlongCssPx": 24.19611375492565,
+    "minAcrossCssPx": 51.96913796329346,
+    "minVisibleFraction": 0.9645919908801116
+  },
+  {
+    "sample": "R2",
+    "stageId": "R2-s2",
+    "width": 460,
+    "height": 900,
+    "scale": 1.3036122542295383,
+    "minAlongCssPx": 26.072245084590747,
+    "minAcrossCssPx": 56.05532693187011,
+    "minVisibleFraction": 1
+  }
+]

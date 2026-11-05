@@ -1,0 +1,1502 @@
+{
+  "calm": [
+    {
+      "stageId": "R1-s1",
+      "N": 12,
+      "depthEdges": 1,
+      "coverDepthEdges": 1,
+      "initialEntries": [
+        "clasp-0",
+        "clasp-1",
+        "clasp-2",
+        "clasp-3"
+      ],
+      "initialRatio": 0.3333333333333333,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 58,
+        "3": 144,
+        "4": 195,
+        "5": 144,
+        "6": 58,
+        "7": 12,
+        "8": 1
+      },
+      "singleEntryStateRatio": 0.019230769230769232,
+      "maxRelease": 2,
+      "states": 625,
+      "deadStates": 0,
+      "maxStackLayers": 2,
+      "reasons": {
+        "available": 4,
+        "covered": 8,
+        "exit": 0,
+        "both": 0
+      },
+      "shape": {
+        "bbox": {
+          "x": 27.383625231518252,
+          "y": 157.38362523151827,
+          "w": 305.23274953696347,
+          "h": 305.2327495369635
+        },
+        "lengths": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          166,
+          166,
+          166,
+          166
+        ],
+        "widths": [
+          36
+        ],
+        "angles": [
+          0,
+          0,
+          25,
+          25,
+          65,
+          65,
+          90,
+          90,
+          115,
+          115,
+          155,
+          155
+        ],
+        "paperAreaSum": 51264,
+        "bboxArea": 93167.03138989469,
+        "ribbonBboxes": [
+          {
+            "x": 231.302877,
+            "y": 226.06753813463354,
+            "w": 101.31349719114692,
+            "h": 72.77581519868585
+          },
+          {
+            "x": 231.3028775773348,
+            "y": 321.156647,
+            "w": 101.3134971911469,
+            "h": 72.77581519868585
+          },
+          {
+            "x": 272,
+            "y": 227,
+            "w": 36,
+            "h": 166
+          },
+          {
+            "x": 191.15664666668061,
+            "y": 361.302877,
+            "w": 72.77581519868585,
+            "h": 101.3134971911469
+          },
+          {
+            "x": 96.06753780131417,
+            "y": 361.3028775773348,
+            "w": 72.77581519868583,
+            "h": 101.31349719114695
+          },
+          {
+            "x": 97,
+            "y": 402,
+            "w": 166,
+            "h": 36
+          },
+          {
+            "x": 27.383625808853086,
+            "y": 321.1566466666806,
+            "w": 101.31349719114692,
+            "h": 72.77581519868585
+          },
+          {
+            "x": 27.383625231518252,
+            "y": 226.0675378013142,
+            "w": 101.31349719114694,
+            "h": 72.77581519868579
+          },
+          {
+            "x": 51.99999999999997,
+            "y": 227,
+            "w": 36.00000000000003,
+            "h": 166
+          },
+          {
+            "x": 96.06753813463351,
+            "y": 157.38362580885308,
+            "w": 72.77581519868588,
+            "h": 101.3134971911469
+          },
+          {
+            "x": 191.156647,
+            "y": 157.38362523151827,
+            "w": 72.77581519868588,
+            "h": 101.31349719114692
+          },
+          {
+            "x": 97,
+            "y": 181.99999999999997,
+            "w": 166,
+            "h": 36.00000000000003
+          }
+        ]
+      }
+    },
+    {
+      "stageId": "R2-s1",
+      "N": 10,
+      "depthEdges": 1,
+      "coverDepthEdges": 1,
+      "initialEntries": [
+        "island-0-key",
+        "island-0-free",
+        "island-1-key",
+        "island-1-free",
+        "island-2-key",
+        "island-2-free",
+        "island-2-tip"
+      ],
+      "initialRatio": 0.7,
+      "entryHistogram": {
+        "0": 1,
+        "1": 10,
+        "2": 42,
+        "3": 96,
+        "4": 129,
+        "5": 102,
+        "6": 44,
+        "7": 8
+      },
+      "singleEntryStateRatio": 0.02320185614849188,
+      "maxRelease": 1,
+      "states": 432,
+      "deadStates": 0,
+      "maxStackLayers": 2,
+      "reasons": {
+        "available": 7,
+        "covered": 3,
+        "exit": 0,
+        "both": 0
+      },
+      "shape": {
+        "bbox": {
+          "x": 32.385707376309256,
+          "y": 41.911543,
+          "w": 285.2285846236907,
+          "h": 523.6837303482927
+        },
+        "lengths": [
+          70,
+          70,
+          70,
+          80,
+          80,
+          80,
+          80,
+          120,
+          120,
+          120
+        ],
+        "widths": [
+          36
+        ],
+        "angles": [
+          15,
+          30,
+          30,
+          55,
+          55,
+          65,
+          150,
+          160,
+          165,
+          165
+        ],
+        "paperAreaSum": 32040,
+        "bboxArea": 149369.56919769803,
+        "ribbonBboxes": [
+          {
+            "x": 32.385707376309256,
+            "y": 112.084192,
+            "w": 125.22858477837894,
+            "h": 65.83161515870896
+          },
+          {
+            "x": 61.781729666680604,
+            "y": 101.14056,
+            "w": 66.43654127257534,
+            "h": 87.71888038559717
+          },
+          {
+            "x": 85.689111,
+            "y": 41.911543,
+            "w": 78.62177826491072,
+            "h": 66.17691453623979
+          },
+          {
+            "x": 192.38570722162103,
+            "y": 277.0841922535936,
+            "w": 125.22858477837894,
+            "h": 65.83161515870893
+          },
+          {
+            "x": 217.31220609191632,
+            "y": 266.909542748243,
+            "w": 75.3755885024874,
+            "h": 86.18091525175703
+          },
+          {
+            "x": 185.68911073508926,
+            "y": 206.9115424637602,
+            "w": 78.62177826491072,
+            "h": 66.17691453623979
+          },
+          {
+            "x": 37.385708,
+            "y": 462.0841925876975,
+            "w": 125.22858477837894,
+            "h": 65.83161515870898
+          },
+          {
+            "x": 62.31220540559629,
+            "y": 451.909542,
+            "w": 75.37558850248739,
+            "h": 86.18091525175691
+          },
+          {
+            "x": 90.689111,
+            "y": 391.911543,
+            "w": 78.62177826491072,
+            "h": 66.17691453623979
+          },
+          {
+            "x": 191.255933,
+            "y": 504.4047275339465,
+            "w": 87.48813482259678,
+            "h": 61.190545814346194
+          }
+        ]
+      }
+    },
+    {
+      "stageId": "R2-s2",
+      "N": 10,
+      "depthEdges": 1,
+      "coverDepthEdges": 0,
+      "initialEntries": [
+        "release",
+        "upper-free",
+        "lower-free"
+      ],
+      "initialRatio": 0.3,
+      "entryHistogram": {
+        "0": 1,
+        "1": 10,
+        "2": 38,
+        "3": 85,
+        "4": 126,
+        "5": 126,
+        "6": 84,
+        "7": 36,
+        "8": 9,
+        "9": 1
+      },
+      "singleEntryStateRatio": 0.019417475728155338,
+      "maxRelease": 7,
+      "states": 516,
+      "deadStates": 0,
+      "maxStackLayers": 1,
+      "reasons": {
+        "available": 3,
+        "covered": 0,
+        "exit": 7,
+        "both": 0
+      },
+      "shape": {
+        "bbox": {
+          "x": 25,
+          "y": 67,
+          "w": 245,
+          "h": 486
+        },
+        "lengths": [
+          65,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ],
+        "widths": [
+          36
+        ],
+        "angles": [
+          0,
+          0,
+          0,
+          0,
+          20,
+          40,
+          60,
+          120,
+          140,
+          160
+        ],
+        "paperAreaSum": 25020,
+        "bboxArea": 119070,
+        "ribbonBboxes": [
+          {
+            "x": 129.411543,
+            "y": 145.11542773508927,
+            "w": 66.17691453623979,
+            "h": 78.62177826491072
+          },
+          {
+            "x": 162.694712,
+            "y": 180.50943032194223,
+            "w": 76.76346496704386,
+            "h": 72.57273263034097
+          },
+          {
+            "x": 187.209826,
+            "y": 231.52190696720317,
+            "w": 78.09120861473767,
+            "h": 57.7703443810895
+          },
+          {
+            "x": 200,
+            "y": 292,
+            "w": 70,
+            "h": 36
+          },
+          {
+            "x": 187.20982584027593,
+            "y": 330.707749,
+            "w": 78.09120861473764,
+            "h": 57.7703443810895
+          },
+          {
+            "x": 162.6947120512846,
+            "y": 366.917837,
+            "w": 76.76346496704386,
+            "h": 72.57273263034097
+          },
+          {
+            "x": 129.4115424637602,
+            "y": 396.262794,
+            "w": 66.17691453623979,
+            "h": 78.62177826491069
+          },
+          {
+            "x": 50.5,
+            "y": 292,
+            "w": 65,
+            "h": 36
+          },
+          {
+            "x": 25,
+            "y": 67,
+            "w": 70,
+            "h": 36
+          },
+          {
+            "x": 25,
+            "y": 517,
+            "w": 70,
+            "h": 36
+          }
+        ]
+      }
+    }
+  ],
+  "baselineMidgameAndChallenge": [
+    {
+      "stageId": "M1-s1",
+      "dependencies": {
+        "upper-edge-0": [
+          "upper-edge-1",
+          "upper-edge-5",
+          "upper-cross-a"
+        ],
+        "upper-edge-1": [],
+        "upper-edge-2": [
+          "upper-edge-1"
+        ],
+        "upper-edge-3": [
+          "upper-edge-2"
+        ],
+        "upper-edge-4": [
+          "upper-edge-3"
+        ],
+        "upper-edge-5": [
+          "upper-edge-4"
+        ],
+        "upper-cross-a": [
+          "upper-edge-2",
+          "upper-edge-3",
+          "upper-edge-5",
+          "upper-cross-b",
+          "upper-cross-c"
+        ],
+        "upper-cross-b": [
+          "upper-cross-c",
+          "upper-edge-3",
+          "upper-edge-4"
+        ],
+        "upper-cross-c": [
+          "upper-edge-1",
+          "upper-edge-2"
+        ],
+        "lower-edge-0": [
+          "lower-edge-5",
+          "lower-cross-a"
+        ],
+        "lower-edge-1": [
+          "lower-edge-0",
+          "lower-edge-2"
+        ],
+        "lower-edge-2": [
+          "lower-edge-3"
+        ],
+        "lower-edge-3": [
+          "lower-edge-4"
+        ],
+        "lower-edge-4": [],
+        "lower-edge-5": [
+          "lower-edge-4",
+          "lower-cross-a"
+        ],
+        "lower-cross-a": [
+          "lower-edge-2",
+          "lower-edge-3"
+        ],
+        "lower-cross-b": [
+          "lower-cross-a",
+          "lower-cross-c",
+          "lower-edge-0",
+          "lower-edge-1"
+        ],
+        "lower-cross-c": [
+          "lower-cross-a",
+          "lower-edge-4",
+          "lower-edge-5"
+        ]
+      },
+      "depthEdges": 7,
+      "initialEntries": [
+        "upper-edge-1",
+        "lower-edge-4"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 168,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 87,
+        "3": 54,
+        "4": 8
+      },
+      "singleEntryStateRatio": 0.10778443113772455,
+      "maxRelease": 2
+    },
+    {
+      "stageId": "M1-s2",
+      "dependencies": {
+        "stem-0": [
+          "left-0",
+          "right-0"
+        ],
+        "left-0": [
+          "right-0"
+        ],
+        "right-0": [
+          "left-1"
+        ],
+        "stem-1": [
+          "stem-0",
+          "left-1",
+          "right-1",
+          "left-0",
+          "right-0"
+        ],
+        "left-1": [],
+        "right-1": [
+          "left-1"
+        ],
+        "stem-2": [
+          "stem-1",
+          "left-1",
+          "right-1",
+          "left-0",
+          "right-0"
+        ],
+        "left-2": [
+          "stem-2",
+          "right-2",
+          "right-3"
+        ],
+        "right-2": [
+          "stem-2",
+          "left-3"
+        ],
+        "stem-3": [
+          "stem-2",
+          "left-2",
+          "right-2",
+          "left-3",
+          "right-3",
+          "left-1",
+          "right-1"
+        ],
+        "left-3": [
+          "right-4"
+        ],
+        "right-3": [
+          "stem-2",
+          "left-3",
+          "left-4"
+        ],
+        "stem-4": [
+          "stem-3",
+          "left-3",
+          "left-4",
+          "right-4",
+          "stem-5",
+          "stem-1",
+          "left-1",
+          "right-1",
+          "left-2",
+          "right-2",
+          "right-3"
+        ],
+        "left-4": [
+          "right-4",
+          "stem-5"
+        ],
+        "right-4": [
+          "stem-5"
+        ],
+        "stem-5": [
+          "left-5"
+        ],
+        "left-5": [],
+        "right-5": [
+          "stem-5",
+          "left-5",
+          "stem-4"
+        ]
+      },
+      "depthEdges": 10,
+      "initialEntries": [
+        "left-1",
+        "left-5"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 85,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 41,
+        "3": 22,
+        "4": 3
+      },
+      "singleEntryStateRatio": 0.21428571428571427,
+      "maxRelease": 2
+    },
+    {
+      "stageId": "M2-s1",
+      "dependencies": {
+        "upper-across-0": [
+          "upper-down-1"
+        ],
+        "upper-down-0": [
+          "upper-across-0"
+        ],
+        "upper-across-1": [
+          "upper-down-0",
+          "upper-down-1"
+        ],
+        "upper-down-1": [],
+        "upper-across-2": [
+          "upper-down-0",
+          "upper-down-1",
+          "upper-down-2"
+        ],
+        "upper-down-2": [
+          "upper-across-0",
+          "upper-across-1"
+        ],
+        "lower-across-0": [
+          "lower-down-1"
+        ],
+        "lower-down-0": [
+          "lower-across-0"
+        ],
+        "lower-across-1": [
+          "lower-down-0",
+          "lower-down-1"
+        ],
+        "lower-down-1": [],
+        "lower-across-2": [
+          "lower-down-0",
+          "lower-down-1",
+          "lower-down-2"
+        ],
+        "lower-down-2": [
+          "lower-across-0",
+          "lower-across-1"
+        ]
+      },
+      "depthEdges": 5,
+      "initialEntries": [
+        "upper-down-1",
+        "lower-down-1"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "reachableStates": 49,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 36
+      },
+      "singleEntryStateRatio": 0.25,
+      "maxRelease": 1
+    },
+    {
+      "stageId": "M2-s2",
+      "dependencies": {
+        "outer-top": [],
+        "outer-right": [
+          "outer-top"
+        ],
+        "outer-bottom": [],
+        "outer-left": [
+          "outer-bottom"
+        ],
+        "middle-top": [
+          "outer-right"
+        ],
+        "middle-right": [
+          "outer-top",
+          "middle-top"
+        ],
+        "middle-bottom": [
+          "outer-right"
+        ],
+        "middle-left": [
+          "outer-bottom",
+          "middle-bottom"
+        ],
+        "inner-top": [
+          "outer-right",
+          "middle-right"
+        ],
+        "inner-right": [
+          "outer-top",
+          "middle-top",
+          "inner-top"
+        ],
+        "inner-bottom": [
+          "outer-right",
+          "middle-right",
+          "inner-right"
+        ],
+        "inner-left": [
+          "outer-bottom",
+          "middle-bottom",
+          "inner-bottom"
+        ]
+      },
+      "depthEdges": 7,
+      "initialEntries": [
+        "outer-top",
+        "outer-bottom"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "reachableStates": 58,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 29,
+        "3": 16
+      },
+      "singleEntryStateRatio": 0.21052631578947367,
+      "maxRelease": 3
+    },
+    {
+      "stageId": "M2-s3",
+      "dependencies": {
+        "step-0": [
+          "link-0"
+        ],
+        "link-0": [
+          "step-1"
+        ],
+        "step-1": [
+          "link-1"
+        ],
+        "link-1": [
+          "step-2",
+          "step-3"
+        ],
+        "step-2": [],
+        "link-2": [
+          "step-2",
+          "step-3",
+          "step-4"
+        ],
+        "step-3": [
+          "link-3"
+        ],
+        "link-3": [
+          "step-5"
+        ],
+        "step-4": [
+          "link-3",
+          "link-4"
+        ],
+        "link-4": [
+          "step-5"
+        ],
+        "step-5": [],
+        "link-5": [
+          "step-5"
+        ]
+      },
+      "depthEdges": 6,
+      "initialEntries": [
+        "step-2",
+        "step-5"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "reachableStates": 68,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 30,
+        "3": 22,
+        "4": 3
+      },
+      "singleEntryStateRatio": 0.1791044776119403,
+      "maxRelease": 3
+    },
+    {
+      "stageId": "M3-s1",
+      "dependencies": {
+        "ear-left-out": [
+          "brow-left",
+          "jaw-right",
+          "chin-right",
+          "eye-left",
+          "nose-left",
+          "nose-right",
+          "whisker-left"
+        ],
+        "ear-left-in": [
+          "ear-left-out",
+          "brow-left",
+          "cheek-left"
+        ],
+        "ear-right-in": [
+          "ear-right-out",
+          "brow-right",
+          "cheek-right"
+        ],
+        "ear-right-out": [],
+        "brow-left": [
+          "brow-right",
+          "cheek-right"
+        ],
+        "brow-right": [
+          "ear-right-out"
+        ],
+        "cheek-left": [
+          "jaw-left",
+          "eye-left",
+          "whisker-left",
+          "chin-left"
+        ],
+        "cheek-right": [
+          "jaw-right",
+          "whisker-right",
+          "chin-right"
+        ],
+        "jaw-left": [
+          "chin-left",
+          "chin-right"
+        ],
+        "jaw-right": [
+          "chin-right",
+          "chin-left"
+        ],
+        "chin-left": [
+          "chin-right"
+        ],
+        "chin-right": [],
+        "eye-left": [
+          "cheek-right",
+          "eye-right"
+        ],
+        "eye-right": [
+          "cheek-right"
+        ],
+        "nose-left": [
+          "nose-right",
+          "whisker-left",
+          "jaw-right",
+          "whisker-right"
+        ],
+        "nose-right": [
+          "whisker-right",
+          "cheek-right",
+          "eye-right"
+        ],
+        "whisker-left": [
+          "jaw-left"
+        ],
+        "whisker-right": [
+          "jaw-right"
+        ]
+      },
+      "depthEdges": 9,
+      "initialEntries": [
+        "ear-right-out",
+        "chin-right"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 159,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 58,
+        "3": 62,
+        "4": 18,
+        "5": 2
+      },
+      "singleEntryStateRatio": 0.11392405063291139,
+      "maxRelease": 3
+    },
+    {
+      "stageId": "M3-s2",
+      "dependencies": {
+        "outer-0": [
+          "outer-1",
+          "inner-1"
+        ],
+        "outer-1": [],
+        "outer-2": [
+          "outer-1"
+        ],
+        "outer-3": [
+          "bridge-left",
+          "outer-1",
+          "outer-2"
+        ],
+        "outer-4": [
+          "outer-3",
+          "bridge-left"
+        ],
+        "outer-5": [
+          "outer-4"
+        ],
+        "outer-6": [
+          "outer-5"
+        ],
+        "outer-7": [
+          "bridge-right",
+          "outer-0",
+          "outer-1"
+        ],
+        "inner-0": [
+          "inner-1",
+          "outer-1"
+        ],
+        "inner-1": [
+          "outer-2"
+        ],
+        "inner-2": [
+          "inner-1",
+          "outer-1"
+        ],
+        "inner-3": [
+          "bridge-left",
+          "outer-1",
+          "outer-2",
+          "inner-1",
+          "inner-2"
+        ],
+        "inner-4": [
+          "outer-3",
+          "inner-3",
+          "bridge-left"
+        ],
+        "inner-5": [
+          "outer-4",
+          "inner-4"
+        ],
+        "inner-6": [
+          "outer-5",
+          "inner-5"
+        ],
+        "inner-7": [
+          "outer-0",
+          "outer-1",
+          "inner-0",
+          "inner-1"
+        ],
+        "bridge-left": [],
+        "bridge-right": [
+          "inner-7",
+          "outer-2",
+          "inner-2"
+        ]
+      },
+      "depthEdges": 7,
+      "initialEntries": [
+        "outer-1",
+        "bridge-left"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 180,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 71,
+        "3": 75,
+        "4": 15
+      },
+      "singleEntryStateRatio": 0.1005586592178771,
+      "maxRelease": 3
+    },
+    {
+      "stageId": "C1-s1",
+      "dependencies": {
+        "left-wing-0": [
+          "left-wing-1",
+          "left-upper-cross",
+          "right-wing-0",
+          "body-upper",
+          "antenna-left",
+          "antenna-right"
+        ],
+        "left-wing-1": [
+          "antenna-right"
+        ],
+        "left-wing-2": [
+          "left-lower-cross",
+          "right-wing-2",
+          "right-wing-3",
+          "right-lower-cross",
+          "body-lower",
+          "tail-right"
+        ],
+        "left-wing-3": [
+          "left-wing-2",
+          "left-lower-cross",
+          "right-wing-2",
+          "right-wing-3",
+          "right-lower-cross",
+          "body-lower",
+          "tail-left"
+        ],
+        "left-upper-cross": [
+          "left-wing-1"
+        ],
+        "left-lower-cross": [
+          "right-wing-2",
+          "right-wing-3",
+          "left-wing-0",
+          "left-wing-1",
+          "left-upper-cross",
+          "right-wing-0",
+          "right-wing-1",
+          "body-upper",
+          "antenna-right"
+        ],
+        "right-wing-0": [
+          "left-wing-1",
+          "left-upper-cross",
+          "antenna-left",
+          "antenna-right"
+        ],
+        "right-wing-1": [
+          "left-wing-0",
+          "left-wing-1",
+          "left-upper-cross",
+          "right-wing-0",
+          "body-upper",
+          "antenna-left"
+        ],
+        "right-wing-2": [
+          "right-wing-3",
+          "body-lower"
+        ],
+        "right-wing-3": [
+          "body-lower"
+        ],
+        "right-upper-cross": [
+          "left-wing-0",
+          "left-wing-1",
+          "right-wing-0",
+          "right-wing-1"
+        ],
+        "right-lower-cross": [
+          "right-wing-2",
+          "right-wing-3",
+          "tail-right"
+        ],
+        "body-upper": [
+          "left-wing-1",
+          "right-wing-0",
+          "antenna-left",
+          "antenna-right"
+        ],
+        "body-lower": [
+          "left-wing-0",
+          "left-wing-1",
+          "right-wing-0",
+          "right-wing-1",
+          "body-upper",
+          "antenna-left",
+          "antenna-right"
+        ],
+        "antenna-left": [],
+        "antenna-right": [],
+        "tail-left": [
+          "left-lower-cross"
+        ],
+        "tail-right": [
+          "right-wing-3"
+        ]
+      },
+      "depthEdges": 12,
+      "initialEntries": [
+        "antenna-left",
+        "antenna-right"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 43,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 18,
+        "3": 6
+      },
+      "singleEntryStateRatio": 0.42857142857142855,
+      "maxRelease": 2
+    },
+    {
+      "stageId": "C1-s2",
+      "dependencies": {
+        "outer-0": [],
+        "outer-1": [
+          "outer-0"
+        ],
+        "outer-2": [
+          "outer-1"
+        ],
+        "outer-3": [
+          "lower-link",
+          "outer-2"
+        ],
+        "outer-4": [
+          "middle-link",
+          "outer-3",
+          "lower-link"
+        ],
+        "outer-5": [
+          "upper-link",
+          "outer-6"
+        ],
+        "outer-6": [
+          "outer-7"
+        ],
+        "outer-7": [
+          "outer-8"
+        ],
+        "outer-8": [],
+        "inner-0": [
+          "outer-0"
+        ],
+        "inner-1": [
+          "inner-0",
+          "outer-0"
+        ],
+        "inner-2": [
+          "lower-link",
+          "outer-1",
+          "inner-1"
+        ],
+        "inner-3": [
+          "middle-link",
+          "outer-2",
+          "inner-2",
+          "lower-link"
+        ],
+        "inner-4": [
+          "upper-link",
+          "outer-3",
+          "outer-4",
+          "inner-3",
+          "middle-link"
+        ],
+        "inner-5": [
+          "outer-8"
+        ],
+        "upper-link": [
+          "inner-3"
+        ],
+        "middle-link": [
+          "inner-2"
+        ],
+        "lower-link": [
+          "inner-1"
+        ]
+      },
+      "depthEdges": 8,
+      "initialEntries": [
+        "outer-0",
+        "outer-8"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 204,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 72,
+        "3": 85,
+        "4": 28
+      },
+      "singleEntryStateRatio": 0.08866995073891626,
+      "maxRelease": 2
+    },
+    {
+      "stageId": "C2-s1",
+      "dependencies": {
+        "kite-upper-left": [
+          "cross-key"
+        ],
+        "kite-lower-left": [
+          "kite-upper-left"
+        ],
+        "kite-lower-right": [
+          "kite-lower-left"
+        ],
+        "kite-upper-right": [
+          "kite-lower-right",
+          "cross-upper",
+          "cross-key"
+        ],
+        "spine-upper": [
+          "cross-key"
+        ],
+        "spine-lower": [
+          "kite-lower-left",
+          "kite-lower-right",
+          "spine-upper",
+          "cross-key"
+        ],
+        "cross-upper": [
+          "kite-upper-left",
+          "kite-lower-left",
+          "kite-lower-right",
+          "spine-upper",
+          "spine-lower"
+        ],
+        "cross-lower": [
+          "kite-lower-left",
+          "kite-lower-right",
+          "spine-lower",
+          "vein-left",
+          "vein-right",
+          "kite-upper-right"
+        ],
+        "tail-a": [
+          "kite-lower-left",
+          "kite-lower-right",
+          "spine-lower",
+          "kite-upper-left",
+          "cross-upper",
+          "cross-lower",
+          "vein-lower-left",
+          "vein-lower-right"
+        ],
+        "tail-b": [
+          "spine-lower",
+          "tail-a"
+        ],
+        "tail-c": [
+          "tail-b",
+          "spine-lower",
+          "vein-lower-left"
+        ],
+        "vein-left": [
+          "kite-upper-left",
+          "cross-upper"
+        ],
+        "vein-right": [
+          "kite-upper-right",
+          "cross-upper"
+        ],
+        "vein-lower-left": [
+          "kite-lower-left",
+          "kite-lower-right",
+          "spine-lower"
+        ],
+        "vein-lower-right": [
+          "kite-lower-left",
+          "kite-lower-right",
+          "spine-lower",
+          "vein-lower-left"
+        ],
+        "cross-key": []
+      },
+      "depthEdges": 11,
+      "initialEntries": [
+        "cross-key"
+      ],
+      "initialAvailableRatio": 0.0625,
+      "reachableStates": 36,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 15,
+        "3": 4
+      },
+      "singleEntryStateRatio": 0.45714285714285713,
+      "maxRelease": 2
+    },
+    {
+      "stageId": "C2-s2",
+      "dependencies": {
+        "arch-left": [
+          "arch-left-upper",
+          "arch-crown-left",
+          "arch-crown-right",
+          "arch-key"
+        ],
+        "arch-left-upper": [],
+        "arch-crown-left": [
+          "arch-left-upper"
+        ],
+        "arch-crown-right": [
+          "arch-left-upper",
+          "arch-crown-left"
+        ],
+        "arch-right-upper": [
+          "arch-crown-left",
+          "arch-crown-right",
+          "arch-key"
+        ],
+        "arch-right": [
+          "arch-right-upper",
+          "arch-crown-left",
+          "arch-crown-right",
+          "arch-key"
+        ],
+        "road-left": [
+          "arch-left",
+          "brace-left"
+        ],
+        "road-middle": [
+          "brace-mid-left",
+          "brace-mid-right",
+          "arch-left",
+          "road-left",
+          "brace-left"
+        ],
+        "road-right": [
+          "arch-right",
+          "brace-right"
+        ],
+        "foot-left": [
+          "arch-left",
+          "arch-left-upper",
+          "road-left",
+          "brace-left"
+        ],
+        "foot-right": [
+          "arch-right-upper",
+          "arch-right",
+          "road-right",
+          "brace-right"
+        ],
+        "brace-left": [
+          "arch-left-upper",
+          "arch-crown-left",
+          "arch-crown-right",
+          "arch-key"
+        ],
+        "brace-mid-left": [
+          "brace-left",
+          "arch-left",
+          "arch-left-upper",
+          "arch-crown-left"
+        ],
+        "brace-mid-right": [
+          "brace-mid-left"
+        ],
+        "brace-right": [
+          "brace-mid-right",
+          "arch-crown-left",
+          "arch-crown-right",
+          "arch-right-upper",
+          "arch-key"
+        ],
+        "arch-key": [
+          "arch-crown-left",
+          "arch-crown-right"
+        ]
+      },
+      "depthEdges": 9,
+      "initialEntries": [
+        "arch-left-upper"
+      ],
+      "initialAvailableRatio": 0.0625,
+      "reachableStates": 66,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 30,
+        "3": 18,
+        "4": 1
+      },
+      "singleEntryStateRatio": 0.24615384615384617,
+      "maxRelease": 3
+    },
+    {
+      "stageId": "C2-s3",
+      "dependencies": {
+        "petal-0": [
+          "shared"
+        ],
+        "petal-1": [
+          "shared",
+          "top-key"
+        ],
+        "petal-2": [
+          "shared",
+          "cover",
+          "top-key"
+        ],
+        "petal-3": [
+          "shared",
+          "cover",
+          "top-key"
+        ],
+        "petal-4": [
+          "shared",
+          "top-key",
+          "exit-gate"
+        ],
+        "petal-5": [
+          "shared",
+          "exit-gate"
+        ],
+        "shared": [
+          "cover",
+          "exit-gate"
+        ],
+        "cover": [
+          "top-key"
+        ],
+        "top-key": [
+          "exit-gate"
+        ],
+        "exit-gate": [],
+        "handle-a": [
+          "exit-gate",
+          "handle-b"
+        ],
+        "handle-b": [
+          "exit-gate"
+        ],
+        "handle-c": [
+          "exit-gate"
+        ],
+        "handle-link-b": [
+          "handle-a",
+          "handle-b",
+          "handle-c",
+          "handle-link-c"
+        ],
+        "handle-link-c": [
+          "handle-a",
+          "handle-b",
+          "handle-c"
+        ],
+        "hook": [
+          "handle-link-c",
+          "exit-gate"
+        ]
+      },
+      "depthEdges": 4,
+      "initialEntries": [
+        "exit-gate"
+      ],
+      "initialAvailableRatio": 0.0625,
+      "reachableStates": 671,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 72,
+        "3": 137,
+        "4": 180,
+        "5": 156,
+        "6": 82,
+        "7": 24,
+        "8": 3
+      },
+      "singleEntryStateRatio": 0.023880597014925373,
+      "maxRelease": 6
+    }
+  ],
+  "stageDesign": [
+    {
+      "id": "R1-s1",
+      "outline": "四瓣方环",
+      "focus": "四处一带压两叶，自选片区，局部短释放接连续清理。"
+    },
+    {
+      "id": "R2-s1",
+      "outline": "错落三岛",
+      "focus": "三个短条压长条，分片短段连清，每次新增一个入口。"
+    },
+    {
+      "id": "R2-s2",
+      "outline": "侧向扇页",
+      "focus": "共享短带挡住七条出口，一次释放后剩余九条任意清理。"
+    }
+  ],
+  "distribution": "全部合法状态等权；入口0只含空盘；单入口占比分母排除空盘，不是玩家访问概率。完整深度含覆盖与出口，单位为边，按幕计算。",
+  "consecutiveMethod": "同一幕内相邻两次成功移除（中间误卷或切幕断开）构成一对；后一次目标在前一次移除之前已经available计1。分母eligiblePairs；0对时ratio=null。输入取真实触摸，恢复不生成输入；这是可连续清理的结构/操作代理，不等于真人连击率、时间或主动继续率。",
+  "minimumSuccessfulRemovals": {
+    "R1": 12,
+    "R2": 20
+  },
+  "calibration": "约1–2分钟、自愿再开：待校准"
+}

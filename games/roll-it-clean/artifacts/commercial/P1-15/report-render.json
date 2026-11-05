@@ -1,0 +1,125 @@
+{
+  "source": "Chrome file://真实渲染",
+  "checks": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "images": [
+        {
+          "src": "R1-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "R2-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "R2-320-s2-initial.png",
+          "width": 640
+        }
+      ],
+      "videos": [
+        {
+          "src": "R1-320.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-320.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R1-390.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-390.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R1-1280.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-1280.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-390-refailure.webm",
+          "ready": 4,
+          "error": null
+        }
+      ],
+      "localLinksChecked": 51,
+      "pageOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "images": [
+        {
+          "src": "R1-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "R2-320-s1-initial.png",
+          "width": 640
+        },
+        {
+          "src": "R2-320-s2-initial.png",
+          "width": 640
+        }
+      ],
+      "videos": [
+        {
+          "src": "R1-320.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-320.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R1-390.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-390.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R1-1280.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-1280.webm",
+          "ready": 4,
+          "error": null
+        },
+        {
+          "src": "R2-390-refailure.webm",
+          "ready": 4,
+          "error": null
+        }
+      ],
+      "localLinksChecked": 51,
+      "pageOverflow": false,
+      "pageErrors": []
+    }
+  ]
+}

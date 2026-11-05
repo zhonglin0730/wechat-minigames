@@ -1,0 +1,178 @@
+{
+  "method": "同一幕内相邻两次成功移除（中间误卷或切幕断开）构成一对；后一次目标在前一次移除之前已经available计1。分母eligiblePairs；0对时ratio=null。输入取真实触摸，恢复不生成输入；这是可连续清理的结构/操作代理，不等于真人连击率、时间或主动继续率。",
+  "runs": [
+    {
+      "sample": "R1",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "stages": [
+        {
+          "stageId": "R1-s1",
+          "successfulClears": 12,
+          "eligiblePairs": 11,
+          "consecutiveAvailableClears": 7,
+          "ratio": 0.6363636363636364,
+          "clearsNeedingRelease": 4,
+          "longestConsecutiveAvailableClears": 3
+        }
+      ]
+    },
+    {
+      "sample": "R2",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "stages": [
+        {
+          "stageId": "R2-s1",
+          "successfulClears": 10,
+          "eligiblePairs": 9,
+          "consecutiveAvailableClears": 6,
+          "ratio": 0.6666666666666666,
+          "clearsNeedingRelease": 3,
+          "longestConsecutiveAvailableClears": 3
+        },
+        {
+          "stageId": "R2-s2",
+          "successfulClears": 10,
+          "eligiblePairs": 9,
+          "consecutiveAvailableClears": 8,
+          "ratio": 0.8888888888888888,
+          "clearsNeedingRelease": 1,
+          "longestConsecutiveAvailableClears": 9
+        }
+      ]
+    },
+    {
+      "sample": "R1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stages": [
+        {
+          "stageId": "R1-s1",
+          "successfulClears": 12,
+          "eligiblePairs": 11,
+          "consecutiveAvailableClears": 7,
+          "ratio": 0.6363636363636364,
+          "clearsNeedingRelease": 4,
+          "longestConsecutiveAvailableClears": 3
+        }
+      ]
+    },
+    {
+      "sample": "R2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stages": [
+        {
+          "stageId": "R2-s1",
+          "successfulClears": 10,
+          "eligiblePairs": 9,
+          "consecutiveAvailableClears": 6,
+          "ratio": 0.6666666666666666,
+          "clearsNeedingRelease": 3,
+          "longestConsecutiveAvailableClears": 3
+        },
+        {
+          "stageId": "R2-s2",
+          "successfulClears": 10,
+          "eligiblePairs": 9,
+          "consecutiveAvailableClears": 8,
+          "ratio": 0.8888888888888888,
+          "clearsNeedingRelease": 1,
+          "longestConsecutiveAvailableClears": 9
+        }
+      ]
+    },
+    {
+      "sample": "R1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "stages": [
+        {
+          "stageId": "R1-s1",
+          "successfulClears": 12,
+          "eligiblePairs": 11,
+          "consecutiveAvailableClears": 7,
+          "ratio": 0.6363636363636364,
+          "clearsNeedingRelease": 4,
+          "longestConsecutiveAvailableClears": 3
+        }
+      ]
+    },
+    {
+      "sample": "R2",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "stages": [
+        {
+          "stageId": "R2-s1",
+          "successfulClears": 10,
+          "eligiblePairs": 9,
+          "consecutiveAvailableClears": 6,
+          "ratio": 0.6666666666666666,
+          "clearsNeedingRelease": 3,
+          "longestConsecutiveAvailableClears": 3
+        },
+        {
+          "stageId": "R2-s2",
+          "successfulClears": 10,
+          "eligiblePairs": 9,
+          "consecutiveAvailableClears": 8,
+          "ratio": 0.8888888888888888,
+          "clearsNeedingRelease": 1,
+          "longestConsecutiveAvailableClears": 9
+        }
+      ]
+    }
+  ],
+  "freeTail": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "successfulClears": 9,
+      "eligiblePairs": 8,
+      "consecutiveAvailableClears": 8,
+      "ratio": 1,
+      "clearsNeedingRelease": 0,
+      "longestConsecutiveAvailableClears": 9
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "successfulClears": 9,
+      "eligiblePairs": 8,
+      "consecutiveAvailableClears": 8,
+      "ratio": 1,
+      "clearsNeedingRelease": 0,
+      "longestConsecutiveAvailableClears": 9
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "successfulClears": 9,
+      "eligiblePairs": 8,
+      "consecutiveAvailableClears": 8,
+      "ratio": 1,
+      "clearsNeedingRelease": 0,
+      "longestConsecutiveAvailableClears": 9
+    }
+  ]
+}

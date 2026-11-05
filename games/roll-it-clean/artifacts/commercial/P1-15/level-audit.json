@@ -1,0 +1,1441 @@
+[
+  {
+    "stageId": "R1-s1",
+    "validation": [],
+    "solution": [
+      "clasp-0",
+      "petal-0-0",
+      "petal-0-1",
+      "clasp-1",
+      "petal-1-0",
+      "petal-1-1",
+      "clasp-2",
+      "petal-2-0",
+      "petal-2-1",
+      "clasp-3",
+      "petal-3-0",
+      "petal-3-1"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 625
+    },
+    "dependencies": {
+      "dependencies": {
+        "petal-0-0": [
+          "clasp-0"
+        ],
+        "petal-0-1": [
+          "clasp-0"
+        ],
+        "clasp-0": [],
+        "petal-1-0": [
+          "clasp-1"
+        ],
+        "petal-1-1": [
+          "clasp-1"
+        ],
+        "clasp-1": [],
+        "petal-2-0": [
+          "clasp-2"
+        ],
+        "petal-2-1": [
+          "clasp-2"
+        ],
+        "clasp-2": [],
+        "petal-3-0": [
+          "clasp-3"
+        ],
+        "petal-3-1": [
+          "clasp-3"
+        ],
+        "clasp-3": []
+      },
+      "depthEdges": 1,
+      "initialEntries": [
+        "clasp-0",
+        "clasp-1",
+        "clasp-2",
+        "clasp-3"
+      ],
+      "initialAvailableRatio": 0.3333333333333333,
+      "reachableStates": 625,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 58,
+        "3": 144,
+        "4": 195,
+        "5": 144,
+        "6": 58,
+        "7": 12,
+        "8": 1
+      },
+      "singleEntryStateRatio": 0.019230769230769232,
+      "maxRelease": 2
+    },
+    "shape": {
+      "bbox": {
+        "x": 27.383625231518252,
+        "y": 157.38362523151827,
+        "w": 305.23274953696347,
+        "h": 305.2327495369635
+      },
+      "lengths": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95,
+        95,
+        95,
+        166,
+        166,
+        166,
+        166
+      ],
+      "widths": [
+        36
+      ],
+      "angles": [
+        0,
+        0,
+        25,
+        25,
+        65,
+        65,
+        90,
+        90,
+        115,
+        115,
+        155,
+        155
+      ],
+      "paperAreaSum": 51264,
+      "bboxArea": 93167.03138989469,
+      "ribbonBboxes": [
+        {
+          "x": 231.302877,
+          "y": 226.06753813463354,
+          "w": 101.31349719114692,
+          "h": 72.77581519868585
+        },
+        {
+          "x": 231.3028775773348,
+          "y": 321.156647,
+          "w": 101.3134971911469,
+          "h": 72.77581519868585
+        },
+        {
+          "x": 272,
+          "y": 227,
+          "w": 36,
+          "h": 166
+        },
+        {
+          "x": 191.15664666668061,
+          "y": 361.302877,
+          "w": 72.77581519868585,
+          "h": 101.3134971911469
+        },
+        {
+          "x": 96.06753780131417,
+          "y": 361.3028775773348,
+          "w": 72.77581519868583,
+          "h": 101.31349719114695
+        },
+        {
+          "x": 97,
+          "y": 402,
+          "w": 166,
+          "h": 36
+        },
+        {
+          "x": 27.383625808853086,
+          "y": 321.1566466666806,
+          "w": 101.31349719114692,
+          "h": 72.77581519868585
+        },
+        {
+          "x": 27.383625231518252,
+          "y": 226.0675378013142,
+          "w": 101.31349719114694,
+          "h": 72.77581519868579
+        },
+        {
+          "x": 51.99999999999997,
+          "y": 227,
+          "w": 36.00000000000003,
+          "h": 166
+        },
+        {
+          "x": 96.06753813463351,
+          "y": 157.38362580885308,
+          "w": 72.77581519868588,
+          "h": 101.3134971911469
+        },
+        {
+          "x": 191.156647,
+          "y": 157.38362523151827,
+          "w": 72.77581519868588,
+          "h": 101.31349719114692
+        },
+        {
+          "x": 97,
+          "y": 181.99999999999997,
+          "w": 166,
+          "h": 36.00000000000003
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1401,
+      "ribbons": 12,
+      "solvable": true,
+      "minMoves": 12,
+      "reachableStates": 625,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 4,
+      "initialChoiceRatio": 0.333,
+      "maxChoices": 8,
+      "meanChoices": 4.006,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 8,
+      "crossingPairs": 8,
+      "entries": [
+        {
+          "id": "clasp-0",
+          "x": 290,
+          "y": 310,
+          "cell": "2,1"
+        },
+        {
+          "id": "clasp-1",
+          "x": 180,
+          "y": 420,
+          "cell": "1,2"
+        },
+        {
+          "id": "clasp-2",
+          "x": 70,
+          "y": 310,
+          "cell": "0,1"
+        },
+        {
+          "id": "clasp-3",
+          "x": 180,
+          "y": 200,
+          "cell": "1,0"
+        }
+      ],
+      "entryCells": 4,
+      "entrySpread": 177.042,
+      "typicalOrder": [
+        "clasp-0",
+        "clasp-1",
+        "clasp-2",
+        "clasp-3",
+        "petal-0-0",
+        "petal-0-1",
+        "petal-1-0",
+        "petal-1-1",
+        "petal-2-0",
+        "petal-2-1",
+        "petal-3-0",
+        "petal-3-1"
+      ],
+      "typicalCurve": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 8,
+      "freeTailRatio": 0.667,
+      "randomCurve": [
+        4,
+        5,
+        6,
+        5,
+        6,
+        5,
+        4,
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        4,
+        5,
+        5.132,
+        5.224,
+        5.08,
+        4.7,
+        4.298,
+        3.794,
+        3.2,
+        2.568,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 12
+      },
+      "blind": {
+        "meanInvalidClicks": 7.848,
+        "p95InvalidClicks": 17,
+        "meanOperations": 19.848,
+        "failureRate": 0
+      }
+    },
+    "reasons": {
+      "rows": [
+        {
+          "id": "petal-0-0",
+          "covered": [
+            "clasp-0"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "petal-0-1",
+          "covered": [
+            "clasp-0"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "clasp-0",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "petal-1-0",
+          "covered": [
+            "clasp-1"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "petal-1-1",
+          "covered": [
+            "clasp-1"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "clasp-1",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "petal-2-0",
+          "covered": [
+            "clasp-2"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "petal-2-1",
+          "covered": [
+            "clasp-2"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "clasp-2",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "petal-3-0",
+          "covered": [
+            "clasp-3"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "petal-3-1",
+          "covered": [
+            "clasp-3"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "clasp-3",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        }
+      ],
+      "counts": {
+        "available": 4,
+        "covered": 8,
+        "exit": 0,
+        "both": 0
+      },
+      "decoys": []
+    },
+    "comb": {
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "petal-0-0",
+          "parallelCrossings": 1,
+          "spanRatio": 0.2968750008910837,
+          "dominant": false
+        },
+        {
+          "id": "petal-0-1",
+          "parallelCrossings": 1,
+          "spanRatio": 0.2968749996588486,
+          "dominant": false
+        },
+        {
+          "id": "clasp-0",
+          "parallelCrossings": 1,
+          "spanRatio": 0.5438472780257726,
+          "dominant": false
+        },
+        {
+          "id": "petal-1-0",
+          "parallelCrossings": 1,
+          "spanRatio": 0.29687500089108365,
+          "dominant": false
+        },
+        {
+          "id": "petal-1-1",
+          "parallelCrossings": 1,
+          "spanRatio": 0.29687499965884856,
+          "dominant": false
+        },
+        {
+          "id": "clasp-1",
+          "parallelCrossings": 1,
+          "spanRatio": 0.5438472780257727,
+          "dominant": false
+        },
+        {
+          "id": "petal-2-0",
+          "parallelCrossings": 1,
+          "spanRatio": 0.2968750008910837,
+          "dominant": false
+        },
+        {
+          "id": "petal-2-1",
+          "parallelCrossings": 1,
+          "spanRatio": 0.29687499965884856,
+          "dominant": false
+        },
+        {
+          "id": "clasp-2",
+          "parallelCrossings": 1,
+          "spanRatio": 0.5438472780257727,
+          "dominant": false
+        },
+        {
+          "id": "petal-3-0",
+          "parallelCrossings": 1,
+          "spanRatio": 0.2968750008910837,
+          "dominant": false
+        },
+        {
+          "id": "petal-3-1",
+          "parallelCrossings": 1,
+          "spanRatio": 0.2968749996588486,
+          "dominant": false
+        },
+        {
+          "id": "clasp-3",
+          "parallelCrossings": 1,
+          "spanRatio": 0.5438472780257727,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": []
+    },
+    "shortRelease": null,
+    "freeTail": null
+  },
+  {
+    "stageId": "R2-s1",
+    "validation": [],
+    "solution": [
+      "island-0-key",
+      "island-0-base",
+      "island-0-free",
+      "island-1-key",
+      "island-1-base",
+      "island-1-free",
+      "island-2-key",
+      "island-2-base",
+      "island-2-free",
+      "island-2-tip"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 432
+    },
+    "dependencies": {
+      "dependencies": {
+        "island-0-base": [
+          "island-0-key"
+        ],
+        "island-0-key": [],
+        "island-0-free": [],
+        "island-1-base": [
+          "island-1-key"
+        ],
+        "island-1-key": [],
+        "island-1-free": [],
+        "island-2-base": [
+          "island-2-key"
+        ],
+        "island-2-key": [],
+        "island-2-free": [],
+        "island-2-tip": []
+      },
+      "depthEdges": 1,
+      "initialEntries": [
+        "island-0-key",
+        "island-0-free",
+        "island-1-key",
+        "island-1-free",
+        "island-2-key",
+        "island-2-free",
+        "island-2-tip"
+      ],
+      "initialAvailableRatio": 0.7,
+      "reachableStates": 432,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 10,
+        "2": 42,
+        "3": 96,
+        "4": 129,
+        "5": 102,
+        "6": 44,
+        "7": 8
+      },
+      "singleEntryStateRatio": 0.02320185614849188,
+      "maxRelease": 1
+    },
+    "shape": {
+      "bbox": {
+        "x": 32.385707376309256,
+        "y": 41.911543,
+        "w": 285.2285846236907,
+        "h": 523.6837303482927
+      },
+      "lengths": [
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        80,
+        120,
+        120,
+        120
+      ],
+      "widths": [
+        36
+      ],
+      "angles": [
+        15,
+        30,
+        30,
+        55,
+        55,
+        65,
+        150,
+        160,
+        165,
+        165
+      ],
+      "paperAreaSum": 32040,
+      "bboxArea": 149369.56919769803,
+      "ribbonBboxes": [
+        {
+          "x": 32.385707376309256,
+          "y": 112.084192,
+          "w": 125.22858477837894,
+          "h": 65.83161515870896
+        },
+        {
+          "x": 61.781729666680604,
+          "y": 101.14056,
+          "w": 66.43654127257534,
+          "h": 87.71888038559717
+        },
+        {
+          "x": 85.689111,
+          "y": 41.911543,
+          "w": 78.62177826491072,
+          "h": 66.17691453623979
+        },
+        {
+          "x": 192.38570722162103,
+          "y": 277.0841922535936,
+          "w": 125.22858477837894,
+          "h": 65.83161515870893
+        },
+        {
+          "x": 217.31220609191632,
+          "y": 266.909542748243,
+          "w": 75.3755885024874,
+          "h": 86.18091525175703
+        },
+        {
+          "x": 185.68911073508926,
+          "y": 206.9115424637602,
+          "w": 78.62177826491072,
+          "h": 66.17691453623979
+        },
+        {
+          "x": 37.385708,
+          "y": 462.0841925876975,
+          "w": 125.22858477837894,
+          "h": 65.83161515870898
+        },
+        {
+          "x": 62.31220540559629,
+          "y": 451.909542,
+          "w": 75.37558850248739,
+          "h": 86.18091525175691
+        },
+        {
+          "x": 90.689111,
+          "y": 391.911543,
+          "w": 78.62177826491072,
+          "h": 66.17691453623979
+        },
+        {
+          "x": 191.255933,
+          "y": 504.4047275339465,
+          "w": 87.48813482259678,
+          "h": 61.190545814346194
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1402,
+      "ribbons": 10,
+      "solvable": true,
+      "minMoves": 10,
+      "reachableStates": 432,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 7,
+      "initialChoiceRatio": 0.7,
+      "maxChoices": 7,
+      "meanChoices": 4.009,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 3,
+      "crossingPairs": 3,
+      "entries": [
+        {
+          "id": "island-0-key",
+          "x": 95,
+          "y": 145,
+          "cell": "0,0"
+        },
+        {
+          "id": "island-0-free",
+          "x": 125,
+          "y": 75,
+          "cell": "1,0"
+        },
+        {
+          "id": "island-1-key",
+          "x": 255,
+          "y": 310,
+          "cell": "2,1"
+        },
+        {
+          "id": "island-1-free",
+          "x": 225,
+          "y": 240,
+          "cell": "1,1"
+        },
+        {
+          "id": "island-2-key",
+          "x": 100,
+          "y": 495,
+          "cell": "0,2"
+        },
+        {
+          "id": "island-2-free",
+          "x": 130,
+          "y": 425,
+          "cell": "1,2"
+        },
+        {
+          "id": "island-2-tip",
+          "x": 235,
+          "y": 535,
+          "cell": "1,2"
+        }
+      ],
+      "entryCells": 6,
+      "entrySpread": 242.297,
+      "typicalOrder": [
+        "island-0-key",
+        "island-1-key",
+        "island-2-key",
+        "island-0-base",
+        "island-0-free",
+        "island-1-base",
+        "island-1-free",
+        "island-2-base",
+        "island-2-free",
+        "island-2-tip"
+      ],
+      "typicalCurve": [
+        7,
+        7,
+        7,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 7,
+      "freeTailRatio": 0.7,
+      "randomCurve": [
+        7,
+        6,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        7,
+        6.429,
+        5.806,
+        5.171,
+        4.543,
+        3.896,
+        3.214,
+        2.517,
+        1.753,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 10
+      },
+      "blind": {
+        "meanInvalidClicks": 2.886,
+        "p95InvalidClicks": 7,
+        "meanOperations": 12.886,
+        "failureRate": 0
+      }
+    },
+    "reasons": {
+      "rows": [
+        {
+          "id": "island-0-base",
+          "covered": [
+            "island-0-key"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "island-0-key",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "island-0-free",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "island-1-base",
+          "covered": [
+            "island-1-key"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "island-1-key",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "island-1-free",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "island-2-base",
+          "covered": [
+            "island-2-key"
+          ],
+          "exit": [],
+          "kind": "covered"
+        },
+        {
+          "id": "island-2-key",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "island-2-free",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "island-2-tip",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        }
+      ],
+      "counts": {
+        "available": 7,
+        "covered": 3,
+        "exit": 0,
+        "both": 0
+      },
+      "decoys": []
+    },
+    "comb": {
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "island-0-base",
+          "parallelCrossings": 1,
+          "spanRatio": 0.3537115375794097,
+          "dominant": false
+        },
+        {
+          "id": "island-0-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.15272945983476674,
+          "dominant": false
+        },
+        {
+          "id": "island-0-free",
+          "parallelCrossings": 0,
+          "spanRatio": 0.16732074966168578,
+          "dominant": false
+        },
+        {
+          "id": "island-1-base",
+          "parallelCrossings": 1,
+          "spanRatio": 0.377833722511025,
+          "dominant": false
+        },
+        {
+          "id": "island-1-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.1578000537136361,
+          "dominant": false
+        },
+        {
+          "id": "island-1-free",
+          "parallelCrossings": 0,
+          "spanRatio": 0.19888481202625594,
+          "dominant": false
+        },
+        {
+          "id": "island-2-base",
+          "parallelCrossings": 1,
+          "spanRatio": 0.377833722511025,
+          "dominant": false
+        },
+        {
+          "id": "island-2-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.1578000537136361,
+          "dominant": false
+        },
+        {
+          "id": "island-2-free",
+          "parallelCrossings": 0,
+          "spanRatio": 0.1673207496616858,
+          "dominant": false
+        },
+        {
+          "id": "island-2-tip",
+          "parallelCrossings": 0,
+          "spanRatio": 0.2412493925130868,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": []
+    },
+    "shortRelease": {
+      "before": [],
+      "remove": "island-0-key",
+      "length": 80,
+      "unlocked": "island-0-base",
+      "unlockedLength": 120
+    },
+    "freeTail": null
+  },
+  {
+    "stageId": "R2-s2",
+    "validation": [],
+    "solution": [
+      "release",
+      "ray-0",
+      "ray-1",
+      "ray-2",
+      "ray-3",
+      "ray-4",
+      "ray-5",
+      "ray-6",
+      "upper-free",
+      "lower-free"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 516
+    },
+    "dependencies": {
+      "dependencies": {
+        "ray-0": [
+          "release"
+        ],
+        "ray-1": [
+          "release"
+        ],
+        "ray-2": [
+          "release"
+        ],
+        "ray-3": [
+          "release"
+        ],
+        "ray-4": [
+          "release"
+        ],
+        "ray-5": [
+          "release"
+        ],
+        "ray-6": [
+          "release"
+        ],
+        "release": [],
+        "upper-free": [],
+        "lower-free": []
+      },
+      "depthEdges": 1,
+      "initialEntries": [
+        "release",
+        "upper-free",
+        "lower-free"
+      ],
+      "initialAvailableRatio": 0.3,
+      "reachableStates": 516,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 10,
+        "2": 38,
+        "3": 85,
+        "4": 126,
+        "5": 126,
+        "6": 84,
+        "7": 36,
+        "8": 9,
+        "9": 1
+      },
+      "singleEntryStateRatio": 0.019417475728155338,
+      "maxRelease": 7
+    },
+    "shape": {
+      "bbox": {
+        "x": 25,
+        "y": 67,
+        "w": 245,
+        "h": 486
+      },
+      "lengths": [
+        65,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "widths": [
+        36
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        20,
+        40,
+        60,
+        120,
+        140,
+        160
+      ],
+      "paperAreaSum": 25020,
+      "bboxArea": 119070,
+      "ribbonBboxes": [
+        {
+          "x": 129.411543,
+          "y": 145.11542773508927,
+          "w": 66.17691453623979,
+          "h": 78.62177826491072
+        },
+        {
+          "x": 162.694712,
+          "y": 180.50943032194223,
+          "w": 76.76346496704386,
+          "h": 72.57273263034097
+        },
+        {
+          "x": 187.209826,
+          "y": 231.52190696720317,
+          "w": 78.09120861473767,
+          "h": 57.7703443810895
+        },
+        {
+          "x": 200,
+          "y": 292,
+          "w": 70,
+          "h": 36
+        },
+        {
+          "x": 187.20982584027593,
+          "y": 330.707749,
+          "w": 78.09120861473764,
+          "h": 57.7703443810895
+        },
+        {
+          "x": 162.6947120512846,
+          "y": 366.917837,
+          "w": 76.76346496704386,
+          "h": 72.57273263034097
+        },
+        {
+          "x": 129.4115424637602,
+          "y": 396.262794,
+          "w": 66.17691453623979,
+          "h": 78.62177826491069
+        },
+        {
+          "x": 50.5,
+          "y": 292,
+          "w": 65,
+          "h": 36
+        },
+        {
+          "x": 25,
+          "y": 67,
+          "w": 70,
+          "h": 36
+        },
+        {
+          "x": 25,
+          "y": 517,
+          "w": 70,
+          "h": 36
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1403,
+      "ribbons": 10,
+      "solvable": true,
+      "minMoves": 10,
+      "reachableStates": 516,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 3,
+      "initialChoiceRatio": 0.3,
+      "maxChoices": 9,
+      "meanChoices": 4.489,
+      "maxUnlocked": 7,
+      "maxOcclusionDepth": 0,
+      "maxStackLayers": 1,
+      "overlapPairs": 0,
+      "crossingPairs": 0,
+      "entries": [
+        {
+          "id": "release",
+          "x": 83,
+          "y": 310,
+          "cell": "0,1"
+        },
+        {
+          "id": "upper-free",
+          "x": 60,
+          "y": 85,
+          "cell": "0,0"
+        },
+        {
+          "id": "lower-free",
+          "x": 60,
+          "y": 535,
+          "cell": "0,2"
+        }
+      ],
+      "entryCells": 3,
+      "entrySpread": 300.782,
+      "typicalOrder": [
+        "release",
+        "ray-0",
+        "ray-1",
+        "ray-2",
+        "ray-3",
+        "ray-4",
+        "ray-5",
+        "ray-6",
+        "upper-free",
+        "lower-free"
+      ],
+      "typicalCurve": [
+        3,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 9,
+      "freeTailRatio": 0.9,
+      "randomCurve": [
+        3,
+        2,
+        1,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        3,
+        4.443,
+        5.718,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 10
+      },
+      "blind": {
+        "meanInvalidClicks": 7.481,
+        "p95InvalidClicks": 23,
+        "meanOperations": 17.481,
+        "failureRate": 0
+      }
+    },
+    "reasons": {
+      "rows": [
+        {
+          "id": "ray-0",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "ray-1",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "ray-2",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "ray-3",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "ray-4",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "ray-5",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "ray-6",
+          "covered": [],
+          "exit": [
+            "release"
+          ],
+          "kind": "exit"
+        },
+        {
+          "id": "release",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "upper-free",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        },
+        {
+          "id": "lower-free",
+          "covered": [],
+          "exit": [],
+          "kind": "available"
+        }
+      ],
+      "counts": {
+        "available": 3,
+        "covered": 0,
+        "exit": 7,
+        "both": 0
+      },
+      "decoys": [
+        "ray-0",
+        "ray-1",
+        "ray-2",
+        "ray-3",
+        "ray-4",
+        "ray-5",
+        "ray-6"
+      ]
+    },
+    "comb": {
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "ray-0",
+          "parallelCrossings": 0,
+          "spanRatio": 0.15354636848573008,
+          "dominant": false
+        },
+        {
+          "id": "ray-1",
+          "parallelCrossings": 0,
+          "spanRatio": 0.1813517178290305,
+          "dominant": false
+        },
+        {
+          "id": "ray-2",
+          "parallelCrossings": 0,
+          "spanRatio": 0.21592215160420347,
+          "dominant": false
+        },
+        {
+          "id": "ray-3",
+          "parallelCrossings": 0,
+          "spanRatio": 0.2857142857142857,
+          "dominant": false
+        },
+        {
+          "id": "ray-4",
+          "parallelCrossings": 0,
+          "spanRatio": 0.2159221516248295,
+          "dominant": false
+        },
+        {
+          "id": "ray-5",
+          "parallelCrossings": 0,
+          "spanRatio": 0.1813517178249831,
+          "dominant": false
+        },
+        {
+          "id": "ray-6",
+          "parallelCrossings": 0,
+          "spanRatio": 0.15354636848573006,
+          "dominant": false
+        },
+        {
+          "id": "release",
+          "parallelCrossings": 0,
+          "spanRatio": 0.2653061224489796,
+          "dominant": false
+        },
+        {
+          "id": "upper-free",
+          "parallelCrossings": 0,
+          "spanRatio": 0.2857142857142857,
+          "dominant": false
+        },
+        {
+          "id": "lower-free",
+          "parallelCrossings": 0,
+          "spanRatio": 0.2857142857142857,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": []
+    },
+    "shortRelease": null,
+    "freeTail": {
+      "before": [],
+      "connector": "release",
+      "tail": [
+        "ray-0",
+        "ray-1",
+        "ray-2",
+        "ray-3",
+        "ray-4",
+        "ray-5",
+        "ray-6",
+        "upper-free",
+        "lower-free"
+      ],
+      "newlyReleased": [
+        "ray-0",
+        "ray-1",
+        "ray-2",
+        "ray-3",
+        "ray-4",
+        "ray-5",
+        "ray-6"
+      ],
+      "tailSize": 9,
+      "method": "真实tryRemove后全部在场目标同时available；任意尾段顺序均可清空"
+    }
+  }
+]

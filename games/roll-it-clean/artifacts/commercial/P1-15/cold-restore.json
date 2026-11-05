@@ -1,0 +1,166 @@
+{
+  "sample": "R2",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "before": {
+    "version": 2,
+    "challengeId": "challenge-1",
+    "levelId": 12,
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "stageIndex": 1,
+    "status": "playing",
+    "remaining": [
+      "ray-0",
+      "ray-1",
+      "ray-2",
+      "ray-3",
+      "ray-4",
+      "ray-5",
+      "ray-6",
+      "upper-free",
+      "lower-free"
+    ],
+    "opportunities": 1,
+    "totalErrors": 4,
+    "score": 5600,
+    "combo": 1,
+    "maxCombo": 10,
+    "hint": {
+      "used": true
+    },
+    "continue": {
+      "used": true
+    },
+    "failureResolution": {
+      "branch": "tutorial",
+      "cancelledVideo": false,
+      "pendingRequestId": "request-1",
+      "redemptionRequestId": "request-1"
+    },
+    "pendingReward": null,
+    "whole": {
+      "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"R2\",[[\"R2-s1\",1402,\"single-v1:c15be879\"],[\"R2-s2\",1403,\"single-v1:a026fc0\"]]]",
+      "stageId": "R2-s2",
+      "phase": "playing",
+      "events": [
+        {
+          "score": 5500,
+          "combo": 10,
+          "maxCombo": 10,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-1",
+          "levelId": "R2",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"R2\",[[\"R2-s1\",1402,\"single-v1:c15be879\"],[\"R2-s2\",1403,\"single-v1:a026fc0\"]]]",
+          "stageIndex": 0,
+          "stageId": "R2-s1",
+          "type": "stage_completed"
+        }
+      ],
+      "delta": 0,
+      "firstComplete": false
+    }
+  },
+  "after": {
+    "version": 2,
+    "challengeId": "challenge-1",
+    "levelId": 12,
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "stageIndex": 1,
+    "status": "playing",
+    "remaining": [
+      "ray-0",
+      "ray-1",
+      "ray-2",
+      "ray-3",
+      "ray-4",
+      "ray-5",
+      "ray-6",
+      "upper-free",
+      "lower-free"
+    ],
+    "opportunities": 1,
+    "totalErrors": 4,
+    "score": 5600,
+    "combo": 1,
+    "maxCombo": 10,
+    "hint": {
+      "used": true
+    },
+    "continue": {
+      "used": true
+    },
+    "failureResolution": {
+      "branch": "tutorial",
+      "cancelledVideo": false,
+      "pendingRequestId": "request-1",
+      "redemptionRequestId": "request-1"
+    },
+    "pendingReward": null,
+    "whole": {
+      "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"R2\",[[\"R2-s1\",1402,\"single-v1:c15be879\"],[\"R2-s2\",1403,\"single-v1:a026fc0\"]]]",
+      "stageId": "R2-s2",
+      "phase": "playing",
+      "events": [
+        {
+          "score": 5500,
+          "combo": 10,
+          "maxCombo": 10,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-1",
+          "levelId": "R2",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"R2\",[[\"R2-s1\",1402,\"single-v1:c15be879\"],[\"R2-s2\",1403,\"single-v1:a026fc0\"]]]",
+          "stageIndex": 0,
+          "stageId": "R2-s1",
+          "type": "stage_completed"
+        }
+      ],
+      "delta": 0,
+      "firstComplete": false
+    }
+  },
+  "ledger": {
+    "version": 1,
+    "migrationIds": [
+      "commercial-v1.1-teaching-continue-v1"
+    ],
+    "tutorial": {
+      "eligible": false,
+      "claimed": true
+    },
+    "challengeSequence": 1,
+    "requestSequence": 1,
+    "failures": {
+      "challenge-1": {
+        "branch": "tutorial",
+        "cancelledVideo": false,
+        "pendingRequestId": "request-1",
+        "redemptionRequestId": "request-1"
+      }
+    },
+    "requests": {
+      "request-1": {
+        "requestId": "request-1",
+        "challengeId": "challenge-1",
+        "key": "challenge-1:continue_index_1",
+        "source": "tutorial",
+        "phase": "granted",
+        "applied": true,
+        "grantedDay": "2026-11-05"
+      }
+    },
+    "emergencyDays": {}
+  },
+  "diagnostic": {
+    "writeBlocked": false,
+    "restored": true
+  },
+  "writesBeforeNextInput": []
+}
