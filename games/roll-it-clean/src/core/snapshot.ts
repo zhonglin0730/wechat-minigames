@@ -1,6 +1,6 @@
 import { blockers,available,type Level } from './game';
 import { mistakeLimit } from './mistakes';
-import type { WholeLevel } from './content';
+import {wholeRuleLevel,type WholeLevel} from './content';
 import type { WholeEvent,WholeCheckpoint,WholeProgress } from './whole-run';
 import type { ContinueData,ContinueRequest,FailureResolution } from './continue-ledger';
 export interface ChallengeSnapshot {
@@ -22,10 +22,12 @@ export function withResolution(s:ChallengeSnapshot,data:ContinueData):ChallengeS
 }
 const obj=(v:unknown):v is Record<string,unknown>=>typeof v==='object'&&v!==null&&!Array.isArray(v);
 const count=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;
+function validOpportunities(value:unknown,errors:number,used:boolean,limit:number|null){return limit===null?value===null&&!used:count(value)&&value===(used?5:limit)-errors&&value<=(used?2:limit)&&(!used||errors>=3);}
 // 两个合同字段都是平面对象；按字段比较，不能把JSON键顺序当成权益变化。
 const same=(a:unknown,b:unknown)=>a===b||obj(a)&&obj(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>a[k]===b[k]);
 /** 已提交事件是恢复凭证；载入只核对，不再次发事件或调用完成处理。 */
 function inspectWhole(raw:Record<string,unknown>,whole:WholeLevel,key:string,n:number,progress?:WholeProgress):SnapshotIssue|undefined {
+ const limit=mistakeLimit(wholeRuleLevel(whole));
  const w=raw.whole as Record<string,unknown>,index=Number(raw.stageIndex),remaining=raw.remaining as string[];
  if(!['playing','transition','completed'].includes(String(w.phase))||!Array.isArray(w.events)||!count(w.delta)||typeof w.firstComplete!=='boolean')return 'invalid-snapshot';
  const end=w.phase==='completed',transition=w.phase==='transition',stages=index+(transition||end?1:0);
@@ -36,7 +38,7 @@ function inspectWhole(raw:Record<string,unknown>,whole:WholeLevel,key:string,n:n
  for(let i=0;i<w.events.length;i++){
   const e=w.events[i];if(!obj(e))return 'invalid-snapshot';
   const stageIndex=Math.min(i,whole.stages.length-1);if(i<stages)moves+=whole.stages[i].level.ribbons.length;
-  if(e.type!==(i<stages?'stage_completed':'level_completed')||e.challengeId!==raw.challengeId||e.levelId!==whole.id||e.recordKey!==key||e.stageIndex!==stageIndex||e.stageId!==whole.stages[stageIndex].stageId||!count(e.score)||!count(e.combo)||!count(e.maxCombo)||!count(e.errors)||typeof e.continueUsed!=='boolean'||e.opportunities!==(e.continueUsed?5:3)-e.errors||!count(e.opportunities)||e.opportunities===0||e.opportunities>(e.continueUsed?2:3)||e.score%100||e.score<100*moves||e.score<50*e.maxCombo*(e.maxCombo+1)||e.maxCombo>Number(raw.maxCombo)||e.continueUsed&&!(raw.continue as {used:boolean}).used||e.combo>e.maxCombo||e.maxCombo>moves||e.score<previousScore||e.score>50*moves*(moves+1)||e.errors<previousErrors||e.errors>Number(raw.totalErrors)||e.score>Number(raw.score))return 'invalid-snapshot';
+  if(e.type!==(i<stages?'stage_completed':'level_completed')||e.challengeId!==raw.challengeId||e.levelId!==whole.id||e.recordKey!==key||e.stageIndex!==stageIndex||e.stageId!==whole.stages[stageIndex].stageId||!count(e.score)||!count(e.combo)||!count(e.maxCombo)||!count(e.errors)||typeof e.continueUsed!=='boolean'||!validOpportunities(e.opportunities,e.errors,e.continueUsed,limit)||e.opportunities===0||e.score%100||e.score<100*moves||e.score<50*e.maxCombo*(e.maxCombo+1)||e.maxCombo>Number(raw.maxCombo)||e.continueUsed&&!(raw.continue as {used:boolean}).used||e.combo>e.maxCombo||e.maxCombo>moves||e.score<previousScore||e.score>50*moves*(moves+1)||e.errors<previousErrors||e.errors>Number(raw.totalErrors)||e.score>Number(raw.score))return 'invalid-snapshot';
   previousScore=e.score;previousErrors=e.errors;
  }
  const last=(w.events as WholeEvent[])[w.events.length-1];
@@ -58,11 +60,11 @@ export function inspectChallengeStore(value:unknown,levels:readonly Level[],data
   if(!level)return 'invalid-snapshot';
   if(typeof raw.challengeId!=='string'||!/^challenge-[1-9]\d*$/.test(raw.challengeId)||Number(raw.challengeId.slice(10))>data.challengeSequence||!Array.isArray(raw.remaining)||(!whole&&!raw.remaining.length)||raw.remaining.some(id=>typeof id!=='string'||!level.ribbons.some(r=>r.id===id))||new Set(raw.remaining).size!==raw.remaining.length)return 'invalid-snapshot';
   if(!count(raw.totalErrors)||!count(raw.score)||!count(raw.combo)||!count(raw.maxCombo)||!obj(raw.hint)||typeof raw.hint.used!=='boolean'||!obj(raw.continue)||typeof raw.continue.used!=='boolean')return 'invalid-snapshot';
-  const remaining=new Set(raw.remaining),removed=new Set(level.ribbons.filter(r=>!remaining.has(r.id)).map(r=>r.id)),n=removed.size+(whole?whole.stages.slice(0,Number(raw.stageIndex)).reduce((n,s)=>n+s.level.ribbons.length,0):0),limit=mistakeLimit(whole?4:level.id);
+  const remaining=new Set(raw.remaining),removed=new Set(level.ribbons.filter(r=>!remaining.has(r.id)).map(r=>r.id)),n=removed.size+(whole?whole.stages.slice(0,Number(raw.stageIndex)).reduce((n,s)=>n+s.level.ribbons.length,0):0),limit=mistakeLimit(whole?wholeRuleLevel(whole):level.id);
   if(raw.score%100||raw.score<100*n||raw.score>50*n*(n+1)||raw.combo>raw.maxCombo||raw.maxCombo>n||raw.score<50*raw.maxCombo*(raw.maxCombo+1))return 'invalid-snapshot';
   // 固定依赖图中，removed对前置依赖闭合，就存在一个合法移除前缀；不靠随机回放验证。
   if(level.ribbons.some(r=>removed.has(r.id)&&blockers(level,r.id,new Set()).some(b=>!removed.has(b.id))))return 'invalid-snapshot';
-  if(limit===null?(raw.opportunities!==null||raw.continue.used||raw.status!=='playing'):raw.opportunities!==(raw.continue.used?5:3)-raw.totalErrors||!count(raw.opportunities)||raw.opportunities>(raw.continue.used?2:3)||raw.continue.used&&raw.totalErrors<3)return 'invalid-snapshot';
+  if(!validOpportunities(raw.opportunities,raw.totalErrors,raw.continue.used,limit)||limit===null&&!whole&&raw.status!=='playing')return 'invalid-snapshot';
   if(whole){
    const issue=inspectWhole(raw,whole,definition!.recordKey,n,wholeProgress);if(issue)return issue;
   }

@@ -83,3 +83,11 @@ interface VersionMap {
 `npx vitest run tests/content.test.ts`；`node scripts/report-p1-05.mjs`。后者导出20关SHA-256逐关比对、5幕几何/求解/全状态审计、版本映射、样板清单及两端esbuild依赖输入。SHA-256覆盖原始Level所有字段及顺序，比只比几何参数更严格；基线冻结自已验收9a44be7。
 
 P1-05时fixture只在tests目录，未接平台；P1-06将同一定义移至`src/diagnostics/whole-fixtures.ts`供Web动态导入，原测试路径转导出，微信包仍禁止包含fixture。全流程主线回归可用`ROLL_IT_CLEAN_SCREENSHOTS=0`关闭默认截图；P1-06专项另行保存真实切幕截图及小于2MB的录屏。
+
+## P1-11 教学样板规则
+
+运行整关可选 `rulesPolicy: 'tutorial-protected'`，省略时仍为原整关3次机会。运行与快照核验统一通过 `wholeRuleLevel` 选规则，不读取幕内几何号或 `sourceProgress` 推断保护。教学计失误/断连击/评星，但机会为 `null`，不失败、不触发续玩资格；完成快照与完成事件也保持 `null`，恢复不重放事件。
+
+该字段仅在存在时追加进成绩地址，旧整关地址的5元组不变，避免历史成绩/快照失配；教学与同几何的常规规则不能共用成绩。交换schema为可选字段，未知值拒绝，已有必填字段不放宽。
+
+T1/T2的真实坐标在 `src/content/tutorial-samples.ts`，Web入口为 `?sample=T1` / `?sample=T2`。它们使用已冻结的样板版本和独立存档槽；`samples-v1.json`继续是无坐标设计文档，P1-05清单继续作为planned身份登记，不充当可玩内容目录。未制作的十个样板不开放入口。派生诊断仍在diagnostics单独管理，不与T1/T2混用。

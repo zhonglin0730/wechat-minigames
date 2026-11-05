@@ -1,0 +1,68 @@
+[
+  {
+    "sample": "T1",
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "states": 6,
+    "minAlongCssPx": 13.913043478260887,
+    "minAcrossCssPx": 45.21739130434783,
+    "minVisibleFraction": 0.6047337460620815
+  },
+  {
+    "sample": "T2",
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "states": 36,
+    "minAlongCssPx": 14.297055324339352,
+    "minAcrossCssPx": 39.82751126065957,
+    "minVisibleFraction": 0.70891155899619
+  },
+  {
+    "sample": "T1",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "states": 6,
+    "minAlongCssPx": 16.95652173913045,
+    "minAcrossCssPx": 55.10869565217391,
+    "minVisibleFraction": 0.6047337460620815
+  },
+  {
+    "sample": "T2",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "states": 36,
+    "minAlongCssPx": 17.424536176538584,
+    "minAcrossCssPx": 48.53977934892885,
+    "minVisibleFraction": 0.70891155899619
+  },
+  {
+    "sample": "T1",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "states": 6,
+    "minAlongCssPx": 20.00000000000002,
+    "minAcrossCssPx": 65,
+    "minVisibleFraction": 0.6047337460620815
+  },
+  {
+    "sample": "T2",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "states": 36,
+    "minAlongCssPx": 20.55201702873782,
+    "minAcrossCssPx": 57.25204743719813,
+    "minVisibleFraction": 0.70891155899619
+  }
+]

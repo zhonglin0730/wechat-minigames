@@ -87,8 +87,9 @@ describe('载入边界与D04样板清单',()=>{
  it('交换schema覆盖真实包装/清单字段，明确计划不接受坐标',()=>{
   const schema=JSON.parse(readFileSync('docs/commercial-v1/schemas/content.schema.json','utf8'));
   for(const [name,example] of [['wholeLevel',twoStageFixture],['stage',twoStageFixture.stages[0]],['sampleManifest',sampleManifest],['samplePlan',sampleManifest.samples[0]]] as const){
-   const definition=schema.$defs[name];expect(Object.keys(example).sort()).toEqual([...definition.required].sort());expect(Object.keys(definition.properties).sort()).toEqual(Object.keys(example).sort());
+   const definition=schema.$defs[name];expect(Object.keys(example).sort()).toEqual([...definition.required].sort());expect(Object.keys(definition.properties).filter(k=>name!=='wholeLevel'||k!=='rulesPolicy').sort()).toEqual(Object.keys(example).sort());
   }
+  expect(schema.$defs.wholeLevel.properties.rulesPolicy.const).toBe('tutorial-protected');expect(schema.$defs.wholeLevel.required).not.toContain('rulesPolicy');
   expect(schema.$defs.samplePlan.properties.status).toEqual({const:'planned'});expect(schema.$defs.versionEntry.properties.stageCount.type).toEqual(['integer','null']);
   function checkReferences(node:unknown){if(typeof node!=='object'||node===null)return;const row=node as Record<string,unknown>;if(typeof row.$ref==='string'){expect(row.$ref.startsWith('#/$defs/')).toBe(true);expect(schema.$defs).toHaveProperty(row.$ref.slice('#/$defs/'.length));}for(const child of Object.values(row))checkReferences(child);}
   checkReferences(schema);

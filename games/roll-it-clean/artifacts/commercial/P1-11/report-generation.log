@@ -1,0 +1,126 @@
+{
+  "commandsPassed": 10,
+  "sampleStates": [
+    {
+      "id": "T1",
+      "minMoves": 3,
+      "states": 6,
+      "deadStates": 0
+    },
+    {
+      "id": "T2",
+      "minMoves": 6,
+      "states": 36,
+      "deadStates": 0
+    }
+  ],
+  "summary": [
+    {
+      "sample": "T1",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "states": 6,
+      "minAlongCssPx": 13.913043478260887,
+      "minAcrossCssPx": 45.21739130434783,
+      "minVisibleFraction": 0.6047337460620815
+    },
+    {
+      "sample": "T2",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "states": 36,
+      "minAlongCssPx": 14.297055324339352,
+      "minAcrossCssPx": 39.82751126065957,
+      "minVisibleFraction": 0.70891155899619
+    },
+    {
+      "sample": "T1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "states": 6,
+      "minAlongCssPx": 16.95652173913045,
+      "minAcrossCssPx": 55.10869565217391,
+      "minVisibleFraction": 0.6047337460620815
+    },
+    {
+      "sample": "T2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "states": 36,
+      "minAlongCssPx": 17.424536176538584,
+      "minAcrossCssPx": 48.53977934892885,
+      "minVisibleFraction": 0.70891155899619
+    },
+    {
+      "sample": "T1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "states": 6,
+      "minAlongCssPx": 20.00000000000002,
+      "minAcrossCssPx": 65,
+      "minVisibleFraction": 0.6047337460620815
+    },
+    {
+      "sample": "T2",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "states": 36,
+      "minAlongCssPx": 20.55201702873782,
+      "minAcrossCssPx": 57.25204743719813,
+      "minVisibleFraction": 0.70891155899619
+    }
+  ],
+  "gameJSBytes": 60965,
+  "deltaBytes": 1082,
+  "recordings": [
+    {
+      "file": "artifacts/commercial/P1-11/T1-320.webm",
+      "bytes": 291875,
+      "seconds": 2.44,
+      "recompressed": false
+    },
+    {
+      "file": "artifacts/commercial/P1-11/T2-320.webm",
+      "bytes": 267317,
+      "seconds": 2.48,
+      "recompressed": false
+    },
+    {
+      "file": "artifacts/commercial/P1-11/T1-390.webm",
+      "bytes": 346060,
+      "seconds": 2.64,
+      "recompressed": false
+    },
+    {
+      "file": "artifacts/commercial/P1-11/T2-390.webm",
+      "bytes": 362289,
+      "seconds": 2.96,
+      "recompressed": false
+    },
+    {
+      "file": "artifacts/commercial/P1-11/T1-1280.webm",
+      "bytes": 843616,
+      "seconds": 3.04,
+      "recompressed": false
+    },
+    {
+      "file": "artifacts/commercial/P1-11/T2-1280.webm",
+      "bytes": 1158060,
+      "seconds": 3.84,
+      "recompressed": false
+    }
+  ],
+  "scopeUnchanged": 16
+}

@@ -1,0 +1,216 @@
+[
+  {
+    "id": "T1",
+    "stageId": "T1-s1",
+    "validation": [],
+    "solution": [
+      "cover",
+      "lower",
+      "free"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 6
+    },
+    "metrics": {
+      "level": 1001,
+      "ribbons": 3,
+      "solvable": true,
+      "minMoves": 3,
+      "reachableStates": 6,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.667,
+      "maxChoices": 2,
+      "meanChoices": 1.4,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 1,
+      "crossingPairs": 1,
+      "entries": [
+        {
+          "id": "cover",
+          "x": 101,
+          "y": 235,
+          "cell": "0,1"
+        },
+        {
+          "id": "free",
+          "x": 265,
+          "y": 366,
+          "cell": "2,1"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 209.898,
+      "typicalOrder": [
+        "cover",
+        "lower",
+        "free"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.667,
+      "randomCurve": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1.496,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 3
+      },
+      "blind": {
+        "meanInvalidClicks": 1.042,
+        "p95InvalidClicks": 4,
+        "meanOperations": 4.042,
+        "failureRate": 0
+      }
+    }
+  },
+  {
+    "id": "T2",
+    "stageId": "T2-s1",
+    "validation": [],
+    "solution": [
+      "cover",
+      "diagonal",
+      "gate",
+      "outlet",
+      "free-upper",
+      "free-lower"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 36
+    },
+    "metrics": {
+      "level": 1002,
+      "ribbons": 6,
+      "solvable": true,
+      "minMoves": 6,
+      "reachableStates": 36,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 4,
+      "initialChoiceRatio": 0.667,
+      "maxChoices": 4,
+      "meanChoices": 2.4,
+      "maxUnlocked": 1,
+      "maxOcclusionDepth": 1,
+      "maxStackLayers": 2,
+      "overlapPairs": 1,
+      "crossingPairs": 1,
+      "entries": [
+        {
+          "id": "cover",
+          "x": 86.619,
+          "y": 153.783,
+          "cell": "0,0"
+        },
+        {
+          "id": "gate",
+          "x": 276,
+          "y": 375,
+          "cell": "2,1"
+        },
+        {
+          "id": "free-upper",
+          "x": 275,
+          "y": 106,
+          "cell": "2,0"
+        },
+        {
+          "id": "free-lower",
+          "x": 150,
+          "y": 501,
+          "cell": "1,2"
+        }
+      ],
+      "entryCells": 4,
+      "entrySpread": 283.335,
+      "typicalOrder": [
+        "cover",
+        "gate",
+        "diagonal",
+        "outlet",
+        "free-upper",
+        "free-lower"
+      ],
+      "typicalCurve": [
+        4,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.667,
+      "randomCurve": [
+        4,
+        4,
+        3,
+        2,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        4,
+        3.487,
+        2.94,
+        2.366,
+        1.662,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 6
+      },
+      "blind": {
+        "meanInvalidClicks": 2.086,
+        "p95InvalidClicks": 6,
+        "meanOperations": 8.086,
+        "failureRate": 0
+      }
+    }
+  }
+]

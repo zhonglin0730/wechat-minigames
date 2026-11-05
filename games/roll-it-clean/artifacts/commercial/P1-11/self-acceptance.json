@@ -1,0 +1,77 @@
+[
+  {
+    "requirement": "T1单幕3条、T2单幕6条，符合冻结简报",
+    "status": "做到",
+    "evidence": "src/content/tutorial-samples.ts；runtime-samples.json；冻结samples-v1.md/json指纹不变。"
+  },
+  {
+    "requirement": "独立T1/T2入口，不覆盖旧1–20、不写正式成绩/猫券",
+    "status": "做到",
+    "evidence": "?sample=T1/T2；独立样板存档槽；6组浏览器实触核对正式存档哨兵不变，16项保护文件哈希相同。"
+  },
+  {
+    "requirement": "T1真实上下交叉、移除上层后卷端增加暴露",
+    "status": "做到",
+    "evidence": "T1初始/受压图，核心obstruction与暴露差值回归；独立入口可先卷。"
+  },
+  {
+    "requirement": "T2斜向交叉、受压和出口阻挡明确分开",
+    "status": "做到",
+    "evidence": "25°/115°真实相交，出口障碍有可见间隔；covered/exit分别断言并核对实际绘制短句。"
+  },
+  {
+    "requirement": "计失误但不失败，首次提示不强制唯一合法路线",
+    "status": "做到",
+    "evidence": "每关10次受压仍playing；真实触摸选择提示以外入口；常规3错失败保护未放宽。"
+  },
+  {
+    "requirement": "几何/求解、全部合法状态无硬死局",
+    "status": "做到",
+    "evidence": "T1最少3步/6状态，T2最少6步/36状态，死局均0；level-audit.json。"
+  },
+  {
+    "requirement": "320/390宽卷端达到12/24 CSS px及50%推荐值",
+    "status": "做到",
+    "evidence": "exposure-audit.json穷举全部合法状态的所有在场卷端，含受阻目标；未以纸面中心30×30代替。阈值待样板审阅后固化。"
+  },
+  {
+    "requirement": "真实触摸从开局到通关，覆盖受压与T2出口误卷",
+    "status": "做到",
+    "evidence": "verify-p1-11.mjs；6组构建preview实触；动作前后状态/可信事件、原因文字、高亮/出口路径、完成冷恢复全部记录。"
+  },
+  {
+    "requirement": "320/390宽截图与连续操作录屏",
+    "status": "做到",
+    "evidence": "T1/T2各宽initial/covered/completed，T2另有exit；连续webm各小于2MB，桌面另补同路径证据。"
+  },
+  {
+    "requirement": "依次跑完八项指定检查",
+    "status": "做到",
+    "evidence": "validation/result.json前8项顺序一致、均退出0；另有Web构建与专项。526项单测、287项关卡检查。"
+  },
+  {
+    "requirement": "报告微信game.js字节数与资源开销",
+    "status": "做到",
+    "evidence": "game.js 60965字节，相对59883增加1082；主包61255，预算262144；clay不变，无新素材/SDK。"
+  },
+  {
+    "requirement": "HANDOFF记录问题及恢复边界",
+    "status": "做到",
+    "evidence": "HANDOFF.md的P1-11节；content-schema.md记录显式教学规则和旧地址兼容。"
+  },
+  {
+    "requirement": "30–60秒及自然首尝≥90%实测达标",
+    "status": "没做到",
+    "evidence": "待真人校准；自动化录屏不等于真人用时、迁移或兴趣，未填写为通过。"
+  },
+  {
+    "requirement": "微信真机和低端帧率",
+    "status": "没做到",
+    "evidence": "待真机；本轮C-WEB与微信默认入口静态/API桩，未开通样板微信真机入口或上传。"
+  },
+  {
+    "requirement": "未执行git add/commit/push，提供建议commit message",
+    "status": "做到",
+    "evidence": "仅Git只读核对；commit message: feat(roll-it-clean): 实现T1/T2教学样板与可解释误卷反馈。"
+  }
+]

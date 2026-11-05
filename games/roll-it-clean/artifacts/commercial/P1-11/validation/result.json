@@ -1,0 +1,62 @@
+[
+  {
+    "command": "npm test",
+    "startedAt": "2026-11-05T04:10:44.879Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/npm-test.log"
+  },
+  {
+    "command": "npx tsc --noEmit",
+    "startedAt": "2026-11-05T04:10:57.564Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/tsc.log"
+  },
+  {
+    "command": "npm run check",
+    "startedAt": "2026-11-05T04:10:59.280Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/check.log"
+  },
+  {
+    "command": "npm run check:levels",
+    "startedAt": "2026-11-05T04:11:00.671Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/levels.log"
+  },
+  {
+    "command": "npm run build:wechat",
+    "startedAt": "2026-11-05T04:11:12.828Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/build-wechat.log"
+  },
+  {
+    "command": "npm run test:wechat",
+    "startedAt": "2026-11-05T04:11:13.006Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/wechat.log"
+  },
+  {
+    "command": "npm run test:browser",
+    "startedAt": "2026-11-05T04:11:36.121Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/browser-regression.log"
+  },
+  {
+    "command": "node scripts/check-samples-v1.mjs",
+    "startedAt": "2026-11-05T04:13:31.854Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/samples.log"
+  },
+  {
+    "command": "npm run build",
+    "startedAt": "2026-11-05T04:13:31.902Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/build.log"
+  },
+  {
+    "command": "node scripts/verify-p1-11.mjs",
+    "startedAt": "2026-11-05T04:13:33.910Z",
+    "exitCode": 0,
+    "log": "artifacts/commercial/P1-11/validation/browser-p1-11.log"
+  }
+]

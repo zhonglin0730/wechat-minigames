@@ -1,0 +1,166 @@
+{
+  "kind": "actual-web-samples",
+  "identity": "commercial-samples-v1.1",
+  "samples": [
+    {
+      "definition": {
+        "contentVersion": "commercial-samples-v1.1",
+        "rulesVersion": "whole-v1.1",
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "schemaVersion": 1,
+        "id": "T1",
+        "name": "先卷走一条",
+        "stages": [
+          {
+            "stageId": "T1-s1",
+            "level": {
+              "id": 1001,
+              "ribbons": [
+                {
+                  "id": "lower",
+                  "x": 80,
+                  "y": 220,
+                  "length": 170,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 0
+                },
+                {
+                  "id": "cover",
+                  "x": 85,
+                  "y": 170,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 2
+                },
+                {
+                  "id": "free",
+                  "x": 220,
+                  "y": 350,
+                  "length": 90,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                }
+              ]
+            }
+          }
+        ],
+        "contentSet": [
+          "[\"[117,170,1.5707963267948966,130,32,\\\"end\\\",1]\",\"[220,350,0,90,32,\\\"end\\\",0]\",\"[80,220,0,170,32,\\\"start\\\",0]\"]"
+        ],
+        "rulesPolicy": "tutorial-protected"
+      },
+      "address": {
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "key": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"T1\",[[\"T1-s1\",1001,\"single-v1:374af7e6\"]],\"tutorial-protected\"]"
+      },
+      "entry": "?sample=T1"
+    },
+    {
+      "definition": {
+        "contentVersion": "commercial-samples-v1.1",
+        "rulesVersion": "whole-v1.1",
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "schemaVersion": 1,
+        "id": "T2",
+        "name": "换个方向也看得懂",
+        "stages": [
+          {
+            "stageId": "T2-s1",
+            "level": {
+              "id": 1002,
+              "ribbons": [
+                {
+                  "id": "diagonal",
+                  "x": 70,
+                  "y": 135,
+                  "length": 170,
+                  "width": 32,
+                  "angle": 25,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 0
+                },
+                {
+                  "id": "cover",
+                  "x": 124.36382547276082,
+                  "y": 110.69826179123802,
+                  "length": 110,
+                  "width": 32,
+                  "angle": 115,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 2
+                },
+                {
+                  "id": "outlet",
+                  "x": 60,
+                  "y": 360,
+                  "length": 150,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "gate",
+                  "x": 260,
+                  "y": 335,
+                  "length": 80,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "free-upper",
+                  "x": 240,
+                  "y": 90,
+                  "length": 70,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "free-lower",
+                  "x": 95,
+                  "y": 485,
+                  "length": 110,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 4
+                }
+              ]
+            }
+          }
+        ],
+        "contentSet": [
+          "[\"[124.36382547276082,110.69826179123802,2.007128639793479,110,32,\\\"end\\\",1]\",\"[240,90,0,70,32,\\\"start\\\",0]\",\"[292,335,1.5707963267948966,80,32,\\\"start\\\",0]\",\"[60,360,0,150,32,\\\"start\\\",0]\",\"[70,135,0.4363323129985824,170,32,\\\"start\\\",0]\",\"[95,485,0,110,32,\\\"end\\\",0]\"]"
+        ],
+        "rulesPolicy": "tutorial-protected"
+      },
+      "address": {
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "key": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"T2\",[[\"T2-s1\",1002,\"single-v1:8c539193\"]],\"tutorial-protected\"]"
+      },
+      "entry": "?sample=T2"
+    }
+  ],
+  "remainingTen": "尚未制作，不开放入口"
+}

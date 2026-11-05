@@ -1,0 +1,70 @@
+{
+  "reference": "f75aa0de451d02e9ce1d597606ecc78cf19197d8",
+  "gameJSBytes": 59883,
+  "files": [
+    {
+      "file": "src/core/levels.ts",
+      "sha256": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5"
+    },
+    {
+      "file": "src/core/baseline-levels.ts",
+      "sha256": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31"
+    },
+    {
+      "file": "src/core/difficulty-levels.ts",
+      "sha256": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043"
+    },
+    {
+      "file": "src/core/game.ts",
+      "sha256": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545"
+    },
+    {
+      "file": "src/core/geometry.ts",
+      "sha256": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475"
+    },
+    {
+      "file": "src/core/mistakes.ts",
+      "sha256": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2"
+    },
+    {
+      "file": "src/core/gestures.ts",
+      "sha256": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3"
+    },
+    {
+      "file": "src/core/score.ts",
+      "sha256": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d"
+    },
+    {
+      "file": "src/core/records.ts",
+      "sha256": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa"
+    },
+    {
+      "file": "src/core/progress.ts",
+      "sha256": "aa48913581a80a237eacb4876974157b908bb454c5db843381cb2520e38abf2f"
+    },
+    {
+      "file": "src/core/continue-ledger.ts",
+      "sha256": "4977f026dbfb89170f8e30171263ce1cccd69d0a60cb0ed0f756ec043f23dd32"
+    },
+    {
+      "file": "src/core/whole-run.ts",
+      "sha256": "542835eb03aae557e9f4407da37989594b3e7ba54a6b8f381dfd3290c63d6511"
+    },
+    {
+      "file": "src/diagnostics/whole-fixtures.ts",
+      "sha256": "33d9b1e12e2baf67a6a40c7eb928f82f1a331e8abda06c5c7200465d48fe15da"
+    },
+    {
+      "file": "src/diagnostics/hit-fixtures.ts",
+      "sha256": "11746980c5d6813e5df7c747627dbb46a276b9f9b416b0a1ad48de519fb55499"
+    },
+    {
+      "file": "docs/commercial-v1/samples-v1.json",
+      "sha256": "72f4e14a37dcb4cae180f574118104410c6672752bde7e169a017a84ba67194d"
+    },
+    {
+      "file": "docs/commercial-v1/samples-v1.md",
+      "sha256": "49be003bc4c4a9e8e3ac6536e7fc85aa638efaad79c71e1668538aa46c58ff95"
+    }
+  ]
+}

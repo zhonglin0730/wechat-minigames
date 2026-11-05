@@ -5,8 +5,10 @@ import { contentVersion as singleVersion } from './snapshot';
 export interface ContentIdentity {contentVersion:string;rulesVersion:string;progressSlot:string;}
 export interface Stage {stageId:string;level:Level;}
 export interface WholeLevel extends ContentIdentity {
- schemaVersion:1;id:string;name:string;stages:Stage[];contentSet:string[];
+ schemaVersion:1;id:string;name:string;stages:Stage[];contentSet:string[];rulesPolicy?:'tutorial-protected';
 }
+/** 整关显式选规则，不从幕内几何号或抽样进度推断教学保护。 */
+export function wholeRuleLevel(whole:WholeLevel){return whole.rulesPolicy==='tutorial-protected'?1:4;}
 export const legacyIdentity:ContentIdentity={contentVersion:'legacy-single-v1',rulesVersion:'single-v1',progressSlot:'roll-it-clean:save:v3'};
 export const sampleIdentity:ContentIdentity={contentVersion:'commercial-samples-v1.1',rulesVersion:'whole-v1.1',progressSlot:'roll-it-clean:save:samples:v1.1'};
 export const fixtureIdentity:ContentIdentity={contentVersion:'fixture-p1-05-v1',rulesVersion:'whole-v1.1',progressSlot:'roll-it-clean:save:fixtures:p1-05'};
@@ -26,6 +28,7 @@ export function defineWholeLevel(identity:ContentIdentity,id:string,name:string,
 export function recordAddress(level:WholeLevel){return {progressSlot:level.progressSlot,key:JSON.stringify([
  level.schemaVersion,level.rulesVersion,level.contentVersion,level.id,
  level.stages.map(s=>[s.stageId,s.level.id,singleVersion(s.level)]),
+ ...(level.rulesPolicy?[level.rulesPolicy]:[]),
  ])};}
 /** 相同对象或相同ribbonId可跨幕复用；归属必须同时带整关、幕和纸带ID。 */
 export function ribbonAddress(level:WholeLevel,stageId:string,ribbonId:string){
@@ -45,6 +48,7 @@ function ribbonShape(r:unknown):r is Ribbon {return object(r)&&text(r.id)&&[r.x,
 export function validateWholeLevel(value:unknown):string[] {
  if(!object(value))return ['整关必须是对象'];
  const errors=identityErrors(value);
+ if(value.rulesPolicy!==undefined&&value.rulesPolicy!=='tutorial-protected')errors.push('未知整关rulesPolicy');
  if(value.schemaVersion!==1)errors.push('不支持的整关schemaVersion');
  if(!text(value.id)||!text(value.name))errors.push('缺少整关id/name');
  if(!Array.isArray(value.stages)||value.stages.length<1||value.stages.length>3)return [...errors,'stages必须包含1至3幕真实坐标'];
