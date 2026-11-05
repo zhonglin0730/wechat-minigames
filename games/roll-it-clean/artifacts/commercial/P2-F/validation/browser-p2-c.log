@@ -1,0 +1,5 @@
+$ node scripts/verify-p2-c-browser.mjs
+旧专项在临时工作目录执行，业务断言/超时不变；P1输入副本适配见regression-adapters.json，原文件原字节保护。
+P2-C Chrome：3组三尺寸主路径，48张截图，文字边界与题日/接纳日已断言。
+
+退出码：0

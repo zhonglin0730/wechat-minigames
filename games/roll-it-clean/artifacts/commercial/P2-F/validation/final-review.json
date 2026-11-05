@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "verifiedAt": "2026-11-05T22:06:43.262Z",
+  "gateSteps": 23,
+  "tests": 1327,
+  "targeted": 34,
+  "levels": 642,
+  "protectedEvidenceFiles": 1710,
+  "webDistFiles": 19,
+  "oldEvidenceMismatches": [],
+  "sampleSourceFiles": [
+    "src/analysis/calm-samples.ts",
+    "src/analysis/challenge-samples.ts",
+    "src/analysis/midgame-samples.ts",
+    "src/analysis/regular-samples.ts",
+    "src/content/calm-samples.ts",
+    "src/content/challenge-samples.ts",
+    "src/content/midgame-samples.ts",
+    "src/content/playable-samples.ts",
+    "src/content/regular-samples.ts",
+    "src/content/tutorial-samples.ts"
+  ],
+  "reportScreenshots": 27,
+  "visualReviewAndScreenshotSHA256": true,
+  "sourceAndDependenciesChanged": [],
+  "gitIndexUnchanged": true,
+  "pack": {
+    "mainBytes": 115212,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 471244,
+    "gameJSBytes": 114922,
+    "sha256": "1ebb4b6e28baab33f5821c2543ff68fc3500740965f076bd67a44f0d6b6a60b0",
+    "baseline": "2498556",
+    "baselineGameJSBytes": 114922,
+    "baselineSHA256": "1ebb4b6e28baab33f5821c2543ff68fc3500740965f076bd67a44f0d6b6a60b0",
+    "deltaBytes": 0,
+    "restoredDistBytes": 114922,
+    "restoredDistSHA256": "1ebb4b6e28baab33f5821c2543ff68fc3500740965f076bd67a44f0d6b6a60b0",
+    "matchesVerifiedBundle": true,
+    "offlineExcluded": true,
+    "wechatInputs": [
+      "src/platform/day.ts",
+      "src/core/records.ts",
+      "src/core/continue-ledger.ts",
+      "src/core/progress.ts",
+      "src/platform/progress.ts",
+      "src/platform/wechat/records.ts",
+      "src/core/difficulty-levels.ts",
+      "src/core/levels.ts",
+      "src/core/geometry.ts",
+      "src/core/game.ts",
+      "src/core/mistakes.ts",
+      "src/core/content.ts",
+      "src/core/snapshot.ts",
+      "src/core/whole-run.ts",
+      "src/core/content-catalog.ts",
+      "src/core/permanent-rewards.ts",
+      "src/core/daily.ts",
+      "src/core/cat-collection.ts",
+      "src/core/recruitment.ts",
+      "src/core/scene-display.ts",
+      "src/core/recruitment-video.ts",
+      "src/core/gestures.ts",
+      "src/copy.ts",
+      "src/core/score.ts",
+      "src/render/effects.ts",
+      "src/render/hit.ts",
+      "src/render/layout.ts",
+      "src/render/motion.ts",
+      "src/render/game.ts",
+      "src/render/art.ts",
+      "src/render/clay.ts",
+      "src/render/product.ts",
+      "src/platform/wechat/audio.ts",
+      "src/platform/clay.ts",
+      "src/platform/wechat/art.ts",
+      "src/platform/wechat/index.ts"
+    ],
+    "policy": "捕获本次真实构建及桩使用的runtime/game.js后，保护器恢复开工两端dist与clay-package；write:false再次核对，不拿恢复包冒充新构建。"
+  },
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "reason": "新增P2-F当前节，P2-E标历史；记录默认参数、口径、未验证事项及850ms扫描误报坑。",
+      "sha256": "106734393ce0f2be7d8ea254f5b73590ba578328ecfc7eb0940b70cb6da86a22"
+    },
+    {
+      "path": "tests/p2-a2-scope.test.mjs",
+      "reason": "原中文路径/大图保护只转当前授权范围，断言保留。",
+      "sha256": "a1586bafce675548510a49f3a3e06757b05a0136a07fc621523d78cecf5f940b"
+    },
+    {
+      "path": "tests/p2-b-scope.test.mjs",
+      "reason": "原12样板/依赖/平台/奖励保护只转当前范围，断言保留。",
+      "sha256": "7e919d3dec8e53c53fa26c481dc63b2bc884d617e6819804ed29ba3eaf67df4f"
+    },
+    {
+      "path": "tests/p2-f.test.mjs",
+      "reason": "34项来源/门禁/停抽/兑换/视频/迁移/扫描/上界与复现回归。",
+      "sha256": "c4a63abbc5d071e675913c2506fb3671304dbf051f304806e833432df1410344"
+    },
+    {
+      "path": "scripts/p2-f-contract.mjs",
+      "reason": "只在离线工具中用真实规则/账本构造可复现来源、状态与流程。",
+      "sha256": "2fb652de28a0a7804f19694633b14384e42fcba55787327f90e03b098e3def00"
+    },
+    {
+      "path": "scripts/p2-f-source-audit.mjs",
+      "reason": "AST资源写入与旧经济文本/DOCX只读扫描，保留未清理清单。",
+      "sha256": "7762d5412c0b666add25185015587417e0a0817766555093ef3a428cd3e5b559"
+    },
+    {
+      "path": "scripts/p2-f-scope.mjs",
+      "reason": "基于2498556保护全部现有运行代码、素材和12样板。",
+      "sha256": "a64ee64dba3c5402b7fd16fe44514ce9e08eedf90cc502022aa8687f1bc82644"
+    },
+    {
+      "path": "scripts/verify-p2-f-contract.mjs",
+      "reason": "生成可重放合同证据与概率CSV，不写运行包。",
+      "sha256": "6293af53322bd6db3ed6b37e97e6419d5b761ed28de6c03966a38a9780ea3541"
+    },
+    {
+      "path": "scripts/validate-p2-f.mjs",
+      "reason": "沿用保护器的固定23步、完整日志、临时旧回归、finally字节恢复。",
+      "sha256": "78e2124863c00ec38cc6649dedabc7c2e7445f8198d509f91f3383953319b327"
+    },
+    {
+      "path": "scripts/report-p2-f.mjs",
+      "reason": "中文HTML/JSON、条件与缺口、构建字节/sha、逐条自验与diff必要性。",
+      "sha256": "8470c50f1b1e5455996b9fbef75a9f6962633a3c7035e7fdd6278216b6d69f47"
+    },
+    {
+      "path": "scripts/verify-p2-f.mjs",
+      "reason": "Chrome四页三宽度、数字/状态/断链/离线/溢出和截图复核。",
+      "sha256": "3603d1409aedea2975096c4bbb8c0f9c2a2cc275b93983fcc6f6ee40ae2f2918"
+    }
+  ],
+  "commands": [
+    "node scripts/validate-p2-f.mjs",
+    "node scripts/report-p2-f.mjs",
+    "node scripts/verify-p2-f.mjs --require-visual-review",
+    "git diff --check",
+    "node --check（全部本片脚本与测试）"
+  ],
+  "note": "主门23步通过后完成原图目检与移动验收表排版复核，再对最终图片哈希/证据恢复/源码范围逐一核实；未执行Git写操作或外发。"
+}

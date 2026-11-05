@@ -1,0 +1,4 @@
+$ node scripts/verify-p2-f.mjs
+P2-F四页HTML Chrome 320/390/1280真实渲染通过：表格可横向查看，标题/状态/数字不逐字换行，无页面溢出、断链或联网。人工目检另记visual-review.json。
+
+退出码：0

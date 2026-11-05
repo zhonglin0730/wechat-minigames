@@ -1,0 +1,507 @@
+[
+  {
+    "highest": 0,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 0,
+      "ownedCats": [
+        "orange"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": {
+      "id": "black",
+      "name": "墨墨",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 3,
+      "poolWeight": 25
+    }
+  },
+  {
+    "highest": 3,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 3,
+      "ownedCats": [
+        "orange",
+        "black"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": {
+      "id": "tabby",
+      "name": "阿狸",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 10,
+      "poolWeight": 25
+    }
+  },
+  {
+    "highest": 10,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 10,
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": {
+      "id": "british",
+      "name": "团团",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 20,
+      "poolWeight": 15
+    }
+  },
+  {
+    "highest": 20,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 20,
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby",
+        "british"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": {
+      "id": "siamese",
+      "name": "点点",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 40,
+      "poolWeight": 15
+    }
+  },
+  {
+    "highest": 40,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 40,
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": {
+      "id": "american",
+      "name": "银豆",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 70,
+      "poolWeight": 15
+    }
+  },
+  {
+    "highest": 70,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 70,
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": {
+      "id": "ragdoll",
+      "name": "糯糯",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 100,
+      "poolWeight": 5
+    }
+  },
+  {
+    "highest": 100,
+    "attemptsPerEntry": 100,
+    "collection": {
+      "highestMainLevelCleared": 100,
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "freeTickets": 7,
+      "duplicateMarks": 5,
+      "consecutiveDuplicates": 2
+    },
+    "calls": {
+      "writes": 0,
+      "randomCalls": 0
+    },
+    "host": {
+      "availabilityCalls": 0,
+      "requests": 0
+    },
+    "actualDrawProbabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "british",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "siamese",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "american",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ],
+    "nextAchievement": null
+  }
+]

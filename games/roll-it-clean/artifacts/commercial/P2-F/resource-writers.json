@@ -1,0 +1,147 @@
+{
+  "method": "TypeScript AST枚举资源属性的赋值、自增/自减和对象字段；展示字段只读映射另标。结合源码范围原字节保护，防止出现额外经济来源。",
+  "writes": [
+    {
+      "path": "src/analysis/recruitment-proof.ts",
+      "line": 31,
+      "resource": "duplicateMarks",
+      "kind": "assignment",
+      "code": "data.collection.duplicateMarks = state.marks",
+      "offline": true
+    },
+    {
+      "path": "src/analysis/recruitment-proof.ts",
+      "line": 33,
+      "resource": "freeTickets",
+      "kind": "assignment",
+      "code": "data.collection.freeTickets = 32",
+      "offline": true
+    },
+    {
+      "path": "src/core/cat-collection.ts",
+      "line": 49,
+      "resource": "freeTickets",
+      "kind": "object-field",
+      "code": "freeTickets: 0",
+      "offline": false
+    },
+    {
+      "path": "src/core/cat-collection.ts",
+      "line": 49,
+      "resource": "duplicateMarks",
+      "kind": "object-field",
+      "code": "duplicateMarks: 0",
+      "offline": false
+    },
+    {
+      "path": "src/core/daily.ts",
+      "line": 87,
+      "resource": "freeTickets",
+      "kind": "object-field",
+      "code": "freeTickets:recruitment.collection.freeTickets+grants.length*DAILY_TICKET_RULE.tickets",
+      "offline": false
+    },
+    {
+      "path": "src/core/permanent-rewards.ts",
+      "line": 94,
+      "resource": "freeTickets",
+      "kind": "increment",
+      "code": "result.collection.freeTickets++",
+      "offline": false
+    },
+    {
+      "path": "src/core/permanent-rewards.ts",
+      "line": 96,
+      "resource": "freeTickets",
+      "kind": "increment",
+      "code": "result.collection.freeTickets++",
+      "offline": false
+    },
+    {
+      "path": "src/core/recruitment.ts",
+      "line": 125,
+      "resource": "freeTickets",
+      "kind": "assignment",
+      "code": "next.collection.freeTickets += PERMANENT_FIRST_RECRUITMENT_GRANT.tickets",
+      "offline": false
+    },
+    {
+      "path": "src/core/recruitment.ts",
+      "line": 168,
+      "resource": "freeTickets",
+      "kind": "increment",
+      "code": "collection.freeTickets--",
+      "offline": false
+    },
+    {
+      "path": "src/core/recruitment.ts",
+      "line": 173,
+      "resource": "duplicateMarks",
+      "kind": "assignment",
+      "code": "collection.duplicateMarks += rules.marksPerDuplicate",
+      "offline": false
+    },
+    {
+      "path": "src/core/recruitment.ts",
+      "line": 192,
+      "resource": "duplicateMarks",
+      "kind": "assignment",
+      "code": "next.collection.duplicateMarks -= rules.exchangeCost",
+      "offline": false
+    },
+    {
+      "path": "src/render/product.ts",
+      "line": 177,
+      "resource": "duplicateMarks",
+      "kind": "object-field",
+      "code": "duplicateMarks:collection.duplicateMarks",
+      "offline": false
+    }
+  ],
+  "legalSources": [
+    {
+      "resource": "券",
+      "source": "关3永久首通1券",
+      "contract": "firstRecruitmentTicketGranted + permanent first-ticket回执，同一权益不会叠发",
+      "code": "src/core/recruitment.ts；src/core/permanent-rewards.ts"
+    },
+    {
+      "resource": "券",
+      "source": "章完20/40/60/80/100/120各1券",
+      "contract": "[account,chapterId,chapter_first_clear_ticket]；样测不计120",
+      "code": "src/core/permanent-rewards.ts"
+    },
+    {
+      "resource": "券",
+      "source": "每天两不同集合1券",
+      "contract": "[account,completionDay,daily_two_distinct_ticket]；首次接纳日开发桩",
+      "code": "src/core/daily.ts；src/platform/day.ts"
+    },
+    {
+      "resource": "印",
+      "source": "实际抽到重复猫+1",
+      "contract": "同draw_request_id终态只授予一次；免费券/视频同池同保底",
+      "code": "src/core/recruitment.ts"
+    },
+    {
+      "resource": "额外招募机会",
+      "source": "完整视频合同；当前默认not-integrated",
+      "contract": "不发券；rewarded才授猫或印；dismissed/unavailable无资源/保底变化；未接真实广告",
+      "code": "src/core/recruitment-video.ts；src/render/product.ts"
+    }
+  ],
+  "consumptions": [
+    {
+      "resource": "券",
+      "use": "ticket来源的实际granted抽取消耗1；prepared/拒写/全拥有不扣"
+    },
+    {
+      "resource": "印",
+      "use": "3印兑换一个已开放未拥有猫；同exchange_request_id只扣一次，保底不清零"
+    }
+  ],
+  "excludedSources": [
+    "分数、普通重复通关、精选专属奖励、分享、登录、签到、内购、装饰商城、赠猫/装饰均不产重复印",
+    "迁移仅保留已知账本余额及补明确首通收据；未知旧币原样封存，不按1:1换印"
+  ]
+}

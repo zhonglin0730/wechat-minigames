@@ -1,0 +1,7279 @@
+{
+  "boundary": "每个整数进度0–100、普通/保底、各正权重区间中点与两端注入值；未开放猫不在正权重集合中。不是正式平台随机抽取。",
+  "checks": [
+    {
+      "highest": 0,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [],
+      "actual": []
+    },
+    {
+      "highest": 0,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [],
+      "actual": []
+    },
+    {
+      "highest": 1,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [],
+      "actual": []
+    },
+    {
+      "highest": 1,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [],
+      "actual": []
+    },
+    {
+      "highest": 2,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [],
+      "actual": []
+    },
+    {
+      "highest": 2,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [],
+      "actual": []
+    },
+    {
+      "highest": 3,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 3,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 4,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 4,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 5,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 5,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 6,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 6,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 7,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 7,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 8,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 8,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 9,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 9,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.5
+      ],
+      "actual": [
+        "black",
+        "black",
+        "black"
+      ]
+    },
+    {
+      "highest": 10,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 10,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 11,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 11,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 12,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 12,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 13,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 13,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 14,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 14,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 15,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 15,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 16,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 16,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 17,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 17,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 18,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 18,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 19,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 19,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.25,
+        0.75
+      ],
+      "actual": [
+        "black",
+        "tabby",
+        "black",
+        "tabby"
+      ]
+    },
+    {
+      "highest": 20,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 20,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 21,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 21,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 22,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 22,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 23,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 23,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 24,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 24,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 25,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 25,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 26,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 26,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 27,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 27,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 28,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 28,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 29,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 29,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 30,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 30,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 31,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 31,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 32,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 32,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 33,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 33,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 34,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 34,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 35,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 35,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 36,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 36,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 37,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 37,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 38,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 38,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 39,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 39,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.19230769230769232,
+        0.5769230769230769,
+        0.8846153846153846
+      ],
+      "actual": [
+        "black",
+        "british",
+        "black",
+        "tabby",
+        "british"
+      ]
+    },
+    {
+      "highest": 40,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 40,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 41,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 41,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 42,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 42,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 43,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 43,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 44,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 44,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 45,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 45,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 46,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 46,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 47,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 47,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 48,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 48,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 49,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 49,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 50,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 50,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 51,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 51,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 52,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 52,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 53,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 53,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 54,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 54,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 55,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 55,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 56,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 56,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 57,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 57,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 58,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 58,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 59,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 59,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 60,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 60,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 61,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 61,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 62,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 62,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 63,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 63,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 64,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 64,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 65,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 65,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 66,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 66,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 67,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 67,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 68,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 68,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 69,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 69,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.15625,
+        0.46875,
+        0.71875,
+        0.90625
+      ],
+      "actual": [
+        "black",
+        "siamese",
+        "black",
+        "tabby",
+        "british",
+        "siamese"
+      ]
+    },
+    {
+      "highest": 70,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 70,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 71,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 71,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 72,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 72,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 73,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 73,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 74,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 74,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 75,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 75,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 76,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 76,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 77,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 77,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 78,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 78,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 79,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 79,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 80,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 80,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 81,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 81,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 82,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 82,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 83,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 83,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 84,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 84,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 85,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 85,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 86,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 86,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 87,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 87,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 88,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 88,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 89,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 89,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 90,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 90,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 91,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 91,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 92,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 92,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 93,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 93,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 94,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 94,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 95,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 95,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 96,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 96,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 97,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 97,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 98,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 98,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 99,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 99,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.13157894736842105,
+        0.39473684210526316,
+        0.6052631578947368,
+        0.7631578947368421,
+        0.9210526315789473
+      ],
+      "actual": [
+        "black",
+        "american",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american"
+      ]
+    },
+    {
+      "highest": 100,
+      "pity": 0,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.125,
+        0.375,
+        0.575,
+        0.725,
+        0.875,
+        0.975
+      ],
+      "actual": [
+        "black",
+        "ragdoll",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ]
+    },
+    {
+      "highest": 100,
+      "pity": 2,
+      "ragdoll": {
+        "normalProbabilities": {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        },
+        "pityProbabilities": {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        },
+        "drawProbabilities": {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        }
+      },
+      "samples": [
+        0,
+        0.9999999999999998,
+        0.125,
+        0.375,
+        0.575,
+        0.725,
+        0.875,
+        0.975
+      ],
+      "actual": [
+        "black",
+        "ragdoll",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ]
+    }
+  ]
+}

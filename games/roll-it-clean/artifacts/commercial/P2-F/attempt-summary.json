@@ -1,0 +1,18 @@
+[
+  {
+    "directory": "attempts/2026-11-05T21-48-28.920Z",
+    "status": "failed",
+    "errors": [
+      "Error: browser-regression失败，见artifacts/commercial/P2-F/validation/browser-regression.log"
+    ],
+    "result": "attempts/2026-11-05T21-48-28.920Z/validation/result.json",
+    "log": "attempts/2026-11-05T21-48-28.920Z/validation/full.log"
+  },
+  {
+    "directory": "attempts/2026-11-05T21-58-42.360Z",
+    "status": "passed",
+    "errors": [],
+    "result": "attempts/2026-11-05T21-58-42.360Z/validation/result.json",
+    "log": "attempts/2026-11-05T21-58-42.360Z/validation/full.log"
+  }
+]

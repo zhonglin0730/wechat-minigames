@@ -1,0 +1,5 @@
+$ node scripts/verify-p2-e-contract.mjs
+旧专项在临时工作目录执行，业务断言/超时不变；P1输入副本适配见regression-adapters.json，原文件原字节保护。
+六景/24固定槽逐字段一致；开章边界、仅所有者可装备、16/10招募上界通过。
+
+退出码：0

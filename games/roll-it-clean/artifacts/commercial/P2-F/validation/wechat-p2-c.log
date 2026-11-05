@@ -1,0 +1,5 @@
+$ node scripts/verify-p2-c-wechat.mjs
+旧专项在临时工作目录执行，业务断言/超时不变；P1输入副本适配见regression-adapters.json，原文件原字节保护。
+P2-C微信ES2020桩通过：日题、主线关3回看发券、同集合去重、离线冷恢复与跨午夜。
+
+退出码：0

@@ -1,0 +1,75 @@
+$ npx vitest run --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-F/validation/tests.json
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/regular-samples.test.ts (39 tests) 1356ms
+ ✓ tests/mistakes.test.ts (45 tests) 1420ms
+   ✓ 失败、一次恢复与成绩 > 20关通关后完结，20关控件均在390×844内且大于44px  475ms
+ ✓ tests/prototype-report.test.ts (17 tests) 1668ms
+   ✓ 'O1'精确状态分布 > 穷举全部合法状态逐一对照原available，分母不混入玩家访问概率  308ms
+   ✓ 'O2'精确状态分布 > 穷举全部合法状态逐一对照原available，分母不混入玩家访问概率  656ms
+ ✓ tests/p2-f.test.mjs (34 tests) 1546ms
+ ✓ tests/scene-display.test.ts (56 tests) 416ms
+ ✓ tests/permanent-rewards.test.ts (101 tests) 864ms
+ ✓ tests/calm-samples.test.ts (86 tests) 1148ms
+ ✓ tests/tutorial-samples.test.ts (20 tests) 325ms
+ ✓ tests/product.test.ts (12 tests) 350ms
+   ✓ 完整产品流程 > 逐关清空、结算三入口、顺序解锁、总分、完结与重玩不重复累计  311ms
+ ✓ tests/midgame-samples.test.ts (114 tests) 3149ms
+   ✓ M1 > 整关定义合法，续玩后跨幕误卷/机会/连击/提示/唯一凭证保留并冷恢复  339ms
+ ✓ tests/challenge-samples.test.ts (116 tests) 3160ms
+   ✓ C1 > 三错失败→唯一续玩→连续清完，误卷/机会/连击/提示/凭证跨幕及冷恢复保持  354ms
+   ✓ C2末幕合用→共享连接释放六条→八条自由尾段，真实确认链及正连击冷恢复  316ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 286ms
+ ✓ tests/snapshot.test.ts (27 tests) 331ms
+ ✓ tests/recruitment-proof.test.ts (3 tests) 218ms
+ ✓ tests/recruitment-integration.test.ts (40 tests) 289ms
+ ✓ tests/content.test.ts (29 tests) 203ms
+ ✓ tests/whole-run.test.ts (16 tests) 169ms
+ ✓ tests/daily-integration.test.ts (24 tests) 315ms
+ ✓ tests/records.test.ts (8 tests) 98ms
+ ✓ tests/hit.test.ts (26 tests) 52ms
+ ✓ tests/core.test.ts (32 tests) 74ms
+ ✓ tests/recruitment-ui.test.ts (35 tests) 100ms
+ ✓ tests/gestures.test.ts (20 tests) 80ms
+ ✓ tests/recruitment.test.ts (64 tests) 43ms
+ ✓ tests/motion.test.ts (14 tests) 51ms
+ ✓ tests/geometry.test.ts (29 tests) 28ms
+ ✓ tests/score-effects.test.ts (9 tests) 34ms
+ ✓ tests/continue-ledger.test.ts (33 tests) 30ms
+ ✓ tests/sample-design.test.mjs (40 tests) 28ms
+ ✓ tests/prototype-records.test.ts (23 tests) 28ms
+ ✓ tests/daily.test.ts (34 tests) 17ms
+ ✓ tests/metrics.test.ts (25 tests) 58ms
+ ✓ tests/difficulty.test.ts (32 tests) 513ms
+ ✓ tests/recruitment-video.test.ts (9 tests) 14ms
+ ✓ tests/p1-17-evidence.test.mjs (1 test) 10ms
+ ✓ tests/clay-assets.test.ts (5 tests) 7ms
+ ✓ tests/p2-d-regression.test.mjs (1 test) 4ms
+ ✓ tests/p2-b-scope.test.mjs (2 tests) 4ms
+ ✓ tests/p2-a2-scope.test.mjs (2 tests) 3ms
+ ✓ tests/end-fairness.test.ts (80 tests) 10805ms
+   ✓ P1-09真实产品输入的公平性 > 新卷端实际像素优先于旧目标空白扩展，密集第20关可零等待连续清空  514ms
+   ✓ 320px第16关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  310ms
+   ✓ 320px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  438ms
+   ✓ 320px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  456ms
+   ✓ 320px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  619ms
+   ✓ 320px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  761ms
+   ✓ 390px第16关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  328ms
+   ✓ 390px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  326ms
+   ✓ 390px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  363ms
+   ✓ 390px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  516ms
+   ✓ 390px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  606ms
+   ✓ 460px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  367ms
+   ✓ 460px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  460ms
+   ✓ 460px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  572ms
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  644ms
+
+ Test Files  40 passed (40)
+      Tests  1327 passed (1327)
+   Start at  06:11:16
+   Duration  11.44s (transform 1.32s, setup 0ms, collect 7.20s, tests 29.29s, environment 5ms, prepare 1.90s)
+
+JSON report written to /workspace/wechat-minigames/games/roll-it-clean/artifacts/commercial/P2-F/validation/tests.json
+
+退出码：0

@@ -1,0 +1,135 @@
+{
+  "status": "通过",
+  "reviewer": "Codex逐张查看Chrome实际截图；非真人玩家观察或真机验证",
+  "viewports": [
+    320,
+    390,
+    1280
+  ],
+  "pages": [
+    "index.html",
+    "probabilities.html",
+    "resource-sources.html",
+    "methods.html"
+  ],
+  "checks": [
+    "27张报告原图；标题/正文/概率数字可读，手机表格横向查看全部列",
+    "手机验收表已收窄首列，状态默认可见；状态保持单行",
+    "普通概率随阶段变化，糯糯100前0、100后5%；条件保底与全拥有实际概率0有说明",
+    "6+4只标来源上限；视频未接入、旧文档未清理及服务端/真机/方差边界清楚列出",
+    "桌面与两种手机宽度未见遮挡、页面横向溢出或逐字换行"
+  ],
+  "fix": "仅报告移动端验收表首列宽度调整；集中修一轮后重渲染并复核",
+  "screenshots": [
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-320.png",
+      "sha256": "fb26bd720fe16ef39068be50d988e74edf90ecf35219f61ae3eaaed699c8d986"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-acceptance-320.png",
+      "sha256": "4e61ba62cdc71e2ede9ce84f5c6718d8aabbfc5dae8a430e29a59d9357e7d535"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-acceptance-right-320.png",
+      "sha256": "41607fcd8607e27b77de8ac3066229d34c2656ef34cbcb13cd9be569e8c24f36"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-unverified-320.png",
+      "sha256": "3f54c7d9bdb2b7aab5aaf00376388b4b8e7fcfb2476280261b4810d2cbfa786d"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/probabilities-320.png",
+      "sha256": "6c78bb92f67907a8898c821771bfca120765af31095c1f6f9643dfef29706283"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/probabilities-right-320.png",
+      "sha256": "85d487a70cd704aa04155559812eaad444afc77dcafc11b8b12e2f8f6dd0fcfc"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/resource-sources-320.png",
+      "sha256": "c49f13743126cbff0a585fde72c0d6910ae2312e6f512ffe6bbe58b9bb5a5380"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/resource-sources-right-320.png",
+      "sha256": "c85124b942cb9faf628ca7c15258c94e1bc750b6dee4fcc70f96bd85eb1856e6"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/methods-320.png",
+      "sha256": "9f0f7a33f41e0652121c8d8a2c0fed9665e96ed7b3ed1f304dc42bee3b65559a"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-390.png",
+      "sha256": "7becd6fd70e26089b618e329db165f0df4b634c77a1e77c21822e94dcd908e1a"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-acceptance-390.png",
+      "sha256": "d1a640c76fbc9cf753067e078fbb25fb138e7b7ad740ef4abd9bd883b79e8286"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-acceptance-right-390.png",
+      "sha256": "7efc7e34ad9700d8e30b3ccc9cc602e87b559495d334bfb02823e96ae2c1c6a4"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-unverified-390.png",
+      "sha256": "d1a05f809c40c4d02a9771adfa6b14edc2b2bb5ad5461c1245a6afedd5d4ef64"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/probabilities-390.png",
+      "sha256": "68a2e972aa78968261fc9359cfefed227404ac0f5f0dc8673efdafc353cbafb5"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/probabilities-right-390.png",
+      "sha256": "e78c11cbc240ecf53f1f83955d4248cfb58826332f1f520cba80d283853163b0"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/resource-sources-390.png",
+      "sha256": "d61613caaec952b6960dd92eff4e9a5e3f9733a87d9c9bbbfade4ca5d5f13e62"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/resource-sources-right-390.png",
+      "sha256": "dcd2eadbc01fb984682b8be71f40d4ea27675601b050ab1dfe65c9bcb68b9cd7"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/methods-390.png",
+      "sha256": "431a98b60e6d23b1efa2aeb42442375ae66fb93094a2362392c5b6be7ee60a06"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-1280.png",
+      "sha256": "aa0516fe32a97b16088632011d4bd589be2f184d5f45b280eb9eff8507d1edef"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-acceptance-1280.png",
+      "sha256": "a5399b71e6192bc01e531db75cb5ef43fcfe01c015ea93bbaea18ba957b221a9"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-acceptance-right-1280.png",
+      "sha256": "a5399b71e6192bc01e531db75cb5ef43fcfe01c015ea93bbaea18ba957b221a9"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/index-unverified-1280.png",
+      "sha256": "994912b1e125da2d9dceeb451f57b063a722f382f6b36d19038878e381fc9279"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/probabilities-1280.png",
+      "sha256": "20762a1ccf77f46160eb4cb15d1da61e7f320743ff9b791bc0b4f7636d9eb721"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/probabilities-right-1280.png",
+      "sha256": "20762a1ccf77f46160eb4cb15d1da61e7f320743ff9b791bc0b4f7636d9eb721"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/resource-sources-1280.png",
+      "sha256": "0ab11e070080b6f9ffa7a5a66c47708daf9d3660410d302a63ca474f12204685"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/resource-sources-right-1280.png",
+      "sha256": "0ab11e070080b6f9ffa7a5a66c47708daf9d3660410d302a63ca474f12204685"
+    },
+    {
+      "screenshot": "artifacts/commercial/P2-F/screenshots/methods-1280.png",
+      "sha256": "12241ef62a12cba46dee3fbe5512a19d2e615e2ece315efece7e4d23cfbceaf4"
+    }
+  ],
+  "realDevice": false,
+  "realPlayerStudy": false
+}

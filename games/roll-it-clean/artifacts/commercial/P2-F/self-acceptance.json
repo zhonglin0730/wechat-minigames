@@ -1,0 +1,92 @@
+[
+  {
+    "requirement": "样测参数记录Mika建议默认，待钟麟确认；以revision为准",
+    "status": "通过",
+    "evidence": "sample-parameters.json；revision-check.json"
+  },
+  {
+    "requirement": "券/重复印合法来源与消费枚举；6+4只作来源上限",
+    "status": "通过",
+    "evidence": "resource-sources.json；resource-writers.json"
+  },
+  {
+    "requirement": "首通/章券/日券及抽取/兑换100次重放不重发",
+    "status": "通过",
+    "evidence": "resource-sources.json；duplicate-exchange.json；validation/tests.json"
+  },
+  {
+    "requirement": "100前糯糯普通/保底/实际概率0且不可抽出、不可兑换",
+    "status": "通过",
+    "evidence": "last-cat-gate.json；validation/tests.json"
+  },
+  {
+    "requirement": "全当前池拥有停抽，券/印/保底保留，视频host不调用",
+    "status": "通过",
+    "evidence": "all-owned-stop.json；regression/commercial/P2-B/"
+  },
+  {
+    "requirement": "重复+1印、3印兑换，赠送/兑换不重置保底",
+    "status": "通过",
+    "evidence": "duplicate-exchange.json；validation/tests.json"
+  },
+  {
+    "requirement": "旧币不1:1换印，P2-D回执/日券/固定槽并存",
+    "status": "通过",
+    "evidence": "migration-coexistence.json；regression/commercial/P2-D/"
+  },
+  {
+    "requirement": "七阶段普通概率与127组条件保底公示可复现",
+    "status": "通过",
+    "evidence": "probabilities.html；probabilities.json；probabilities.csv"
+  },
+  {
+    "requirement": "P2-A有限条件上界≤16/≤10，最长见证持续账本回放",
+    "status": "通过",
+    "evidence": "bounds.json；validation/tests.json"
+  },
+  {
+    "requirement": "运行源码不依赖旧购猫/通关币/旧收益表",
+    "status": "通过",
+    "evidence": "legacy-scan.json；scope-comparison.json"
+  },
+  {
+    "requirement": "历史v1.0规格残留已全部删除",
+    "status": "未通过",
+    "evidence": "legacy-scan.json：原始规格及旧差异核对未清理；本片保护历史，不沿用参数"
+  },
+  {
+    "requirement": "P1与P2-A至E旧业务断言和专项回归",
+    "status": "通过",
+    "evidence": "validation/result.json；validation/full.log；regression/"
+  },
+  {
+    "requirement": "Chrome报告320/390/1280真实渲染与人工目检",
+    "status": "通过",
+    "evidence": "report-render.json；visual-review.json；screenshots/"
+  },
+  {
+    "requirement": "全测、tsc/check、levels、双端构建与桩",
+    "status": "通过",
+    "evidence": "validation/；wechat-build.json"
+  },
+  {
+    "requirement": "旧证据/两端dist/clay恢复，12样板/依赖/素材原字节",
+    "status": "通过",
+    "evidence": "baseline.json；protection.json；scope-comparison.json"
+  },
+  {
+    "requirement": "新构建字节/sha捕获，主包严格<262144，离线审计不进包",
+    "status": "通过",
+    "evidence": "runtime/game.js；wechat-build.json"
+  },
+  {
+    "requirement": "真实广告/服务端日券/权威RNG/供应方差/120内容",
+    "status": "未通过",
+    "evidence": "unverified.json：范围外，未冒称完成"
+  },
+  {
+    "requirement": "微信真机、低端性能与Cocos",
+    "status": "待真机",
+    "evidence": "unverified.json"
+  }
+]

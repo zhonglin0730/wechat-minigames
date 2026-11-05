@@ -1,0 +1,1484 @@
+[
+  {
+    "knownLedger": false,
+    "oldFields": {
+      "coins": 123456,
+      "pawMarks": 850,
+      "oldWallet": {
+        "balance": 2530
+      }
+    },
+    "loadWrites": 0,
+    "replayCount": 100,
+    "afterMigration": {
+      "version": 3,
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100,
+        "4": 2800,
+        "5": 3600,
+        "6": 4500,
+        "7": 5500,
+        "8": 6600,
+        "9": 7800,
+        "10": 9100,
+        "11": 13600,
+        "12": 17100,
+        "13": 21000,
+        "14": 25300,
+        "15": 30000,
+        "16": 35100,
+        "17": 40600,
+        "18": 46500,
+        "19": 52800,
+        "20": 59500
+      },
+      "currentLevel": 20,
+      "unlockedLevel": 20,
+      "tutorialDone": true,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0
+      },
+      "mistakeRuleSeen": true,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 0,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "legacyUnmappedFields": {
+        "coins": 123456,
+        "pawMarks": 850,
+        "oldWallet": {
+          "balance": 2530
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": null,
+        "pending": {}
+      },
+      "recruitmentData": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 20,
+          "ownedCats": [
+            "orange",
+            "calico"
+          ],
+          "freeTickets": 2,
+          "duplicateMarks": 0,
+          "consecutiveDuplicates": 0
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": true,
+        "pendingMainLevels": []
+      },
+      "companionCat": "orange",
+      "dailyData": {
+        "version": 1,
+        "accountId": "local-development-account",
+        "pending": [],
+        "accepted": [],
+        "ticketGrants": [],
+        "featuredRecords": {},
+        "active": null
+      },
+      "permanentData": {
+        "version": 1,
+        "rulesVersion": "permanent-rewards-v1.1",
+        "accountId": "local-development-account",
+        "firstClears": [
+          {
+            "permanentId": "main-1",
+            "mainLevel": 1,
+            "recordKey": "roll-it-clean:save:v3:bests:1",
+            "key": "[\"local-development-account\",\"main-1\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-2",
+            "mainLevel": 2,
+            "recordKey": "roll-it-clean:save:v3:bests:2",
+            "key": "[\"local-development-account\",\"main-2\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-3",
+            "mainLevel": 3,
+            "recordKey": "roll-it-clean:save:v3:bests:3",
+            "key": "[\"local-development-account\",\"main-3\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-4",
+            "mainLevel": 4,
+            "recordKey": "roll-it-clean:save:v3:bests:4",
+            "key": "[\"local-development-account\",\"main-4\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-5",
+            "mainLevel": 5,
+            "recordKey": "roll-it-clean:save:v3:bests:5",
+            "key": "[\"local-development-account\",\"main-5\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-6",
+            "mainLevel": 6,
+            "recordKey": "roll-it-clean:save:v3:bests:6",
+            "key": "[\"local-development-account\",\"main-6\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-7",
+            "mainLevel": 7,
+            "recordKey": "roll-it-clean:save:v3:bests:7",
+            "key": "[\"local-development-account\",\"main-7\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-8",
+            "mainLevel": 8,
+            "recordKey": "roll-it-clean:save:v3:bests:8",
+            "key": "[\"local-development-account\",\"main-8\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-9",
+            "mainLevel": 9,
+            "recordKey": "roll-it-clean:save:v3:bests:9",
+            "key": "[\"local-development-account\",\"main-9\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-10",
+            "mainLevel": 10,
+            "recordKey": "roll-it-clean:save:v3:bests:10",
+            "key": "[\"local-development-account\",\"main-10\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-11",
+            "mainLevel": 11,
+            "recordKey": "roll-it-clean:save:v3:bests:11",
+            "key": "[\"local-development-account\",\"main-11\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-12",
+            "mainLevel": 12,
+            "recordKey": "roll-it-clean:save:v3:bests:12",
+            "key": "[\"local-development-account\",\"main-12\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-13",
+            "mainLevel": 13,
+            "recordKey": "roll-it-clean:save:v3:bests:13",
+            "key": "[\"local-development-account\",\"main-13\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-14",
+            "mainLevel": 14,
+            "recordKey": "roll-it-clean:save:v3:bests:14",
+            "key": "[\"local-development-account\",\"main-14\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-15",
+            "mainLevel": 15,
+            "recordKey": "roll-it-clean:save:v3:bests:15",
+            "key": "[\"local-development-account\",\"main-15\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-16",
+            "mainLevel": 16,
+            "recordKey": "roll-it-clean:save:v3:bests:16",
+            "key": "[\"local-development-account\",\"main-16\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-17",
+            "mainLevel": 17,
+            "recordKey": "roll-it-clean:save:v3:bests:17",
+            "key": "[\"local-development-account\",\"main-17\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-18",
+            "mainLevel": 18,
+            "recordKey": "roll-it-clean:save:v3:bests:18",
+            "key": "[\"local-development-account\",\"main-18\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-19",
+            "mainLevel": 19,
+            "recordKey": "roll-it-clean:save:v3:bests:19",
+            "key": "[\"local-development-account\",\"main-19\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-20",
+            "mainLevel": 20,
+            "recordKey": "roll-it-clean:save:v3:bests:20",
+            "key": "[\"local-development-account\",\"main-20\"]",
+            "source": "legacy-best"
+          }
+        ],
+        "pendingClearKeys": [],
+        "grants": [
+          {
+            "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+            "kind": "initial-cat",
+            "itemId": "orange",
+            "clearKey": null,
+            "source": "initial"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-1\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+            "kind": "direct-cat",
+            "itemId": "calico"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-3\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+            "kind": "first-ticket",
+            "itemId": "draw_ticket"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-5\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_1\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_1"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-10\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_2\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_2"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-15\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_3\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_3"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+            "kind": "chapter-ticket",
+            "itemId": "draw_ticket"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_4\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_4"
+          }
+        ],
+        "migration": {
+          "id": "p2-d-permanent-legacy-v1",
+          "legacyContentVersion": "legacy-single-v1",
+          "legacyBests": {
+            "1": 600,
+            "2": 1000,
+            "3": 2100,
+            "4": 2800,
+            "5": 3600,
+            "6": 4500,
+            "7": 5500,
+            "8": 6600,
+            "9": 7800,
+            "10": 9100,
+            "11": 13600,
+            "12": 17100,
+            "13": 21000,
+            "14": 25300,
+            "15": 30000,
+            "16": 35100,
+            "17": 40600,
+            "18": 46500,
+            "19": 52800,
+            "20": 59500
+          },
+          "recruitmentImported": false,
+          "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+          "unmappedFields": {
+            "coins": 123456,
+            "pawMarks": 850,
+            "oldWallet": {
+              "balance": 2530
+            }
+          }
+        }
+      },
+      "sceneDisplayData": {
+        "version": 1,
+        "selectedSceneId": 1,
+        "enabledDecorIds": []
+      }
+    },
+    "after": {
+      "version": 3,
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100,
+        "4": 2800,
+        "5": 3600,
+        "6": 4500,
+        "7": 5500,
+        "8": 6600,
+        "9": 7800,
+        "10": 9100,
+        "11": 13600,
+        "12": 17100,
+        "13": 21000,
+        "14": 25300,
+        "15": 30000,
+        "16": 35100,
+        "17": 40600,
+        "18": 46500,
+        "19": 52800,
+        "20": 59500
+      },
+      "currentLevel": 20,
+      "unlockedLevel": 20,
+      "tutorialDone": true,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0
+      },
+      "mistakeRuleSeen": true,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 0,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "legacyUnmappedFields": {
+        "coins": 123456,
+        "pawMarks": 850,
+        "oldWallet": {
+          "balance": 2530
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": null,
+        "pending": {}
+      },
+      "recruitmentData": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 20,
+          "ownedCats": [
+            "orange",
+            "calico"
+          ],
+          "freeTickets": 3,
+          "duplicateMarks": 0,
+          "consecutiveDuplicates": 0
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": true,
+        "pendingMainLevels": []
+      },
+      "companionCat": "orange",
+      "dailyData": {
+        "version": 1,
+        "accountId": "local-development-account",
+        "pending": [],
+        "accepted": [
+          {
+            "event": {
+              "type": "level_completed",
+              "eventId": "challenge-1:level_completed",
+              "challengeId": "challenge-1",
+              "canonicalIdentity": "[\"[\\\"[235,245,1.5707963267948966,110,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[50.4066084432861,444.0991124735463,-0.2617993877991494,105,30,\\\\\\\"end\\\\\\\",0]\\\",\\\"[55,285,0,230,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+              "entryMode": "replay",
+              "questionDate": null
+            },
+            "completionDay": "2026-11-06",
+            "taskUnlocked": true
+          },
+          {
+            "event": {
+              "type": "level_completed",
+              "eventId": "challenge-2:level_completed",
+              "challengeId": "challenge-2",
+              "canonicalIdentity": "[\"[\\\"[161.86419206372474,332.5933562227963,-0.9599310885968813,125,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[272.84943250381934,415.23429836278433,1.2217304763960306,95,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[68.18633227604421,250.89816231790616,0.20943951023931953,235,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[94.52494119928774,402.00059677744326,-0.3141592653589793,170,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+              "entryMode": "replay",
+              "questionDate": null
+            },
+            "completionDay": "2026-11-06",
+            "taskUnlocked": true
+          }
+        ],
+        "ticketGrants": [
+          "[\"local-development-account\",\"2026-11-06\",\"daily_two_distinct_ticket\"]"
+        ],
+        "featuredRecords": {},
+        "active": null
+      },
+      "permanentData": {
+        "version": 1,
+        "rulesVersion": "permanent-rewards-v1.1",
+        "accountId": "local-development-account",
+        "firstClears": [
+          {
+            "permanentId": "main-1",
+            "mainLevel": 1,
+            "recordKey": "roll-it-clean:save:v3:bests:1",
+            "key": "[\"local-development-account\",\"main-1\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-2",
+            "mainLevel": 2,
+            "recordKey": "roll-it-clean:save:v3:bests:2",
+            "key": "[\"local-development-account\",\"main-2\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-3",
+            "mainLevel": 3,
+            "recordKey": "roll-it-clean:save:v3:bests:3",
+            "key": "[\"local-development-account\",\"main-3\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-4",
+            "mainLevel": 4,
+            "recordKey": "roll-it-clean:save:v3:bests:4",
+            "key": "[\"local-development-account\",\"main-4\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-5",
+            "mainLevel": 5,
+            "recordKey": "roll-it-clean:save:v3:bests:5",
+            "key": "[\"local-development-account\",\"main-5\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-6",
+            "mainLevel": 6,
+            "recordKey": "roll-it-clean:save:v3:bests:6",
+            "key": "[\"local-development-account\",\"main-6\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-7",
+            "mainLevel": 7,
+            "recordKey": "roll-it-clean:save:v3:bests:7",
+            "key": "[\"local-development-account\",\"main-7\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-8",
+            "mainLevel": 8,
+            "recordKey": "roll-it-clean:save:v3:bests:8",
+            "key": "[\"local-development-account\",\"main-8\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-9",
+            "mainLevel": 9,
+            "recordKey": "roll-it-clean:save:v3:bests:9",
+            "key": "[\"local-development-account\",\"main-9\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-10",
+            "mainLevel": 10,
+            "recordKey": "roll-it-clean:save:v3:bests:10",
+            "key": "[\"local-development-account\",\"main-10\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-11",
+            "mainLevel": 11,
+            "recordKey": "roll-it-clean:save:v3:bests:11",
+            "key": "[\"local-development-account\",\"main-11\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-12",
+            "mainLevel": 12,
+            "recordKey": "roll-it-clean:save:v3:bests:12",
+            "key": "[\"local-development-account\",\"main-12\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-13",
+            "mainLevel": 13,
+            "recordKey": "roll-it-clean:save:v3:bests:13",
+            "key": "[\"local-development-account\",\"main-13\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-14",
+            "mainLevel": 14,
+            "recordKey": "roll-it-clean:save:v3:bests:14",
+            "key": "[\"local-development-account\",\"main-14\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-15",
+            "mainLevel": 15,
+            "recordKey": "roll-it-clean:save:v3:bests:15",
+            "key": "[\"local-development-account\",\"main-15\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-16",
+            "mainLevel": 16,
+            "recordKey": "roll-it-clean:save:v3:bests:16",
+            "key": "[\"local-development-account\",\"main-16\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-17",
+            "mainLevel": 17,
+            "recordKey": "roll-it-clean:save:v3:bests:17",
+            "key": "[\"local-development-account\",\"main-17\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-18",
+            "mainLevel": 18,
+            "recordKey": "roll-it-clean:save:v3:bests:18",
+            "key": "[\"local-development-account\",\"main-18\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-19",
+            "mainLevel": 19,
+            "recordKey": "roll-it-clean:save:v3:bests:19",
+            "key": "[\"local-development-account\",\"main-19\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-20",
+            "mainLevel": 20,
+            "recordKey": "roll-it-clean:save:v3:bests:20",
+            "key": "[\"local-development-account\",\"main-20\"]",
+            "source": "legacy-best"
+          }
+        ],
+        "pendingClearKeys": [],
+        "grants": [
+          {
+            "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+            "kind": "initial-cat",
+            "itemId": "orange",
+            "clearKey": null,
+            "source": "initial"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-1\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+            "kind": "direct-cat",
+            "itemId": "calico"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-3\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+            "kind": "first-ticket",
+            "itemId": "draw_ticket"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-5\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_1\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_1"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-10\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_2\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_2"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-15\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_3\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_3"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+            "kind": "chapter-ticket",
+            "itemId": "draw_ticket"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_4\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_4"
+          }
+        ],
+        "migration": {
+          "id": "p2-d-permanent-legacy-v1",
+          "legacyContentVersion": "legacy-single-v1",
+          "legacyBests": {
+            "1": 600,
+            "2": 1000,
+            "3": 2100,
+            "4": 2800,
+            "5": 3600,
+            "6": 4500,
+            "7": 5500,
+            "8": 6600,
+            "9": 7800,
+            "10": 9100,
+            "11": 13600,
+            "12": 17100,
+            "13": 21000,
+            "14": 25300,
+            "15": 30000,
+            "16": 35100,
+            "17": 40600,
+            "18": 46500,
+            "19": 52800,
+            "20": 59500
+          },
+          "recruitmentImported": false,
+          "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+          "unmappedFields": {
+            "coins": 123456,
+            "pawMarks": 850,
+            "oldWallet": {
+              "balance": 2530
+            }
+          }
+        }
+      },
+      "sceneDisplayData": {
+        "version": 1,
+        "selectedSceneId": 1,
+        "enabledDecorIds": [
+          "decor_c1_1"
+        ]
+      }
+    },
+    "boundary": "真实P2-D旧20关fixture加明确标记的未知货币字段；不是仓库外账号审计。日券/槽状态是本地合同并存fixture。"
+  },
+  {
+    "knownLedger": true,
+    "oldFields": {
+      "coins": 123456,
+      "pawMarks": 850,
+      "oldWallet": {
+        "balance": 2530
+      }
+    },
+    "loadWrites": 0,
+    "replayCount": 100,
+    "afterMigration": {
+      "version": 3,
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100,
+        "4": 2800,
+        "5": 3600,
+        "6": 4500,
+        "7": 5500,
+        "8": 6600,
+        "9": 7800,
+        "10": 9100,
+        "11": 13600,
+        "12": 17100,
+        "13": 21000,
+        "14": 25300,
+        "15": 30000,
+        "16": 35100,
+        "17": 40600,
+        "18": 46500,
+        "19": 52800,
+        "20": 59500
+      },
+      "currentLevel": 20,
+      "unlockedLevel": 20,
+      "tutorialDone": true,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0
+      },
+      "mistakeRuleSeen": true,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 0,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "recruitmentData": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 20,
+          "ownedCats": [
+            "orange",
+            "calico",
+            "black"
+          ],
+          "freeTickets": 8,
+          "duplicateMarks": 4,
+          "consecutiveDuplicates": 2
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": true,
+        "pendingMainLevels": []
+      },
+      "legacyUnmappedFields": {
+        "coins": 123456,
+        "pawMarks": 850,
+        "oldWallet": {
+          "balance": 2530
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": null,
+        "pending": {}
+      },
+      "companionCat": "orange",
+      "dailyData": {
+        "version": 1,
+        "accountId": "local-development-account",
+        "pending": [],
+        "accepted": [],
+        "ticketGrants": [],
+        "featuredRecords": {},
+        "active": null
+      },
+      "permanentData": {
+        "version": 1,
+        "rulesVersion": "permanent-rewards-v1.1",
+        "accountId": "local-development-account",
+        "firstClears": [
+          {
+            "permanentId": "main-1",
+            "mainLevel": 1,
+            "recordKey": "roll-it-clean:save:v3:bests:1",
+            "key": "[\"local-development-account\",\"main-1\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-2",
+            "mainLevel": 2,
+            "recordKey": "roll-it-clean:save:v3:bests:2",
+            "key": "[\"local-development-account\",\"main-2\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-3",
+            "mainLevel": 3,
+            "recordKey": "roll-it-clean:save:v3:bests:3",
+            "key": "[\"local-development-account\",\"main-3\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-4",
+            "mainLevel": 4,
+            "recordKey": "roll-it-clean:save:v3:bests:4",
+            "key": "[\"local-development-account\",\"main-4\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-5",
+            "mainLevel": 5,
+            "recordKey": "roll-it-clean:save:v3:bests:5",
+            "key": "[\"local-development-account\",\"main-5\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-6",
+            "mainLevel": 6,
+            "recordKey": "roll-it-clean:save:v3:bests:6",
+            "key": "[\"local-development-account\",\"main-6\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-7",
+            "mainLevel": 7,
+            "recordKey": "roll-it-clean:save:v3:bests:7",
+            "key": "[\"local-development-account\",\"main-7\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-8",
+            "mainLevel": 8,
+            "recordKey": "roll-it-clean:save:v3:bests:8",
+            "key": "[\"local-development-account\",\"main-8\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-9",
+            "mainLevel": 9,
+            "recordKey": "roll-it-clean:save:v3:bests:9",
+            "key": "[\"local-development-account\",\"main-9\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-10",
+            "mainLevel": 10,
+            "recordKey": "roll-it-clean:save:v3:bests:10",
+            "key": "[\"local-development-account\",\"main-10\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-11",
+            "mainLevel": 11,
+            "recordKey": "roll-it-clean:save:v3:bests:11",
+            "key": "[\"local-development-account\",\"main-11\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-12",
+            "mainLevel": 12,
+            "recordKey": "roll-it-clean:save:v3:bests:12",
+            "key": "[\"local-development-account\",\"main-12\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-13",
+            "mainLevel": 13,
+            "recordKey": "roll-it-clean:save:v3:bests:13",
+            "key": "[\"local-development-account\",\"main-13\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-14",
+            "mainLevel": 14,
+            "recordKey": "roll-it-clean:save:v3:bests:14",
+            "key": "[\"local-development-account\",\"main-14\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-15",
+            "mainLevel": 15,
+            "recordKey": "roll-it-clean:save:v3:bests:15",
+            "key": "[\"local-development-account\",\"main-15\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-16",
+            "mainLevel": 16,
+            "recordKey": "roll-it-clean:save:v3:bests:16",
+            "key": "[\"local-development-account\",\"main-16\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-17",
+            "mainLevel": 17,
+            "recordKey": "roll-it-clean:save:v3:bests:17",
+            "key": "[\"local-development-account\",\"main-17\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-18",
+            "mainLevel": 18,
+            "recordKey": "roll-it-clean:save:v3:bests:18",
+            "key": "[\"local-development-account\",\"main-18\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-19",
+            "mainLevel": 19,
+            "recordKey": "roll-it-clean:save:v3:bests:19",
+            "key": "[\"local-development-account\",\"main-19\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-20",
+            "mainLevel": 20,
+            "recordKey": "roll-it-clean:save:v3:bests:20",
+            "key": "[\"local-development-account\",\"main-20\"]",
+            "source": "legacy-best"
+          }
+        ],
+        "pendingClearKeys": [],
+        "grants": [
+          {
+            "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+            "kind": "initial-cat",
+            "itemId": "orange",
+            "clearKey": null,
+            "source": "initial"
+          },
+          {
+            "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+            "kind": "direct-cat",
+            "itemId": "calico",
+            "clearKey": null,
+            "source": "recruitment-receipt"
+          },
+          {
+            "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+            "kind": "first-ticket",
+            "itemId": "draw_ticket",
+            "clearKey": null,
+            "source": "recruitment-receipt"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-5\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_1\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_1"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-10\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_2\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_2"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-15\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_3\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_3"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+            "kind": "chapter-ticket",
+            "itemId": "draw_ticket"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_4\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_4"
+          }
+        ],
+        "migration": {
+          "id": "p2-d-permanent-legacy-v1",
+          "legacyContentVersion": "legacy-single-v1",
+          "legacyBests": {
+            "1": 600,
+            "2": 1000,
+            "3": 2100,
+            "4": 2800,
+            "5": 3600,
+            "6": 4500,
+            "7": 5500,
+            "8": 6600,
+            "9": 7800,
+            "10": 9100,
+            "11": 13600,
+            "12": 17100,
+            "13": 21000,
+            "14": 25300,
+            "15": 30000,
+            "16": 35100,
+            "17": 40600,
+            "18": 46500,
+            "19": 52800,
+            "20": 59500
+          },
+          "recruitmentImported": true,
+          "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+          "unmappedFields": {
+            "coins": 123456,
+            "pawMarks": 850,
+            "oldWallet": {
+              "balance": 2530
+            }
+          }
+        }
+      },
+      "sceneDisplayData": {
+        "version": 1,
+        "selectedSceneId": 1,
+        "enabledDecorIds": []
+      }
+    },
+    "after": {
+      "version": 3,
+      "bests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100,
+        "4": 2800,
+        "5": 3600,
+        "6": 4500,
+        "7": 5500,
+        "8": 6600,
+        "9": 7800,
+        "10": 9100,
+        "11": 13600,
+        "12": 17100,
+        "13": 21000,
+        "14": 25300,
+        "15": 30000,
+        "16": 35100,
+        "17": 40600,
+        "18": 46500,
+        "19": 52800,
+        "20": 59500
+      },
+      "currentLevel": 20,
+      "unlockedLevel": 20,
+      "tutorialDone": true,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0
+      },
+      "mistakeRuleSeen": true,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 0,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "recruitmentData": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 20,
+          "ownedCats": [
+            "orange",
+            "calico",
+            "black"
+          ],
+          "freeTickets": 9,
+          "duplicateMarks": 4,
+          "consecutiveDuplicates": 2
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": true,
+        "pendingMainLevels": []
+      },
+      "legacyUnmappedFields": {
+        "coins": 123456,
+        "pawMarks": 850,
+        "oldWallet": {
+          "balance": 2530
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": null,
+        "pending": {}
+      },
+      "companionCat": "orange",
+      "dailyData": {
+        "version": 1,
+        "accountId": "local-development-account",
+        "pending": [],
+        "accepted": [
+          {
+            "event": {
+              "type": "level_completed",
+              "eventId": "challenge-1:level_completed",
+              "challengeId": "challenge-1",
+              "canonicalIdentity": "[\"[\\\"[235,245,1.5707963267948966,110,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[50.4066084432861,444.0991124735463,-0.2617993877991494,105,30,\\\\\\\"end\\\\\\\",0]\\\",\\\"[55,285,0,230,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+              "entryMode": "replay",
+              "questionDate": null
+            },
+            "completionDay": "2026-11-06",
+            "taskUnlocked": true
+          },
+          {
+            "event": {
+              "type": "level_completed",
+              "eventId": "challenge-2:level_completed",
+              "challengeId": "challenge-2",
+              "canonicalIdentity": "[\"[\\\"[161.86419206372474,332.5933562227963,-0.9599310885968813,125,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[272.84943250381934,415.23429836278433,1.2217304763960306,95,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[68.18633227604421,250.89816231790616,0.20943951023931953,235,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[94.52494119928774,402.00059677744326,-0.3141592653589793,170,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+              "entryMode": "replay",
+              "questionDate": null
+            },
+            "completionDay": "2026-11-06",
+            "taskUnlocked": true
+          }
+        ],
+        "ticketGrants": [
+          "[\"local-development-account\",\"2026-11-06\",\"daily_two_distinct_ticket\"]"
+        ],
+        "featuredRecords": {},
+        "active": null
+      },
+      "permanentData": {
+        "version": 1,
+        "rulesVersion": "permanent-rewards-v1.1",
+        "accountId": "local-development-account",
+        "firstClears": [
+          {
+            "permanentId": "main-1",
+            "mainLevel": 1,
+            "recordKey": "roll-it-clean:save:v3:bests:1",
+            "key": "[\"local-development-account\",\"main-1\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-2",
+            "mainLevel": 2,
+            "recordKey": "roll-it-clean:save:v3:bests:2",
+            "key": "[\"local-development-account\",\"main-2\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-3",
+            "mainLevel": 3,
+            "recordKey": "roll-it-clean:save:v3:bests:3",
+            "key": "[\"local-development-account\",\"main-3\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-4",
+            "mainLevel": 4,
+            "recordKey": "roll-it-clean:save:v3:bests:4",
+            "key": "[\"local-development-account\",\"main-4\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-5",
+            "mainLevel": 5,
+            "recordKey": "roll-it-clean:save:v3:bests:5",
+            "key": "[\"local-development-account\",\"main-5\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-6",
+            "mainLevel": 6,
+            "recordKey": "roll-it-clean:save:v3:bests:6",
+            "key": "[\"local-development-account\",\"main-6\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-7",
+            "mainLevel": 7,
+            "recordKey": "roll-it-clean:save:v3:bests:7",
+            "key": "[\"local-development-account\",\"main-7\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-8",
+            "mainLevel": 8,
+            "recordKey": "roll-it-clean:save:v3:bests:8",
+            "key": "[\"local-development-account\",\"main-8\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-9",
+            "mainLevel": 9,
+            "recordKey": "roll-it-clean:save:v3:bests:9",
+            "key": "[\"local-development-account\",\"main-9\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-10",
+            "mainLevel": 10,
+            "recordKey": "roll-it-clean:save:v3:bests:10",
+            "key": "[\"local-development-account\",\"main-10\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-11",
+            "mainLevel": 11,
+            "recordKey": "roll-it-clean:save:v3:bests:11",
+            "key": "[\"local-development-account\",\"main-11\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-12",
+            "mainLevel": 12,
+            "recordKey": "roll-it-clean:save:v3:bests:12",
+            "key": "[\"local-development-account\",\"main-12\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-13",
+            "mainLevel": 13,
+            "recordKey": "roll-it-clean:save:v3:bests:13",
+            "key": "[\"local-development-account\",\"main-13\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-14",
+            "mainLevel": 14,
+            "recordKey": "roll-it-clean:save:v3:bests:14",
+            "key": "[\"local-development-account\",\"main-14\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-15",
+            "mainLevel": 15,
+            "recordKey": "roll-it-clean:save:v3:bests:15",
+            "key": "[\"local-development-account\",\"main-15\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-16",
+            "mainLevel": 16,
+            "recordKey": "roll-it-clean:save:v3:bests:16",
+            "key": "[\"local-development-account\",\"main-16\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-17",
+            "mainLevel": 17,
+            "recordKey": "roll-it-clean:save:v3:bests:17",
+            "key": "[\"local-development-account\",\"main-17\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-18",
+            "mainLevel": 18,
+            "recordKey": "roll-it-clean:save:v3:bests:18",
+            "key": "[\"local-development-account\",\"main-18\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-19",
+            "mainLevel": 19,
+            "recordKey": "roll-it-clean:save:v3:bests:19",
+            "key": "[\"local-development-account\",\"main-19\"]",
+            "source": "legacy-best"
+          },
+          {
+            "permanentId": "main-20",
+            "mainLevel": 20,
+            "recordKey": "roll-it-clean:save:v3:bests:20",
+            "key": "[\"local-development-account\",\"main-20\"]",
+            "source": "legacy-best"
+          }
+        ],
+        "pendingClearKeys": [],
+        "grants": [
+          {
+            "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+            "kind": "initial-cat",
+            "itemId": "orange",
+            "clearKey": null,
+            "source": "initial"
+          },
+          {
+            "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+            "kind": "direct-cat",
+            "itemId": "calico",
+            "clearKey": null,
+            "source": "recruitment-receipt"
+          },
+          {
+            "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+            "kind": "first-ticket",
+            "itemId": "draw_ticket",
+            "clearKey": null,
+            "source": "recruitment-receipt"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-5\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_1\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_1"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-10\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_2\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_2"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-15\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_3\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_3"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+            "kind": "chapter-ticket",
+            "itemId": "draw_ticket"
+          },
+          {
+            "clearKey": "[\"local-development-account\",\"main-20\"]",
+            "source": "completion",
+            "key": "[\"local-development-account\",\"decor_c1_4\"]",
+            "kind": "decor",
+            "itemId": "decor_c1_4"
+          }
+        ],
+        "migration": {
+          "id": "p2-d-permanent-legacy-v1",
+          "legacyContentVersion": "legacy-single-v1",
+          "legacyBests": {
+            "1": 600,
+            "2": 1000,
+            "3": 2100,
+            "4": 2800,
+            "5": 3600,
+            "6": 4500,
+            "7": 5500,
+            "8": 6600,
+            "9": 7800,
+            "10": 9100,
+            "11": 13600,
+            "12": 17100,
+            "13": 21000,
+            "14": 25300,
+            "15": 30000,
+            "16": 35100,
+            "17": 40600,
+            "18": 46500,
+            "19": 52800,
+            "20": 59500
+          },
+          "recruitmentImported": true,
+          "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+          "unmappedFields": {
+            "coins": 123456,
+            "pawMarks": 850,
+            "oldWallet": {
+              "balance": 2530
+            }
+          }
+        }
+      },
+      "sceneDisplayData": {
+        "version": 1,
+        "selectedSceneId": 1,
+        "enabledDecorIds": [
+          "decor_c1_1"
+        ]
+      }
+    },
+    "boundary": "真实P2-D旧20关fixture加明确标记的未知货币字段；不是仓库外账号审计。日券/槽状态是本地合同并存fixture。"
+  }
+]

@@ -1,0 +1,2123 @@
+{
+  "parameters": {
+    "authority": "revision.json；Mika建议默认，待钟麟确认",
+    "permanentThroughLevel": 100,
+    "firstTicket": 1,
+    "chapterLevels": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "qualifiedDays": 4,
+    "ticketsPerQualifiedDay": 1,
+    "permanentTickets": 6,
+    "sourceCeiling": 10,
+    "boundary": "来源上限计算，不是十券保证历时，也不是玩家必得天数；不含120关章券或视频机会。",
+    "seedValues": [
+      1,
+      2,
+      43,
+      20261106
+    ]
+  },
+  "boundary": "1–100整关事实和四个接纳日均为离线合同输入，不是100关可玩内容、服务器凭证或四天实玩。",
+  "milestones": [
+    {
+      "mainLevel": 3,
+      "cumulativeTickets": 1
+    },
+    {
+      "mainLevel": 20,
+      "cumulativeTickets": 2
+    },
+    {
+      "mainLevel": 40,
+      "cumulativeTickets": 3
+    },
+    {
+      "mainLevel": 60,
+      "cumulativeTickets": 4
+    },
+    {
+      "mainLevel": 80,
+      "cumulativeTickets": 5
+    },
+    {
+      "mainLevel": 100,
+      "cumulativeTickets": 6
+    }
+  ],
+  "beforeDaily": {
+    "permanent": {
+      "version": 1,
+      "rulesVersion": "permanent-rewards-v1.1",
+      "accountId": "local-development-account",
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "offline-contract:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-2",
+          "mainLevel": 2,
+          "recordKey": "offline-contract:2",
+          "key": "[\"local-development-account\",\"main-2\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "offline-contract:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-4",
+          "mainLevel": 4,
+          "recordKey": "offline-contract:4",
+          "key": "[\"local-development-account\",\"main-4\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "offline-contract:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-6",
+          "mainLevel": 6,
+          "recordKey": "offline-contract:6",
+          "key": "[\"local-development-account\",\"main-6\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-7",
+          "mainLevel": 7,
+          "recordKey": "offline-contract:7",
+          "key": "[\"local-development-account\",\"main-7\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-8",
+          "mainLevel": 8,
+          "recordKey": "offline-contract:8",
+          "key": "[\"local-development-account\",\"main-8\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-9",
+          "mainLevel": 9,
+          "recordKey": "offline-contract:9",
+          "key": "[\"local-development-account\",\"main-9\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "offline-contract:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-11",
+          "mainLevel": 11,
+          "recordKey": "offline-contract:11",
+          "key": "[\"local-development-account\",\"main-11\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-12",
+          "mainLevel": 12,
+          "recordKey": "offline-contract:12",
+          "key": "[\"local-development-account\",\"main-12\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-13",
+          "mainLevel": 13,
+          "recordKey": "offline-contract:13",
+          "key": "[\"local-development-account\",\"main-13\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-14",
+          "mainLevel": 14,
+          "recordKey": "offline-contract:14",
+          "key": "[\"local-development-account\",\"main-14\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-15",
+          "mainLevel": 15,
+          "recordKey": "offline-contract:15",
+          "key": "[\"local-development-account\",\"main-15\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-16",
+          "mainLevel": 16,
+          "recordKey": "offline-contract:16",
+          "key": "[\"local-development-account\",\"main-16\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-17",
+          "mainLevel": 17,
+          "recordKey": "offline-contract:17",
+          "key": "[\"local-development-account\",\"main-17\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-18",
+          "mainLevel": 18,
+          "recordKey": "offline-contract:18",
+          "key": "[\"local-development-account\",\"main-18\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-19",
+          "mainLevel": 19,
+          "recordKey": "offline-contract:19",
+          "key": "[\"local-development-account\",\"main-19\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-20",
+          "mainLevel": 20,
+          "recordKey": "offline-contract:20",
+          "key": "[\"local-development-account\",\"main-20\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-21",
+          "mainLevel": 21,
+          "recordKey": "offline-contract:21",
+          "key": "[\"local-development-account\",\"main-21\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-22",
+          "mainLevel": 22,
+          "recordKey": "offline-contract:22",
+          "key": "[\"local-development-account\",\"main-22\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-23",
+          "mainLevel": 23,
+          "recordKey": "offline-contract:23",
+          "key": "[\"local-development-account\",\"main-23\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-24",
+          "mainLevel": 24,
+          "recordKey": "offline-contract:24",
+          "key": "[\"local-development-account\",\"main-24\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-25",
+          "mainLevel": 25,
+          "recordKey": "offline-contract:25",
+          "key": "[\"local-development-account\",\"main-25\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-26",
+          "mainLevel": 26,
+          "recordKey": "offline-contract:26",
+          "key": "[\"local-development-account\",\"main-26\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-27",
+          "mainLevel": 27,
+          "recordKey": "offline-contract:27",
+          "key": "[\"local-development-account\",\"main-27\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-28",
+          "mainLevel": 28,
+          "recordKey": "offline-contract:28",
+          "key": "[\"local-development-account\",\"main-28\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-29",
+          "mainLevel": 29,
+          "recordKey": "offline-contract:29",
+          "key": "[\"local-development-account\",\"main-29\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-30",
+          "mainLevel": 30,
+          "recordKey": "offline-contract:30",
+          "key": "[\"local-development-account\",\"main-30\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-31",
+          "mainLevel": 31,
+          "recordKey": "offline-contract:31",
+          "key": "[\"local-development-account\",\"main-31\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-32",
+          "mainLevel": 32,
+          "recordKey": "offline-contract:32",
+          "key": "[\"local-development-account\",\"main-32\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-33",
+          "mainLevel": 33,
+          "recordKey": "offline-contract:33",
+          "key": "[\"local-development-account\",\"main-33\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-34",
+          "mainLevel": 34,
+          "recordKey": "offline-contract:34",
+          "key": "[\"local-development-account\",\"main-34\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-35",
+          "mainLevel": 35,
+          "recordKey": "offline-contract:35",
+          "key": "[\"local-development-account\",\"main-35\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-36",
+          "mainLevel": 36,
+          "recordKey": "offline-contract:36",
+          "key": "[\"local-development-account\",\"main-36\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-37",
+          "mainLevel": 37,
+          "recordKey": "offline-contract:37",
+          "key": "[\"local-development-account\",\"main-37\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-38",
+          "mainLevel": 38,
+          "recordKey": "offline-contract:38",
+          "key": "[\"local-development-account\",\"main-38\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-39",
+          "mainLevel": 39,
+          "recordKey": "offline-contract:39",
+          "key": "[\"local-development-account\",\"main-39\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-40",
+          "mainLevel": 40,
+          "recordKey": "offline-contract:40",
+          "key": "[\"local-development-account\",\"main-40\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-41",
+          "mainLevel": 41,
+          "recordKey": "offline-contract:41",
+          "key": "[\"local-development-account\",\"main-41\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-42",
+          "mainLevel": 42,
+          "recordKey": "offline-contract:42",
+          "key": "[\"local-development-account\",\"main-42\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-43",
+          "mainLevel": 43,
+          "recordKey": "offline-contract:43",
+          "key": "[\"local-development-account\",\"main-43\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-44",
+          "mainLevel": 44,
+          "recordKey": "offline-contract:44",
+          "key": "[\"local-development-account\",\"main-44\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-45",
+          "mainLevel": 45,
+          "recordKey": "offline-contract:45",
+          "key": "[\"local-development-account\",\"main-45\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-46",
+          "mainLevel": 46,
+          "recordKey": "offline-contract:46",
+          "key": "[\"local-development-account\",\"main-46\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-47",
+          "mainLevel": 47,
+          "recordKey": "offline-contract:47",
+          "key": "[\"local-development-account\",\"main-47\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-48",
+          "mainLevel": 48,
+          "recordKey": "offline-contract:48",
+          "key": "[\"local-development-account\",\"main-48\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-49",
+          "mainLevel": 49,
+          "recordKey": "offline-contract:49",
+          "key": "[\"local-development-account\",\"main-49\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-50",
+          "mainLevel": 50,
+          "recordKey": "offline-contract:50",
+          "key": "[\"local-development-account\",\"main-50\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-51",
+          "mainLevel": 51,
+          "recordKey": "offline-contract:51",
+          "key": "[\"local-development-account\",\"main-51\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-52",
+          "mainLevel": 52,
+          "recordKey": "offline-contract:52",
+          "key": "[\"local-development-account\",\"main-52\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-53",
+          "mainLevel": 53,
+          "recordKey": "offline-contract:53",
+          "key": "[\"local-development-account\",\"main-53\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-54",
+          "mainLevel": 54,
+          "recordKey": "offline-contract:54",
+          "key": "[\"local-development-account\",\"main-54\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-55",
+          "mainLevel": 55,
+          "recordKey": "offline-contract:55",
+          "key": "[\"local-development-account\",\"main-55\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-56",
+          "mainLevel": 56,
+          "recordKey": "offline-contract:56",
+          "key": "[\"local-development-account\",\"main-56\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-57",
+          "mainLevel": 57,
+          "recordKey": "offline-contract:57",
+          "key": "[\"local-development-account\",\"main-57\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-58",
+          "mainLevel": 58,
+          "recordKey": "offline-contract:58",
+          "key": "[\"local-development-account\",\"main-58\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-59",
+          "mainLevel": 59,
+          "recordKey": "offline-contract:59",
+          "key": "[\"local-development-account\",\"main-59\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-60",
+          "mainLevel": 60,
+          "recordKey": "offline-contract:60",
+          "key": "[\"local-development-account\",\"main-60\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-61",
+          "mainLevel": 61,
+          "recordKey": "offline-contract:61",
+          "key": "[\"local-development-account\",\"main-61\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-62",
+          "mainLevel": 62,
+          "recordKey": "offline-contract:62",
+          "key": "[\"local-development-account\",\"main-62\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-63",
+          "mainLevel": 63,
+          "recordKey": "offline-contract:63",
+          "key": "[\"local-development-account\",\"main-63\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-64",
+          "mainLevel": 64,
+          "recordKey": "offline-contract:64",
+          "key": "[\"local-development-account\",\"main-64\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-65",
+          "mainLevel": 65,
+          "recordKey": "offline-contract:65",
+          "key": "[\"local-development-account\",\"main-65\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-66",
+          "mainLevel": 66,
+          "recordKey": "offline-contract:66",
+          "key": "[\"local-development-account\",\"main-66\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-67",
+          "mainLevel": 67,
+          "recordKey": "offline-contract:67",
+          "key": "[\"local-development-account\",\"main-67\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-68",
+          "mainLevel": 68,
+          "recordKey": "offline-contract:68",
+          "key": "[\"local-development-account\",\"main-68\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-69",
+          "mainLevel": 69,
+          "recordKey": "offline-contract:69",
+          "key": "[\"local-development-account\",\"main-69\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-70",
+          "mainLevel": 70,
+          "recordKey": "offline-contract:70",
+          "key": "[\"local-development-account\",\"main-70\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-71",
+          "mainLevel": 71,
+          "recordKey": "offline-contract:71",
+          "key": "[\"local-development-account\",\"main-71\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-72",
+          "mainLevel": 72,
+          "recordKey": "offline-contract:72",
+          "key": "[\"local-development-account\",\"main-72\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-73",
+          "mainLevel": 73,
+          "recordKey": "offline-contract:73",
+          "key": "[\"local-development-account\",\"main-73\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-74",
+          "mainLevel": 74,
+          "recordKey": "offline-contract:74",
+          "key": "[\"local-development-account\",\"main-74\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-75",
+          "mainLevel": 75,
+          "recordKey": "offline-contract:75",
+          "key": "[\"local-development-account\",\"main-75\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-76",
+          "mainLevel": 76,
+          "recordKey": "offline-contract:76",
+          "key": "[\"local-development-account\",\"main-76\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-77",
+          "mainLevel": 77,
+          "recordKey": "offline-contract:77",
+          "key": "[\"local-development-account\",\"main-77\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-78",
+          "mainLevel": 78,
+          "recordKey": "offline-contract:78",
+          "key": "[\"local-development-account\",\"main-78\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-79",
+          "mainLevel": 79,
+          "recordKey": "offline-contract:79",
+          "key": "[\"local-development-account\",\"main-79\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-80",
+          "mainLevel": 80,
+          "recordKey": "offline-contract:80",
+          "key": "[\"local-development-account\",\"main-80\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-81",
+          "mainLevel": 81,
+          "recordKey": "offline-contract:81",
+          "key": "[\"local-development-account\",\"main-81\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-82",
+          "mainLevel": 82,
+          "recordKey": "offline-contract:82",
+          "key": "[\"local-development-account\",\"main-82\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-83",
+          "mainLevel": 83,
+          "recordKey": "offline-contract:83",
+          "key": "[\"local-development-account\",\"main-83\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-84",
+          "mainLevel": 84,
+          "recordKey": "offline-contract:84",
+          "key": "[\"local-development-account\",\"main-84\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-85",
+          "mainLevel": 85,
+          "recordKey": "offline-contract:85",
+          "key": "[\"local-development-account\",\"main-85\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-86",
+          "mainLevel": 86,
+          "recordKey": "offline-contract:86",
+          "key": "[\"local-development-account\",\"main-86\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-87",
+          "mainLevel": 87,
+          "recordKey": "offline-contract:87",
+          "key": "[\"local-development-account\",\"main-87\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-88",
+          "mainLevel": 88,
+          "recordKey": "offline-contract:88",
+          "key": "[\"local-development-account\",\"main-88\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-89",
+          "mainLevel": 89,
+          "recordKey": "offline-contract:89",
+          "key": "[\"local-development-account\",\"main-89\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-90",
+          "mainLevel": 90,
+          "recordKey": "offline-contract:90",
+          "key": "[\"local-development-account\",\"main-90\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-91",
+          "mainLevel": 91,
+          "recordKey": "offline-contract:91",
+          "key": "[\"local-development-account\",\"main-91\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-92",
+          "mainLevel": 92,
+          "recordKey": "offline-contract:92",
+          "key": "[\"local-development-account\",\"main-92\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-93",
+          "mainLevel": 93,
+          "recordKey": "offline-contract:93",
+          "key": "[\"local-development-account\",\"main-93\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-94",
+          "mainLevel": 94,
+          "recordKey": "offline-contract:94",
+          "key": "[\"local-development-account\",\"main-94\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-95",
+          "mainLevel": 95,
+          "recordKey": "offline-contract:95",
+          "key": "[\"local-development-account\",\"main-95\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-96",
+          "mainLevel": 96,
+          "recordKey": "offline-contract:96",
+          "key": "[\"local-development-account\",\"main-96\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-97",
+          "mainLevel": 97,
+          "recordKey": "offline-contract:97",
+          "key": "[\"local-development-account\",\"main-97\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-98",
+          "mainLevel": 98,
+          "recordKey": "offline-contract:98",
+          "key": "[\"local-development-account\",\"main-98\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-99",
+          "mainLevel": 99,
+          "recordKey": "offline-contract:99",
+          "key": "[\"local-development-account\",\"main-99\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-100",
+          "mainLevel": 100,
+          "recordKey": "offline-contract:100",
+          "key": "[\"local-development-account\",\"main-100\"]",
+          "source": "whole-completion"
+        }
+      ],
+      "pendingClearKeys": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-15\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-25\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-30\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-35\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",2,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-45\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-50\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-55\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",3,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-65\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-70\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-75\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",4,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-85\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-90\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-95\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",5,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_4"
+        }
+      ],
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {},
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      }
+    },
+    "recruitment": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 100,
+        "ownedCats": [
+          "orange",
+          "calico"
+        ],
+        "freeTickets": 6,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {},
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": true,
+      "pendingMainLevels": []
+    },
+    "daily": {
+      "version": 1,
+      "accountId": "local-development-account",
+      "pending": [],
+      "accepted": [],
+      "ticketGrants": [],
+      "featuredRecords": {},
+      "active": null
+    }
+  },
+  "afterDaily": {
+    "permanent": {
+      "version": 1,
+      "rulesVersion": "permanent-rewards-v1.1",
+      "accountId": "local-development-account",
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "offline-contract:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-2",
+          "mainLevel": 2,
+          "recordKey": "offline-contract:2",
+          "key": "[\"local-development-account\",\"main-2\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "offline-contract:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-4",
+          "mainLevel": 4,
+          "recordKey": "offline-contract:4",
+          "key": "[\"local-development-account\",\"main-4\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "offline-contract:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-6",
+          "mainLevel": 6,
+          "recordKey": "offline-contract:6",
+          "key": "[\"local-development-account\",\"main-6\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-7",
+          "mainLevel": 7,
+          "recordKey": "offline-contract:7",
+          "key": "[\"local-development-account\",\"main-7\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-8",
+          "mainLevel": 8,
+          "recordKey": "offline-contract:8",
+          "key": "[\"local-development-account\",\"main-8\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-9",
+          "mainLevel": 9,
+          "recordKey": "offline-contract:9",
+          "key": "[\"local-development-account\",\"main-9\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "offline-contract:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-11",
+          "mainLevel": 11,
+          "recordKey": "offline-contract:11",
+          "key": "[\"local-development-account\",\"main-11\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-12",
+          "mainLevel": 12,
+          "recordKey": "offline-contract:12",
+          "key": "[\"local-development-account\",\"main-12\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-13",
+          "mainLevel": 13,
+          "recordKey": "offline-contract:13",
+          "key": "[\"local-development-account\",\"main-13\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-14",
+          "mainLevel": 14,
+          "recordKey": "offline-contract:14",
+          "key": "[\"local-development-account\",\"main-14\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-15",
+          "mainLevel": 15,
+          "recordKey": "offline-contract:15",
+          "key": "[\"local-development-account\",\"main-15\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-16",
+          "mainLevel": 16,
+          "recordKey": "offline-contract:16",
+          "key": "[\"local-development-account\",\"main-16\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-17",
+          "mainLevel": 17,
+          "recordKey": "offline-contract:17",
+          "key": "[\"local-development-account\",\"main-17\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-18",
+          "mainLevel": 18,
+          "recordKey": "offline-contract:18",
+          "key": "[\"local-development-account\",\"main-18\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-19",
+          "mainLevel": 19,
+          "recordKey": "offline-contract:19",
+          "key": "[\"local-development-account\",\"main-19\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-20",
+          "mainLevel": 20,
+          "recordKey": "offline-contract:20",
+          "key": "[\"local-development-account\",\"main-20\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-21",
+          "mainLevel": 21,
+          "recordKey": "offline-contract:21",
+          "key": "[\"local-development-account\",\"main-21\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-22",
+          "mainLevel": 22,
+          "recordKey": "offline-contract:22",
+          "key": "[\"local-development-account\",\"main-22\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-23",
+          "mainLevel": 23,
+          "recordKey": "offline-contract:23",
+          "key": "[\"local-development-account\",\"main-23\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-24",
+          "mainLevel": 24,
+          "recordKey": "offline-contract:24",
+          "key": "[\"local-development-account\",\"main-24\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-25",
+          "mainLevel": 25,
+          "recordKey": "offline-contract:25",
+          "key": "[\"local-development-account\",\"main-25\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-26",
+          "mainLevel": 26,
+          "recordKey": "offline-contract:26",
+          "key": "[\"local-development-account\",\"main-26\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-27",
+          "mainLevel": 27,
+          "recordKey": "offline-contract:27",
+          "key": "[\"local-development-account\",\"main-27\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-28",
+          "mainLevel": 28,
+          "recordKey": "offline-contract:28",
+          "key": "[\"local-development-account\",\"main-28\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-29",
+          "mainLevel": 29,
+          "recordKey": "offline-contract:29",
+          "key": "[\"local-development-account\",\"main-29\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-30",
+          "mainLevel": 30,
+          "recordKey": "offline-contract:30",
+          "key": "[\"local-development-account\",\"main-30\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-31",
+          "mainLevel": 31,
+          "recordKey": "offline-contract:31",
+          "key": "[\"local-development-account\",\"main-31\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-32",
+          "mainLevel": 32,
+          "recordKey": "offline-contract:32",
+          "key": "[\"local-development-account\",\"main-32\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-33",
+          "mainLevel": 33,
+          "recordKey": "offline-contract:33",
+          "key": "[\"local-development-account\",\"main-33\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-34",
+          "mainLevel": 34,
+          "recordKey": "offline-contract:34",
+          "key": "[\"local-development-account\",\"main-34\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-35",
+          "mainLevel": 35,
+          "recordKey": "offline-contract:35",
+          "key": "[\"local-development-account\",\"main-35\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-36",
+          "mainLevel": 36,
+          "recordKey": "offline-contract:36",
+          "key": "[\"local-development-account\",\"main-36\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-37",
+          "mainLevel": 37,
+          "recordKey": "offline-contract:37",
+          "key": "[\"local-development-account\",\"main-37\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-38",
+          "mainLevel": 38,
+          "recordKey": "offline-contract:38",
+          "key": "[\"local-development-account\",\"main-38\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-39",
+          "mainLevel": 39,
+          "recordKey": "offline-contract:39",
+          "key": "[\"local-development-account\",\"main-39\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-40",
+          "mainLevel": 40,
+          "recordKey": "offline-contract:40",
+          "key": "[\"local-development-account\",\"main-40\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-41",
+          "mainLevel": 41,
+          "recordKey": "offline-contract:41",
+          "key": "[\"local-development-account\",\"main-41\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-42",
+          "mainLevel": 42,
+          "recordKey": "offline-contract:42",
+          "key": "[\"local-development-account\",\"main-42\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-43",
+          "mainLevel": 43,
+          "recordKey": "offline-contract:43",
+          "key": "[\"local-development-account\",\"main-43\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-44",
+          "mainLevel": 44,
+          "recordKey": "offline-contract:44",
+          "key": "[\"local-development-account\",\"main-44\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-45",
+          "mainLevel": 45,
+          "recordKey": "offline-contract:45",
+          "key": "[\"local-development-account\",\"main-45\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-46",
+          "mainLevel": 46,
+          "recordKey": "offline-contract:46",
+          "key": "[\"local-development-account\",\"main-46\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-47",
+          "mainLevel": 47,
+          "recordKey": "offline-contract:47",
+          "key": "[\"local-development-account\",\"main-47\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-48",
+          "mainLevel": 48,
+          "recordKey": "offline-contract:48",
+          "key": "[\"local-development-account\",\"main-48\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-49",
+          "mainLevel": 49,
+          "recordKey": "offline-contract:49",
+          "key": "[\"local-development-account\",\"main-49\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-50",
+          "mainLevel": 50,
+          "recordKey": "offline-contract:50",
+          "key": "[\"local-development-account\",\"main-50\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-51",
+          "mainLevel": 51,
+          "recordKey": "offline-contract:51",
+          "key": "[\"local-development-account\",\"main-51\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-52",
+          "mainLevel": 52,
+          "recordKey": "offline-contract:52",
+          "key": "[\"local-development-account\",\"main-52\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-53",
+          "mainLevel": 53,
+          "recordKey": "offline-contract:53",
+          "key": "[\"local-development-account\",\"main-53\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-54",
+          "mainLevel": 54,
+          "recordKey": "offline-contract:54",
+          "key": "[\"local-development-account\",\"main-54\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-55",
+          "mainLevel": 55,
+          "recordKey": "offline-contract:55",
+          "key": "[\"local-development-account\",\"main-55\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-56",
+          "mainLevel": 56,
+          "recordKey": "offline-contract:56",
+          "key": "[\"local-development-account\",\"main-56\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-57",
+          "mainLevel": 57,
+          "recordKey": "offline-contract:57",
+          "key": "[\"local-development-account\",\"main-57\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-58",
+          "mainLevel": 58,
+          "recordKey": "offline-contract:58",
+          "key": "[\"local-development-account\",\"main-58\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-59",
+          "mainLevel": 59,
+          "recordKey": "offline-contract:59",
+          "key": "[\"local-development-account\",\"main-59\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-60",
+          "mainLevel": 60,
+          "recordKey": "offline-contract:60",
+          "key": "[\"local-development-account\",\"main-60\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-61",
+          "mainLevel": 61,
+          "recordKey": "offline-contract:61",
+          "key": "[\"local-development-account\",\"main-61\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-62",
+          "mainLevel": 62,
+          "recordKey": "offline-contract:62",
+          "key": "[\"local-development-account\",\"main-62\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-63",
+          "mainLevel": 63,
+          "recordKey": "offline-contract:63",
+          "key": "[\"local-development-account\",\"main-63\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-64",
+          "mainLevel": 64,
+          "recordKey": "offline-contract:64",
+          "key": "[\"local-development-account\",\"main-64\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-65",
+          "mainLevel": 65,
+          "recordKey": "offline-contract:65",
+          "key": "[\"local-development-account\",\"main-65\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-66",
+          "mainLevel": 66,
+          "recordKey": "offline-contract:66",
+          "key": "[\"local-development-account\",\"main-66\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-67",
+          "mainLevel": 67,
+          "recordKey": "offline-contract:67",
+          "key": "[\"local-development-account\",\"main-67\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-68",
+          "mainLevel": 68,
+          "recordKey": "offline-contract:68",
+          "key": "[\"local-development-account\",\"main-68\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-69",
+          "mainLevel": 69,
+          "recordKey": "offline-contract:69",
+          "key": "[\"local-development-account\",\"main-69\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-70",
+          "mainLevel": 70,
+          "recordKey": "offline-contract:70",
+          "key": "[\"local-development-account\",\"main-70\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-71",
+          "mainLevel": 71,
+          "recordKey": "offline-contract:71",
+          "key": "[\"local-development-account\",\"main-71\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-72",
+          "mainLevel": 72,
+          "recordKey": "offline-contract:72",
+          "key": "[\"local-development-account\",\"main-72\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-73",
+          "mainLevel": 73,
+          "recordKey": "offline-contract:73",
+          "key": "[\"local-development-account\",\"main-73\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-74",
+          "mainLevel": 74,
+          "recordKey": "offline-contract:74",
+          "key": "[\"local-development-account\",\"main-74\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-75",
+          "mainLevel": 75,
+          "recordKey": "offline-contract:75",
+          "key": "[\"local-development-account\",\"main-75\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-76",
+          "mainLevel": 76,
+          "recordKey": "offline-contract:76",
+          "key": "[\"local-development-account\",\"main-76\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-77",
+          "mainLevel": 77,
+          "recordKey": "offline-contract:77",
+          "key": "[\"local-development-account\",\"main-77\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-78",
+          "mainLevel": 78,
+          "recordKey": "offline-contract:78",
+          "key": "[\"local-development-account\",\"main-78\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-79",
+          "mainLevel": 79,
+          "recordKey": "offline-contract:79",
+          "key": "[\"local-development-account\",\"main-79\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-80",
+          "mainLevel": 80,
+          "recordKey": "offline-contract:80",
+          "key": "[\"local-development-account\",\"main-80\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-81",
+          "mainLevel": 81,
+          "recordKey": "offline-contract:81",
+          "key": "[\"local-development-account\",\"main-81\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-82",
+          "mainLevel": 82,
+          "recordKey": "offline-contract:82",
+          "key": "[\"local-development-account\",\"main-82\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-83",
+          "mainLevel": 83,
+          "recordKey": "offline-contract:83",
+          "key": "[\"local-development-account\",\"main-83\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-84",
+          "mainLevel": 84,
+          "recordKey": "offline-contract:84",
+          "key": "[\"local-development-account\",\"main-84\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-85",
+          "mainLevel": 85,
+          "recordKey": "offline-contract:85",
+          "key": "[\"local-development-account\",\"main-85\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-86",
+          "mainLevel": 86,
+          "recordKey": "offline-contract:86",
+          "key": "[\"local-development-account\",\"main-86\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-87",
+          "mainLevel": 87,
+          "recordKey": "offline-contract:87",
+          "key": "[\"local-development-account\",\"main-87\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-88",
+          "mainLevel": 88,
+          "recordKey": "offline-contract:88",
+          "key": "[\"local-development-account\",\"main-88\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-89",
+          "mainLevel": 89,
+          "recordKey": "offline-contract:89",
+          "key": "[\"local-development-account\",\"main-89\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-90",
+          "mainLevel": 90,
+          "recordKey": "offline-contract:90",
+          "key": "[\"local-development-account\",\"main-90\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-91",
+          "mainLevel": 91,
+          "recordKey": "offline-contract:91",
+          "key": "[\"local-development-account\",\"main-91\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-92",
+          "mainLevel": 92,
+          "recordKey": "offline-contract:92",
+          "key": "[\"local-development-account\",\"main-92\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-93",
+          "mainLevel": 93,
+          "recordKey": "offline-contract:93",
+          "key": "[\"local-development-account\",\"main-93\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-94",
+          "mainLevel": 94,
+          "recordKey": "offline-contract:94",
+          "key": "[\"local-development-account\",\"main-94\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-95",
+          "mainLevel": 95,
+          "recordKey": "offline-contract:95",
+          "key": "[\"local-development-account\",\"main-95\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-96",
+          "mainLevel": 96,
+          "recordKey": "offline-contract:96",
+          "key": "[\"local-development-account\",\"main-96\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-97",
+          "mainLevel": 97,
+          "recordKey": "offline-contract:97",
+          "key": "[\"local-development-account\",\"main-97\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-98",
+          "mainLevel": 98,
+          "recordKey": "offline-contract:98",
+          "key": "[\"local-development-account\",\"main-98\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-99",
+          "mainLevel": 99,
+          "recordKey": "offline-contract:99",
+          "key": "[\"local-development-account\",\"main-99\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-100",
+          "mainLevel": 100,
+          "recordKey": "offline-contract:100",
+          "key": "[\"local-development-account\",\"main-100\"]",
+          "source": "whole-completion"
+        }
+      ],
+      "pendingClearKeys": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-15\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-25\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-30\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-35\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",2,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-45\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-50\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-55\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",3,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-65\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-70\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-75\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",4,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-85\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-90\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-95\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",5,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_4"
+        }
+      ],
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {},
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      }
+    },
+    "recruitment": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 100,
+        "ownedCats": [
+          "orange",
+          "calico"
+        ],
+        "freeTickets": 10,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {},
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": true,
+      "pendingMainLevels": []
+    },
+    "daily": {
+      "version": 1,
+      "accountId": "local-development-account",
+      "pending": [],
+      "accepted": [
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-1:level_completed",
+            "challengeId": "challenge-1",
+            "canonicalIdentity": "[\"[\\\"[235,245,1.5707963267948966,110,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[50.4066084432861,444.0991124735463,-0.2617993877991494,105,30,\\\\\\\"end\\\\\\\",0]\\\",\\\"[55,285,0,230,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-06",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-2:level_completed",
+            "challengeId": "challenge-2",
+            "canonicalIdentity": "[\"[\\\"[161.86419206372474,332.5933562227963,-0.9599310885968813,125,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[272.84943250381934,415.23429836278433,1.2217304763960306,95,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[68.18633227604421,250.89816231790616,0.20943951023931953,235,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[94.52494119928774,402.00059677744326,-0.3141592653589793,170,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-06",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-3:level_completed",
+            "challengeId": "challenge-3",
+            "canonicalIdentity": "[\"[\\\"[235,245,1.5707963267948966,110,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[50.4066084432861,444.0991124735463,-0.2617993877991494,105,30,\\\\\\\"end\\\\\\\",0]\\\",\\\"[55,285,0,230,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-07",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-4:level_completed",
+            "challengeId": "challenge-4",
+            "canonicalIdentity": "[\"[\\\"[161.86419206372474,332.5933562227963,-0.9599310885968813,125,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[272.84943250381934,415.23429836278433,1.2217304763960306,95,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[68.18633227604421,250.89816231790616,0.20943951023931953,235,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[94.52494119928774,402.00059677744326,-0.3141592653589793,170,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-07",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-5:level_completed",
+            "challengeId": "challenge-5",
+            "canonicalIdentity": "[\"[\\\"[235,245,1.5707963267948966,110,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[50.4066084432861,444.0991124735463,-0.2617993877991494,105,30,\\\\\\\"end\\\\\\\",0]\\\",\\\"[55,285,0,230,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-08",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-6:level_completed",
+            "challengeId": "challenge-6",
+            "canonicalIdentity": "[\"[\\\"[161.86419206372474,332.5933562227963,-0.9599310885968813,125,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[272.84943250381934,415.23429836278433,1.2217304763960306,95,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[68.18633227604421,250.89816231790616,0.20943951023931953,235,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[94.52494119928774,402.00059677744326,-0.3141592653589793,170,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-08",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-7:level_completed",
+            "challengeId": "challenge-7",
+            "canonicalIdentity": "[\"[\\\"[235,245,1.5707963267948966,110,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[50.4066084432861,444.0991124735463,-0.2617993877991494,105,30,\\\\\\\"end\\\\\\\",0]\\\",\\\"[55,285,0,230,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-09",
+          "taskUnlocked": true
+        },
+        {
+          "event": {
+            "type": "level_completed",
+            "eventId": "challenge-8:level_completed",
+            "challengeId": "challenge-8",
+            "canonicalIdentity": "[\"[\\\"[161.86419206372474,332.5933562227963,-0.9599310885968813,125,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[272.84943250381934,415.23429836278433,1.2217304763960306,95,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[68.18633227604421,250.89816231790616,0.20943951023931953,235,30,\\\\\\\"start\\\\\\\",0]\\\",\\\"[94.52494119928774,402.00059677744326,-0.3141592653589793,170,30,\\\\\\\"start\\\\\\\",0]\\\"]\"]",
+            "entryMode": "replay",
+            "questionDate": null
+          },
+          "completionDay": "2026-11-09",
+          "taskUnlocked": true
+        }
+      ],
+      "ticketGrants": [
+        "[\"local-development-account\",\"2026-11-06\",\"daily_two_distinct_ticket\"]",
+        "[\"local-development-account\",\"2026-11-07\",\"daily_two_distinct_ticket\"]",
+        "[\"local-development-account\",\"2026-11-08\",\"daily_two_distinct_ticket\"]",
+        "[\"local-development-account\",\"2026-11-09\",\"daily_two_distinct_ticket\"]"
+      ],
+      "featuredRecords": {},
+      "active": null
+    }
+  },
+  "after100Replays": {
+    "highestMainLevelCleared": 100,
+    "ownedCats": [
+      "orange",
+      "calico"
+    ],
+    "freeTickets": 10,
+    "duplicateMarks": 0,
+    "consecutiveDuplicates": 0
+  },
+  "replayCount": 100,
+  "sourceRows": [
+    {
+      "resource": "券",
+      "source": "关3永久首通",
+      "amount": 1,
+      "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+      "status": "本地合同已接"
+    },
+    {
+      "resource": "券",
+      "source": "关20章完首通",
+      "amount": 1,
+      "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+      "status": "当前正式内容可达"
+    },
+    {
+      "resource": "券",
+      "source": "关40章完首通",
+      "amount": 1,
+      "key": "[\"local-development-account\",2,\"chapter_first_clear_ticket\"]",
+      "status": "离线合同；正式内容未扩量"
+    },
+    {
+      "resource": "券",
+      "source": "关60章完首通",
+      "amount": 1,
+      "key": "[\"local-development-account\",3,\"chapter_first_clear_ticket\"]",
+      "status": "离线合同；正式内容未扩量"
+    },
+    {
+      "resource": "券",
+      "source": "关80章完首通",
+      "amount": 1,
+      "key": "[\"local-development-account\",4,\"chapter_first_clear_ticket\"]",
+      "status": "离线合同；正式内容未扩量"
+    },
+    {
+      "resource": "券",
+      "source": "关100章完首通",
+      "amount": 1,
+      "key": "[\"local-development-account\",5,\"chapter_first_clear_ticket\"]",
+      "status": "离线合同；正式内容未扩量"
+    },
+    {
+      "resource": "券",
+      "source": "2026-11-06 两不同集合达标样测",
+      "amount": 1,
+      "key": "[\"local-development-account\",\"2026-11-06\",\"daily_two_distinct_ticket\"]",
+      "status": "接纳日注入；不是真实服务器"
+    },
+    {
+      "resource": "券",
+      "source": "2026-11-07 两不同集合达标样测",
+      "amount": 1,
+      "key": "[\"local-development-account\",\"2026-11-07\",\"daily_two_distinct_ticket\"]",
+      "status": "接纳日注入；不是真实服务器"
+    },
+    {
+      "resource": "券",
+      "source": "2026-11-08 两不同集合达标样测",
+      "amount": 1,
+      "key": "[\"local-development-account\",\"2026-11-08\",\"daily_two_distinct_ticket\"]",
+      "status": "接纳日注入；不是真实服务器"
+    },
+    {
+      "resource": "券",
+      "source": "2026-11-09 两不同集合达标样测",
+      "amount": 1,
+      "key": "[\"local-development-account\",\"2026-11-09\",\"daily_two_distinct_ticket\"]",
+      "status": "接纳日注入；不是真实服务器"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "repeatCount": 100,
+  "afterOneDuplicate": {
+    "version": 2,
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "collection": {
+      "highestMainLevelCleared": 100,
+      "ownedCats": [
+        "orange",
+        "black"
+      ],
+      "freeTickets": 9,
+      "duplicateMarks": 1,
+      "consecutiveDuplicates": 2
+    },
+    "draws": {
+      "duplicate-1": {
+        "draw_request_id": "duplicate-1",
+        "source": "ticket",
+        "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+        "mainLevelAtRequest": 100,
+        "catId": "black",
+        "reward": "duplicate-mark",
+        "pity": false,
+        "phase": "granted"
+      }
+    },
+    "exchanges": {},
+    "firstRecruitmentTicketGranted": false,
+    "pendingMainLevels": []
+  },
+  "insufficient": "insufficient-marks",
+  "beforeExchange": {
+    "version": 2,
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "collection": {
+      "highestMainLevelCleared": 100,
+      "ownedCats": [
+        "orange",
+        "black"
+      ],
+      "freeTickets": 9,
+      "duplicateMarks": 3,
+      "consecutiveDuplicates": 2
+    },
+    "draws": {
+      "duplicate-1": {
+        "draw_request_id": "duplicate-1",
+        "source": "ticket",
+        "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+        "mainLevelAtRequest": 100,
+        "catId": "black",
+        "reward": "duplicate-mark",
+        "pity": false,
+        "phase": "granted"
+      }
+    },
+    "exchanges": {},
+    "firstRecruitmentTicketGranted": false,
+    "pendingMainLevels": []
+  },
+  "afterExchange": {
+    "version": 2,
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "collection": {
+      "highestMainLevelCleared": 100,
+      "ownedCats": [
+        "orange",
+        "black",
+        "ragdoll"
+      ],
+      "freeTickets": 9,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 2
+    },
+    "draws": {
+      "duplicate-1": {
+        "draw_request_id": "duplicate-1",
+        "source": "ticket",
+        "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+        "mainLevelAtRequest": 100,
+        "catId": "black",
+        "reward": "duplicate-mark",
+        "pity": false,
+        "phase": "granted"
+      }
+    },
+    "exchanges": {
+      "choose-last-cat": {
+        "exchange_request_id": "choose-last-cat",
+        "catId": "ragdoll",
+        "marksSpent": 3
+      }
+    },
+    "firstRecruitmentTicketGranted": false,
+    "pendingMainLevels": []
+  },
+  "calls": {
+    "writes": 1,
+    "randomCalls": 0
+  },
+  "boundary": "兑换边界单独构造3印前置状态；这3印不是免费来源。实际重复样测只产生1印。"
+}

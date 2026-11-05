@@ -1,0 +1,99 @@
+{
+  "review": "逐处必要性自审；未修改src、关卡、既有历史文档、依赖、素材或旧业务断言。",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "reason": "新增P2-F当前节，P2-E标历史；记录默认参数、口径、未验证事项及850ms扫描误报坑。"
+    },
+    {
+      "path": "tests/p2-a2-scope.test.mjs",
+      "reason": "原中文路径/大图保护只转当前授权范围，断言保留。"
+    },
+    {
+      "path": "tests/p2-b-scope.test.mjs",
+      "reason": "原12样板/依赖/平台/奖励保护只转当前范围，断言保留。"
+    },
+    {
+      "path": "tests/p2-f.test.mjs",
+      "reason": "34项来源/门禁/停抽/兑换/视频/迁移/扫描/上界与复现回归。"
+    },
+    {
+      "path": "scripts/p2-f-contract.mjs",
+      "reason": "只在离线工具中用真实规则/账本构造可复现来源、状态与流程。"
+    },
+    {
+      "path": "scripts/p2-f-source-audit.mjs",
+      "reason": "AST资源写入与旧经济文本/DOCX只读扫描，保留未清理清单。"
+    },
+    {
+      "path": "scripts/p2-f-scope.mjs",
+      "reason": "基于2498556保护全部现有运行代码、素材和12样板。"
+    },
+    {
+      "path": "scripts/verify-p2-f-contract.mjs",
+      "reason": "生成可重放合同证据与概率CSV，不写运行包。"
+    },
+    {
+      "path": "scripts/validate-p2-f.mjs",
+      "reason": "沿用保护器的固定23步、完整日志、临时旧回归、finally字节恢复。"
+    },
+    {
+      "path": "scripts/report-p2-f.mjs",
+      "reason": "中文HTML/JSON、条件与缺口、构建字节/sha、逐条自验与diff必要性。"
+    },
+    {
+      "path": "scripts/verify-p2-f.mjs",
+      "reason": "Chrome四页三宽度、数字/状态/断链/离线/溢出和截图复核。"
+    }
+  ],
+  "unverified": [
+    {
+      "item": "真实广告与频控",
+      "status": "未通过",
+      "reason": "招募视频默认not-integrated；这里只测试rewarded/dismissed/unavailable合同，不代表有广告可供给、真实完播或频控。",
+      "next": "P3真实账号/广告接入及真机录像"
+    },
+    {
+      "item": "服务端日券与归日",
+      "status": "未通过",
+      "reason": "createLocalServerAccept使用设备日期模拟首次接纳；四个日标签为注入数据，没有服务端时间凭证。D02建议默认不变。",
+      "next": "P3-E权威首次接纳日、跨午夜/离线/双设备事务"
+    },
+    {
+      "item": "权威抽取与平台适用要求",
+      "status": "未通过",
+      "reason": "样测用LCG32注入随机，运行平台仍为本地Math.random接线；不是正式平台抽取或合规验收。",
+      "next": "D06核实随机奖励/概率公示适用要求；P3-D权威事务"
+    },
+    {
+      "item": "100/120关实际内容",
+      "status": "未通过",
+      "reason": "正式入口仍20关，12样板未改。100关门禁、后章券和赠品只做离线合同；120章券明确不计本片6+4来源。",
+      "next": "P4独立内容生产与逐关求解/视觉验收"
+    },
+    {
+      "item": "供应方差与真实玩家天数",
+      "status": "未通过",
+      "reason": "四个种子、12条条件流程用于复现与对照，不是随机总体样本；未测玩家达标频率、留存、重试耗时或供应分布。",
+      "next": "正式内容、服务端和玩家样本就绪后另测；不得换算保证历时或保证抽数"
+    },
+    {
+      "item": "跨进程/跨设备经济事务",
+      "status": "未通过",
+      "reason": "D07仍为单实例本地整档替换；拒写且杀进程只保证最近成功档，不代表P3事务完成。",
+      "next": "P3账户与服务器幂等/并发/拒写恢复"
+    },
+    {
+      "item": "微信真机、低端性能与Cocos",
+      "status": "待真机",
+      "reason": "Chrome与微信API桩已跑，微信真机、低端P95/帧率/内存及Cocos编辑器未运行。审计工具不进运行包，game.js增量0。",
+      "next": "对应设备和编辑器验收"
+    },
+    {
+      "item": "样测参数与D01/D02最终政策",
+      "status": "未通过",
+      "reason": "Mika建议默认，待钟麟确认；本片按已授权样测继续，不更改既有兼容与首次接纳日政策。",
+      "next": "钟麟后续调整参数时重跑本门；以revision为准并记录差异"
+    }
+  ]
+}

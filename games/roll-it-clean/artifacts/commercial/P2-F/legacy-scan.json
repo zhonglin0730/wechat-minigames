@@ -1,0 +1,1552 @@
+{
+  "policy": "只读扫描src与docs的全部TS/JSON/Markdown/TXT/HTML及DOCX正文；DOCX行号为提取段落号。原始历史与旧证据不清改。",
+  "scanned": [
+    {
+      "path": "src/analysis/calm-samples.ts",
+      "sha256": "b266b8f167045a181a883137574736b50e754edd3c88e59b5fdc2f626f687ddc",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/analysis/challenge-samples.ts",
+      "sha256": "89c57e540ff0266cebf8454e04585ff621c27bd497580f0e9f66116240a30e5f",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/analysis/midgame-samples.ts",
+      "sha256": "718731233f42f31ab44679b75bd934d19ea8bef1701be63c34b7e7e9be7383bf",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/analysis/prototype-metrics.ts",
+      "sha256": "4f6b5a88e3c1d612ff4596341b067e65883ce5604d3c0082a776b1bcb1fac12e",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/analysis/prototype-records.ts",
+      "sha256": "6d39b59f10262faf142eed3131c85d7ba2838e8d425bbdf4caf0dd8cb92f8123",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/analysis/recruitment-proof.ts",
+      "sha256": "6a053e836e8ede886234be4c86aec5204a68951f91b4867f0b170646e9873809",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/analysis/regular-samples.ts",
+      "sha256": "6c5336deacd91f9540343a13d45acfa3920366b1b2bbe34685274050762fe6ce",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/content/calm-samples.ts",
+      "sha256": "69c278a9a323d805743d7e3872f11e66878e4f37b208e3d51c277930efdd2fcf",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/content/challenge-samples.ts",
+      "sha256": "d3ab5cb12dbd43a205e55da011454a4ba602a672a3b3849b199676fc2c95ae58",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/content/midgame-samples.ts",
+      "sha256": "f367f8e92edde8a8292d1429081dc756582249b99e310d0d7e40263c9bb8a5d4",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/content/playable-samples.ts",
+      "sha256": "a7625b194b57eb5c6a68604c7a47b989cbee8af04e05019490b0e30fdde12629",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/content/regular-samples.ts",
+      "sha256": "de2a946c7bffc51c03b64b160bad7608326eb868783bf0c089e4303538a2565e",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/content/tutorial-samples.ts",
+      "sha256": "1dc3ac6d887e17e172cec35b1c33eb93bdf742d685b9b46d333475e982ddada8",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/copy.ts",
+      "sha256": "d316e6f6e1949b9fcdfd96557e37f44cc0fde92381004bedaccfb283c1e70a85",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/baseline-levels.ts",
+      "sha256": "2e503712e646fd8a6de1a6ccb95ab6bb89e36be42895d20f24cbbcfc16cd4e31",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/cat-collection.ts",
+      "sha256": "4ad4209bbb59452272cd26c135c17dc908166a7d5cb9a5115a1a72213f06d504",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/content-catalog.ts",
+      "sha256": "5d0a5e8bd485b7fb0d18d6a0e619370c112c7fabfe869b1ec3625b4d5b37b421",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/content.ts",
+      "sha256": "e23ec74a0729d366756e0a09653294423652bda54de7f7ad0e18955925c55ac1",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/continue-ledger.ts",
+      "sha256": "b86c1acea0b2739d02413a8a1b579bf874f0afd56fdd63f84840803d82494d29",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/continue.ts",
+      "sha256": "e3ec5d394f86cfb73c493cc4078d3d018354705cec02619f16c269574298a382",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/daily.ts",
+      "sha256": "442a3a084c29222ea12d0e0c9d7a0a3632d0d60a46c1b7c4606147fe62fc2d91",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/difficulty-levels.ts",
+      "sha256": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/difficulty.ts",
+      "sha256": "a76c0eddf933f9b298f379d42e2a4229f84e974f04739af32d48fcbcd630d963",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/game.ts",
+      "sha256": "4671d3f25f56ed0dfbed5d0335bc6054f49c91e1e1d39901ac7f16d147cc6545",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/geometry.ts",
+      "sha256": "cc00ea51fecb266d62634061ecf30efaf5d521e39cbcfe582cec9aa6c431e475",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/gestures.ts",
+      "sha256": "12a09fd686755e69d4cc01c0cd88db039f8be8a6fd69a8b35f6ce1afe17e46a3",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/levels.ts",
+      "sha256": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/metrics.ts",
+      "sha256": "584690d641016d9784f70d923869426d1851cf04194e8080ade06b8d643c4e58",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/mistakes.ts",
+      "sha256": "ebd863e117aaa4fbc090740039a05a009cee161ef274bdf6d420e88854b812d2",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/permanent-rewards.ts",
+      "sha256": "756d9a8f64630300029ae30623657c4a0b1e20680135f600cdc45bb1f548b1e3",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/progress.ts",
+      "sha256": "3498fa7b2498df55ee7f2644e689027501476150ed5c90f4fc0b3684bde0562d",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/records.ts",
+      "sha256": "6a79ec918e2dbfd483678a436a56a8d4359f5f7628faa2a9ed835bb35dc417aa",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/recruitment-video.ts",
+      "sha256": "e7c2ba78959769ffaa9d843f011f2657d667cdf62b646c8cc0d6e519382774dc",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/recruitment.ts",
+      "sha256": "3fea3cb9acbd12be9c1744c56c0dd6394e7513a46fa7bb7183a450c0504f2519",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/scene-display.ts",
+      "sha256": "a2504d4150590851614f39c75fd47670d519de934f29abf2e4759d54f8667df2",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/score.ts",
+      "sha256": "55691f1c5502353f2a5ec7ab4479104a931839974e22e1cceebd2fb4ed63682d",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/snapshot.ts",
+      "sha256": "eae21a71573bf906e8c40fa30df5036f6b7c6b60c619ed90b9aeed665ed588f2",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/core/whole-run.ts",
+      "sha256": "ac9123de4bb25ee77682235a9ca7c17372923f6ae45e2dd0fbc83511648676eb",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/diagnostics/hit-fixtures.ts",
+      "sha256": "11746980c5d6813e5df7c747627dbb46a276b9f9b416b0a1ad48de519fb55499",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/diagnostics/whole-fixtures.ts",
+      "sha256": "33d9b1e12e2baf67a6a40c7eb928f82f1a331e8abda06c5c7200465d48fe15da",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "739727d0658181a05a2708d1d1f801dfadd775b55a625c9df7fca676be9a0199",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/ads.ts",
+      "sha256": "4052666bea06cff7132ec6b54bef1d5cd84937b34922c01118cda900b1f93dc4",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/clay.ts",
+      "sha256": "28bc554145a0b07917736f75929ae6ab55d32aa5c528da77a4e9e986811b4991",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/day.ts",
+      "sha256": "f0bebdcb3b3b58a2c66be277a0c995de64c26c78ea925e54ed800fde4a7383c2",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/progress.ts",
+      "sha256": "64969d567e65b06e6a6c1013d3a211cec4ba901a068b4804dd9cf258729c6ae5",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/records.ts",
+      "sha256": "ce148322935f675523036822a262bec5458fe9d7dfbe3eeccb8453b7aa479008",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/web/ads.ts",
+      "sha256": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/web/art.ts",
+      "sha256": "db90f9ed4ec8cd0eeb4b9c48de8c1e6cd52a14cf4fd68705ae1373aa1a360044",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/web/audio.ts",
+      "sha256": "84f4d46003d895bea6fe0034275df939d8f06630949d764a135f66b74a6cd278",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/web/index.ts",
+      "sha256": "0a93124f9cba846d6bd75d148f6ff68f9e70bbe227aa61b067e49e7fd2a7df59",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/web/records.ts",
+      "sha256": "4b634be037b6ddd74f95c723a31fcf50f2e81ba404d5e52432eea202810f1fdb",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/wechat/ads.ts",
+      "sha256": "e223eca7564d0a966d57497a9885bd285ddc8b3cfe7e7f5e9c9dd8b745f64986",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/wechat/art.ts",
+      "sha256": "a17f35bb64dbf31326285db55859cbad1520723b21c2a1bc87fde754bdeab972",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/wechat/audio.ts",
+      "sha256": "4097f2bc4c6b6135d7f1e03adccafde13a0f3935a77623a56aee305ba6940bcd",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/wechat/index.ts",
+      "sha256": "68234dffa12c0c5ea5942fc5b4013916d3d257a9687b5c8557b89413256c0bce",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/platform/wechat/records.ts",
+      "sha256": "0d34fb897614a78c7dc556543715c107634e5d99dd956f9bc80a0d0de0560a67",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/art.ts",
+      "sha256": "bc5ea896584f0780fd75934050a30492c13fc26c64189874ad37d91bedfabd9c",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/clay.ts",
+      "sha256": "b3c89e473f6fac117922ad8a314a636cfda54e2b6fc9c2b4a5c6188f6d24b2ef",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/effects.ts",
+      "sha256": "e3fee00c9517410ef71fc9bb5284091f77e719d5dbb492ea63f757c247503608",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/game.ts",
+      "sha256": "2d22e6eb60d290958a840db9bc5483da3e57b3090189ab5ad8f5b91f5f8b49ef",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/hit.ts",
+      "sha256": "8988473bd05a954e3aa956c419969f73feaf40472a1e94d790cf0efc76fd5404",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/layout.ts",
+      "sha256": "de8504082d0668d7f15b71180273667582a4c7dcfece54d5525745a6a6f11599",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/motion.ts",
+      "sha256": "9623f32200ece727a5f276d2b5916ec5bb38bf6a993b62a725e81afd4aab4886",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/product.ts",
+      "sha256": "d861093ef9ee7fe5a11a9a9c79d7ef174eaa60f095be11ebc7dff05a15b71202",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "src/render/types.ts",
+      "sha256": "61b4a8fe04426b5291811b2ac52d0bd86c45d932680e2674ea924eff4b0a502d",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/cat-collection-plan.md",
+      "sha256": "dbc2e9f7d51c5728a7e107db40a79df2258f7d4182af9c9b242eef7d0509644d",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "sha256": "63727d7337c14faab2f58c46d3a1be25da3f2c39b14ec402910d6275efe2b29c",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/calm-samples.md",
+      "sha256": "5d9a65e2fa525d6ac7a05f8f950f3fa1a487364fac7ded8c4022ac8db49fa813",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/challenge-samples.md",
+      "sha256": "db13951dc4451c51c7dffb720811e0bcc0e9f0345b4756603bbeabc72137c6eb",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/content-schema.md",
+      "sha256": "72b47be8d3bf8fde116d8aef9aca956ce6f5e4b9ec76fd3bf5090146b6bd4cb0",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/cross-stage-save.md",
+      "sha256": "0842b7878e76e899997d4fcf366ef13b945df754f8a74b9395c014bf582d1af3",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/decisions-v1.1.md",
+      "sha256": "9b3da717509666970c4f16cacbd2051ba19b60a62985d4c89611249bf32b7b85",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/design-principles.md",
+      "sha256": "5f4eac127888f8e2a75cca8c19070d78d1ffda55faa7eaa2fe5b90edd317fada",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/end-hit-fairness.md",
+      "sha256": "e61f3d451d4f41ca5560a731d8390f47eb60c8f9436ea45d38193ac2a6b513e7",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis-v1.1.md",
+      "sha256": "b9f99b3eedb1ce335da17b5e96e736c1e1aac3db39e982cdccedae38a09b6103",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "sha256": "a30dc75d14d2a503751c2b3d420e2abaf20a6b8de85538075b88928a46e1f9b3",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/midgame-samples.md",
+      "sha256": "596076ce8eb28fb7e255ce69a9c8719d01aae59d44ee296f0968691fd5cdf58a",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/prototype-report.md",
+      "sha256": "db358862a83ad964873503a2957b2719cb1283f2a95d17af2ca1e66954bac248",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/regular-samples.md",
+      "sha256": "4b375d67b5e237199676ac6eeb221d7d803ae55f6977a77796a961bb3f3b89b6",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/revision-v1.1.docx",
+      "sha256": "b5f6e18e2bf595359fb5948ff21c447de925a844759451e30fe015d873feacfe",
+      "textCoordinates": "提取的段落号"
+    },
+    {
+      "path": "docs/commercial-v1/revision.json",
+      "sha256": "f798dcd9edcc17a0105ff31c763e882929f16ee9b6a165f47a03ef6e5397d168",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/revision.txt",
+      "sha256": "f11434bf3d3d0493b5613951e7a3e381a5f1ced5d1c8a72171f1c6bfbebf2040",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/rolling-feedback.md",
+      "sha256": "1b1552d8ca59a0338920a9b2e4244ee0ad815a91cd421de04bcb179477e84d51",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/samples-v1.json",
+      "sha256": "72f4e14a37dcb4cae180f574118104410c6672752bde7e169a017a84ba67194d",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/samples-v1.md",
+      "sha256": "49be003bc4c4a9e8e3ac6536e7fc85aa638efaad79c71e1668538aa46c58ff95",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/schemas/content.schema.json",
+      "sha256": "82aec87dd2764ffabbaa479a8ce4688ab1fc90b80ec83860d43c95ae609e126e",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "sha256": "3be924bfffa7fb902f73c957cbce5902b5166bfb23b7bd86863caf2344400908",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "sha256": "ca296e0062b85d910ffc6a3f70aff29fbb31643a64879b89d32ba534b5384281",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/stage-runtime.md",
+      "sha256": "74c829b730becb8ecaf30dcabf43f5c5dbd4f9268ee589ae6bb598a19d25be48",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/tutorial-samples.md",
+      "sha256": "b2b79f00c2837a371cf7dd4c3364ec172a3f7f6c904684b9e562a06407ce9831",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "sha256": "bbe8faad8a5ffaf3fb723ba12ce58b1b8b348c7d114b1588206ed41c913e3684",
+      "textCoordinates": "提取的段落号"
+    },
+    {
+      "path": "docs/level-metrics.md",
+      "sha256": "aa1f525f079fbb3e121da4e90c3699b514aebc3b8a75d4e0450444ed5c8eb573",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/platform-audit.md",
+      "sha256": "e336216eec9fdcb00b406ec9c9a81f92042fa7a34bc3badd760e4f2058ba7a64",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/quality-report.html",
+      "sha256": "15274ec050a80d7e8280f895887849e0db5051e159b96d74d6d4628f4c2a990f",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/rewarded-ads-plan.md",
+      "sha256": "aab70573946d475c9ce6a06c4b4b1471844e104cfad221df1f2a66901fb8ce32",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/step-1-report.html",
+      "sha256": "64ba214901ef1ad750e1403e1eb907ad7b7247423269665b6ba41dc1262494c6",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/step-1.1-report.html",
+      "sha256": "423dcc39318f1f48771fa241f53c30f4d2d0585ded71f64edd5a1c52987fcbac",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/step-2-report.html",
+      "sha256": "fde7a0ea6754d4c6d18c4ff78c3865af2ac2033c94c8d5b86e644a721e404bd6",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/step-3-report.html",
+      "sha256": "bab3cdb5fbd0cb69b7dc5535a1780d1eeb90a74a285f264c594e9230a361197f",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/step-4-report.html",
+      "sha256": "5816e1b5bca9a89e65f8a93bc24a334f6fbc4ef4ae395d16f939aae76762a085",
+      "textCoordinates": "行号"
+    },
+    {
+      "path": "docs/step-5-report.html",
+      "sha256": "54b01a8514090f023fc6a7f5e94f6b4877527ff1f3bfba45f925884cd7b9faf7",
+      "textCoordinates": "行号"
+    }
+  ],
+  "matches": [
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "line": 180,
+      "rule": "旧固定购猫",
+      "excerpt": "| P2-B 招募图鉴与陪伴 | 资格/资源/概率页、三抽保底状态、券招募/后续视频入口合同、重复兑换与已有猫选择；不复用固定购猫商店 | C-WEB/C-DATA；截图未开放、普通/保底概率、重复印兑换、全当前池拥有；全拥有关闭招募广告，券/印/保底保留；未拥有不得上场，关内一只、结算只显示已拥有；无内购/属性/券商城。正式随机奖励平台要求由D06核实，不把测试RNG当正式抽取 | P2-A，P1-09，D06/D07 | 2–3人日 |"
+    },
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "line": 184,
+      "rule": "旧通关与日收入",
+      "excerpt": "| P2-F 免费路径与新经济审查 | 验证券/重复印两种资源、奖池开放节奏、全拥有停抽、迁移并存；废除v1.0购猫/通关币/旧收益表 | C-CORE/C-DATA及一份免费流程报告；第100关前不能抽最后猫；永久到100关共6券，加4个达标日共10券是来源计算，不是十券保证历时；不沿用850/1680/2530或16/14/13天预测。输出概率公示/资源来源表与未验证问题 | P2-A至E，Mika确认经济样测参数而非默认供应数据 | 1–2人日 |"
+    },
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "line": 184,
+      "rule": "旧天数模型",
+      "excerpt": "| P2-F 免费路径与新经济审查 | 验证券/重复印两种资源、奖池开放节奏、全拥有停抽、迁移并存；废除v1.0购猫/通关币/旧收益表 | C-CORE/C-DATA及一份免费流程报告；第100关前不能抽最后猫；永久到100关共6券，加4个达标日共10券是来源计算，不是十券保证历时；不沿用850/1680/2530或16/14/13天预测。输出概率公示/资源来源表与未验证问题 | P2-A至E，Mika确认经济样测参数而非默认供应数据 | 1–2人日 |"
+    },
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "line": 216,
+      "rule": "旧天数模型",
+      "excerpt": "| P5-C 内容产能、净LTV与后续选择 | 实际成功用时/含重试用时、内容消耗、单位盘面制作/验收成本、净广告LTV/CAC/服务账单，决定扩内容/自然运营/有限扩量 | 不把重试耗时当新增内容；不复用旧0.9曝光/eCPM/16天收藏表；平台收入与费用同口径，保守净LTV覆盖获客/服务后才讨论扩量。若主要只是更久找目标，停止批产，另立单一规则研究样板给Mika批准并重验规则/提示/续玩 | P5-A/B、成熟收入与实际费用；经营动作/支出另明确授权 | 每次复盘0.5–"
+    },
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "line": 225,
+      "rule": "旧通关与日收入",
+      "excerpt": "| 爪印固定购猫/装饰、通关币、结算/提示广告 | 被修订覆盖：券招募/重复猫爪印、装饰赠品、失败续玩主位/招募次位，提示每挑战免费1次 |"
+    },
+    {
+      "path": "docs/commercial-v1/backlog.md",
+      "line": 225,
+      "rule": "旧固定购猫",
+      "excerpt": "| 爪印固定购猫/装饰、通关币、结算/提示广告 | 被修订覆盖：券招募/重复猫爪印、装饰赠品、失败续玩主位/招募次位，提示每挑战免费1次 |"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis-v1.1.md",
+      "line": 33,
+      "rule": "旧收藏总价",
+      "excerpt": "| 猫咪 | TXT04；JSON cat_collection | 成就入池，免费券/视频同池同保底；三抽新猫保底；重复爪印3换1 | 固定购猫/850成本/直接视频指定领猫被覆盖；旧抽猫文档也不能不核差异原样恢复 |"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis-v1.1.md",
+      "line": 33,
+      "rule": "旧固定购猫",
+      "excerpt": "| 猫咪 | TXT04；JSON cat_collection | 成就入池，免费券/视频同池同保底；三抽新猫保底；重复爪印3换1 | 固定购猫/850成本/直接视频指定领猫被覆盖；旧抽猫文档也不能不核差异原样恢复 |"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "line": 3,
+      "rule": "旧规格依赖文字",
+      "excerpt": "核对日期：2026-11-04。依据为本目录 `spec.txt`、`spec.json`，重点覆盖第1、3、5、9、12、13、16章及附录A/B；其余章节用于核对收藏、经济、资产和经营依赖。本轮只分析并新增两份计划文档，未实施商业功能、未执行 prompt17、未修改游戏代码。"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "line": 11,
+      "rule": "旧规格依赖文字",
+      "excerpt": "`spec.txt:11`的“10关”已经过时：当前默认20关，另外保留10关基线。`spec.json`根字段 `state=design_targets_not_implemented`；`main_content.levels`有120条、`daily_content.briefs`有42条，均是生产简报，不包含运行时 `ribbons`。JSON完整数量不代表已有162关。"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "line": 128,
+      "rule": "旧固定购猫",
+      "excerpt": "| G15 | 8猫成就开放后确定爪印兑换（6.1） | 没有 | 四张独立猫图和合影素材不是所有权；无解锁/钱包/兑换。旧猫方案抽卡与旧广告方案直接赠猫/视频提前领均被新规格替代 | P2-A/B；P3-B |"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "line": 131,
+      "rule": "旧通关与日收入",
+      "excerpt": "| G18 | 爪印与分数分离、首通/章/日奖（7） | 没有 | `core/records.ts`只做分数合并；无余额、收入、花费或业务去重键 | P1-11试验；P2-A；P3-B |"
+    },
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "line": 132,
+      "rule": "旧通关与日收入",
+      "excerpt": "| G19 | 结算视频+20爪印、额外提示（9.1） | 没有 | 两平台ads恒unavailable；续命挂点不能作为经济发奖控制器 | P3-D |"
+    },
+    {
+      "path": "docs/commercial-v1/revision-v1.1.docx",
+      "line": 3,
+      "rule": "旧固定购猫",
+      "excerpt": "本修订供项目负责人和 Codex 调整后续任务使用。根据用户最新意见，游戏必须具有失败机制和足够难度；上一版无失败、短关和固定购猫的组合需要调整。建议采用误卷软失败、正式关2至4分钟、成就招募与三抽保底，并以失败续玩作为主要广告位置。"
+    },
+    {
+      "path": "docs/commercial-v1/revision-v1.1.docx",
+      "line": 243,
+      "rule": "旧收藏总价",
+      "excerpt": "立即废止旧数字：猫价80／100／120／150／180／220，总价850；装饰总价1680；总消耗2530；通关10币、章奖40币、日常70币；结算视频20币；无广告16天、每日一广告14天、每日两广告13天的收藏推算。旧每人0.9次曝光等情景参数也不能自动沿用。"
+    },
+    {
+      "path": "docs/commercial-v1/revision-v1.1.docx",
+      "line": 243,
+      "rule": "旧天数模型",
+      "excerpt": "立即废止旧数字：猫价80／100／120／150／180／220，总价850；装饰总价1680；总消耗2530；通关10币、章奖40币、日常70币；结算视频20币；无广告16天、每日一广告14天、每日两广告13天的收藏推算。旧每人0.9次曝光等情景参数也不能自动沿用。"
+    },
+    {
+      "path": "docs/commercial-v1/revision.json",
+      "line": 757,
+      "rule": "旧收藏总价",
+      "excerpt": "\"六只猫固定花80、100、120、150、180、220爪印兑换，合计850。\","
+    },
+    {
+      "path": "docs/commercial-v1/revision.json",
+      "line": 757,
+      "rule": "旧固定购猫",
+      "excerpt": "\"六只猫固定花80、100、120、150、180、220爪印兑换，合计850。\","
+    },
+    {
+      "path": "docs/commercial-v1/revision.json",
+      "line": 758,
+      "rule": "旧收藏总价",
+      "excerpt": "\"24件装饰购买总价1680，以及全收藏2530爪印总消耗。\","
+    },
+    {
+      "path": "docs/commercial-v1/revision.json",
+      "line": 759,
+      "rule": "旧通关与日收入",
+      "excerpt": "\"主线首通10爪印、章奖40爪印、每日三题30爪印加两关40爪印的70每日收入模型。\","
+    },
+    {
+      "path": "docs/commercial-v1/revision.json",
+      "line": 762,
+      "rule": "旧天数模型",
+      "excerpt": "\"无广告16天、每日一次广告14天、每日两次广告13天的全收藏预测表。\","
+    },
+    {
+      "path": "docs/commercial-v1/revision.txt",
+      "line": 3,
+      "rule": "旧固定购猫",
+      "excerpt": "本修订供项目负责人和 Codex 调整后续任务使用。根据用户最新意见，游戏必须具有失败机制和足够难度；上一版无失败、短关和固定购猫的组合需要调整。建议采用误卷软失败、正式关2至4分钟、成就招募与三抽保底，并以失败续玩作为主要广告位置。"
+    },
+    {
+      "path": "docs/commercial-v1/revision.txt",
+      "line": 233,
+      "rule": "旧收藏总价",
+      "excerpt": "立即废止旧数字：猫价80／100／120／150／180／220，总价850；装饰总价1680；总消耗2530；通关10币、章奖40币、日常70币；结算视频20币；无广告16天、每日一广告14天、每日两广告13天的收藏推算。旧每人0.9次曝光等情景参数也不能自动沿用。"
+    },
+    {
+      "path": "docs/commercial-v1/revision.txt",
+      "line": 233,
+      "rule": "旧天数模型",
+      "excerpt": "立即废止旧数字：猫价80／100／120／150／180／220，总价850；装饰总价1680；总消耗2530；通关10币、章奖40币、日常70币；结算视频20币；无广告16天、每日一广告14天、每日两广告13天的收藏推算。旧每人0.9次曝光等情景参数也不能自动沿用。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 66,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 0,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 80,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 0,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 94,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 108,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 100,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 122,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 120,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 136,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 150,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 150,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 180,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 164,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 220,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 174,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 183,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 192,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 201,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 210,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 219,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 228,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 237,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 246,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 255,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 264,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 273,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 140,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 282,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 291,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 300,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 309,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 140,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 318,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 327,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 336,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 345,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 140,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 354,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 363,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 372,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 80,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 381,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"price_paw_marks\": 140,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 389,
+      "rule": "旧通关与日收入",
+      "excerpt": "\"main_first_clear\": 10,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 390,
+      "rule": "旧通关与日收入",
+      "excerpt": "\"chapter_clear\": 40,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 395,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"cat_total_cost\": 850,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 395,
+      "rule": "旧收藏总价",
+      "excerpt": "\"cat_total_cost\": 850,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 396,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"decor_total_cost\": 1680,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 396,
+      "rule": "旧收藏总价",
+      "excerpt": "\"decor_total_cost\": 1680,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 397,
+      "rule": "旧固定价格字段",
+      "excerpt": "\"total_catalog_cost\": 2530,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 397,
+      "rule": "旧收藏总价",
+      "excerpt": "\"total_catalog_cost\": 2530,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "line": 398,
+      "rule": "旧通关与日收入",
+      "excerpt": "\"daily_repeatable_free_income\": 70,"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 24,
+      "rule": "旧固定购猫",
+      "excerpt": "成就开放资格后，以爪印固定兑换；初始和首关各送一只"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 136,
+      "rule": "旧通关与日收入",
+      "excerpt": "画面清空，基础爪印到账，花花加入"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 267,
+      "rule": "旧收藏总价",
+      "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 267,
+      "rule": "旧固定购猫",
+      "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 273,
+      "rule": "旧固定购猫",
+      "excerpt": "基础场景随章节开始免费开放，24件装饰使用爪印确定兑换。每章四个固定展示位置，购买后可选择显示或隐藏；不提供自由拖动、碰撞、家具升级或生产收益。每个完整场景可生成一张自己的收藏纪念画面。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 316,
+      "rule": "旧收藏总价",
+      "excerpt": "全部装饰合计1680爪印，猫和装饰合计2530。装饰必须在实际关卡边缘或场景纪念页可见，不能只是一串图鉴数字；装饰绝不改变纸带命中、阴影判定或可见范围。章完纪念不再额外送币，避免经济表之外不断追加奖励。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 342,
+      "rule": "旧通关与日收入",
+      "excerpt": "以下模型假设玩家每天完成8个新的主线关卡，另完成当日三道题；主线结束前共11局每天。两个不同关卡任务与每日题可以叠加，因此日常合计70爪印。第1天已完成第5关，实际游玩达到功能开放条件；已在完成关卡中取得5与10连击成就。广告案例只计算成功看完的额外爪印广告，不含提示广告，也不代表所有玩家都会观看。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 343,
+      "rule": "旧天数模型",
+      "excerpt": "设实际达标游玩天数为d，每天完成的爪印广告为a，则累计爪印为10×min(8d,120)，加40×floor(min(8d,120)/20)，加70d，再加20ad。最后一批装饰在第101关开放，按此进度是第13天。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 356,
+      "rule": "旧天数模型",
+      "excerpt": "第13天累计获得"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 365,
+      "rule": "旧天数模型",
+      "excerpt": "第16天"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 366,
+      "rule": "旧天数模型",
+      "excerpt": "第14天"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 367,
+      "rule": "旧天数模型",
+      "excerpt": "第13天"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 374,
+      "rule": "旧收藏总价",
+      "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "line": 374,
+      "rule": "旧天数模型",
+      "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 24,
+      "rule": "旧固定购猫",
+      "excerpt": "成就开放资格后，以爪印固定兑换；初始和首关各送一只"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 139,
+      "rule": "旧通关与日收入",
+      "excerpt": "画面清空，基础爪印到账，花花加入"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 274,
+      "rule": "旧收藏总价",
+      "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 274,
+      "rule": "旧固定购猫",
+      "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 280,
+      "rule": "旧固定购猫",
+      "excerpt": "基础场景随章节开始免费开放，24件装饰使用爪印确定兑换。每章四个固定展示位置，购买后可选择显示或隐藏；不提供自由拖动、碰撞、家具升级或生产收益。每个完整场景可生成一张自己的收藏纪念画面。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 324,
+      "rule": "旧收藏总价",
+      "excerpt": "全部装饰合计1680爪印，猫和装饰合计2530。装饰必须在实际关卡边缘或场景纪念页可见，不能只是一串图鉴数字；装饰绝不改变纸带命中、阴影判定或可见范围。章完纪念不再额外送币，避免经济表之外不断追加奖励。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 351,
+      "rule": "旧通关与日收入",
+      "excerpt": "以下模型假设玩家每天完成8个新的主线关卡，另完成当日三道题；主线结束前共11局每天。两个不同关卡任务与每日题可以叠加，因此日常合计70爪印。第1天已完成第5关，实际游玩达到功能开放条件；已在完成关卡中取得5与10连击成就。广告案例只计算成功看完的额外爪印广告，不含提示广告，也不代表所有玩家都会观看。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 352,
+      "rule": "旧天数模型",
+      "excerpt": "设实际达标游玩天数为d，每天完成的爪印广告为a，则累计爪印为10×min(8d,120)，加40×floor(min(8d,120)/20)，加70d，再加20ad。最后一批装饰在第101关开放，按此进度是第13天。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 365,
+      "rule": "旧天数模型",
+      "excerpt": "第13天累计获得"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 374,
+      "rule": "旧天数模型",
+      "excerpt": "第16天"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 375,
+      "rule": "旧天数模型",
+      "excerpt": "第14天"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 376,
+      "rule": "旧天数模型",
+      "excerpt": "第13天"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 384,
+      "rule": "旧收藏总价",
+      "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "line": 384,
+      "rule": "旧天数模型",
+      "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+    }
+  ],
+  "runtimeHits": [],
+  "sourceReferences": [],
+  "uncleared": [
+    {
+      "path": "docs/commercial-v1/gap-analysis.md",
+      "status": "未清理",
+      "reason": "历史文档仍含已废除经济内容；本片保留原文件与旧证据，当前审计不将其作为参数或供应预测。",
+      "hits": [
+        {
+          "path": "docs/commercial-v1/gap-analysis.md",
+          "line": 3,
+          "rule": "旧规格依赖文字",
+          "excerpt": "核对日期：2026-11-04。依据为本目录 `spec.txt`、`spec.json`，重点覆盖第1、3、5、9、12、13、16章及附录A/B；其余章节用于核对收藏、经济、资产和经营依赖。本轮只分析并新增两份计划文档，未实施商业功能、未执行 prompt17、未修改游戏代码。"
+        },
+        {
+          "path": "docs/commercial-v1/gap-analysis.md",
+          "line": 11,
+          "rule": "旧规格依赖文字",
+          "excerpt": "`spec.txt:11`的“10关”已经过时：当前默认20关，另外保留10关基线。`spec.json`根字段 `state=design_targets_not_implemented`；`main_content.levels`有120条、`daily_content.briefs`有42条，均是生产简报，不包含运行时 `ribbons`。JSON完整数量不代表已有162关。"
+        },
+        {
+          "path": "docs/commercial-v1/gap-analysis.md",
+          "line": 128,
+          "rule": "旧固定购猫",
+          "excerpt": "| G15 | 8猫成就开放后确定爪印兑换（6.1） | 没有 | 四张独立猫图和合影素材不是所有权；无解锁/钱包/兑换。旧猫方案抽卡与旧广告方案直接赠猫/视频提前领均被新规格替代 | P2-A/B；P3-B |"
+        },
+        {
+          "path": "docs/commercial-v1/gap-analysis.md",
+          "line": 131,
+          "rule": "旧通关与日收入",
+          "excerpt": "| G18 | 爪印与分数分离、首通/章/日奖（7） | 没有 | `core/records.ts`只做分数合并；无余额、收入、花费或业务去重键 | P1-11试验；P2-A；P3-B |"
+        },
+        {
+          "path": "docs/commercial-v1/gap-analysis.md",
+          "line": 132,
+          "rule": "旧通关与日收入",
+          "excerpt": "| G19 | 结算视频+20爪印、额外提示（9.1） | 没有 | 两平台ads恒unavailable；续命挂点不能作为经济发奖控制器 | P3-D |"
+        }
+      ]
+    },
+    {
+      "path": "docs/commercial-v1/spec.json",
+      "status": "未清理",
+      "reason": "历史文档仍含已废除经济内容；本片保留原文件与旧证据，当前审计不将其作为参数或供应预测。",
+      "hits": [
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 66,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 0,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 80,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 0,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 94,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 108,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 100,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 122,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 120,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 136,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 150,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 150,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 180,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 164,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 220,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 174,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 183,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 192,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 201,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 210,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 219,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 228,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 237,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 246,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 255,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 264,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 273,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 140,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 282,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 291,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 300,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 309,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 140,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 318,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 327,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 336,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 345,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 140,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 354,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 363,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 372,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 80,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 381,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"price_paw_marks\": 140,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 389,
+          "rule": "旧通关与日收入",
+          "excerpt": "\"main_first_clear\": 10,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 390,
+          "rule": "旧通关与日收入",
+          "excerpt": "\"chapter_clear\": 40,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 395,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"cat_total_cost\": 850,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 395,
+          "rule": "旧收藏总价",
+          "excerpt": "\"cat_total_cost\": 850,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 396,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"decor_total_cost\": 1680,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 396,
+          "rule": "旧收藏总价",
+          "excerpt": "\"decor_total_cost\": 1680,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 397,
+          "rule": "旧固定价格字段",
+          "excerpt": "\"total_catalog_cost\": 2530,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 397,
+          "rule": "旧收藏总价",
+          "excerpt": "\"total_catalog_cost\": 2530,"
+        },
+        {
+          "path": "docs/commercial-v1/spec.json",
+          "line": 398,
+          "rule": "旧通关与日收入",
+          "excerpt": "\"daily_repeatable_free_income\": 70,"
+        }
+      ]
+    },
+    {
+      "path": "docs/commercial-v1/spec.txt",
+      "status": "未清理",
+      "reason": "历史文档仍含已废除经济内容；本片保留原文件与旧证据，当前审计不将其作为参数或供应预测。",
+      "hits": [
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 24,
+          "rule": "旧固定购猫",
+          "excerpt": "成就开放资格后，以爪印固定兑换；初始和首关各送一只"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 136,
+          "rule": "旧通关与日收入",
+          "excerpt": "画面清空，基础爪印到账，花花加入"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 267,
+          "rule": "旧收藏总价",
+          "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 267,
+          "rule": "旧固定购猫",
+          "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 273,
+          "rule": "旧固定购猫",
+          "excerpt": "基础场景随章节开始免费开放，24件装饰使用爪印确定兑换。每章四个固定展示位置，购买后可选择显示或隐藏；不提供自由拖动、碰撞、家具升级或生产收益。每个完整场景可生成一张自己的收藏纪念画面。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 316,
+          "rule": "旧收藏总价",
+          "excerpt": "全部装饰合计1680爪印，猫和装饰合计2530。装饰必须在实际关卡边缘或场景纪念页可见，不能只是一串图鉴数字；装饰绝不改变纸带命中、阴影判定或可见范围。章完纪念不再额外送币，避免经济表之外不断追加奖励。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 342,
+          "rule": "旧通关与日收入",
+          "excerpt": "以下模型假设玩家每天完成8个新的主线关卡，另完成当日三道题；主线结束前共11局每天。两个不同关卡任务与每日题可以叠加，因此日常合计70爪印。第1天已完成第5关，实际游玩达到功能开放条件；已在完成关卡中取得5与10连击成就。广告案例只计算成功看完的额外爪印广告，不含提示广告，也不代表所有玩家都会观看。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 343,
+          "rule": "旧天数模型",
+          "excerpt": "设实际达标游玩天数为d，每天完成的爪印广告为a，则累计爪印为10×min(8d,120)，加40×floor(min(8d,120)/20)，加70d，再加20ad。最后一批装饰在第101关开放，按此进度是第13天。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 356,
+          "rule": "旧天数模型",
+          "excerpt": "第13天累计获得"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 365,
+          "rule": "旧天数模型",
+          "excerpt": "第16天"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 366,
+          "rule": "旧天数模型",
+          "excerpt": "第14天"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 367,
+          "rule": "旧天数模型",
+          "excerpt": "第13天"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 374,
+          "rule": "旧收藏总价",
+          "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+        },
+        {
+          "path": "docs/commercial-v1/spec.txt",
+          "line": 374,
+          "rule": "旧天数模型",
+          "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+        }
+      ]
+    },
+    {
+      "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+      "status": "未清理",
+      "reason": "历史文档仍含已废除经济内容；本片保留原文件与旧证据，当前审计不将其作为参数或供应预测。",
+      "hits": [
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 24,
+          "rule": "旧固定购猫",
+          "excerpt": "成就开放资格后，以爪印固定兑换；初始和首关各送一只"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 139,
+          "rule": "旧通关与日收入",
+          "excerpt": "画面清空，基础爪印到账，花花加入"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 274,
+          "rule": "旧收藏总价",
+          "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 274,
+          "rule": "旧固定购猫",
+          "excerpt": "六只兑换猫总价850爪印。条件达成后永久开放；购买前清楚显示价格和余额，购买后立即加入图鉴并可选择陪伴。猫没有等级、攻击、经验、饥饿、好感衰减、品种能力或广告次数加成。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 280,
+          "rule": "旧固定购猫",
+          "excerpt": "基础场景随章节开始免费开放，24件装饰使用爪印确定兑换。每章四个固定展示位置，购买后可选择显示或隐藏；不提供自由拖动、碰撞、家具升级或生产收益。每个完整场景可生成一张自己的收藏纪念画面。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 324,
+          "rule": "旧收藏总价",
+          "excerpt": "全部装饰合计1680爪印，猫和装饰合计2530。装饰必须在实际关卡边缘或场景纪念页可见，不能只是一串图鉴数字；装饰绝不改变纸带命中、阴影判定或可见范围。章完纪念不再额外送币，避免经济表之外不断追加奖励。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 351,
+          "rule": "旧通关与日收入",
+          "excerpt": "以下模型假设玩家每天完成8个新的主线关卡，另完成当日三道题；主线结束前共11局每天。两个不同关卡任务与每日题可以叠加，因此日常合计70爪印。第1天已完成第5关，实际游玩达到功能开放条件；已在完成关卡中取得5与10连击成就。广告案例只计算成功看完的额外爪印广告，不含提示广告，也不代表所有玩家都会观看。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 352,
+          "rule": "旧天数模型",
+          "excerpt": "设实际达标游玩天数为d，每天完成的爪印广告为a，则累计爪印为10×min(8d,120)，加40×floor(min(8d,120)/20)，加70d，再加20ad。最后一批装饰在第101关开放，按此进度是第13天。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 365,
+          "rule": "旧天数模型",
+          "excerpt": "第13天累计获得"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 374,
+          "rule": "旧天数模型",
+          "excerpt": "第16天"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 375,
+          "rule": "旧天数模型",
+          "excerpt": "第14天"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 376,
+          "rule": "旧天数模型",
+          "excerpt": "第13天"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 384,
+          "rule": "旧收藏总价",
+          "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+        },
+        {
+          "path": "docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx",
+          "line": 384,
+          "rule": "旧天数模型",
+          "excerpt": "这张表是数值自洽检查，不是“保证有16天内容”。有人一天就能通很多关；有人只想收猫，对装饰没有兴趣。若只看猫，850爪印的消耗更早结束。必须单独测装饰的主动购买与展示意愿，不能把标价当成需求。"
+        }
+      ]
+    }
+  ],
+  "currentAuthorities": [
+    "docs/commercial-v1/revision.json",
+    "docs/commercial-v1/backlog.md:184,225",
+    "docs/commercial-v1/design-principles.md"
+  ],
+  "limitations": "语义残留清单使用公开规则的关键词扫描与已知旧文档复核；不是任意表达的语义证明，也不读取仓库外账号。"
+}

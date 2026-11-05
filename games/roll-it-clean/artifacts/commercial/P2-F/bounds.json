@@ -1,0 +1,738 @@
+[
+  {
+    "promptExchange": false,
+    "maxDraws": 16,
+    "states": 942,
+    "drawBranches": 4500,
+    "exchangeBranches": 0,
+    "witness": [
+      {
+        "draw": 1,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "new-cat",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 0
+      },
+      {
+        "draw": 2,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 1
+      },
+      {
+        "draw": 3,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 2
+      },
+      {
+        "draw": 4,
+        "sample": 0.16666666666666666,
+        "catId": "tabby",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 0
+      },
+      {
+        "draw": 5,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 3,
+        "pityAfter": 1
+      },
+      {
+        "draw": 6,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 4,
+        "pityAfter": 2
+      },
+      {
+        "draw": 7,
+        "sample": 0.15,
+        "catId": "british",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 4,
+        "pityAfter": 0
+      },
+      {
+        "draw": 8,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 5,
+        "pityAfter": 1
+      },
+      {
+        "draw": 9,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 6,
+        "pityAfter": 2
+      },
+      {
+        "draw": 10,
+        "sample": 0.21428571428571427,
+        "catId": "siamese",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 6,
+        "pityAfter": 0
+      },
+      {
+        "draw": 11,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 7,
+        "pityAfter": 1
+      },
+      {
+        "draw": 12,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 8,
+        "pityAfter": 2
+      },
+      {
+        "draw": 13,
+        "sample": 0.375,
+        "catId": "american",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 8,
+        "pityAfter": 0
+      },
+      {
+        "draw": 14,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 9,
+        "pityAfter": 1
+      },
+      {
+        "draw": 15,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 10,
+        "pityAfter": 2
+      },
+      {
+        "draw": 16,
+        "sample": 0.5,
+        "catId": "ragdoll",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american",
+          "ragdoll"
+        ],
+        "marksAfter": 10,
+        "pityAfter": 0
+      }
+    ],
+    "replay": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 100,
+        "ownedCats": [
+          "orange",
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american",
+          "ragdoll"
+        ],
+        "freeTickets": 16,
+        "duplicateMarks": 10,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {
+        "witness-1": {
+          "draw_request_id": "witness-1",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "new-cat",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-2": {
+          "draw_request_id": "witness-2",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-3": {
+          "draw_request_id": "witness-3",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-4": {
+          "draw_request_id": "witness-4",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "tabby",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        },
+        "witness-5": {
+          "draw_request_id": "witness-5",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-6": {
+          "draw_request_id": "witness-6",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-7": {
+          "draw_request_id": "witness-7",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "british",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        },
+        "witness-8": {
+          "draw_request_id": "witness-8",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-9": {
+          "draw_request_id": "witness-9",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-10": {
+          "draw_request_id": "witness-10",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "siamese",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        },
+        "witness-11": {
+          "draw_request_id": "witness-11",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-12": {
+          "draw_request_id": "witness-12",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-13": {
+          "draw_request_id": "witness-13",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "american",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        },
+        "witness-14": {
+          "draw_request_id": "witness-14",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-15": {
+          "draw_request_id": "witness-15",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-16": {
+          "draw_request_id": "witness-16",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "ragdoll",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        }
+      },
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": false,
+      "pendingMainLevels": []
+    },
+    "assumptions": "六池全开放，起始0池猫/0印/0保底、资源足够；及时兑换指有3印且仍有未拥有候选就兑换。不是解锁前抽数或日历供应保证。"
+  },
+  {
+    "promptExchange": true,
+    "maxDraws": 10,
+    "states": 483,
+    "drawBranches": 2382,
+    "exchangeBranches": 900,
+    "witness": [
+      {
+        "draw": 1,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "new-cat",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 0
+      },
+      {
+        "draw": 2,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 1
+      },
+      {
+        "draw": 3,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 2
+      },
+      {
+        "draw": 4,
+        "sample": 0.16666666666666666,
+        "catId": "tabby",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 0
+      },
+      {
+        "draw": 5,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [
+          "british"
+        ],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 1
+      },
+      {
+        "draw": 6,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 2
+      },
+      {
+        "draw": 7,
+        "sample": 0.21428571428571427,
+        "catId": "siamese",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 0
+      },
+      {
+        "draw": 8,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 1
+      },
+      {
+        "draw": 9,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [
+          "american"
+        ],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 2
+      },
+      {
+        "draw": 10,
+        "sample": 0.5,
+        "catId": "ragdoll",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american",
+          "ragdoll"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 0
+      }
+    ],
+    "replay": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 100,
+        "ownedCats": [
+          "orange",
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american",
+          "ragdoll"
+        ],
+        "freeTickets": 22,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {
+        "witness-1": {
+          "draw_request_id": "witness-1",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "new-cat",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-2": {
+          "draw_request_id": "witness-2",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-3": {
+          "draw_request_id": "witness-3",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-4": {
+          "draw_request_id": "witness-4",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "tabby",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        },
+        "witness-5": {
+          "draw_request_id": "witness-5",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-6": {
+          "draw_request_id": "witness-6",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-7": {
+          "draw_request_id": "witness-7",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "siamese",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        },
+        "witness-8": {
+          "draw_request_id": "witness-8",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-9": {
+          "draw_request_id": "witness-9",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "black",
+          "reward": "duplicate-mark",
+          "pity": false,
+          "phase": "granted"
+        },
+        "witness-10": {
+          "draw_request_id": "witness-10",
+          "source": "ticket",
+          "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+          "mainLevelAtRequest": 100,
+          "catId": "ragdoll",
+          "reward": "new-cat",
+          "pity": true,
+          "phase": "granted"
+        }
+      },
+      "exchanges": {
+        "witness-exchange-1": {
+          "exchange_request_id": "witness-exchange-1",
+          "catId": "british",
+          "marksSpent": 3
+        },
+        "witness-exchange-2": {
+          "exchange_request_id": "witness-exchange-2",
+          "catId": "american",
+          "marksSpent": 3
+        }
+      },
+      "firstRecruitmentTicketGranted": false,
+      "pendingMainLevels": []
+    },
+    "assumptions": "六池全开放，起始0池猫/0印/0保底、资源足够；及时兑换指有3印且仍有未拥有候选就兑换。不是解锁前抽数或日历供应保证。"
+  }
+]

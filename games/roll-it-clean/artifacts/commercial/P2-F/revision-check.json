@@ -1,0 +1,29 @@
+{
+  "authority": "revision.json",
+  "conflicts": [],
+  "runtimeChanged": false,
+  "d01d02": "沿用建议默认，待钟麟确认；本片不改变政策",
+  "parameters": {
+    "authority": "revision.json；Mika建议默认，待钟麟确认",
+    "permanentThroughLevel": 100,
+    "firstTicket": 1,
+    "chapterLevels": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "qualifiedDays": 4,
+    "ticketsPerQualifiedDay": 1,
+    "permanentTickets": 6,
+    "sourceCeiling": 10,
+    "boundary": "来源上限计算，不是十券保证历时，也不是玩家必得天数；不含120关章券或视频机会。",
+    "seedValues": [
+      1,
+      2,
+      43,
+      20261106
+    ]
+  }
+}
