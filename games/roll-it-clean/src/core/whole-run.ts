@@ -6,11 +6,11 @@ export interface StageResult {score:number;combo:number;maxCombo:number;errors:n
 export interface WholeEvent extends StageResult {type:'stage_completed'|'level_completed';challengeId:string;levelId:string;recordKey:string;stageIndex:number;stageId:string;firstComplete?:boolean;delta?:number;}
 export const emptyWholeProgress=():WholeProgress=>({version:1,bests:{},completed:[],unlockedLevel:1});
 export function parseWholeProgress(value:unknown):WholeProgress {
- if(value===undefined||value===null||typeof value==='object'&&!Array.isArray(value)&&!Object.keys(value).length)return emptyWholeProgress();
+ if(value===undefined)return emptyWholeProgress();
  if(typeof value!=='object'||Array.isArray(value)||value===null)throw Error('invalid-whole-progress');
  const row=value as Record<string,unknown>;
  if(row.version!==1)throw Error('unsupported-whole-progress');
- if(!row.bests||typeof row.bests!=='object'||Array.isArray(row.bests)||!Object.entries(row.bests).every(([k,n])=>k.length>0&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0)||!Array.isArray(row.completed)||!row.completed.every(k=>typeof k==='string')||new Set(row.completed).size!==row.completed.length||!Number.isSafeInteger(row.unlockedLevel)||Number(row.unlockedLevel)<1)throw Error('invalid-whole-progress');
+ if(!row.bests||typeof row.bests!=='object'||Array.isArray(row.bests)||!Object.entries(row.bests).every(([k,n])=>k.length>0&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0)||!Array.isArray(row.completed)||!row.completed.every(k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(row.bests,k))||new Set(row.completed).size!==row.completed.length||!Number.isSafeInteger(row.unlockedLevel)||Number(row.unlockedLevel)<1)throw Error('invalid-whole-progress');
  return {version:1,bests:{...row.bests as Record<string,number>},completed:[...row.completed as string[]],unlockedLevel:Number(row.unlockedLevel)};
 }
 /** 接收真实单幕清空信号；不持有盘面，不创建第二套移除或计分规则。 */

@@ -1,0 +1,62 @@
+[
+  {
+    "requirement": "范围1：起始/关1/关3、6章券、24独立装饰所有权",
+    "status": "通过",
+    "evidence": "reward-ledger.json；permanent-rewards.test.ts逐项24+6断言及revision.json对照"
+  },
+  {
+    "requirement": "范围2：真实整关、失败/弃局/中间幕/样板/精选隔离、低分日券与成就",
+    "status": "通过",
+    "evidence": "validation/tests.json；P1-04/06/07、P2-B/C Chrome回归日志"
+  },
+  {
+    "requirement": "范围3：跨任务唯一键、100次事件/迁移/回执与恢复不重发",
+    "status": "通过",
+    "evidence": "reward-ledger.json、migration-receipts.json；102项P2-D定向回归"
+  },
+  {
+    "requirement": "范围4：真实旧20关与历史权益来源、成绩分档、未知旧币券不转印",
+    "status": "通过",
+    "evidence": "source-audit.json、legacy-source-fixture.json、migration-receipts.json"
+  },
+  {
+    "requirement": "范围5：D01三类证据/迁移ID、拒写/冷恢复与待确认边界",
+    "status": "通过",
+    "evidence": "migration-receipts.json、source-audit.json；HANDOFF顶部“按建议默认，待钟麟确认”"
+  },
+  {
+    "requirement": "范围6：坏档零写、最近成功全档、prepared/pendingMainLevels/日券/迟到回调共存",
+    "status": "通过",
+    "evidence": "validation/tests.json；runtime/wechat-p2-d.json；P2-C旧回归保留"
+  },
+  {
+    "requirement": "验收门：全测试、tsc/check、关卡检查、P1与P2-A/A2/B/C回归及16/10上界",
+    "status": "通过",
+    "evidence": "validation/result.json、validation/tests.json（1237项，其中P2-D 102）、bounds.json"
+  },
+  {
+    "requirement": "验收门：旧证据/未跟踪/忽略产物、12样板与dist原字节保护",
+    "status": "通过",
+    "evidence": "protection.json、scope-comparison.json；1468份旧产物及19份Web dist文件"
+  },
+  {
+    "requirement": "验收门：Web/微信构建、新包字节/增量/SHA/262144预算与ES2020桩",
+    "status": "通过",
+    "evidence": "wechat-build.json、runtime/game.js、runtime/wechat-p2-d.json、validation/wechat-build.log"
+  },
+  {
+    "requirement": "验收门：无新增游戏可见UI，旧Chrome流程及HTML三尺寸真实渲染",
+    "status": "通过",
+    "evidence": "validation/browser-*.log、report-render.json；装饰展示留P2-E"
+  },
+  {
+    "requirement": "验收门：HTML/methods/self-acceptance、来源审计/迁移回执、完整日志和HANDOFF",
+    "status": "通过",
+    "evidence": "index.html、methods.json、self-acceptance.json、diff-review.json、validation/"
+  },
+  {
+    "requirement": "微信真机/低端性能/内存/真实广告/Cocos",
+    "status": "待真机",
+    "evidence": "D06与P3/P4另验；本轮仅Chrome和微信API桩"
+  }
+]

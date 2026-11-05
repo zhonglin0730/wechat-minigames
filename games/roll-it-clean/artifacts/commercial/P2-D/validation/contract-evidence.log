@@ -1,0 +1,4 @@
+$ node scripts/verify-p2-d-contract.mjs
+P2-D实际迁移回执、24装饰/6章券/7永久券、100次重放和16/10招募上界通过。
+
+退出码：0

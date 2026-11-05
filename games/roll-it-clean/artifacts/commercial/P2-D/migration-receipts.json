@@ -1,0 +1,552 @@
+{
+  "d01": "按建议默认，待钟麟确认",
+  "d07": "本地开发合同，不向真实玩家自动迁移权益",
+  "receipts": [
+    {
+      "name": "completed20",
+      "sourceFixture": "tests/fixtures/legacy-p2-d.json",
+      "readOnlyLoadWrites": 0,
+      "successfulAtomicWrites": 1,
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {
+          "1": 600,
+          "2": 1000,
+          "3": 2100,
+          "4": 2800,
+          "5": 3600,
+          "6": 4500,
+          "7": 5500,
+          "8": 6600,
+          "9": 7800,
+          "10": 9100,
+          "11": 13600,
+          "12": 17100,
+          "13": 21000,
+          "14": 25300,
+          "15": 30000,
+          "16": 35100,
+          "17": 40600,
+          "18": 46500,
+          "19": 52800,
+          "20": 59500
+        },
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      },
+      "teachingMigration": {
+        "id": "commercial-v1.1-teaching-continue-v1",
+        "evidence": "no-claim-evidence",
+        "restored": false
+      },
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "roll-it-clean:save:v3:bests:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-2",
+          "mainLevel": 2,
+          "recordKey": "roll-it-clean:save:v3:bests:2",
+          "key": "[\"local-development-account\",\"main-2\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "roll-it-clean:save:v3:bests:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-4",
+          "mainLevel": 4,
+          "recordKey": "roll-it-clean:save:v3:bests:4",
+          "key": "[\"local-development-account\",\"main-4\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "roll-it-clean:save:v3:bests:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-6",
+          "mainLevel": 6,
+          "recordKey": "roll-it-clean:save:v3:bests:6",
+          "key": "[\"local-development-account\",\"main-6\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-7",
+          "mainLevel": 7,
+          "recordKey": "roll-it-clean:save:v3:bests:7",
+          "key": "[\"local-development-account\",\"main-7\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-8",
+          "mainLevel": 8,
+          "recordKey": "roll-it-clean:save:v3:bests:8",
+          "key": "[\"local-development-account\",\"main-8\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-9",
+          "mainLevel": 9,
+          "recordKey": "roll-it-clean:save:v3:bests:9",
+          "key": "[\"local-development-account\",\"main-9\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "roll-it-clean:save:v3:bests:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-11",
+          "mainLevel": 11,
+          "recordKey": "roll-it-clean:save:v3:bests:11",
+          "key": "[\"local-development-account\",\"main-11\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-12",
+          "mainLevel": 12,
+          "recordKey": "roll-it-clean:save:v3:bests:12",
+          "key": "[\"local-development-account\",\"main-12\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-13",
+          "mainLevel": 13,
+          "recordKey": "roll-it-clean:save:v3:bests:13",
+          "key": "[\"local-development-account\",\"main-13\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-14",
+          "mainLevel": 14,
+          "recordKey": "roll-it-clean:save:v3:bests:14",
+          "key": "[\"local-development-account\",\"main-14\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-15",
+          "mainLevel": 15,
+          "recordKey": "roll-it-clean:save:v3:bests:15",
+          "key": "[\"local-development-account\",\"main-15\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-16",
+          "mainLevel": 16,
+          "recordKey": "roll-it-clean:save:v3:bests:16",
+          "key": "[\"local-development-account\",\"main-16\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-17",
+          "mainLevel": 17,
+          "recordKey": "roll-it-clean:save:v3:bests:17",
+          "key": "[\"local-development-account\",\"main-17\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-18",
+          "mainLevel": 18,
+          "recordKey": "roll-it-clean:save:v3:bests:18",
+          "key": "[\"local-development-account\",\"main-18\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-19",
+          "mainLevel": 19,
+          "recordKey": "roll-it-clean:save:v3:bests:19",
+          "key": "[\"local-development-account\",\"main-19\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-20",
+          "mainLevel": 20,
+          "recordKey": "roll-it-clean:save:v3:bests:20",
+          "key": "[\"local-development-account\",\"main-20\"]",
+          "source": "legacy-best"
+        }
+      ],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-15\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_4"
+        }
+      ],
+      "preservedBests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100,
+        "4": 2800,
+        "5": 3600,
+        "6": 4500,
+        "7": 5500,
+        "8": 6600,
+        "9": 7800,
+        "10": 9100,
+        "11": 13600,
+        "12": 17100,
+        "13": 21000,
+        "14": 25300,
+        "15": 30000,
+        "16": 35100,
+        "17": 40600,
+        "18": 46500,
+        "19": 52800,
+        "20": 59500
+      },
+      "resources": {
+        "highestMainLevelCleared": 20,
+        "ownedCats": [
+          "orange",
+          "calico"
+        ],
+        "freeTickets": 2,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "repeatedLoads": 100
+    },
+    {
+      "name": "legacyFlagOnly",
+      "sourceFixture": "tests/fixtures/legacy-p2-d.json",
+      "readOnlyLoadWrites": 0,
+      "successfulAtomicWrites": 1,
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {
+          "1": 600,
+          "2": 1000,
+          "3": 2100,
+          "4": 2800,
+          "5": 3600,
+          "6": 4500,
+          "7": 5500,
+          "8": 6600,
+          "9": 7800,
+          "10": 9100,
+          "11": 13600,
+          "12": 17100,
+          "13": 21000,
+          "14": 25300,
+          "15": 30000,
+          "16": 35100,
+          "17": 40600,
+          "18": 46500,
+          "19": 52800,
+          "20": 59500
+        },
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      },
+      "teachingMigration": {
+        "id": "commercial-v1.1-teaching-continue-v1",
+        "evidence": "legacy-flag-only",
+        "restored": true
+      },
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "roll-it-clean:save:v3:bests:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-2",
+          "mainLevel": 2,
+          "recordKey": "roll-it-clean:save:v3:bests:2",
+          "key": "[\"local-development-account\",\"main-2\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "roll-it-clean:save:v3:bests:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-4",
+          "mainLevel": 4,
+          "recordKey": "roll-it-clean:save:v3:bests:4",
+          "key": "[\"local-development-account\",\"main-4\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "roll-it-clean:save:v3:bests:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-6",
+          "mainLevel": 6,
+          "recordKey": "roll-it-clean:save:v3:bests:6",
+          "key": "[\"local-development-account\",\"main-6\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-7",
+          "mainLevel": 7,
+          "recordKey": "roll-it-clean:save:v3:bests:7",
+          "key": "[\"local-development-account\",\"main-7\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-8",
+          "mainLevel": 8,
+          "recordKey": "roll-it-clean:save:v3:bests:8",
+          "key": "[\"local-development-account\",\"main-8\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-9",
+          "mainLevel": 9,
+          "recordKey": "roll-it-clean:save:v3:bests:9",
+          "key": "[\"local-development-account\",\"main-9\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "roll-it-clean:save:v3:bests:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-11",
+          "mainLevel": 11,
+          "recordKey": "roll-it-clean:save:v3:bests:11",
+          "key": "[\"local-development-account\",\"main-11\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-12",
+          "mainLevel": 12,
+          "recordKey": "roll-it-clean:save:v3:bests:12",
+          "key": "[\"local-development-account\",\"main-12\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-13",
+          "mainLevel": 13,
+          "recordKey": "roll-it-clean:save:v3:bests:13",
+          "key": "[\"local-development-account\",\"main-13\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-14",
+          "mainLevel": 14,
+          "recordKey": "roll-it-clean:save:v3:bests:14",
+          "key": "[\"local-development-account\",\"main-14\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-15",
+          "mainLevel": 15,
+          "recordKey": "roll-it-clean:save:v3:bests:15",
+          "key": "[\"local-development-account\",\"main-15\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-16",
+          "mainLevel": 16,
+          "recordKey": "roll-it-clean:save:v3:bests:16",
+          "key": "[\"local-development-account\",\"main-16\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-17",
+          "mainLevel": 17,
+          "recordKey": "roll-it-clean:save:v3:bests:17",
+          "key": "[\"local-development-account\",\"main-17\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-18",
+          "mainLevel": 18,
+          "recordKey": "roll-it-clean:save:v3:bests:18",
+          "key": "[\"local-development-account\",\"main-18\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-19",
+          "mainLevel": 19,
+          "recordKey": "roll-it-clean:save:v3:bests:19",
+          "key": "[\"local-development-account\",\"main-19\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-20",
+          "mainLevel": 20,
+          "recordKey": "roll-it-clean:save:v3:bests:20",
+          "key": "[\"local-development-account\",\"main-20\"]",
+          "source": "legacy-best"
+        }
+      ],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-15\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_4"
+        }
+      ],
+      "preservedBests": {
+        "1": 600,
+        "2": 1000,
+        "3": 2100,
+        "4": 2800,
+        "5": 3600,
+        "6": 4500,
+        "7": 5500,
+        "8": 6600,
+        "9": 7800,
+        "10": 9100,
+        "11": 13600,
+        "12": 17100,
+        "13": 21000,
+        "14": 25300,
+        "15": 30000,
+        "16": 35100,
+        "17": 40600,
+        "18": 46500,
+        "19": 52800,
+        "20": 59500
+      },
+      "resources": {
+        "highestMainLevelCleared": 20,
+        "ownedCats": [
+          "orange",
+          "calico"
+        ],
+        "freeTickets": 2,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "repeatedLoads": 100
+    }
+  ]
+}

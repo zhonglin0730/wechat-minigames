@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "reviewer": "Codex原图目检",
+  "reviewedAt": "2026-11-05T20:36:06.752472+00:00",
+  "scope": "只登记本轮报告原图；游戏没有新增可见UI。旧游戏40+48张截图保留自动断言，不冒称本次逐张人工目检。",
+  "reviewed": [
+    {
+      "path": "artifacts/commercial/P2-D/report-320.png",
+      "sha256": "c59fa64039d93a6d877e1c5ef56fb86b6026af5859f3a74e7129568ba509d5c0",
+      "width": 320,
+      "notes": "标题单行，正文与链接可读；无页面横向溢出，表格在容器内横向滚动，状态/所有权不逐字换行。"
+    },
+    {
+      "path": "artifacts/commercial/P2-D/report-390.png",
+      "sha256": "14b83318977cb96fd9609f779f0f51f5ac3651966b1067b59081e5dc9d409dcc",
+      "width": 390,
+      "notes": "标题单行，正文与链接可读；无页面横向溢出，表格在容器内横向滚动，状态/所有权不逐字换行。"
+    },
+    {
+      "path": "artifacts/commercial/P2-D/report-1280.png",
+      "sha256": "ece11c64367b8b7d4a9faa159b0b5fc83f4d4942b1f8a6cd9ef4cef3ac4199d7",
+      "width": 1280,
+      "notes": "标题单行，正文与链接可读；无页面横向溢出，表格在容器内横向滚动，状态/所有权不逐字换行。"
+    }
+  ],
+  "realDevice": false
+}

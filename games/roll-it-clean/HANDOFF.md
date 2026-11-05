@@ -1,6 +1,18 @@
 # 交接
 
-## 商业 v1.1 P2-C：每日精选与两不同集合日券（当前，本地开发合同）
+## 商业 v1.1 P2-D：永久奖励、历史迁移与幂等（当前，本地开发合同）
+
+- **D01按建议默认，待钟麟确认。** 沿用`commercial-v1.1-teaching-continue-v1`，只展示过失败的旧`freeContinueUsed=true`恢复一次教学资格；已有`claimed`或教学`granted`凭证不补。`continueData.teachingMigration`记录证据类型与是否恢复，后续领取不重置该迁移。仅本地兼容合同，不代表真实玩家权益政策已批准，也不自动部署。D02继续采用P2-C首次接纳日，不改归日策略。
+- 来源先核代码：`scripts/audit-p2-d.mjs`只读提取`b4aea92`的37份运行源码，执行原`createProduct`真正清完20关，再展示失败并领取，生成`tests/fixtures/legacy-p2-d.json`。旧`fail()`当场写used，而领取没有独立写入，因此两个旧存档完全相同，**无法识别那一代实际已领但未留凭证者**；不编造领取历史。当前可验证猫/券/印来源为P2-A2/B/C招募和日券账本，旧运行源码未发现购猫/通关币写入；这不能证明仓库外账号从未发过权益。
+- `Progress.version=3`增加可选`permanentData.version=1`，规则版`permanent-rewards-v1.1`。小橘初始；真实主线整关1赠花花、3赠首券；20/40/60/80/100/120各章券1；每5关一个独立decor，24个ID逐字段对照revision.json。只在真实`onComplete`/`whole-run.level_completed`记事实，不依赖分数、星级、零错或时长。精选、样板、中间幕、失败、弃局不产生永久奖励。没有新增游戏可见UI或素材；场景槽及装饰展示留P2-E，完整经济审查留P2-F。
+- 首通键`[local-development-account, permanentMainId]`，现有单幕ID映射`main-<原Level.id>`，正式多幕使用定义的永久`id`；不把规则/内容版、入口、设备或重试放入奖励身份。成绩仍保留原数字bests与多幕`recordAddress`两套命名空间，不拿旧满分补零错星级。章券键`[account,chapterId,chapter_first_clear_ticket]`、装饰键`[account,decorId]`，日券键沿用P2-C。
+- 历史迁移只用明确1–20成绩条目、匹配正式定义的`wholeProgress.completed`或旧持久主线待补队列；不从最高关/解锁猜全部领取。已有花花所有权/关3券回执只导入收据，不再增券；余额、抽取/兑换回执、印与保底保留。无已知来源的额外旧字段原样封存到`legacyUnmappedFields`及迁移回执，不承认其货币或猫ID映射，不1:1转重复印。无正式定义对应的多幕成绩原样保留，不推测关号补发。
+- 冷载只校验和准备迁移，不写档；首次正常保存经原`recruitment.settle→commitProgress`同时提交迁移回执、完成事实、所有权、券余额、日券和续玩现场。prepared期间持久化`pendingClearKeys`并保留原`pendingMainLevels`，冻结候选不变、不公开；原抽卡rewarded/dismissed/unavailable终态同次结算赠品。赠品不清保底；仅实际抽中新猫沿原规则清零。拒写保持最近成功全档，实例内完成意图可重试；从未成功提交的操作不能承诺杀进程恢复。
+- 已结算首通必须有对应赠品回执；待补键只能与prepared共存，防止缺章券回执的坏档被静默再发。未知schema/规则、坏永久/日券/招募/续玩/成绩档阻止全部写入；`wholeProgress`在所有入口校验，不能只在多幕入口拦坏档，completed条目须有同档best。Web缺键返回undefined，与明确存在的null/空对象/坏JSON区分；明确存储的JSON空字符串也须拒绝，不能混作微信原生缺键返回的空串而查v2。只有缺键才查v2，旧键读取失败也不能当空档覆盖。真实旧档含1–10关`failureStreaks:0`，不能按当前有效计数从11起就把旧档判坏，历史fixture回归固定该约束。
+- 新门`node scripts/validate-p2-d.mjs`固定20步，产物`artifacts/commercial/P2-D/`，包含来源审计、真实迁移回执、独立24赠品/6章券合同、完整日志、HTML和逐项验收。沿用P1-17保护器覆盖P1/P2-A/A2/B/C及开工未跟踪/忽略产物；旧浏览器/微信专项在临时工作目录执行，原文件及业务断言/超时保留。P1-04/06/07旧输入helper还在纸带中段采样，P1-09后合法卷端可能根本不在采样点；执行副本只改为`visibleEndPoint`并核confirmed/归属，禁Chrome后台降频，哈希/可逆差异与自动检查见`p2-d-regression`和`regression-adapters.json`。另外快照并恢复Web dist；微信新包跑桩后另存runtime/game.js，再在finally恢复dist-wechat与clay-package原字节，不改历史报告。报告用write:false核对本次新包，基线af3dfb6为98716字节/57013cbe…0d1b7c。
+- 本地远端main只读核实为af3dfb6707883fa37cbbef7c904f0272ea984cae；Git引用只能证明提交已推送，不能独立证明操作者或授权链。无Git写操作、对外消息、发布或部署。关卡数量/12样板坐标/依赖/素材不变；离线审计、历史fixture与证明工具不进默认微信包。最终数量、包体、SHA和逐处diff自审见本轮index.html与JSON；微信真机、低端P95/内存、真实后端/账号/广告及Cocos待验。
+
+## 商业 v1.1 P2-C：每日精选与两不同集合日券（历史，本地开发合同）
 
 - **D02按建议默认，待钟麟确认；改策略只影响待同步归日函数`completionDayFromAcceptance`。** 奖日只取`serverAccept(event)`首次接纳回执的北京时间日；题日/题单在新挑战开始时冻结。只看题页不提前冻结；恢复同challenge跨午夜仍用原题，免费重来创建当天新challenge。离线完成先入待同步，事前显示“联网确认后计入当日”。平台默认`createLocalServerAccept`明确是设备时间模拟的开发桩，不是服务器时间凭证；真实题单/时间/事务仍在P3-E。
 - 每天1题固定`featured-fixture-list-v1/placeholder-main-1`，只读引用主线关1；可见“开发占位题”“非正式精选题库”，不把旧42/120简报冒充成品。精选成绩用`featuredRecords`独立命名空间，`active`保存冻结题与独立快照，切入口重载各自records并保留主线快照。精选不改主线进度/教学标记，不调用主线赠品，不发精选专属奖励；可以自愿重来，不为了凑时长加等待或加条。

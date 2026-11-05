@@ -7,7 +7,8 @@ export interface ContinueToken {requestId:string;challengeId:string;}
 export interface ContinueResponse extends ContinueToken {result:RewardedResult|'unknown';reason?:UnavailableReason;}
 export interface ContinueRequest extends ContinueToken {key:string;source:ContinueSource;phase:'requested'|'confirmed'|'granted'|'dismissed'|'unavailable'|'superseded';applied:boolean;reason?:UnavailableReason;grantedDay?:string;}
 export interface FailureResolution {branch:ContinueSource;cancelledVideo:boolean;pendingRequestId?:string;redemptionRequestId?:string;emergencyReason?:UnavailableReason;}
-export interface ContinueData {version:1;migrationIds:string[];tutorial:{eligible:boolean;claimed:boolean};challengeSequence:number;requestSequence:number;failures:Record<string,FailureResolution>;requests:Record<string,ContinueRequest>;emergencyDays:Record<string,string>;}
+export interface TeachingMigration {id:typeof TEACHING_MIGRATION_ID;evidence:'granted-request'|'claimed'|'legacy-flag-only'|'no-claim-evidence';restored:boolean;}
+export interface ContinueData {version:1;migrationIds:string[];tutorial:{eligible:boolean;claimed:boolean};challengeSequence:number;requestSequence:number;failures:Record<string,FailureResolution>;requests:Record<string,ContinueRequest>;emergencyDays:Record<string,string>;teachingMigration?:TeachingMigration;}
 const clone=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
 const object=(value:unknown):Record<string,unknown>=>typeof value==='object'&&value!==null&&!Array.isArray(value)?value as Record<string,unknown>:{};
 const counter=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0?n:0;
@@ -19,22 +20,33 @@ export const continueKey=(challengeId:string)=>`${challengeId}:continue_index_1`
 /** save:v3保留旧字段；新合同独立版本化。旧used只说明曾展示，不能作为领取凭证。 */
 export function parseContinueData(value:unknown,legacyUsed=false):ContinueData {
  const row=object(value),current=row.version===1,tutorial=object(current?row.tutorial:undefined);
+ if(value!==undefined&&(!current||!Array.isArray(row.migrationIds)||!row.migrationIds.every(id=>typeof id==='string')||new Set(row.migrationIds).size!==row.migrationIds.length
+  ||typeof tutorial.eligible!=='boolean'||typeof tutorial.claimed!=='boolean'
+  ||!['failures','requests','emergencyDays'].every(k=>typeof row[k]==='object'&&row[k]!==null&&!Array.isArray(row[k]))
+  ||!['challengeSequence','requestSequence'].every(k=>Number.isSafeInteger(row[k])&&Number(row[k])>=0)))throw Error('invalid-continue-data');
  const data:ContinueData={version:1,migrationIds:current&&Array.isArray(row.migrationIds)?row.migrationIds.filter((x):x is string=>typeof x==='string'):[],tutorial:{eligible:current&&tutorial.eligible===true,claimed:current&&tutorial.claimed===true},challengeSequence:current?counter(row.challengeSequence):0,requestSequence:current?counter(row.requestSequence):0,failures:{},requests:{},emergencyDays:{}};
  if(current){
-  for(const [id,raw] of Object.entries(object(row.failures))){const r=object(raw);if(!challengeNumber(id)||!source(r.branch))continue;data.challengeSequence=Math.max(data.challengeSequence,challengeNumber(id));data.failures[id]={branch:r.branch,cancelledVideo:r.cancelledVideo===true,...(typeof r.pendingRequestId==='string'?{pendingRequestId:r.pendingRequestId}:{}),...(typeof r.redemptionRequestId==='string'?{redemptionRequestId:r.redemptionRequestId}:{}),...(reason(r.emergencyReason)?{emergencyReason:r.emergencyReason}:{})};}
-  for(const [id,raw] of Object.entries(object(row.requests))){const r=object(raw);if(!requestNumber(id)||typeof r.challengeId!=='string'||!challengeNumber(r.challengeId)||!source(r.source)||!['requested','confirmed','granted','dismissed','unavailable','superseded'].includes(String(r.phase)))continue;
+  for(const [id,raw] of Object.entries(object(row.failures))){const r=object(raw);if(!challengeNumber(id)||!source(r.branch)||typeof r.cancelledVideo!=='boolean'
+   ||r.pendingRequestId!==undefined&&!requestNumber(String(r.pendingRequestId))||r.redemptionRequestId!==undefined&&!requestNumber(String(r.redemptionRequestId))
+   ||r.emergencyReason!==undefined&&!reason(r.emergencyReason))throw Error('invalid-continue-failure');data.challengeSequence=Math.max(data.challengeSequence,challengeNumber(id));data.failures[id]={branch:r.branch,cancelledVideo:r.cancelledVideo===true,...(typeof r.pendingRequestId==='string'?{pendingRequestId:r.pendingRequestId}:{}),...(typeof r.redemptionRequestId==='string'?{redemptionRequestId:r.redemptionRequestId}:{}),...(reason(r.emergencyReason)?{emergencyReason:r.emergencyReason}:{})};}
+  for(const [id,raw] of Object.entries(object(row.requests))){const r=object(raw);if(!requestNumber(id)||r.requestId!==id||typeof r.challengeId!=='string'||!challengeNumber(r.challengeId)||r.key!==continueKey(r.challengeId)||!source(r.source)||typeof r.applied!=='boolean'||!['requested','confirmed','granted','dismissed','unavailable','superseded'].includes(String(r.phase))
+   ||r.reason!==undefined&&!reason(r.reason)||r.grantedDay!==undefined&&(typeof r.grantedDay!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.grantedDay)))throw Error('invalid-continue-request');
    const request:ContinueRequest={requestId:id,challengeId:r.challengeId,key:continueKey(r.challengeId),source:r.source,phase:r.phase as ContinueRequest['phase'],applied:r.applied===true,...(reason(r.reason)?{reason:r.reason}:{}),...(typeof r.grantedDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.grantedDay)?{grantedDay:r.grantedDay}:{})};data.requests[id]=request;data.requestSequence=Math.max(data.requestSequence,requestNumber(id));data.challengeSequence=Math.max(data.challengeSequence,challengeNumber(r.challengeId));
   }
-  for(const [day,id] of Object.entries(object(row.emergencyDays)))if(/^\d{4}-\d{2}-\d{2}$/.test(day)&&typeof id==='string')data.emergencyDays[day]=id;
+  for(const [day,id] of Object.entries(object(row.emergencyDays))){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||typeof id!=='string'||data.requests[id]?.source!=='emergency'||data.requests[id]?.phase!=='granted')throw Error('invalid-emergency-receipt');data.emergencyDays[day]=id;}
   // 已有兑付凭证不能因旁边字段缺失而重新放出资格/名额；取消分支也是粘性的。
   for(const r of Object.values(data.requests)){
    const f=data.failures[r.challengeId]??={branch:r.source,cancelledVideo:false};
    if(r.phase==='dismissed'&&r.source==='video')f.cancelledVideo=true;
    if(r.phase==='granted'){f.redemptionRequestId??=r.requestId;if(r.source==='tutorial')data.tutorial.claimed=true;if(r.source==='emergency'&&r.grantedDay)data.emergencyDays[r.grantedDay]??=r.requestId;}
   }
+  for(const [id,f]of Object.entries(data.failures))if(f.pendingRequestId&&data.requests[f.pendingRequestId]?.challengeId!==id
+   ||f.redemptionRequestId&&(data.requests[f.redemptionRequestId]?.challengeId!==id||data.requests[f.redemptionRequestId]?.phase!=='granted'))throw Error('invalid-continue-reference');
  }
  if(!data.migrationIds.includes(TEACHING_MIGRATION_ID)){if(legacyUsed&&!data.tutorial.claimed)data.tutorial.eligible=true;data.migrationIds.push(TEACHING_MIGRATION_ID);}
  if(data.tutorial.claimed)data.tutorial.eligible=false;else if(Object.keys(data.failures).length)data.tutorial.eligible=true;
+ if(row.teachingMigration!==undefined){const m=object(row.teachingMigration);if(m.id!==TEACHING_MIGRATION_ID||!['granted-request','claimed','legacy-flag-only','no-claim-evidence'].includes(String(m.evidence))||typeof m.restored!=='boolean'||m.restored&&m.evidence!=='legacy-flag-only')throw Error('invalid-teaching-migration');data.teachingMigration=clone(m) as unknown as TeachingMigration;}
+ else data.teachingMigration={id:TEACHING_MIGRATION_ID,evidence:Object.values(data.requests).some(r=>r.source==='tutorial'&&r.phase==='granted')?'granted-request':data.tutorial.claimed?'claimed':legacyUsed?'legacy-flag-only':'no-claim-evidence',restored:legacyUsed&&!data.tutorial.claimed&&data.tutorial.eligible};
  return data;
 }
 export interface ContinueHost {save(data:ContinueData):boolean;serverDay():string;canApply(challengeId:string):boolean;apply(challengeId:string):boolean;}

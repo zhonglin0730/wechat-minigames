@@ -1,0 +1,10 @@
+[
+  {
+    "exchange": false,
+    "maxDraws": 16
+  },
+  {
+    "exchange": true,
+    "maxDraws": 10
+  }
+]

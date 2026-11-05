@@ -1,0 +1,113 @@
+{
+  "review": "逐处必要性自审；无无关重构/新依赖/新素材/旧测试断言删除。",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "reason": "新增P2-D当前节，记录D01待确认、真实来源与写入边界，P2-C标历史。"
+    },
+    {
+      "path": "src/core/permanent-rewards.ts",
+      "reason": "永久奖励目录、唯一键、逐条迁移来源、待补事实和回执校验。"
+    },
+    {
+      "path": "src/core/progress.ts",
+      "reason": "保留永久合同与不明旧字段；坏结构不覆盖，真实旧档仍可读。"
+    },
+    {
+      "path": "src/core/continue-ledger.ts",
+      "reason": "D01来源回执与坏合同零写；保留既有迁移ID、资格及迟到回调语义。"
+    },
+    {
+      "path": "src/core/whole-run.ts",
+      "reason": "只有缺失字段才初始化成绩；null/空对象损坏档拒绝。"
+    },
+    {
+      "path": "src/core/daily.ts",
+      "reason": "复用同一本地account常量，不改D02和日券策略。"
+    },
+    {
+      "path": "src/render/product.ts",
+      "reason": "把真实整关、迁移和永久奖励接入原整档事务，prepared待补、日券开放日资格共存。"
+    },
+    {
+      "path": "src/platform/progress.ts",
+      "reason": "只有缺键才回退v2，关键旧键读失败不当空档。"
+    },
+    {
+      "path": "src/platform/web/records.ts",
+      "reason": "缺键undefined与明确坏JSON/null区别；沿用原同步存储。"
+    },
+    {
+      "path": "tests/permanent-rewards.test.ts",
+      "reason": "101项定向奖励/迁移/幂等/拒写/平台回归。"
+    },
+    {
+      "path": "tests/fixtures/legacy-p2-d.json",
+      "reason": "固定历史原运行生成的20关真实存档，离线测试输入。"
+    },
+    {
+      "path": "tests/p2-a2-scope.test.mjs",
+      "reason": "旧中文路径/大图保护转入当前P2-D范围，原断言不删。"
+    },
+    {
+      "path": "tests/p2-b-scope.test.mjs",
+      "reason": "旧12样板/依赖/中文路径保护转入当前P2-D范围，原断言不删。"
+    },
+    {
+      "path": "scripts/audit-p2-d.mjs",
+      "reason": "可重现历史运行、来源审计，不凭文档猜经济来源。"
+    },
+    {
+      "path": "scripts/p2-d-scope.mjs",
+      "reason": "按af3dfb6保护已有源码和12样板，历史范围脚本不改。"
+    },
+    {
+      "path": "scripts/p2-d-regression.mjs",
+      "reason": "临时P1执行副本适配当前卷端输入，哈希与可逆比较保护原业务断言/超时。"
+    },
+    {
+      "path": "tests/p2-d-regression.test.mjs",
+      "reason": "固定原专项字节、业务断言/超时与可归属卷端适配范围。"
+    },
+    {
+      "path": "scripts/verify-p2-d-contract.mjs",
+      "reason": "离线导出实际迁移回执、奖励来源和16/10上界。"
+    },
+    {
+      "path": "scripts/verify-p2-d-wechat.mjs",
+      "reason": "验证本次真实game.js的迁移、拒写、冷恢复及ES2020主路径。"
+    },
+    {
+      "path": "scripts/validate-p2-d.mjs",
+      "reason": "固定20步验收、旧专项临时目录、旧证据与两端dist finally恢复，完整失败日志留存。"
+    },
+    {
+      "path": "scripts/report-p2-d.mjs",
+      "reason": "生成本轮可打开HTML、包体与逐项证据，不改历史报告。"
+    },
+    {
+      "path": "scripts/verify-p2-d.mjs",
+      "reason": "Chrome三尺寸检查离线报告、断链、溢出与状态逐字换行。"
+    }
+  ],
+  "unverified": [
+    "D01按建议默认，待钟麟确认；旧版实际领取却无回执者无法与仅展示失败者区分，不能宣称真实政策已批准。",
+    "只能证明远端main包含af3dfb6；Git引用不能独立证明推送操作者身份或授权链。",
+    "D07仍为单实例本地开发合同，不是可信服务端账本、跨设备一致性或可信随机；持续拒写而从未落盘的操作不能跨进程承诺恢复。",
+    "离线120个合同完成输入仅验奖励表，不是120关正式盘面；P2-E场景槽、P2-F完整经济审查、P3真实服务端/云账号/广告、P4资产与内容扩量未做。",
+    "微信真机、低端绘帧/输入与写存储P95/内存、真实广告及Cocos未验；Chrome和微信API桩不替代真机。",
+    "未执行git add、commit、push或其他Git写操作，未发送消息、对外发布或部署。"
+  ],
+  "regressionScope": [
+    "HANDOFF.md",
+    "src/core/continue-ledger.ts",
+    "src/core/daily.ts",
+    "src/core/progress.ts",
+    "src/core/whole-run.ts",
+    "src/platform/progress.ts",
+    "src/platform/web/records.ts",
+    "src/render/product.ts",
+    "tests/p2-a2-scope.test.mjs",
+    "tests/p2-b-scope.test.mjs"
+  ]
+}

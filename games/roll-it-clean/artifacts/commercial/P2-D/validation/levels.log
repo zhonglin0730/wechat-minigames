@@ -1,0 +1,47 @@
+$ npm run check:levels
+
+> roll-it-clean@0.1.0 check:levels
+> vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/end-fairness.test.ts tests/tutorial-samples.test.ts tests/regular-samples.test.ts tests/midgame-samples.test.ts tests/challenge-samples.test.ts tests/calm-samples.test.ts
+
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/tutorial-samples.test.ts (20 tests) 384ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 314ms
+ ✓ tests/calm-samples.test.ts (86 tests) 1211ms
+ ✓ tests/regular-samples.test.ts (39 tests) 1286ms
+ ✓ tests/content.test.ts (29 tests) 221ms
+ ✓ tests/core.test.ts (32 tests) 93ms
+ ✓ tests/whole-run.test.ts (16 tests) 170ms
+ ✓ tests/geometry.test.ts (29 tests) 27ms
+ ✓ tests/metrics.test.ts (25 tests) 53ms
+ ✓ tests/difficulty.test.ts (32 tests) 434ms
+ ✓ tests/midgame-samples.test.ts (114 tests) 2840ms
+   ✓ M1 > 整关定义合法，续玩后跨幕误卷/机会/连击/提示/唯一凭证保留并冷恢复  306ms
+ ✓ tests/challenge-samples.test.ts (116 tests) 3149ms
+   ✓ C1 > 三错失败→唯一续玩→连续清完，误卷/机会/连击/提示/凭证跨幕及冷恢复保持  332ms
+   ✓ C2 > 三错失败→唯一续玩→连续清完，误卷/机会/连击/提示/凭证跨幕及冷恢复保持  345ms
+   ✓ C2末幕合用→共享连接释放六条→八条自由尾段，真实确认链及正连击冷恢复  315ms
+ ✓ tests/end-fairness.test.ts (80 tests) 9727ms
+   ✓ P1-09真实产品输入的公平性 > 新卷端实际像素优先于旧目标空白扩展，密集第20关可零等待连续清空  488ms
+   ✓ 320px第16关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  329ms
+   ✓ 320px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  354ms
+   ✓ 320px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  420ms
+   ✓ 320px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  509ms
+   ✓ 320px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  585ms
+   ✓ 390px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  300ms
+   ✓ 390px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  389ms
+   ✓ 390px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  465ms
+   ✓ 390px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  577ms
+   ✓ 460px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  302ms
+   ✓ 460px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  364ms
+   ✓ 460px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  559ms
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  605ms
+
+ Test Files  13 passed (13)
+      Tests  642 passed (642)
+   Start at  04:41:16
+   Duration  10.19s (transform 751ms, setup 0ms, collect 4.38s, tests 19.91s, environment 2ms, prepare 656ms)
+
+
+退出码：0

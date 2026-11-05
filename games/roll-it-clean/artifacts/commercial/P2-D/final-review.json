@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "coreGateJobs": 20,
+  "testCount": {
+    "all": 1237,
+    "targeted": 102,
+    "contractTests": 101,
+    "harnessTests": 1,
+    "other": 1135,
+    "proofBounds": [
+      16,
+      10
+    ],
+    "fixedGateSteps": 20,
+    "oldAssertionsRetained": true
+  },
+  "protectedOldFiles": 1468,
+  "oldEvidenceChanged": [],
+  "webDistFilesRestored": 19,
+  "bundle": {
+    "gameJSBytes": 109008,
+    "deltaBytes": 10292,
+    "sha256": "cd874a5dfaee96150564b64bfe0fde2e70e29459d271d53918ff632b4cb3735a",
+    "mainBytes": 109298,
+    "budget": 262144,
+    "restoredDistBytes": 98716,
+    "restoredDistSHA256": "57013cbe7d396d939943e5381d7fa9ca4fa663c10fa74952087a42a4270d1b7c",
+    "offlineExcluded": true
+  },
+  "postGateChanges": [
+    "仅缩短本轮报告标题避免320宽孤字换行，并在HTML验证器增加标题单行断言；无运行时代码变化。"
+  ],
+  "postGateChecks": [
+    "validation/report-final-review.log",
+    "validation/verify-report-final-review.log",
+    "visual-review.json"
+  ],
+  "gitWritesPerformed": false,
+  "externalPublishOrMessages": false
+}

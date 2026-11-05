@@ -1,7 +1,7 @@
 import { parseRecords, type Records } from './records';
 import { parseContinueData,type ContinueData } from './continue-ledger';
 import type { SnapshotIssue } from './snapshot';
-export interface Progress {version:3;bests:Records;currentLevel:number;unlockedLevel:number;tutorialDone:boolean;soundEnabled:boolean;freeContinueUsed:boolean;failureStreaks:Record<number,number>;mistakeRuleSeen:boolean;continueData:ContinueData;challengeState?:unknown;wholeProgress?:unknown;recruitmentData?:unknown;companionCat?:unknown;dailyData?:unknown;loadIssue?:SnapshotIssue;}
+export interface Progress {version:3;bests:Records;currentLevel:number;unlockedLevel:number;tutorialDone:boolean;soundEnabled:boolean;freeContinueUsed:boolean;failureStreaks:Record<number,number>;mistakeRuleSeen:boolean;continueData:ContinueData;challengeState?:unknown;wholeProgress?:unknown;recruitmentData?:unknown;companionCat?:unknown;dailyData?:unknown;permanentData?:unknown;legacyUnmappedFields?:Record<string,unknown>;loadIssue?:SnapshotIssue;}
 const boundedLevel=(value:unknown,count:number)=>typeof value==='number'&&Number.isInteger(value)&&value>=1&&value<=count?value:1;
 export function parseProgress(value:unknown,legacy:unknown,legacySound:unknown,count:number):Progress {
  const row=typeof value==='object'&&value!==null&&!Array.isArray(value)?value as Record<string,unknown>:{};
@@ -15,6 +15,17 @@ export function parseProgress(value:unknown,legacy:unknown,legacySound:unknown,c
  }
  // 旧版最后一关已完成时，新内容发布后继续到11；基线十关仍留在10。
  const currentLevel=row.version===2&&row.currentLevel===10&&bests[10]!==undefined&&count>10?11:current?Math.min(boundedLevel(row.currentLevel,count),unlockedLevel):unlockedLevel;
- const unsupported=row.version!==undefined&&!current||typeof row.continueData==='object'&&row.continueData!==null&&(row.continueData as {version?:unknown}).version!==1;
- return {version:3,bests,currentLevel,unlockedLevel,tutorialDone:current?row.tutorialDone===true:completed.length>0,soundEnabled:current?row.soundEnabled!==false:legacySound!=='off',freeContinueUsed:row.version===3&&row.freeContinueUsed===true,failureStreaks,mistakeRuleSeen:row.version===3&&row.mistakeRuleSeen===true,continueData:parseContinueData(row.continueData,row.version===3&&row.freeContinueUsed===true),...(row.challengeState!==undefined?{challengeState:row.challengeState}:{}),...(row.wholeProgress!==undefined?{wholeProgress:row.wholeProgress}:{}),...(row.recruitmentData!==undefined?{recruitmentData:row.recruitmentData}:{}),...(row.companionCat!==undefined?{companionCat:row.companionCat}:{}),...(row.dailyData!==undefined?{dailyData:row.dailyData}:{}),...(unsupported?{loadIssue:'unsupported-save' as const}:{})};
+ const records=current?row.bests:legacy===''?undefined:legacy;
+ let unsupported=value!==undefined&&value!==''&&!current
+  ||records!==undefined&&(typeof records!=='object'||records===null||Array.isArray(records)||Object.keys(records).length!==Object.keys(bests).length)
+  ||['tutorialDone','soundEnabled','freeContinueUsed','mistakeRuleSeen'].some(k=>row[k]!==undefined&&typeof row[k]!=='boolean')
+  ||['currentLevel','unlockedLevel'].some(k=>row[k]!==undefined&&(!Number.isSafeInteger(row[k])||Number(row[k])<1||Number(row[k])>120))
+  ||row.failureStreaks!==undefined&&(typeof row.failureStreaks!=='object'||row.failureStreaks===null||Array.isArray(row.failureStreaks)
+   ||Object.entries(row.failureStreaks).some(([k,n])=>!/^\d+$/.test(k)||Number(k)<1||Number(k)>120||typeof n!=='number'||!Number.isSafeInteger(n)||n<0||n>2))
+  ||row.legacyUnmappedFields!==undefined&&(typeof row.legacyUnmappedFields!=='object'||row.legacyUnmappedFields===null||Array.isArray(row.legacyUnmappedFields));
+ let continueData:ContinueData;
+ try{continueData=parseContinueData(row.continueData,row.version===3&&row.freeContinueUsed===true);}catch{unsupported=true;continueData=parseContinueData(undefined);}
+ const known=['version','bests','currentLevel','unlockedLevel','tutorialDone','soundEnabled','freeContinueUsed','failureStreaks','mistakeRuleSeen','continueData','challengeState','wholeProgress','recruitmentData','companionCat','dailyData','permanentData','legacyUnmappedFields','loadIssue'];
+ const legacyUnmappedFields={...(typeof row.legacyUnmappedFields==='object'&&row.legacyUnmappedFields!==null?row.legacyUnmappedFields:{}),...Object.fromEntries(Object.entries(row).filter(([key])=>!known.includes(key)))};
+ return {version:3,bests,currentLevel,unlockedLevel,tutorialDone:current?row.tutorialDone===true:completed.length>0,soundEnabled:current?row.soundEnabled!==false:legacySound!=='off',freeContinueUsed:row.version===3&&row.freeContinueUsed===true,failureStreaks,mistakeRuleSeen:row.version===3&&row.mistakeRuleSeen===true,continueData,...(row.challengeState!==undefined?{challengeState:row.challengeState}:{}),...(row.wholeProgress!==undefined?{wholeProgress:row.wholeProgress}:{}),...(row.recruitmentData!==undefined?{recruitmentData:row.recruitmentData}:{}),...(row.companionCat!==undefined?{companionCat:row.companionCat}:{}),...(row.dailyData!==undefined?{dailyData:row.dailyData}:{}),...(row.permanentData!==undefined?{permanentData:row.permanentData}:{}),...(Object.keys(legacyUnmappedFields).length?{legacyUnmappedFields}:{}),...(unsupported?{loadIssue:'unsupported-save' as const}:row.loadIssue?{loadIssue:row.loadIssue as SnapshotIssue}:{})};
 }

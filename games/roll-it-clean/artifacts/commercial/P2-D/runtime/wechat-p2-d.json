@@ -1,0 +1,19 @@
+{
+  "legacy20Migrated": true,
+  "readOnlyColdLoads": true,
+  "d01FlagOnlyEligibleThenClaimed": true,
+  "firstTicketAndChapterTicket": 2,
+  "decorations": 4,
+  "failedWritePreservesOriginal": true,
+  "retryAtomicMigration": true,
+  "claimedColdRecovery": true,
+  "wholeCompletionReplayNoExtraReward": true,
+  "unknownRulesZeroWrites": true,
+  "duplicateTouchEndCallbacks": 10,
+  "removedBuiltins": [
+    "Object.hasOwn",
+    "Array.at",
+    "Array.findLast"
+  ],
+  "realDevice": false
+}

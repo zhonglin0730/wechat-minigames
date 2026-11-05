@@ -8,6 +8,7 @@ import { featuredPlaceholder } from '../core/content-catalog';
 import {emptyDailyData,parseDailyData,featuredQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,
  type DailyData,type FeaturedQuestion,type ServerAccept,type ServerAcceptance} from '../core/daily';
 import { createRecruitmentLedger,emptyRecruitmentData,type RecruitmentData,type DrawReply } from '../core/recruitment';
+import {preparePermanentData,queueMainClear,settlePermanentRewards,legacyMainId,type PermanentData} from '../core/permanent-rewards';
 import { CAT_COLLECTION_PLAYTEST_V1_1 as catRules,disclosedPercentages,parseCompanionCat,type CatId } from '../core/cat-collection';
 import { createRecruitmentVideo,disabledRecruitmentVideo } from '../core/recruitment-video';
 import type { Progress } from '../core/progress';
@@ -30,12 +31,13 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  let matSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,matBackground=host.art.images.background;
  let gameTime=0,lastFrame=host.now(),challengeId:string|undefined,transitionAt=Infinity,pauseReturn:'playing'|'stage-transition'='playing';
  let wholeProgress=mode?.progress,wholeIssue:SnapshotIssue|undefined;
- if(mode&&progress.wholeProgress!==undefined){try{wholeProgress=parseWholeProgress(progress.wholeProgress);}catch{wholeIssue='unsupported-save';}}
+ if(progress.wholeProgress!==undefined){try{wholeProgress=parseWholeProgress(progress.wholeProgress);}catch{wholeIssue='unsupported-save';}}
  const wholeRun=mode?createWholeRun(mode.definition,mode.index,mode.count,wholeProgress!,():boolean=>{
   const events=wholeRun!.state().events;return saveCompletion(events[events.length-1],mode.index+1);
  }):undefined;
  const definitions=mode?(mode.definitions??[mode.definition]).map((definition,i)=>({definition,recordKey:recordAddress(definition).key,levelId:mode.definitions?i+1:mode.index+1})):[];
  let recruitment:ReturnType<typeof createRecruitmentLedger>|undefined,recruitmentIssue:SnapshotIssue|undefined,continueForSave:ContinueData|undefined;
+ let permanent:PermanentData|undefined,permanentForSave:PermanentData|undefined;
  let daily=emptyDailyData(),dailyForSave:DailyData|undefined,dailyIssue:SnapshotIssue|undefined,activeFeatured:FeaturedQuestion|undefined,featuredPreview:FeaturedQuestion|undefined;
  const acceptanceIntents=new Map<string,{reply:ServerAcceptance;taskUnlocked:boolean}>();
  if(mainMode){try{
@@ -46,9 +48,10 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  let companionCat:CatId='orange',companionForSave:CatId|undefined,collectionNotice='',probabilityMode:'normal'|'pity'='normal',drawReply:DrawReply|undefined,exchangeCat:CatId|undefined,exchangeRequestId:string|undefined,requestSerial=0;
  if(mainMode){try{recruitment=createRecruitmentLedger(progress.recruitmentData===undefined?emptyRecruitmentData():progress.recruitmentData,{
   random(){if(!host.random)throw Error('missing-recruitment-random');return host.random();},
-  settle(data){const next=settleDailyTickets(dailyForSave??daily,data);dailyForSave=next.daily;return next.recruitment;},
-  save(data){try{return commitProgress(continueForSave??ledger.state().data,data);}finally{dailyForSave=undefined;}},
- });companionCat=parseCompanionCat(progress.companionCat,recruitment.state().data.collection.ownedCats);}catch{recruitmentIssue='unsupported-save';}}
+  settle(data){const rewards=settlePermanentRewards(permanent!,data);permanentForSave=rewards.permanent;const next=settleDailyTickets(dailyForSave??daily,rewards.recruitment);dailyForSave=next.daily;return next.recruitment;},
+  save(data){try{return commitProgress(continueForSave??ledger.state().data,data);}finally{dailyForSave=undefined;permanentForSave=undefined;}},
+ });companionCat=parseCompanionCat(progress.companionCat,recruitment.state().data.collection.ownedCats);
+ permanent=preparePermanentData(progress,recruitment.state().data,definitions.map(d=>({permanentId:d.definition.id,mainLevel:d.levelId,recordKey:d.recordKey})));}catch{recruitmentIssue='unsupported-save';}}
  const recruitmentVideo=recruitment?createRecruitmentVideo(recruitment,disabledRecruitmentVideo):undefined;
  const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||wholeIssue||recruitmentIssue||dailyIssue||loaded.issue);
  let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??wholeIssue??recruitmentIssue??dailyIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
@@ -62,7 +65,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   for(const event of [...daily.pending]){
    let reply:ServerAcceptance;
    try{const intent=acceptanceIntents.get(event.eventId);reply=intent?.reply??host.serverAccept({...event});
-    const taskUnlocked=intent?.taskUnlocked??(recruitment.state().data.firstRecruitmentTicketGranted||recruitment.state().pendingMainLevels.includes(3));
+    const taskUnlocked=intent?.taskUnlocked??(recruitment.state().data.firstRecruitmentTicketGranted||recruitment.state().pendingMainLevels.includes(3)
+     ||permanent!.firstClears.some(c=>c.mainLevel===3&&permanent!.pendingClearKeys.includes(c.key)));
     const next=acceptCompletion(daily,event.eventId,reply,taskUnlocked);
     if(next===daily)continue;
     acceptanceIntents.set(event.eventId,{reply,taskUnlocked});dailyForSave=next;
@@ -79,6 +83,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function saveCompletion(event:Pick<WholeEvent,'type'|'firstComplete'>|undefined,mainLevel:number):boolean{
   if(event?.type==='level_completed')enqueueCompletion(event.firstComplete);
+  if(mainMode&&event?.type==='level_completed')permanent=queueMainClear(permanent!,{permanentId:mode?mode.definition.id:legacyMainId(levels[mainLevel-1].id),mainLevel,recordKey:mode?recordAddress(mode.definition).key:`legacy-single-v1:${mainLevel}`},'whole-completion');
   if(mainMode&&event?.type==='level_completed'&&event.firstComplete){
    const before=progress;if(recruitment!.completeMainLevel(mainLevel)==='write-failed')return false;
    if(progress!==before){syncDaily();return saved;}
@@ -114,8 +119,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(writeBlocked||mainMode&&!recruitmentData?.collection.ownedCats.includes(selected)){saved=false;return false;}
   let nextDaily=dailyForSave??daily;
   if(activeFeatured&&nextDaily.active)nextDaily={...nextDaily,active:{...nextDaily.active,snapshot:liveSnapshot(continueData)}};
-  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
-  try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;companionCat=selected;daily=nextDaily;}return saved;
+  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
+  try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;companionCat=selected;daily=nextDaily;if(permanentForSave)permanent=permanentForSave;}return saved;
  }
  const ledger=createContinueLedger(progress.continueData,{serverDay:host.serverDay,
   save(continueData){if(!recruitment)return commitProgress(continueData);continueForSave=continueData;try{return recruitment.flush();}finally{continueForSave=undefined;}},
@@ -497,7 +502,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function gameView(){const s=game.state(),w=!activeFeatured?wholeRun?.state():undefined;return {...s,...(w?{total:w.total,delta:w.delta,newRecord:w.delta>0}:{})};}
  function levelLabel(){if(activeFeatured)return dailyWords.inGame(activeFeatured.questionDate);if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
- function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,...publicProgress}=progress;return {...s,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),collection:collectionView(),companionCat,daily:dailyView(),
+ function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,permanentData:storedPermanent,legacyUnmappedFields,...publicProgress}=progress;return {...s,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),permanent:permanent?JSON.parse(JSON.stringify({firstClears:permanent.firstClears,grants:permanent.grants})):undefined,collection:collectionView(),companionCat,daily:dailyView(),
   displayedCats:['playing','pause','failure','rule','stage-transition'].includes(screen)?[companionCat]:['home','win','end'].includes(screen)?ownedCats():[],
   recruitmentResult:drawReply?{...drawReply,...(drawReply.request?{request:{...drawReply.request}}:{})}:undefined,levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...publicProgress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
  function useHint(){if(screen!=='playing'||!game.useHint())return false;persist();return true;}

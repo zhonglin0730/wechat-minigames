@@ -1,0 +1,40 @@
+{
+  "reference": "b4aea92",
+  "scope": "只核仓库已发布过的本地运行代码；不能证明仓库外账号或数据从未获得权益。",
+  "fixture": "tests/fixtures/legacy-p2-d.json",
+  "fixtureSHA256": "62b0e869e5fcedf47cd93aa059b6fabe7cdb9b4095dccf2ea42086621d6ab995",
+  "oldStorage": [
+    "roll-it-clean:records:v1",
+    "roll-it-clean:save:v2",
+    "roll-it-clean:save:v3"
+  ],
+  "sourceHashes": {
+    "src/core/progress.ts": "4ccfaae1bc6c53e8c6c30bbc747200469ba18b9d8117d2edc9f969c3f821354a",
+    "src/render/product.ts": "72a34369448349ea0aca367b8ade9ae27f81453a956eb8f4f4f2dac56fa3384d",
+    "src/core/levels.ts": "e0f7a3e813fddc697e3f3d87f846ef874fa22ef01196eaf1628cc46dd710daf5",
+    "src/core/difficulty-levels.ts": "d9b4df9f0135228031374e1521876075fa21a98b73ce260a328d5784a47ac043",
+    "src/platform/web/index.ts": "1b6186d269953abfda9fb097bab867eb2ce7fd8edfce065aa6f500ffec8d886f",
+    "src/platform/wechat/index.ts": "16cf42d1209adf0acf21c4126cf3c229322142371ec5560f1c57808de7aa2f3d"
+  },
+  "oldFlag": {
+    "writer": "src/render/product.ts:fail",
+    "evidence": "打开失败页就置true；resumeFailure没有领取回执写入。",
+    "indistinguishableAfterClaim": true
+  },
+  "oldEconomy": {
+    "auditedRuntimeFiles": 37,
+    "writers": [],
+    "conclusion": "b4aea92运行源码没有猫券币账本，不凭v1.0设计价格表创造转换规则。无法证明的额外旧字段原样存入legacyUnmappedFields和迁移回执，不变重复爪印。"
+  },
+  "currentSources": {
+    "initial": "core/cat-collection.initialCatCollection:orange",
+    "directGift": "core/recruitment.settleCompletions:calico",
+    "firstTicket": "firstRecruitmentTicketGranted持久回执，消耗券后仍保留",
+    "draws": "core/recruitment.resolveDraw仅granted扣券/授猫或印",
+    "exchange": "core/recruitment.exchange同档扣3印授猫",
+    "daily": "core/daily.ticketGrants唯一键与两集合接纳事实"
+  },
+  "mapping": "逐条1–20数字bests证明旧单幕整关；只迁已有条目。主线多幕仅匹配当前正式定义的有版本recordAddress和completed，不按最高关、样板sourceProgress、旧满分或日题推断。",
+  "d01": "按建议默认，待钟麟确认；仅旧flag恢复一次资格，真实claimed/教学granted凭证不补；沿用TEACHING_MIGRATION_ID。",
+  "authority": "D07本地开发合同；无真实服务端、云账号、外发或部署。"
+}

@@ -1,5 +1,6 @@
 import type {ChallengeSnapshot} from './snapshot';
 import type {RecruitmentData} from './recruitment';
+import {LOCAL_ACCOUNT_ID} from './permanent-rewards';
 
 export const DAILY_TICKET_RULE={tickets:1,requiredDistinct:2,maxClaimsPerDay:1,unlocksAfterMainLevel:3} as const;
 export const FEATURED_LIST_VERSION='featured-fixture-list-v1';
@@ -15,7 +16,7 @@ export interface DailyData {
  version:1;accountId:'local-development-account';pending:CompletionEvent[];accepted:AcceptedCompletion[];ticketGrants:string[];
  featuredRecords:Record<string,number>;active:({question:FeaturedQuestion;challengeId:string;snapshot:ChallengeSnapshot|null})|null;
 }
-export function emptyDailyData():DailyData {return {version:1,accountId:'local-development-account',pending:[],accepted:[],ticketGrants:[],featuredRecords:{},active:null};}
+export function emptyDailyData():DailyData {return {version:1,accountId:LOCAL_ACCOUNT_ID,pending:[],accepted:[],ticketGrants:[],featuredRecords:{},active:null};}
 export function isDay(value:unknown):value is string {
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
  const [y,m,d]=value.split('-').map(Number),days=[31,y%4===0&&(y%100!==0||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
@@ -50,7 +51,7 @@ function validQuestion(value:unknown):value is FeaturedQuestion {
  return object(value)&&isDay(value.questionDate)&&value.listVersion===FEATURED_LIST_VERSION&&value.questionId==='placeholder-main-1';
 }
 export function parseDailyData(value:unknown):DailyData {
- if(!object(value)||value.version!==1||value.accountId!=='local-development-account')throw Error('unsupported-daily-data');
+ if(!object(value)||value.version!==1||value.accountId!==LOCAL_ACCOUNT_ID)throw Error('unsupported-daily-data');
  if(!Array.isArray(value.pending)||!value.pending.every(validEvent)||!Array.isArray(value.accepted)||!value.accepted.every(row=>object(row)&&validEvent(row.event)&&isDay(row.completionDay)&&typeof row.taskUnlocked==='boolean')
   ||!Array.isArray(value.ticketGrants)||!value.ticketGrants.every(k=>typeof k==='string')||!object(value.featuredRecords)
   ||!Object.entries(value.featuredRecords).every(([key,n])=>{try{const q=JSON.parse(key);return Array.isArray(q)&&validQuestion({questionDate:q[0],listVersion:q[1],questionId:q[2]})&&q.length===3&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n%100===0;}catch{return false;}})
