@@ -1,0 +1,435 @@
+{
+  "name": "unopened-atlas",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-atlas-320.png",
+  "screen": "cats",
+  "texts": [
+    {
+      "label": "猫咪图鉴",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 20.444444596767426,
+      "bottom": 41.77777808904648
+    },
+    {
+      "label": "小橘",
+      "left": 96.00009565883283,
+      "right": 127.99990601009722,
+      "top": 72.88888943195343,
+      "bottom": 89.77777844667435
+    },
+    {
+      "label": "已拥有",
+      "left": 97.33343578378435,
+      "right": 126.6665658851457,
+      "top": 94.22222292423248,
+      "bottom": 105.77777856588364
+    },
+    {
+      "label": "初始拥有",
+      "left": 66.6668027970536,
+      "right": 105.77764293220207,
+      "top": 112.88888972997665,
+      "bottom": 124.44444537162781
+    },
+    {
+      "label": "不进奖池",
+      "left": 68.44447208113161,
+      "right": 103.99997364812407,
+      "top": 126.22222316265106,
+      "bottom": 136.8888899087906
+    },
+    {
+      "label": "花花",
+      "left": 181.37506916818984,
+      "right": 204.40271148385636,
+      "top": 77.33333390951157,
+      "bottom": 90.66666734218597
+    },
+    {
+      "label": "开发占位",
+      "left": 172.3611666487741,
+      "right": 213.41661400327212,
+      "top": 91.5555562376976,
+      "bottom": 103.11111187934875
+    },
+    {
+      "label": "花花",
+      "left": 243.55565231376295,
+      "right": 275.55546266502733,
+      "top": 72.88888943195343,
+      "bottom": 88.88888955116272
+    },
+    {
+      "label": "未开放",
+      "left": 244.88899243871447,
+      "right": 274.2221225400758,
+      "top": 94.22222292423248,
+      "bottom": 105.77777856588364
+    },
+    {
+      "label": "主线第 1 关首通赠送",
+      "left": 189.56298291192024,
+      "right": 277.99257612719566,
+      "top": 112.88888972997665,
+      "bottom": 124.44444537162781
+    },
+    {
+      "label": "不进奖池",
+      "left": 216.00002873606172,
+      "right": 251.55553030305418,
+      "top": 126.22222316265106,
+      "bottom": 136.8888899087906
+    },
+    {
+      "label": "墨墨",
+      "left": 96.00009565883283,
+      "right": 127.99990601009722,
+      "top": 192.8888903260231,
+      "bottom": 207.11111265420914
+    },
+    {
+      "label": "未开放",
+      "left": 97.33343578378435,
+      "right": 126.6665658851457,
+      "top": 213.33333492279053,
+      "bottom": 224.88889056444168
+    },
+    {
+      "label": "主线第 3 关首通",
+      "left": 51.785136290777245,
+      "right": 120.65930943847843,
+      "top": 232.0000017285347,
+      "bottom": 243.55555737018585
+    },
+    {
+      "label": "阿狸",
+      "left": 181.37506916818984,
+      "right": 204.40271148385636,
+      "top": 197.33333480358124,
+      "bottom": 209.77777934074402
+    },
+    {
+      "label": "开发占位",
+      "left": 172.3611666487741,
+      "right": 213.41661400327212,
+      "top": 210.66666823625565,
+      "bottom": 222.2222238779068
+    },
+    {
+      "label": "阿狸",
+      "left": 243.55565231376295,
+      "right": 275.55546266502733,
+      "top": 192.00000143051147,
+      "bottom": 208.8888904452324
+    },
+    {
+      "label": "未开放",
+      "left": 244.88899243871447,
+      "right": 274.2221225400758,
+      "top": 213.33333492279053,
+      "bottom": 224.88889056444168
+    },
+    {
+      "label": "主线第 10 关首通",
+      "left": 196.45627316510217,
+      "right": 271.09928587401373,
+      "top": 232.0000017285347,
+      "bottom": 243.55555737018585
+    },
+    {
+      "label": "团团",
+      "left": 33.819512513259724,
+      "right": 56.84715482892625,
+      "top": 316.4444468021393,
+      "bottom": 328.00000244379044
+    },
+    {
+      "label": "开发占位",
+      "left": 24.805609993843973,
+      "right": 65.861057348342,
+      "top": 329.7777802348137,
+      "bottom": 341.33333587646484
+    },
+    {
+      "label": "团团",
+      "left": 96.00009565883283,
+      "right": 127.99990601009722,
+      "top": 312.00000232458115,
+      "bottom": 327.1111135482788
+    },
+    {
+      "label": "未开放",
+      "left": 97.33343578378435,
+      "right": 126.6665658851457,
+      "top": 332.4444469213486,
+      "bottom": 344.0000025629997
+    },
+    {
+      "label": "主线第 20 关首通",
+      "left": 48.90071651017206,
+      "right": 123.54372921908362,
+      "top": 351.11111372709274,
+      "bottom": 362.6666693687439
+    },
+    {
+      "label": "点点",
+      "left": 243.55565231376295,
+      "right": 275.55546266502733,
+      "top": 311.1111134290695,
+      "bottom": 327.1111135482788
+    },
+    {
+      "label": "未开放",
+      "left": 244.88899243871447,
+      "right": 274.2221225400758,
+      "top": 332.4444469213486,
+      "bottom": 344.0000025629997
+    },
+    {
+      "label": "主线第 40 关首通",
+      "left": 196.45627316510217,
+      "right": 271.09928587401373,
+      "top": 351.11111372709274,
+      "bottom": 362.6666693687439
+    },
+    {
+      "label": "银豆",
+      "left": 33.819512513259724,
+      "right": 56.84715482892625,
+      "top": 435.5555588006973,
+      "bottom": 448.0000033378601
+    },
+    {
+      "label": "开发占位",
+      "left": 24.805609993843973,
+      "right": 65.861057348342,
+      "top": 448.88889223337173,
+      "bottom": 460.4444478750229
+    },
+    {
+      "label": "银豆",
+      "left": 96.00009565883283,
+      "right": 127.99990601009722,
+      "top": 430.22222542762756,
+      "bottom": 446.22222554683685
+    },
+    {
+      "label": "未开放",
+      "left": 97.33343578378435,
+      "right": 126.6665658851457,
+      "top": 451.5555589199066,
+      "bottom": 463.11111456155777
+    },
+    {
+      "label": "主线第 70 关首通",
+      "left": 48.90071651017206,
+      "right": 123.54372921908362,
+      "top": 470.2222257256508,
+      "bottom": 481.77778136730194
+    },
+    {
+      "label": "糯糯",
+      "left": 243.55565231376295,
+      "right": 275.55546266502733,
+      "top": 430.22222542762756,
+      "bottom": 447.1111144423485
+    },
+    {
+      "label": "未开放",
+      "left": 244.88899243871447,
+      "right": 274.2221225400758,
+      "top": 451.5555589199066,
+      "bottom": 463.11111456155777
+    },
+    {
+      "label": "主线第 100 关首通",
+      "left": 193.571853384497,
+      "right": 273.9837056546189,
+      "top": 470.2222257256508,
+      "bottom": 481.77778136730194
+    },
+    {
+      "label": "陪伴只换外观，不影响玩法",
+      "left": 90.66658596197703,
+      "right": 229.33341642220876,
+      "top": 756.8888945281506,
+      "bottom": 770.222227960825
+    },
+    {
+      "label": "返回",
+      "left": 26.666639738612503,
+      "right": 55.1111386484572,
+      "top": 25.77777796983719,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "招募",
+      "left": 138.66673551665463,
+      "right": 181.33326686753117,
+      "top": 790.6666725575924,
+      "bottom": 812.0000060498714
+    },
+    {
+      "label": "小橘陪伴中",
+      "left": 49.77771033181034,
+      "right": 120.88895760642208,
+      "top": 148.44444555044174,
+      "bottom": 163.5555567741394
+    }
+  ],
+  "images": [
+    "http://127.0.0.1:5185/assets/clay/background.webp",
+    "http://127.0.0.1:5185/assets/clay/orange.png",
+    "http://127.0.0.1:5185/assets/clay/black.png",
+    "http://127.0.0.1:5185/assets/clay/siamese.png",
+    "http://127.0.0.1:5185/assets/clay/ragdoll.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/button.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png"
+  ],
+  "collection": {
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[]]",
+    "draw_tickets": 0,
+    "duplicateMarks": 0,
+    "consecutiveDuplicates": 0,
+    "pityRemaining": 2,
+    "pity": false,
+    "canDraw": false,
+    "canExchange": false,
+    "video": "locked",
+    "nextAchievement": {
+      "id": "black",
+      "name": "墨墨",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 3,
+      "poolWeight": 25
+    },
+    "unlocked": [],
+    "exchangeCandidates": [],
+    "cats": [
+      {
+        "id": "orange",
+        "name": "小橘",
+        "acquisition": "initial_owned",
+        "unlockMainLevel": 0,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "calico",
+        "name": "花花",
+        "acquisition": "first_clear_direct_grant",
+        "unlockMainLevel": 1,
+        "poolWeight": 0,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "tabby",
+        "name": "阿狸",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 10,
+        "poolWeight": 25,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "british",
+        "name": "团团",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 20,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "siamese",
+        "name": "点点",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 40,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "american",
+        "name": "银豆",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 70,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "ragdoll",
+        "name": "糯糯",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 100,
+        "poolWeight": 5,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      }
+    ]
+  },
+  "displayedCats": [],
+  "companionCat": "orange",
+  "controls": [
+    {
+      "id": "collection-home",
+      "label": "返回",
+      "x": 12,
+      "y": 13,
+      "w": 68,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "recruitment",
+      "label": "招募",
+      "x": 90,
+      "y": 878.5,
+      "w": 180,
+      "h": 48,
+      "primary": true
+    },
+    {
+      "id": "companion-orange",
+      "label": "小橘陪伴中",
+      "x": 26,
+      "y": 153,
+      "w": 140,
+      "h": 44,
+      "primary": false,
+      "disabled": true
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 109,
+    "w": 344,
+    "h": 779.5
+  }
+}

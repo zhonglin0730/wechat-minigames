@@ -1,0 +1,40 @@
+{
+  "authority": "revision.json.cat_collection、free_recruitment_tickets与ads为规则依据；P2-B运行规则不改原权重、门槛和保底。",
+  "collection": "图鉴8猫，以持久所有权/已首通最高主线关分为已拥有、已开放未拥有、未开放。小橘初始拥有、花花主线1首通直赠均不进池。缺少花花/阿狸/团团/银豆猫图时显示开发占位；资源加载失败也不伪装已有猫图。未拥有无陪伴按钮。",
+  "probabilities": "recruitmentPool同时给出normalProbabilities与pityProbabilities，分别按已开放池猫（含已拥有）和已开放未拥有池猫的实际权重归一；未开放/非池为0，无候选时合计0。底层抽取保持精确权重比，公示两位小数用最大余数法分配0.01%，使有候选时各自显示合计100.00%，不出现100.01%。页面可见rulesVersion和完整poolVersion；beginDraw使用同一poolVersion。",
+  "privacy": "UI只读ledger.state()/pool()脱敏视图。begin→prepared、准备/授予拒写、冷载待处理都不含catId/reward；仅granted结果可显示。Product公开progress剔除原始recruitmentData；结果视图另行复制，调试视图无法改写私有结果。证据仅记录脱敏UI状态，不输出prepared内账候选。",
+  "ticket": "券按钮经beginDraw→resolveDraw；同ID重试/冷载待处理不重取random，只扣一次券。新猫与重复+1印分别显示。无券禁用并说明主线3首通永久1券来源，不连接购买、分享、章券或日券流程。",
+  "video": "RecruitmentVideoHost.availability/request与RecruitmentVideoResponse（draw_request_id、poolVersion、result）定义后续视频入口。先校验候选与pending，再判host可用；准备写入成功才request。rewarded通过同一resolveDraw，dismissed/unavailable不扣券、不改印/保底；全拥有先关闭，连host可用性与视频请求都不调用。默认not-integrated禁用桩，页面标明视频招募待P3-D接入；无真实广告/频控。",
+  "exchange": "玩家从已开放未拥有池猫中选择，再确认；同一exchange_request_id在单条Progress同步替换内扣3印并授猫。拒写保留原印和原所有权，重试沿用ID；兑换不清保底，无候选/不足印/pending禁用。",
+  "companion": "Progress.version=3与recruitmentData.version=2均不升版，新增可选Progress.companionCat：旧P2-A2字段缺失默认小橘，不在载入时写档。已存在的未知/未拥有/坏结构陪伴在载入时拒写；选择入口校验所有权；commitProgress用本次实际合同所有权再拦未拥有。候选只在host.save成功后成为当前陪伴，失败保留原选择。保存仍走原键一次整条替换，prepared/成绩/续玩/快照完整保留。",
+  "presentation": "关内底部仅画一只当前陪伴；连卷反馈后短暂上下反应，位移限于底部预留条，不改变卷端/命中/分数/机会。首页与结算按已拥有列表画单猫，移除六猫群整体图的调用；缺图开发占位，不增加属性、等级、饥饿、专属续玩或加成。",
+  "stopped": "当前池全拥有关闭券、视频与兑换入口，券/印/连续重复计数保留并显示；显示下一只猫的主线首通开放目标，无下一池猫则显示奖池猫已全部收集。",
+  "legacy": "只核对当前src，未发现v1.0购猫/通关币入口，未将旧文档商店接入招募；没有依赖/新素材/商城/内购/价格/货币/分享得券，也未擅自删除历史文件。",
+  "protection": "复用P1-17 snapshotEvidence/restoreEvidence，保护P1、P2-A、P2-A2和原dist及开工未跟踪/忽略文件。本轮输出仅写P2-B。新包字节/sha在恢复前捕获，报告重算实际主包与write:false哈希核对，不能拿恢复后71795冒充新包。12样板坐标、依赖、平台适配均与1f44419保持。",
+  "tests": {
+    "related": 154,
+    "recruitment": 151,
+    "total": 305,
+    "newP2B": 44,
+    "oldRecruitment": 107
+  },
+  "validation": "固定12步：相关回归（含P1-17保护器/新源码范围）→P2-A/A2/B→tsc→架构及预算检查→Web构建→旧Chrome全流程→P2-B三尺寸真实UI→微信构建→旧四组桩→P2-B两组及边界桩→恢复旧证据→HTML报告/Chrome离线报告。旧P2-A2源码范围门属于历史切片，本片以1f44419为范围基线，继承其中文路径/大文件检查；旧107项招募及集成不变。",
+  "screenshots": {
+    "count": 40,
+    "viewports": [
+      320,
+      390,
+      1280
+    ],
+    "fixtureBoundary": "高关开放/资源数由固定本地开发档构造，普通→两次实际重复→保底→选猫→确认→所有权→选陪伴→真实关1清空走可见按钮和卷端。未新增正式40/70/100关，也不声称这些fixture是真实通关进度。",
+    "manualReview": "自动文字边界通过；本轮原图人工目检待登记"
+  },
+  "performance": "无新图片/音频/字体/SDK/依赖；随机和写档仅在玩家招募/兑换/陪伴选择等动作触发，打开图鉴和切概率不取随机不写档。体积按真实新构建记录，离线证明/截图/诊断工具不进默认微信包。微信低端绘帧、输入P95、猫新增绘制耗时和内存需真机，未以Chrome/桩冒充。",
+  "boundaries": [
+    "本地开发随机，正式抽取与平台随机奖励/概率公示适用要求由D06核实、P3-D服务端落实。",
+    "D07单实例单机本地合同，无云账号、可信随机、跨设备钱包或正式账号原子事务。",
+    "未接真实广告/频控（P3-C/D）、章券/日券全量（P2-D/C）、场景装饰（P2-E）、完整猫资产（P4-C）。",
+    "微信真机、低端P95与内存、Cocos编辑器、真实平台准入/随机奖励适用要求未验证；未部署发行。",
+    "未执行git add、commit、push或其他Git写操作。"
+  ]
+}

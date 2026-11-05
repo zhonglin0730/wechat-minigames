@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "assets": "真实资源就绪",
+      "atlas": true,
+      "normalAndPity": true,
+      "ticketDraws": 2,
+      "exchangeAtomic": true,
+      "pityRetained": true,
+      "companionPersisted": true,
+      "oneInLevel": true,
+      "settlementOwnedOnly": true,
+      "reload": true,
+      "realVideoRequests": 0
+    },
+    {
+      "assets": "分包失败开发占位",
+      "atlas": true,
+      "normalAndPity": true,
+      "ticketDraws": 2,
+      "exchangeAtomic": true,
+      "pityRetained": true,
+      "companionPersisted": true,
+      "oneInLevel": true,
+      "settlementOwnedOnly": true,
+      "reload": true,
+      "realVideoRequests": 0
+    }
+  ],
+  "allOwned": {
+    "entriesDisabled": true,
+    "resourcesPreserved": true,
+    "noVideoRequest": true
+  },
+  "invalidCompanionRefused": true,
+  "realDevice": false
+}

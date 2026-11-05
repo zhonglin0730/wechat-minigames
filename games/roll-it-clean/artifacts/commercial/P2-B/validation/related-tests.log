@@ -1,0 +1,24 @@
+$ npx vitest run tests/continue-ledger.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/snapshot.test.ts tests/product.test.ts tests/records.test.ts tests/content.test.ts tests/p1-17-evidence.test.mjs tests/p2-a2-scope.test.mjs tests/p2-b-scope.test.mjs --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-B/validation/related-tests.json
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/continue-ledger.test.ts (33 tests) 29ms
+ ✓ tests/records.test.ts (8 tests) 129ms
+ ✓ tests/p1-17-evidence.test.mjs (1 test) 9ms
+ ✓ tests/whole-run.test.ts (16 tests) 190ms
+ ✓ tests/content.test.ts (29 tests) 262ms
+ ✓ tests/p2-b-scope.test.mjs (2 tests) 4ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 331ms
+ ✓ tests/snapshot.test.ts (27 tests) 342ms
+ ✓ tests/p2-a2-scope.test.mjs (2 tests) 3ms
+ ✓ tests/product.test.ts (12 tests) 438ms
+   ✓ 完整产品流程 > 逐关清空、结算三入口、顺序解锁、总分、完结与重玩不重复累计  387ms
+
+ Test Files  10 passed (10)
+      Tests  154 passed (154)
+   Start at  02:22:37
+   Duration  840ms (transform 509ms, setup 0ms, collect 1.44s, tests 1.74s, environment 1ms, prepare 582ms)
+
+JSON report written to /workspace/wechat-minigames/games/roll-it-clean/artifacts/commercial/P2-B/validation/related-tests.json
+
+退出码：0

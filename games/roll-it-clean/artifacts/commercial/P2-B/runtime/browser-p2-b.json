@@ -1,0 +1,749 @@
+{
+  "flows": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "version": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+      "twoActualDuplicates": true,
+      "exchangeAtomic": true,
+      "pityRetained": true,
+      "companionPersisted": true,
+      "oneInLevel": true,
+      "settlementOwnedOnly": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "version": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+      "twoActualDuplicates": true,
+      "exchangeAtomic": true,
+      "pityRetained": true,
+      "companionPersisted": true,
+      "oneInLevel": true,
+      "settlementOwnedOnly": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "version": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+      "twoActualDuplicates": true,
+      "exchangeAtomic": true,
+      "pityRetained": true,
+      "companionPersisted": true,
+      "oneInLevel": true,
+      "settlementOwnedOnly": true
+    }
+  ],
+  "renders": [
+    {
+      "name": "unopened-atlas",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-atlas-320.png",
+      "screen": "cats",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "unopened-recruitment",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-recruitment-320.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "normal-probabilities",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/normal-probabilities-320.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "duplicate-result",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/duplicate-result-320.png",
+      "screen": "recruitment-result",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "pity-probabilities",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/pity-probabilities-320.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "exchange-select",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-select-320.png",
+      "screen": "exchange",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "exchange-confirm",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-confirm-320.png",
+      "screen": "exchange-confirm",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "exchange-owned",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-owned-320.png",
+      "screen": "exchange-result",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "companion-selected",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/companion-selected-320.png",
+      "screen": "cats",
+      "displayedCats": [],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-320.png",
+      "screen": "playing",
+      "displayedCats": [
+        "black"
+      ],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "settlement-owned-only",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/settlement-owned-only-320.png",
+      "screen": "win",
+      "displayedCats": [
+        "orange",
+        "calico",
+        "black",
+        "british"
+      ],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "all-current-owned",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/all-current-owned-320.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "all-collected",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/all-collected-320.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "unopened-atlas",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-atlas-390.png",
+      "screen": "cats",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "unopened-recruitment",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-recruitment-390.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "normal-probabilities",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/normal-probabilities-390.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "duplicate-result",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/duplicate-result-390.png",
+      "screen": "recruitment-result",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "pity-probabilities",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/pity-probabilities-390.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "exchange-select",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-select-390.png",
+      "screen": "exchange",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "exchange-confirm",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-confirm-390.png",
+      "screen": "exchange-confirm",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "exchange-owned",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-owned-390.png",
+      "screen": "exchange-result",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "companion-selected",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/companion-selected-390.png",
+      "screen": "cats",
+      "displayedCats": [],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-390.png",
+      "screen": "playing",
+      "displayedCats": [
+        "black"
+      ],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "settlement-owned-only",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/settlement-owned-only-390.png",
+      "screen": "win",
+      "displayedCats": [
+        "orange",
+        "calico",
+        "black",
+        "british"
+      ],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "all-current-owned",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/all-current-owned-390.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "all-collected",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/all-collected-390.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "unopened-atlas",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-atlas-1280.png",
+      "screen": "cats",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "unopened-recruitment",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/unopened-recruitment-1280.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "normal-probabilities",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/normal-probabilities-1280.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "duplicate-result",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/duplicate-result-1280.png",
+      "screen": "recruitment-result",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "pity-probabilities",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/pity-probabilities-1280.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "exchange-select",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-select-1280.png",
+      "screen": "exchange",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "exchange-confirm",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-confirm-1280.png",
+      "screen": "exchange-confirm",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "exchange-owned",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-owned-1280.png",
+      "screen": "exchange-result",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "companion-selected",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/companion-selected-1280.png",
+      "screen": "cats",
+      "displayedCats": [],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-1280.png",
+      "screen": "playing",
+      "displayedCats": [
+        "black"
+      ],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "settlement-owned-only",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/settlement-owned-only-1280.png",
+      "screen": "win",
+      "displayedCats": [
+        "orange",
+        "calico",
+        "black",
+        "british"
+      ],
+      "companionCat": "black",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "all-current-owned",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/all-current-owned-1280.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "all-collected",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/all-collected-1280.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "prepared-redacted",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-B/screenshots/prepared-redacted-390.png",
+      "screen": "recruitment",
+      "displayedCats": [],
+      "companionCat": "orange",
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    }
+  ],
+  "errors": [],
+  "realDevice": false,
+  "scope": "Chrome实渲染与本地开发档；高关进度为fixture，未新增正式关卡或广告"
+}

@@ -1,0 +1,211 @@
+{
+  "name": "exchange-confirm",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-confirm-390.png",
+  "screen": "exchange-confirm",
+  "texts": [
+    {
+      "label": "确认兑换",
+      "left": 143.00017054876298,
+      "right": 246.99984375635177,
+      "top": 193.41667376114773,
+      "bottom": 219.41667471482205
+    },
+    {
+      "label": "团团",
+      "left": 177.6666401227303,
+      "right": 212.33337418238443,
+      "top": 288.75001059128687,
+      "bottom": 305.0000111873333
+    },
+    {
+      "label": "开发占位",
+      "left": 168.99980783461797,
+      "right": 221.00020647049678,
+      "top": 306.0833445604031,
+      "bottom": 321.25001178337976
+    },
+    {
+      "label": "团团",
+      "left": 169.00008885066018,
+      "right": 220.99992545445457,
+      "top": 378.6666805560772,
+      "bottom": 403.58334813668176
+    },
+    {
+      "label": "用 3 印兑换团团？",
+      "left": 125.28520852914971,
+      "right": 264.71480577596503,
+      "top": 427.41668234421655,
+      "bottom": 446.9166830594723
+    },
+    {
+      "label": "兑换不改变保底计数",
+      "left": 131.62493044137682,
+      "right": 258.3750838637379,
+      "top": 464.2500170285885,
+      "bottom": 480.50001762463495
+    },
+    {
+      "label": "确认",
+      "left": 169.00008885066018,
+      "right": 220.99992545445457,
+      "top": 518.4166856820767,
+      "bottom": 544.416686635751
+    },
+    {
+      "label": "再选一只",
+      "left": 160.33327309290326,
+      "right": 229.6667412122115,
+      "top": 593.1666884238904,
+      "bottom": 611.5833557660764
+    }
+  ],
+  "images": [
+    "http://127.0.0.1:5185/assets/clay/background.webp",
+    "http://127.0.0.1:5185/assets/clay/button.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png"
+  ],
+  "collection": {
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+    "draw_tickets": 5,
+    "duplicateMarks": 3,
+    "consecutiveDuplicates": 2,
+    "pityRemaining": 0,
+    "pity": true,
+    "canDraw": true,
+    "canExchange": true,
+    "video": "not-integrated",
+    "nextAchievement": {
+      "id": "siamese",
+      "name": "点点",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 40,
+      "poolWeight": 15
+    },
+    "unlocked": [
+      "black",
+      "tabby",
+      "british"
+    ],
+    "exchangeCandidates": [
+      "tabby",
+      "british"
+    ],
+    "cats": [
+      {
+        "id": "orange",
+        "name": "小橘",
+        "acquisition": "initial_owned",
+        "unlockMainLevel": 0,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "calico",
+        "name": "花花",
+        "acquisition": "first_clear_direct_grant",
+        "unlockMainLevel": 1,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25,
+        "status": "owned",
+        "normalPercent": 38.46,
+        "pityPercent": 0
+      },
+      {
+        "id": "tabby",
+        "name": "阿狸",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 10,
+        "poolWeight": 25,
+        "status": "unowned",
+        "normalPercent": 38.46,
+        "pityPercent": 62.5
+      },
+      {
+        "id": "british",
+        "name": "团团",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 20,
+        "poolWeight": 15,
+        "status": "unowned",
+        "normalPercent": 23.08,
+        "pityPercent": 37.5
+      },
+      {
+        "id": "siamese",
+        "name": "点点",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 40,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "american",
+        "name": "银豆",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 70,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "ragdoll",
+        "name": "糯糯",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 100,
+        "poolWeight": 5,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      }
+    ]
+  },
+  "displayedCats": [],
+  "companionCat": "orange",
+  "controls": [
+    {
+      "id": "exchange-confirm",
+      "label": "确认",
+      "x": 64,
+      "y": 465.53846153846155,
+      "w": 232,
+      "h": 52,
+      "primary": true,
+      "disabled": false
+    },
+    {
+      "id": "exchange",
+      "label": "再选一只",
+      "x": 64,
+      "y": 531.5384615384615,
+      "w": 232,
+      "h": 48,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 107.38461538461539,
+    "w": 344,
+    "h": 612.3076923076924
+  }
+}

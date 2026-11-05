@@ -1,6 +1,20 @@
 # 交接
 
-## 商业 v1.1 P2-A2：主线首通接招募账本与关3券（当前，无UI）
+## 商业 v1.1 P2-B：招募图鉴、重复兑换与陪伴猫（当前，本地开发合同）
+
+- 首页进入8猫图鉴与招募页。小橘/花花不入池，图鉴只显示获得方式/开放条件；未拥有没有陪伴按钮。缺少花花/阿狸/团团/银豆图时如实画“开发占位”，不借六猫群冒充所有权，不新增素材。当前src未发现v1.0购猫/通关币入口，未接旧商店、未删历史文档。
+- 普通/保底概率来自`recruitmentPool.normalProbabilities/pityProbabilities`，分别包含已开放（含已有）/已开放未拥有；底层保留精确权重比，两位小数公示用最大余数法补齐100.00%，空表合计0。页面完整显示`rulesVersion/poolVersion`，抽取冻结同一版本；不得把UI数字再手写成权重常量。
+- UI只消费脱敏`ledger.state()/pool()`，`drawReply`公开时再复制；准备/授予拒写与冷载prepared仍无`catId/reward`，原始`progress.recruitmentData`不公开，不为调试/截图输出prepared内账。新猫与重复+1印分开，重试用同ID；兑换先选猫再确认，扣3印与授予同次整条替换且不清保底。全当前池拥有关闭招募/视频/兑换，券、印与连续重复计数保留并显示，下一成就目标仍可见。
+- `recruitment-video.ts`仅定义可用性与`draw_request_id/poolVersion/result`回调合同，默认`not-integrated`禁用桩；准备写成功才请求视频，取消/不可用不改券/印/保底，全拥有连host可用性和request都不调用。P3-D接真实视频时沿用同池/保底，不把桩或注入测试RNG当可信抽取，不在本片加频控。
+- `Progress.version=3`追加可选`companionCat`，`recruitmentData.version=2`不升版；旧P2-A2档字段缺失默认小橘且载入不写档，其他原字段不迁移/补发。明确存在的未知/未拥有/坏结构陪伴拒写，不能默默回退。载入、选择与最终`commitProgress`均拦未拥有；选择候选仅在原Progress整条同步保存成功后生效，拒写保留原陪伴。外观选择允许与prepared共存，冻结结果与所有权不变。关内仅一只，在底部预留条内做短反应；首页/结算按已拥有列表画单猫与占位，禁用六猫群整体图。
+- 新门`node scripts/validate-p2-b.mjs`固定12步并写`artifacts/commercial/P2-B/`。复用P1-17保护器覆盖P1/P2-A/P2-A2及原有未跟踪/忽略文件。构建临时写dist后，先捕获新game.js字节/sha/主包，再恢复开工字节；报告用write:false核对新包，原dist的71795绝不能冒充新包。可审查新包另存`P2-B/runtime/game.js`，不自行更新已提交dist。
+- 本片范围基线为`1f44419`；旧P2-A2范围门按无UI历史切片保留，新P2-B范围门继承中文路径/>1MiB原图/12样板保护回归。107项旧招募/证明/A2集成继续跑；不改12样板坐标、依赖或两端平台适配。Chrome高关开放与资源用固定本地fixture，普通→连续两次重复→兑换→选陪伴→真实关1清空走可见交互，不能把fixture说成正式40/70/100关通关。
+- 旧`verify-browser.mjs`曾断言底部恰好两只猫，P2-B要求改为只显示当前陪伴一只；同步更新该断言并保留尺寸/不侵入盘面或安全区检查，不能为了让旧断言绿而画额外猫。其余全关真实点按、计分、失败/恢复、基线十关回归照常执行。
+- P2-A2中文路径/大文件两项测试改调当前P2-B范围审计，断言保留；历史A2无UI范围审计脚本与旧报告不改，避免新切片授权修改使全仓测试在收集时直接失败。长Chrome回归不截帧时曾在基线关末等待结算超时、诊断却已为win；验收Chrome禁后台计时/渲染降频，等待画面前显式bringToFront，不改游戏动画或放宽通关断言。
+- 微信构建目标ES2020不会为`Object.hasOwn`等较新内建API补polyfill；运行路径用已有`Object.prototype.hasOwnProperty.call`写法。P2-B微信桩显式移除`Object.hasOwn`后跑完整主路径，避免Node桩较新的内建函数掩盖真实运行时依赖。
+- 页面与报告注明：本地开发随机，正式抽取与平台随机奖励/概率公示适用要求由D06核实、P3-D服务端落实。无云账号、真实广告、章券/日券全量、场景装饰与P4资产；微信真机/低端P95/内存/Cocos未验。不执行Git写操作。最终测试数、包体与截图目检以本片`index.html`、`wechat-build.json`、`visual-review.json`为准。
+
+## 商业 v1.1 P2-A2：主线首通接招募账本与关3券（历史，无UI，P2-B接可见界面）
 
 - 默认旧1–20为单幕整关，由真实`onComplete`转换`level_completed/firstComplete`；多幕只接`whole-run`终幕首通。正式多幕槽显式用`mainIdentity.progressSlot`、关号取正式目录`index+1`；样板/fixture/其他槽和baseline不建招募档，不拿`sourceProgress`或幕内几何ID发正式猫券。没有新增正式多幕内容或修改12样板坐标。
 - `Progress.version=3`追加`recruitmentData.version=2`，仍用原两端同步存储键；`continueForSave`仅在续玩保存调用栈中携带本次候选，统一把招募、整关成绩、快照和续玩合同整条替换。关1花花与关3券不清保底，关3的`firstRecruitmentTicketGranted`回执在扣券后仍保留，反复首通不能再发；较高关事实不推断低关赠品。章券/日券/历史权益迁移未做。

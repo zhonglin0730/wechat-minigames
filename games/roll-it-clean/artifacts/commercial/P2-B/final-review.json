@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-05T18:15:06.207Z",
+  "fullGate": {
+    "steps": 12,
+    "status": "passed",
+    "completedAt": "2026-11-05T18:11:38.713Z"
+  },
+  "tests": {
+    "related": 154,
+    "recruitment": 151,
+    "total": 305,
+    "newP2B": 44,
+    "oldRecruitment": 107
+  },
+  "protectedFiles": 1195,
+  "oldEvidenceChanged": [],
+  "manualScreenshots": 40,
+  "manualHashesMatch": true,
+  "newBundleSHA256": "15ebaadf7244f3c55b2df77c9c4019e3966ef9f60332a11a30b84f1dd266ddb5",
+  "restoredDistSHA256": "0a93628bdd00685f6294333bdb1fc3ea8bd9cab8f31b7344603b9f16753a6bf3",
+  "package": {
+    "mainBytes": 85610,
+    "budget": 262144,
+    "subpackages": [
+      {
+        "root": "clay",
+        "bytes": 356032
+      }
+    ],
+    "totalBytes": 441642,
+    "gameJSBytes": 85320,
+    "sha256": "15ebaadf7244f3c55b2df77c9c4019e3966ef9f60332a11a30b84f1dd266ddb5",
+    "baseline": "1f44419",
+    "baselineGameJSBytes": 71795,
+    "deltaBytes": 13525,
+    "matchesVerifiedBundle": true,
+    "restoredDistBytes": 71795,
+    "restoredDistSHA256": "0a93628bdd00685f6294333bdb1fc3ea8bd9cab8f31b7344603b9f16753a6bf3",
+    "offlineExcluded": true,
+    "wechatInputs": [
+      "src/platform/day.ts",
+      "src/core/records.ts",
+      "src/core/continue-ledger.ts",
+      "src/core/progress.ts",
+      "src/platform/progress.ts",
+      "src/platform/wechat/records.ts",
+      "src/core/difficulty-levels.ts",
+      "src/core/levels.ts",
+      "src/core/geometry.ts",
+      "src/core/game.ts",
+      "src/core/mistakes.ts",
+      "src/core/content.ts",
+      "src/core/snapshot.ts",
+      "src/core/whole-run.ts",
+      "src/core/cat-collection.ts",
+      "src/core/recruitment.ts",
+      "src/core/recruitment-video.ts",
+      "src/core/gestures.ts",
+      "src/copy.ts",
+      "src/core/score.ts",
+      "src/render/effects.ts",
+      "src/render/hit.ts",
+      "src/render/layout.ts",
+      "src/render/motion.ts",
+      "src/render/game.ts",
+      "src/render/art.ts",
+      "src/render/clay.ts",
+      "src/render/product.ts",
+      "src/platform/wechat/audio.ts",
+      "src/platform/clay.ts",
+      "src/platform/wechat/art.ts",
+      "src/platform/wechat/index.ts"
+    ],
+    "buildMode": "真实构建并跑既有四组与P2-B桩后，按开工字节恢复dist；write:false再次核对新包sha与实际预算。新包独立保存在runtime/game.js，未改写已提交dist。"
+  },
+  "acceptanceStatuses": [
+    [
+      "范围1：8猫图鉴与真实占位",
+      "通过"
+    ],
+    [
+      "范围2：券/印/保底/两套概率/版本",
+      "通过"
+    ],
+    [
+      "范围3：券招募与prepared脱敏",
+      "通过"
+    ],
+    [
+      "范围4：视频入口与回调合同",
+      "通过"
+    ],
+    [
+      "范围5：3印选猫→确认→原子授予",
+      "通过"
+    ],
+    [
+      "范围6：全当前池拥有关闭与保留",
+      "通过"
+    ],
+    [
+      "范围7：陪伴持久化/拒篡改/关内一只/结算只已拥有",
+      "通过"
+    ],
+    [
+      "范围8：不接固定购猫商店",
+      "通过"
+    ],
+    [
+      "范围9：本地开发随机与正式边界",
+      "通过"
+    ],
+    [
+      "验收门：validate-p2-b与旧证据保护",
+      "通过"
+    ],
+    [
+      "验收门：当前新包与已提交dist分开",
+      "通过"
+    ],
+    [
+      "验收门：320/390/1280截图与目检",
+      "通过"
+    ],
+    [
+      "验收门：定向测试及旧16/10、P2-A2回归",
+      "通过"
+    ],
+    [
+      "验收门：微信桩主路径",
+      "通过"
+    ],
+    [
+      "验收门：离线工具不进默认微信包",
+      "通过"
+    ],
+    [
+      "验收门：HANDOFF当前/历史与Git边界",
+      "通过"
+    ],
+    [
+      "微信真机/低端性能/正式广告与账号",
+      "待真机"
+    ]
+  ]
+}

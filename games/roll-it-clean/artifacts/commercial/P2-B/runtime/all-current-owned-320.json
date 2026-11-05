@@ -1,0 +1,483 @@
+{
+  "name": "all-current-owned",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-B/screenshots/all-current-owned-320.png",
+  "screen": "recruitment",
+  "texts": [
+    {
+      "label": "招募",
+      "left": 138.66673551665463,
+      "right": 181.33326686753117,
+      "top": 20.444444596767426,
+      "bottom": 41.77777808904648
+    },
+    {
+      "label": "招募券 9",
+      "left": 51.40447358177789,
+      "right": 119.26219435645453,
+      "top": 67.55555605888367,
+      "bottom": 85.33333396911621
+    },
+    {
+      "label": "重复猫爪印 4",
+      "left": 182.79761556550739,
+      "right": 275.86905451849225,
+      "top": 69.33333384990692,
+      "bottom": 86.22222286462784
+    },
+    {
+      "label": "保底计数保留：连续重复 2 / 2",
+      "left": 77.56834638956116,
+      "right": 242.43165599462463,
+      "top": 98.66666740179062,
+      "bottom": 112.88888972997665
+    },
+    {
+      "label": "当前开放的猫已全部拥有",
+      "left": 101.33288649717633,
+      "right": 218.66711588700946,
+      "top": 121.77777868509293,
+      "bottom": 134.2222232222557
+    },
+    {
+      "label": "视频招募待 P3-D 接入",
+      "left": 107.7596172308231,
+      "right": 212.2403851533627,
+      "top": 193.77777922153473,
+      "bottom": 206.2222237586975
+    },
+    {
+      "label": "下一只点点：主线第 40 关首通开放",
+      "left": 76.6180425630364,
+      "right": 243.3819598211494,
+      "top": 261.3333352804184,
+      "bottom": 273.7777798175812
+    },
+    {
+      "label": "仅已开放未拥有猫，按权重归一",
+      "left": 85.33276430765363,
+      "right": 234.66723807653216,
+      "top": 328.88889133930206,
+      "bottom": 341.33333587646484
+    },
+    {
+      "label": "墨墨",
+      "left": 23.111111283302307,
+      "right": 47.999891850682616,
+      "top": 348.44444704055786,
+      "bottom": 360.88889157772064
+    },
+    {
+      "label": "已拥有",
+      "left": 136.88876783847718,
+      "right": 168.88901221752258,
+      "top": 348.44444704055786,
+      "bottom": 360.88889157772064
+    },
+    {
+      "label": "0.00%",
+      "left": 255.27837646794433,
+      "right": 293.333335518837,
+      "top": 349.3333359360695,
+      "bottom": 359.1111137866974
+    },
+    {
+      "label": "阿狸",
+      "left": 23.111111283302307,
+      "right": 47.999891850682616,
+      "top": 368.00000274181366,
+      "bottom": 381.33333617448807
+    },
+    {
+      "label": "已拥有",
+      "left": 136.88876783847718,
+      "right": 168.88901221752258,
+      "top": 368.00000274181366,
+      "bottom": 380.44444727897644
+    },
+    {
+      "label": "0.00%",
+      "left": 255.27837646794433,
+      "right": 293.333335518837,
+      "top": 368.8888916373253,
+      "bottom": 378.6666694879532
+    },
+    {
+      "label": "团团",
+      "left": 23.111111283302307,
+      "right": 47.999891850682616,
+      "top": 387.55555844306946,
+      "bottom": 400.88889187574387
+    },
+    {
+      "label": "已拥有",
+      "left": 136.88876783847718,
+      "right": 168.88901221752258,
+      "top": 387.55555844306946,
+      "bottom": 400.00000298023224
+    },
+    {
+      "label": "0.00%",
+      "left": 255.27837646794433,
+      "right": 293.333335518837,
+      "top": 388.4444473385811,
+      "bottom": 398.222225189209
+    },
+    {
+      "label": "点点",
+      "left": 23.111111283302307,
+      "right": 47.999891850682616,
+      "top": 407.11111414432526,
+      "bottom": 419.55555868148804
+    },
+    {
+      "label": "未开放",
+      "left": 136.88876783847718,
+      "right": 168.88901221752258,
+      "top": 407.11111414432526,
+      "bottom": 419.55555868148804
+    },
+    {
+      "label": "0.00%",
+      "left": 255.27837646794433,
+      "right": 293.333335518837,
+      "top": 408.0000030398369,
+      "bottom": 417.7777808904648
+    },
+    {
+      "label": "银豆",
+      "left": 23.111111283302307,
+      "right": 47.999891850682616,
+      "top": 426.66666984558105,
+      "bottom": 440.00000327825546
+    },
+    {
+      "label": "未开放",
+      "left": 136.88876783847718,
+      "right": 168.88901221752258,
+      "top": 426.66666984558105,
+      "bottom": 439.11111438274384
+    },
+    {
+      "label": "0.00%",
+      "left": 255.27837646794433,
+      "right": 293.333335518837,
+      "top": 427.5555587410927,
+      "bottom": 437.3333365917206
+    },
+    {
+      "label": "糯糯",
+      "left": 23.111111283302307,
+      "right": 47.999891850682616,
+      "top": 445.3333366513252,
+      "bottom": 459.55555897951126
+    },
+    {
+      "label": "未开放",
+      "left": 136.88876783847718,
+      "right": 168.88901221752258,
+      "top": 446.22222554683685,
+      "bottom": 458.66667008399963
+    },
+    {
+      "label": "0.00%",
+      "left": 255.27837646794433,
+      "right": 293.333335518837,
+      "top": 447.1111144423485,
+      "bottom": 456.8888922929764
+    },
+    {
+      "label": "暂无合格候选，本表概率均为 0",
+      "left": 86.30877749851925,
+      "right": 233.69122488566654,
+      "top": 469.33333683013916,
+      "bottom": 481.77778136730194
+    },
+    {
+      "label": "规则版本",
+      "left": 16.00000011920929,
+      "right": 51.55550168620175,
+      "top": 488.88889253139496,
+      "bottom": 499.5555592775345
+    },
+    {
+      "label": "cat-collection-v1.1-playtest-2026-11-04",
+      "left": 16.00000011920929,
+      "right": 176.86199404775925,
+      "top": 501.33333706855774,
+      "bottom": 512.0000038146973
+    },
+    {
+      "label": "poolVersion",
+      "left": 16.00000011920929,
+      "right": 68.31104922857503,
+      "top": 515.5555593967438,
+      "bottom": 526.2222261428833
+    },
+    {
+      "label": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"bl",
+      "left": 16.00000011920929,
+      "right": 199.38015556535902,
+      "top": 527.1111150383949,
+      "bottom": 537.7777817845345
+    },
+    {
+      "label": "ack\",25],[\"tabby\",25],[\"british\",15]]]",
+      "left": 16.00000011920929,
+      "right": 157.55467511050574,
+      "top": 537.7777817845345,
+      "bottom": 548.444448530674
+    },
+    {
+      "label": "本地开发随机",
+      "left": 127.9997568130475,
+      "right": 192.0002455711383,
+      "top": 572.4444487094879,
+      "bottom": 584.8888932466507
+    },
+    {
+      "label": "正式抽取与平台随机奖励 / 概率公示适用要求",
+      "left": 63.00023104664524,
+      "right": 256.99977133754055,
+      "top": 588.4444488286972,
+      "bottom": 600.0000044703484
+    },
+    {
+      "label": "由 D06 核实、P3-D 服务端落实",
+      "left": 91.96671617999709,
+      "right": 228.0332862041887,
+      "top": 601.7777822613716,
+      "bottom": 613.3333379030228
+    },
+    {
+      "label": "猫咪图鉴",
+      "left": 26.66661261187619,
+      "right": 83.55561043156558,
+      "top": 25.77777796983719,
+      "bottom": 40.000000298023224
+    },
+    {
+      "label": "用 1 券招募",
+      "left": 44.98158128131945,
+      "right": 125.68508665691297,
+      "top": 158.22222340106964,
+      "bottom": 176.00000131130219
+    },
+    {
+      "label": "额外招募（视频）",
+      "left": 184.00021838479734,
+      "right": 283.55534065431857,
+      "top": 160.0000011920929,
+      "bottom": 174.22222352027893
+    },
+    {
+      "label": "3 印选一只新猫",
+      "left": 111.52346545765067,
+      "right": 208.47653692653512,
+      "top": 227.55555725097656,
+      "bottom": 243.55555737018585
+    },
+    {
+      "label": "普通概率",
+      "left": 56.888835059271514,
+      "right": 113.77783287896091,
+      "top": 291.5555577278137,
+      "bottom": 306.6666689515114
+    },
+    {
+      "label": "保底概率",
+      "left": 206.22216950522488,
+      "right": 263.1111673249143,
+      "top": 291.5555577278137,
+      "bottom": 307.555557847023
+    }
+  ],
+  "images": [
+    "http://127.0.0.1:5185/assets/clay/background.webp",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/button.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png"
+  ],
+  "collection": {
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+    "draw_tickets": 9,
+    "duplicateMarks": 4,
+    "consecutiveDuplicates": 2,
+    "pityRemaining": 0,
+    "pity": true,
+    "canDraw": false,
+    "canExchange": false,
+    "video": "all-owned",
+    "nextAchievement": {
+      "id": "siamese",
+      "name": "点点",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 40,
+      "poolWeight": 15
+    },
+    "unlocked": [
+      "black",
+      "tabby",
+      "british"
+    ],
+    "exchangeCandidates": [],
+    "cats": [
+      {
+        "id": "orange",
+        "name": "小橘",
+        "acquisition": "initial_owned",
+        "unlockMainLevel": 0,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "calico",
+        "name": "花花",
+        "acquisition": "first_clear_direct_grant",
+        "unlockMainLevel": 1,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25,
+        "status": "owned",
+        "normalPercent": 38.46,
+        "pityPercent": 0
+      },
+      {
+        "id": "tabby",
+        "name": "阿狸",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 10,
+        "poolWeight": 25,
+        "status": "owned",
+        "normalPercent": 38.46,
+        "pityPercent": 0
+      },
+      {
+        "id": "british",
+        "name": "团团",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 20,
+        "poolWeight": 15,
+        "status": "owned",
+        "normalPercent": 23.08,
+        "pityPercent": 0
+      },
+      {
+        "id": "siamese",
+        "name": "点点",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 40,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "american",
+        "name": "银豆",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 70,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "ragdoll",
+        "name": "糯糯",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 100,
+        "poolWeight": 5,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      }
+    ]
+  },
+  "displayedCats": [],
+  "companionCat": "orange",
+  "controls": [
+    {
+      "id": "cats",
+      "label": "猫咪图鉴",
+      "x": 12,
+      "y": 13,
+      "w": 100,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "ticket-draw",
+      "label": "用 1 券招募",
+      "x": 18,
+      "y": 163,
+      "w": 156,
+      "h": 48,
+      "primary": true,
+      "fontSize": 18,
+      "disabled": true
+    },
+    {
+      "id": "recruitment-video",
+      "label": "额外招募（视频）",
+      "x": 184,
+      "y": 163,
+      "w": 158,
+      "h": 48,
+      "primary": false,
+      "fontSize": 14,
+      "disabled": true
+    },
+    {
+      "id": "exchange",
+      "label": "3 印选一只新猫",
+      "x": 18,
+      "y": 243,
+      "w": 324,
+      "h": 44,
+      "primary": false,
+      "disabled": true
+    },
+    {
+      "id": "probability-normal",
+      "label": "普通概率",
+      "x": 18,
+      "y": 315,
+      "w": 156,
+      "h": 44,
+      "primary": false
+    },
+    {
+      "id": "probability-pity",
+      "label": "保底概率",
+      "x": 186,
+      "y": 315,
+      "w": 156,
+      "h": 44,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 109,
+    "w": 344,
+    "h": 779.5
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "交付前按必要性逐处自审，无Git写操作",
+  "changes": [
+    {"path": "src/core/cat-collection.ts", "reason": "同一规则同时输出普通/保底概率，公示小数归一；集中校验陪伴必须已拥有。原抽取候选与权重不改。"},
+    {"path": "src/core/recruitment-video.ts", "reason": "本片明确要求的视频可用性及带原请求/奖池版本回调合同；默认禁用桩，不接SDK与频控。"},
+    {"path": "src/core/progress.ts", "reason": "保留可选陪伴字段交由拥有实际招募合同的Product边界校验；旧字段缺失仍可读，不升版不补发。"},
+    {"path": "src/render/product.ts", "reason": "共享的图鉴/招募/概率/结果/选猫确认流程；统一整条保存陪伴；prepared脱敏；关内只画一只、首页与结算只画已拥有。复用现有牌匾和素材。"},
+    {"path": "src/copy.ts", "reason": "全部新增玩家文案集中，简体中文；获得方式、资源来源、开发占位及D06/P3-D边界如实可见。"},
+    {"path": "scripts/verify-browser.mjs", "reason": "将旧底部两猫断言更新为当前陪伴一只并保留边界检查；显式激活受测页，避免长headless回归后台降频。"},
+    {"path": "tests/p2-a2-scope.test.mjs", "reason": "中文路径/大文件原断言继承到当前P2-B授权范围，避免旧无UI范围使现行测试收集失败；历史审计脚本与报告保留。"},
+    {"path": "tests/recruitment-ui.test.ts、tests/recruitment-video.test.ts、tests/p2-b-scope.test.mjs", "reason": "覆盖本片概率、UI、保存/拒写/重载、视频合同、单猫实际绘制与旧源码保护。"},
+    {"path": "scripts/validate-p2-b.mjs、p2-b-scope.mjs、verify-p2-b-browser.mjs、verify-p2-b-wechat.mjs、report-p2-b.mjs、verify-p2-b.mjs", "reason": "提供本片可复跑验收门、Chrome真实截图、微信产物桩、新包记录及旧产物原字节保护；离线工具不进默认微信包。"},
+    {"path": "HANDOFF.md", "reason": "顶部当前P2-B、历史P2-A2，记录脱敏、陪伴校验、保护器/dist、旧断言与ES2020内建API约束。"}
+  ],
+  "unchanged": ["12样板坐标和关卡", "依赖与素材", "src/core/recruitment.ts本地抽取/兑换账本", "两平台适配与同步存储键", "旧P1/P2-A/P2-A2证据与已提交dist原字节"],
+  "unverified": ["微信真机、低端性能/输入P95/猫绘制耗时/内存", "Cocos编辑器", "D06目标账号及随机奖励适用要求", "P3真实广告/频控、云账号及权威抽取"]
+}

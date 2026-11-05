@@ -1,0 +1,75 @@
+{
+  "task": "P2-B",
+  "entry": "/workspace/wechat-minigames/games/roll-it-clean/scripts/validate-p2-b.mjs",
+  "reference": "1f44419",
+  "status": "failed",
+  "startedAt": "2026-11-05T17:51:32.977Z",
+  "completedAt": "2026-11-05T17:57:10.295Z",
+  "requiredOrder": [
+    "related-tests",
+    "p2-b-tests",
+    "tsc",
+    "check",
+    "web-build",
+    "browser-regression",
+    "browser-p2-b",
+    "wechat-build",
+    "wechat-regression",
+    "wechat-p2-b",
+    "report",
+    "verify-report"
+  ],
+  "jobs": [
+    {
+      "id": "related-tests",
+      "command": "npx vitest run tests/continue-ledger.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/snapshot.test.ts tests/product.test.ts tests/records.test.ts tests/content.test.ts tests/p1-17-evidence.test.mjs tests/p2-b-scope.test.mjs --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-B/validation/related-tests.json",
+      "startedAt": "2026-11-05T17:51:34.451Z",
+      "completedAt": "2026-11-05T17:51:35.667Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/related-tests.log"
+    },
+    {
+      "id": "p2-b-tests",
+      "command": "npx vitest run tests/recruitment.test.ts tests/recruitment-proof.test.ts tests/recruitment-integration.test.ts tests/recruitment-ui.test.ts tests/recruitment-video.test.ts --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-B/validation/tests.json",
+      "startedAt": "2026-11-05T17:51:35.667Z",
+      "completedAt": "2026-11-05T17:51:36.689Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/p2-b-tests.log"
+    },
+    {
+      "id": "tsc",
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-05T17:51:36.690Z",
+      "completedAt": "2026-11-05T17:51:38.486Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/tsc.log"
+    },
+    {
+      "id": "check",
+      "command": "npm run check",
+      "startedAt": "2026-11-05T17:51:38.486Z",
+      "completedAt": "2026-11-05T17:51:39.605Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/check.log"
+    },
+    {
+      "id": "web-build",
+      "command": "npm run build",
+      "startedAt": "2026-11-05T17:51:39.605Z",
+      "completedAt": "2026-11-05T17:51:41.810Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/web-build.log"
+    },
+    {
+      "id": "browser-regression",
+      "command": "node scripts/test-browser.mjs",
+      "startedAt": "2026-11-05T17:51:41.810Z",
+      "completedAt": "2026-11-05T17:57:09.304Z",
+      "exitCode": 1,
+      "log": "artifacts/commercial/P2-B/validation/browser-regression.log"
+    }
+  ],
+  "errors": [
+    "Error: browser-regression失败，见artifacts/commercial/P2-B/validation/browser-regression.log"
+  ]
+}

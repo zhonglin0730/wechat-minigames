@@ -4,7 +4,7 @@ import { writeFileSync,mkdirSync } from 'node:fs';
 const bundle=await build({stdin:{contents:"export * from './src/core/geometry';export * from './src/render/hit';export * from './src/core/levels';export * from './src/core/metrics';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const {paperPoint,paperPolygon,hitRibbon,visibleEndPoint,levels,measureLevel,stageUnit}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const metrics=levels.map(measureLevel),perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0),errors=[],cleared={current:[],baseline:[]};
-const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']});
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
 const state=p=>p.evaluate(()=>window.__game);
 const assert=(ok,message)=>{if(!ok)throw Error(message);};
@@ -15,7 +15,7 @@ const screenshot=(p,name)=>captureScreenshots?p.screenshot({path:`${outputDirect
 async function control(p,id){await p.locator(`#${id}`).tap();}
 async function ready(p){await p.waitForFunction(()=>window.__game?.art.status==='ready');}
 // 读逻辑状态不依赖Canvas是否产出下一动画帧；无截图的headless流程也要持续检查。
-async function screen(p,name){try{await p.waitForFunction(name=>window.__game.screen===name,name,{polling:50});}catch(error){
+async function screen(p,name){try{await p.bringToFront();await p.waitForFunction(name=>window.__game.screen===name,name,{polling:50});}catch(error){
  const directory=process.env.ROLL_IT_CLEAN_BROWSER_DIAGNOSTICS??'artifacts/commercial/P1-04';mkdirSync(directory,{recursive:true});
  writeFileSync(`${directory}/browser-screen-timeout.json`,JSON.stringify({url:p.url(),expected:name,visibility:await p.evaluate(()=>document.visibilityState),state:await state(p)},null,2));throw error;
 }}
@@ -78,7 +78,7 @@ try{
   let s=await state(page);assert(s.level===n,'下一关流程错误');
   if(n===10){level10State=s;await drawn(page,['本关分','总分','34500','0 / 13']);await screenshot(page,'product-level-10');await checkHud(page,'mobileLevel10');
    const progress=(await labels(page)).find(t=>t.text==='0 / 13'),footerImages=(await page.evaluate(()=>window.__canvasImages)).filter(i=>['orange.png','black.png'].includes(i.key)),boardBottom=(s.viewport.board.y+s.viewport.board.h)*s.viewport.unit;
-   assert(progress.fontPx>=16&&contrast(progress.color,'fff0d6')>=7,'底部进度太小或太淡');assert(footerImages.length===2,'缺底部猫');for(const cat of footerImages){assert(cat.h>=40,'猫仍小得像图标');assert(cat.y>boardBottom&&cat.y+cat.h<=844-8,'猫侵入游戏区或安全区');}
+   assert(progress.fontPx>=16&&contrast(progress.color,'fff0d6')>=7,'底部进度太小或太淡');assert(footerImages.length===1&&footerImages[0].key===`${s.companionCat}.png`&&s.displayedCats.length===1,'关内必须仅显示当前陪伴猫');for(const cat of footerImages){assert(cat.h>=40,'猫仍小得像图标');assert(cat.y>boardBottom&&cat.y+cat.h<=844-8,'猫侵入游戏区或安全区');}
    review.footer={progress:{...progress,contrast:Number(contrast(progress.color,'fff0d6').toFixed(2))},cats:footerImages,boardBottomPx:boardBottom};}
   const m=metrics[n-1];
   for(let step=0;step<m.typicalOrder.length;step++){

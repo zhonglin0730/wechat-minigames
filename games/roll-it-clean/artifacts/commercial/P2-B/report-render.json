@@ -1,0 +1,100 @@
+{
+  "renders": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "layout": {
+        "width": 320,
+        "documentWidth": 320,
+        "textOverflow": [],
+        "statusLines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "screenshot": "artifacts/commercial/P2-B/report-320.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "width": 390,
+        "documentWidth": 390,
+        "textOverflow": [],
+        "statusLines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "screenshot": "artifacts/commercial/P2-B/report-390.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "layout": {
+        "width": 1280,
+        "documentWidth": 1280,
+        "textOverflow": [],
+        "statusLines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "screenshot": "artifacts/commercial/P2-B/report-1280.png"
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "realDevice": false
+}

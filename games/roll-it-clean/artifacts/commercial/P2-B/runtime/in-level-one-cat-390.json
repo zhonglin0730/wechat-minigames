@@ -1,0 +1,231 @@
+{
+  "name": "in-level-one-cat",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-390.png",
+  "screen": "playing",
+  "texts": [
+    {
+      "label": "第 1 关",
+      "left": 21.666667461395264,
+      "right": 87.61994238217449,
+      "top": 26.41666763562423,
+      "bottom": 48.08333509701949
+    },
+    {
+      "label": "本关分",
+      "left": 49.83343434334165,
+      "right": 95.33323764800662,
+      "top": 63.25000231999618,
+      "bottom": 80.58333628911238
+    },
+    {
+      "label": "100",
+      "left": 47.6558162367337,
+      "right": 97.51085575461457,
+      "top": 86.0000031544612,
+      "bottom": 106.5833372427867
+    },
+    {
+      "label": "连击",
+      "left": 179.83340605100238,
+      "right": 210.16660825411236,
+      "top": 63.25000231999618,
+      "bottom": 80.58333628911238
+    },
+    {
+      "label": "×1",
+      "left": 172.60748351931488,
+      "right": 217.39253078579986,
+      "top": 86.0000031544612,
+      "bottom": 106.5833372427867
+    },
+    {
+      "label": "总分",
+      "left": 302.2500772078856,
+      "right": 332.5832794109956,
+      "top": 63.25000231999618,
+      "bottom": 80.58333628911238
+    },
+    {
+      "label": "0",
+      "left": 309.10750505646047,
+      "right": 325.72585156242076,
+      "top": 86.0000031544612,
+      "bottom": 106.5833372427867
+    },
+    {
+      "label": "1 / 3",
+      "left": 177.48464090951165,
+      "right": 212.5153733956031,
+      "top": 801.3333627260648,
+      "bottom": 818.666696695181
+    },
+    {
+      "label": "提示",
+      "left": 255.66664298375326,
+      "right": 290.3333770434074,
+      "top": 30.750001127903282,
+      "bottom": 48.08333509701949
+    },
+    {
+      "label": "暂停",
+      "left": 327.16664560635763,
+      "right": 361.83337966601175,
+      "top": 29.66666775483352,
+      "bottom": 49.166668470089256
+    }
+  ],
+  "images": [
+    "http://127.0.0.1:5185/assets/clay/background.webp",
+    "",
+    "http://127.0.0.1:5185/assets/clay/felt.webp",
+    "http://127.0.0.1:5185/assets/clay/felt.webp",
+    "http://127.0.0.1:5185/assets/clay/felt.webp",
+    "http://127.0.0.1:5185/assets/clay/black.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png"
+  ],
+  "collection": {
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+    "draw_tickets": 5,
+    "duplicateMarks": 0,
+    "consecutiveDuplicates": 2,
+    "pityRemaining": 0,
+    "pity": true,
+    "canDraw": true,
+    "canExchange": false,
+    "video": "not-integrated",
+    "nextAchievement": {
+      "id": "siamese",
+      "name": "点点",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 40,
+      "poolWeight": 15
+    },
+    "unlocked": [
+      "black",
+      "tabby",
+      "british"
+    ],
+    "exchangeCandidates": [
+      "tabby"
+    ],
+    "cats": [
+      {
+        "id": "orange",
+        "name": "小橘",
+        "acquisition": "initial_owned",
+        "unlockMainLevel": 0,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "calico",
+        "name": "花花",
+        "acquisition": "first_clear_direct_grant",
+        "unlockMainLevel": 1,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25,
+        "status": "owned",
+        "normalPercent": 38.46,
+        "pityPercent": 0
+      },
+      {
+        "id": "tabby",
+        "name": "阿狸",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 10,
+        "poolWeight": 25,
+        "status": "unowned",
+        "normalPercent": 38.46,
+        "pityPercent": 100
+      },
+      {
+        "id": "british",
+        "name": "团团",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 20,
+        "poolWeight": 15,
+        "status": "owned",
+        "normalPercent": 23.08,
+        "pityPercent": 0
+      },
+      {
+        "id": "siamese",
+        "name": "点点",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 40,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "american",
+        "name": "银豆",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 70,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "ragdoll",
+        "name": "糯糯",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 100,
+        "poolWeight": 5,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      }
+    ]
+  },
+  "displayedCats": [
+    "black"
+  ],
+  "companionCat": "black",
+  "controls": [
+    {
+      "id": "hint",
+      "label": "提示",
+      "x": 224,
+      "y": 11.384615384615385,
+      "w": 56,
+      "h": 50,
+      "primary": false,
+      "disabled": false
+    },
+    {
+      "id": "pause",
+      "label": "暂停",
+      "x": 288,
+      "y": 11.384615384615385,
+      "w": 60,
+      "h": 50,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 107.38461538461539,
+    "w": 344,
+    "h": 612.3076923076924
+  }
+}

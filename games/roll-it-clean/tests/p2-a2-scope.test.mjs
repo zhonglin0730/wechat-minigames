@@ -1,9 +1,9 @@
 import {readFileSync, statSync} from 'node:fs';
 import {describe, it, expect} from 'vitest';
-import {auditP2A2Sources} from '../scripts/p2-a2-scope.mjs';
+import {auditP2BSources} from '../scripts/p2-b-scope.mjs';
 
-describe('P2-A2 报告源码清单回归', () => {
-  const scope = auditP2A2Sources();
+describe('P2-A2 报告路径保护继承到当前P2-B范围', () => {
+  const scope = auditP2BSources();
   it('真实中文文档按原路径保护，Git转义不变成不存在的文件名', () => {
     const path = 'docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx';
     expect(scope.protectedSources[path]).toMatch(/^[a-f0-9]{64}$/);

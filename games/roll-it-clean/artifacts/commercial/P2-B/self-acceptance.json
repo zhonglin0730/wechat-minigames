@@ -1,0 +1,87 @@
+[
+  {
+    "requirement": "范围1：8猫图鉴与真实占位",
+    "status": "通过",
+    "evidence": "screenshots/unopened-atlas-320.png；recruitment-ui图鉴用例"
+  },
+  {
+    "requirement": "范围2：券/印/保底/两套概率/版本",
+    "status": "通过",
+    "evidence": "screenshots/normal-probabilities-390.png、pity-probabilities-1280.png；13档概率与改权重回归"
+  },
+  {
+    "requirement": "范围3：券招募与prepared脱敏",
+    "status": "通过",
+    "evidence": "screenshots/duplicate-result-390.png、prepared-redacted-390.png；准备/授予拒写及冷载回归"
+  },
+  {
+    "requirement": "范围4：视频入口与回调合同",
+    "status": "通过",
+    "evidence": "tests/recruitment-video.test.ts 9项；默认禁用，无真实视频请求"
+  },
+  {
+    "requirement": "范围5：3印选猫→确认→原子授予",
+    "status": "通过",
+    "evidence": "screenshots/exchange-select-320.png、exchange-confirm-390.png、exchange-owned-320.png；拒写回归"
+  },
+  {
+    "requirement": "范围6：全当前池拥有关闭与保留",
+    "status": "通过",
+    "evidence": "screenshots/all-current-owned-320.png、all-collected-1280.png；资源/保底保留回归"
+  },
+  {
+    "requirement": "范围7：陪伴持久化/拒篡改/关内一只/结算只已拥有",
+    "status": "通过",
+    "evidence": "screenshots/companion-selected-390.png、in-level-one-cat-390.png、settlement-owned-only-1280.png；旧档/坏档/拒写回归"
+  },
+  {
+    "requirement": "范围8：不接固定购猫商店",
+    "status": "通过",
+    "evidence": "scope-comparison.json；src购猫/通关币核对，未增加价格/货币/依赖/素材"
+  },
+  {
+    "requirement": "范围9：本地开发随机与正式边界",
+    "status": "通过",
+    "evidence": "概率页底部可见D06/P3-D说明；methods.json边界，注入random固定序列测试"
+  },
+  {
+    "requirement": "验收门：validate-p2-b与旧证据保护",
+    "status": "通过",
+    "evidence": "validation/result.json、protection.json；1195份旧产物原字节一致"
+  },
+  {
+    "requirement": "验收门：当前新包与已提交dist分开",
+    "status": "通过",
+    "evidence": "wechat-build.json：85320字节（+13525），主包85610/262144；dist恢复71795字节"
+  },
+  {
+    "requirement": "验收门：320/390/1280截图与目检",
+    "status": "未通过",
+    "evidence": "runtime/browser-p2-b.json：40张，Chrome文字边界通过；人工目检见visual-review.json"
+  },
+  {
+    "requirement": "验收门：定向测试及旧16/10、P2-A2回归",
+    "status": "通过",
+    "evidence": "validation/tests.json、related-tests.json：305项；bounds.json仍为16/10"
+  },
+  {
+    "requirement": "验收门：微信桩主路径",
+    "status": "通过",
+    "evidence": "runtime/wechat-result.json既有四组；wechat-p2-b.json资源就绪/失败两组及全拥有/篡改档"
+  },
+  {
+    "requirement": "验收门：离线工具不进默认微信包",
+    "status": "通过",
+    "evidence": "wechat-build.json：esbuild metafile逐入口核对，offlineExcluded=true"
+  },
+  {
+    "requirement": "验收门：HANDOFF当前/历史与Git边界",
+    "status": "通过",
+    "evidence": "HANDOFF.md顶部P2-B；P2-A2标历史；未执行Git写操作"
+  },
+  {
+    "requirement": "微信真机/低端性能/正式广告与账号",
+    "status": "待真机",
+    "evidence": "本片未执行，D06/P3/P4另验；Chrome和API桩不代替真机"
+  }
+]

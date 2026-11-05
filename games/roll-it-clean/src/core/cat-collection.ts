@@ -65,9 +65,28 @@ export function recruitmentPool(collection: CatCollection, rules = CAT_COLLECTIO
   return {
     poolVersion: JSON.stringify([rules.version, unlocked.map(cat => [cat.id, cat.poolWeight])]),
     unlocked, unowned, canDraw, pity,
-    normalProbabilities: probabilities(unlocked), drawProbabilities: probabilities(candidates),
+    normalProbabilities: probabilities(unlocked), pityProbabilities: probabilities(unowned), drawProbabilities: probabilities(candidates),
     nextAchievement: rules.cats.find(cat => cat.acquisition === 'achievement_unlocked_recruitment_pool' && cat.unlockMainLevel > collection.highestMainLevelCleared) ?? null,
   };
+}
+
+export function disclosedPercentages(probabilities: readonly CatProbability[]): number[] {
+  const total = probabilities.reduce((sum, cat) => sum + cat.weight, 0);
+  if (!total) return probabilities.map(() => 0);
+  const parts = probabilities.map((cat, index) => {
+    const exact = cat.weight / total * 10000;
+    return {index, units: Math.floor(exact), remainder: exact - Math.floor(exact)};
+  });
+  const remaining = 10000 - parts.reduce((sum, part) => sum + part.units, 0);
+  const order = [...parts].sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (let i = 0; i < remaining; i++) order[i].units++;
+  return parts.map(part => part.units / 100);
+}
+
+export function parseCompanionCat(value: unknown, ownedCats: readonly CatId[]): CatId {
+  const id = value === undefined ? 'orange' : value;
+  if (!ownedCats.some(cat => cat === id)) throw Error('invalid-companion-cat');
+  return id as CatId;
 }
 
 export function selectRecruitmentCat(probabilities: readonly CatProbability[], sample: number): CatId {

@@ -1,0 +1,13 @@
+{
+  "mainBytes": 85610,
+  "budget": 262144,
+  "subpackages": [
+    {
+      "root": "clay",
+      "bytes": 356032
+    }
+  ],
+  "totalBytes": 441642,
+  "gameJSBytes": 85320,
+  "sha256": "15ebaadf7244f3c55b2df77c9c4019e3966ef9f60332a11a30b84f1dd266ddb5"
+}

@@ -1,0 +1,121 @@
+{
+  "task": "P2-B",
+  "entry": "/workspace/wechat-minigames/games/roll-it-clean/scripts/validate-p2-b.mjs",
+  "reference": "1f44419",
+  "status": "passed",
+  "startedAt": "2026-11-05T18:22:35.882Z",
+  "completedAt": "2026-11-05T18:25:19.068Z",
+  "requiredOrder": [
+    "related-tests",
+    "p2-b-tests",
+    "tsc",
+    "check",
+    "web-build",
+    "browser-regression",
+    "browser-p2-b",
+    "wechat-build",
+    "wechat-regression",
+    "wechat-p2-b",
+    "report",
+    "verify-report"
+  ],
+  "jobs": [
+    {
+      "id": "related-tests",
+      "command": "npx vitest run tests/continue-ledger.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/snapshot.test.ts tests/product.test.ts tests/records.test.ts tests/content.test.ts tests/p1-17-evidence.test.mjs tests/p2-a2-scope.test.mjs tests/p2-b-scope.test.mjs --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-B/validation/related-tests.json",
+      "startedAt": "2026-11-05T18:22:37.150Z",
+      "completedAt": "2026-11-05T18:22:38.479Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/related-tests.log"
+    },
+    {
+      "id": "p2-b-tests",
+      "command": "npx vitest run tests/recruitment.test.ts tests/recruitment-proof.test.ts tests/recruitment-integration.test.ts tests/recruitment-ui.test.ts tests/recruitment-video.test.ts --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-B/validation/tests.json",
+      "startedAt": "2026-11-05T18:22:38.480Z",
+      "completedAt": "2026-11-05T18:22:39.572Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/p2-b-tests.log"
+    },
+    {
+      "id": "tsc",
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-05T18:22:39.572Z",
+      "completedAt": "2026-11-05T18:22:41.473Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/tsc.log"
+    },
+    {
+      "id": "check",
+      "command": "npm run check",
+      "startedAt": "2026-11-05T18:22:41.473Z",
+      "completedAt": "2026-11-05T18:22:42.717Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/check.log"
+    },
+    {
+      "id": "web-build",
+      "command": "npm run build",
+      "startedAt": "2026-11-05T18:22:42.717Z",
+      "completedAt": "2026-11-05T18:22:45.237Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/web-build.log"
+    },
+    {
+      "id": "browser-regression",
+      "command": "node scripts/test-browser.mjs",
+      "startedAt": "2026-11-05T18:22:45.237Z",
+      "completedAt": "2026-11-05T18:24:37.137Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/browser-regression.log"
+    },
+    {
+      "id": "browser-p2-b",
+      "command": "node scripts/verify-p2-b-browser.mjs",
+      "startedAt": "2026-11-05T18:24:37.137Z",
+      "completedAt": "2026-11-05T18:24:53.097Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/browser-p2-b.log"
+    },
+    {
+      "id": "wechat-build",
+      "command": "npm run build:wechat",
+      "startedAt": "2026-11-05T18:24:53.097Z",
+      "completedAt": "2026-11-05T18:24:53.258Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/wechat-build.log"
+    },
+    {
+      "id": "wechat-regression",
+      "command": "npm run test:wechat",
+      "startedAt": "2026-11-05T18:24:53.259Z",
+      "completedAt": "2026-11-05T18:25:15.505Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/wechat-regression.log"
+    },
+    {
+      "id": "wechat-p2-b",
+      "command": "node scripts/verify-p2-b-wechat.mjs",
+      "startedAt": "2026-11-05T18:25:15.505Z",
+      "completedAt": "2026-11-05T18:25:15.672Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/wechat-p2-b.log"
+    },
+    {
+      "id": "report",
+      "command": "node scripts/report-p2-b.mjs",
+      "startedAt": "2026-11-05T18:25:16.553Z",
+      "completedAt": "2026-11-05T18:25:17.283Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/report.log"
+    },
+    {
+      "id": "verify-report",
+      "command": "node scripts/verify-p2-b.mjs",
+      "startedAt": "2026-11-05T18:25:17.283Z",
+      "completedAt": "2026-11-05T18:25:18.257Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-B/validation/verify-report.log"
+    }
+  ],
+  "errors": []
+}

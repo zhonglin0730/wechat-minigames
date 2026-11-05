@@ -1,0 +1,234 @@
+{
+  "name": "exchange-select",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-B/screenshots/exchange-select-390.png",
+  "screen": "exchange",
+  "texts": [
+    {
+      "label": "选择要兑换的猫",
+      "left": 104.00029309591719,
+      "right": 285.99972120919756,
+      "top": 23.16666751641494,
+      "bottom": 50.25000184315902
+    },
+    {
+      "label": "重复猫爪印 3 · 3 印选一只新猫",
+      "left": 72.90377693556911,
+      "right": 317.09623736954563,
+      "top": 89.25000327367049,
+      "bottom": 108.75000398892622
+    },
+    {
+      "label": "阿狸",
+      "left": 87.74997015793997,
+      "right": 122.41670421759409,
+      "top": 158.58333915013534,
+      "bottom": 177.00000649232132
+    },
+    {
+      "label": "开发占位",
+      "left": 79.08313786982762,
+      "right": 131.08353650570643,
+      "top": 177.00000649232132,
+      "bottom": 192.166673715298
+    },
+    {
+      "label": "团团",
+      "left": 267.58331008752066,
+      "right": 302.2500441471748,
+      "top": 159.6666725232051,
+      "bottom": 175.91667311925156
+    },
+    {
+      "label": "开发占位",
+      "left": 258.9164777994083,
+      "right": 310.9168764352871,
+      "top": 177.00000649232132,
+      "bottom": 192.166673715298
+    },
+    {
+      "label": "兑换不改变保底计数",
+      "left": 126.75030219555993,
+      "right": 263.2497121095548,
+      "top": 789.4166956222974,
+      "bottom": 806.7500295914136
+    },
+    {
+      "label": "返回",
+      "left": 32.49996813138205,
+      "right": 67.16670219103617,
+      "top": 29.66666775483352,
+      "bottom": 48.08333509701949
+    },
+    {
+      "label": "阿狸",
+      "left": 86.6666367848702,
+      "right": 121.33337084452432,
+      "top": 235.50000863808853,
+      "bottom": 253.9166759802745
+    },
+    {
+      "label": "团团",
+      "left": 266.4999767144509,
+      "right": 301.166710774105,
+      "top": 236.5833420111583,
+      "bottom": 252.83334260720474
+    }
+  ],
+  "images": [
+    "http://127.0.0.1:5185/assets/clay/background.webp",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png",
+    "http://127.0.0.1:5185/assets/clay/pill.png"
+  ],
+  "collection": {
+    "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+    "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+    "draw_tickets": 5,
+    "duplicateMarks": 3,
+    "consecutiveDuplicates": 2,
+    "pityRemaining": 0,
+    "pity": true,
+    "canDraw": true,
+    "canExchange": true,
+    "video": "not-integrated",
+    "nextAchievement": {
+      "id": "siamese",
+      "name": "点点",
+      "acquisition": "achievement_unlocked_recruitment_pool",
+      "unlockMainLevel": 40,
+      "poolWeight": 15
+    },
+    "unlocked": [
+      "black",
+      "tabby",
+      "british"
+    ],
+    "exchangeCandidates": [
+      "tabby",
+      "british"
+    ],
+    "cats": [
+      {
+        "id": "orange",
+        "name": "小橘",
+        "acquisition": "initial_owned",
+        "unlockMainLevel": 0,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "calico",
+        "name": "花花",
+        "acquisition": "first_clear_direct_grant",
+        "unlockMainLevel": 1,
+        "poolWeight": 0,
+        "status": "owned",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25,
+        "status": "owned",
+        "normalPercent": 38.46,
+        "pityPercent": 0
+      },
+      {
+        "id": "tabby",
+        "name": "阿狸",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 10,
+        "poolWeight": 25,
+        "status": "unowned",
+        "normalPercent": 38.46,
+        "pityPercent": 62.5
+      },
+      {
+        "id": "british",
+        "name": "团团",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 20,
+        "poolWeight": 15,
+        "status": "unowned",
+        "normalPercent": 23.08,
+        "pityPercent": 37.5
+      },
+      {
+        "id": "siamese",
+        "name": "点点",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 40,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "american",
+        "name": "银豆",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 70,
+        "poolWeight": 15,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      },
+      {
+        "id": "ragdoll",
+        "name": "糯糯",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 100,
+        "poolWeight": 5,
+        "status": "locked",
+        "normalPercent": 0,
+        "pityPercent": 0
+      }
+    ]
+  },
+  "displayedCats": [],
+  "companionCat": "orange",
+  "controls": [
+    {
+      "id": "recruitment",
+      "label": "返回",
+      "x": 12,
+      "y": 11.384615384615385,
+      "w": 68,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "exchange-cat-tabby",
+      "label": "阿狸",
+      "x": 26,
+      "y": 203.3846153846154,
+      "w": 140,
+      "h": 44,
+      "primary": false
+    },
+    {
+      "id": "exchange-cat-british",
+      "label": "团团",
+      "x": 192,
+      "y": 203.3846153846154,
+      "w": 140,
+      "h": 44,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 107.38461538461539,
+    "w": 344,
+    "h": 612.3076923076924
+  }
+}

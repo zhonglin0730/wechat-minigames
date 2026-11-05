@@ -1,0 +1,427 @@
+{
+  "status": "passed",
+  "reviewedAt": "2026-11-05T18:14:14.084Z",
+  "method": "逐张打开最终Chrome原始PNG进行人工视觉目检，并对照运行状态与自动文字边界记录。共40张均已查看，未以编译通过代替视觉验收。",
+  "count": 40,
+  "checks": {
+    "textDoesNotOverflow": true,
+    "noCharacterByCharacterWrap": true,
+    "controlsReadable": true,
+    "rollEndsNotCovered": true,
+    "oneCompanionInLevel": true,
+    "settlementOnlyOwned": true,
+    "missingArtHonestlyLabeled": true,
+    "normalAndPitySeparated": true,
+    "allOwnedResourcesAndPityVisible": true
+  },
+  "observations": [
+    "320/390窄屏与1280桌面，图鉴8猫与获得条件/占位清楚，未拥有无陪伴按钮。",
+    "普通/保底两套概率、完整规则及poolVersion、禁用视频和D06/P3-D边界可读。",
+    "兑换选猫、确认、已拥有状态一致；全当前池拥有时券9/印4/连续重复2均保留可见。",
+    "关内仅底部一只墨墨，未遮卷端；结算仅小橘/花花/墨墨/团团，缺图开发占位。",
+    "prepared冷载页未出现候选猫或奖励预告；重试提示与资源/普通概率仍可见。"
+  ],
+  "reviewed": [
+    {
+      "name": "unopened-atlas",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/unopened-atlas-320.png",
+      "sha256": "3dbeaf9228d41bd4a547a9d3a21f32d778147b498439926993be81f9258823a4",
+      "status": "passed"
+    },
+    {
+      "name": "unopened-recruitment",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/unopened-recruitment-320.png",
+      "sha256": "0881d5eb5cfe24accd6c51d922fe9deff75279fbd53cd7761b6218b79ee42ebc",
+      "status": "passed"
+    },
+    {
+      "name": "normal-probabilities",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/normal-probabilities-320.png",
+      "sha256": "677b96edc9e23538a29e0a2d34c05911e1e406fb1ffb5c54bbc2bba4992f5a73",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate-result",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/duplicate-result-320.png",
+      "sha256": "bd31f370ff1b8e7306c363ec13f2df8dc73eed8cab34cff087ce6a05e087c134",
+      "status": "passed"
+    },
+    {
+      "name": "pity-probabilities",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/pity-probabilities-320.png",
+      "sha256": "df93fd3dc841f180fb2b8b1aedb38cf518eb9f2260d86153aa342173bfa03d64",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-select",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-select-320.png",
+      "sha256": "27e65c375984c145601bb63d164e626d585330311b2f6d94275a9d02d32a2ac0",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-confirm",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-confirm-320.png",
+      "sha256": "44ea012fca4ae043b24d275cfb9aeea974beeb41233273b35d3221360e6481c2",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-owned",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-owned-320.png",
+      "sha256": "20d4b624a5cfa02522c7880e0c46a99287c7e6f0e3fb990d7227533e55588687",
+      "status": "passed"
+    },
+    {
+      "name": "companion-selected",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/companion-selected-320.png",
+      "sha256": "4f4de93d15209e5968b6f6b5db96dbc3ab2762bbb6d2d641838eff0b5ded0f22",
+      "status": "passed"
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-320.png",
+      "sha256": "c75c0978ad7b64a63c1d6e06121487d48ec032a59e4e5fb1758f33be2e8ae164",
+      "status": "passed"
+    },
+    {
+      "name": "settlement-owned-only",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/settlement-owned-only-320.png",
+      "sha256": "382851a62c0f5ee17f01a6f0e2b669e11d5880e166d55f712695389cb5023c7a",
+      "status": "passed"
+    },
+    {
+      "name": "all-current-owned",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/all-current-owned-320.png",
+      "sha256": "a3758154aa9ce1cf008faae420d70d63f0dd1caf2700dd4a9868683b0b501a43",
+      "status": "passed"
+    },
+    {
+      "name": "all-collected",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/all-collected-320.png",
+      "sha256": "0763c3fca53d1164d598c7c40f57c85c67ce204ac6197bc88a77274ee0c40fa3",
+      "status": "passed"
+    },
+    {
+      "name": "unopened-atlas",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/unopened-atlas-390.png",
+      "sha256": "661202722f7085f9fbdf81b919000255b62df1b7a42fc9a6776c8226ce859b72",
+      "status": "passed"
+    },
+    {
+      "name": "unopened-recruitment",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/unopened-recruitment-390.png",
+      "sha256": "b066dd7e3f567148ec065c5889483b8cefa2643c8c56b40386d4ab8ef24a0ff9",
+      "status": "passed"
+    },
+    {
+      "name": "normal-probabilities",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/normal-probabilities-390.png",
+      "sha256": "be698f5e40fb29de70fbe113f6e3024df642c22d76ee94c0da3d9ade11c0b246",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate-result",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/duplicate-result-390.png",
+      "sha256": "792ae47b0bbee9d06d3867158c9c9e3350cb0f844f85c1b184304bf525fd7b70",
+      "status": "passed"
+    },
+    {
+      "name": "pity-probabilities",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/pity-probabilities-390.png",
+      "sha256": "638749cd361e203797448d5a6a095431641606a3aba7f43bc8fd583dba824cd2",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-select",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-select-390.png",
+      "sha256": "26dcd49bfd8b34ee37afb4ccafb871fcbb8c86b8ba903ad635c82a20720f121a",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-confirm",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-confirm-390.png",
+      "sha256": "30b9ce6a83b0234002f109a042d9789d86a84862509208b432b867adf2cd91cc",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-owned",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-owned-390.png",
+      "sha256": "4d929e81e52715135de14cac348b508f97df961cb37453c4585f74d07bc33692",
+      "status": "passed"
+    },
+    {
+      "name": "companion-selected",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/companion-selected-390.png",
+      "sha256": "10362d34c9e8619a06697b26fa9e29ba8a361f34573321725fbe0157a21bf0d4",
+      "status": "passed"
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-390.png",
+      "sha256": "1b660e87a3c8ef7849239a6941ddf5b8b74c60bedee5496840367315e48ad829",
+      "status": "passed"
+    },
+    {
+      "name": "settlement-owned-only",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/settlement-owned-only-390.png",
+      "sha256": "1c79a9d710146e65a3244a1c8685bf9c6b78bbf7535dc7b5cc9653754761106a",
+      "status": "passed"
+    },
+    {
+      "name": "all-current-owned",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/all-current-owned-390.png",
+      "sha256": "6ce15d3f4fbfb6548f974ec5c5282c309b867a4f76fdfdd31aa084803df0816a",
+      "status": "passed"
+    },
+    {
+      "name": "all-collected",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/all-collected-390.png",
+      "sha256": "4626217f64727683b582b4f1992ce7726779aaac03d68356d0046dc352f97731",
+      "status": "passed"
+    },
+    {
+      "name": "unopened-atlas",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/unopened-atlas-1280.png",
+      "sha256": "4f0b5e4869b8ed916708ab208f1a3a76469f5199eb51dfc9f6df1ad34411da8a",
+      "status": "passed"
+    },
+    {
+      "name": "unopened-recruitment",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/unopened-recruitment-1280.png",
+      "sha256": "1f61171bff760f4763dee2841a0bc66c639af52a4c691be28173f04d525c6d5a",
+      "status": "passed"
+    },
+    {
+      "name": "normal-probabilities",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/normal-probabilities-1280.png",
+      "sha256": "21dbfb66299af17be929fe70b2efd67b3da64636a5e413a324c2c3ff6f2913a3",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate-result",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/duplicate-result-1280.png",
+      "sha256": "b5b5e2c93716d9b4e777b93871510f190440bcd50a9f379162ba14b70f84be6c",
+      "status": "passed"
+    },
+    {
+      "name": "pity-probabilities",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/pity-probabilities-1280.png",
+      "sha256": "f9a855a5457b30ab1ded7cc491434ec52b9e797836986afa873192e2aa40f3f1",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-select",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-select-1280.png",
+      "sha256": "57a670472f654e39fab170610d89adf01fe08c77a6f49b3a83e93d6bc5ba9cfa",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-confirm",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-confirm-1280.png",
+      "sha256": "6eeb5b1b42b86b059ce1f165695813090c9936f782e1dcd10de4b196dcbf16aa",
+      "status": "passed"
+    },
+    {
+      "name": "exchange-owned",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/exchange-owned-1280.png",
+      "sha256": "a0661e99be15576a89ab678d46914d0b2b0ee051edebe791652071d9f48fd08e",
+      "status": "passed"
+    },
+    {
+      "name": "companion-selected",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/companion-selected-1280.png",
+      "sha256": "8abc26c43ba0da6aa129cf0cee236b860c6e12074354ca9ead02153e5f4762fe",
+      "status": "passed"
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/in-level-one-cat-1280.png",
+      "sha256": "b6d36fc7e69374081eab9afa42738b610ad27acefe99491861c2a12be0fcd12a",
+      "status": "passed"
+    },
+    {
+      "name": "settlement-owned-only",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/settlement-owned-only-1280.png",
+      "sha256": "e1a219ca5e93552a5c2bc8ff06d96e2c61cc84bfd2689a8ebbb122585df30a67",
+      "status": "passed"
+    },
+    {
+      "name": "all-current-owned",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/all-current-owned-1280.png",
+      "sha256": "8a0f5c7c04496fae4dab429f2c687a607374ffbbcb6f46923591e328a0bea065",
+      "status": "passed"
+    },
+    {
+      "name": "all-collected",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/all-collected-1280.png",
+      "sha256": "a370108004b78cc6ae3d239a737e349e5a93b95b8f0e487de3bdbebf5f1a62dc",
+      "status": "passed"
+    },
+    {
+      "name": "prepared-redacted",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "artifacts/commercial/P2-B/screenshots/prepared-redacted-390.png",
+      "sha256": "2fb303c43d39d92186cd9f2f7ff964e26bd4737159c7d5dacb70a41a1992e86e",
+      "status": "passed"
+    }
+  ],
+  "realDevice": false
+}

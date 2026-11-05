@@ -1,0 +1,209 @@
+{
+  "home": {
+    "topGapPx": 89.54167278760521,
+    "bottomGapPx": 89.55208333333337,
+    "centerErrorPx": 0.005205272864081678,
+    "previousOffsetPx": 49.291666666666664
+  },
+  "mobileHud": {
+    "background": "#fff0d6",
+    "labels": [
+      {
+        "text": "第 1 关",
+        "font": "bold 20px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#53301d",
+        "x": 21.666667461395264,
+        "y": 45.91666835087997,
+        "fontPx": 21.666667461395264,
+        "ascent": 19.500000715255737,
+        "descent": 2.1666667461395264,
+        "contrast": 10.33
+      },
+      {
+        "text": "本关分",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 72.58333599567413,
+        "y": 77.33333616990309,
+        "fontPx": 15.166667222976685,
+        "ascent": 13.000000476837158,
+        "descent": 2.1666667461395264,
+        "contrast": 9.56
+      },
+      {
+        "text": "连击",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 195.00000715255737,
+        "y": 77.33333616990309,
+        "fontPx": 15.166667222976685,
+        "ascent": 13.000000476837158,
+        "descent": 2.1666667461395264,
+        "contrast": 9.56
+      },
+      {
+        "text": "总分",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 317.4166783094406,
+        "y": 77.33333616990309,
+        "fontPx": 15.166667222976685,
+        "ascent": 13.000000476837158,
+        "descent": 2.1666667461395264,
+        "contrast": 9.56
+      }
+    ]
+  },
+  "tutorial": {
+    "text": "点一下最上面那条，把它卷走",
+    "fontPx": 15.166667222976685,
+    "paperGapPx": 136.84723128610548,
+    "skipButton": {
+      "x": 130,
+      "y": 784,
+      "width": 130,
+      "height": 47.65625,
+      "visiblePlaque": true
+    }
+  },
+  "mobileLevel10Hud": {
+    "background": "#fff0d6",
+    "labels": [
+      {
+        "text": "第 10 关",
+        "font": "bold 20px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#53301d",
+        "x": 21.666667461395264,
+        "y": 45.91666835087997,
+        "fontPx": 21.666667461395264,
+        "ascent": 19.500000715255737,
+        "descent": 2.1666667461395264,
+        "contrast": 10.33
+      },
+      {
+        "text": "本关分",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 72.58333599567413,
+        "y": 77.33333616990309,
+        "fontPx": 15.166667222976685,
+        "ascent": 13.000000476837158,
+        "descent": 2.1666667461395264,
+        "contrast": 9.56
+      },
+      {
+        "text": "连击",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 195.00000715255737,
+        "y": 77.33333616990309,
+        "fontPx": 15.166667222976685,
+        "ascent": 13.000000476837158,
+        "descent": 2.1666667461395264,
+        "contrast": 9.56
+      },
+      {
+        "text": "总分",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 317.4166783094406,
+        "y": 77.33333616990309,
+        "fontPx": 15.166667222976685,
+        "ascent": 13.000000476837158,
+        "descent": 2.1666667461395264,
+        "contrast": 9.56
+      }
+    ]
+  },
+  "footer": {
+    "progress": {
+      "text": "0 / 13",
+      "font": "bold 16px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "color": "#59351f",
+      "x": 195.00000715255737,
+      "y": 815.4166965759717,
+      "fontPx": 17.33333396911621,
+      "ascent": 14.083333849906921,
+      "descent": 3.2500001192092896,
+      "contrast": 9.56
+    },
+    "cats": [
+      {
+        "key": "orange.png",
+        "x": 17.960526974577654,
+        "y": 788.3333622492277,
+        "w": 44.24561565800717,
+        "h": 43.33333492279053
+      }
+    ],
+    "boardBottomPx": 779.6666666666666
+  },
+  "combo": {
+    "x": 195.00000715255737,
+    "y": 815.4166965759717,
+    "fontPx": 17.33333396911621,
+    "durationMs": 850,
+    "outsideBoard": true,
+    "nextTapDuringFeedbackRemoved": true,
+    "hiddenAfter900ms": true
+  },
+  "winRecord": {
+    "text": "新纪录 +9100",
+    "font": "bold 16px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "color": "#ad4a2d",
+    "x": 195.00000715255737,
+    "y": 497.83335159375116,
+    "fontPx": 17.33333396911621,
+    "ascent": 15.166667222976685,
+    "descent": 2.1666667461395264
+  },
+  "desktopHud": {
+    "background": "#fff0d6",
+    "labels": [
+      {
+        "text": "第 10 关",
+        "font": "bold 20px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#53301d",
+        "x": 25.555555820465088,
+        "y": 52.72222276874211,
+        "fontPx": 25.555555820465088,
+        "ascent": 23.00000023841858,
+        "descent": 2.555555582046509,
+        "contrast": 10.33
+      },
+      {
+        "text": "本关分",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 85.61111199855804,
+        "y": 89.77777870841648,
+        "fontPx": 17.88888907432556,
+        "ascent": 15.333333492279053,
+        "descent": 2.555555582046509,
+        "contrast": 9.56
+      },
+      {
+        "text": "连击",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 230.0000023841858,
+        "y": 89.77777870841648,
+        "fontPx": 17.88888907432556,
+        "ascent": 15.333333492279053,
+        "descent": 2.555555582046509,
+        "contrast": 9.56
+      },
+      {
+        "text": "总分",
+        "font": "bold 14px \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "#59351f",
+        "x": 374.38889276981354,
+        "y": 89.77777870841648,
+        "fontPx": 17.88888907432556,
+        "ascent": 15.333333492279053,
+        "descent": 2.555555582046509,
+        "contrast": 9.56
+      }
+    ]
+  }
+}
