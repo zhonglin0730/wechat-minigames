@@ -1,0 +1,82 @@
+[
+  {
+    "requirement": "O1/O2 16＋16、O3 18＋18，共6真实盘面",
+    "status": "做到",
+    "evidence": "regular-samples.ts；runtime-samples.json；1101–1106只作幕内几何号。"
+  },
+  {
+    "requirement": "每幕服务冻结观察重点，6幕轮廓可区别",
+    "status": "做到",
+    "evidence": "design-observations.json；两轮手机/桌面实渲染审阅；15对归一化IoU最高0.478＜0.70，含同图变换负向测试。"
+  },
+  {
+    "requirement": "A组控制表及真实依赖/入口/暴露差异和混杂",
+    "status": "做到",
+    "evidence": "a-controls.md/json；两关均32条/2幕/2初始入口/12.5%，方向、长度、密度、尺度等失配逐幕披露；不下因果结论。"
+  },
+  {
+    "requirement": "每幕合法可清空，完整可达状态无硬死局",
+    "status": "做到",
+    "evidence": "level-audit.json：O1-s1 144状态；O1-s2 4356状态；O2-s1 4293状态；O2-s2 8196状态；O3-s1 1600状态；O3-s2 223状态，死局均0，最少16/18步。"
+  },
+  {
+    "requirement": "卷端达到12/24 CSS px、≥50%推荐阈值",
+    "status": "做到",
+    "evidence": "exposure-audit.json：每个在场卷端的最差暴露下界覆盖合法状态；18组几何自查，真实卷端触点；阈值待样板审阅后固化。"
+  },
+  {
+    "requirement": "跨幕误卷/机会/连击/提示不重置，覆盖冷恢复",
+    "status": "做到",
+    "evidence": "39项定向测试；9组实触先1错跨幕保留满连击，第二幕再错消费累计机会；O3/390冷恢复原快照/事件，正式3错失败保护。"
+  },
+  {
+    "requirement": "独立身份和入口，不覆盖旧关、不发正式猫券",
+    "status": "做到",
+    "evidence": "playable-samples.ts只追加O1/O2/O3，T索引不变；9组正式存档哨兵/全部存储写入键核对，旧核心/关卡与T几何指纹不变。"
+  },
+  {
+    "requirement": "320/390/桌面三关真实触摸连续完成",
+    "status": "做到",
+    "evidence": "verify-p1-12.mjs；browser-result.json，9组build-preview、可信pointer事件与动作前后状态。"
+  },
+  {
+    "requirement": "手机逐幕开局/通关图与双幕连续录屏",
+    "status": "做到",
+    "evidence": "320/390每关4图、各一份完整双幕录像；桌面补同路径。9份录像各＜2MB，第一幕实际过渡帧另存身份证据。"
+  },
+  {
+    "requirement": "按顺序通过全部指定检查及P1-11复跑",
+    "status": "做到",
+    "evidence": "validation/result.json：565单测、326关卡检查、tsc、check、微信构建/桩、通用浏览器、冻结简报校验，Web构建后P1-11六组和P1-12九组均通过。首轮既有穷举超时日志保留，未改断言或超时。"
+  },
+  {
+    "requirement": "报告微信game.js及资源开销",
+    "status": "做到",
+    "evidence": "game.js 61326字节，比60965增加361；主包61616/262144，新素材/SDK 0，样板坐标/分析器不进微信包。"
+  },
+  {
+    "requirement": "旧任务产物保持原样",
+    "status": "做到",
+    "evidence": "scope-comparison.json：552份旧产物哈希全部不变；复跑输出到P1-12独立目录。"
+  },
+  {
+    "requirement": "HANDOFF记录可复用问题",
+    "status": "做到",
+    "evidence": "HANDOFF.md：出口隐藏依赖、裁切下界、顶栏长度、过渡帧与复跑隔离。"
+  },
+  {
+    "requirement": "约2分钟、自然首尝65%–80%及四项真人观察达标",
+    "status": "没做到",
+    "evidence": "待 P1-17 / 真人校准；自动化录像不充当真人时长、自然首尝、迁移或兴趣证据。"
+  },
+  {
+    "requirement": "微信样板真机与低端帧率",
+    "status": "没做到",
+    "evidence": "待真机；本轮是Web真实Chrome触摸与默认微信静态/API桩，未发布/上传。"
+  },
+  {
+    "requirement": "不执行Git写操作，提供建议提交信息",
+    "status": "做到",
+    "evidence": "commit message: feat(roll-it-clean): 实现O1/O2/O3双幕常规样板与A组复核"
+  }
+]

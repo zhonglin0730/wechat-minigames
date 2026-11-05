@@ -1,6 +1,6 @@
 # P1-11 两关教学样板
 
-T1/T2是P1-10冻结简报的首批真实坐标，单幕3条/6条；其余十个样板仍未制作。设计原则见[design-principles.md](design-principles.md)，目标与观察项以[samples-v1.md](samples-v1.md)为准。
+T1/T2是P1-10冻结简报的首批真实坐标，单幕3条/6条。O1/O2/O3已在P1-12制作，见[常规双幕样板](regular-samples.md)；其余七个样板仍未制作。设计原则见[design-principles.md](design-principles.md)，目标与观察项以[samples-v1.md](samples-v1.md)为准。
 
 运行 `npm run dev` 后打开：
 

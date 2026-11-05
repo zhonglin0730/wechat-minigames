@@ -1,0 +1,1239 @@
+{
+  "kind": "actual-web-samples",
+  "identity": "commercial-samples-v1.1",
+  "samples": [
+    {
+      "definition": {
+        "contentVersion": "commercial-samples-v1.1",
+        "rulesVersion": "whole-v1.1",
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "schemaVersion": 1,
+        "id": "O1",
+        "name": "分开看，连着卷",
+        "stages": [
+          {
+            "stageId": "O1-s1",
+            "level": {
+              "id": 1101,
+              "ribbons": [
+                {
+                  "id": "left-key",
+                  "x": 16,
+                  "y": 60,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 4,
+                  "color": 2
+                },
+                {
+                  "id": "left-spine",
+                  "x": 82,
+                  "y": 40,
+                  "length": 440,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 3,
+                  "color": 0
+                },
+                {
+                  "id": "left-upper",
+                  "x": 16,
+                  "y": 200,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 2,
+                  "color": 3
+                },
+                {
+                  "id": "left-lower",
+                  "x": 16,
+                  "y": 350,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 2,
+                  "color": 1
+                },
+                {
+                  "id": "left-upper-link",
+                  "x": 38,
+                  "y": 180,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 5
+                },
+                {
+                  "id": "left-lower-link",
+                  "x": 120,
+                  "y": 325,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 4
+                },
+                {
+                  "id": "left-upper-tail",
+                  "x": 16,
+                  "y": 260,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "left-lower-tail",
+                  "x": 16,
+                  "y": 410,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "right-key",
+                  "x": 344,
+                  "y": 92,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 4,
+                  "color": 2,
+                  "angle": 180
+                },
+                {
+                  "id": "right-spine",
+                  "x": 278,
+                  "y": 40,
+                  "length": 440,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 3,
+                  "color": 0,
+                  "angle": 90
+                },
+                {
+                  "id": "right-upper",
+                  "x": 344,
+                  "y": 232,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 2,
+                  "color": 3,
+                  "angle": 180
+                },
+                {
+                  "id": "right-lower",
+                  "x": 344,
+                  "y": 382,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 2,
+                  "color": 1,
+                  "angle": 180
+                },
+                {
+                  "id": "right-upper-link",
+                  "x": 322,
+                  "y": 180,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 5,
+                  "angle": 90
+                },
+                {
+                  "id": "right-lower-link",
+                  "x": 240,
+                  "y": 325,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 4,
+                  "angle": 90
+                },
+                {
+                  "id": "right-upper-tail",
+                  "x": 344,
+                  "y": 292,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1,
+                  "angle": 180
+                },
+                {
+                  "id": "right-lower-tail",
+                  "x": 344,
+                  "y": 442,
+                  "length": 156,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3,
+                  "angle": 180
+                }
+              ]
+            }
+          },
+          {
+            "stageId": "O1-s2",
+            "level": {
+              "id": 1102,
+              "ribbons": [
+                {
+                  "id": "left-key",
+                  "x": 28,
+                  "y": 55,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 2,
+                  "color": 2
+                },
+                {
+                  "id": "left-long",
+                  "x": 70,
+                  "y": 30,
+                  "length": 500,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0
+                },
+                {
+                  "id": "left-a",
+                  "x": 20,
+                  "y": 125,
+                  "length": 142,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "left-b",
+                  "x": 35,
+                  "y": 190,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "left-c",
+                  "x": 16,
+                  "y": 255,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "left-d",
+                  "x": 30,
+                  "y": 320,
+                  "length": 136,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "left-e",
+                  "x": 20,
+                  "y": 385,
+                  "length": 150,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "left-f",
+                  "x": 35,
+                  "y": 450,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "right-key",
+                  "x": 232,
+                  "y": 55,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 2
+                },
+                {
+                  "id": "right-long",
+                  "x": 258,
+                  "y": 30,
+                  "length": 500,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0
+                },
+                {
+                  "id": "right-a",
+                  "x": 198,
+                  "y": 105,
+                  "length": 142,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "right-b",
+                  "x": 195,
+                  "y": 170,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "right-c",
+                  "x": 189,
+                  "y": 235,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "right-d",
+                  "x": 194,
+                  "y": 300,
+                  "length": 136,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "right-e",
+                  "x": 190,
+                  "y": 365,
+                  "length": 150,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "right-f",
+                  "x": 200,
+                  "y": 430,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                }
+              ]
+            }
+          }
+        ],
+        "contentSet": [
+          "[\"[102,30,1.5707963267948966,500,32,\\\"end\\\",1]\",\"[16,255,0,155,32,\\\"end\\\",0]\",\"[189,235,0,155,32,\\\"start\\\",0]\",\"[190,365,0,150,32,\\\"start\\\",0]\",\"[194,300,0,136,32,\\\"start\\\",0]\",\"[195,170,0,130,32,\\\"start\\\",0]\",\"[198,105,0,142,32,\\\"start\\\",0]\",\"[20,125,0,142,32,\\\"end\\\",0]\",\"[20,385,0,150,32,\\\"end\\\",0]\",\"[200,430,0,125,32,\\\"start\\\",0]\",\"[232,55,0,100,32,\\\"start\\\",2]\",\"[28,55,0,100,32,\\\"end\\\",2]\",\"[290,30,1.5707963267948966,500,32,\\\"end\\\",1]\",\"[30,320,0,136,32,\\\"end\\\",0]\",\"[35,190,0,130,32,\\\"end\\\",0]\",\"[35,450,0,125,32,\\\"end\\\",0]\"]",
+          "[\"[114,40,1.5707963267948966,440,32,\\\"end\\\",3]\",\"[152,325,1.5707963267948966,155,32,\\\"end\\\",1]\",\"[16,200,0,156,32,\\\"end\\\",2]\",\"[16,260,0,156,32,\\\"end\\\",0]\",\"[16,350,0,156,32,\\\"end\\\",2]\",\"[16,410,0,156,32,\\\"end\\\",0]\",\"[16,60,0,156,32,\\\"end\\\",4]\",\"[240,325,1.5707963267948966,155,32,\\\"end\\\",1]\",\"[278,40,1.5707963267948966,440,32,\\\"end\\\",3]\",\"[322,180,1.5707963267948966,130,32,\\\"end\\\",1]\",\"[344,232,3.141592653589793,156,32,\\\"end\\\",2]\",\"[344,292,3.141592653589793,156,32,\\\"end\\\",0]\",\"[344,382,3.141592653589793,156,32,\\\"end\\\",2]\",\"[344,442,3.141592653589793,156,32,\\\"end\\\",0]\",\"[344,92,3.141592653589793,156,32,\\\"end\\\",4]\",\"[70,180,1.5707963267948966,130,32,\\\"end\\\",1]\"]"
+        ]
+      },
+      "address": {
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "key": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O1\",[[\"O1-s1\",1101,\"single-v1:a8ab494a\"],[\"O1-s2\",1102,\"single-v1:2f456a39\"]]]"
+      },
+      "entry": "?sample=O1"
+    },
+    {
+      "definition": {
+        "contentVersion": "commercial-samples-v1.1",
+        "rulesVersion": "whole-v1.1",
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "schemaVersion": 1,
+        "id": "O2",
+        "name": "看见一个入口带来的变化",
+        "stages": [
+          {
+            "stageId": "O2-s1",
+            "level": {
+              "id": 1103,
+              "ribbons": [
+                {
+                  "id": "shared-key",
+                  "x": 24,
+                  "y": 110,
+                  "length": 312,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 2
+                },
+                {
+                  "id": "top-entry",
+                  "x": 130,
+                  "y": 22,
+                  "length": 90,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "left-branch",
+                  "x": 65,
+                  "y": 70,
+                  "length": 520,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0
+                },
+                {
+                  "id": "middle-branch",
+                  "x": 160,
+                  "y": 70,
+                  "length": 520,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 3
+                },
+                {
+                  "id": "right-branch",
+                  "x": 255,
+                  "y": 70,
+                  "length": 520,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 4
+                },
+                {
+                  "id": "left-a",
+                  "x": 24,
+                  "y": 170,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "right-a",
+                  "x": 210,
+                  "y": 170,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "left-b",
+                  "x": 24,
+                  "y": 240,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "right-b",
+                  "x": 210,
+                  "y": 240,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "left-c",
+                  "x": 24,
+                  "y": 310,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "right-c",
+                  "x": 210,
+                  "y": 310,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "left-d",
+                  "x": 24,
+                  "y": 380,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "right-d",
+                  "x": 210,
+                  "y": 380,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "left-e",
+                  "x": 24,
+                  "y": 450,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "right-e",
+                  "x": 210,
+                  "y": 450,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "shared-tail",
+                  "x": 24,
+                  "y": 520,
+                  "length": 312,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 1
+                }
+              ]
+            }
+          },
+          {
+            "stageId": "O2-s2",
+            "level": {
+              "id": 1104,
+              "ribbons": [
+                {
+                  "id": "upper-entry",
+                  "x": 100,
+                  "y": 58,
+                  "length": 160,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 2
+                },
+                {
+                  "id": "lower-entry",
+                  "x": 100,
+                  "y": 324,
+                  "length": 160,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 2,
+                  "color": 5
+                },
+                {
+                  "id": "common-long",
+                  "x": 164,
+                  "y": 12,
+                  "length": 590,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0
+                },
+                {
+                  "id": "tail-a",
+                  "x": 16,
+                  "y": 20,
+                  "length": 328,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "tail-b",
+                  "x": 110,
+                  "y": 96,
+                  "length": 150,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "tail-c",
+                  "x": 100,
+                  "y": 134,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "tail-d",
+                  "x": 120,
+                  "y": 172,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "tail-e",
+                  "x": 100,
+                  "y": 210,
+                  "length": 150,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "tail-f",
+                  "x": 110,
+                  "y": 248,
+                  "length": 130,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "tail-g",
+                  "x": 95,
+                  "y": 286,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "tail-h",
+                  "x": 115,
+                  "y": 362,
+                  "length": 140,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "tail-i",
+                  "x": 100,
+                  "y": 400,
+                  "length": 150,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "tail-j",
+                  "x": 120,
+                  "y": 438,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "tail-k",
+                  "x": 100,
+                  "y": 476,
+                  "length": 155,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "tail-l",
+                  "x": 105,
+                  "y": 514,
+                  "length": 140,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "tail-m",
+                  "x": 24,
+                  "y": 552,
+                  "length": 312,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                }
+              ]
+            }
+          }
+        ],
+        "contentSet": [
+          "[\"[100,134,0,155,32,\\\"start\\\",0]\",\"[100,210,0,150,32,\\\"start\\\",0]\",\"[100,324,0,160,32,\\\"end\\\",2]\",\"[100,400,0,150,32,\\\"start\\\",0]\",\"[100,476,0,155,32,\\\"start\\\",0]\",\"[100,58,0,160,32,\\\"start\\\",2]\",\"[105,514,0,140,32,\\\"end\\\",0]\",\"[110,248,0,130,32,\\\"end\\\",0]\",\"[110,96,0,150,32,\\\"end\\\",0]\",\"[115,362,0,140,32,\\\"end\\\",0]\",\"[120,172,0,125,32,\\\"end\\\",0]\",\"[120,438,0,125,32,\\\"end\\\",0]\",\"[16,20,0,328,32,\\\"start\\\",0]\",\"[196,12,1.5707963267948966,590,32,\\\"end\\\",1]\",\"[24,552,0,312,32,\\\"start\\\",0]\",\"[95,286,0,155,32,\\\"start\\\",0]\"]",
+          "[\"[130,22,0,90,32,\\\"start\\\",0]\",\"[192,70,1.5707963267948966,520,32,\\\"end\\\",1]\",\"[210,170,0,125,32,\\\"start\\\",0]\",\"[210,240,0,125,32,\\\"start\\\",0]\",\"[210,310,0,125,32,\\\"start\\\",0]\",\"[210,380,0,125,32,\\\"start\\\",0]\",\"[210,450,0,125,32,\\\"start\\\",0]\",\"[24,110,0,312,32,\\\"start\\\",2]\",\"[24,170,0,130,32,\\\"end\\\",0]\",\"[24,240,0,130,32,\\\"end\\\",0]\",\"[24,310,0,130,32,\\\"end\\\",0]\",\"[24,380,0,130,32,\\\"end\\\",0]\",\"[24,450,0,130,32,\\\"end\\\",0]\",\"[24,520,0,312,32,\\\"end\\\",0]\",\"[287,70,1.5707963267948966,520,32,\\\"end\\\",1]\",\"[97,70,1.5707963267948966,520,32,\\\"end\\\",1]\"]"
+        ]
+      },
+      "address": {
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "key": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O2\",[[\"O2-s1\",1103,\"single-v1:3950e47a\"],[\"O2-s2\",1104,\"single-v1:c74df779\"]]]"
+      },
+      "entry": "?sample=O2"
+    },
+    {
+      "definition": {
+        "contentVersion": "commercial-samples-v1.1",
+        "rulesVersion": "whole-v1.1",
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "schemaVersion": 1,
+        "id": "O3",
+        "name": "在分区间换一种看法",
+        "stages": [
+          {
+            "stageId": "O3-s1",
+            "level": {
+              "id": 1105,
+              "ribbons": [
+                {
+                  "id": "upper-key",
+                  "x": 16,
+                  "y": 105,
+                  "length": 328,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 2
+                },
+                {
+                  "id": "upper-slant-a",
+                  "x": 56.98471825934781,
+                  "y": 59.607054386562154,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0,
+                  "angle": 75
+                },
+                {
+                  "id": "upper-slant-b",
+                  "x": 149.35198346722552,
+                  "y": 59.02409132594546,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 3,
+                  "angle": 85
+                },
+                {
+                  "id": "upper-slant-c",
+                  "x": 241.52624687171033,
+                  "y": 61.81307509387052,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 4,
+                  "angle": 95
+                },
+                {
+                  "id": "upper-slant-d",
+                  "x": 332.9249081819024,
+                  "y": 67.88926382984282,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 5,
+                  "angle": 105
+                },
+                {
+                  "id": "upper-tail-a",
+                  "x": 20,
+                  "y": 180,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "upper-tail-b",
+                  "x": 115,
+                  "y": 220,
+                  "length": 90,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "upper-tail-c",
+                  "x": 190,
+                  "y": 180,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "upper-tail-d",
+                  "x": 245,
+                  "y": 220,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "lower-key",
+                  "x": 344,
+                  "y": 535,
+                  "length": 328,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 2,
+                  "angle": 180
+                },
+                {
+                  "id": "lower-slant-a",
+                  "x": 303.01528174065226,
+                  "y": 580.3929456134379,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0,
+                  "angle": 255
+                },
+                {
+                  "id": "lower-slant-b",
+                  "x": 210.6480165327745,
+                  "y": 580.9759086740546,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 3,
+                  "angle": 265
+                },
+                {
+                  "id": "lower-slant-c",
+                  "x": 118.4737531282897,
+                  "y": 578.1869249061294,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 4,
+                  "angle": 275
+                },
+                {
+                  "id": "lower-slant-d",
+                  "x": 27.075091818097608,
+                  "y": 572.1107361701572,
+                  "length": 220,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "end",
+                  "z": 1,
+                  "color": 5,
+                  "angle": 285
+                },
+                {
+                  "id": "lower-tail-a",
+                  "x": 340,
+                  "y": 460,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1,
+                  "angle": 180
+                },
+                {
+                  "id": "lower-tail-b",
+                  "x": 245,
+                  "y": 420,
+                  "length": 90,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4,
+                  "angle": 180
+                },
+                {
+                  "id": "lower-tail-c",
+                  "x": 170.00000000000003,
+                  "y": 460,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3,
+                  "angle": 180
+                },
+                {
+                  "id": "lower-tail-d",
+                  "x": 115.00000000000001,
+                  "y": 420,
+                  "length": 100,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1,
+                  "angle": 180
+                }
+              ]
+            }
+          },
+          {
+            "stageId": "O3-s2",
+            "level": {
+              "id": 1106,
+              "ribbons": [
+                {
+                  "id": "left-a",
+                  "x": 20,
+                  "y": 90,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 0
+                },
+                {
+                  "id": "left-b",
+                  "x": 20,
+                  "y": 170,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "left-c",
+                  "x": 20,
+                  "y": 250,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "left-d",
+                  "x": 20,
+                  "y": 330,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "left-e",
+                  "x": 20,
+                  "y": 410,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "left-f",
+                  "x": 20,
+                  "y": 490,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 0
+                },
+                {
+                  "id": "local-a",
+                  "x": 70,
+                  "y": 65,
+                  "length": 75,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 2
+                },
+                {
+                  "id": "local-c",
+                  "x": 70,
+                  "y": 225,
+                  "length": 75,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 4
+                },
+                {
+                  "id": "local-e",
+                  "x": 70,
+                  "y": 385,
+                  "length": 75,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 1
+                },
+                {
+                  "id": "local-f",
+                  "x": 70,
+                  "y": 465,
+                  "length": 90,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 3
+                },
+                {
+                  "id": "right-upper",
+                  "x": 215,
+                  "y": 100,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 2
+                },
+                {
+                  "id": "right-lower",
+                  "x": 215,
+                  "y": 480,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 2,
+                  "color": 5
+                },
+                {
+                  "id": "cross-gate",
+                  "x": 260,
+                  "y": 60,
+                  "length": 510,
+                  "width": 32,
+                  "axis": "v",
+                  "from": "end",
+                  "z": 1,
+                  "color": 0
+                },
+                {
+                  "id": "right-a",
+                  "x": 215,
+                  "y": 180,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                },
+                {
+                  "id": "right-b",
+                  "x": 215,
+                  "y": 240,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 3
+                },
+                {
+                  "id": "right-c",
+                  "x": 215,
+                  "y": 300,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 4
+                },
+                {
+                  "id": "right-d",
+                  "x": 215,
+                  "y": 360,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 5
+                },
+                {
+                  "id": "right-e",
+                  "x": 215,
+                  "y": 420,
+                  "length": 125,
+                  "width": 32,
+                  "axis": "h",
+                  "from": "start",
+                  "z": 0,
+                  "color": 1
+                }
+              ]
+            }
+          }
+        ],
+        "contentSet": [
+          "[\"[102,225,1.5707963267948966,75,32,\\\"end\\\",1]\",\"[102,385,1.5707963267948966,75,32,\\\"end\\\",1]\",\"[102,465,1.5707963267948966,90,32,\\\"end\\\",1]\",\"[102,65,1.5707963267948966,75,32,\\\"end\\\",1]\",\"[20,170,0,125,32,\\\"start\\\",0]\",\"[20,250,0,125,32,\\\"start\\\",0]\",\"[20,330,0,125,32,\\\"start\\\",0]\",\"[20,410,0,125,32,\\\"start\\\",0]\",\"[20,490,0,125,32,\\\"start\\\",0]\",\"[20,90,0,125,32,\\\"start\\\",0]\",\"[215,100,0,125,32,\\\"start\\\",2]\",\"[215,180,0,125,32,\\\"start\\\",0]\",\"[215,240,0,125,32,\\\"start\\\",0]\",\"[215,300,0,125,32,\\\"start\\\",0]\",\"[215,360,0,125,32,\\\"start\\\",0]\",\"[215,420,0,125,32,\\\"start\\\",0]\",\"[215,480,0,125,32,\\\"start\\\",2]\",\"[292,60,1.5707963267948966,510,32,\\\"end\\\",1]\"]",
+          "[\"[115,220,0,90,32,\\\"start\\\",0]\",\"[115.00000000000001,420,3.141592653589793,100,32,\\\"start\\\",0]\",\"[118.4737531282897,578.1869249061294,4.799655442984406,220,32,\\\"end\\\",1]\",\"[149.35198346722552,59.02409132594546,1.4835298641951802,220,32,\\\"end\\\",1]\",\"[16,105,0,328,32,\\\"start\\\",2]\",\"[170.00000000000003,460,3.141592653589793,100,32,\\\"start\\\",0]\",\"[190,180,0,100,32,\\\"start\\\",0]\",\"[20,180,0,100,32,\\\"start\\\",0]\",\"[210.6480165327745,580.9759086740546,4.625122517784973,220,32,\\\"end\\\",1]\",\"[241.52624687171033,61.81307509387052,1.6580627893946132,220,32,\\\"end\\\",1]\",\"[245,220,0,100,32,\\\"start\\\",0]\",\"[245,420,3.141592653589793,90,32,\\\"start\\\",0]\",\"[27.075091818097608,572.1107361701572,4.97418836818384,220,32,\\\"end\\\",1]\",\"[303.01528174065226,580.3929456134379,4.4505895925855405,220,32,\\\"end\\\",1]\",\"[332.9249081819024,67.88926382984282,1.8325957145940461,220,32,\\\"end\\\",1]\",\"[340,460,3.141592653589793,100,32,\\\"start\\\",0]\",\"[344,535,3.141592653589793,328,32,\\\"start\\\",2]\",\"[56.98471825934781,59.607054386562154,1.3089969389957472,220,32,\\\"end\\\",1]\"]"
+        ]
+      },
+      "address": {
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "key": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O3\",[[\"O3-s1\",1105,\"single-v1:dff9e537\"],[\"O3-s2\",1106,\"single-v1:1dd9d03e\"]]]"
+      },
+      "entry": "?sample=O3"
+    }
+  ],
+  "remaining": "M1/M2/M3/C1/C2/R1/R2尚未制作；不把planned清单当成可玩入口"
+}

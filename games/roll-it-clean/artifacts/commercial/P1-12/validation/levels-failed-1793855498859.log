@@ -1,0 +1,124 @@
+$ npm run check:levels
+
+> roll-it-clean@0.1.0 check:levels
+> vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/end-fairness.test.ts tests/tutorial-samples.test.ts tests/regular-samples.test.ts
+
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/content.test.ts (29 tests) 191ms
+ ✓ tests/whole-run.test.ts (16 tests) 183ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 300ms
+ ✓ tests/tutorial-samples.test.ts (20 tests) 372ms
+ ✓ tests/core.test.ts (32 tests) 77ms
+ ✓ tests/geometry.test.ts (29 tests) 22ms
+ ✓ tests/metrics.test.ts (25 tests) 45ms
+ ✓ tests/regular-samples.test.ts (39 tests) 1047ms
+ ✓ tests/difficulty.test.ts (32 tests) 541ms
+ ❯ tests/end-fairness.test.ts (80 tests | 1 failed) 57476ms
+   ✓ P1-09真实产品输入的公平性 > 320 CSS px > 明确卷端计分，纸面中心/旧A07扩展/空白均取消且保连击 23ms
+   ✓ P1-09真实产品输入的公平性 > 320 CSS px > 受压和出口阻挡仍计错、断连击，绝不改选其他available目标 23ms
+   ✓ P1-09真实产品输入的公平性 > 320 CSS px > 相邻卷端分别归原主，扩展歧义即使一个available也取消整个输入（A07） 12ms
+   ✓ P1-09真实产品输入的公平性 > 320 CSS px > 上层纸面遮住卷端不能穿透或选上层纸面，移除后才可点 4ms
+   ✓ P1-09真实产品输入的公平性 > 320 CSS px > A08同卷端残影重击10次连击不变，下层已available也不能代选；其他目标立即可点 8ms
+   ✓ P1-09真实产品输入的公平性 > 320 CSS px > 按下归属被另一手指卷走后抬起取消，重复up无提交 5ms
+   ✓ P1-09真实产品输入的公平性 > 390 CSS px > 明确卷端计分，纸面中心/旧A07扩展/空白均取消且保连击 5ms
+   ✓ P1-09真实产品输入的公平性 > 390 CSS px > 受压和出口阻挡仍计错、断连击，绝不改选其他available目标 15ms
+   ✓ P1-09真实产品输入的公平性 > 390 CSS px > 相邻卷端分别归原主，扩展歧义即使一个available也取消整个输入（A07） 7ms
+   ✓ P1-09真实产品输入的公平性 > 390 CSS px > 上层纸面遮住卷端不能穿透或选上层纸面，移除后才可点 3ms
+   ✓ P1-09真实产品输入的公平性 > 390 CSS px > A08同卷端残影重击10次连击不变，下层已available也不能代选；其他目标立即可点 4ms
+   ✓ P1-09真实产品输入的公平性 > 390 CSS px > 按下归属被另一手指卷走后抬起取消，重复up无提交 2ms
+   ✓ P1-09真实产品输入的公平性 > 460 CSS px > 明确卷端计分，纸面中心/旧A07扩展/空白均取消且保连击 3ms
+   ✓ P1-09真实产品输入的公平性 > 460 CSS px > 受压和出口阻挡仍计错、断连击，绝不改选其他available目标 7ms
+   ✓ P1-09真实产品输入的公平性 > 460 CSS px > 相邻卷端分别归原主，扩展歧义即使一个available也取消整个输入（A07） 8ms
+   ✓ P1-09真实产品输入的公平性 > 460 CSS px > 上层纸面遮住卷端不能穿透或选上层纸面，移除后才可点 2ms
+   ✓ P1-09真实产品输入的公平性 > 460 CSS px > A08同卷端残影重击10次连击不变，下层已available也不能代选；其他目标立即可点 4ms
+   ✓ P1-09真实产品输入的公平性 > 460 CSS px > 按下归属被另一手指卷走后抬起取消，重复up无提交 3ms
+   ✓ P1-09真实产品输入的公平性 > 新卷端实际像素优先于旧目标空白扩展，密集第20关可零等待连续清空  471ms
+   ✓ 全部诊断盘面使用真实规则可解，不更改主线几何 1ms
+   ✓ 320px第1关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 4ms
+   ✓ 320px第2关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 4ms
+   ✓ 320px第3关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 9ms
+   ✓ 320px第4关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 18ms
+   ✓ 320px第5关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 19ms
+   ✓ 320px第6关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 32ms
+   ✓ 320px第7关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 16ms
+   ✓ 320px第8关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 34ms
+   ✓ 320px第9关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 47ms
+   ✓ 320px第10关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 64ms
+   ✓ 320px第11关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 58ms
+   ✓ 320px第12关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 81ms
+   ✓ 320px第13关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 140ms
+   ✓ 320px第14关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 162ms
+   × 320px第15关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 47284ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ 320px第16关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  308ms
+   ✓ 320px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  396ms
+   ✓ 320px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  441ms
+   ✓ 320px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  591ms
+   ✓ 320px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  698ms
+   ✓ 390px第1关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 2ms
+   ✓ 390px第2关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 4ms
+   ✓ 390px第3关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 9ms
+   ✓ 390px第4关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 17ms
+   ✓ 390px第5关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 20ms
+   ✓ 390px第6关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 32ms
+   ✓ 390px第7关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 20ms
+   ✓ 390px第8关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 42ms
+   ✓ 390px第9关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 52ms
+   ✓ 390px第10关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 72ms
+   ✓ 390px第11关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 69ms
+   ✓ 390px第12关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 116ms
+   ✓ 390px第13关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 150ms
+   ✓ 390px第14关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 266ms
+   ✓ 390px第15关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  323ms
+   ✓ 390px第16关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  303ms
+   ✓ 390px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  375ms
+   ✓ 390px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  441ms
+   ✓ 390px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  570ms
+   ✓ 390px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  609ms
+   ✓ 460px第1关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 2ms
+   ✓ 460px第2关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 3ms
+   ✓ 460px第3关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 8ms
+   ✓ 460px第4关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 14ms
+   ✓ 460px第5关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 17ms
+   ✓ 460px第6关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 28ms
+   ✓ 460px第7关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 16ms
+   ✓ 460px第8关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 32ms
+   ✓ 460px第9关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 44ms
+   ✓ 460px第10关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 59ms
+   ✓ 460px第11关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 56ms
+   ✓ 460px第12关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 85ms
+   ✓ 460px第13关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 144ms
+   ✓ 460px第14关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 167ms
+   ✓ 460px第15关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 202ms
+   ✓ 460px第16关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值） 250ms
+   ✓ 460px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  314ms
+   ✓ 460px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  425ms
+   ✓ 460px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  485ms
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  608ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/end-fairness.test.ts > 320px第15关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/end-fairness.test.ts:39:60
+     37| 
+     38| it('全部诊断盘面使用真实规则可解，不更改主线几何',()=>{for(const f of hitFixtures){const l=f…
+     39| for(const width of [320,390,460])for(const level of levels)it(`${width…
+       |                                                            ^
+     40|  const p=productLayout(width,844,8,8),l=fitBoard(level.ribbons,p.board…
+     41|   const deps=new Map(level.ribbons.map(r=>[r.id,blockers(level,r.id,ne…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 325 passed (326)
+   Start at  13:10:40
+   Duration  57.88s (transform 604ms, setup 0ms, collect 50.92s, tests 60.25s, environment 1ms, prepare 504ms)
+
+
+退出码：1

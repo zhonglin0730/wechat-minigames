@@ -4,7 +4,7 @@ import{spawn,spawnSync}from'node:child_process';
 import{mkdirSync,writeFileSync,copyFileSync,statSync,mkdtempSync}from'node:fs';
 import{tmpdir}from'node:os';
 import{join}from'node:path';
-const directory='artifacts/commercial/P1-11';mkdirSync(directory,{recursive:true});
+const directory=process.env.ROLL_IT_CLEAN_P1_11_OUT??'artifacts/commercial/P1-11';mkdirSync(directory,{recursive:true});
 const assert=(ok,message)=>{if(!ok)throw Error(message);},output=(name,value)=>writeFileSync(`${directory}/${name}`,JSON.stringify(value,null,2)+'\n');
 const bundle=await build({stdin:{contents:"export * from './src/content/tutorial-samples';export * from './src/core/game';export * from './src/core/geometry';export * from './src/core/metrics';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
 const{tutorialSamples,validateLevel,solve,auditOrders,measureLevel,available,createHitMap,localPoint,polygonArea,fitBoard,productLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);

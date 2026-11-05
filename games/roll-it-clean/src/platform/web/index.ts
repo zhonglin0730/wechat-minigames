@@ -54,7 +54,7 @@ Object.defineProperty(window,'__game',{get:()=>app.state()});
 
 }
 const sample=new URLSearchParams(location.search).get('sample'),fixture=new URLSearchParams(location.search).get('fixture');
-if(sample){void import('../../content/tutorial-samples').then(({tutorialSamples})=>{const index=tutorialSamples.findIndex(s=>s.id===sample);if(index<0)throw Error('未知教学样板');launch(tutorialSamples[index],index,tutorialSamples);});}
+if(sample){void import('../../content/playable-samples').then(({playableSamples})=>{const index=playableSamples.findIndex(s=>s.id===sample);if(index<0)throw Error('未知样板');launch(playableSamples[index],index,playableSamples);});}
 else if(fixture==='two-stage'||fixture==='three-stage'){void import('../../diagnostics/whole-fixtures').then(({wholeLevelFixtures})=>launch(wholeLevelFixtures[fixture==='two-stage'?0:1],fixture==='two-stage'?0:1,wholeLevelFixtures));}
 else if(fixture==='p1-09'){void import('../../diagnostics/hit-fixtures').then(({hitFixtures})=>{const index=hitFixtures.findIndex(f=>f.id===(new URLSearchParams(location.search).get('case')??'fairness'));if(index<0)throw Error('未知卷端样例');launch(hitFixtures[index],index,hitFixtures);});}
 else launch();

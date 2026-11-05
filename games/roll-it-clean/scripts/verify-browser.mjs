@@ -9,8 +9,9 @@ const context=await browser.newContext({viewport:{width:390,height:844},deviceSc
 const state=p=>p.evaluate(()=>window.__game);
 const assert=(ok,message)=>{if(!ok)throw Error(message);};
 // 数据任务复跑全流程时可关闭截图；默认仍保留既有视觉验收产物。
+const outputDirectory=process.env.ROLL_IT_CLEAN_BROWSER_OUT??'artifacts';
 const captureScreenshots=process.env.ROLL_IT_CLEAN_SCREENSHOTS!=='0';
-const screenshot=(p,name)=>captureScreenshots?p.screenshot({path:`artifacts/${name}.png`}):Promise.resolve();
+const screenshot=(p,name)=>captureScreenshots?p.screenshot({path:`${outputDirectory}/${name}.png`}):Promise.resolve();
 async function control(p,id){await p.locator(`#${id}`).tap();}
 async function ready(p){await p.waitForFunction(()=>window.__game?.art.status==='ready');}
 // 读逻辑状态不依赖Canvas是否产出下一动画帧；无截图的headless流程也要持续检查。
@@ -38,7 +39,7 @@ async function clear(p,order){let s=await state(p),step=0;while(s.removed.length
 async function choose(p,n){await control(p,'levels');await control(p,`level-${n}`);}
 const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
 await context.addInitScript(captureText);
-mkdirSync('artifacts',{recursive:true});
+mkdirSync(outputDirectory,{recursive:true});
 let level10State;
 const review={};
 function contrast(a,b){const light=c=>{const rgb=c.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};const x=light(a),y=light(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
@@ -141,9 +142,9 @@ try{
  const oldUnit=stageUnit(366,648),oldGame=620*.85*oldUnit,newGame=level10State.viewport.board.h*level10State.viewport.unit;
  const proportions={method:'390×844 CSS 像素；以不重叠的纵向分配区域统计，装饰含其预留边距，安全区单列；不是纸面实色像素面积',before:{hudPx:180,gamePx:oldGame,decorationPx:648-oldGame,safePx:16,averageRibbonPx:average*.85*oldUnit},after:{hudPx:level10State.viewport.board.y*level10State.viewport.unit-8,gamePx:newGame,decorationPx:844-16-newGame-(level10State.viewport.board.y*level10State.viewport.unit-8),safePx:16,averageRibbonPx:average*level10State.layout.boardScale}};
  for(const row of [proportions.before,proportions.after])for(const name of ['hud','game','decoration','safe'])row[name+'Percent']=Number((row[name+'Px']/844*100).toFixed(2));
- writeFileSync('artifacts/product-self-review.json',JSON.stringify(review,null,2));
- writeFileSync('artifacts/product-proportions.json',JSON.stringify(proportions,null,2));
- writeFileSync('artifacts/browser-result.json',JSON.stringify({chrome:'/usr/bin/google-chrome',mobile:'390×844，真实触摸事件',desktop:'1280×900',cleared,difficulty:{all20Touched:true,firstFailureLevel:12,firstFreeContinueCleared:true,repeatedFailureRestart:true,twoFailuresKeepThreeChances:true,blockedMergeChecked:true,perfectTotal},homeTutorialWinLevelsEnd:true,sequentialUnlock:true,skippedTutorialPersists:true,settingsPersist:true,resumeRestartHome:true,recordsSurviveReload:true,replayDoesNotInflateTotal:true,canvasTextChecked:true,selfReview:review,mouseTapChecked:true,blankPreservesCombo:true,blockedBreaksCombo:true,pathBlockedTapRejected:true,assetDelayChecked:true,assetFailureChecked:true,baselineUrlChecked:true,pageErrors:errors,proportions},null,2));
+ writeFileSync(`${outputDirectory}/product-self-review.json`,JSON.stringify(review,null,2));
+ writeFileSync(`${outputDirectory}/product-proportions.json`,JSON.stringify(proportions,null,2));
+ writeFileSync(`${outputDirectory}/browser-result.json`,JSON.stringify({chrome:'/usr/bin/google-chrome',mobile:'390×844，真实触摸事件',desktop:'1280×900',cleared,difficulty:{all20Touched:true,firstFailureLevel:12,firstFreeContinueCleared:true,repeatedFailureRestart:true,twoFailuresKeepThreeChances:true,blockedMergeChecked:true,perfectTotal},homeTutorialWinLevelsEnd:true,sequentialUnlock:true,skippedTutorialPersists:true,settingsPersist:true,resumeRestartHome:true,recordsSurviveReload:true,replayDoesNotInflateTotal:true,canvasTextChecked:true,selfReview:review,mouseTapChecked:true,blankPreservesCombo:true,blockedBreaksCombo:true,pathBlockedTapRejected:true,assetDelayChecked:true,assetFailureChecked:true,baselineUrlChecked:true,pageErrors:errors,proportions},null,2));
  console.log('首页→教学→首通→选关→顺序解锁20关→完结、基线10关、桌面、存档与兜底验收通过');
 }catch(error){
  const directory=process.env.ROLL_IT_CLEAN_BROWSER_DIAGNOSTICS??'artifacts/commercial/P1-04';

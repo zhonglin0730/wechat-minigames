@@ -1,0 +1,420 @@
+{
+  "scope": "A组O1/O2两份具体样板，无因果结论",
+  "constants": {
+    "perStageN": 16,
+    "totalN": 32,
+    "stages": 2,
+    "initialEntries": 2,
+    "initialRatio": 0.125,
+    "width": 32,
+    "maxStackLayers": 2,
+    "hit": "原P1-09真实卷端+合理扩展，歧义/残影取消，约44 CSS px",
+    "animation": "按长度180–360ms，同一映射",
+    "opportunities": 3,
+    "continue": "一次续玩恢复2次",
+    "hint": "整关一次免费提示；跨幕不重置",
+    "deviceArt": "同一设备尺寸、DPR2、素材和绘制实现；不加载外部素材"
+  },
+  "stages": [
+    {
+      "stageId": "O1-s1",
+      "N": 16,
+      "totalN": 32,
+      "stageCount": 2,
+      "dependencyDepthEdges": 6,
+      "coverDepthEdges": 4,
+      "initialEntries": [
+        "left-key",
+        "right-key"
+      ],
+      "initialAvailableRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 70,
+        "3": 48,
+        "4": 9
+      },
+      "entryHistogramDenominator": "每个完整可达状态各计一次（含空盘0入口）；不是玩家访问概率",
+      "singleEntryStateRatio": 0.11188811188811189,
+      "maxRelease": 2,
+      "maxStackLayers": 2,
+      "directions": {
+        "h": 10,
+        "v": 6
+      },
+      "lengths": [
+        130,
+        130,
+        155,
+        155,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        440,
+        440
+      ],
+      "lengthRange": "130–440",
+      "meanLength": 188.125,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 16,
+        "y": 40,
+        "w": 328,
+        "h": 440
+      },
+      "paperAreaSum": 96320,
+      "unionOccupancyApprox": 0.556,
+      "unionOccupancyMethod": "96×96包围盒网格近似联合纸面占用，非可见层面积/真人密度体验",
+      "viewports": [
+        {
+          "sample": "O1",
+          "stageId": "O1-s1",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8130081300813008,
+          "minAlongCssPx": 16.260162601626014,
+          "minAcrossCssPx": 31.031139682679584,
+          "minVisibleFraction": 0.9897195486934982
+        },
+        {
+          "sample": "O1",
+          "stageId": "O1-s1",
+          "width": 390,
+          "height": 844,
+          "scale": 0.9908536585365854,
+          "minAlongCssPx": 19.817073170731707,
+          "minAcrossCssPx": 37.81920148826575,
+          "minVisibleFraction": 0.9897195486934982
+        },
+        {
+          "sample": "O1",
+          "stageId": "O1-s1",
+          "width": 460,
+          "height": 900,
+          "scale": 1.16869918699187,
+          "minAlongCssPx": 23.3739837398374,
+          "minAcrossCssPx": 44.60726329385191,
+          "minVisibleFraction": 0.9897195486934982
+        }
+      ]
+    },
+    {
+      "stageId": "O1-s2",
+      "N": 16,
+      "totalN": 32,
+      "stageCount": 2,
+      "dependencyDepthEdges": 2,
+      "coverDepthEdges": 2,
+      "initialEntries": [
+        "left-key",
+        "right-key"
+      ],
+      "initialAvailableRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 94,
+        "3": 280,
+        "4": 575,
+        "5": 852,
+        "6": 948,
+        "7": 796,
+        "8": 495,
+        "9": 220,
+        "10": 66,
+        "11": 12,
+        "12": 1
+      },
+      "entryHistogramDenominator": "每个完整可达状态各计一次（含空盘0入口）；不是玩家访问概率",
+      "singleEntryStateRatio": 0.0036739380022962113,
+      "maxRelease": 6,
+      "maxStackLayers": 2,
+      "directions": {
+        "h": 14,
+        "v": 2
+      },
+      "lengths": [
+        100,
+        100,
+        125,
+        125,
+        130,
+        130,
+        136,
+        136,
+        142,
+        142,
+        150,
+        150,
+        155,
+        155,
+        500,
+        500
+      ],
+      "lengthRange": "100–500",
+      "meanLength": 179.75,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 16,
+        "y": 30,
+        "w": 328,
+        "h": 500
+      },
+      "paperAreaSum": 92032,
+      "unionOccupancyApprox": 0.47,
+      "unionOccupancyMethod": "96×96包围盒网格近似联合纸面占用，非可见层面积/真人密度体验",
+      "viewports": [
+        {
+          "sample": "O1",
+          "stageId": "O1-s2",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8130081300813008,
+          "minAlongCssPx": 16.260162601626014,
+          "minAcrossCssPx": 31.70731707317073,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "O1",
+          "stageId": "O1-s2",
+          "width": 390,
+          "height": 844,
+          "scale": 0.9908536585365854,
+          "minAlongCssPx": 19.817073170731707,
+          "minAcrossCssPx": 38.64329268292683,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "O1",
+          "stageId": "O1-s2",
+          "width": 460,
+          "height": 900,
+          "scale": 1.16869918699187,
+          "minAlongCssPx": 23.3739837398374,
+          "minAcrossCssPx": 45.579268292682926,
+          "minVisibleFraction": 1
+        }
+      ]
+    },
+    {
+      "stageId": "O2-s1",
+      "N": 16,
+      "totalN": 32,
+      "stageCount": 2,
+      "dependencyDepthEdges": 2,
+      "coverDepthEdges": 2,
+      "initialEntries": [
+        "shared-key",
+        "top-entry"
+      ],
+      "initialAvailableRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 91,
+        "3": 297,
+        "4": 630,
+        "5": 932,
+        "6": 988,
+        "7": 754,
+        "8": 405,
+        "9": 145,
+        "10": 31,
+        "11": 3
+      },
+      "entryHistogramDenominator": "每个完整可达状态各计一次（含空盘0入口）；不是玩家访问概率",
+      "singleEntryStateRatio": 0.003727865796831314,
+      "maxRelease": 6,
+      "maxStackLayers": 2,
+      "directions": {
+        "h": 13,
+        "v": 3
+      },
+      "lengths": [
+        90,
+        125,
+        125,
+        125,
+        125,
+        125,
+        130,
+        130,
+        130,
+        130,
+        130,
+        312,
+        312,
+        520,
+        520,
+        520
+      ],
+      "lengthRange": "90–520",
+      "meanLength": 221.813,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 24,
+        "y": 22,
+        "w": 312,
+        "h": 568
+      },
+      "paperAreaSum": 113568,
+      "unionOccupancyApprox": 0.541,
+      "unionOccupancyMethod": "96×96包围盒网格近似联合纸面占用，非可见层面积/真人密度体验",
+      "viewports": [
+        {
+          "sample": "O2",
+          "stageId": "O2-s1",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8547008547008547,
+          "minAlongCssPx": 16.23931623931624,
+          "minAcrossCssPx": 33.33333333333333,
+          "minVisibleFraction": 0.9578695079815847
+        },
+        {
+          "sample": "O2",
+          "stageId": "O2-s1",
+          "width": 390,
+          "height": 844,
+          "scale": 1.0416666666666665,
+          "minAlongCssPx": 19.791666666666664,
+          "minAcrossCssPx": 40.62499999999999,
+          "minVisibleFraction": 0.9578695079815847
+        },
+        {
+          "sample": "O2",
+          "stageId": "O2-s1",
+          "width": 460,
+          "height": 900,
+          "scale": 1.1154147104851333,
+          "minAlongCssPx": 21.192879499217533,
+          "minAcrossCssPx": 43.5011737089202,
+          "minVisibleFraction": 0.9578695079815847
+        }
+      ]
+    },
+    {
+      "stageId": "O2-s2",
+      "N": 16,
+      "totalN": 32,
+      "stageCount": 2,
+      "dependencyDepthEdges": 2,
+      "coverDepthEdges": 2,
+      "initialEntries": [
+        "upper-entry",
+        "lower-entry"
+      ],
+      "initialAvailableRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 79,
+        "3": 286,
+        "4": 715,
+        "5": 1287,
+        "6": 1716,
+        "7": 1716,
+        "8": 1287,
+        "9": 715,
+        "10": 286,
+        "11": 78,
+        "12": 13,
+        "13": 1
+      },
+      "entryHistogramDenominator": "每个完整可达状态各计一次（含空盘0入口）；不是玩家访问概率",
+      "singleEntryStateRatio": 0.0019524100061012813,
+      "maxRelease": 13,
+      "maxStackLayers": 2,
+      "directions": {
+        "h": 15,
+        "v": 1
+      },
+      "lengths": [
+        125,
+        125,
+        130,
+        140,
+        140,
+        150,
+        150,
+        150,
+        155,
+        155,
+        155,
+        160,
+        160,
+        312,
+        328,
+        590
+      ],
+      "lengthRange": "125–590",
+      "meanLength": 195.313,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 16,
+        "y": 12,
+        "w": 328,
+        "h": 590
+      },
+      "paperAreaSum": 100000,
+      "unionOccupancyApprox": 0.446,
+      "unionOccupancyMethod": "96×96包围盒网格近似联合纸面占用，非可见层面积/真人密度体验",
+      "viewports": [
+        {
+          "sample": "O2",
+          "stageId": "O2-s2",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8130081300813008,
+          "minAlongCssPx": 16.260162601626014,
+          "minAcrossCssPx": 31.49984259149801,
+          "minVisibleFraction": 0.9364554212065435
+        },
+        {
+          "sample": "O2",
+          "stageId": "O2-s2",
+          "width": 390,
+          "height": 844,
+          "scale": 0.9908536585365854,
+          "minAlongCssPx": 19.817073170731707,
+          "minAcrossCssPx": 38.3904331583882,
+          "minVisibleFraction": 0.9364554212065435
+        },
+        {
+          "sample": "O2",
+          "stageId": "O2-s2",
+          "width": 460,
+          "height": 900,
+          "scale": 1.073822975517891,
+          "minAlongCssPx": 21.47645951035782,
+          "minAcrossCssPx": 41.60506328093553,
+          "minVisibleFraction": 0.9364554212065435
+        }
+      ]
+    }
+  ],
+  "confounds": [
+    "第一幕方向计数10H/6V对13H/3V，第二幕14H/2V对15H/1V；长度分布、长轴数、包围盒高度和纸面占用未完全匹配，详见逐幕实值。",
+    "完整依赖深度含出口：O1为6/2，O2为2/2；覆盖链另报4/2对2/2。共享/汇合版本不等于更深，入口分布与释放广度也不能合成已证实难度。",
+    "A组320宽第一幕显示比例存在约5%差异；更高纸面占用、交叉位置、扫视距离与卷端显著性会共同改变体验。第二幕虽同宽，桌面高度约束仍可能改变缩放。",
+    "顺序、已有T1/T2经验、免费提示、主持人解释、疲劳、退出和重试记忆均需分层；尚无真人/随机分配证据。"
+  ],
+  "protocol": "按冻结简报平衡O1/O2顺序，按教学经验/提示/主持人介入分层；自然首尝按D05完整分母。",
+  "humanCalibration": "常规约2分钟、自然首尝65%–80%：待 P1-17 / 真人校准"
+}

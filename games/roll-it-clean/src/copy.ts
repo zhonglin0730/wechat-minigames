@@ -4,5 +4,5 @@ export const productCopy={start:'开始游戏',continue:'继续游戏',settings:
 
 export const difficultyCopy={remaining:(n:number)=>`还能卷错 ${n} 次`,ruleTitle:'先看清，再卷',rule:'从这关起，受阻会用掉一次误卷机会',ruleDetail:'连点同一条只算一次，卷之前看看出口',understood:'知道了',failed:'歇一下，再试试',failedDetail:'误卷机会用完了，纸带还在原处',freeContinue:'继续卷',freeDetail:'这次免费继续，恢复 2 次机会',emergencyDetail:'今天免费继续，恢复 2 次机会',retryContinue:'重试续玩',recoverDetail:'续玩已确认，点一下恢复',continueSaveFailed:'暂时没能保存，请再试一次',restart:'免费重来',select:'返回选关',stars:(n:number)=>`${n} 星`};
 export const wholeCopy={fixture:(n:number)=>`${n===2?'两':'三'}幕样例`,stage:(n:number,total:number)=>`第 ${n} / ${total} 幕`,nextStage:(n:number,total:number)=>`接着卷 · ${n} / ${total} 幕`};
-export const sampleCopy={t1:'先卷走一条',t2:'换个方向也看得懂',label:(id:string)=>`${id} · 教学`,tutorial:'点卷边，把它卷走'};
+export const sampleCopy={t1:'先卷走一条',t2:'换个方向也看得懂',o1:'分开看，连着卷',o2:'看见一个入口带来的变化',o3:'在分区间换一种看法',label:(id:string)=>`${id} · 教学`,stage:(id:string,n:number,total:number)=>`${id} ${n}/${total}`,tutorial:'点卷边，把它卷走'};
 export const blockedCopy={covered:'还被压着',exit:'出口被挡住了',both:'还被压着，出口也有挡路条'};

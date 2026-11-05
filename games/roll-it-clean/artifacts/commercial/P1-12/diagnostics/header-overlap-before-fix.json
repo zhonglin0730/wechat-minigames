@@ -1,0 +1,631 @@
+{
+  "error": "Error: 样板编号与误卷机会文字重叠",
+  "state": {
+    "stageIndex": 0,
+    "stageCleared": false,
+    "rolling": [],
+    "mistakes": {
+      "limit": 3,
+      "remaining": 3,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "hint": {
+      "used": false
+    },
+    "layout": {
+      "boardX": 13.658536585365852,
+      "boardY": 231.9512195121951,
+      "boardScale": 0.8130081300813008
+    },
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "orange",
+        "background",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "banner",
+        "score",
+        "button",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    },
+    "combo": 0,
+    "score": 0,
+    "maxCombo": 0,
+    "total": 0,
+    "bests": {},
+    "delta": 0,
+    "newRecord": false,
+    "storageSaved": true,
+    "effects": {
+      "floats": [],
+      "bursts": []
+    },
+    "level": 1,
+    "won": false,
+    "removed": [],
+    "feedback": {
+      "shaken": "",
+      "highlighted": []
+    },
+    "ribbons": [
+      {
+        "id": "left-key",
+        "x": 16,
+        "y": 60,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 4,
+        "color": 2
+      },
+      {
+        "id": "left-spine",
+        "x": 82,
+        "y": 40,
+        "length": 440,
+        "width": 32,
+        "axis": "v",
+        "from": "end",
+        "z": 3,
+        "color": 0
+      },
+      {
+        "id": "left-upper",
+        "x": 16,
+        "y": 200,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 2,
+        "color": 3
+      },
+      {
+        "id": "left-lower",
+        "x": 16,
+        "y": 350,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 2,
+        "color": 1
+      },
+      {
+        "id": "left-upper-link",
+        "x": 38,
+        "y": 180,
+        "length": 130,
+        "width": 32,
+        "axis": "v",
+        "from": "end",
+        "z": 1,
+        "color": 5
+      },
+      {
+        "id": "left-lower-link",
+        "x": 120,
+        "y": 325,
+        "length": 155,
+        "width": 32,
+        "axis": "v",
+        "from": "end",
+        "z": 1,
+        "color": 4
+      },
+      {
+        "id": "left-upper-tail",
+        "x": 16,
+        "y": 260,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 0,
+        "color": 1
+      },
+      {
+        "id": "left-lower-tail",
+        "x": 16,
+        "y": 410,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 0,
+        "color": 3
+      },
+      {
+        "id": "right-key",
+        "x": 344,
+        "y": 92,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 4,
+        "color": 2,
+        "angle": 180
+      },
+      {
+        "id": "right-spine",
+        "x": 278,
+        "y": 40,
+        "length": 440,
+        "width": 32,
+        "axis": "v",
+        "from": "end",
+        "z": 3,
+        "color": 0,
+        "angle": 90
+      },
+      {
+        "id": "right-upper",
+        "x": 344,
+        "y": 232,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 2,
+        "color": 3,
+        "angle": 180
+      },
+      {
+        "id": "right-lower",
+        "x": 344,
+        "y": 382,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 2,
+        "color": 1,
+        "angle": 180
+      },
+      {
+        "id": "right-upper-link",
+        "x": 322,
+        "y": 180,
+        "length": 130,
+        "width": 32,
+        "axis": "v",
+        "from": "end",
+        "z": 1,
+        "color": 5,
+        "angle": 90
+      },
+      {
+        "id": "right-lower-link",
+        "x": 240,
+        "y": 325,
+        "length": 155,
+        "width": 32,
+        "axis": "v",
+        "from": "end",
+        "z": 1,
+        "color": 4,
+        "angle": 90
+      },
+      {
+        "id": "right-upper-tail",
+        "x": 344,
+        "y": 292,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 0,
+        "color": 1,
+        "angle": 180
+      },
+      {
+        "id": "right-lower-tail",
+        "x": 344,
+        "y": 442,
+        "length": 156,
+        "width": 32,
+        "axis": "h",
+        "from": "end",
+        "z": 0,
+        "color": 3,
+        "angle": 180
+      }
+    ],
+    "available": [
+      "left-key",
+      "right-key"
+    ],
+    "blockers": [
+      {
+        "id": "left-key",
+        "by": []
+      },
+      {
+        "id": "left-spine",
+        "by": [
+          "left-key"
+        ]
+      },
+      {
+        "id": "left-upper",
+        "by": [
+          "left-spine"
+        ]
+      },
+      {
+        "id": "left-lower",
+        "by": [
+          "left-spine"
+        ]
+      },
+      {
+        "id": "left-upper-link",
+        "by": [
+          "left-upper",
+          "left-key"
+        ]
+      },
+      {
+        "id": "left-lower-link",
+        "by": [
+          "left-lower",
+          "left-key",
+          "left-upper",
+          "left-upper-tail"
+        ]
+      },
+      {
+        "id": "left-upper-tail",
+        "by": [
+          "left-spine",
+          "left-upper-link"
+        ]
+      },
+      {
+        "id": "left-lower-tail",
+        "by": [
+          "left-spine",
+          "left-lower-link"
+        ]
+      },
+      {
+        "id": "right-key",
+        "by": []
+      },
+      {
+        "id": "right-spine",
+        "by": [
+          "right-key"
+        ]
+      },
+      {
+        "id": "right-upper",
+        "by": [
+          "right-spine"
+        ]
+      },
+      {
+        "id": "right-lower",
+        "by": [
+          "right-spine"
+        ]
+      },
+      {
+        "id": "right-upper-link",
+        "by": [
+          "right-upper",
+          "right-key"
+        ]
+      },
+      {
+        "id": "right-lower-link",
+        "by": [
+          "right-lower",
+          "right-key",
+          "right-upper",
+          "right-upper-tail"
+        ]
+      },
+      {
+        "id": "right-upper-tail",
+        "by": [
+          "right-spine",
+          "right-upper-link"
+        ]
+      },
+      {
+        "id": "right-lower-tail",
+        "by": [
+          "right-spine",
+          "right-lower-link"
+        ]
+      }
+    ],
+    "whole": {
+      "address": {
+        "progressSlot": "roll-it-clean:save:samples:v1.1",
+        "key": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O1\",[[\"O1-s1\",1101,\"single-v1:a8ab494a\"],[\"O1-s2\",1102,\"single-v1:2f456a39\"]]]"
+      },
+      "progress": {
+        "version": 1,
+        "bests": {},
+        "completed": [],
+        "unlockedLevel": 1
+      },
+      "stageIndex": 0,
+      "stageCount": 2,
+      "phase": "playing",
+      "challengeId": "challenge-1",
+      "events": [],
+      "dirty": false,
+      "saved": true,
+      "delta": 0,
+      "firstComplete": false,
+      "total": 0
+    },
+    "levelLabel": "O1 · 1/2 幕",
+    "challengeId": "challenge-1",
+    "snapshot": {
+      "version": 2,
+      "challengeId": "challenge-1",
+      "levelId": 3,
+      "contentVersion": "commercial-samples-v1.1",
+      "rulesVersion": "whole-v1.1",
+      "stageIndex": 0,
+      "status": "playing",
+      "remaining": [
+        "left-key",
+        "left-spine",
+        "left-upper",
+        "left-lower",
+        "left-upper-link",
+        "left-lower-link",
+        "left-upper-tail",
+        "left-lower-tail",
+        "right-key",
+        "right-spine",
+        "right-upper",
+        "right-lower",
+        "right-upper-link",
+        "right-lower-link",
+        "right-upper-tail",
+        "right-lower-tail"
+      ],
+      "opportunities": 3,
+      "totalErrors": 0,
+      "score": 0,
+      "combo": 0,
+      "maxCombo": 0,
+      "hint": {
+        "used": false
+      },
+      "continue": {
+        "used": false
+      },
+      "failureResolution": null,
+      "pendingReward": null,
+      "whole": {
+        "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O1\",[[\"O1-s1\",1101,\"single-v1:a8ab494a\"],[\"O1-s2\",1102,\"single-v1:2f456a39\"]]]",
+        "stageId": "O1-s1",
+        "phase": "playing",
+        "events": [],
+        "delta": 0,
+        "firstComplete": false
+      }
+    },
+    "snapshotDiagnostic": {
+      "writeBlocked": false,
+      "restored": false
+    },
+    "gestures": {
+      "submissions": 1,
+      "last": {
+        "gestureId": 1,
+        "target": "control:home:start",
+        "distance": 0,
+        "reason": "confirmed"
+      },
+      "active": []
+    },
+    "screen": "playing",
+    "tutorial": false,
+    "failure": {
+      "reason": "soft-failure",
+      "freeContinueAvailable": false
+    },
+    "progress": {
+      "version": 3,
+      "bests": {},
+      "currentLevel": 1,
+      "unlockedLevel": 1,
+      "tutorialDone": false,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {},
+      "mistakeRuleSeen": false,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 1,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {}
+      },
+      "challengeState": {
+        "version": 1,
+        "current": {
+          "version": 2,
+          "challengeId": "challenge-1",
+          "levelId": 3,
+          "contentVersion": "commercial-samples-v1.1",
+          "rulesVersion": "whole-v1.1",
+          "stageIndex": 0,
+          "status": "playing",
+          "remaining": [
+            "left-key",
+            "left-spine",
+            "left-upper",
+            "left-lower",
+            "left-upper-link",
+            "left-lower-link",
+            "left-upper-tail",
+            "left-lower-tail",
+            "right-key",
+            "right-spine",
+            "right-upper",
+            "right-lower",
+            "right-upper-link",
+            "right-lower-link",
+            "right-upper-tail",
+            "right-lower-tail"
+          ],
+          "opportunities": 3,
+          "totalErrors": 0,
+          "score": 0,
+          "combo": 0,
+          "maxCombo": 0,
+          "hint": {
+            "used": false
+          },
+          "continue": {
+            "used": false
+          },
+          "failureResolution": null,
+          "pendingReward": null,
+          "whole": {
+            "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O1\",[[\"O1-s1\",1101,\"single-v1:a8ab494a\"],[\"O1-s2\",1102,\"single-v1:2f456a39\"]]]",
+            "stageId": "O1-s1",
+            "phase": "playing",
+            "events": [],
+            "delta": 0,
+            "firstComplete": false
+          }
+        },
+        "pending": {}
+      },
+      "wholeProgress": {
+        "version": 1,
+        "bests": {},
+        "completed": [],
+        "unlockedLevel": 1
+      }
+    },
+    "soundEnabled": true,
+    "viewport": {
+      "width": 320,
+      "canvasHeight": 844,
+      "unit": 0.8888888888888888,
+      "height": 949.5,
+      "header": {
+        "x": 12,
+        "y": 13,
+        "w": 336,
+        "h": 48
+      },
+      "hud": {
+        "x": 16,
+        "y": 63,
+        "w": 328,
+        "h": 44
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      },
+      "decoration": {
+        "x": 12,
+        "y": 892.5,
+        "w": 336,
+        "h": 44
+      },
+      "cats": [
+        {
+          "key": "orange",
+          "x": 12,
+          "y": 892.5,
+          "w": 50,
+          "h": 44
+        },
+        {
+          "key": "black",
+          "x": 298,
+          "y": 892.5,
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "homePanel": {
+        "x": 12,
+        "y": 73,
+        "w": 336,
+        "h": 847.5
+      },
+      "homeCenter": 520.25,
+      "top": 9,
+      "bottom": 9
+    },
+    "controls": [
+      {
+        "id": "hint",
+        "label": "提示",
+        "x": 224,
+        "y": 13,
+        "w": 56,
+        "h": 50,
+        "primary": false,
+        "disabled": false
+      },
+      {
+        "id": "pause",
+        "label": "暂停",
+        "x": 288,
+        "y": 13,
+        "w": 60,
+        "h": 50,
+        "primary": false
+      }
+    ]
+  },
+  "page": {
+    "url": "http://127.0.0.1:5183/?sample=O1",
+    "visibility": "visible",
+    "controls": "<button id=\"hint\" style=\"left: 199.111px; top: 11.5556px; width: 49.7778px; height: 44.4444px;\">提示</button><button id=\"pause\" style=\"left: 256px; top: 11.5556px; width: 53.3333px; height: 44.4444px;\">暂停</button>",
+    "labels": [
+      "O1 · 1/2 幕",
+      "还能卷错 3 次",
+      "本关分",
+      "0",
+      "连击",
+      "×0",
+      "总分",
+      "0",
+      "0 / 16",
+      "提示",
+      "暂停"
+    ]
+  }
+}

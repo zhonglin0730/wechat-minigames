@@ -1,0 +1,137 @@
+{
+  "before": {
+    "version": 2,
+    "challengeId": "challenge-1",
+    "levelId": 5,
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "stageIndex": 1,
+    "status": "playing",
+    "remaining": [
+      "left-a",
+      "left-b",
+      "left-c",
+      "left-d",
+      "left-e",
+      "left-f",
+      "local-a",
+      "local-c",
+      "local-e",
+      "local-f",
+      "right-upper",
+      "right-lower",
+      "cross-gate",
+      "right-a",
+      "right-b",
+      "right-c",
+      "right-d",
+      "right-e"
+    ],
+    "opportunities": 2,
+    "totalErrors": 1,
+    "score": 17100,
+    "combo": 18,
+    "maxCombo": 18,
+    "hint": {
+      "used": true
+    },
+    "continue": {
+      "used": false
+    },
+    "failureResolution": null,
+    "pendingReward": null,
+    "whole": {
+      "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O3\",[[\"O3-s1\",1105,\"single-v1:dff9e537\"],[\"O3-s2\",1106,\"single-v1:1dd9d03e\"]]]",
+      "stageId": "O3-s2",
+      "phase": "playing",
+      "events": [
+        {
+          "score": 17100,
+          "combo": 18,
+          "maxCombo": 18,
+          "errors": 1,
+          "opportunities": 2,
+          "continueUsed": false,
+          "challengeId": "challenge-1",
+          "levelId": "O3",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O3\",[[\"O3-s1\",1105,\"single-v1:dff9e537\"],[\"O3-s2\",1106,\"single-v1:1dd9d03e\"]]]",
+          "stageIndex": 0,
+          "stageId": "O3-s1",
+          "type": "stage_completed"
+        }
+      ],
+      "delta": 0,
+      "firstComplete": false
+    }
+  },
+  "after": {
+    "version": 2,
+    "challengeId": "challenge-1",
+    "levelId": 5,
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "stageIndex": 1,
+    "status": "playing",
+    "remaining": [
+      "left-a",
+      "left-b",
+      "left-c",
+      "left-d",
+      "left-e",
+      "left-f",
+      "local-a",
+      "local-c",
+      "local-e",
+      "local-f",
+      "right-upper",
+      "right-lower",
+      "cross-gate",
+      "right-a",
+      "right-b",
+      "right-c",
+      "right-d",
+      "right-e"
+    ],
+    "opportunities": 2,
+    "totalErrors": 1,
+    "score": 17100,
+    "combo": 18,
+    "maxCombo": 18,
+    "hint": {
+      "used": true
+    },
+    "continue": {
+      "used": false
+    },
+    "failureResolution": null,
+    "pendingReward": null,
+    "whole": {
+      "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O3\",[[\"O3-s1\",1105,\"single-v1:dff9e537\"],[\"O3-s2\",1106,\"single-v1:1dd9d03e\"]]]",
+      "stageId": "O3-s2",
+      "phase": "playing",
+      "events": [
+        {
+          "score": 17100,
+          "combo": 18,
+          "maxCombo": 18,
+          "errors": 1,
+          "opportunities": 2,
+          "continueUsed": false,
+          "challengeId": "challenge-1",
+          "levelId": "O3",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"O3\",[[\"O3-s1\",1105,\"single-v1:dff9e537\"],[\"O3-s2\",1106,\"single-v1:1dd9d03e\"]]]",
+          "stageIndex": 0,
+          "stageId": "O3-s1",
+          "type": "stage_completed"
+        }
+      ],
+      "delta": 0,
+      "firstComplete": false
+    }
+  },
+  "challengeId": "challenge-1",
+  "restored": {
+    "writeBlocked": false,
+    "restored": true
+  }
+}

@@ -1,0 +1,2449 @@
+[
+  {
+    "stageId": "O1-s1",
+    "validation": [],
+    "solution": [
+      "left-key",
+      "left-spine",
+      "left-upper",
+      "left-lower",
+      "left-upper-link",
+      "left-upper-tail",
+      "left-lower-link",
+      "left-lower-tail",
+      "right-key",
+      "right-spine",
+      "right-upper",
+      "right-lower",
+      "right-upper-link",
+      "right-upper-tail",
+      "right-lower-link",
+      "right-lower-tail"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 144
+    },
+    "dependencies": {
+      "dependencies": {
+        "left-key": [],
+        "left-spine": [
+          "left-key"
+        ],
+        "left-upper": [
+          "left-spine"
+        ],
+        "left-lower": [
+          "left-spine"
+        ],
+        "left-upper-link": [
+          "left-upper",
+          "left-key"
+        ],
+        "left-lower-link": [
+          "left-lower",
+          "left-key",
+          "left-upper",
+          "left-upper-tail"
+        ],
+        "left-upper-tail": [
+          "left-spine",
+          "left-upper-link"
+        ],
+        "left-lower-tail": [
+          "left-spine",
+          "left-lower-link"
+        ],
+        "right-key": [],
+        "right-spine": [
+          "right-key"
+        ],
+        "right-upper": [
+          "right-spine"
+        ],
+        "right-lower": [
+          "right-spine"
+        ],
+        "right-upper-link": [
+          "right-upper",
+          "right-key"
+        ],
+        "right-lower-link": [
+          "right-lower",
+          "right-key",
+          "right-upper",
+          "right-upper-tail"
+        ],
+        "right-upper-tail": [
+          "right-spine",
+          "right-upper-link"
+        ],
+        "right-lower-tail": [
+          "right-spine",
+          "right-lower-link"
+        ]
+      },
+      "depthEdges": 6,
+      "initialEntries": [
+        "left-key",
+        "right-key"
+      ],
+      "initialAvailableRatio": 0.125,
+      "reachableStates": 144,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 70,
+        "3": 48,
+        "4": 9
+      },
+      "singleEntryStateRatio": 0.11188811188811189,
+      "maxRelease": 2
+    },
+    "shape": {
+      "bbox": {
+        "x": 16,
+        "y": 40,
+        "w": 328,
+        "h": 440
+      },
+      "lengths": [
+        130,
+        130,
+        155,
+        155,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        440,
+        440
+      ],
+      "widths": [
+        32
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "paperAreaSum": 96320,
+      "bboxArea": 144320,
+      "ribbonBboxes": [
+        {
+          "x": 16,
+          "y": 60,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 82,
+          "y": 40,
+          "w": 32.00000000000003,
+          "h": 440
+        },
+        {
+          "x": 16,
+          "y": 200,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 16,
+          "y": 350,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 38,
+          "y": 180,
+          "w": 32.000000000000014,
+          "h": 130
+        },
+        {
+          "x": 120,
+          "y": 325,
+          "w": 32,
+          "h": 155
+        },
+        {
+          "x": 16,
+          "y": 260,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 16,
+          "y": 410,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 188,
+          "y": 60,
+          "w": 156,
+          "h": 32.000000000000014
+        },
+        {
+          "x": 246,
+          "y": 40,
+          "w": 32,
+          "h": 440
+        },
+        {
+          "x": 188,
+          "y": 200,
+          "w": 156,
+          "h": 32.00000000000003
+        },
+        {
+          "x": 188,
+          "y": 350,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 290,
+          "y": 180,
+          "w": 32,
+          "h": 130
+        },
+        {
+          "x": 208,
+          "y": 325,
+          "w": 32,
+          "h": 155
+        },
+        {
+          "x": 188,
+          "y": 260,
+          "w": 156,
+          "h": 32
+        },
+        {
+          "x": 188,
+          "y": 410,
+          "w": 156,
+          "h": 32
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1101,
+      "ribbons": 16,
+      "solvable": true,
+      "minMoves": 16,
+      "reachableStates": 144,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.125,
+      "maxChoices": 4,
+      "meanChoices": 2.35,
+      "maxUnlocked": 2,
+      "maxOcclusionDepth": 4,
+      "maxStackLayers": 2,
+      "overlapPairs": 18,
+      "crossingPairs": 18,
+      "entries": [
+        {
+          "id": "left-key",
+          "x": 94,
+          "y": 76,
+          "cell": "0,0"
+        },
+        {
+          "id": "right-key",
+          "x": 266,
+          "y": 76,
+          "cell": "2,0"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 172,
+      "typicalOrder": [
+        "left-key",
+        "left-spine",
+        "right-key",
+        "right-spine",
+        "left-upper",
+        "right-upper",
+        "left-upper-link",
+        "right-upper-link",
+        "left-lower",
+        "left-upper-tail",
+        "left-lower-link",
+        "right-lower",
+        "right-upper-tail",
+        "right-lower-link",
+        "left-lower-tail",
+        "right-lower-tail"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "freeTailMoves": 2,
+      "freeTailRatio": 0.125,
+      "randomCurve": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2,
+        2.514,
+        2.837,
+        2.771,
+        2.755,
+        2.715,
+        2.607,
+        2.465,
+        2.264,
+        2.151,
+        1.931,
+        1.713,
+        1.434,
+        1.202,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 16
+      },
+      "blind": {
+        "meanInvalidClicks": 46.878,
+        "p95InvalidClicks": 76,
+        "meanOperations": 62.878,
+        "failureRate": 0
+      }
+    }
+  },
+  {
+    "stageId": "O1-s2",
+    "validation": [],
+    "solution": [
+      "left-key",
+      "left-long",
+      "left-a",
+      "left-b",
+      "left-c",
+      "left-d",
+      "left-e",
+      "left-f",
+      "right-key",
+      "right-long",
+      "right-a",
+      "right-b",
+      "right-c",
+      "right-d",
+      "right-e",
+      "right-f"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 4356
+    },
+    "dependencies": {
+      "dependencies": {
+        "left-key": [],
+        "left-long": [
+          "left-key"
+        ],
+        "left-a": [
+          "left-long"
+        ],
+        "left-b": [
+          "left-long"
+        ],
+        "left-c": [
+          "left-long"
+        ],
+        "left-d": [
+          "left-long"
+        ],
+        "left-e": [
+          "left-long"
+        ],
+        "left-f": [
+          "left-long"
+        ],
+        "right-key": [],
+        "right-long": [
+          "right-key"
+        ],
+        "right-a": [
+          "right-long"
+        ],
+        "right-b": [
+          "right-long"
+        ],
+        "right-c": [
+          "right-long"
+        ],
+        "right-d": [
+          "right-long"
+        ],
+        "right-e": [
+          "right-long"
+        ],
+        "right-f": [
+          "right-long"
+        ]
+      },
+      "depthEdges": 2,
+      "initialEntries": [
+        "left-key",
+        "right-key"
+      ],
+      "initialAvailableRatio": 0.125,
+      "reachableStates": 4356,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 94,
+        "3": 280,
+        "4": 575,
+        "5": 852,
+        "6": 948,
+        "7": 796,
+        "8": 495,
+        "9": 220,
+        "10": 66,
+        "11": 12,
+        "12": 1
+      },
+      "singleEntryStateRatio": 0.0036739380022962113,
+      "maxRelease": 6
+    },
+    "shape": {
+      "bbox": {
+        "x": 16,
+        "y": 30,
+        "w": 328,
+        "h": 500
+      },
+      "lengths": [
+        100,
+        100,
+        125,
+        125,
+        130,
+        130,
+        136,
+        136,
+        142,
+        142,
+        150,
+        150,
+        155,
+        155,
+        500,
+        500
+      ],
+      "widths": [
+        32
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        90
+      ],
+      "paperAreaSum": 92032,
+      "bboxArea": 164000,
+      "ribbonBboxes": [
+        {
+          "x": 28,
+          "y": 55,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 70,
+          "y": 30,
+          "w": 32.00000000000003,
+          "h": 500
+        },
+        {
+          "x": 20,
+          "y": 125,
+          "w": 142,
+          "h": 32
+        },
+        {
+          "x": 35,
+          "y": 190,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 16,
+          "y": 255,
+          "w": 155,
+          "h": 32
+        },
+        {
+          "x": 30,
+          "y": 320,
+          "w": 136,
+          "h": 32
+        },
+        {
+          "x": 20,
+          "y": 385,
+          "w": 150,
+          "h": 32
+        },
+        {
+          "x": 35,
+          "y": 450,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 232,
+          "y": 55,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 258,
+          "y": 30,
+          "w": 32.00000000000006,
+          "h": 500
+        },
+        {
+          "x": 198,
+          "y": 105,
+          "w": 142,
+          "h": 32
+        },
+        {
+          "x": 195,
+          "y": 170,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 189,
+          "y": 235,
+          "w": 155,
+          "h": 32
+        },
+        {
+          "x": 194,
+          "y": 300,
+          "w": 136,
+          "h": 32
+        },
+        {
+          "x": 190,
+          "y": 365,
+          "w": 150,
+          "h": 32
+        },
+        {
+          "x": 200,
+          "y": 430,
+          "w": 125,
+          "h": 32
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1102,
+      "ribbons": 16,
+      "solvable": true,
+      "minMoves": 16,
+      "reachableStates": 4356,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.125,
+      "maxChoices": 12,
+      "meanChoices": 5.88,
+      "maxUnlocked": 6,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 14,
+      "crossingPairs": 14,
+      "entries": [
+        {
+          "id": "left-key",
+          "x": 78,
+          "y": 71,
+          "cell": "0,0"
+        },
+        {
+          "id": "right-key",
+          "x": 282,
+          "y": 71,
+          "cell": "2,0"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 204,
+      "typicalOrder": [
+        "left-key",
+        "left-long",
+        "right-key",
+        "right-long",
+        "left-a",
+        "left-b",
+        "left-c",
+        "left-d",
+        "left-e",
+        "left-f",
+        "right-a",
+        "right-b",
+        "right-c",
+        "right-d",
+        "right-e",
+        "right-f"
+      ],
+      "typicalCurve": [
+        2,
+        2,
+        7,
+        7,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        1,
+        6,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 12,
+      "freeTailRatio": 0.75,
+      "randomCurve": [
+        2,
+        2,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2,
+        4.57,
+        6.556,
+        6.117,
+        5.703,
+        5.511,
+        5.294,
+        5.348,
+        5.488,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 16
+      },
+      "blind": {
+        "meanInvalidClicks": 26.159,
+        "p95InvalidClicks": 51,
+        "meanOperations": 42.159,
+        "failureRate": 0
+      }
+    }
+  },
+  {
+    "stageId": "O2-s1",
+    "validation": [],
+    "solution": [
+      "shared-key",
+      "top-entry",
+      "left-branch",
+      "middle-branch",
+      "right-branch",
+      "left-a",
+      "right-a",
+      "left-b",
+      "right-b",
+      "left-c",
+      "right-c",
+      "left-d",
+      "right-d",
+      "left-e",
+      "right-e",
+      "shared-tail"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 4293
+    },
+    "dependencies": {
+      "dependencies": {
+        "shared-key": [],
+        "top-entry": [],
+        "left-branch": [
+          "shared-key"
+        ],
+        "middle-branch": [
+          "shared-key",
+          "top-entry"
+        ],
+        "right-branch": [
+          "shared-key"
+        ],
+        "left-a": [
+          "left-branch"
+        ],
+        "right-a": [
+          "right-branch"
+        ],
+        "left-b": [
+          "left-branch"
+        ],
+        "right-b": [
+          "right-branch"
+        ],
+        "left-c": [
+          "left-branch"
+        ],
+        "right-c": [
+          "right-branch"
+        ],
+        "left-d": [
+          "left-branch"
+        ],
+        "right-d": [
+          "right-branch"
+        ],
+        "left-e": [
+          "left-branch"
+        ],
+        "right-e": [
+          "right-branch"
+        ],
+        "shared-tail": [
+          "left-branch",
+          "middle-branch",
+          "right-branch"
+        ]
+      },
+      "depthEdges": 2,
+      "initialEntries": [
+        "shared-key",
+        "top-entry"
+      ],
+      "initialAvailableRatio": 0.125,
+      "reachableStates": 4293,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 91,
+        "3": 297,
+        "4": 630,
+        "5": 932,
+        "6": 988,
+        "7": 754,
+        "8": 405,
+        "9": 145,
+        "10": 31,
+        "11": 3
+      },
+      "singleEntryStateRatio": 0.003727865796831314,
+      "maxRelease": 6
+    },
+    "shape": {
+      "bbox": {
+        "x": 24,
+        "y": 22,
+        "w": 312,
+        "h": 568
+      },
+      "lengths": [
+        90,
+        125,
+        125,
+        125,
+        125,
+        125,
+        130,
+        130,
+        130,
+        130,
+        130,
+        312,
+        312,
+        520,
+        520,
+        520
+      ],
+      "widths": [
+        32
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        90,
+        90
+      ],
+      "paperAreaSum": 113568,
+      "bboxArea": 177216,
+      "ribbonBboxes": [
+        {
+          "x": 24,
+          "y": 110,
+          "w": 312,
+          "h": 32
+        },
+        {
+          "x": 130,
+          "y": 22,
+          "w": 90,
+          "h": 32
+        },
+        {
+          "x": 65,
+          "y": 70,
+          "w": 32.00000000000003,
+          "h": 520
+        },
+        {
+          "x": 160,
+          "y": 70,
+          "w": 32.00000000000003,
+          "h": 520
+        },
+        {
+          "x": 255,
+          "y": 70,
+          "w": 32.00000000000006,
+          "h": 520
+        },
+        {
+          "x": 24,
+          "y": 170,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 210,
+          "y": 170,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 24,
+          "y": 240,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 210,
+          "y": 240,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 24,
+          "y": 310,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 210,
+          "y": 310,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 24,
+          "y": 380,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 210,
+          "y": 380,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 24,
+          "y": 450,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 210,
+          "y": 450,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 24,
+          "y": 520,
+          "w": 312,
+          "h": 32
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1103,
+      "ribbons": 16,
+      "solvable": true,
+      "minMoves": 16,
+      "reachableStates": 4293,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.125,
+      "maxChoices": 11,
+      "meanChoices": 5.676,
+      "maxUnlocked": 6,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 16,
+      "crossingPairs": 16,
+      "entries": [
+        {
+          "id": "shared-key",
+          "x": 180,
+          "y": 126,
+          "cell": "1,0"
+        },
+        {
+          "id": "top-entry",
+          "x": 175,
+          "y": 38,
+          "cell": "1,0"
+        }
+      ],
+      "entryCells": 1,
+      "entrySpread": 88.142,
+      "typicalOrder": [
+        "shared-key",
+        "left-branch",
+        "right-branch",
+        "top-entry",
+        "middle-branch",
+        "left-a",
+        "right-a",
+        "left-b",
+        "right-b",
+        "left-c",
+        "right-c",
+        "left-d",
+        "right-d",
+        "left-e",
+        "right-e",
+        "shared-tail"
+      ],
+      "typicalCurve": [
+        2,
+        3,
+        7,
+        11,
+        11,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        2,
+        5,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 11,
+      "freeTailRatio": 0.688,
+      "randomCurve": [
+        2,
+        3,
+        7,
+        6,
+        6,
+        5,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        2.046,
+        4.344,
+        5.749,
+        6.537,
+        6.479,
+        6.145,
+        5.956,
+        5.974,
+        5.835,
+        5.63,
+        4.685,
+        3.761,
+        2.839,
+        1.923,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 16
+      },
+      "blind": {
+        "meanInvalidClicks": 26.525,
+        "p95InvalidClicks": 59,
+        "meanOperations": 42.525,
+        "failureRate": 0
+      }
+    }
+  },
+  {
+    "stageId": "O2-s2",
+    "validation": [],
+    "solution": [
+      "upper-entry",
+      "lower-entry",
+      "common-long",
+      "tail-a",
+      "tail-b",
+      "tail-c",
+      "tail-d",
+      "tail-e",
+      "tail-f",
+      "tail-g",
+      "tail-h",
+      "tail-i",
+      "tail-j",
+      "tail-k",
+      "tail-l",
+      "tail-m"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 8196
+    },
+    "dependencies": {
+      "dependencies": {
+        "upper-entry": [],
+        "lower-entry": [],
+        "common-long": [
+          "upper-entry",
+          "lower-entry"
+        ],
+        "tail-a": [
+          "common-long"
+        ],
+        "tail-b": [
+          "common-long"
+        ],
+        "tail-c": [
+          "common-long"
+        ],
+        "tail-d": [
+          "common-long"
+        ],
+        "tail-e": [
+          "common-long"
+        ],
+        "tail-f": [
+          "common-long"
+        ],
+        "tail-g": [
+          "common-long"
+        ],
+        "tail-h": [
+          "common-long"
+        ],
+        "tail-i": [
+          "common-long"
+        ],
+        "tail-j": [
+          "common-long"
+        ],
+        "tail-k": [
+          "common-long"
+        ],
+        "tail-l": [
+          "common-long"
+        ],
+        "tail-m": [
+          "common-long"
+        ]
+      },
+      "depthEdges": 2,
+      "initialEntries": [
+        "upper-entry",
+        "lower-entry"
+      ],
+      "initialAvailableRatio": 0.125,
+      "reachableStates": 8196,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 79,
+        "3": 286,
+        "4": 715,
+        "5": 1287,
+        "6": 1716,
+        "7": 1716,
+        "8": 1287,
+        "9": 715,
+        "10": 286,
+        "11": 78,
+        "12": 13,
+        "13": 1
+      },
+      "singleEntryStateRatio": 0.0019524100061012813,
+      "maxRelease": 13
+    },
+    "shape": {
+      "bbox": {
+        "x": 16,
+        "y": 12,
+        "w": 328,
+        "h": 590
+      },
+      "lengths": [
+        125,
+        125,
+        130,
+        140,
+        140,
+        150,
+        150,
+        150,
+        155,
+        155,
+        155,
+        160,
+        160,
+        312,
+        328,
+        590
+      ],
+      "widths": [
+        32
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90
+      ],
+      "paperAreaSum": 100000,
+      "bboxArea": 193520,
+      "ribbonBboxes": [
+        {
+          "x": 100,
+          "y": 58,
+          "w": 160,
+          "h": 32
+        },
+        {
+          "x": 100,
+          "y": 324,
+          "w": 160,
+          "h": 32
+        },
+        {
+          "x": 164,
+          "y": 12,
+          "w": 32.00000000000003,
+          "h": 590
+        },
+        {
+          "x": 16,
+          "y": 20,
+          "w": 328,
+          "h": 32
+        },
+        {
+          "x": 110,
+          "y": 96,
+          "w": 150,
+          "h": 32
+        },
+        {
+          "x": 100,
+          "y": 134,
+          "w": 155,
+          "h": 32
+        },
+        {
+          "x": 120,
+          "y": 172,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 100,
+          "y": 210,
+          "w": 150,
+          "h": 32
+        },
+        {
+          "x": 110,
+          "y": 248,
+          "w": 130,
+          "h": 32
+        },
+        {
+          "x": 95,
+          "y": 286,
+          "w": 155,
+          "h": 32
+        },
+        {
+          "x": 115,
+          "y": 362,
+          "w": 140,
+          "h": 32
+        },
+        {
+          "x": 100,
+          "y": 400,
+          "w": 150,
+          "h": 32
+        },
+        {
+          "x": 120,
+          "y": 438,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 100,
+          "y": 476,
+          "w": 155,
+          "h": 32
+        },
+        {
+          "x": 105,
+          "y": 514,
+          "w": 140,
+          "h": 32
+        },
+        {
+          "x": 24,
+          "y": 552,
+          "w": 312,
+          "h": 32
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1104,
+      "ribbons": 16,
+      "solvable": true,
+      "minMoves": 16,
+      "reachableStates": 8196,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.125,
+      "maxChoices": 13,
+      "meanChoices": 6.498,
+      "maxUnlocked": 13,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 15,
+      "crossingPairs": 15,
+      "entries": [
+        {
+          "id": "upper-entry",
+          "x": 180,
+          "y": 74,
+          "cell": "1,0"
+        },
+        {
+          "id": "lower-entry",
+          "x": 180,
+          "y": 340,
+          "cell": "1,1"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 266,
+      "typicalOrder": [
+        "upper-entry",
+        "lower-entry",
+        "common-long",
+        "tail-a",
+        "tail-b",
+        "tail-c",
+        "tail-d",
+        "tail-e",
+        "tail-f",
+        "tail-g",
+        "tail-h",
+        "tail-i",
+        "tail-j",
+        "tail-k",
+        "tail-l",
+        "tail-m"
+      ],
+      "typicalCurve": [
+        2,
+        1,
+        1,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        0,
+        1,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 13,
+      "freeTailRatio": 0.813,
+      "randomCurve": [
+        2,
+        1,
+        1,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        1,
+        1,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 16
+      },
+      "blind": {
+        "meanInvalidClicks": 33.597,
+        "p95InvalidClicks": 74,
+        "meanOperations": 49.597,
+        "failureRate": 0
+      }
+    }
+  },
+  {
+    "stageId": "O3-s1",
+    "validation": [],
+    "solution": [
+      "upper-key",
+      "upper-slant-a",
+      "upper-slant-b",
+      "upper-slant-c",
+      "upper-slant-d",
+      "upper-tail-c",
+      "upper-tail-a",
+      "upper-tail-d",
+      "upper-tail-b",
+      "lower-key",
+      "lower-slant-a",
+      "lower-slant-b",
+      "lower-slant-c",
+      "lower-slant-d",
+      "lower-tail-c",
+      "lower-tail-a",
+      "lower-tail-d",
+      "lower-tail-b"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 1600
+    },
+    "dependencies": {
+      "dependencies": {
+        "upper-key": [],
+        "upper-slant-a": [
+          "upper-key"
+        ],
+        "upper-slant-b": [
+          "upper-key"
+        ],
+        "upper-slant-c": [
+          "upper-key"
+        ],
+        "upper-slant-d": [
+          "upper-key"
+        ],
+        "upper-tail-a": [
+          "upper-slant-a",
+          "upper-slant-b",
+          "upper-slant-c",
+          "upper-slant-d",
+          "upper-tail-c"
+        ],
+        "upper-tail-b": [
+          "upper-slant-b",
+          "upper-slant-c",
+          "upper-slant-d",
+          "upper-tail-d"
+        ],
+        "upper-tail-c": [
+          "upper-slant-c",
+          "upper-slant-d"
+        ],
+        "upper-tail-d": [
+          "upper-slant-d"
+        ],
+        "lower-key": [],
+        "lower-slant-a": [
+          "lower-key"
+        ],
+        "lower-slant-b": [
+          "lower-key"
+        ],
+        "lower-slant-c": [
+          "lower-key"
+        ],
+        "lower-slant-d": [
+          "lower-key"
+        ],
+        "lower-tail-a": [
+          "lower-slant-a",
+          "lower-slant-b",
+          "lower-slant-c",
+          "lower-slant-d",
+          "lower-tail-c"
+        ],
+        "lower-tail-b": [
+          "lower-slant-b",
+          "lower-slant-c",
+          "lower-slant-d",
+          "lower-tail-d"
+        ],
+        "lower-tail-c": [
+          "lower-slant-c",
+          "lower-slant-d"
+        ],
+        "lower-tail-d": [
+          "lower-slant-d"
+        ]
+      },
+      "depthEdges": 3,
+      "initialEntries": [
+        "upper-key",
+        "lower-key"
+      ],
+      "initialAvailableRatio": 0.1111111111111111,
+      "reachableStates": 1600,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 113,
+        "3": 310,
+        "4": 460,
+        "5": 406,
+        "6": 217,
+        "7": 66,
+        "8": 9
+      },
+      "singleEntryStateRatio": 0.01125703564727955,
+      "maxRelease": 4
+    },
+    "shape": {
+      "bbox": {
+        "x": 15.00000000000001,
+        "y": 59.02409132594546,
+        "w": 330,
+        "h": 521.9518173481091
+      },
+      "lengths": [
+        90,
+        90,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        328,
+        328
+      ],
+      "widths": [
+        32
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        75,
+        75,
+        85,
+        85,
+        95,
+        95,
+        105,
+        105
+      ],
+      "paperAreaSum": 102272,
+      "bboxArea": 172244.099724876,
+      "ribbonBboxes": [
+        {
+          "x": 16,
+          "y": 105,
+          "w": 328,
+          "h": 32
+        },
+        {
+          "x": 26.075091818097622,
+          "y": 59.607054386562154,
+          "w": 87.84981636380475,
+          "h": 220.78589122687572
+        },
+        {
+          "x": 117.47375312828967,
+          "y": 59.02409132594546,
+          "w": 51.052493743420655,
+          "h": 221.9518173481091
+        },
+        {
+          "x": 190.47375312828967,
+          "y": 59.02409132594546,
+          "w": 51.052493743420655,
+          "h": 221.9518173481091
+        },
+        {
+          "x": 245.07509181809766,
+          "y": 59.607054386562154,
+          "w": 87.84981636380476,
+          "h": 220.78589122687572
+        },
+        {
+          "x": 20,
+          "y": 180,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 115,
+          "y": 220,
+          "w": 90,
+          "h": 32
+        },
+        {
+          "x": 190,
+          "y": 180,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 245,
+          "y": 220,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 15.999999999999996,
+          "y": 503,
+          "w": 328,
+          "h": 32
+        },
+        {
+          "x": 246.07509181809772,
+          "y": 359.6070543865622,
+          "w": 87.8498163638047,
+          "h": 220.78589122687566
+        },
+        {
+          "x": 191.4737531282897,
+          "y": 359.0240913259455,
+          "w": 51.052493743420655,
+          "h": 221.9518173481091
+        },
+        {
+          "x": 118.4737531282897,
+          "y": 359.0240913259454,
+          "w": 51.0524937434206,
+          "h": 221.9518173481091
+        },
+        {
+          "x": 27.075091818097608,
+          "y": 359.60705438656225,
+          "w": 87.84981636380483,
+          "h": 220.7858912268756
+        },
+        {
+          "x": 240,
+          "y": 428,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 155,
+          "y": 388,
+          "w": 90,
+          "h": 32
+        },
+        {
+          "x": 70.00000000000003,
+          "y": 428,
+          "w": 100,
+          "h": 32
+        },
+        {
+          "x": 15.00000000000001,
+          "y": 388,
+          "w": 100,
+          "h": 32
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1105,
+      "ribbons": 18,
+      "solvable": true,
+      "minMoves": 18,
+      "reachableStates": 1600,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 2,
+      "initialChoiceRatio": 0.111,
+      "maxChoices": 8,
+      "meanChoices": 4.303,
+      "maxUnlocked": 4,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 20,
+      "crossingPairs": 20,
+      "entries": [
+        {
+          "id": "upper-key",
+          "x": 180,
+          "y": 121,
+          "cell": "1,0"
+        },
+        {
+          "id": "lower-key",
+          "x": 180,
+          "y": 519,
+          "cell": "1,2"
+        }
+      ],
+      "entryCells": 2,
+      "entrySpread": 398,
+      "typicalOrder": [
+        "upper-key",
+        "lower-key",
+        "upper-slant-d",
+        "upper-slant-c",
+        "lower-slant-d",
+        "lower-slant-c",
+        "upper-slant-a",
+        "upper-slant-b",
+        "upper-tail-c",
+        "upper-tail-d",
+        "lower-slant-a",
+        "lower-slant-b",
+        "lower-tail-c",
+        "lower-tail-d",
+        "upper-tail-a",
+        "upper-tail-b",
+        "lower-tail-a",
+        "lower-tail-b"
+      ],
+      "typicalCurve": [
+        2,
+        5,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        6,
+        6,
+        6,
+        5,
+        4,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        4,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "freeTailMoves": 4,
+      "freeTailRatio": 0.222,
+      "randomCurve": [
+        2,
+        5,
+        5,
+        4,
+        3,
+        2,
+        3,
+        3,
+        2,
+        5,
+        4,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        2,
+        5,
+        4.966,
+        5.027,
+        5.095,
+        5.039,
+        4.97,
+        4.676,
+        4.339,
+        4.107,
+        3.837,
+        3.498,
+        3.184,
+        2.86,
+        2.547,
+        2.196,
+        1.643,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 18
+      },
+      "blind": {
+        "meanInvalidClicks": 31.563,
+        "p95InvalidClicks": 57,
+        "meanOperations": 49.563,
+        "failureRate": 0
+      }
+    }
+  },
+  {
+    "stageId": "O3-s2",
+    "validation": [],
+    "solution": [
+      "local-a",
+      "right-upper",
+      "right-lower",
+      "cross-gate",
+      "left-a",
+      "right-a",
+      "left-b",
+      "local-c",
+      "right-b",
+      "left-c",
+      "right-c",
+      "right-d",
+      "left-d",
+      "local-e",
+      "right-e",
+      "left-e",
+      "local-f",
+      "left-f"
+    ],
+    "orders": {
+      "safe": true,
+      "states": 223
+    },
+    "dependencies": {
+      "dependencies": {
+        "left-a": [
+          "local-a",
+          "right-upper",
+          "cross-gate"
+        ],
+        "left-b": [
+          "cross-gate",
+          "right-a"
+        ],
+        "left-c": [
+          "local-c",
+          "cross-gate",
+          "right-b"
+        ],
+        "left-d": [
+          "cross-gate",
+          "right-c",
+          "right-d"
+        ],
+        "left-e": [
+          "local-e",
+          "cross-gate",
+          "right-e"
+        ],
+        "left-f": [
+          "local-f",
+          "right-lower",
+          "cross-gate"
+        ],
+        "local-a": [],
+        "local-c": [
+          "left-a",
+          "left-b",
+          "local-a"
+        ],
+        "local-e": [
+          "left-a",
+          "left-b",
+          "left-c",
+          "left-d",
+          "local-a",
+          "local-c"
+        ],
+        "local-f": [
+          "left-a",
+          "left-b",
+          "left-c",
+          "left-d",
+          "left-e",
+          "local-a",
+          "local-c",
+          "local-e"
+        ],
+        "right-upper": [],
+        "right-lower": [],
+        "cross-gate": [
+          "right-upper",
+          "right-lower"
+        ],
+        "right-a": [
+          "cross-gate"
+        ],
+        "right-b": [
+          "cross-gate"
+        ],
+        "right-c": [
+          "cross-gate"
+        ],
+        "right-d": [
+          "cross-gate"
+        ],
+        "right-e": [
+          "cross-gate"
+        ]
+      },
+      "depthEdges": 9,
+      "initialEntries": [
+        "local-a",
+        "right-upper",
+        "right-lower"
+      ],
+      "initialAvailableRatio": 0.16666666666666666,
+      "reachableStates": 223,
+      "deadStates": 0,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 46,
+        "3": 70,
+        "4": 59,
+        "5": 25,
+        "6": 4
+      },
+      "singleEntryStateRatio": 0.08108108108108109,
+      "maxRelease": 6
+    },
+    "shape": {
+      "bbox": {
+        "x": 20,
+        "y": 60,
+        "w": 320,
+        "h": 510
+      },
+      "lengths": [
+        75,
+        75,
+        75,
+        90,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        510
+      ],
+      "widths": [
+        32
+      ],
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "paperAreaSum": 78400,
+      "bboxArea": 163200,
+      "ribbonBboxes": [
+        {
+          "x": 20,
+          "y": 90,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 20,
+          "y": 170,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 20,
+          "y": 250,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 20,
+          "y": 330,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 20,
+          "y": 410,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 20,
+          "y": 490,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 70,
+          "y": 65,
+          "w": 32,
+          "h": 75
+        },
+        {
+          "x": 70,
+          "y": 225,
+          "w": 32,
+          "h": 75
+        },
+        {
+          "x": 70,
+          "y": 385,
+          "w": 32,
+          "h": 75
+        },
+        {
+          "x": 70,
+          "y": 465,
+          "w": 32,
+          "h": 90
+        },
+        {
+          "x": 215,
+          "y": 100,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 215,
+          "y": 480,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 260,
+          "y": 60,
+          "w": 32.00000000000006,
+          "h": 510
+        },
+        {
+          "x": 215,
+          "y": 180,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 215,
+          "y": 240,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 215,
+          "y": 300,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 215,
+          "y": 360,
+          "w": 125,
+          "h": 32
+        },
+        {
+          "x": 215,
+          "y": 420,
+          "w": 125,
+          "h": 32
+        }
+      ]
+    },
+    "metrics": {
+      "level": 1106,
+      "ribbons": 18,
+      "solvable": true,
+      "minMoves": 18,
+      "reachableStates": 223,
+      "deadStates": 0,
+      "terminalDeadStates": 0,
+      "deadRatio": 0,
+      "randomTrials": 1000,
+      "randomSeed": 20261104,
+      "randomFailureRate": 0,
+      "firstChoices": 3,
+      "initialChoiceRatio": 0.167,
+      "maxChoices": 6,
+      "meanChoices": 3.176,
+      "maxUnlocked": 6,
+      "maxOcclusionDepth": 2,
+      "maxStackLayers": 2,
+      "overlapPairs": 11,
+      "crossingPairs": 11,
+      "entries": [
+        {
+          "id": "local-a",
+          "x": 86,
+          "y": 102.5,
+          "cell": "0,0"
+        },
+        {
+          "id": "right-upper",
+          "x": 277.5,
+          "y": 116,
+          "cell": "2,0"
+        },
+        {
+          "id": "right-lower",
+          "x": 277.5,
+          "y": 496,
+          "cell": "2,2"
+        }
+      ],
+      "entryCells": 3,
+      "entrySpread": 336.533,
+      "typicalOrder": [
+        "right-upper",
+        "right-lower",
+        "cross-gate",
+        "local-a",
+        "right-a",
+        "left-a",
+        "left-b",
+        "local-c",
+        "right-b",
+        "left-c",
+        "right-c",
+        "right-d",
+        "left-d",
+        "local-e",
+        "right-e",
+        "left-e",
+        "local-f",
+        "left-f"
+      ],
+      "typicalCurve": [
+        3,
+        2,
+        2,
+        6,
+        6,
+        6,
+        5,
+        5,
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "typicalUnlocks": [
+        0,
+        1,
+        5,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "freeTailMoves": 1,
+      "freeTailRatio": 0.056,
+      "randomCurve": [
+        3,
+        2,
+        2,
+        1,
+        6,
+        5,
+        5,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "randomMeanCurve": [
+        3,
+        2,
+        1.311,
+        1.715,
+        5.902,
+        5.095,
+        4.353,
+        3.672,
+        3.077,
+        2.564,
+        2.073,
+        1.672,
+        1.299,
+        1.029,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "purposeful": {
+        "invalidClicks": 0,
+        "operations": 18
+      },
+      "blind": {
+        "meanInvalidClicks": 70.755,
+        "p95InvalidClicks": 120,
+        "meanOperations": 88.755,
+        "failureRate": 0
+      }
+    }
+  }
+]

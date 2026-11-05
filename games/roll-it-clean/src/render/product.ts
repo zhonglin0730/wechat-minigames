@@ -3,7 +3,7 @@ import type { Level } from '../core/game';
 import { createContinueLedger,type ContinueData,type ContinueSource,type ContinueResponse,type VideoAvailability } from '../core/continue-ledger';
 import { inspectChallengeStore,contentVersion,withResolution,type ChallengeSnapshot,type ChallengeStore,type SnapshotIssue } from '../core/snapshot';
 import { createWholeRun,parseWholeProgress,STAGE_TRANSITION_MS,type WholeProgress } from '../core/whole-run';
-import { recordAddress,wholeRuleLevel,type WholeLevel } from '../core/content';
+import { recordAddress,wholeRuleLevel,sampleIdentity,type WholeLevel } from '../core/content';
 import type { Progress } from '../core/progress';
 import { createGestures } from '../core/gestures';
 import { totalScore } from '../core/records';
@@ -17,6 +17,7 @@ export interface Control extends Rect {id:string;label:string;disabled?:boolean;
 export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;sound:GameAudio;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
 export interface WholeMode {definition:WholeLevel;index:number;count:number;progress:WholeProgress;definitions?:WholeLevel[];}
 export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels,mode?:WholeMode){
+ const sampleMode=mode?.definition.progressSlot===sampleIdentity.progressSlot;
  let progress=host.progress,screen:Screen='home',settingsReturn:Screen='home',levelReturn:Screen='home';
  let width=390,height=844,layout=productLayout(width,height),tutorial=false,saved=true;
  let matSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,matBackground=host.art.images.background;
@@ -194,7 +195,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    mat(layout.homePanel);const homeCenter=layout.homeCenter;
    plaque(ctx,host.art,'title',42,homeCenter-281,276,126);text(copy.title,180,homeCenter-202,34);
    sprite(ctx,host.art,'celebration',35,homeCenter-138,290,206);
-   text(wholeRun?(mode!.definition.rulesPolicy==='tutorial-protected'?mode!.definition.name:wholeCopy.fixture(wholeRun.state().stageCount)):copy.total(totalScore(progress.bests)),180,homeCenter+88,18);
+   text(wholeRun?(sampleMode?mode!.definition.name:wholeCopy.fixture(wholeRun.state().stageCount)):copy.total(totalScore(progress.bests)),180,homeCenter+88,18);
   }
   if(screen==='levels'){
    mat({x:8,y:layout.top+60,w:344,h:layout.height-layout.top-layout.bottom-76});heading(copy.choose);
@@ -214,7 +215,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    sprite(ctx,host.art,'celebration',26,center-184,308,218);
    if(ending){text(words.end(levels.length),180,center+78,24);text(words.thanks,180,center+110,14,'#8a6041','center',false);text(copy.total(totalScore(progress.bests)),180,center+141,20);}
    else{
-    const record=s.newRecord?`${copy.newRecordLabel} ${copy.float(s.delta)}`:mode?(mode.definition.rulesPolicy==='tutorial-protected'?mode.definition.name:wholeCopy.fixture(mode.definition.stages.length)):copy.level(s.level);
+    const record=s.newRecord?`${copy.newRecordLabel} ${copy.float(s.delta)}`:mode?(sampleMode?mode.definition.name:wholeCopy.fixture(mode.definition.stages.length)):copy.level(s.level);
     text(diff.stars(s.mistakes.stars!),180,center+42,16);
     text(record,180,center+70,16,s.newRecord?'#ad4a2d':'#8a6041');
     stat(copy.scoreLabel,String(s.score),78,center+106);stat(copy.bestComboLabel,`×${s.maxCombo}`,180,center+106);stat(copy.totalLabel,String(s.total),282,center+106);
@@ -251,7 +252,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   ctx.restore();
  }
  function gameView(){const s=game.state(),w=wholeRun?.state();return {...s,...(w?{total:w.total,delta:w.delta,newRecord:w.delta>0}:{})};}
- function levelLabel(){if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);return wholeRun?wholeCopy.stage(game.state().level+(wholeRun.state().phase==='transition'?1:0),wholeRun.state().stageCount):copy.level(game.state().level);}
+ function levelLabel(){if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
  function state(){const s=gameView(),b=layout.board,data=ledger.state().data;return {...s,whole:wholeRun?.state(),levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...progress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
  function useHint(){if(screen!=='playing'||!game.useHint())return false;persist();return true;}
  function resumePending(requestId:string){const s=store.pending[ledger.state().data.requests[requestId]?.challengeId];if(!s||s.pendingReward?.requestId!==requestId||writeBlocked||!restore(s))return false;persist();return saved;}

@@ -1,0 +1,13 @@
+$ node scripts/verify-p1-12.mjs
+file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-12.mjs:8
+const assert=(ok,message)=>{if(!ok)throw Error(message);},output=(name,value)=>writeFileSync(`${directory}/${name}`,JSON.stringify(value,null,2)+'\n');
+                                         ^
+
+Error: 样板编号与误卷机会文字重叠
+    at assert (file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-12.mjs:8:42)
+    at header (file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-12.mjs:36:129)
+    at async file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p1-12.mjs:46:150
+
+Node.js v24.22.1
+
+退出码：1
