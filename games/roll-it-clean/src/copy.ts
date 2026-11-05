@@ -41,3 +41,11 @@ export const dailyCopy={
  count:(n:number)=>`今日已完成 ${n} / 2 种不同内容`,pending:(n:number)=>`待同步 ${n} 条`,
  inGame:(day:string)=>`精选 ${day.slice(5)}`,homeStatus:(day:string,done:boolean)=>`${day} · 精选${done?'已完成，可重来':'尚未完成'}`,
 };
+
+export const sceneCopy={
+ memorial:'纪念页',use:'使用这个场景',using:'当前场景',locked:'场景未开放',empty:'空槽',owned:'已拥有',unowned:'未获得',
+ enable:'摆上',disable:'收起',displayed:'已摆上',stored:'已收起',placeholder:'开发占位',appearance:'猫与装饰只换外观，不影响玩法',
+ background:'场景背景 · 开发占位',unlock:(n:number)=>`主线第 ${n} 关通关后免费开放`,
+ grant:(n:number)=>`主线第 ${n} 关首通赠送`,slot:(n:number,name:string)=>`槽 ${n} · ${name}`,
+ scene:(name:string,open:boolean)=>open?name:`${name} · 锁`,saved:'已保存',saveFailed:'暂时没能保存，请重试',
+};

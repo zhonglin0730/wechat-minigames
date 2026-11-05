@@ -1,0 +1,7 @@
+交付前追加核对：
+node scripts/report-p2-e.mjs：通过（同一微信新包字节/sha；仅更新报告链接与文案）。
+node scripts/verify-p2-e.mjs：Chrome 320/390/1280通过。
+npx vitest run tests/p2-b-scope.test.mjs tests/p2-a2-scope.test.mjs：2文件/4项通过。
+node --check scripts/validate-p2-e.mjs：通过。
+git diff --check：通过。
+1515份开工证据与19份Web dist再次逐文件SHA比较：0变化。

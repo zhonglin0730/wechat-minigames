@@ -1,0 +1,562 @@
+{
+  "name": "before-playing",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-E/screenshots/before-playing-320.png",
+  "state": {
+    "stageIndex": 0,
+    "stageCleared": false,
+    "rolling": [],
+    "mistakes": {
+      "limit": null,
+      "remaining": null,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "hint": {
+      "used": false
+    },
+    "layout": {
+      "boardX": -30.63146164950698,
+      "boardY": 35.207663923121544,
+      "boardScale": 1.136718578887159
+    },
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "banner",
+        "score",
+        "button",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    },
+    "combo": 0,
+    "score": 0,
+    "maxCombo": 0,
+    "total": 0,
+    "bests": {},
+    "delta": 0,
+    "newRecord": false,
+    "storageSaved": true,
+    "effects": {
+      "floats": [],
+      "bursts": []
+    },
+    "level": 1,
+    "won": false,
+    "removed": [],
+    "feedback": {
+      "shaken": "",
+      "highlighted": []
+    },
+    "ribbons": [
+      {
+        "id": "base",
+        "x": 55,
+        "y": 285,
+        "length": 230,
+        "width": 30,
+        "angle": 0,
+        "axis": "h",
+        "z": 0,
+        "color": 0,
+        "from": "start"
+      },
+      {
+        "id": "key",
+        "x": 235,
+        "y": 245,
+        "length": 110,
+        "width": 30,
+        "angle": 90,
+        "axis": "h",
+        "z": 1,
+        "color": 2,
+        "from": "end"
+      },
+      {
+        "id": "side",
+        "x": 50.4066084432861,
+        "y": 444.0991124735463,
+        "length": 105,
+        "width": 30,
+        "angle": -15,
+        "axis": "h",
+        "z": 0,
+        "color": 3,
+        "from": "end"
+      }
+    ],
+    "available": [
+      "key",
+      "side"
+    ],
+    "blockers": [
+      {
+        "id": "base",
+        "by": [
+          "key"
+        ]
+      },
+      {
+        "id": "key",
+        "by": []
+      },
+      {
+        "id": "side",
+        "by": []
+      }
+    ],
+    "recruitment": {
+      "data": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 0,
+          "ownedCats": [
+            "orange"
+          ],
+          "freeTickets": 0,
+          "duplicateMarks": 0,
+          "consecutiveDuplicates": 0
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": false,
+        "pendingMainLevels": []
+      },
+      "saved": true,
+      "pendingMainLevels": []
+    },
+    "permanent": {
+      "firstClears": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        }
+      ]
+    },
+    "collection": {
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[]]",
+      "draw_tickets": 0,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0,
+      "pityRemaining": 2,
+      "pity": false,
+      "canDraw": false,
+      "canExchange": false,
+      "video": "locked",
+      "nextAchievement": {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25
+      },
+      "unlocked": [],
+      "exchangeCandidates": [],
+      "cats": [
+        {
+          "id": "orange",
+          "name": "小橘",
+          "acquisition": "initial_owned",
+          "unlockMainLevel": 0,
+          "poolWeight": 0,
+          "status": "owned",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "calico",
+          "name": "花花",
+          "acquisition": "first_clear_direct_grant",
+          "unlockMainLevel": 1,
+          "poolWeight": 0,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "black",
+          "name": "墨墨",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 3,
+          "poolWeight": 25,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "tabby",
+          "name": "阿狸",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 10,
+          "poolWeight": 25,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "british",
+          "name": "团团",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 20,
+          "poolWeight": 15,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "siamese",
+          "name": "点点",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 40,
+          "poolWeight": 15,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "american",
+          "name": "银豆",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 70,
+          "poolWeight": 15,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "ragdoll",
+          "name": "糯糯",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 100,
+          "poolWeight": 5,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        }
+      ]
+    },
+    "companionCat": "orange",
+    "daily": {
+      "day": "2026-11-06",
+      "unlocked": false,
+      "count": 0,
+      "claimed": false,
+      "pending": 0,
+      "waitingForDraw": false,
+      "duplicate": false,
+      "question": {
+        "questionDate": "2026-11-06",
+        "listVersion": "featured-fixture-list-v1",
+        "questionId": "placeholder-main-1"
+      },
+      "completed": false,
+      "canResume": false,
+      "localSimulation": true
+    },
+    "displayedCats": [
+      "orange"
+    ],
+    "levelLabel": "第 1 关",
+    "challengeId": "challenge-1",
+    "snapshot": {
+      "version": 1,
+      "challengeId": "challenge-1",
+      "levelId": 1,
+      "contentVersion": "single-v1:b585cf24",
+      "rulesVersion": 1,
+      "stageIndex": 0,
+      "status": "playing",
+      "remaining": [
+        "base",
+        "key",
+        "side"
+      ],
+      "opportunities": null,
+      "totalErrors": 0,
+      "score": 0,
+      "combo": 0,
+      "maxCombo": 0,
+      "hint": {
+        "used": false
+      },
+      "continue": {
+        "used": false
+      },
+      "failureResolution": null,
+      "pendingReward": null
+    },
+    "snapshotDiagnostic": {
+      "writeBlocked": false,
+      "restored": false
+    },
+    "gestures": {
+      "submissions": 1,
+      "last": {
+        "gestureId": 1,
+        "target": "control:home:start",
+        "distance": 0,
+        "reason": "confirmed"
+      },
+      "active": []
+    },
+    "screen": "playing",
+    "tutorial": true,
+    "failure": {
+      "reason": "soft-failure",
+      "freeContinueAvailable": false
+    },
+    "progress": {
+      "version": 3,
+      "bests": {},
+      "currentLevel": 1,
+      "unlockedLevel": 1,
+      "tutorialDone": true,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {},
+      "mistakeRuleSeen": false,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 1,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": {
+          "version": 1,
+          "challengeId": "challenge-1",
+          "levelId": 1,
+          "contentVersion": "single-v1:b585cf24",
+          "rulesVersion": 1,
+          "stageIndex": 0,
+          "status": "playing",
+          "remaining": [
+            "base",
+            "key",
+            "side"
+          ],
+          "opportunities": null,
+          "totalErrors": 0,
+          "score": 0,
+          "combo": 0,
+          "maxCombo": 0,
+          "hint": {
+            "used": false
+          },
+          "continue": {
+            "used": false
+          },
+          "failureResolution": null,
+          "pendingReward": null
+        },
+        "pending": {}
+      }
+    },
+    "soundEnabled": true,
+    "viewport": {
+      "width": 320,
+      "canvasHeight": 844,
+      "unit": 0.8888888888888888,
+      "height": 949.5,
+      "header": {
+        "x": 12,
+        "y": 13,
+        "w": 336,
+        "h": 48
+      },
+      "hud": {
+        "x": 16,
+        "y": 63,
+        "w": 328,
+        "h": 44
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      },
+      "decoration": {
+        "x": 12,
+        "y": 892.5,
+        "w": 336,
+        "h": 44
+      },
+      "cats": [
+        {
+          "key": "orange",
+          "x": 12,
+          "y": 892.5,
+          "w": 50,
+          "h": 44
+        },
+        {
+          "key": "black",
+          "x": 298,
+          "y": 892.5,
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "homePanel": {
+        "x": 12,
+        "y": 73,
+        "w": 336,
+        "h": 847.5
+      },
+      "homeCenter": 520.25,
+      "top": 9,
+      "bottom": 9
+    },
+    "controls": [
+      {
+        "id": "hint",
+        "label": "提示",
+        "x": 224,
+        "y": 13,
+        "w": 56,
+        "h": 50,
+        "primary": false,
+        "disabled": false
+      },
+      {
+        "id": "pause",
+        "label": "暂停",
+        "x": 288,
+        "y": 13,
+        "w": 60,
+        "h": 50,
+        "primary": false
+      },
+      {
+        "id": "skip",
+        "label": "跳过教学",
+        "x": 120,
+        "y": 892.5,
+        "w": 120,
+        "h": 44,
+        "primary": false
+      }
+    ]
+  },
+  "texts": [
+    {
+      "label": "第 1 关",
+      "left": 17.777777910232544,
+      "right": 71.89328395578559,
+      "top": 23.111111283302307,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "本关分",
+      "left": 40.88897057374379,
+      "right": 78.22214142481425,
+      "top": 53.33333373069763,
+      "bottom": 67.55555605888367
+    },
+    {
+      "label": "0",
+      "left": 52.73777301662494,
+      "right": 66.3733389819331,
+      "top": 72.0000005364418,
+      "bottom": 88.88888955116272
+    },
+    {
+      "label": "连击",
+      "left": 147.55561090840274,
+      "right": 172.44439147578305,
+      "top": 53.33333373069763,
+      "bottom": 67.55555605888367
+    },
+    {
+      "label": "×0",
+      "left": 141.6266490044195,
+      "right": 178.3733533797663,
+      "top": 72.0000005364418,
+      "bottom": 88.88888955116272
+    },
+    {
+      "label": "总分",
+      "left": 248.00005610121661,
+      "right": 272.8888366685969,
+      "top": 53.33333373069763,
+      "bottom": 67.55555605888367
+    },
+    {
+      "label": "0",
+      "left": 253.6266634022527,
+      "right": 267.26222936756085,
+      "top": 72.0000005364418,
+      "bottom": 88.88888955116272
+    },
+    {
+      "label": "点一下最上面那条，把它卷走",
+      "left": 79.11146434810689,
+      "right": 240.8885380360789,
+      "top": 113.77777862548828,
+      "bottom": 128.00000095367432
+    },
+    {
+      "label": "提示",
+      "left": 209.7777522140077,
+      "right": 238.2222511238524,
+      "top": 26.666666865348816,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "暂停",
+      "left": 268.4444193177751,
+      "right": 296.8889182276198,
+      "top": 25.77777796983719,
+      "bottom": 41.77777808904648
+    },
+    {
+      "label": "跳过教学",
+      "left": 131.5555022822482,
+      "right": 188.4445001019376,
+      "top": 804.8888948857784,
+      "bottom": 820.8888950049877
+    }
+  ],
+  "width": 320,
+  "documentWidth": 320
+}

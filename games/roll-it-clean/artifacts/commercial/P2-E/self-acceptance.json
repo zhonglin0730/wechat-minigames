@@ -1,0 +1,72 @@
+[
+  {
+    "requirement": "远端main包含P2-D提交1574a2f",
+    "status": "通过",
+    "evidence": "baseline.json"
+  },
+  {
+    "requirement": "六场景随章免费开放；未开放不可用且保留所有权/选择",
+    "status": "通过",
+    "evidence": "catalog.json；validation/tests.json；runtime/browser-p2-e.json"
+  },
+  {
+    "requirement": "每景4固定槽、24 id/scene/slot_index逐一对照revision",
+    "status": "通过",
+    "evidence": "catalog.json；screenshots/equipped-scene-1-320.png至equipped-scene-6-1280.png"
+  },
+  {
+    "requirement": "无价格/商城/货币/自由摆放；未获得没有装备按钮",
+    "status": "通过",
+    "evidence": "validation/tests.json；screenshots/locked-or-unowned-scene-1-320.png"
+  },
+  {
+    "requirement": "纪念页浏览场景/装饰/槽状态，猫与装饰纯外观",
+    "status": "通过",
+    "evidence": "screenshots/；runtime/browser-p2-e.json"
+  },
+  {
+    "requirement": "全资源失败仍有开发占位，所有权与槽选择保留",
+    "status": "通过",
+    "evidence": "screenshots/resource-failed-memorial-320.png；runtime/wechat-p2-e.json"
+  },
+  {
+    "requirement": "P2-D发放/迁移/幂等、prepared/日券共存、坏档拒写",
+    "status": "通过",
+    "evidence": "scope-comparison.json；validation/tests.json；regression/commercial/P2-D/"
+  },
+  {
+    "requirement": "P2-B/C/D及相关P1旧回归、招募上界≤16/≤10",
+    "status": "通过",
+    "evidence": "validation/；bounds.json；regression/"
+  },
+  {
+    "requirement": "Chrome 320/390/1280真实渲染与目检，不遮卷端/不溢出",
+    "status": "通过",
+    "evidence": "runtime/browser-p2-e.json；visual-review.json；screenshots/"
+  },
+  {
+    "requirement": "关内陪伴猫仍一只，装饰只在底部预留区",
+    "status": "通过",
+    "evidence": "screenshots/in-level-one-cat-320.png；runtime/browser-p2-e.json"
+  },
+  {
+    "requirement": "全测、tsc/check、levels、双端构建与微信桩",
+    "status": "通过",
+    "evidence": "validation/result.json；validation/；wechat-build.json"
+  },
+  {
+    "requirement": "旧证据/两端dist/clay-package原字节恢复，样板/依赖/素材不变",
+    "status": "通过",
+    "evidence": "baseline.json；protection.json；scope-comparison.json"
+  },
+  {
+    "requirement": "微信主包<262144，离线fixture与审计不进默认包",
+    "status": "通过",
+    "evidence": "wechat-build.json；runtime/game.js"
+  },
+  {
+    "requirement": "微信真机/低端性能/Cocos",
+    "status": "待真机",
+    "evidence": "methods.json：未完成与风险"
+  }
+]

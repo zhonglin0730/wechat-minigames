@@ -1,0 +1,62 @@
+{
+  "renders": [
+    {
+      "name": "before-home",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/before-home-320.png",
+      "screen": "home"
+    },
+    {
+      "name": "before-playing",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/before-playing-320.png",
+      "screen": "playing"
+    },
+    {
+      "name": "before-home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/before-home-390.png",
+      "screen": "home"
+    },
+    {
+      "name": "before-playing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/before-playing-390.png",
+      "screen": "playing"
+    },
+    {
+      "name": "before-home",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/before-home-1280.png",
+      "screen": "home"
+    },
+    {
+      "name": "before-playing",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/before-playing-1280.png",
+      "screen": "playing"
+    }
+  ],
+  "flows": [],
+  "errors": [],
+  "boundary": "Chrome构建preview真实触摸；章节与24所有权由P2-D离线合同fixture给出，不是120关正式内容",
+  "realDevice": false
+}

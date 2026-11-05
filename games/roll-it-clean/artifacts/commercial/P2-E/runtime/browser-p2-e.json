@@ -1,0 +1,591 @@
+{
+  "renders": [
+    {
+      "name": "locked-or-unowned-scene-1",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-1-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-2",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-2-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-3",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-3-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-4",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-4-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-5",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-5-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-6",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-6-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-1",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-1-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-2",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-2-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-3",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-3-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-4",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-4-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-5",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-5-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-6",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-6-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-1",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-1-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-2",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-2-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-3",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-3-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-4",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-4-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-5",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-5-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-6",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-6-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/in-level-one-cat-320.png",
+      "screen": "playing"
+    },
+    {
+      "name": "resource-failed-memorial",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/resource-failed-memorial-320.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-1-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-2-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-3-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-4-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-5-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-6",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-6-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-1-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-2-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-3-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-4-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-5-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-6",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-6-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-1-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-2-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-3-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-4-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-5-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-6",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-6-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/in-level-one-cat-390.png",
+      "screen": "playing"
+    },
+    {
+      "name": "resource-failed-memorial",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/resource-failed-memorial-390.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-1-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-2",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-2-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-3-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-4",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-4-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-5",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-5-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "locked-or-unowned-scene-6",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/locked-or-unowned-scene-6-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-1-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-2",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-2-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-3-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-4",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-4-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-5",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-5-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "opened-empty-scene-6",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-6-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-1-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-2",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-2-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-3-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-4",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-4-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-5",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-5-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "equipped-scene-6",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/equipped-scene-6-1280.png",
+      "screen": "memorial"
+    },
+    {
+      "name": "in-level-one-cat",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/in-level-one-cat-1280.png",
+      "screen": "playing"
+    },
+    {
+      "name": "resource-failed-memorial",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-E/screenshots/resource-failed-memorial-1280.png",
+      "screen": "memorial"
+    }
+  ],
+  "flows": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "sixUnopenedOrUnowned": true,
+      "sixOpenedEmpty": true,
+      "all24EquippedFixedSlots": true,
+      "unownedNoEquipControl": true,
+      "resourceFailureAllOwnershipAndChoicesRetained": true,
+      "actualRibbonTap": true,
+      "oneCompanion": true,
+      "decorOutsideBoard": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sixUnopenedOrUnowned": true,
+      "sixOpenedEmpty": true,
+      "all24EquippedFixedSlots": true,
+      "unownedNoEquipControl": true,
+      "resourceFailureAllOwnershipAndChoicesRetained": true,
+      "actualRibbonTap": true,
+      "oneCompanion": true,
+      "decorOutsideBoard": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "sixUnopenedOrUnowned": true,
+      "sixOpenedEmpty": true,
+      "all24EquippedFixedSlots": true,
+      "unownedNoEquipControl": true,
+      "resourceFailureAllOwnershipAndChoicesRetained": true,
+      "actualRibbonTap": true,
+      "oneCompanion": true,
+      "decorOutsideBoard": true
+    }
+  ],
+  "errors": [],
+  "boundary": "Chrome构建preview真实触摸；章节与24所有权由P2-D离线合同fixture给出，不是120关正式内容",
+  "realDevice": false
+}

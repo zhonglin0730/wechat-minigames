@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {runtime,seed} from './p2-e-fixtures.mjs';
+const root='artifacts/commercial/P2-E',m=await runtime(),revision=JSON.parse(readFileSync('docs/commercial-v1/revision.json','utf8'));
+mkdirSync(root,{recursive:true});const output=(name,value)=>writeFileSync(`${root}/${name}`,JSON.stringify(value,null,2)+'\n');
+const p=seed(m),owned=m.ownedDecorIds(p.permanentData);
+const catalog=m.SCENES.map(scene=>({...scene,slots:m.DECORATIONS.filter(d=>d.chapterId===scene.id).map(d=>({...d,scene:scene.name}))}));
+assert.deepEqual(catalog.flatMap(s=>s.slots).map(d=>({id:d.id,name:d.name,scene:d.scene,slot_index:d.slotIndex})),revision.decorations.items.map(({id,name,scene,slot_index})=>({id,name,scene,slot_index})));
+const boundaries=[0,19,20,39,40,59,60,79,80,99,100,120].map(highest=>({highest,scenes:m.SCENES.map(s=>({id:s.id,open:m.sceneIsOpen(s.id,highest)}))}));
+let data=m.parseSceneDisplay(undefined,owned);for(const d of m.DECORATIONS)data=m.toggleDecor(data,d.id,owned,120);
+assert.equal(data.enabledDecorIds.length,24);assert.deepEqual(m.parseSceneDisplay(data,owned),data);
+assert.equal(m.toggleDecor(data,'decor_c1_1',[],120),undefined);assert.equal(m.selectScene(data,6,99),undefined);
+const bounds=[false,true].map(exchange=>({exchange,maxDraws:m.proveRecruitmentBound(exchange).maxDraws}));assert.deepEqual(bounds.map(b=>b.maxDraws),[16,10]);
+output('catalog.json',{authority:'revision.json',boundary:'离线合同fixture；不是120关正式内容或真实服务端',catalog,boundaries,ownershipSource:'P2-D永久赠品回执，不新增发放或幂等键',ownedDecorIds:owned,allEnabled:data});output('bounds.json',bounds);
+output('fixtures.json',{boundary:'仅离线验收，不进入默认微信包',allGranted:p,unopened:seed(m,0,[]),openedEmpty:seed(m,120,[])});
+console.log('六景/24固定槽逐字段一致；开章边界、仅所有者可装备、16/10招募上界通过。');

@@ -1,0 +1,4 @@
+$ node scripts/verify-p2-e-browser.mjs --before
+P2-E Chrome 改前留存：6张，320/390/1280真实渲染、文字边界与触摸检查通过；人工目检另记。
+
+退出码：0

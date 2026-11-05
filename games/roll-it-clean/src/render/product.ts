@@ -8,18 +8,19 @@ import { featuredPlaceholder } from '../core/content-catalog';
 import {emptyDailyData,parseDailyData,featuredQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,
  type DailyData,type FeaturedQuestion,type ServerAccept,type ServerAcceptance} from '../core/daily';
 import { createRecruitmentLedger,emptyRecruitmentData,type RecruitmentData,type DrawReply } from '../core/recruitment';
-import {preparePermanentData,queueMainClear,settlePermanentRewards,legacyMainId,type PermanentData} from '../core/permanent-rewards';
+import {DECORATIONS,preparePermanentData,queueMainClear,settlePermanentRewards,legacyMainId,type PermanentData} from '../core/permanent-rewards';
+import {SCENES,parseSceneDisplay,ownedDecorIds,sceneIsOpen,selectScene,toggleDecor,type SceneDisplayData} from '../core/scene-display';
 import { CAT_COLLECTION_PLAYTEST_V1_1 as catRules,disclosedPercentages,parseCompanionCat,type CatId } from '../core/cat-collection';
 import { createRecruitmentVideo,disabledRecruitmentVideo } from '../core/recruitment-video';
 import type { Progress } from '../core/progress';
 import { createGestures } from '../core/gestures';
 import { totalScore } from '../core/records';
-import { copy, productCopy as words, difficultyCopy as diff,wholeCopy,sampleCopy,blockedCopy,collectionCopy as catsCopy,dailyCopy as dailyWords } from '../copy';
+import { copy, productCopy as words, difficultyCopy as diff,wholeCopy,sampleCopy,blockedCopy,collectionCopy as catsCopy,dailyCopy as dailyWords,sceneCopy as sceneWords } from '../copy';
 import { createGame } from './game';
 import { plaque, sprite } from './clay';
 import { productLayout, type Rect } from './layout';
 import type { ArtAssets,ArtKey, CanvasContext, GameAudio } from './types';
-export type Screen='home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition'|'cats'|'recruitment'|'recruitment-result'|'recruitment-pending'|'exchange'|'exchange-confirm'|'exchange-result'|'featured'|'daily-ticket';
+export type Screen='home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition'|'cats'|'recruitment'|'recruitment-result'|'recruitment-pending'|'exchange'|'exchange-confirm'|'exchange-result'|'featured'|'daily-ticket'|'memorial';
 export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;fontSize?:number;}
 export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
 export interface WholeMode {definition:WholeLevel;index:number;count:number;progress:WholeProgress;definitions?:WholeLevel[];}
@@ -38,6 +39,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  const definitions=mode?(mode.definitions??[mode.definition]).map((definition,i)=>({definition,recordKey:recordAddress(definition).key,levelId:mode.definitions?i+1:mode.index+1})):[];
  let recruitment:ReturnType<typeof createRecruitmentLedger>|undefined,recruitmentIssue:SnapshotIssue|undefined,continueForSave:ContinueData|undefined;
  let permanent:PermanentData|undefined,permanentForSave:PermanentData|undefined;
+ let sceneDisplay=parseSceneDisplay(undefined,[]),sceneForSave:SceneDisplayData|undefined,sceneIssue:SnapshotIssue|undefined,previewSceneId=1,sceneNotice='';
  let daily=emptyDailyData(),dailyForSave:DailyData|undefined,dailyIssue:SnapshotIssue|undefined,activeFeatured:FeaturedQuestion|undefined,featuredPreview:FeaturedQuestion|undefined;
  const acceptanceIntents=new Map<string,{reply:ServerAcceptance;taskUnlocked:boolean}>();
  if(mainMode){try{
@@ -52,9 +54,10 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   save(data){try{return commitProgress(continueForSave??ledger.state().data,data);}finally{dailyForSave=undefined;permanentForSave=undefined;}},
  });companionCat=parseCompanionCat(progress.companionCat,recruitment.state().data.collection.ownedCats);
  permanent=preparePermanentData(progress,recruitment.state().data,definitions.map(d=>({permanentId:d.definition.id,mainLevel:d.levelId,recordKey:d.recordKey})));}catch{recruitmentIssue='unsupported-save';}}
+ if(mainMode&&!recruitmentIssue){try{sceneDisplay=parseSceneDisplay(progress.sceneDisplayData,ownedDecorIds(permanent!));previewSceneId=sceneDisplay.selectedSceneId;}catch{sceneIssue='unsupported-save';}}
  const recruitmentVideo=recruitment?createRecruitmentVideo(recruitment,disabledRecruitmentVideo):undefined;
- const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||wholeIssue||recruitmentIssue||dailyIssue||loaded.issue);
- let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??wholeIssue??recruitmentIssue??dailyIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
+ const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||wholeIssue||recruitmentIssue||dailyIssue||sceneIssue||loaded.issue);
+ let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??wholeIssue??recruitmentIssue??dailyIssue??sceneIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
  const versions=new Map(levels.map(l=>[l.id,contentVersion(l)]));
  saved=!writeBlocked;
  const failureReason='soft-failure' as const;
@@ -119,8 +122,9 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(writeBlocked||mainMode&&!recruitmentData?.collection.ownedCats.includes(selected)){saved=false;return false;}
   let nextDaily=dailyForSave??daily;
   if(activeFeatured&&nextDaily.active)nextDaily={...nextDaily,active:{...nextDaily.active,snapshot:liveSnapshot(continueData)}};
-  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
-  try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;companionCat=selected;daily=nextDaily;if(permanentForSave)permanent=permanentForSave;}return saved;
+  const nextScene=sceneForSave??sceneDisplay;
+  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave,sceneDisplayData:nextScene}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
+  try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;companionCat=selected;daily=nextDaily;sceneDisplay=nextScene;if(permanentForSave)permanent=permanentForSave;}return saved;
  }
  const ledger=createContinueLedger(progress.continueData,{serverDay:host.serverDay,
   save(continueData){if(!recruitment)return commitProgress(continueData);continueForSave=continueData;try{return recruitment.flush();}finally{continueForSave=undefined;}},
@@ -195,6 +199,21 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   companionForSave=id;let result:boolean;try{result=persist();}finally{companionForSave=undefined;}
   collectionNotice=result?catsCopy.selected(catRules.cats.find(cat=>cat.id===id)!.name):catsCopy.saveFailed;return result;
  }
+ function highestMainLevel(){return recruitment?.state().data.collection.highestMainLevelCleared??0;}
+ function sceneView(){
+  if(!mainMode||!permanent)return;
+  const owned=ownedDecorIds(permanent),highest=highestMainLevel();
+  return {...sceneDisplay,enabledDecorIds:[...sceneDisplay.enabledDecorIds],
+   activeSceneId:sceneIsOpen(sceneDisplay.selectedSceneId,highest)?sceneDisplay.selectedSceneId:1,previewSceneId,
+   scenes:SCENES.map(scene=>({...scene,open:sceneIsOpen(scene.id,highest),
+    slots:DECORATIONS.filter(d=>d.chapterId===scene.id).map(d=>({...d,scene:scene.name,owned:owned.includes(d.id),
+     enabled:sceneDisplay.enabledDecorIds.includes(d.id),placeholder:true}))}))};
+ }
+ function saveScene(candidate:SceneDisplayData|undefined){
+  if(writeBlocked||!candidate)return false;
+  sceneForSave=candidate;let result:boolean;try{result=persist();}finally{sceneForSave=undefined;}
+  sceneNotice=result?sceneWords.saved:sceneWords.saveFailed;return result;
+ }
  function confirmExchange(){
   if(!exchangeCat||!exchangeRequestId)return;
   const reply=recruitment!.exchange(exchangeRequestId,exchangeCat);
@@ -222,7 +241,15 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(screen==='stage-transition')return [button('pause',words.pause,288,y,60,50)];
   if(screen==='home')return [button('start',store.current||Object.keys(progress.bests).length?words.continue:words.start,64,homeCenter+110,232,64,true),button('levels',copy.choose,64,homeCenter+186,232),button('settings',words.settings,266,y,82),...collectionEntries,...dailyEntries];
   if(screen==='cats')return [button('collection-home',words.back,12,y,68),button('recruitment',catsCopy.recruitment,90,layout.height-layout.bottom-62,180,48,true),
+   button('memorial',sceneWords.memorial,246,y,102),
    ...catRules.cats.flatMap((cat,i)=>ownedCats().includes(cat.id)?[{...button(`companion-${cat.id}`,companionCat===cat.id?catsCopy.companion(cat.name):catsCopy.select(cat.name),26+i%2*166,y+140+Math.floor(i/2)*134,140,44),disabled:companionCat===cat.id}]:[])];
+  if(screen==='memorial'){
+   const v=sceneView()!,scene=v.scenes.find(s=>s.id===previewSceneId)!;
+   return [button('cats',words.back,12,y,68),
+    ...v.scenes.map((s,i)=>({...button(`scene-preview-${s.id}`,sceneWords.scene(s.name,s.open),18+i%2*166,y+54+Math.floor(i/2)*50,158,44),fontSize:14})),
+    ...scene.slots.flatMap((slot,i)=>slot.owned?[{...button(`decor-${slot.id}`,slot.enabled?sceneWords.disable:sceneWords.enable,27+i%2*166,y+403+Math.floor(i/2)*98,140,42),disabled:!scene.open}]:[]),
+    {...button('scene-use',scene.open?(v.activeSceneId===scene.id?sceneWords.using:sceneWords.use):sceneWords.locked,64,y+568,232,48,true),fontSize:20,disabled:!scene.open||v.activeSceneId===scene.id}];
+  }
   if(screen==='recruitment'){
    const v=collectionView()!;
    return [button('cats',catsCopy.atlas,12,y,100),
@@ -256,6 +283,10 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!controls().some(c=>c.id===id&&!c.disabled))return;
   gestures.cancelAll();
   host.sound.unlock();
+  if(id==='memorial'){if(writeBlocked){screen='storage-notice';return;}previewSceneId=sceneDisplay.selectedSceneId;sceneNotice='';screen='memorial';return;}
+  if(id.startsWith('scene-preview-')){previewSceneId=Number(id.slice(14));sceneNotice='';return;}
+  if(id==='scene-use'){saveScene(selectScene(sceneDisplay,previewSceneId,highestMainLevel()));return;}
+  if(id.startsWith('decor-')){saveScene(toggleDecor(sceneDisplay,id.slice(6),ownedDecorIds(permanent!),highestMainLevel()));return;}
   if(id==='featured'){openFeatured();return;}
   if(id==='featured-start'||id==='featured-retry'){startFeatured(id==='featured-retry');return;}
   if(id==='daily-ticket'){screen='daily-ticket';syncDaily();return;}
@@ -321,6 +352,40 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   ctx.drawImage(matSurface.image,r.x-10,r.y-10,r.w+20,r.h+20);
  }
  function heading(label:string){text(label,180,layout.header.y+31,24);}
+ const sceneColors=['#f9e2b5','#e7c9a5','#edcfbc','#d4dfbe','#ecd4ad','#c6cbd2'];
+ function sceneBackdrop(id:number,r:Rect){
+  ctx.save();round(r,12);ctx.clip();ctx.fillStyle=sceneColors[id-1];ctx.fillRect(r.x,r.y,r.w,r.h);
+  ctx.fillStyle='#fff7e080';ctx.strokeStyle='#927456';ctx.lineWidth=2;
+  const x=r.x+r.w*.18,y=r.y+12,w=r.w*.64,h=r.h*.42;
+  if(id===1||id===6){ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w/2,y+h);ctx.stroke();}
+  else if(id===2){ctx.fillRect(x,y+8,w*.6,h);ctx.strokeRect(x,y+8,w*.6,h);ctx.fillRect(x+w*.75,y,w*.2,h+8);}
+  else if(id===3){round({x,y:y+8,w,h:h*.8},14);ctx.fill();ctx.stroke();}
+  else if(id===4){for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(x+w*(i+.5)/3,y+h*.5,w*.12,h*.45,i*.3,0,Math.PI*2);ctx.fill();ctx.stroke();}}
+  else{ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w*.8,y+h);ctx.lineTo(x+w*.2,y+h);ctx.closePath();ctx.fill();ctx.stroke();}
+  ctx.fillStyle='#ac886240';ctx.fillRect(r.x,r.y+r.h*.6,r.w,r.h*.4);ctx.restore();
+ }
+ function drawMemorial(){
+  const v=sceneView()!,scene=v.scenes.find(s=>s.id===previewSceneId)!,y=layout.header.y;
+  ctx.fillStyle='#fff0d6';ctx.fillRect(0,0,360,layout.height);heading(sceneWords.memorial);
+  sceneBackdrop(scene.id,{x:18,y:y+232,w:324,h:114});
+  text(sceneWords.background,180,y+229,12);
+  scene.slots.forEach((slot,i)=>{
+   const x=27+i*80;
+   round({x,y:y+262,w:66,h:58},8);ctx.fillStyle=scene.open&&slot.owned&&slot.enabled?'#fbe7c8':'#eee3d3';ctx.fill();
+   ctx.strokeStyle='#b79b7b';ctx.lineWidth=1;ctx.setLineDash(slot.owned&&slot.enabled?[]:[3,3]);ctx.stroke();ctx.setLineDash([]);
+   text(sceneWords.slot(slot.slotIndex,slot.enabled?sceneWords.displayed:sceneWords.empty),x+33,y+282,10);
+   if(slot.owned&&slot.enabled){text(slot.name,x+33,y+298,11);text(sceneWords.placeholder,x+33,y+312,10);}
+   else text(slot.owned?sceneWords.stored:sceneWords.unowned,x+33,y+305,11);
+  });
+  text(scene.open?scene.name:sceneWords.unlock(scene.opensAfter),180,y+339,12);
+  scene.slots.forEach((slot,i)=>{
+   const x=18+i%2*166,cy=y+356+Math.floor(i/2)*98;
+   text(sceneWords.slot(slot.slotIndex,slot.name),x+79,cy+18,14);
+   text(slot.owned?`${sceneWords.owned} · ${slot.enabled?sceneWords.displayed:sceneWords.stored}`:sceneWords.grant(slot.mainLevel),x+79,cy+38,11,'#74543b');
+   if(!slot.owned)text(sceneWords.unowned,x+79,cy+71,15,'#89755f');
+  });
+  text(sceneNotice||sceneWords.appearance,180,y+646,13,sceneNotice===sceneWords.saveFailed?'#9b3824':'#74543b');
+ }
  function stat(label:string,value:string,x:number,y:number){text(label,x,y,14,'#59351f');text(value,x,y+27,26);}
  function catPortrait(id:CatId,r:Rect){
   if(sprite(ctx,host.art,id as ArtKey,r.x,r.y,r.w,r.h))return;
@@ -418,6 +483,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const bg=host.art.images.background;
   if(bg){const ratio=Math.max(360/bg.width,layout.height/bg.height),dw=bg.width*ratio,dh=bg.height*ratio;ctx.drawImage(bg,(360-dw)/2,(layout.height-dh)/2,dw,dh);}
   else{ctx.fillStyle='#c59b76';ctx.fillRect(0,0,360,layout.height);}
+  const activeScene=mainMode?(sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1):undefined;
+  if(activeScene)sceneBackdrop(activeScene,{x:0,y:0,w:360,h:layout.height});
   const center=(layout.top+layout.height-layout.bottom)/2;
   if(['playing','pause','failure','rule','stage-transition'].includes(screen)){
    const b=layout.board;ctx.fillStyle='#fff0d6';ctx.fillRect(0,0,360,b.y-5);ctx.fillRect(0,b.y+b.h+4,360,layout.height-b.y-b.h-4);mat(b);
@@ -429,6 +496,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    const d=layout.decoration;
    const age=s.effects.label?gameTime-s.effects.label.time:Infinity,pulse=age>=0&&age<360?Math.sin(age/360*Math.PI)*4:0;
    if(!s.won)catPortrait(companionCat,{x:12,y:d.y+4-pulse,w:50,h:40});
+   if(activeScene){
+    text(sceneWords.placeholder,314,d.y+12,10,'#74543b');
+    const slots=DECORATIONS.filter(slot=>slot.chapterId===activeScene);
+    slots.forEach((slot,i)=>{const x=281+i*17;ctx.fillStyle=sceneDisplay.enabledDecorIds.includes(slot.id)?'#c89560':'#ebddc8';ctx.fillRect(x,d.y+20,14,19);text(String(slot.slotIndex),x+7,d.y+34,10);});
+   }
    if(tutorial)text(mode?.definition.rulesPolicy==='tutorial-protected'?sampleCopy.tutorial:words.tutorial,180,b.y+32,14,'#59351f');
    const feedback=s.effects.label;
    if(s.feedback.blocked&&gameTime-s.feedback.blocked.time<850)text(blockedCopy[s.feedback.blocked.reason],180,d.y+29,14,'#8d351e');
@@ -492,6 +564,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(['cats','recruitment','recruitment-result','recruitment-pending','exchange','exchange-confirm','exchange-result'].includes(screen))drawCollection();
   if(screen==='featured'||screen==='daily-ticket')drawDaily();
+  if(screen==='memorial')drawMemorial();
   for(const c of controls()){
    if(c.id.startsWith('level-'))continue;
    ctx.save();if(c.disabled)ctx.globalAlpha=.5;
@@ -502,7 +575,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function gameView(){const s=game.state(),w=!activeFeatured?wholeRun?.state():undefined;return {...s,...(w?{total:w.total,delta:w.delta,newRecord:w.delta>0}:{})};}
  function levelLabel(){if(activeFeatured)return dailyWords.inGame(activeFeatured.questionDate);if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
- function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,permanentData:storedPermanent,legacyUnmappedFields,...publicProgress}=progress;return {...s,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),permanent:permanent?JSON.parse(JSON.stringify({firstClears:permanent.firstClears,grants:permanent.grants})):undefined,collection:collectionView(),companionCat,daily:dailyView(),
+ function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,permanentData:storedPermanent,sceneDisplayData:storedScene,legacyUnmappedFields,...publicProgress}=progress;return {...s,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),permanent:permanent?JSON.parse(JSON.stringify({firstClears:permanent.firstClears,grants:permanent.grants})):undefined,collection:collectionView(),companionCat,daily:dailyView(),sceneDisplay:sceneView(),
   displayedCats:['playing','pause','failure','rule','stage-transition'].includes(screen)?[companionCat]:['home','win','end'].includes(screen)?ownedCats():[],
   recruitmentResult:drawReply?{...drawReply,...(drawReply.request?{request:{...drawReply.request}}:{})}:undefined,levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...publicProgress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
  function useHint(){if(screen!=='playing'||!game.useHint())return false;persist();return true;}

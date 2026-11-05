@@ -1,0 +1,4 @@
+$ node scripts/verify-p2-e-wechat.mjs
+P2-E微信新包桩：六景24槽、冷恢复/全资源失败、拒写与未知schema、未拥有及未开放零写、10次end去重通过。
+
+退出码：0

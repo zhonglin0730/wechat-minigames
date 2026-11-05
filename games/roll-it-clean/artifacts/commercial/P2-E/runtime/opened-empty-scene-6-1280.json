@@ -1,0 +1,1035 @@
+{
+  "name": "opened-empty-scene-6",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "screenshot": "artifacts/commercial/P2-E/screenshots/opened-empty-scene-6-1280.png",
+  "state": {
+    "stageIndex": 0,
+    "stageCleared": false,
+    "rolling": [],
+    "mistakes": {
+      "limit": null,
+      "remaining": null,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "hint": {
+      "used": false
+    },
+    "layout": {
+      "boardX": -44.032726121166284,
+      "boardY": -106.01398311051268,
+      "boardScale": 1.634032957150291
+    },
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "banner",
+        "score",
+        "button",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    },
+    "combo": 0,
+    "score": 0,
+    "maxCombo": 0,
+    "total": 0,
+    "bests": {},
+    "delta": 0,
+    "newRecord": false,
+    "storageSaved": true,
+    "effects": {
+      "floats": [],
+      "bursts": []
+    },
+    "level": 1,
+    "won": false,
+    "removed": [],
+    "feedback": {
+      "shaken": "",
+      "highlighted": []
+    },
+    "ribbons": [
+      {
+        "id": "base",
+        "x": 55,
+        "y": 285,
+        "length": 230,
+        "width": 30,
+        "angle": 0,
+        "axis": "h",
+        "z": 0,
+        "color": 0,
+        "from": "start"
+      },
+      {
+        "id": "key",
+        "x": 235,
+        "y": 245,
+        "length": 110,
+        "width": 30,
+        "angle": 90,
+        "axis": "h",
+        "z": 1,
+        "color": 2,
+        "from": "end"
+      },
+      {
+        "id": "side",
+        "x": 50.4066084432861,
+        "y": 444.0991124735463,
+        "length": 105,
+        "width": 30,
+        "angle": -15,
+        "axis": "h",
+        "z": 0,
+        "color": 3,
+        "from": "end"
+      }
+    ],
+    "available": [
+      "key",
+      "side"
+    ],
+    "blockers": [
+      {
+        "id": "base",
+        "by": [
+          "key"
+        ]
+      },
+      {
+        "id": "key",
+        "by": []
+      },
+      {
+        "id": "side",
+        "by": []
+      }
+    ],
+    "recruitment": {
+      "data": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 120,
+          "ownedCats": [
+            "orange"
+          ],
+          "freeTickets": 0,
+          "duplicateMarks": 0,
+          "consecutiveDuplicates": 0
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": false,
+        "pendingMainLevels": []
+      },
+      "saved": true,
+      "pendingMainLevels": []
+    },
+    "permanent": {
+      "firstClears": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        }
+      ]
+    },
+    "collection": {
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+      "draw_tickets": 0,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0,
+      "pityRemaining": 2,
+      "pity": false,
+      "canDraw": true,
+      "canExchange": false,
+      "video": "not-integrated",
+      "nextAchievement": null,
+      "unlocked": [
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "exchangeCandidates": [
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "cats": [
+        {
+          "id": "orange",
+          "name": "小橘",
+          "acquisition": "initial_owned",
+          "unlockMainLevel": 0,
+          "poolWeight": 0,
+          "status": "owned",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "calico",
+          "name": "花花",
+          "acquisition": "first_clear_direct_grant",
+          "unlockMainLevel": 1,
+          "poolWeight": 0,
+          "status": "unowned",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "black",
+          "name": "墨墨",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 3,
+          "poolWeight": 25,
+          "status": "unowned",
+          "normalPercent": 25,
+          "pityPercent": 25
+        },
+        {
+          "id": "tabby",
+          "name": "阿狸",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 10,
+          "poolWeight": 25,
+          "status": "unowned",
+          "normalPercent": 25,
+          "pityPercent": 25
+        },
+        {
+          "id": "british",
+          "name": "团团",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 20,
+          "poolWeight": 15,
+          "status": "unowned",
+          "normalPercent": 15,
+          "pityPercent": 15
+        },
+        {
+          "id": "siamese",
+          "name": "点点",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 40,
+          "poolWeight": 15,
+          "status": "unowned",
+          "normalPercent": 15,
+          "pityPercent": 15
+        },
+        {
+          "id": "american",
+          "name": "银豆",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 70,
+          "poolWeight": 15,
+          "status": "unowned",
+          "normalPercent": 15,
+          "pityPercent": 15
+        },
+        {
+          "id": "ragdoll",
+          "name": "糯糯",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 100,
+          "poolWeight": 5,
+          "status": "unowned",
+          "normalPercent": 5,
+          "pityPercent": 5
+        }
+      ]
+    },
+    "companionCat": "orange",
+    "daily": {
+      "day": "2026-11-06",
+      "unlocked": false,
+      "count": 0,
+      "claimed": false,
+      "pending": 0,
+      "waitingForDraw": false,
+      "duplicate": false,
+      "question": {
+        "questionDate": "2026-11-06",
+        "listVersion": "featured-fixture-list-v1",
+        "questionId": "placeholder-main-1"
+      },
+      "completed": false,
+      "canResume": false,
+      "localSimulation": true
+    },
+    "sceneDisplay": {
+      "version": 1,
+      "selectedSceneId": 6,
+      "enabledDecorIds": [],
+      "activeSceneId": 6,
+      "previewSceneId": 6,
+      "scenes": [
+        {
+          "id": 1,
+          "name": "阳光窗台",
+          "opensAfter": 0,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c1_1",
+              "name": "猫爪杯垫",
+              "chapterId": 1,
+              "slotIndex": 1,
+              "mainLevel": 5,
+              "scene": "阳光窗台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c1_2",
+              "name": "小陶花瓶",
+              "chapterId": 1,
+              "slotIndex": 2,
+              "mainLevel": 10,
+              "scene": "阳光窗台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c1_3",
+              "name": "月牙抱枕",
+              "chapterId": 1,
+              "slotIndex": 3,
+              "mainLevel": 15,
+              "scene": "阳光窗台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c1_4",
+              "name": "条纹软毯",
+              "chapterId": 1,
+              "slotIndex": 4,
+              "mainLevel": 20,
+              "scene": "阳光窗台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "手作书桌",
+          "opensAfter": 20,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c2_1",
+              "name": "彩色笔筒",
+              "chapterId": 2,
+              "slotIndex": 1,
+              "mainLevel": 25,
+              "scene": "手作书桌",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c2_2",
+              "name": "纸卷托盘",
+              "chapterId": 2,
+              "slotIndex": 2,
+              "mainLevel": 30,
+              "scene": "手作书桌",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c2_3",
+              "name": "小木书架",
+              "chapterId": 2,
+              "slotIndex": 3,
+              "mainLevel": 35,
+              "scene": "手作书桌",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c2_4",
+              "name": "蘑菇台灯",
+              "chapterId": 2,
+              "slotIndex": 4,
+              "mainLevel": 40,
+              "scene": "手作书桌",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "软垫客厅",
+          "opensAfter": 40,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c3_1",
+              "name": "毛线篮",
+              "chapterId": 3,
+              "slotIndex": 1,
+              "mainLevel": 45,
+              "scene": "软垫客厅",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c3_2",
+              "name": "猫掌靠垫",
+              "chapterId": 3,
+              "slotIndex": 2,
+              "mainLevel": 50,
+              "scene": "软垫客厅",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c3_3",
+              "name": "低脚茶几",
+              "chapterId": 3,
+              "slotIndex": 3,
+              "mainLevel": 55,
+              "scene": "软垫客厅",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c3_4",
+              "name": "云朵猫窝",
+              "chapterId": 3,
+              "slotIndex": 4,
+              "mainLevel": 60,
+              "scene": "软垫客厅",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "绿植阳台",
+          "opensAfter": 60,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c4_1",
+              "name": "陶土花盆",
+              "chapterId": 4,
+              "slotIndex": 1,
+              "mainLevel": 65,
+              "scene": "绿植阳台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c4_2",
+              "name": "小风铃",
+              "chapterId": 4,
+              "slotIndex": 2,
+              "mainLevel": 70,
+              "scene": "绿植阳台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c4_3",
+              "name": "藤编坐垫",
+              "chapterId": 4,
+              "slotIndex": 3,
+              "mainLevel": 75,
+              "scene": "绿植阳台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c4_4",
+              "name": "阳光吊床",
+              "chapterId": 4,
+              "slotIndex": 4,
+              "mainLevel": 80,
+              "scene": "绿植阳台",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "暖灯茶室",
+          "opensAfter": 80,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c5_1",
+              "name": "陶瓷茶杯",
+              "chapterId": 5,
+              "slotIndex": 1,
+              "mainLevel": 85,
+              "scene": "暖灯茶室",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c5_2",
+              "name": "饼干盘",
+              "chapterId": 5,
+              "slotIndex": 2,
+              "mainLevel": 90,
+              "scene": "暖灯茶室",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c5_3",
+              "name": "磨砂暖灯",
+              "chapterId": 5,
+              "slotIndex": 3,
+              "mainLevel": 95,
+              "scene": "暖灯茶室",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c5_4",
+              "name": "格纹软椅",
+              "chapterId": 5,
+              "slotIndex": 4,
+              "mainLevel": 100,
+              "scene": "暖灯茶室",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "屋顶星夜",
+          "opensAfter": 100,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c6_1",
+              "name": "星星摆件",
+              "chapterId": 6,
+              "slotIndex": 1,
+              "mainLevel": 105,
+              "scene": "屋顶星夜",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c6_2",
+              "name": "小夜灯",
+              "chapterId": 6,
+              "slotIndex": 2,
+              "mainLevel": 110,
+              "scene": "屋顶星夜",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c6_3",
+              "name": "月亮软垫",
+              "chapterId": 6,
+              "slotIndex": 3,
+              "mainLevel": 115,
+              "scene": "屋顶星夜",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c6_4",
+              "name": "星光帐篷",
+              "chapterId": 6,
+              "slotIndex": 4,
+              "mainLevel": 120,
+              "scene": "屋顶星夜",
+              "owned": false,
+              "enabled": false,
+              "placeholder": true
+            }
+          ]
+        }
+      ]
+    },
+    "displayedCats": [],
+    "levelLabel": "第 1 关",
+    "snapshot": null,
+    "snapshotDiagnostic": {
+      "writeBlocked": false,
+      "restored": false
+    },
+    "gestures": {
+      "submissions": 13,
+      "last": {
+        "gestureId": 13,
+        "target": "control:memorial:scene-use",
+        "distance": 0,
+        "reason": "confirmed"
+      },
+      "active": []
+    },
+    "screen": "memorial",
+    "tutorial": false,
+    "failure": {
+      "reason": "soft-failure",
+      "freeContinueAvailable": false
+    },
+    "progress": {
+      "version": 3,
+      "bests": {},
+      "currentLevel": 1,
+      "unlockedLevel": 1,
+      "tutorialDone": false,
+      "soundEnabled": false,
+      "freeContinueUsed": false,
+      "failureStreaks": {},
+      "mistakeRuleSeen": false,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 0,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": null,
+        "pending": {}
+      }
+    },
+    "soundEnabled": false,
+    "viewport": {
+      "width": 460,
+      "canvasHeight": 900,
+      "unit": 1.2777777777777777,
+      "height": 704.3478260869566,
+      "header": {
+        "x": 12,
+        "y": 10.26086956521739,
+        "w": 336,
+        "h": 48
+      },
+      "hud": {
+        "x": 16,
+        "y": 60.26086956521739,
+        "w": 328,
+        "h": 44
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      },
+      "decoration": {
+        "x": 12,
+        "y": 650.0869565217392,
+        "w": 336,
+        "h": 44
+      },
+      "cats": [
+        {
+          "key": "orange",
+          "x": 12,
+          "y": 650.0869565217392,
+          "w": 50,
+          "h": 44
+        },
+        {
+          "key": "black",
+          "x": 298,
+          "y": 650.0869565217392,
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "homePanel": {
+        "x": 12,
+        "y": 70.26086956521739,
+        "w": 336,
+        "h": 607.8260869565219
+      },
+      "homeCenter": 397.6739130434783,
+      "top": 6.260869565217392,
+      "bottom": 6.260869565217392
+    },
+    "controls": [
+      {
+        "id": "cats",
+        "label": "返回",
+        "x": 12,
+        "y": 10.26086956521739,
+        "w": 68,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "scene-preview-1",
+        "label": "阳光窗台",
+        "x": 18,
+        "y": 64.26086956521739,
+        "w": 158,
+        "h": 44,
+        "primary": false,
+        "fontSize": 14
+      },
+      {
+        "id": "scene-preview-2",
+        "label": "手作书桌",
+        "x": 184,
+        "y": 64.26086956521739,
+        "w": 158,
+        "h": 44,
+        "primary": false,
+        "fontSize": 14
+      },
+      {
+        "id": "scene-preview-3",
+        "label": "软垫客厅",
+        "x": 18,
+        "y": 114.26086956521739,
+        "w": 158,
+        "h": 44,
+        "primary": false,
+        "fontSize": 14
+      },
+      {
+        "id": "scene-preview-4",
+        "label": "绿植阳台",
+        "x": 184,
+        "y": 114.26086956521739,
+        "w": 158,
+        "h": 44,
+        "primary": false,
+        "fontSize": 14
+      },
+      {
+        "id": "scene-preview-5",
+        "label": "暖灯茶室",
+        "x": 18,
+        "y": 164.26086956521738,
+        "w": 158,
+        "h": 44,
+        "primary": false,
+        "fontSize": 14
+      },
+      {
+        "id": "scene-preview-6",
+        "label": "屋顶星夜",
+        "x": 184,
+        "y": 164.26086956521738,
+        "w": 158,
+        "h": 44,
+        "primary": false,
+        "fontSize": 14
+      },
+      {
+        "id": "scene-use",
+        "label": "当前场景",
+        "x": 64,
+        "y": 578.2608695652174,
+        "w": 232,
+        "h": 48,
+        "primary": true,
+        "fontSize": 20,
+        "disabled": true
+      }
+    ]
+  },
+  "texts": [
+    {
+      "label": "纪念页",
+      "left": 184.000148137412,
+      "right": 275.9998566309596,
+      "top": 24.611111366230507,
+      "bottom": 56.55555614181187
+    },
+    {
+      "label": "场景背景 · 开发占位",
+      "left": 157.5187902884427,
+      "right": 302.4812144799289,
+      "top": 290.3888918990674,
+      "bottom": 308.27778097339296
+    },
+    {
+      "label": "槽 1 · 空槽",
+      "left": 42.990868484245766,
+      "right": 110.34246643854476,
+      "top": 360.6666704053464,
+      "bottom": 376.00000389762545
+    },
+    {
+      "label": "未获得",
+      "left": 55.58348013957493,
+      "right": 97.7498547832156,
+      "top": 388.777781807858,
+      "bottom": 405.3888930911603
+    },
+    {
+      "label": "槽 2 · 空槽",
+      "left": 145.21309176610612,
+      "right": 212.5646897204051,
+      "top": 360.6666704053464,
+      "bottom": 376.00000389762545
+    },
+    {
+      "label": "未获得",
+      "left": 157.80570342143528,
+      "right": 199.97207806507595,
+      "top": 388.777781807858,
+      "bottom": 405.3888930911603
+    },
+    {
+      "label": "槽 3 · 空槽",
+      "left": 247.43531504796647,
+      "right": 314.78691300226546,
+      "top": 360.6666704053464,
+      "bottom": 376.00000389762545
+    },
+    {
+      "label": "未获得",
+      "left": 260.02792670329563,
+      "right": 302.1943013469363,
+      "top": 388.777781807858,
+      "bottom": 405.3888930911603
+    },
+    {
+      "label": "槽 4 · 空槽",
+      "left": 349.6575383298268,
+      "right": 417.0091362841258,
+      "top": 360.6666704053464,
+      "bottom": 376.00000389762545
+    },
+    {
+      "label": "未获得",
+      "left": 362.250149985156,
+      "right": 404.41652462879665,
+      "top": 388.777781807858,
+      "bottom": 405.3888930911603
+    },
+    {
+      "label": "屋顶星夜",
+      "left": 199.3331014315263,
+      "right": 260.6669033368453,
+      "top": 430.9444489116254,
+      "bottom": 448.83333798595095
+    },
+    {
+      "label": "槽 1 · 星星摆件",
+      "left": 58.909658406882954,
+      "right": 188.9792330516284,
+      "top": 474.38889380641604,
+      "bottom": 494.8333384627881
+    },
+    {
+      "label": "主线第 105 关首通赠送",
+      "left": 52.092968527057565,
+      "right": 195.7959229314538,
+      "top": 502.50000520892763,
+      "bottom": 519.1111164922299
+    },
+    {
+      "label": "未获得",
+      "left": 95.19424070914374,
+      "right": 152.6946507493676,
+      "top": 540.8333389396253,
+      "bottom": 562.5555613870206
+    },
+    {
+      "label": "槽 2 · 小夜灯",
+      "left": 279.9651772592224,
+      "right": 392.1459408190094,
+      "top": 474.38889380641604,
+      "bottom": 494.8333384627881
+    },
+    {
+      "label": "主线第 110 关首通赠送",
+      "left": 264.2040818369178,
+      "right": 407.907036241314,
+      "top": 502.50000520892763,
+      "bottom": 519.1111164922299
+    },
+    {
+      "label": "未获得",
+      "left": 307.30535401900397,
+      "right": 364.80576405922784,
+      "top": 540.8333389396253,
+      "bottom": 562.5555613870206
+    },
+    {
+      "label": "槽 3 · 月亮软垫",
+      "left": 58.909658406882954,
+      "right": 188.9792330516284,
+      "top": 599.611117326695,
+      "bottom": 620.055561983067
+    },
+    {
+      "label": "主线第 115 关首通赠送",
+      "left": 52.092968527057565,
+      "right": 195.7959229314538,
+      "top": 627.7222287292066,
+      "bottom": 644.3333400125089
+    },
+    {
+      "label": "未获得",
+      "left": 95.19424070914374,
+      "right": 152.6946507493676,
+      "top": 666.0555624599042,
+      "bottom": 687.7777849072995
+    },
+    {
+      "label": "槽 4 · 星光帐篷",
+      "left": 271.0207717167432,
+      "right": 401.0903463614886,
+      "top": 599.611117326695,
+      "bottom": 620.055561983067
+    },
+    {
+      "label": "主线第 120 关首通赠送",
+      "left": 264.2040818369178,
+      "right": 407.907036241314,
+      "top": 627.7222287292066,
+      "bottom": 644.3333400125089
+    },
+    {
+      "label": "未获得",
+      "left": 307.30535401900397,
+      "right": 364.80576405922784,
+      "top": 666.0555624599042,
+      "bottom": 687.7777849072995
+    },
+    {
+      "label": "已保存",
+      "left": 205.08330621321966,
+      "right": 254.91669855515192,
+      "top": 823.2222307557645,
+      "bottom": 842.3888976211133
+    },
+    {
+      "label": "返回",
+      "left": 38.33329473601407,
+      "right": 79.22226203812534,
+      "top": 33.55555590339329,
+      "bottom": 55.277778350788616
+    },
+    {
+      "label": "阳光窗台",
+      "left": 88.16682355933881,
+      "right": 159.72206789917254,
+      "top": 101.27777882762577,
+      "bottom": 121.72222348399784
+    },
+    {
+      "label": "手作书桌",
+      "left": 300.27793686919904,
+      "right": 371.8331812090328,
+      "top": 101.27777882762577,
+      "bottom": 121.72222348399784
+    },
+    {
+      "label": "软垫客厅",
+      "left": 88.16682355933881,
+      "right": 159.72206789917254,
+      "top": 165.16666837878847,
+      "bottom": 185.61111303516054
+    },
+    {
+      "label": "绿植阳台",
+      "left": 300.27793686919904,
+      "right": 371.8331812090328,
+      "top": 165.16666837878847,
+      "bottom": 185.61111303516054
+    },
+    {
+      "label": "暖灯茶室",
+      "left": 88.16682355933881,
+      "right": 159.72206789917254,
+      "top": 229.0555579299512,
+      "bottom": 249.50000258632326
+    },
+    {
+      "label": "屋顶星夜",
+      "left": 300.27793686919904,
+      "right": 371.8331812090328,
+      "top": 229.0555579299512,
+      "bottom": 249.50000258632326
+    },
+    {
+      "label": "当前场景",
+      "left": 178.88892973793918,
+      "right": 281.1110750304324,
+      "top": 756.7777856225553,
+      "bottom": 783.6111192340436
+    }
+  ],
+  "width": 460,
+  "documentWidth": 1280
+}

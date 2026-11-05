@@ -1,0 +1,32 @@
+[
+  {
+    "script": "scripts/verify-p1-04.mjs",
+    "originalSHA256": "7e8f4577f67077200494baf20fd67cbdcf004c2bdd6141459d0436b1de101c49",
+    "executedSHA256": "53ac142e45160080abea2592698a74ff5ab571d5a51ec01af88463edad7c3a8f",
+    "originalPoint": " function point(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v),h=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);if(h?.confirmed&&h.ribbon.id===id)return p;}throw Error(`没有可见纸面${id}`);}",
+    "executedPoint": " function point(s,id){const p=visibleEndPoint(s.ribbons,new Set(s.removed),id),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);assert(hit?.confirmed&&hit.ribbon.id===id,'当前卷端须可归属');return p;}",
+    "originalAssertionsUnchanged": true,
+    "timeoutLimitsUnchanged": true,
+    "policy": "原专项文件及业务断言原字节保留；临时执行副本仅将任意纸面采样改为P1-09可归属卷端，并禁Chrome后台降频。"
+  },
+  {
+    "script": "scripts/verify-p1-06.mjs",
+    "originalSHA256": "fb8266f63c3a9581edc92b2874c48dee1a3cd36b3deae2f3385abd8f5eddd56c",
+    "executedSHA256": "b4de50e2dc747a770a5a7e18d7a5a622d082f7bf19c9003962a32b035f2ad259",
+    "originalPoint": " function point(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);if(hit?.confirmed&&hit.ribbon.id===id)return {x:s.layout.boardX+p.x*s.layout.boardScale,y:s.layout.boardY+p.y*s.layout.boardScale};}throw Error(`没有可见纸面${id}`);}",
+    "executedPoint": " function point(s,id){const p=visibleEndPoint(s.ribbons,new Set(s.removed),id),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);assert(hit?.confirmed&&hit.ribbon.id===id,'当前卷端须可归属');return {x:s.layout.boardX+p.x*s.layout.boardScale,y:s.layout.boardY+p.y*s.layout.boardScale};}",
+    "originalAssertionsUnchanged": true,
+    "timeoutLimitsUnchanged": true,
+    "policy": "原专项文件及业务断言原字节保留；临时执行副本仅将任意纸面采样改为P1-09可归属卷端，并禁Chrome后台降频。"
+  },
+  {
+    "script": "scripts/verify-p1-07.mjs",
+    "originalSHA256": "ec3107df39b2d1ba34cf4175c5e55270ab98ac7b0eeba1420130d6f54a0c140d",
+    "executedSHA256": "abc96ffaa5a5f52ec5a36577ad1d58fa7bfa5e412027efca6568a607df9925d9",
+    "originalPoint": " function point(s,id){const r=s.ribbons.find(r=>r.id===id);for(const u of [.5,.3,.7,.1,.9])for(const v of [.5,.25,.75]){const p=paperPoint(r,r.length*u,r.width*v),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);if(hit?.confirmed&&hit.ribbon.id===id)return {x:s.layout.boardX+p.x*s.layout.boardScale,y:s.layout.boardY+p.y*s.layout.boardScale};}throw Error(`无可见纸面${id}`);}",
+    "executedPoint": " function point(s,id){const p=visibleEndPoint(s.ribbons,new Set(s.removed),id),hit=pickRibbon(s.ribbons,new Set(s.removed),p.x,p.y);assert(hit?.confirmed&&hit.ribbon.id===id,'当前卷端须可归属');return {x:s.layout.boardX+p.x*s.layout.boardScale,y:s.layout.boardY+p.y*s.layout.boardScale};}",
+    "originalAssertionsUnchanged": true,
+    "timeoutLimitsUnchanged": true,
+    "policy": "原专项文件及业务断言原字节保留；临时执行副本仅将任意纸面采样改为P1-09可归属卷端，并禁Chrome后台降频。"
+  }
+]

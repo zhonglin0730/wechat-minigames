@@ -1,0 +1,627 @@
+{
+  "boundary": "仅离线验收，不进入默认微信包",
+  "allGranted": {
+    "version": 3,
+    "bests": {},
+    "currentLevel": 1,
+    "unlockedLevel": 1,
+    "tutorialDone": false,
+    "soundEnabled": false,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": false,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": false
+      },
+      "challengeSequence": 0,
+      "requestSequence": 0,
+      "failures": {},
+      "requests": {},
+      "emergencyDays": {},
+      "teachingMigration": {
+        "id": "commercial-v1.1-teaching-continue-v1",
+        "evidence": "no-claim-evidence",
+        "restored": false
+      }
+    },
+    "recruitmentData": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 120,
+        "ownedCats": [
+          "orange",
+          "calico"
+        ],
+        "freeTickets": 7,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {},
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": true,
+      "pendingMainLevels": []
+    },
+    "permanentData": {
+      "version": 1,
+      "rulesVersion": "permanent-rewards-v1.1",
+      "accountId": "local-development-account",
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "offline-contract:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "offline-contract:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "offline-contract:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "offline-contract:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-15",
+          "mainLevel": 15,
+          "recordKey": "offline-contract:15",
+          "key": "[\"local-development-account\",\"main-15\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-20",
+          "mainLevel": 20,
+          "recordKey": "offline-contract:20",
+          "key": "[\"local-development-account\",\"main-20\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-25",
+          "mainLevel": 25,
+          "recordKey": "offline-contract:25",
+          "key": "[\"local-development-account\",\"main-25\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-30",
+          "mainLevel": 30,
+          "recordKey": "offline-contract:30",
+          "key": "[\"local-development-account\",\"main-30\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-35",
+          "mainLevel": 35,
+          "recordKey": "offline-contract:35",
+          "key": "[\"local-development-account\",\"main-35\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-40",
+          "mainLevel": 40,
+          "recordKey": "offline-contract:40",
+          "key": "[\"local-development-account\",\"main-40\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-45",
+          "mainLevel": 45,
+          "recordKey": "offline-contract:45",
+          "key": "[\"local-development-account\",\"main-45\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-50",
+          "mainLevel": 50,
+          "recordKey": "offline-contract:50",
+          "key": "[\"local-development-account\",\"main-50\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-55",
+          "mainLevel": 55,
+          "recordKey": "offline-contract:55",
+          "key": "[\"local-development-account\",\"main-55\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-60",
+          "mainLevel": 60,
+          "recordKey": "offline-contract:60",
+          "key": "[\"local-development-account\",\"main-60\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-65",
+          "mainLevel": 65,
+          "recordKey": "offline-contract:65",
+          "key": "[\"local-development-account\",\"main-65\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-70",
+          "mainLevel": 70,
+          "recordKey": "offline-contract:70",
+          "key": "[\"local-development-account\",\"main-70\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-75",
+          "mainLevel": 75,
+          "recordKey": "offline-contract:75",
+          "key": "[\"local-development-account\",\"main-75\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-80",
+          "mainLevel": 80,
+          "recordKey": "offline-contract:80",
+          "key": "[\"local-development-account\",\"main-80\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-85",
+          "mainLevel": 85,
+          "recordKey": "offline-contract:85",
+          "key": "[\"local-development-account\",\"main-85\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-90",
+          "mainLevel": 90,
+          "recordKey": "offline-contract:90",
+          "key": "[\"local-development-account\",\"main-90\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-95",
+          "mainLevel": 95,
+          "recordKey": "offline-contract:95",
+          "key": "[\"local-development-account\",\"main-95\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-100",
+          "mainLevel": 100,
+          "recordKey": "offline-contract:100",
+          "key": "[\"local-development-account\",\"main-100\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-105",
+          "mainLevel": 105,
+          "recordKey": "offline-contract:105",
+          "key": "[\"local-development-account\",\"main-105\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-110",
+          "mainLevel": 110,
+          "recordKey": "offline-contract:110",
+          "key": "[\"local-development-account\",\"main-110\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-115",
+          "mainLevel": 115,
+          "recordKey": "offline-contract:115",
+          "key": "[\"local-development-account\",\"main-115\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-120",
+          "mainLevel": 120,
+          "recordKey": "offline-contract:120",
+          "key": "[\"local-development-account\",\"main-120\"]",
+          "source": "whole-completion"
+        }
+      ],
+      "pendingClearKeys": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-15\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-25\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-30\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-35\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",2,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-45\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-50\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-55\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",3,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-65\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-70\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-75\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",4,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-85\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-90\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-95\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",5,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-105\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-110\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-115\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-120\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",6,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-120\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_4"
+        }
+      ],
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {},
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      }
+    }
+  },
+  "unopened": {
+    "version": 3,
+    "bests": {},
+    "currentLevel": 1,
+    "unlockedLevel": 1,
+    "tutorialDone": false,
+    "soundEnabled": false,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": false,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": false
+      },
+      "challengeSequence": 0,
+      "requestSequence": 0,
+      "failures": {},
+      "requests": {},
+      "emergencyDays": {},
+      "teachingMigration": {
+        "id": "commercial-v1.1-teaching-continue-v1",
+        "evidence": "no-claim-evidence",
+        "restored": false
+      }
+    },
+    "recruitmentData": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 0,
+        "ownedCats": [
+          "orange"
+        ],
+        "freeTickets": 0,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {},
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": false,
+      "pendingMainLevels": []
+    },
+    "permanentData": {
+      "version": 1,
+      "rulesVersion": "permanent-rewards-v1.1",
+      "accountId": "local-development-account",
+      "firstClears": [],
+      "pendingClearKeys": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        }
+      ],
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {},
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      }
+    }
+  },
+  "openedEmpty": {
+    "version": 3,
+    "bests": {},
+    "currentLevel": 1,
+    "unlockedLevel": 1,
+    "tutorialDone": false,
+    "soundEnabled": false,
+    "freeContinueUsed": false,
+    "failureStreaks": {},
+    "mistakeRuleSeen": false,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": false
+      },
+      "challengeSequence": 0,
+      "requestSequence": 0,
+      "failures": {},
+      "requests": {},
+      "emergencyDays": {},
+      "teachingMigration": {
+        "id": "commercial-v1.1-teaching-continue-v1",
+        "evidence": "no-claim-evidence",
+        "restored": false
+      }
+    },
+    "recruitmentData": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 120,
+        "ownedCats": [
+          "orange"
+        ],
+        "freeTickets": 0,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {},
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": false,
+      "pendingMainLevels": []
+    },
+    "permanentData": {
+      "version": 1,
+      "rulesVersion": "permanent-rewards-v1.1",
+      "accountId": "local-development-account",
+      "firstClears": [],
+      "pendingClearKeys": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        }
+      ],
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {},
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      }
+    }
+  }
+}

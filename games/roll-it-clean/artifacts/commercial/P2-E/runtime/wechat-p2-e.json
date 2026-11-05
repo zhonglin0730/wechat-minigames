@@ -1,0 +1,41 @@
+{
+  "seen": [
+    {
+      "sceneId": 1,
+      "enabledCount": 4
+    },
+    {
+      "sceneId": 2,
+      "enabledCount": 8
+    },
+    {
+      "sceneId": 3,
+      "enabledCount": 12
+    },
+    {
+      "sceneId": 4,
+      "enabledCount": 16
+    },
+    {
+      "sceneId": 5,
+      "enabledCount": 20
+    },
+    {
+      "sceneId": 6,
+      "enabledCount": 24
+    }
+  ],
+  "all24Fixed": true,
+  "readOnlyColdLoad": true,
+  "failedArtRetainsOwnership": true,
+  "refusedWritePreservesWholeSave": true,
+  "unownedAndClosedZeroWrites": true,
+  "unknownSchemaZeroWrites": true,
+  "duplicateEndCallbacks": 10,
+  "removedBuiltins": [
+    "Object.hasOwn",
+    "Array.at",
+    "Array.findLast"
+  ],
+  "realDevice": false
+}

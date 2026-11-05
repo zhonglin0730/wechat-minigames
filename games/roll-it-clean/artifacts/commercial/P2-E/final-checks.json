@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "jobs": 24,
+  "allJobsPassed": true,
+  "protectedEvidence": 1515,
+  "webDistFiles": 19,
+  "changed": [],
+  "restoredWechatBytes": 109008,
+  "restoredWechatSHA256": "cd874a5dfaee96150564b64bfe0fde2e70e29459d271d53918ff632b4cb3735a",
+  "newWechatSHA256": "1ebb4b6e28baab33f5821c2543ff68fc3500740965f076bd67a44f0d6b6a60b0"
+}

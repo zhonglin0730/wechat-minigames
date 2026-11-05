@@ -1,0 +1,533 @@
+{
+  "name": "before-home",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-E/screenshots/before-home-320.png",
+  "state": {
+    "stageIndex": 0,
+    "stageCleared": false,
+    "rolling": [],
+    "mistakes": {
+      "limit": null,
+      "remaining": null,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "hint": {
+      "used": false
+    },
+    "layout": {
+      "boardX": -30.63146164950698,
+      "boardY": 35.207663923121544,
+      "boardScale": 1.136718578887159
+    },
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "banner",
+        "score",
+        "button",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    },
+    "combo": 0,
+    "score": 0,
+    "maxCombo": 0,
+    "total": 0,
+    "bests": {},
+    "delta": 0,
+    "newRecord": false,
+    "storageSaved": true,
+    "effects": {
+      "floats": [],
+      "bursts": []
+    },
+    "level": 1,
+    "won": false,
+    "removed": [],
+    "feedback": {
+      "shaken": "",
+      "highlighted": []
+    },
+    "ribbons": [
+      {
+        "id": "base",
+        "x": 55,
+        "y": 285,
+        "length": 230,
+        "width": 30,
+        "angle": 0,
+        "axis": "h",
+        "z": 0,
+        "color": 0,
+        "from": "start"
+      },
+      {
+        "id": "key",
+        "x": 235,
+        "y": 245,
+        "length": 110,
+        "width": 30,
+        "angle": 90,
+        "axis": "h",
+        "z": 1,
+        "color": 2,
+        "from": "end"
+      },
+      {
+        "id": "side",
+        "x": 50.4066084432861,
+        "y": 444.0991124735463,
+        "length": 105,
+        "width": 30,
+        "angle": -15,
+        "axis": "h",
+        "z": 0,
+        "color": 3,
+        "from": "end"
+      }
+    ],
+    "available": [
+      "key",
+      "side"
+    ],
+    "blockers": [
+      {
+        "id": "base",
+        "by": [
+          "key"
+        ]
+      },
+      {
+        "id": "key",
+        "by": []
+      },
+      {
+        "id": "side",
+        "by": []
+      }
+    ],
+    "recruitment": {
+      "data": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 0,
+          "ownedCats": [
+            "orange"
+          ],
+          "freeTickets": 0,
+          "duplicateMarks": 0,
+          "consecutiveDuplicates": 0
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": false,
+        "pendingMainLevels": []
+      },
+      "saved": true,
+      "pendingMainLevels": []
+    },
+    "permanent": {
+      "firstClears": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        }
+      ]
+    },
+    "collection": {
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[]]",
+      "draw_tickets": 0,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0,
+      "pityRemaining": 2,
+      "pity": false,
+      "canDraw": false,
+      "canExchange": false,
+      "video": "locked",
+      "nextAchievement": {
+        "id": "black",
+        "name": "墨墨",
+        "acquisition": "achievement_unlocked_recruitment_pool",
+        "unlockMainLevel": 3,
+        "poolWeight": 25
+      },
+      "unlocked": [],
+      "exchangeCandidates": [],
+      "cats": [
+        {
+          "id": "orange",
+          "name": "小橘",
+          "acquisition": "initial_owned",
+          "unlockMainLevel": 0,
+          "poolWeight": 0,
+          "status": "owned",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "calico",
+          "name": "花花",
+          "acquisition": "first_clear_direct_grant",
+          "unlockMainLevel": 1,
+          "poolWeight": 0,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "black",
+          "name": "墨墨",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 3,
+          "poolWeight": 25,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "tabby",
+          "name": "阿狸",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 10,
+          "poolWeight": 25,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "british",
+          "name": "团团",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 20,
+          "poolWeight": 15,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "siamese",
+          "name": "点点",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 40,
+          "poolWeight": 15,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "american",
+          "name": "银豆",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 70,
+          "poolWeight": 15,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "ragdoll",
+          "name": "糯糯",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 100,
+          "poolWeight": 5,
+          "status": "locked",
+          "normalPercent": 0,
+          "pityPercent": 0
+        }
+      ]
+    },
+    "companionCat": "orange",
+    "daily": {
+      "day": "2026-11-06",
+      "unlocked": false,
+      "count": 0,
+      "claimed": false,
+      "pending": 0,
+      "waitingForDraw": false,
+      "duplicate": false,
+      "question": {
+        "questionDate": "2026-11-06",
+        "listVersion": "featured-fixture-list-v1",
+        "questionId": "placeholder-main-1"
+      },
+      "completed": false,
+      "canResume": false,
+      "localSimulation": true
+    },
+    "displayedCats": [
+      "orange"
+    ],
+    "levelLabel": "第 1 关",
+    "snapshot": null,
+    "snapshotDiagnostic": {
+      "writeBlocked": false,
+      "restored": false
+    },
+    "gestures": {
+      "submissions": 0,
+      "active": []
+    },
+    "screen": "home",
+    "tutorial": false,
+    "failure": {
+      "reason": "soft-failure",
+      "freeContinueAvailable": false
+    },
+    "progress": {
+      "version": 3,
+      "bests": {},
+      "currentLevel": 1,
+      "unlockedLevel": 1,
+      "tutorialDone": false,
+      "soundEnabled": true,
+      "freeContinueUsed": false,
+      "failureStreaks": {},
+      "mistakeRuleSeen": false,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 0,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      }
+    },
+    "soundEnabled": true,
+    "viewport": {
+      "width": 320,
+      "canvasHeight": 844,
+      "unit": 0.8888888888888888,
+      "height": 949.5,
+      "header": {
+        "x": 12,
+        "y": 13,
+        "w": 336,
+        "h": 48
+      },
+      "hud": {
+        "x": 16,
+        "y": 63,
+        "w": 328,
+        "h": 44
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      },
+      "decoration": {
+        "x": 12,
+        "y": 892.5,
+        "w": 336,
+        "h": 44
+      },
+      "cats": [
+        {
+          "key": "orange",
+          "x": 12,
+          "y": 892.5,
+          "w": 50,
+          "h": 44
+        },
+        {
+          "key": "black",
+          "x": 298,
+          "y": 892.5,
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "homePanel": {
+        "x": 12,
+        "y": 73,
+        "w": 336,
+        "h": 847.5
+      },
+      "homeCenter": 520.25,
+      "top": 9,
+      "bottom": 9
+    },
+    "controls": [
+      {
+        "id": "start",
+        "label": "开始游戏",
+        "x": 64,
+        "y": 589.75,
+        "w": 232,
+        "h": 64,
+        "primary": true
+      },
+      {
+        "id": "levels",
+        "label": "选择关卡",
+        "x": 64,
+        "y": 665.75,
+        "w": 232,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "settings",
+        "label": "设置",
+        "x": 266,
+        "y": 13,
+        "w": 82,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "cats",
+        "label": "猫咪图鉴",
+        "x": 12,
+        "y": 13,
+        "w": 112,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "recruitment",
+        "label": "招募",
+        "x": 134,
+        "y": 13,
+        "w": 100,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "featured",
+        "label": "每日精选",
+        "x": 18,
+        "y": 723.75,
+        "w": 158,
+        "h": 48,
+        "primary": false
+      },
+      {
+        "id": "daily-ticket",
+        "label": "日券任务",
+        "x": 184,
+        "y": 723.75,
+        "w": 158,
+        "h": 48,
+        "primary": false
+      }
+    ]
+  },
+  "texts": [
+    {
+      "label": "卷个干净",
+      "left": 99.55569193098381,
+      "right": 220.44431045320198,
+      "top": 220.22222386300564,
+      "bottom": 250.44444631040096
+    },
+    {
+      "label": "小橘",
+      "left": 148.44443198707359,
+      "right": 171.5555703971122,
+      "top": 470.0000035017729,
+      "bottom": 483.3333369344473
+    },
+    {
+      "label": "总分 0",
+      "left": 137.46413947904875,
+      "right": 182.53586290513704,
+      "top": 490.4444480985403,
+      "bottom": 507.3333371132612
+    },
+    {
+      "label": "2026-11-06 · 精选尚未完成",
+      "left": 91.12483791851628,
+      "right": 228.8751644656695,
+      "top": 693.1111162751913,
+      "bottom": 705.5555608123541
+    },
+    {
+      "label": "开始游戏",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 541.111115142703,
+      "bottom": 562.4444486349821
+    },
+    {
+      "label": "选择关卡",
+      "left": 131.5555022822482,
+      "right": 188.4445001019376,
+      "top": 605.1111156195402,
+      "bottom": 621.1111157387495
+    },
+    {
+      "label": "设置",
+      "left": 258.6666414671472,
+      "right": 287.1111403769919,
+      "top": 25.77777796983719,
+      "bottom": 40.000000298023224
+    },
+    {
+      "label": "猫咪图鉴",
+      "left": 31.999945984945953,
+      "right": 88.88894380463535,
+      "top": 25.77777796983719,
+      "bottom": 40.000000298023224
+    },
+    {
+      "label": "招募",
+      "left": 149.33330731921706,
+      "right": 177.77780622906175,
+      "top": 24.88888907432556,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "每日精选",
+      "left": 57.77772395478314,
+      "right": 114.66672177447253,
+      "top": 656.6666715592146,
+      "bottom": 672.6666716784239
+    },
+    {
+      "label": "日券任务",
+      "left": 205.33328060971326,
+      "right": 262.22227842940265,
+      "top": 656.6666715592146,
+      "bottom": 671.7777827829123
+    }
+  ],
+  "width": 320,
+  "documentWidth": 320
+}

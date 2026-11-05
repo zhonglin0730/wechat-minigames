@@ -1,0 +1,252 @@
+{
+  "task": "P2-E",
+  "reference": "1574a2f",
+  "status": "passed",
+  "startedAt": "2026-11-05T21:20:09.197Z",
+  "completedAt": "2026-11-05T21:24:46.026Z",
+  "requiredOrder": [
+    "source-scope",
+    "unit-tests",
+    "tsc",
+    "check",
+    "levels",
+    "contract-evidence",
+    "browser-before",
+    "web-build",
+    "browser-p2-e",
+    "browser-regression",
+    "browser-p1-04",
+    "browser-p1-06",
+    "browser-p1-07",
+    "browser-p2-b",
+    "browser-p2-c",
+    "contract-p2-d",
+    "wechat-build",
+    "wechat-regression",
+    "wechat-p2-b",
+    "wechat-p2-c",
+    "wechat-p2-d",
+    "wechat-p2-e",
+    "report",
+    "verify-report"
+  ],
+  "jobs": [
+    {
+      "id": "source-scope",
+      "command": "node scripts/verify-p2-e-scope.mjs",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:11.942Z",
+      "completedAt": "2026-11-05T21:20:12.032Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/source-scope.log"
+    },
+    {
+      "id": "unit-tests",
+      "command": "npx vitest run --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-E/validation/tests.json",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:12.033Z",
+      "completedAt": "2026-11-05T21:20:25.866Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/unit-tests.log"
+    },
+    {
+      "id": "tsc",
+      "command": "npx tsc --noEmit",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:25.866Z",
+      "completedAt": "2026-11-05T21:20:29.361Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/tsc.log"
+    },
+    {
+      "id": "check",
+      "command": "npm run check",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:29.362Z",
+      "completedAt": "2026-11-05T21:20:30.800Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/check.log"
+    },
+    {
+      "id": "levels",
+      "command": "npm run check:levels",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:30.800Z",
+      "completedAt": "2026-11-05T21:20:42.565Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/levels.log"
+    },
+    {
+      "id": "contract-evidence",
+      "command": "node scripts/verify-p2-e-contract.mjs",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:42.565Z",
+      "completedAt": "2026-11-05T21:20:42.800Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/contract-evidence.log"
+    },
+    {
+      "id": "browser-before",
+      "command": "node scripts/verify-p2-e-browser.mjs --before",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:42.801Z",
+      "completedAt": "2026-11-05T21:20:46.322Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-before.log"
+    },
+    {
+      "id": "web-build",
+      "command": "npm run build",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:46.323Z",
+      "completedAt": "2026-11-05T21:20:48.979Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/web-build.log"
+    },
+    {
+      "id": "browser-p2-e",
+      "command": "node scripts/verify-p2-e-browser.mjs",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:20:48.980Z",
+      "completedAt": "2026-11-05T21:21:05.858Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-p2-e.log"
+    },
+    {
+      "id": "browser-regression",
+      "command": "node scripts/test-browser.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:21:05.859Z",
+      "completedAt": "2026-11-05T21:22:59.656Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-regression.log"
+    },
+    {
+      "id": "browser-p1-04",
+      "command": "node scripts/verify-p1-04.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:22:59.657Z",
+      "completedAt": "2026-11-05T21:23:14.331Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-p1-04.log"
+    },
+    {
+      "id": "browser-p1-06",
+      "command": "node scripts/verify-p1-06.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:23:14.334Z",
+      "completedAt": "2026-11-05T21:23:24.139Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-p1-06.log"
+    },
+    {
+      "id": "browser-p1-07",
+      "command": "node scripts/verify-p1-07.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:23:24.155Z",
+      "completedAt": "2026-11-05T21:23:33.536Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-p1-07.log"
+    },
+    {
+      "id": "browser-p2-b",
+      "command": "node scripts/verify-p2-b-browser.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:23:33.569Z",
+      "completedAt": "2026-11-05T21:23:49.413Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-p2-b.log"
+    },
+    {
+      "id": "browser-p2-c",
+      "command": "node scripts/verify-p2-c-browser.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:23:49.468Z",
+      "completedAt": "2026-11-05T21:24:18.277Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/browser-p2-c.log"
+    },
+    {
+      "id": "contract-p2-d",
+      "command": "node scripts/verify-p2-d-contract.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:24:18.342Z",
+      "completedAt": "2026-11-05T21:24:18.671Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/contract-p2-d.log"
+    },
+    {
+      "id": "wechat-build",
+      "command": "npm run build:wechat",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:24:18.718Z",
+      "completedAt": "2026-11-05T21:24:18.881Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/wechat-build.log"
+    },
+    {
+      "id": "wechat-regression",
+      "command": "node scripts/verify-wechat.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:24:18.882Z",
+      "completedAt": "2026-11-05T21:24:40.464Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/wechat-regression.log"
+    },
+    {
+      "id": "wechat-p2-b",
+      "command": "node scripts/verify-p2-b-wechat.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:24:40.547Z",
+      "completedAt": "2026-11-05T21:24:40.694Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/wechat-p2-b.log"
+    },
+    {
+      "id": "wechat-p2-c",
+      "command": "node scripts/verify-p2-c-wechat.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:24:40.759Z",
+      "completedAt": "2026-11-05T21:24:40.968Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/wechat-p2-c.log"
+    },
+    {
+      "id": "wechat-p2-d",
+      "command": "node scripts/verify-p2-d-wechat.mjs",
+      "isolated": true,
+      "startedAt": "2026-11-05T21:24:41.022Z",
+      "completedAt": "2026-11-05T21:24:42.199Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/wechat-p2-d.log"
+    },
+    {
+      "id": "wechat-p2-e",
+      "command": "node scripts/verify-p2-e-wechat.mjs",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:24:42.244Z",
+      "completedAt": "2026-11-05T21:24:42.429Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/wechat-p2-e.log"
+    },
+    {
+      "id": "report",
+      "command": "node scripts/report-p2-e.mjs",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:24:43.695Z",
+      "completedAt": "2026-11-05T21:24:44.382Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/report.log"
+    },
+    {
+      "id": "verify-report",
+      "command": "node scripts/verify-p2-e.mjs",
+      "isolated": false,
+      "startedAt": "2026-11-05T21:24:44.382Z",
+      "completedAt": "2026-11-05T21:24:45.302Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-E/validation/verify-report.log"
+    }
+  ],
+  "errors": []
+}

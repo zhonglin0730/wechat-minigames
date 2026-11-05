@@ -1,0 +1,345 @@
+{
+  "status": "通过",
+  "reviewedAt": "2026-11-05T21:08:39.443906+00:00",
+  "method": "使用view_image逐张查看关键原图，并逐组以原分辨率接触表目检全部Chrome截图；接触表只便于目检，原截图保留。自动文字/控件边界检查另见runtime/browser-p2-e.json。",
+  "viewports": [
+    320,
+    390,
+    1280
+  ],
+  "newScreenshots": 60,
+  "beforeScreenshots": 6,
+  "checks": [
+    {
+      "item": "六景锁态及未获得",
+      "status": "通过",
+      "observation": "六个名称及四槽可辨；第1景初始可用，其余明确锁态和免费开放条件；未获得仅显示首通条件，没有摆上控件。"
+    },
+    {
+      "item": "六景开放空槽",
+      "status": "通过",
+      "observation": "每景4个空槽，背景结构及配色不同；关闭状态不误示已有装饰。"
+    },
+    {
+      "item": "24件已装备固定槽",
+      "status": "通过",
+      "observation": "装饰名称、槽1–4、已拥有/已摆上及收起控件相符，开发占位清楚。"
+    },
+    {
+      "item": "纪念页及全资源失败",
+      "status": "通过",
+      "observation": "阻断全部clay资源后仍可辨认纪念页/六景/装饰名/四槽；所有权和开关由运行JSON及微信桩核对，不以截图推定账本。"
+    },
+    {
+      "item": "320宽与关内卷端",
+      "status": "通过",
+      "observation": "整句文字未横向溢出或逐字换行；猫只有底部一只，四槽在底部右侧，未进入毛毡盘面/卷端区。"
+    },
+    {
+      "item": "一轮修正后复核",
+      "status": "通过",
+      "observation": "第一轮发现预览标题与背景轮廓相交；将背景区域从y+210移到y+232并缩短到114高，重新生成全部60张并核对三尺寸，标题已独立于轮廓。"
+    }
+  ],
+  "contactSheets": [
+    "visual-contact/empty-1280.jpg",
+    "visual-contact/empty-320.jpg",
+    "visual-contact/empty-390.jpg",
+    "visual-contact/equipped-1280.jpg",
+    "visual-contact/equipped-320.jpg",
+    "visual-contact/equipped-390.jpg",
+    "visual-contact/locked-1280.jpg",
+    "visual-contact/locked-320.jpg",
+    "visual-contact/locked-390.jpg",
+    "visual-contact/other-1280.jpg",
+    "visual-contact/other-320.jpg",
+    "visual-contact/other-390.jpg"
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/before-home-1280.png",
+      "sha256": "9828474f16cfa6505383d52cab75e7f096145878678c242154caa81629dc9925"
+    },
+    {
+      "path": "screenshots/before-home-320.png",
+      "sha256": "e75f0197860810b5f7208c6fa2a78491af87e6e587cbba7565da8cb392fd542e"
+    },
+    {
+      "path": "screenshots/before-home-390.png",
+      "sha256": "c3382a5657df78fab2066c37f939dcffaebbb4d04721b560e55d41fa6216382c"
+    },
+    {
+      "path": "screenshots/before-playing-1280.png",
+      "sha256": "d77bc66eb67625404e01720b48aba88bb9821253743b547fb52725766cc61489"
+    },
+    {
+      "path": "screenshots/before-playing-320.png",
+      "sha256": "72064023aa8c7bd0736b3f47d583cc536ff391a8033fb02226f22cd9f6e85ab4"
+    },
+    {
+      "path": "screenshots/before-playing-390.png",
+      "sha256": "25f074621f9134a5ded3f6142ac6125a95d94b35c0ee3fd6f5bfe7114d1e3d8b"
+    },
+    {
+      "path": "screenshots/equipped-scene-1-1280.png",
+      "sha256": "416111f64be0c31af825430b7a393a4335b6f9aaf1b34134177c9023a20c631b"
+    },
+    {
+      "path": "screenshots/equipped-scene-1-320.png",
+      "sha256": "ade313a713bd7039a4b96efe3bc4b72a8480a033605d8712e0a79663e48282b5"
+    },
+    {
+      "path": "screenshots/equipped-scene-1-390.png",
+      "sha256": "d082e517689505886ef5c743bec8026a4d4923cfa3ab3382e5a71ab132177947"
+    },
+    {
+      "path": "screenshots/equipped-scene-2-1280.png",
+      "sha256": "5bbdf77d3317797ad25199457ba780933fddc536b959c052e0a073e8f0b30335"
+    },
+    {
+      "path": "screenshots/equipped-scene-2-320.png",
+      "sha256": "0914f5e4672563af740716a9f45f257946c6c37510a10997994047a28f99ac11"
+    },
+    {
+      "path": "screenshots/equipped-scene-2-390.png",
+      "sha256": "18978cd5d3e2bdbb51000eb8487658f8c91f976836082cfa9da2f07fa514b604"
+    },
+    {
+      "path": "screenshots/equipped-scene-3-1280.png",
+      "sha256": "e2846adbac4aa57b8bc7f881100361bcadd3c243cf56cf06147e0345fbd77a3e"
+    },
+    {
+      "path": "screenshots/equipped-scene-3-320.png",
+      "sha256": "192549ce3dfd1918d1148e91dfad0abcd4fcec2d33d21e09eeaeeced324485a8"
+    },
+    {
+      "path": "screenshots/equipped-scene-3-390.png",
+      "sha256": "a6976f9dc97ba8435d9816c9f7a3e800b45b02f0bcd4ec695f7676e11791ee46"
+    },
+    {
+      "path": "screenshots/equipped-scene-4-1280.png",
+      "sha256": "2e6729bb0abc967dd2562c1fd5cf60f3dc70bd461f16e1d050f828bb01b53f93"
+    },
+    {
+      "path": "screenshots/equipped-scene-4-320.png",
+      "sha256": "0288aa48485a9c8839d77708a1d6df39d930008c3a8d7f512b13575bfaac521f"
+    },
+    {
+      "path": "screenshots/equipped-scene-4-390.png",
+      "sha256": "a7e8a8ae5f12e9e6c9a90a81e3f12d3e01cd02e0412e31897ae53aa8dd0b059e"
+    },
+    {
+      "path": "screenshots/equipped-scene-5-1280.png",
+      "sha256": "65c524a25da92ac38403d22056a138611a93f241137cb13aab3817b61f7c29ed"
+    },
+    {
+      "path": "screenshots/equipped-scene-5-320.png",
+      "sha256": "59d8cce2ef6a6fbe276bf5a8504c16eb8255bc83054206eabfadca22c6493071"
+    },
+    {
+      "path": "screenshots/equipped-scene-5-390.png",
+      "sha256": "14456428d957dad96daff156b335f6db6222dfcca28ce186b015d9b343d97088"
+    },
+    {
+      "path": "screenshots/equipped-scene-6-1280.png",
+      "sha256": "f25eb8da77f1932a2635d6f3cdbb9d876c709964c0e1a91927c5a5bf02d6f13a"
+    },
+    {
+      "path": "screenshots/equipped-scene-6-320.png",
+      "sha256": "5ae4d8dcbce39ac544e26009c8817bc2760186ab45cbe98a2e7f54f4a191b206"
+    },
+    {
+      "path": "screenshots/equipped-scene-6-390.png",
+      "sha256": "9746dbc46732ded99beeda50a218a7ecd48f88846b782f0ad3b4d86bcd0fe9fc"
+    },
+    {
+      "path": "screenshots/in-level-one-cat-1280.png",
+      "sha256": "15b5a81f0511abf2c2ebfd00c39dade922e270b288c694fedbd6b7d6705bf8ed"
+    },
+    {
+      "path": "screenshots/in-level-one-cat-320.png",
+      "sha256": "e8bbf88833305d8365195b41168b0e050018c100a8d79d02d5e85d78139f91a0"
+    },
+    {
+      "path": "screenshots/in-level-one-cat-390.png",
+      "sha256": "38d15ad85c077977731604eb497aeb6d967a9d180ae8ba745d544bb09e2e55af"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-1-1280.png",
+      "sha256": "be28035758208d9f6f1699eea158e8baac8b96d3b3a250049232efa1bc37df4c"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-1-320.png",
+      "sha256": "7cb1af6c64296eefb18e9ae328fb969013f3d2fdd23a1bc1cadcec9a7298ba56"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-1-390.png",
+      "sha256": "56d91de69421d7aea4867afce5ea76b53c9d1c622de0c9c0fa743bfa2debd2e7"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-2-1280.png",
+      "sha256": "412f344e19687a0150f6abd1cae49e5a91f8aef0d5ad742b0d64266099c19981"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-2-320.png",
+      "sha256": "d1f24545d589dba578aeab86b71df13e37975a9abb8fce0850fa7c70e1babbbb"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-2-390.png",
+      "sha256": "8606b69e44591675ca7b86766dbf0fb2ac7fa1b75a46b77eff498fabcfa4a3c3"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-3-1280.png",
+      "sha256": "97e1220bae0048938266998ed2dc16c26d61aa2d5c8e2a592cd9dd1b71e362aa"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-3-320.png",
+      "sha256": "6be6097d854f048cbbd68d81c7a325790810ae417081c423dfe6d6082b52f717"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-3-390.png",
+      "sha256": "04df810e8f1ed86f45f3513e80bb2fc00a97a126a0eabe5b5173f8af14a520dd"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-4-1280.png",
+      "sha256": "079751e3f2c4cde9f1a349c8012b802c789a975d384cecf052d5066d1086dfd6"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-4-320.png",
+      "sha256": "c203877429917d832110b640e7df5e4ad5ba53df650ad3111b983bb8ca1a4ebe"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-4-390.png",
+      "sha256": "69a10815651713abd72bc26784dbf90ea319906fcdb3074df62fcb666ad4c56c"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-5-1280.png",
+      "sha256": "4919a7f80ad5e26c75f0b4f254dfbd0f65c4f199569b11f78f56dc8062f9cd51"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-5-320.png",
+      "sha256": "900c9fb7387e49b50b7dd3297241257788708da34501a0ff6502bc75df4107b3"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-5-390.png",
+      "sha256": "636d46ebaf8251031f8120d1e3206f8efe643548d6b4cd7e20a26c5a99d3bf60"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-6-1280.png",
+      "sha256": "c9b35c3dca2bef6eee78d1b7d6cfd23ecb6e3d0f91a6ae2c5b058b247d566cc0"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-6-320.png",
+      "sha256": "da0711aba6690bf17a83bfc0f1b166748431860e2a5778aa737c9b40c1880e38"
+    },
+    {
+      "path": "screenshots/locked-or-unowned-scene-6-390.png",
+      "sha256": "fb3c32193480e678c1e233f2687cd95d1e0a1fe8a42236fcb99b460a66976533"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-1-1280.png",
+      "sha256": "f25838f9cf399c97ed875aad46c422990e1dbc00955dc38d42357f6b10d92732"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-1-320.png",
+      "sha256": "f1c9c8c69b8b6e963230470c67e7773e803daaa493bc55ecb856e03ffc1054df"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-1-390.png",
+      "sha256": "449ca11b736dfc8b29162d6177660f60b8742a0095b04c6db76027c512f3ef35"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-2-1280.png",
+      "sha256": "d4a7c7e597c3f88ccf8c6c03bf346c2845149da071a56a48b5e95f8f6ea7156b"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-2-320.png",
+      "sha256": "f0f295f2cf09c60266bf20d1e2febe5abd308968ba8c34a16f604d412ccc6140"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-2-390.png",
+      "sha256": "9b6cb79e0ea93aed40e537a9801027bc278faaf6c4af2d9195cbb84b96c53b4a"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-3-1280.png",
+      "sha256": "9438b1cf44c4d3e111aca4f1c804ffafa4f8584613c40f0650833a05a037b98d"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-3-320.png",
+      "sha256": "a28842630a450a774c118ca55468a993dec6d1e4ffbfb71884c7d48948457d72"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-3-390.png",
+      "sha256": "bcec86c8d4190f551cb95abbd9a3cb82163b5979b9ed8c74802faff30165c30f"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-4-1280.png",
+      "sha256": "abdc1f9ad10393d74fa00f6ce8ecb241f0d696c1313c77394972d1bb456208e3"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-4-320.png",
+      "sha256": "b5a28f5eea2946b0c27531ac1c9731c43637985049b51641c3d8e1a7444007bd"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-4-390.png",
+      "sha256": "288d63632b33b8e2347829a0d1717eb46a2edcbc658087e5eadefc13fe142273"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-5-1280.png",
+      "sha256": "1946bcbea7fd318e5d9866b8f95892370ff449703f45ccc82b72c7214ea86318"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-5-320.png",
+      "sha256": "8ae0da2fa0529722d2631064db5209265e8e36b97c07e9f72c98f3737d4607d7"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-5-390.png",
+      "sha256": "00503f44d50a540f25a56ebbb22391ae713f7433cd6219e159aa3c1230eaff00"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-6-1280.png",
+      "sha256": "5e850d9e360e0e831caf528171ba62ed5010e22d1eacae3956063cb49ed6a7cb"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-6-320.png",
+      "sha256": "0b59b933a2b758a1f3b3c5597282ffdf6df1615d8e2ed1f7388d530603ec03c2"
+    },
+    {
+      "path": "screenshots/opened-empty-scene-6-390.png",
+      "sha256": "81db819d9c246e235eda57723887849b441fe6dcc59232b40380ac9585c31f4b"
+    },
+    {
+      "path": "screenshots/resource-failed-memorial-1280.png",
+      "sha256": "265633f78c5fbd7dcbd5c3884d1abe0cd8a94a6dd02516942a9c386b0dd21bcd"
+    },
+    {
+      "path": "screenshots/resource-failed-memorial-320.png",
+      "sha256": "9089ccdbd53ac55a9d21efac61a42fe0afb220b043df668e9b3792030795953e"
+    },
+    {
+      "path": "screenshots/resource-failed-memorial-390.png",
+      "sha256": "d104ddb07c63a9db603ed1bba96eafada0d55292e74688dae26e59cabaca840b"
+    }
+  ],
+  "unverified": [
+    "微信真机和低端性能",
+    "Cocos编辑器",
+    "P4-C正式资产"
+  ],
+  "reportScreenshotsReviewed": true,
+  "reportReview": "已用view_image查看report-320/390/1280原图；标题完整、正文与链接自然换行，桌面表格可读；全表状态单行/断链/离线检查见report-render.json。",
+  "reportScreenshots": [
+    {
+      "path": "report-320.png",
+      "sha256": "2bd2297c090515e1faf425ce61748520818f81e103f318716fbe18612be475a4"
+    },
+    {
+      "path": "report-390.png",
+      "sha256": "ba96fdb683bc08e75fcd1b623e84f1d49b75685248d32a6cd127fea5afe7d1d7"
+    },
+    {
+      "path": "report-1280.png",
+      "sha256": "3713281474779a014bddb0fcdf3ad3352b8d806ce33e6e431d65bf401810c2f8"
+    }
+  ]
+}

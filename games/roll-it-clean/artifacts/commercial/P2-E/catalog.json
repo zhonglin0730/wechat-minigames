@@ -1,0 +1,647 @@
+{
+  "authority": "revision.json",
+  "boundary": "离线合同fixture；不是120关正式内容或真实服务端",
+  "catalog": [
+    {
+      "id": 1,
+      "name": "阳光窗台",
+      "opensAfter": 0,
+      "slots": [
+        {
+          "id": "decor_c1_1",
+          "name": "猫爪杯垫",
+          "chapterId": 1,
+          "slotIndex": 1,
+          "mainLevel": 5,
+          "scene": "阳光窗台"
+        },
+        {
+          "id": "decor_c1_2",
+          "name": "小陶花瓶",
+          "chapterId": 1,
+          "slotIndex": 2,
+          "mainLevel": 10,
+          "scene": "阳光窗台"
+        },
+        {
+          "id": "decor_c1_3",
+          "name": "月牙抱枕",
+          "chapterId": 1,
+          "slotIndex": 3,
+          "mainLevel": 15,
+          "scene": "阳光窗台"
+        },
+        {
+          "id": "decor_c1_4",
+          "name": "条纹软毯",
+          "chapterId": 1,
+          "slotIndex": 4,
+          "mainLevel": 20,
+          "scene": "阳光窗台"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "手作书桌",
+      "opensAfter": 20,
+      "slots": [
+        {
+          "id": "decor_c2_1",
+          "name": "彩色笔筒",
+          "chapterId": 2,
+          "slotIndex": 1,
+          "mainLevel": 25,
+          "scene": "手作书桌"
+        },
+        {
+          "id": "decor_c2_2",
+          "name": "纸卷托盘",
+          "chapterId": 2,
+          "slotIndex": 2,
+          "mainLevel": 30,
+          "scene": "手作书桌"
+        },
+        {
+          "id": "decor_c2_3",
+          "name": "小木书架",
+          "chapterId": 2,
+          "slotIndex": 3,
+          "mainLevel": 35,
+          "scene": "手作书桌"
+        },
+        {
+          "id": "decor_c2_4",
+          "name": "蘑菇台灯",
+          "chapterId": 2,
+          "slotIndex": 4,
+          "mainLevel": 40,
+          "scene": "手作书桌"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "软垫客厅",
+      "opensAfter": 40,
+      "slots": [
+        {
+          "id": "decor_c3_1",
+          "name": "毛线篮",
+          "chapterId": 3,
+          "slotIndex": 1,
+          "mainLevel": 45,
+          "scene": "软垫客厅"
+        },
+        {
+          "id": "decor_c3_2",
+          "name": "猫掌靠垫",
+          "chapterId": 3,
+          "slotIndex": 2,
+          "mainLevel": 50,
+          "scene": "软垫客厅"
+        },
+        {
+          "id": "decor_c3_3",
+          "name": "低脚茶几",
+          "chapterId": 3,
+          "slotIndex": 3,
+          "mainLevel": 55,
+          "scene": "软垫客厅"
+        },
+        {
+          "id": "decor_c3_4",
+          "name": "云朵猫窝",
+          "chapterId": 3,
+          "slotIndex": 4,
+          "mainLevel": 60,
+          "scene": "软垫客厅"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "绿植阳台",
+      "opensAfter": 60,
+      "slots": [
+        {
+          "id": "decor_c4_1",
+          "name": "陶土花盆",
+          "chapterId": 4,
+          "slotIndex": 1,
+          "mainLevel": 65,
+          "scene": "绿植阳台"
+        },
+        {
+          "id": "decor_c4_2",
+          "name": "小风铃",
+          "chapterId": 4,
+          "slotIndex": 2,
+          "mainLevel": 70,
+          "scene": "绿植阳台"
+        },
+        {
+          "id": "decor_c4_3",
+          "name": "藤编坐垫",
+          "chapterId": 4,
+          "slotIndex": 3,
+          "mainLevel": 75,
+          "scene": "绿植阳台"
+        },
+        {
+          "id": "decor_c4_4",
+          "name": "阳光吊床",
+          "chapterId": 4,
+          "slotIndex": 4,
+          "mainLevel": 80,
+          "scene": "绿植阳台"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "暖灯茶室",
+      "opensAfter": 80,
+      "slots": [
+        {
+          "id": "decor_c5_1",
+          "name": "陶瓷茶杯",
+          "chapterId": 5,
+          "slotIndex": 1,
+          "mainLevel": 85,
+          "scene": "暖灯茶室"
+        },
+        {
+          "id": "decor_c5_2",
+          "name": "饼干盘",
+          "chapterId": 5,
+          "slotIndex": 2,
+          "mainLevel": 90,
+          "scene": "暖灯茶室"
+        },
+        {
+          "id": "decor_c5_3",
+          "name": "磨砂暖灯",
+          "chapterId": 5,
+          "slotIndex": 3,
+          "mainLevel": 95,
+          "scene": "暖灯茶室"
+        },
+        {
+          "id": "decor_c5_4",
+          "name": "格纹软椅",
+          "chapterId": 5,
+          "slotIndex": 4,
+          "mainLevel": 100,
+          "scene": "暖灯茶室"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "屋顶星夜",
+      "opensAfter": 100,
+      "slots": [
+        {
+          "id": "decor_c6_1",
+          "name": "星星摆件",
+          "chapterId": 6,
+          "slotIndex": 1,
+          "mainLevel": 105,
+          "scene": "屋顶星夜"
+        },
+        {
+          "id": "decor_c6_2",
+          "name": "小夜灯",
+          "chapterId": 6,
+          "slotIndex": 2,
+          "mainLevel": 110,
+          "scene": "屋顶星夜"
+        },
+        {
+          "id": "decor_c6_3",
+          "name": "月亮软垫",
+          "chapterId": 6,
+          "slotIndex": 3,
+          "mainLevel": 115,
+          "scene": "屋顶星夜"
+        },
+        {
+          "id": "decor_c6_4",
+          "name": "星光帐篷",
+          "chapterId": 6,
+          "slotIndex": 4,
+          "mainLevel": 120,
+          "scene": "屋顶星夜"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "highest": 0,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": false
+        },
+        {
+          "id": 3,
+          "open": false
+        },
+        {
+          "id": 4,
+          "open": false
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 19,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": false
+        },
+        {
+          "id": 3,
+          "open": false
+        },
+        {
+          "id": 4,
+          "open": false
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 20,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": false
+        },
+        {
+          "id": 4,
+          "open": false
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 39,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": false
+        },
+        {
+          "id": 4,
+          "open": false
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 40,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": false
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 59,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": false
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 60,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": true
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 79,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": true
+        },
+        {
+          "id": 5,
+          "open": false
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 80,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": true
+        },
+        {
+          "id": 5,
+          "open": true
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 99,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": true
+        },
+        {
+          "id": 5,
+          "open": true
+        },
+        {
+          "id": 6,
+          "open": false
+        }
+      ]
+    },
+    {
+      "highest": 100,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": true
+        },
+        {
+          "id": 5,
+          "open": true
+        },
+        {
+          "id": 6,
+          "open": true
+        }
+      ]
+    },
+    {
+      "highest": 120,
+      "scenes": [
+        {
+          "id": 1,
+          "open": true
+        },
+        {
+          "id": 2,
+          "open": true
+        },
+        {
+          "id": 3,
+          "open": true
+        },
+        {
+          "id": 4,
+          "open": true
+        },
+        {
+          "id": 5,
+          "open": true
+        },
+        {
+          "id": 6,
+          "open": true
+        }
+      ]
+    }
+  ],
+  "ownershipSource": "P2-D永久赠品回执，不新增发放或幂等键",
+  "ownedDecorIds": [
+    "decor_c1_1",
+    "decor_c1_2",
+    "decor_c1_3",
+    "decor_c1_4",
+    "decor_c2_1",
+    "decor_c2_2",
+    "decor_c2_3",
+    "decor_c2_4",
+    "decor_c3_1",
+    "decor_c3_2",
+    "decor_c3_3",
+    "decor_c3_4",
+    "decor_c4_1",
+    "decor_c4_2",
+    "decor_c4_3",
+    "decor_c4_4",
+    "decor_c5_1",
+    "decor_c5_2",
+    "decor_c5_3",
+    "decor_c5_4",
+    "decor_c6_1",
+    "decor_c6_2",
+    "decor_c6_3",
+    "decor_c6_4"
+  ],
+  "allEnabled": {
+    "version": 1,
+    "selectedSceneId": 1,
+    "enabledDecorIds": [
+      "decor_c1_1",
+      "decor_c1_2",
+      "decor_c1_3",
+      "decor_c1_4",
+      "decor_c2_1",
+      "decor_c2_2",
+      "decor_c2_3",
+      "decor_c2_4",
+      "decor_c3_1",
+      "decor_c3_2",
+      "decor_c3_3",
+      "decor_c3_4",
+      "decor_c4_1",
+      "decor_c4_2",
+      "decor_c4_3",
+      "decor_c4_4",
+      "decor_c5_1",
+      "decor_c5_2",
+      "decor_c5_3",
+      "decor_c5_4",
+      "decor_c6_1",
+      "decor_c6_2",
+      "decor_c6_3",
+      "decor_c6_4"
+    ]
+  }
+}

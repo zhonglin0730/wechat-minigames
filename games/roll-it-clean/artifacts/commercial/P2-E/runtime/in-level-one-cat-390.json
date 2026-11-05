@@ -1,0 +1,1350 @@
+{
+  "name": "in-level-one-cat",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-E/screenshots/in-level-one-cat-390.png",
+  "state": {
+    "stageIndex": 0,
+    "stageCleared": false,
+    "rolling": [
+      "key"
+    ],
+    "mistakes": {
+      "limit": null,
+      "remaining": null,
+      "errors": 0,
+      "continueUsed": false,
+      "failed": false,
+      "completed": false,
+      "canContinue": false,
+      "stars": null
+    },
+    "hint": {
+      "used": false
+    },
+    "layout": {
+      "boardX": -37.33209388533663,
+      "boardY": -49.40315959369557,
+      "boardScale": 1.3853757680187249
+    },
+    "art": {
+      "status": "ready",
+      "loaded": [
+        "felt",
+        "background",
+        "orange",
+        "ragdoll",
+        "siamese",
+        "black",
+        "celebration",
+        "title",
+        "score",
+        "banner",
+        "button",
+        "combo",
+        "pill"
+      ],
+      "failed": []
+    },
+    "combo": 1,
+    "score": 100,
+    "maxCombo": 1,
+    "total": 0,
+    "bests": {},
+    "delta": 0,
+    "newRecord": false,
+    "storageSaved": true,
+    "effects": {
+      "floats": [
+        {
+          "combo": 1,
+          "x": 220,
+          "y": 300,
+          "time": 60.29999999701977
+        }
+      ],
+      "bursts": []
+    },
+    "level": 1,
+    "won": false,
+    "removed": [
+      "key"
+    ],
+    "feedback": {
+      "shaken": "",
+      "highlighted": []
+    },
+    "ribbons": [
+      {
+        "id": "base",
+        "x": 55,
+        "y": 285,
+        "length": 230,
+        "width": 30,
+        "angle": 0,
+        "axis": "h",
+        "z": 0,
+        "color": 0,
+        "from": "start"
+      },
+      {
+        "id": "key",
+        "x": 235,
+        "y": 245,
+        "length": 110,
+        "width": 30,
+        "angle": 90,
+        "axis": "h",
+        "z": 1,
+        "color": 2,
+        "from": "end"
+      },
+      {
+        "id": "side",
+        "x": 50.4066084432861,
+        "y": 444.0991124735463,
+        "length": 105,
+        "width": 30,
+        "angle": -15,
+        "axis": "h",
+        "z": 0,
+        "color": 3,
+        "from": "end"
+      }
+    ],
+    "available": [
+      "base",
+      "side"
+    ],
+    "blockers": [
+      {
+        "id": "base",
+        "by": []
+      },
+      {
+        "id": "key",
+        "by": []
+      },
+      {
+        "id": "side",
+        "by": []
+      }
+    ],
+    "recruitment": {
+      "data": {
+        "version": 2,
+        "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+        "collection": {
+          "highestMainLevelCleared": 120,
+          "ownedCats": [
+            "orange",
+            "calico"
+          ],
+          "freeTickets": 7,
+          "duplicateMarks": 0,
+          "consecutiveDuplicates": 0
+        },
+        "draws": {},
+        "exchanges": {},
+        "firstRecruitmentTicketGranted": true,
+        "pendingMainLevels": []
+      },
+      "saved": true,
+      "pendingMainLevels": []
+    },
+    "permanent": {
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "offline-contract:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "offline-contract:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "offline-contract:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "offline-contract:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-15",
+          "mainLevel": 15,
+          "recordKey": "offline-contract:15",
+          "key": "[\"local-development-account\",\"main-15\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-20",
+          "mainLevel": 20,
+          "recordKey": "offline-contract:20",
+          "key": "[\"local-development-account\",\"main-20\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-25",
+          "mainLevel": 25,
+          "recordKey": "offline-contract:25",
+          "key": "[\"local-development-account\",\"main-25\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-30",
+          "mainLevel": 30,
+          "recordKey": "offline-contract:30",
+          "key": "[\"local-development-account\",\"main-30\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-35",
+          "mainLevel": 35,
+          "recordKey": "offline-contract:35",
+          "key": "[\"local-development-account\",\"main-35\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-40",
+          "mainLevel": 40,
+          "recordKey": "offline-contract:40",
+          "key": "[\"local-development-account\",\"main-40\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-45",
+          "mainLevel": 45,
+          "recordKey": "offline-contract:45",
+          "key": "[\"local-development-account\",\"main-45\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-50",
+          "mainLevel": 50,
+          "recordKey": "offline-contract:50",
+          "key": "[\"local-development-account\",\"main-50\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-55",
+          "mainLevel": 55,
+          "recordKey": "offline-contract:55",
+          "key": "[\"local-development-account\",\"main-55\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-60",
+          "mainLevel": 60,
+          "recordKey": "offline-contract:60",
+          "key": "[\"local-development-account\",\"main-60\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-65",
+          "mainLevel": 65,
+          "recordKey": "offline-contract:65",
+          "key": "[\"local-development-account\",\"main-65\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-70",
+          "mainLevel": 70,
+          "recordKey": "offline-contract:70",
+          "key": "[\"local-development-account\",\"main-70\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-75",
+          "mainLevel": 75,
+          "recordKey": "offline-contract:75",
+          "key": "[\"local-development-account\",\"main-75\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-80",
+          "mainLevel": 80,
+          "recordKey": "offline-contract:80",
+          "key": "[\"local-development-account\",\"main-80\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-85",
+          "mainLevel": 85,
+          "recordKey": "offline-contract:85",
+          "key": "[\"local-development-account\",\"main-85\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-90",
+          "mainLevel": 90,
+          "recordKey": "offline-contract:90",
+          "key": "[\"local-development-account\",\"main-90\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-95",
+          "mainLevel": 95,
+          "recordKey": "offline-contract:95",
+          "key": "[\"local-development-account\",\"main-95\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-100",
+          "mainLevel": 100,
+          "recordKey": "offline-contract:100",
+          "key": "[\"local-development-account\",\"main-100\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-105",
+          "mainLevel": 105,
+          "recordKey": "offline-contract:105",
+          "key": "[\"local-development-account\",\"main-105\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-110",
+          "mainLevel": 110,
+          "recordKey": "offline-contract:110",
+          "key": "[\"local-development-account\",\"main-110\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-115",
+          "mainLevel": 115,
+          "recordKey": "offline-contract:115",
+          "key": "[\"local-development-account\",\"main-115\"]",
+          "source": "whole-completion"
+        },
+        {
+          "permanentId": "main-120",
+          "mainLevel": 120,
+          "recordKey": "offline-contract:120",
+          "key": "[\"local-development-account\",\"main-120\"]",
+          "source": "whole-completion"
+        }
+      ],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-15\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",1,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-20\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-25\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-30\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-35\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",2,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-40\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c2_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c2_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-45\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-50\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-55\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",3,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-60\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c3_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c3_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-65\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-70\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-75\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",4,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-80\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c4_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c4_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-85\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-90\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-95\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",5,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-100\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c5_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c5_4"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-105\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-110\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_2"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-115\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_3\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_3"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-120\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",6,\"chapter_first_clear_ticket\"]",
+          "kind": "chapter-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-120\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c6_4\"]",
+          "kind": "decor",
+          "itemId": "decor_c6_4"
+        }
+      ]
+    },
+    "collection": {
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+      "draw_tickets": 7,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0,
+      "pityRemaining": 2,
+      "pity": false,
+      "canDraw": true,
+      "canExchange": false,
+      "video": "not-integrated",
+      "nextAchievement": null,
+      "unlocked": [
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "exchangeCandidates": [
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "cats": [
+        {
+          "id": "orange",
+          "name": "小橘",
+          "acquisition": "initial_owned",
+          "unlockMainLevel": 0,
+          "poolWeight": 0,
+          "status": "owned",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "calico",
+          "name": "花花",
+          "acquisition": "first_clear_direct_grant",
+          "unlockMainLevel": 1,
+          "poolWeight": 0,
+          "status": "owned",
+          "normalPercent": 0,
+          "pityPercent": 0
+        },
+        {
+          "id": "black",
+          "name": "墨墨",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 3,
+          "poolWeight": 25,
+          "status": "unowned",
+          "normalPercent": 25,
+          "pityPercent": 25
+        },
+        {
+          "id": "tabby",
+          "name": "阿狸",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 10,
+          "poolWeight": 25,
+          "status": "unowned",
+          "normalPercent": 25,
+          "pityPercent": 25
+        },
+        {
+          "id": "british",
+          "name": "团团",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 20,
+          "poolWeight": 15,
+          "status": "unowned",
+          "normalPercent": 15,
+          "pityPercent": 15
+        },
+        {
+          "id": "siamese",
+          "name": "点点",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 40,
+          "poolWeight": 15,
+          "status": "unowned",
+          "normalPercent": 15,
+          "pityPercent": 15
+        },
+        {
+          "id": "american",
+          "name": "银豆",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 70,
+          "poolWeight": 15,
+          "status": "unowned",
+          "normalPercent": 15,
+          "pityPercent": 15
+        },
+        {
+          "id": "ragdoll",
+          "name": "糯糯",
+          "acquisition": "achievement_unlocked_recruitment_pool",
+          "unlockMainLevel": 100,
+          "poolWeight": 5,
+          "status": "unowned",
+          "normalPercent": 5,
+          "pityPercent": 5
+        }
+      ]
+    },
+    "companionCat": "orange",
+    "daily": {
+      "day": "2026-11-06",
+      "unlocked": true,
+      "count": 0,
+      "claimed": false,
+      "pending": 0,
+      "waitingForDraw": false,
+      "duplicate": false,
+      "question": {
+        "questionDate": "2026-11-06",
+        "listVersion": "featured-fixture-list-v1",
+        "questionId": "placeholder-main-1"
+      },
+      "completed": false,
+      "canResume": false,
+      "localSimulation": true
+    },
+    "sceneDisplay": {
+      "version": 1,
+      "selectedSceneId": 6,
+      "enabledDecorIds": [
+        "decor_c1_1",
+        "decor_c1_2",
+        "decor_c1_3",
+        "decor_c1_4",
+        "decor_c2_1",
+        "decor_c2_2",
+        "decor_c2_3",
+        "decor_c2_4",
+        "decor_c3_1",
+        "decor_c3_2",
+        "decor_c3_3",
+        "decor_c3_4",
+        "decor_c4_1",
+        "decor_c4_2",
+        "decor_c4_3",
+        "decor_c4_4",
+        "decor_c5_1",
+        "decor_c5_2",
+        "decor_c5_3",
+        "decor_c5_4",
+        "decor_c6_1",
+        "decor_c6_2",
+        "decor_c6_3",
+        "decor_c6_4"
+      ],
+      "activeSceneId": 6,
+      "previewSceneId": 6,
+      "scenes": [
+        {
+          "id": 1,
+          "name": "阳光窗台",
+          "opensAfter": 0,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c1_1",
+              "name": "猫爪杯垫",
+              "chapterId": 1,
+              "slotIndex": 1,
+              "mainLevel": 5,
+              "scene": "阳光窗台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c1_2",
+              "name": "小陶花瓶",
+              "chapterId": 1,
+              "slotIndex": 2,
+              "mainLevel": 10,
+              "scene": "阳光窗台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c1_3",
+              "name": "月牙抱枕",
+              "chapterId": 1,
+              "slotIndex": 3,
+              "mainLevel": 15,
+              "scene": "阳光窗台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c1_4",
+              "name": "条纹软毯",
+              "chapterId": 1,
+              "slotIndex": 4,
+              "mainLevel": 20,
+              "scene": "阳光窗台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "手作书桌",
+          "opensAfter": 20,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c2_1",
+              "name": "彩色笔筒",
+              "chapterId": 2,
+              "slotIndex": 1,
+              "mainLevel": 25,
+              "scene": "手作书桌",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c2_2",
+              "name": "纸卷托盘",
+              "chapterId": 2,
+              "slotIndex": 2,
+              "mainLevel": 30,
+              "scene": "手作书桌",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c2_3",
+              "name": "小木书架",
+              "chapterId": 2,
+              "slotIndex": 3,
+              "mainLevel": 35,
+              "scene": "手作书桌",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c2_4",
+              "name": "蘑菇台灯",
+              "chapterId": 2,
+              "slotIndex": 4,
+              "mainLevel": 40,
+              "scene": "手作书桌",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "软垫客厅",
+          "opensAfter": 40,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c3_1",
+              "name": "毛线篮",
+              "chapterId": 3,
+              "slotIndex": 1,
+              "mainLevel": 45,
+              "scene": "软垫客厅",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c3_2",
+              "name": "猫掌靠垫",
+              "chapterId": 3,
+              "slotIndex": 2,
+              "mainLevel": 50,
+              "scene": "软垫客厅",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c3_3",
+              "name": "低脚茶几",
+              "chapterId": 3,
+              "slotIndex": 3,
+              "mainLevel": 55,
+              "scene": "软垫客厅",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c3_4",
+              "name": "云朵猫窝",
+              "chapterId": 3,
+              "slotIndex": 4,
+              "mainLevel": 60,
+              "scene": "软垫客厅",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "绿植阳台",
+          "opensAfter": 60,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c4_1",
+              "name": "陶土花盆",
+              "chapterId": 4,
+              "slotIndex": 1,
+              "mainLevel": 65,
+              "scene": "绿植阳台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c4_2",
+              "name": "小风铃",
+              "chapterId": 4,
+              "slotIndex": 2,
+              "mainLevel": 70,
+              "scene": "绿植阳台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c4_3",
+              "name": "藤编坐垫",
+              "chapterId": 4,
+              "slotIndex": 3,
+              "mainLevel": 75,
+              "scene": "绿植阳台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c4_4",
+              "name": "阳光吊床",
+              "chapterId": 4,
+              "slotIndex": 4,
+              "mainLevel": 80,
+              "scene": "绿植阳台",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "暖灯茶室",
+          "opensAfter": 80,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c5_1",
+              "name": "陶瓷茶杯",
+              "chapterId": 5,
+              "slotIndex": 1,
+              "mainLevel": 85,
+              "scene": "暖灯茶室",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c5_2",
+              "name": "饼干盘",
+              "chapterId": 5,
+              "slotIndex": 2,
+              "mainLevel": 90,
+              "scene": "暖灯茶室",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c5_3",
+              "name": "磨砂暖灯",
+              "chapterId": 5,
+              "slotIndex": 3,
+              "mainLevel": 95,
+              "scene": "暖灯茶室",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c5_4",
+              "name": "格纹软椅",
+              "chapterId": 5,
+              "slotIndex": 4,
+              "mainLevel": 100,
+              "scene": "暖灯茶室",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "屋顶星夜",
+          "opensAfter": 100,
+          "open": true,
+          "slots": [
+            {
+              "id": "decor_c6_1",
+              "name": "星星摆件",
+              "chapterId": 6,
+              "slotIndex": 1,
+              "mainLevel": 105,
+              "scene": "屋顶星夜",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c6_2",
+              "name": "小夜灯",
+              "chapterId": 6,
+              "slotIndex": 2,
+              "mainLevel": 110,
+              "scene": "屋顶星夜",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c6_3",
+              "name": "月亮软垫",
+              "chapterId": 6,
+              "slotIndex": 3,
+              "mainLevel": 115,
+              "scene": "屋顶星夜",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            },
+            {
+              "id": "decor_c6_4",
+              "name": "星光帐篷",
+              "chapterId": 6,
+              "slotIndex": 4,
+              "mainLevel": 120,
+              "scene": "屋顶星夜",
+              "owned": true,
+              "enabled": true,
+              "placeholder": true
+            }
+          ]
+        }
+      ]
+    },
+    "displayedCats": [
+      "orange"
+    ],
+    "levelLabel": "第 1 关",
+    "challengeId": "challenge-1",
+    "snapshot": {
+      "version": 1,
+      "challengeId": "challenge-1",
+      "levelId": 1,
+      "contentVersion": "single-v1:b585cf24",
+      "rulesVersion": 1,
+      "stageIndex": 0,
+      "status": "playing",
+      "remaining": [
+        "base",
+        "side"
+      ],
+      "opportunities": null,
+      "totalErrors": 0,
+      "score": 100,
+      "combo": 1,
+      "maxCombo": 1,
+      "hint": {
+        "used": false
+      },
+      "continue": {
+        "used": false
+      },
+      "failureResolution": null,
+      "pendingReward": null
+    },
+    "snapshotDiagnostic": {
+      "writeBlocked": false,
+      "restored": false
+    },
+    "gestures": {
+      "submissions": 42,
+      "last": {
+        "gestureId": 42,
+        "target": "ribbon:1:key",
+        "distance": 0,
+        "reason": "confirmed"
+      },
+      "active": []
+    },
+    "screen": "playing",
+    "tutorial": false,
+    "failure": {
+      "reason": "soft-failure",
+      "freeContinueAvailable": false
+    },
+    "progress": {
+      "version": 3,
+      "bests": {},
+      "currentLevel": 1,
+      "unlockedLevel": 1,
+      "tutorialDone": true,
+      "soundEnabled": false,
+      "freeContinueUsed": false,
+      "failureStreaks": {},
+      "mistakeRuleSeen": false,
+      "continueData": {
+        "version": 1,
+        "migrationIds": [
+          "commercial-v1.1-teaching-continue-v1"
+        ],
+        "tutorial": {
+          "eligible": false,
+          "claimed": false
+        },
+        "challengeSequence": 1,
+        "requestSequence": 0,
+        "failures": {},
+        "requests": {},
+        "emergencyDays": {},
+        "teachingMigration": {
+          "id": "commercial-v1.1-teaching-continue-v1",
+          "evidence": "no-claim-evidence",
+          "restored": false
+        }
+      },
+      "challengeState": {
+        "version": 1,
+        "current": {
+          "version": 1,
+          "challengeId": "challenge-1",
+          "levelId": 1,
+          "contentVersion": "single-v1:b585cf24",
+          "rulesVersion": 1,
+          "stageIndex": 0,
+          "status": "playing",
+          "remaining": [
+            "base",
+            "side"
+          ],
+          "opportunities": null,
+          "totalErrors": 0,
+          "score": 100,
+          "combo": 1,
+          "maxCombo": 1,
+          "hint": {
+            "used": false
+          },
+          "continue": {
+            "used": false
+          },
+          "failureResolution": null,
+          "pendingReward": null
+        },
+        "pending": {}
+      }
+    },
+    "soundEnabled": false,
+    "viewport": {
+      "width": 390,
+      "canvasHeight": 844,
+      "unit": 1.0833333333333333,
+      "height": 779.0769230769231,
+      "header": {
+        "x": 12,
+        "y": 11.384615384615385,
+        "w": 336,
+        "h": 48
+      },
+      "hud": {
+        "x": 16,
+        "y": 61.38461538461539,
+        "w": 328,
+        "h": 44
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      },
+      "decoration": {
+        "x": 12,
+        "y": 723.6923076923077,
+        "w": 336,
+        "h": 44
+      },
+      "cats": [
+        {
+          "key": "orange",
+          "x": 12,
+          "y": 723.6923076923077,
+          "w": 50,
+          "h": 44
+        },
+        {
+          "key": "black",
+          "x": 298,
+          "y": 723.6923076923077,
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "homePanel": {
+        "x": 12,
+        "y": 71.38461538461539,
+        "w": 336,
+        "h": 680.3076923076924
+      },
+      "homeCenter": 435.03846153846155,
+      "top": 7.384615384615385,
+      "bottom": 7.384615384615385
+    },
+    "controls": [
+      {
+        "id": "hint",
+        "label": "提示",
+        "x": 224,
+        "y": 11.384615384615385,
+        "w": 56,
+        "h": 50,
+        "primary": false,
+        "disabled": false
+      },
+      {
+        "id": "pause",
+        "label": "暂停",
+        "x": 288,
+        "y": 11.384615384615385,
+        "w": 60,
+        "h": 50,
+        "primary": false
+      }
+    ]
+  },
+  "texts": [
+    {
+      "label": "第 1 关",
+      "left": 21.666667461395264,
+      "right": 87.61994238217449,
+      "top": 26.41666763562423,
+      "bottom": 48.08333509701949
+    },
+    {
+      "label": "本关分",
+      "left": 49.83343434334165,
+      "right": 95.33323764800662,
+      "top": 63.25000231999618,
+      "bottom": 80.58333628911238
+    },
+    {
+      "label": "100",
+      "left": 47.6558162367337,
+      "right": 97.51085575461457,
+      "top": 86.0000031544612,
+      "bottom": 106.5833372427867
+    },
+    {
+      "label": "连击",
+      "left": 179.83340605100238,
+      "right": 210.16660825411236,
+      "top": 63.25000231999618,
+      "bottom": 80.58333628911238
+    },
+    {
+      "label": "×1",
+      "left": 172.60748351931488,
+      "right": 217.39253078579986,
+      "top": 86.0000031544612,
+      "bottom": 106.5833372427867
+    },
+    {
+      "label": "总分",
+      "left": 302.2500772078856,
+      "right": 332.5832794109956,
+      "top": 63.25000231999618,
+      "bottom": 80.58333628911238
+    },
+    {
+      "label": "0",
+      "left": 309.10750505646047,
+      "right": 325.72585156242076,
+      "top": 86.0000031544612,
+      "bottom": 106.5833372427867
+    },
+    {
+      "label": "开发占位",
+      "left": 318.5000447432212,
+      "right": 361.83331354459006,
+      "top": 786.1666955030881,
+      "bottom": 799.1666959799253
+    },
+    {
+      "label": "1",
+      "left": 308.8041812996071,
+      "right": 315.1958415885765,
+      "top": 812.1666964567625,
+      "bottom": 820.8333634413206
+    },
+    {
+      "label": "2",
+      "left": 327.22084864179305,
+      "right": 333.6125089307625,
+      "top": 812.1666964567625,
+      "bottom": 820.8333634413206
+    },
+    {
+      "label": "3",
+      "left": 345.63751598397903,
+      "right": 352.02917627294846,
+      "top": 812.1666964567625,
+      "bottom": 820.8333634413206
+    },
+    {
+      "label": "4",
+      "left": 364.054183326165,
+      "right": 370.44584361513444,
+      "top": 812.1666964567625,
+      "bottom": 820.8333634413206
+    },
+    {
+      "label": "1 / 3",
+      "left": 177.48464090951165,
+      "right": 212.5153733956031,
+      "top": 801.3333627260648,
+      "bottom": 818.666696695181
+    },
+    {
+      "label": "提示",
+      "left": 255.66664298375326,
+      "right": 290.3333770434074,
+      "top": 30.750001127903282,
+      "bottom": 48.08333509701949
+    },
+    {
+      "label": "暂停",
+      "left": 327.16664560635763,
+      "right": 361.83337966601175,
+      "top": 29.66666775483352,
+      "bottom": 49.166668470089256
+    }
+  ],
+  "width": 390,
+  "documentWidth": 390
+}

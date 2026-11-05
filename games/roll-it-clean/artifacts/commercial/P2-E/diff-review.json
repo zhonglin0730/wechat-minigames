@@ -1,0 +1,80 @@
+{
+  "review": "逐处必要性自审；无无关重构/新依赖/新正式素材/旧断言放松。",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "reason": "新增P2-E当前交接、开章/固定槽/占位与复用约束，P2-D标历史；D01/D02待确认保留。"
+    },
+    {
+      "path": "src/core/progress.ts",
+      "reason": "识别并保留可选外观存档，不当成未知旧经济字段。"
+    },
+    {
+      "path": "src/core/scene-display.ts",
+      "reason": "仅场景开放、固定槽选择、所有权与schema边界，不改奖励逻辑。"
+    },
+    {
+      "path": "src/copy.ts",
+      "reason": "新增纪念页与占位/锁态短文案，集中管理玩家文案。"
+    },
+    {
+      "path": "src/render/product.ts",
+      "reason": "接入整档保存、纪念页与外观占位；保持关内一只猫与游戏区。"
+    },
+    {
+      "path": "tests/scene-display.test.ts",
+      "reason": "56项开章/24槽/拒写/坏档/共存/纯外观定向回归。"
+    },
+    {
+      "path": "tests/p2-a2-scope.test.mjs",
+      "reason": "旧中文路径和原图保护转到当前P2-E授权范围，断言保留。"
+    },
+    {
+      "path": "tests/p2-b-scope.test.mjs",
+      "reason": "12样板与依赖保护保留，旧授权平台接线检查加强为平台/奖励/招募原字节保护。"
+    },
+    {
+      "path": "scripts/p2-e-scope.mjs",
+      "reason": "固定1574a2f授权范围，保护P2-D规则和全部其他已有源码。"
+    },
+    {
+      "path": "scripts/p2-e-fixtures.mjs",
+      "reason": "离线共享合同fixture只使用P2-D原函数构造回执，不进默认包。"
+    },
+    {
+      "path": "scripts/verify-p2-e-scope.mjs",
+      "reason": "范围与原字节证据输出。"
+    },
+    {
+      "path": "scripts/verify-p2-e-contract.mjs",
+      "reason": "逐字段核revision及招募上界证明。"
+    },
+    {
+      "path": "scripts/verify-p2-e-browser.mjs",
+      "reason": "改前留存、60张三尺寸Chrome实渲染/真实触摸与资源失败。"
+    },
+    {
+      "path": "scripts/verify-p2-e-wechat.mjs",
+      "reason": "本次新包的六景24槽、冷恢复/失败/坏档和ES2020桩。"
+    },
+    {
+      "path": "scripts/validate-p2-e.mjs",
+      "reason": "固定24步完整日志、临时旧专项、finally字节恢复。"
+    },
+    {
+      "path": "scripts/report-p2-e.mjs",
+      "reason": "本轮HTML及JSON证据、构建大小/sha与逐条验收。"
+    },
+    {
+      "path": "scripts/verify-p2-e.mjs",
+      "reason": "报告Chrome三尺寸、断链、无外网与溢出检查。"
+    }
+  ],
+  "unverified": [
+    "微信真机、低端P95/帧率/内存、Cocos编辑器待验；Chrome与微信API桩不替代真机。",
+    "六景和24装饰均为明确开发占位，完整美术/音频在P4-C；未新增120关正式内容。",
+    "D01/D02按建议默认，待钟麟确认；P2-F经济审查、D06正式随机奖励平台/素材适用要求仍待对应任务。",
+    "D07单实例本地合同；无真实后端/云账号/真实广告/跨设备事务或发布。",
+    "未执行git add、commit、push，未发送消息或发布任何外部变更。"
+  ]
+}
