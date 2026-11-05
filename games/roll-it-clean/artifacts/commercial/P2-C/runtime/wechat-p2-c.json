@@ -1,0 +1,19 @@
+{
+  "main1To3": true,
+  "featuredNoMainReward": true,
+  "duplicateAcrossEntries": true,
+  "oneDailyGrant": true,
+  "offlineColdRestore": true,
+  "offlineAcceptedDay": "2026-11-06",
+  "crossMidnight": {
+    "questionDay": "2026-11-04",
+    "completionDay": "2026-11-05"
+  },
+  "badDataRefused": true,
+  "removedBuiltins": [
+    "Object.hasOwn",
+    "Array.at",
+    "Array.findLast"
+  ],
+  "realDevice": false
+}

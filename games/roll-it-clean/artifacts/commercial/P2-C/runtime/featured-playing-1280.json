@@ -1,0 +1,125 @@
+{
+  "name": "featured-playing",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "screenshot": "artifacts/commercial/P2-C/screenshots/featured-playing-1280.png",
+  "screen": "playing",
+  "daily": {
+    "day": "2026-11-04",
+    "unlocked": false,
+    "count": 0,
+    "claimed": false,
+    "pending": 0,
+    "waitingForDraw": false,
+    "duplicate": false,
+    "question": {
+      "questionDate": "2026-11-04",
+      "listVersion": "featured-fixture-list-v1",
+      "questionId": "placeholder-main-1"
+    },
+    "completed": false,
+    "canResume": true,
+    "localSimulation": true
+  },
+  "texts": [
+    {
+      "label": "精选 11-04",
+      "left": 25.555555820465088,
+      "right": 152.23432825856617,
+      "top": 29.722222530323524,
+      "bottom": 56.55555614181187
+    },
+    {
+      "label": "本关分",
+      "left": 58.777895371120394,
+      "right": 112.4443286259957,
+      "top": 73.16666742511417,
+      "bottom": 93.61111208148624
+    },
+    {
+      "label": "0",
+      "left": 75.8105489324198,
+      "right": 95.41167506469628,
+      "top": 100.00000103660251,
+      "bottom": 124.27777906604435
+    },
+    {
+      "label": "连击",
+      "left": 212.11119129922736,
+      "right": 247.88881346914422,
+      "top": 73.16666742511417,
+      "bottom": 93.61111208148624
+    },
+    {
+      "label": "×0",
+      "left": 203.58830853740346,
+      "right": 256.4116962309681,
+      "top": 100.00000103660251,
+      "bottom": 124.27777906604435
+    },
+    {
+      "label": "总分",
+      "left": 356.5000816848551,
+      "right": 392.27770385477197,
+      "top": 73.16666742511417,
+      "bottom": 93.61111208148624
+    },
+    {
+      "label": "0",
+      "left": 364.5883297036753,
+      "right": 384.1894558359518,
+      "top": 100.00000103660251,
+      "bottom": 124.27777906604435
+    },
+    {
+      "label": "0 / 3",
+      "left": 209.34085300011066,
+      "right": 250.65915176826093,
+      "top": 851.1111199337505,
+      "bottom": 871.5555645901226
+    },
+    {
+      "label": "提示",
+      "left": 301.5555196868045,
+      "right": 342.44448698891574,
+      "top": 34.833333694416545,
+      "bottom": 55.277778350788616
+    },
+    {
+      "label": "暂停",
+      "left": 385.88885389433926,
+      "right": 426.77782119645053,
+      "top": 33.55555590339329,
+      "bottom": 56.55555614181187
+    }
+  ],
+  "controls": [
+    {
+      "id": "hint",
+      "label": "提示",
+      "x": 224,
+      "y": 10.26086956521739,
+      "w": 56,
+      "h": 50,
+      "primary": false,
+      "disabled": false
+    },
+    {
+      "id": "pause",
+      "label": "暂停",
+      "x": 288,
+      "y": 10.26086956521739,
+      "w": 60,
+      "h": 50,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 106.26086956521739,
+    "w": 344,
+    "h": 539.8260869565219
+  }
+}

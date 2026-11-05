@@ -1,0 +1,300 @@
+{
+  "status": "passed",
+  "reviewer": "Codex实看Chrome原图与4列原尺寸拼图，桌面另裁画布辅助阅读",
+  "viewports": [
+    320,
+    390,
+    1280
+  ],
+  "reviewed": [
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/home-320.png",
+      "sha256": "6f1afbb3ce9448753e92a7818e5019f778a1c0280e8607511aeb5e2cf4892083",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-320.png",
+      "sha256": "e2cc52d04d1700a03784afe130baaaec0838a4e105485b633c1e301dcbf20d23",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-question-320.png",
+      "sha256": "ccfd557f7074369dea381f23f67a696b4685bf5437909a7767b72ce58262f865",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-playing-320.png",
+      "sha256": "d4d835d84b4446927bcc463736ff9356dcfbc1e1f5b7841e681c34b68b9338d6",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-320.png",
+      "sha256": "6ffc6658c1b0cd8c68af739748ba8daf99508f7726bb2dfa0474f4bd3c7d2e4b",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/same-set-different-entry-320.png",
+      "sha256": "3782fb3964a9966b4d71d45c938139b0fa591bc462ea736239338a81e78f5fe6",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/level-3-unlock-lookback-two-claimed-320.png",
+      "sha256": "ff9b727a4471faf9654e2b2a750c2603431e78754a55a3df40a25b88131d1964",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-320.png",
+      "sha256": "ac956f4ca366ec12c9f636d2d900f21cbbe1b75aeb36d8207c2b8f2ed02ced0e",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/two-distinct-ticket-claimed-320.png",
+      "sha256": "ff9b727a4471faf9654e2b2a750c2603431e78754a55a3df40a25b88131d1964",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/same-set-reordered-fixture-320.png",
+      "sha256": "ac956f4ca366ec12c9f636d2d900f21cbbe1b75aeb36d8207c2b8f2ed02ced0e",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/offline-pending-320.png",
+      "sha256": "8844004bcf170973ed34ea2e626a78a9b29b48ca9f824f965cf9128cd89b3638",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/offline-cold-restored-320.png",
+      "sha256": "8844004bcf170973ed34ea2e626a78a9b29b48ca9f824f965cf9128cd89b3638",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/online-accepted-next-day-320.png",
+      "sha256": "3dff9f408a36a45e7c8782e87d6751047aff28fa9f1675ad82185ee3d9d33e99",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/frozen-question-after-midnight-320.png",
+      "sha256": "36e91267d1313dc36aa2b0d017a4562daf36a2a3fcc3fd5275298d4f0ea9cc08",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/cross-midnight-featured-win-320.png",
+      "sha256": "daf63ffee6606784fe06588eaefdfc6127632b4ca4d6249f4b6ae7e12df9bb2d",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/cross-midnight-question-4-award-5-320.png",
+      "sha256": "dbfb08b945104a5af0e0c916a01703ea8c5a59e40c30ce5a7bef7ba4ce5e8482",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/home-390.png",
+      "sha256": "a6baa998f658d74b7317061dfc85d867e241d236a0f760c847200cc97dcf0a25",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-390.png",
+      "sha256": "74e68412d4624867ff3ad22dbe64a864ca30781efd21d2ab777596a6850bd636",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-question-390.png",
+      "sha256": "315aa70d46efc160caf02f3ba4ec07303994a85727f72c669647132c76548b52",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-playing-390.png",
+      "sha256": "fd97d3bae0b186d1c919c8a9676d44ea32325e060581c3f2b04a85646c181a8e",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-390.png",
+      "sha256": "8fdc6441b6ea50a8fe14a64814bb35bd6507ca24ac008cd63ce11ef63ee214d3",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/same-set-different-entry-390.png",
+      "sha256": "d094d3f3a87c1c6847cf2172936025ffa5d8aaca98ad59217dac4db116d055d0",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/level-3-unlock-lookback-two-claimed-390.png",
+      "sha256": "742d7e3c7f4f3f3f129875d885a91b923a7e12b5987e938b2fcc828978647358",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-390.png",
+      "sha256": "3b1ab0226e15c990c0be1dbec11c60519eac746cb05349effcf21bb261dde803",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/two-distinct-ticket-claimed-390.png",
+      "sha256": "742d7e3c7f4f3f3f129875d885a91b923a7e12b5987e938b2fcc828978647358",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/same-set-reordered-fixture-390.png",
+      "sha256": "3b1ab0226e15c990c0be1dbec11c60519eac746cb05349effcf21bb261dde803",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/offline-pending-390.png",
+      "sha256": "6e81498eef91a3d07c0320abb9633b50314310007722aac0fbed021f71422546",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/offline-cold-restored-390.png",
+      "sha256": "6e81498eef91a3d07c0320abb9633b50314310007722aac0fbed021f71422546",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/online-accepted-next-day-390.png",
+      "sha256": "b97d4e9620d3e79990b07fc9fbe2844ce97a059d1945b7b6bdef6c43937fa43a",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/frozen-question-after-midnight-390.png",
+      "sha256": "f43d3615022d18611fa1c5464407c9b65eea241df1200bcf0be3fee410508168",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/cross-midnight-featured-win-390.png",
+      "sha256": "1281b25480a87bbeb6e5c4cef820573a5e1d0bd78059253cc6b6545e509bb450",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/cross-midnight-question-4-award-5-390.png",
+      "sha256": "549189dca7e45ae309886d8dd46d733bfd9006c05566621eb591ce70e48cd529",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/home-1280.png",
+      "sha256": "1e77d84a023df7c0aaf086e6aed7edc998f9c7ca2adbe6faa33ccb187b9aa255",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-1280.png",
+      "sha256": "ec6bd8c0be49bfc954d6d8212eb851812492a27c2ae130e831e9d0c0cd4489dd",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-question-1280.png",
+      "sha256": "ca2542083f5e328f1d52e13940cbde918bd9df65490fa8f70f7c18c90a55b880",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-playing-1280.png",
+      "sha256": "8344523b751cce0eff8471cf5440c81b852d3fb2b8cf5f3a83e9f3756257c45d",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-1280.png",
+      "sha256": "851471ffe7b6d1c838f823f44547fdf436dd5df900e00aaebab04c795300c462",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/same-set-different-entry-1280.png",
+      "sha256": "fd83c01bec8a4fe55fd62992c97bb9816b355cbbeb2d5f6c5d882c631dad1173",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/level-3-unlock-lookback-two-claimed-1280.png",
+      "sha256": "a77538eaaa482ac5367a3554407186fff5d376d4b4e21b4ad49774dc3981f09c",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-1280.png",
+      "sha256": "e7e86658a78f75201f6880980cd9ff7623940d4fae564368b7b725afb23ea98b",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/two-distinct-ticket-claimed-1280.png",
+      "sha256": "a77538eaaa482ac5367a3554407186fff5d376d4b4e21b4ad49774dc3981f09c",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/same-set-reordered-fixture-1280.png",
+      "sha256": "e7e86658a78f75201f6880980cd9ff7623940d4fae564368b7b725afb23ea98b",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/offline-pending-1280.png",
+      "sha256": "645b235885b042c8840ca45e245c2435d5e41b6bf0f9bdba661ec50d76521273",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/offline-cold-restored-1280.png",
+      "sha256": "645b235885b042c8840ca45e245c2435d5e41b6bf0f9bdba661ec50d76521273",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/online-accepted-next-day-1280.png",
+      "sha256": "21f216ed5d4f6e8158e9e58a9f948abdab92e39711ce633dc56d2d6c07b3e58e",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/frozen-question-after-midnight-1280.png",
+      "sha256": "26478747650f73c20b9e16777b59ac976324851a14e623f4987cba5b4b189960",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/cross-midnight-featured-win-1280.png",
+      "sha256": "2fda7155841a6afab8e47bdf8bef5b97f6842298771a1ff9f610855d51af3fbe",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    },
+    {
+      "path": "artifacts/commercial/P2-C/screenshots/cross-midnight-question-4-award-5-1280.png",
+      "sha256": "be59922e79cbfb5a534da787649a7e26c6bf1dad14d3100d60eab14c24020027",
+      "status": "通过",
+      "notes": "文字完整、无逐字换行或溢出，按钮在画布内；关内题日与控件均在盘面之外；题日/接纳日、待同步与已领取状态可辨"
+    }
+  ],
+  "realDevice": false
+}

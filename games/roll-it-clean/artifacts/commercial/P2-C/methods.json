@@ -1,0 +1,41 @@
+{
+  "authority": "revision.json为合同依据；D07单机本地开发合同。D02按建议默认，待钟麟确认；改策略只影响待同步归日函数completionDayFromAcceptance。backlog第20行的待决限制未被当作真实权益授权；本片按用户明确指令推进本地合同。",
+  "featured": "每天1题。固定featured-fixture-list-v1 / placeholder-main-1，只读引用已验收主线关1，不改坐标；可见标注开发占位题、非正式精选题库。题日和题单版本在新挑战开始时冻结，恢复同challenge沿用原题；只看题页不提前冻结，免费重来新challenge按当天取题。旧42/120简报未进入运行题库。",
+  "isolation": "featuredRecords按[questionDate,listVersion,questionId]独立命名空间；active保存冻结题与独立快照。复用同一createGame规则而在切入口时装载各自records，主线快照保留。精选不写主线bests/解锁/教学标记，不调用completeMainLevel，因此无花花、关3永久券、章奖或精选专属货币。只有已接纳的整关完成可参与通用日券。",
+  "canonical": "canonicalContentIdentity从真实stages的frame、长度、宽度、卷向、z生成完整排序布局集合串，忽略entry_mode、display_date、retry_id、skin_or_palette和同布局集合顺序/重复幕。不给入口、日期、关名或contentSet缓存决定内容身份，不使用短哈希碰撞替代。",
+  "events": "真实单幕主线只在onComplete触发；多幕主线只在whole-run的level_completed触发；精选同样只在整关清空入队。事件记录type、canonicalIdentity、questionDate、entryMode、challengeId与本地eventId。单幕/中间幕、失败、弃局、续玩中途均没有日券事实；重放eventId不变。",
+  "day": "D02归日仅取serverAccept(event)的accepted/serverDay，题日与客户端Date均不参与奖日凭证。11月4日开局的精选在11月5日完成，题日仍为4日，接纳日与日券事实归5日。离线完成在6日首次接纳则归6日。平台默认createLocalServerAccept用设备时间模拟北京时间，明确显示本地模拟接纳，绝非可信服务器时间；P3-E替换服务端题单、时钟与事务。",
+  "queue": "Progress.version=3追加可选dailyData.version=1，沿用原存储键。仅字段缺失初始化空合同且冷载不写；未知/坏队列/回执/快照/账号结构阻止全部写入。完成先将队列和整关成绩/招募事实整条持久化；拒绝/离线保持队列。接纳后出队、更新集合事实、发券回执及招募余额同次Progress替换。写失败保留durable队列，实例内记首次回执并在重试时复用。持续拒写后杀进程只保证最近成功全档；未落盘接纳回执依赖未来真实服务端重放，本地桩不能承诺跨进程权威首次接纳日。",
+  "ticket": "同账号接纳日内2个不同canonical集合，发1张draw_tickets；唯一键[account_id,completion_day_key,daily_two_distinct_ticket]持久幂等。发券通过recruitment的settle→save整条替换，不动印、所有权或保底。prepared期间持久化已接纳事实但不发券，原rewarded/dismissed/unavailable终态同次结算日券；券prepared同时扣原券补日券。grant拒写/冷载/100次重试覆盖。",
+  "unlock": "只以关3首通永久券回执证明任务已开放，不从更高关事实推断。开放前事实仍存；接纳时记录任务已开放的当日资格，开放当天回看同日已接纳的1/2集合，其他日不开启补发。prepared期间关3事实沿P2-A2队列，抽卡终态后补永久券并结算同日资格。",
+  "ui": "首页每日精选入口显示题日和完成状态；独立题页可继续/免费重来。日券卡显示未开放、0/1/2种、已领取、待同步N条、联网确认后计入当日、同一关换入口不重复计数，以及精选最近题日/接纳日。没有商城、价格、分享得券、新货币或新素材。所有可见文案在src/copy.ts，共享Canvas两端同一布局。",
+  "screenshots": {
+    "count": 48,
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "manualReview": "所有原图已实看，SHA-256匹配visual-review.json",
+    "fixtureBoundary": "Chrome构建preview，真实touchscreen.tap按钮/卷端；固定时钟、离线状态、已有关3开放档为本地fixture。开放前主线1→2→3和精选实际清空。反序截图由只读关1/2生成同集合反序的两条本地接纳事实，UI验证仍1种；runtime/reordered-fixture.json保留原身份。未冒称正式题库/真实服务端或微信真机。"
+  },
+  "protection": "沿用P1-17 snapshotEvidence/restoreEvidence，冻结并逐字节保护P1/P2-A/P2-A2/P2-B、已提交dist及开工已有未跟踪/忽略文件。P2-C旧范围基线3943539；旧A2/B范围回归仅转入当前授权范围，中文路径、>1MiB原图与12样板10源码检查仍保留。旧报告/范围脚本不改。",
+  "performance": "无新依赖/素材/SDK。布局集合元数据在内容初始化时生成，事件规范身份在整关完成边界计算；联网与写档在事件边界触发，不逐帧计算规范身份或调用serverAccept。微信target=es2020，桩移除Object.hasOwn、Array.at、Array.findLast后跑主路径；离线证明/fixture工具/样板不进入默认微信包。包体使用本次构建实值；低端P95、内存与网络真实成本尚待真机/P3。",
+  "tests": {
+    "all": 1135,
+    "daily": 58,
+    "other": 1077,
+    "bounds": [
+      16,
+      10
+    ],
+    "noTestDeletions": true
+  },
+  "boundaries": [
+    "D02按建议默认，待钟麟确认；改策略只影响待同步归日函数。",
+    "真实服务端题单/服务器时间/日券事务在P3-E；云账号/跨设备在P3-A，本片本地账号固定为local-development-account。",
+    "P2-D章券/24赠品/历史权益全量迁移、真实广告与频控P3-C/D、正式题库P4-B和P4资产发行未做。",
+    "微信真机、低端绘帧/输入P95/内存、真实广告与Cocos未验；Chrome/微信API桩不等于真机。",
+    "未执行git add、commit、push或其他Git写操作；已提交dist保持85320原字节。"
+  ]
+}

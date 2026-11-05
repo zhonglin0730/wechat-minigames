@@ -1,0 +1,8 @@
+
+> roll-it-clean@0.1.0 build:wechat
+> node scripts/build-wechat.mjs
+
+微信主包：99006 字节 / 预算 262144 字节
+微信分包 clay：356032 字节
+微信构建完成：game.js 98716 字节
+P2-C微信ES2020桩通过：日题、主线关3回看发券、同集合去重、离线冷恢复与跨午夜。

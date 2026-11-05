@@ -1,0 +1,140 @@
+{
+  "name": "featured-completed-replay",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-320.png",
+  "screen": "featured",
+  "daily": {
+    "day": "2026-11-04",
+    "unlocked": false,
+    "count": 1,
+    "claimed": false,
+    "pending": 0,
+    "waitingForDraw": false,
+    "duplicate": false,
+    "lastCompletionDay": "2026-11-04",
+    "lastQuestionDate": "2026-11-04",
+    "question": {
+      "questionDate": "2026-11-04",
+      "listVersion": "featured-fixture-list-v1",
+      "questionId": "placeholder-main-1"
+    },
+    "completed": true,
+    "canResume": false,
+    "localSimulation": true
+  },
+  "texts": [
+    {
+      "label": "每日精选",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 20.444444596767426,
+      "bottom": 42.666666984558105
+    },
+    {
+      "label": "题日 2026-11-04",
+      "left": 84.83797263730048,
+      "right": 235.1620297468853,
+      "top": 80.88888949155807,
+      "bottom": 99.55555629730225
+    },
+    {
+      "label": "已完成 · 可以重来",
+      "left": 92.36840889132327,
+      "right": 227.63159349286252,
+      "top": 118.22222310304642,
+      "bottom": 136.00000101327896
+    },
+    {
+      "label": "开发占位题",
+      "left": 124.44437755478702,
+      "right": 195.55562482939877,
+      "top": 166.2222234606743,
+      "bottom": 182.22222357988358
+    },
+    {
+      "label": "非正式精选题库 · 只读引用主线第 1 关",
+      "left": 51.12401703671958,
+      "right": 268.8759853474662,
+      "top": 191.11111253499985,
+      "bottom": 205.33333486318588
+    },
+    {
+      "label": "每天 1 题，开局后题目版本不变",
+      "left": 66.37266081352527,
+      "right": 253.62734157066052,
+      "top": 230.22222393751144,
+      "bottom": 245.3333351612091
+    },
+    {
+      "label": "精选不推进主线，没有额外奖励",
+      "left": 72.88926920626182,
+      "right": 247.11073317792398,
+      "top": 256.00000190734863,
+      "bottom": 270.22222423553467
+    },
+    {
+      "label": "联网确认后计入当日",
+      "left": 95.99987864494233,
+      "right": 224.00012373924346,
+      "top": 291.5555577278137,
+      "bottom": 306.6666689515114
+    },
+    {
+      "label": "featured-fixture-list-v1",
+      "left": 105.14220591574895,
+      "right": 214.85779646843685,
+      "top": 314.666669011116,
+      "bottom": 323.5555579662323
+    },
+    {
+      "label": "本地模拟接纳 · 开发合同",
+      "left": 98.91154045049007,
+      "right": 221.08846193369573,
+      "top": 804.0000059902668,
+      "bottom": 816.4444505274296
+    },
+    {
+      "label": "返回",
+      "left": 26.666639738612503,
+      "right": 55.1111386484572,
+      "top": 25.77777796983719,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "再卷一遍",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 359.1111137866974,
+      "bottom": 381.33333617448807
+    }
+  ],
+  "controls": [
+    {
+      "id": "daily-home",
+      "label": "返回",
+      "x": 12,
+      "y": 13,
+      "w": 68,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "featured-start",
+      "label": "再卷一遍",
+      "x": 64,
+      "y": 389,
+      "w": 232,
+      "h": 56,
+      "primary": true
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 109,
+    "w": 344,
+    "h": 779.5
+  }
+}

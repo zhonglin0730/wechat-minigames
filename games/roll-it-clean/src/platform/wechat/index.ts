@@ -1,4 +1,4 @@
-import { localServerDay } from '../day';
+import { localServerDay,createLocalServerAccept } from '../day';
 import { loadProgress,saveProgress } from '../progress';
 import { createRecordStorage } from './records';
 import { createProduct } from '../../render/product';
@@ -10,7 +10,10 @@ declare const wx:any;
 declare function requestAnimationFrame(callback:(time:number)=>void):number;
 const canvas=wx.createCanvas(),ctx=canvas.getContext('2d');
 const storage=createRecordStorage('roll-it-clean:save:v3'),legacy=createRecordStorage('roll-it-clean:records:v1');
-const app=createProduct(ctx as CanvasContext,{art:loadWechatArt(),progress:loadProgress(storage,legacy,()=>wx.getStorageSync('sound'),levels.length,createRecordStorage('roll-it-clean:save:v2')),save:p=>saveProgress(storage,p),now:()=>Date.now(),serverDay:()=>localServerDay(Date.now()),random:()=>Math.random(),sound:new WechatAudio()});
+let online=false;const serverDay=()=>localServerDay(Date.now());
+const app=createProduct(ctx as CanvasContext,{art:loadWechatArt(),progress:loadProgress(storage,legacy,()=>wx.getStorageSync('sound'),levels.length,createRecordStorage('roll-it-clean:save:v2')),save:p=>saveProgress(storage,p),now:()=>Date.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>online),random:()=>Math.random(),sound:new WechatAudio()});
+wx.getNetworkType?.({success:(info:{networkType:string})=>{online=info.networkType!=='none';if(online)app.syncDaily();}});
+wx.onNetworkStatusChange?.((info:{isConnected:boolean})=>{online=info.isConnected;if(online)app.syncDaily();});
 function resize(){const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();
  const width=info.windowWidth,height=info.windowHeight,menu=wx.getMenuButtonBoundingClientRect?.();
  const top=Math.max(info.safeArea?.top??8,menu?menu.bottom+8:8),bottom=Math.max(8,height-(info.safeArea?.bottom??height));

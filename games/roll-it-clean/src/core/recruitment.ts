@@ -28,6 +28,7 @@ export type DrawView = Omit<DrawRequest, 'catId' | 'reward' | 'phase'> &
 export type RecruitmentView = Omit<RecruitmentData, 'draws'> & {draws: Record<string, DrawView>};
 export interface RecruitmentHost {
   random(): number;
+  settle?(data: RecruitmentData): RecruitmentData;
   /** 单次同步替换整条本地合同；返回 false 或抛错都表示整条未提交。 */
   save(data: RecruitmentData): boolean;
 }
@@ -111,6 +112,7 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
     return {...visible, phase: request.phase};
   }
   function write(next: RecruitmentData) {
+    next = host.settle?.(next) ?? next;
     try {saved = host.save(clone(next));} catch {saved = false;}
     if (saved) data = next;
     return saved;

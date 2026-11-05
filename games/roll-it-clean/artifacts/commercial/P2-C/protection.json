@@ -1,0 +1,40 @@
+{
+  "unchanged": true,
+  "checkpoints": [
+    {
+      "phase": "runtime-finished",
+      "protectedFiles": 1319,
+      "restored": [
+        "artifacts/clay-package.json",
+        "artifacts/commercial/P2-B/runtime/normal-probabilities-1280.json",
+        "artifacts/commercial/P2-B/runtime/normal-probabilities-320.json",
+        "artifacts/commercial/P2-B/runtime/normal-probabilities-390.json",
+        "artifacts/commercial/P2-B/runtime/pity-probabilities-1280.json",
+        "artifacts/commercial/P2-B/runtime/pity-probabilities-320.json",
+        "artifacts/commercial/P2-B/runtime/pity-probabilities-390.json",
+        "artifacts/commercial/P2-B/screenshots/in-level-one-cat-320.png",
+        "artifacts/commercial/P2-B/screenshots/in-level-one-cat-390.png",
+        "artifacts/commercial/P2-B/screenshots/normal-probabilities-1280.png",
+        "artifacts/commercial/P2-B/screenshots/normal-probabilities-320.png",
+        "artifacts/commercial/P2-B/screenshots/normal-probabilities-390.png",
+        "artifacts/commercial/P2-B/screenshots/pity-probabilities-1280.png",
+        "artifacts/commercial/P2-B/screenshots/pity-probabilities-320.png",
+        "artifacts/commercial/P2-B/screenshots/pity-probabilities-390.png",
+        "dist-wechat/game.js"
+      ],
+      "removed": [],
+      "mismatches": [],
+      "unchanged": true,
+      "policy": "包含开工时已有未跟踪和忽略文件；旧证据及微信构建产物按原字节恢复，新回归证据写临时目录。"
+    },
+    {
+      "phase": "final",
+      "protectedFiles": 1319,
+      "restored": [],
+      "removed": [],
+      "mismatches": [],
+      "unchanged": true,
+      "policy": "包含开工时已有未跟踪和忽略文件；旧证据及微信构建产物按原字节恢复，新回归证据写临时目录。"
+    }
+  ]
+}

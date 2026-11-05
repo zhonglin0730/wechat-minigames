@@ -13,7 +13,7 @@ export const collectionCopy = {
  unlock:(n:number)=>`主线第 ${n} 关首通`,
  placeholder:'开发占位',companion:(name:string)=>`${name}陪伴中`,select:(name:string)=>`选${name}陪伴`,appearance:'陪伴只换外观，不影响玩法',
  selected:(name:string)=>`${name}来陪你卷`,tickets:(n:number)=>`招募券 ${n}`,marks:(n:number)=>`重复猫爪印 ${n}`,
- ticketSource:'券来源：主线第 3 关首通，永久 1 券',noTicket:'暂无招募券 · 关 3 首通赠 1 券',
+ ticketSource:'券来源：关 3 首通、两不同内容日券',noTicket:'暂无招募券 · 关 3 首通或日券任务',
  pity:(n:number)=>n===0?'下一次招募必出新猫':`再抽到 ${n} 次重复，下一次必出新猫`,
  pityRetained:(n:number,limit:number)=>`保底计数保留：连续重复 ${n} / ${limit}`,
  poolLocked:'主线第 3 关首通后开放招募',allOwned:'当前开放的猫已全部拥有',allCollected:'奖池猫已全部收集',
@@ -29,4 +29,15 @@ export const collectionCopy = {
  newCat:'新猫来啦',duplicate:'抽到已拥有的猫',duplicateReward:(n:number)=>`重复猫爪印 +${n}`,
  pending:'本次招募还没保存好',retry:'重试这次招募',pendingDetail:'原请求已保留，重试不会重新抽取',
  videoUnresolved:'视频结果待 P3-D 确认',saveFailed:'暂时没能保存，请重试',backRecruit:'返回招募',
+};
+
+export const dailyCopy={
+ featured:'每日精选',ticket:'日券任务',sync:'联网确认',completed:'已完成 · 可以重来',notCompleted:'尚未完成',
+ placeholder:'开发占位题',notLibrary:'非正式精选题库 · 只读引用主线第 1 关',onePerDay:'每天 1 题，开局后题目版本不变',noExtra:'精选不推进主线，没有额外奖励',
+ confirmFirst:'联网确认后计入当日',local:'本地模拟接纳 · 开发合同',locked:'日券未开放',unlock:'主线第 3 关首通后开放',
+ twoDistinct:'完成两种不同内容，每天 1 张招募券',claimed:'日券已领取',sameContent:'同一关换入口不重复计数',duplicate:'重复内容：同一关换入口不重复计数',
+ waitingForDraw:'已达标，待本次招募结束后发券',
+ questionDate:(day:string)=>`题日 ${day}`,ticketDay:(day:string)=>`日券日 ${day}`,acceptedDay:(day:string)=>`接纳日 ${day} · 计入这一天`,
+ count:(n:number)=>`今日已完成 ${n} / 2 种不同内容`,pending:(n:number)=>`待同步 ${n} 条`,
+ inGame:(day:string)=>`精选 ${day.slice(5)}`,homeStatus:(day:string,done:boolean)=>`${day} · 精选${done?'已完成，可重来':'尚未完成'}`,
 };

@@ -1,0 +1,176 @@
+{
+  "name": "home",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-C/screenshots/home-320.png",
+  "screen": "home",
+  "daily": {
+    "day": "2026-11-04",
+    "unlocked": false,
+    "count": 0,
+    "claimed": false,
+    "pending": 0,
+    "waitingForDraw": false,
+    "duplicate": false,
+    "question": {
+      "questionDate": "2026-11-04",
+      "listVersion": "featured-fixture-list-v1",
+      "questionId": "placeholder-main-1"
+    },
+    "completed": false,
+    "canResume": false,
+    "localSimulation": true
+  },
+  "texts": [
+    {
+      "label": "卷个干净",
+      "left": 99.55569193098381,
+      "right": 220.44431045320198,
+      "top": 220.22222386300564,
+      "bottom": 250.44444631040096
+    },
+    {
+      "label": "小橘",
+      "left": 148.44443198707359,
+      "right": 171.5555703971122,
+      "top": 470.0000035017729,
+      "bottom": 483.3333369344473
+    },
+    {
+      "label": "总分 0",
+      "left": 137.46413947904875,
+      "right": 182.53586290513704,
+      "top": 490.4444480985403,
+      "bottom": 507.3333371132612
+    },
+    {
+      "label": "2026-11-04 · 精选尚未完成",
+      "left": 91.12483791851628,
+      "right": 228.8751644656695,
+      "top": 693.1111162751913,
+      "bottom": 705.5555608123541
+    },
+    {
+      "label": "开始游戏",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 541.111115142703,
+      "bottom": 562.4444486349821
+    },
+    {
+      "label": "选择关卡",
+      "left": 131.5555022822482,
+      "right": 188.4445001019376,
+      "top": 605.1111156195402,
+      "bottom": 621.1111157387495
+    },
+    {
+      "label": "设置",
+      "left": 258.6666414671472,
+      "right": 287.1111403769919,
+      "top": 25.77777796983719,
+      "bottom": 40.000000298023224
+    },
+    {
+      "label": "猫咪图鉴",
+      "left": 31.999945984945953,
+      "right": 88.88894380463535,
+      "top": 25.77777796983719,
+      "bottom": 40.000000298023224
+    },
+    {
+      "label": "招募",
+      "left": 149.33330731921706,
+      "right": 177.77780622906175,
+      "top": 24.88888907432556,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "每日精选",
+      "left": 57.77772395478314,
+      "right": 114.66672177447253,
+      "top": 656.6666715592146,
+      "bottom": 672.6666716784239
+    },
+    {
+      "label": "日券任务",
+      "left": 205.33328060971326,
+      "right": 262.22227842940265,
+      "top": 656.6666715592146,
+      "bottom": 671.7777827829123
+    }
+  ],
+  "controls": [
+    {
+      "id": "start",
+      "label": "开始游戏",
+      "x": 64,
+      "y": 589.75,
+      "w": 232,
+      "h": 64,
+      "primary": true
+    },
+    {
+      "id": "levels",
+      "label": "选择关卡",
+      "x": 64,
+      "y": 665.75,
+      "w": 232,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "settings",
+      "label": "设置",
+      "x": 266,
+      "y": 13,
+      "w": 82,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "cats",
+      "label": "猫咪图鉴",
+      "x": 12,
+      "y": 13,
+      "w": 112,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "recruitment",
+      "label": "招募",
+      "x": 134,
+      "y": 13,
+      "w": 100,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "featured",
+      "label": "每日精选",
+      "x": 18,
+      "y": 723.75,
+      "w": 158,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "daily-ticket",
+      "label": "日券任务",
+      "x": 184,
+      "y": 723.75,
+      "w": 158,
+      "h": 48,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 109,
+    "w": 344,
+    "h": 779.5
+  }
+}

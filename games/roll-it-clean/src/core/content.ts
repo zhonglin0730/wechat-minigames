@@ -22,6 +22,7 @@ export function contentSet(stages:readonly Stage[]):string[] {
  // 保留完整规范串，避免用短哈希把不同布局误判为同一集合。
  return [...new Set(layouts)].sort();
 }
+export function canonicalContentIdentity(stages:readonly Stage[]):string {return JSON.stringify(contentSet(stages));}
 export function defineWholeLevel(identity:ContentIdentity,id:string,name:string,stages:Stage[]):WholeLevel {
  return {...identity,schemaVersion:1,id,name,stages,contentSet:contentSet(stages)};
 }

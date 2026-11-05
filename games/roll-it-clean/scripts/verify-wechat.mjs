@@ -12,11 +12,11 @@ if(!config.subpackages.some(p=>p.name==='clay'&&p.root==='clay/'))throw Error('�
 const manifest=JSON.parse(readFileSync('assets/clay/manifest.json','utf8'));
 const assert=(value,message)=>{if(!value)throw Error(message);};
 async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
- let played=0,drawn=0,loaded=0,failed=0,frames=0,scheduled,subpackage,now=1000,texts=[];const handlers={},storage=new Map(),pending=[];
+ let played=0,drawn=0,loaded=0,failed=0,frames=0,scheduled,subpackage,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[];
  if(migrate){storage.set('roll-it-clean:records:v1',{1:600,2:1000});storage.set('sound','off');}
  const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{assert(image.decoded,'图片未就绪就绘制');drawn++;}};
  for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
- ctx.fillText=text=>texts.push(text);
+ ctx.fillText=(text,x,y)=>{texts.push(text);positions.push({text,x,y});};
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
  const wx={loadSubpackage:options=>{subpackage=options;},createImage:()=>{
   const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>'clay/'+r.file===path);assert(row&&existsSync('dist-wechat/'+path),'资源路径不存在 '+path);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='black'){failed++;image.onerror();}else{image.decoded=true;loaded++;image.onload();}});}};return image;
@@ -26,8 +26,9 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
- function tick(dt=16){now+=dt;texts=[];const f=scheduled;scheduled=undefined;f(now);}
+ function tick(dt=16){now+=dt;texts=[];positions=[];const f=scheduled;scheduled=undefined;f(now);}
  const touch=(x,y)=>{const p={identifier:1,clientX:x*u,clientY:y*u};handlers.start({touches:[p],changedTouches:[p]});for(let i=0;i<10;i++)handlers.end({touches:[],changedTouches:[p]});tick();};
+ const action=label=>{const point=positions.findLast(p=>p.text===label);assert(point,`微信未画出${label}`);touch(point.x,point.y-6);};
  const gestureProbes=[];
  function cancelProbe(cancel){
   const p={identifier:8,clientX:307*u,clientY:(layout.header.y+24)*u},before=JSON.stringify([...storage]);
@@ -47,8 +48,8 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  // 胶囊下方才允许点按按钮。
  touch(307,layout.header.y+24);assert(texts.includes('设置'),'设置入口无法点按');
  assert(texts.includes(migrate?'声音关':'声音开'),'音效迁移错误');touch(180,center-4);assert(saved().soundEnabled===migrate,'声音设置未保存');touch(180,center-4);assert(saved().soundEnabled===!migrate,'声音无法恢复');touch(180,center+58);
- touch(180,layout.homeCenter+210);assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
- touch(180,layout.homeCenter+142);assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
+ action('选择关卡');assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
+ action(migrate?'继续游戏':'开始游戏');assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
  if(!migrate){assert(texts.includes('跳过教学')&&texts.includes('点一下最上面那条，把它卷走'),'首次教学文字或跳过按钮缺失');touch(180,layout.decoration.y+13);assert(!texts.includes('跳过教学'),'无法跳过教学');}
  // 从暂停音效开关、重来、继续与切后台恢复。
  touch(310,layout.header.y+24);assert(texts.includes('继续卷'),'暂停失败');touch(180,center-4);assert(saved().soundEnabled===migrate,'局内音效未保存');touch(180,center-4);touch(180,center+58);assert(texts.includes(migrate?'第 3 关':'第 1 关'),'重来失败');
@@ -68,7 +69,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  touch(180,center+188);assert(texts.includes('选择关卡'),'完结选关失败');touch(50,layout.header.y+24);assert(texts.includes('都卷完了'),'选关返回错误');touch(180,center+256);assert(texts.includes('卷个干净'),'完结回首页失败');
  handlers.resize();handlers.show();tick();if(audioEnabled&&!migrate)assert(played>0,'未覆盖音频分支');
  // 重载同一构建产物，验证原生对象存档确实恢复。
- vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${perfectTotal}`),'重启丢失总分');touch(180,layout.homeCenter+142);assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
+ vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${perfectTotal}`),'重启丢失总分');action('继续游戏');assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
  return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,migratedLegacyRecords:migrate,frames,loaded,failed,drawCalls:drawn,allTwentyLevels:!migrate,completeFlow:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:layout.cats.every(c=>c.y>layout.board.y+layout.board.h&&c.y+c.h<=layout.height-layout.bottom)};
 }
 const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true)],realDevice:false};

@@ -1,0 +1,143 @@
+{
+  "name": "unlocked-lookback-one",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "screenshot": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-1280.png",
+  "screen": "daily-ticket",
+  "daily": {
+    "day": "2026-11-04",
+    "unlocked": true,
+    "count": 1,
+    "claimed": false,
+    "pending": 0,
+    "waitingForDraw": false,
+    "duplicate": true,
+    "lastCompletionDay": "2026-11-04",
+    "lastQuestionDate": null,
+    "question": {
+      "questionDate": "2026-11-04",
+      "listVersion": "featured-fixture-list-v1",
+      "questionId": "placeholder-main-1"
+    },
+    "completed": true,
+    "canResume": false,
+    "localSimulation": true
+  },
+  "texts": [
+    {
+      "label": "日券任务",
+      "left": 168.6668633884874,
+      "right": 291.3331413798842,
+      "top": 25.88888915725376,
+      "bottom": 56.55555614181187
+    },
+    {
+      "label": "日券日 2026-11-04",
+      "left": 118.99954940385396,
+      "right": 341.0004553645176,
+      "top": 112.77777894683506,
+      "bottom": 138.33333476730016
+    },
+    {
+      "label": "今日已完成 1 / 2 种不同内容",
+      "left": 38.717275385068206,
+      "right": 421.2827293833034,
+      "top": 171.55555733390474,
+      "bottom": 204.77777990050936
+    },
+    {
+      "label": "完成两种不同内容，每天 1 张招募券",
+      "left": 76.2438968508659,
+      "right": 383.7561079175057,
+      "top": 229.0555579299512,
+      "bottom": 250.77778037734652
+    },
+    {
+      "label": "待同步 0 条",
+      "left": 165.5489459774235,
+      "right": 294.4510587909481,
+      "top": 290.3888918990674,
+      "bottom": 317.22222551055575
+    },
+    {
+      "label": "联网确认后计入当日",
+      "left": 137.99982595443544,
+      "right": 322.00017881393615,
+      "top": 333.83333679385805,
+      "bottom": 355.5555592412534
+    },
+    {
+      "label": "重复内容：同一关换入口不重复计数",
+      "left": 76.66557561025547,
+      "right": 383.3344291581161,
+      "top": 384.9444484347882,
+      "bottom": 406.66667088218355
+    },
+    {
+      "label": "本地模拟接纳 · 开发合同",
+      "left": 142.18533981211294,
+      "right": 317.81466495625864,
+      "top": 846.0000087696575,
+      "bottom": 863.888897843983
+    },
+    {
+      "label": "返回",
+      "left": 38.33329473601407,
+      "right": 79.22226203812534,
+      "top": 33.55555590339329,
+      "bottom": 55.277778350788616
+    },
+    {
+      "label": "联网确认",
+      "left": 168.6668633884874,
+      "right": 291.3331413798842,
+      "top": 571.5000059241834,
+      "bottom": 603.4444506997647
+    },
+    {
+      "label": "每日精选",
+      "left": 189.11103508207452,
+      "right": 270.88896968629706,
+      "top": 658.3888957137647,
+      "bottom": 681.3888959521832
+    }
+  ],
+  "controls": [
+    {
+      "id": "daily-home",
+      "label": "返回",
+      "x": 12,
+      "y": 10.26086956521739,
+      "w": 68,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "daily-sync",
+      "label": "联网确认",
+      "x": 64,
+      "y": 434.2608695652174,
+      "w": 232,
+      "h": 52,
+      "primary": true,
+      "disabled": true
+    },
+    {
+      "id": "featured",
+      "label": "每日精选",
+      "x": 64,
+      "y": 500.2608695652174,
+      "w": 232,
+      "h": 48,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 106.26086956521739,
+    "w": 344,
+    "h": 539.8260869565219
+  }
+}

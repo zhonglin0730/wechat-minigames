@@ -1,0 +1,141 @@
+{
+  "name": "before-level-3-locked",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "screenshot": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-320.png",
+  "screen": "daily-ticket",
+  "daily": {
+    "day": "2026-11-04",
+    "unlocked": false,
+    "count": 0,
+    "claimed": false,
+    "pending": 0,
+    "waitingForDraw": false,
+    "duplicate": false,
+    "question": {
+      "questionDate": "2026-11-04",
+      "listVersion": "featured-fixture-list-v1",
+      "questionId": "placeholder-main-1"
+    },
+    "completed": false,
+    "canResume": false,
+    "localSimulation": true
+  },
+  "texts": [
+    {
+      "label": "日券任务",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 20.444444596767426,
+      "bottom": 41.77777808904648
+    },
+    {
+      "label": "日券日 2026-11-04",
+      "left": 82.78229499611643,
+      "right": 237.21770738806936,
+      "top": 80.88888949155807,
+      "bottom": 98.66666740179062
+    },
+    {
+      "label": "日券未开放",
+      "left": 106.66683700349722,
+      "right": 213.33316538068857,
+      "top": 122.66666758060455,
+      "bottom": 144.0000010728836
+    },
+    {
+      "label": "主线第 3 关首通后开放",
+      "left": 93.03951756602828,
+      "right": 226.9604848181575,
+      "top": 161.77777898311615,
+      "bottom": 176.8888902068138
+    },
+    {
+      "label": "待同步 0 条",
+      "left": 115.16448382245198,
+      "right": 204.8355185617338,
+      "top": 204.44444596767426,
+      "bottom": 223.11111277341843
+    },
+    {
+      "label": "联网确认后计入当日",
+      "left": 95.99987864494233,
+      "right": 224.00012373924346,
+      "top": 234.66666841506958,
+      "bottom": 249.77777963876724
+    },
+    {
+      "label": "同一关换入口不重复计数",
+      "left": 86.66614512270962,
+      "right": 233.33385726147617,
+      "top": 270.22222423553467,
+      "bottom": 285.33333545923233
+    },
+    {
+      "label": "本地模拟接纳 · 开发合同",
+      "left": 98.91154045049007,
+      "right": 221.08846193369573,
+      "top": 804.0000059902668,
+      "bottom": 816.4444505274296
+    },
+    {
+      "label": "返回",
+      "left": 26.666639738612503,
+      "right": 55.1111386484572,
+      "top": 25.77777796983719,
+      "bottom": 40.88888919353485
+    },
+    {
+      "label": "联网确认",
+      "left": 117.33346984121636,
+      "right": 202.66653254296943,
+      "top": 400.00000298023224,
+      "bottom": 422.2222253680229
+    },
+    {
+      "label": "每日精选",
+      "left": 131.5555022822482,
+      "right": 188.4445001019376,
+      "top": 460.4444478750229,
+      "bottom": 476.4444479942322
+    }
+  ],
+  "controls": [
+    {
+      "id": "daily-home",
+      "label": "返回",
+      "x": 12,
+      "y": 13,
+      "w": 68,
+      "h": 48,
+      "primary": false
+    },
+    {
+      "id": "daily-sync",
+      "label": "联网确认",
+      "x": 64,
+      "y": 437,
+      "w": 232,
+      "h": 52,
+      "primary": true,
+      "disabled": true
+    },
+    {
+      "id": "featured",
+      "label": "每日精选",
+      "x": 64,
+      "y": 503,
+      "w": 232,
+      "h": 48,
+      "primary": false
+    }
+  ],
+  "board": {
+    "x": 8,
+    "y": 109,
+    "w": 344,
+    "h": 779.5
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "review": "逐处检查git diff及新增文件；每处为P2-C合同、可见UI、回归或证据门所需，无无关重构。",
+  "files": {
+    "HANDOFF.md": "顶部登记P2-C当前合同与可复用坑，P2-B标为历史，明确D02默认、模拟边界、保护器与dist关系。",
+    "src/core/content.ts": "从既有实际布局集合函数导出canonical身份，不改几何规则。",
+    "src/core/content-catalog.ts": "固定只读引用主线关1的开发占位题，不引入正式题库或样板坐标。",
+    "src/core/daily.ts": "P2-C所需的冻结题、事件队列、接纳归日、结构校验、去重与日券结算纯规则。 平面事件按字段值比较，反序JSON键的100次重放仍幂等。",
+    "src/core/progress.ts": "Progress v3保留可选dailyData；字段缺失兼容旧档，不擅自升版或迁移权益。",
+    "src/core/recruitment.ts": "在现有整条替换前调用本片实际使用的settle，使抽卡终态与日券同次保存。",
+    "src/platform/day.ts": "可注入本地模拟接纳，首次接纳回执按事件ID保留。",
+    "src/platform/web/index.ts": "Web网络状态与接纳桩接线，恢复联网触发队列同步。",
+    "src/platform/wechat/index.ts": "微信网络先确认再接纳，监听恢复联网；不接真实后端或广告。",
+    "src/render/product.ts": "复用现有游戏规则，隔离精选成绩/快照，连接整关队列、原子发券、页面和控件。首页因新增入口调整整组居中；主线迟到续玩回执保留原归属。",
+    "src/copy.ts": "集中新增简体中文日题/日券文案，更新招募券来源，不新增货币或价格。",
+    "scripts/verify-browser.mjs": "保留首页整体居中断言及原容差，下边界改为新增精选状态文字的真实字形底部；保留所有旧输入/通关断言。",
+    "scripts/p2-c-scope.mjs": "以3943539审计实际授权范围，继续保护中文路径、大图、12样板和依赖。",
+    "scripts/validate-p2-c.mjs": "固定14步验收与旧产物保护；新包先另存再恢复已提交dist。",
+    "scripts/verify-p2-c-browser.mjs": "构建preview三尺寸真实触摸和48张截图，时钟/网络/反序fixture仅在离线验收脚本。",
+    "scripts/verify-p2-c-wechat.mjs": "真实微信bundle的显式API桩，删除较新内建API验证日题/日券/离线/跨午夜。",
+    "scripts/report-p2-c.mjs": "产出逐项HTML与JSON、实际本次包体/sha、边界和证据保护核对。",
+    "scripts/verify-p2-c.mjs": "离线HTML三尺寸渲染、状态单行、链接/无联网与目检哈希检查。",
+    "tests/daily.test.ts": "五项身份忽略、去重/归日/每日限额/回执/坏档与prepared纯规则回归。",
+    "tests/daily-integration.test.ts": "真实完成/失败/单幕隔离、主线/精选快照、迁移拒写、跨日/offline/prepared100次回归。",
+    "tests/p2-a2-scope.test.mjs": "历史中文路径/大图断言迁移到当前P2-C授权范围；断言保留。",
+    "tests/p2-b-scope.test.mjs": "保持样板/依赖/原图保护，平台接线改为当前明确授权文件。",
+    "scripts/verify-wechat.mjs": "保留四组旧API桩的全部锁关、20关、迁移、存档与去重断言；首页按钮改取真实绘制位置，适配本片新增日题/日券入口后的整体居中。"
+  },
+  "unchanged": [
+    "12样板盘面坐标",
+    "包管理依赖和锁文件",
+    "既有几何/输入/求解规则",
+    "旧P1/P2-A/P2-A2/P2-B报告/范围脚本/证据",
+    "已提交dist-wechat原字节"
+  ],
+  "limits": [
+    "无微信真机、低端性能与内存实测",
+    "真实服务端/账号/广告、正式精选题库留后续"
+  ],
+  "gitWrites": false
+}

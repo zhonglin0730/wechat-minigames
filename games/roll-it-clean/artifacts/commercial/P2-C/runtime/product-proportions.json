@@ -1,0 +1,25 @@
+{
+  "method": "390×844 CSS 像素；以不重叠的纵向分配区域统计，装饰含其预留边距，安全区单列；不是纸面实色像素面积",
+  "before": {
+    "hudPx": 180,
+    "gamePx": 487.8514285714286,
+    "decorationPx": 160.14857142857142,
+    "safePx": 16,
+    "averageRibbonPx": 23.605714285714285,
+    "hudPercent": 21.33,
+    "gamePercent": 57.8,
+    "decorationPercent": 18.97,
+    "safePercent": 1.9
+  },
+  "after": {
+    "hudPx": 108.33333333333333,
+    "gamePx": 663.3333333333334,
+    "decorationPx": 56.3333333333333,
+    "safePx": 16,
+    "averageRibbonPx": 32.385571895040954,
+    "hudPercent": 12.84,
+    "gamePercent": 78.59,
+    "decorationPercent": 6.67,
+    "safePercent": 1.9
+  }
+}

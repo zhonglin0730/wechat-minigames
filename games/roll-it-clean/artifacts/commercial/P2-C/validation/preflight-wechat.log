@@ -1,0 +1,113 @@
+$ npm run build:wechat
+
+> roll-it-clean@0.1.0 build:wechat
+> node scripts/build-wechat.mjs
+
+微信主包：99006 字节 / 预算 262144 字节
+微信分包 clay：356032 字节
+微信构建完成：game.js 98716 字节
+$ node scripts/verify-wechat.mjs
+微信产物静态与四组API桩完整流程通过（未做微信真机验证） {
+  staticCheck: true,
+  subpackageChecked: true,
+  stubRuns: [
+    {
+      gestureChecks: [Object],
+      windowAPI: '新API与胶囊',
+      assets: 'ready',
+      migratedLegacyRecords: false,
+      frames: 413,
+      loaded: 13,
+      failed: 0,
+      drawCalls: 8580,
+      allTwentyLevels: true,
+      completeFlow: true,
+      settingsPersist: true,
+      reloadPersists: true,
+      audio: '静音回退',
+      played: 0,
+      safeTop: 62,
+      controlTop: 66.33333333333333,
+      footerCatsOutsideBoard: true
+    },
+    {
+      gestureChecks: [Object],
+      windowAPI: '旧API回退',
+      assets: 'subpackageFailure',
+      migratedLegacyRecords: false,
+      frames: 413,
+      loaded: 0,
+      failed: 0,
+      drawCalls: 0,
+      allTwentyLevels: true,
+      completeFlow: true,
+      settingsPersist: true,
+      reloadPersists: true,
+      audio: '静音回退',
+      played: 0,
+      safeTop: 30,
+      controlTop: 34.333333333333336,
+      footerCatsOutsideBoard: true
+    },
+    {
+      gestureChecks: [Object],
+      windowAPI: '新API与胶囊',
+      assets: 'partial',
+      migratedLegacyRecords: false,
+      frames: 413,
+      loaded: 12,
+      failed: 1,
+      drawCalls: 8580,
+      allTwentyLevels: true,
+      completeFlow: true,
+      settingsPersist: true,
+      reloadPersists: true,
+      audio: '缓冲合成',
+      played: 409,
+      safeTop: 62,
+      controlTop: 66.33333333333333,
+      footerCatsOutsideBoard: true
+    },
+    {
+      gestureChecks: [Object],
+      windowAPI: '新API与胶囊',
+      assets: 'ready',
+      migratedLegacyRecords: true,
+      frames: 401,
+      loaded: 13,
+      failed: 0,
+      drawCalls: 8499,
+      allTwentyLevels: false,
+      completeFlow: true,
+      settingsPersist: true,
+      reloadPersists: true,
+      audio: '缓冲合成',
+      played: 0,
+      safeTop: 62,
+      controlTop: 66.33333333333333,
+      footerCatsOutsideBoard: true
+    }
+  ],
+  realDevice: false
+}
+$ node scripts/verify-p2-b-wechat.mjs
+P2-B微信产物桩通过：资源就绪/分包失败主路径、全拥有关闭、篡改陪伴拒写，无真实视频请求。
+$ node scripts/verify-p2-c-wechat.mjs
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 微信未画出返回首页
+    at Object.action (file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p2-c-wechat.mjs:27:72)
+    at file:///workspace/wechat-minigames/games/roll-it-clean/scripts/verify-p2-c-wechat.mjs:39:106
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

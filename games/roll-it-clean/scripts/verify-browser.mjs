@@ -54,8 +54,8 @@ async function checkHud(p,viewport){
 }
 try{
  await page.goto('http://127.0.0.1:5173');await ready(page);await screen(page,'home');await drawn(page,['总分 0']);await screenshot(page,'product-home');
- const home=await state(page),homeImages=await page.evaluate(()=>window.__canvasImages),title=homeImages.find(i=>i.key==='title.png'),levelsButton=await page.locator('#levels').boundingBox(),panel=home.viewport.homePanel,u=home.viewport.unit;
- const topGap=title.y-panel.y*u,bottomGap=(panel.y+panel.h)*u-levelsButton.y-levelsButton.height;
+ const home=await state(page),homeImages=await page.evaluate(()=>window.__canvasImages),title=homeImages.find(i=>i.key==='title.png'),homeStatus=(await labels(page)).find(t=>t.text.includes('精选尚未完成')),panel=home.viewport.homePanel,u=home.viewport.unit;
+ assert(homeStatus,'首页缺题日与精选完成状态');const topGap=title.y-panel.y*u,bottomGap=(panel.y+panel.h)*u-homeStatus.y-homeStatus.descent;
  assert(Math.abs(topGap-bottomGap)<2,'首页内容没有按整体包围盒居中');review.home={topGapPx:topGap,bottomGapPx:bottomGap,centerErrorPx:Math.abs(topGap-bottomGap)/2,previousOffsetPx:(home.viewport.homeCenter-(home.viewport.top+home.viewport.height-home.viewport.bottom)/2)*u};
  await control(page,'levels');assert(await page.locator('#level-2').isDisabled(),'第二关应锁定');await screenshot(page,'product-levels-locked');await control(page,'back');
  await control(page,'settings');await control(page,'sound');await drawn(page,['声音关']);assert(!(await state(page)).soundEnabled,'声音未关闭');await control(page,'close');

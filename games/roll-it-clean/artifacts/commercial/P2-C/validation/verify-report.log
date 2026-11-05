@@ -1,0 +1,4 @@
+$ node scripts/verify-p2-c.mjs
+P2-C离线HTML三尺寸实渲染、状态单行、无溢出/断链/联网与逐项自验通过。
+
+退出码：0

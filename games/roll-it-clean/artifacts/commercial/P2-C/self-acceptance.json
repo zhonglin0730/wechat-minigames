@@ -1,0 +1,82 @@
+[
+  {
+    "requirement": "范围1：每日1题冻结、占位标注、主线与奖励隔离",
+    "status": "通过",
+    "evidence": "src/core/content-catalog.ts；daily-integration.test.ts；screenshots/featured-question-320.png、featured-completed-replay-390.png"
+  },
+  {
+    "requirement": "范围2：canonical忽略五项、同集合跨入口/反序仍1种",
+    "status": "通过",
+    "evidence": "daily.test.ts；runtime/reordered-fixture.json；screenshots/same-set-different-entry-320.png、same-set-reordered-fixture-390.png"
+  },
+  {
+    "requirement": "范围3：两集合1日券、唯一键、整条替换、不清保底与prepared共存",
+    "status": "通过",
+    "evidence": "daily.test.ts、daily-integration.test.ts；screenshots/two-distinct-ticket-claimed-390.png"
+  },
+  {
+    "requirement": "范围4：关3前未开放、开放当天回看先前事实",
+    "status": "通过",
+    "evidence": "screenshots/before-level-3-locked-320.png、unlocked-lookback-one-390.png、level-3-unlock-lookback-two-claimed-1280.png"
+  },
+  {
+    "requirement": "范围5：11月4日题跨午夜，服务器11月5日日券",
+    "status": "通过",
+    "evidence": "screenshots/frozen-question-after-midnight-320.png、cross-midnight-question-4-award-5-390.png；runtime/browser-p2-c.json"
+  },
+  {
+    "requirement": "范围6：Progress队列冷恢复、成功原子出队、离线/拒绝保留、旧档/坏档",
+    "status": "通过",
+    "evidence": "daily-integration.test.ts；screenshots/offline-cold-restored-320.png、online-accepted-next-day-390.png"
+  },
+  {
+    "requirement": "范围7：首页/题页/日券卡完整可见，无商城/额外货币",
+    "status": "通过",
+    "evidence": "screenshots/home-320.png、featured-question-390.png；runtime/browser-p2-c.json"
+  },
+  {
+    "requirement": "D02默认与边界记录",
+    "status": "通过",
+    "evidence": "methods.json：按建议默认，待钟麟确认；改策略只影响待同步归日函数completionDayFromAcceptance；HANDOFF.md顶部"
+  },
+  {
+    "requirement": "验收门：validate-p2-c固定14步及HTML/methods/self-acceptance/截图/构建记录",
+    "status": "通过",
+    "evidence": "validation/result.json、index.html、methods.json、self-acceptance.json、wechat-build.json"
+  },
+  {
+    "requirement": "验收门：旧P1/A/A2/B、未跟踪/忽略产物与12样板保护",
+    "status": "通过",
+    "evidence": "protection.json、scope-comparison.json：1319份旧产物；12样板10源码未改"
+  },
+  {
+    "requirement": "验收门：本次包体与恢复dist分开记录",
+    "status": "通过",
+    "evidence": "wechat-build.json：新game.js 98716（+13396），主包99006/262144；恢复dist 85320"
+  },
+  {
+    "requirement": "验收门：320/390/1280真实Chrome截图、文字不溢出/不逐字换行/不遮卷端",
+    "status": "通过",
+    "evidence": "runtime/browser-p2-c.json：48张，文字/控件边界与卷端间距断言；visual-review.json人工目检"
+  },
+  {
+    "requirement": "验收门：定向覆盖、100次幂等、旧16/10/A2/B回归",
+    "status": "通过",
+    "evidence": "validation/tests.json：全量1135项，其中P2-C 58；bounds.json=16/10；validation/browser-p2-b.log"
+  },
+  {
+    "requirement": "验收门：微信主路径、ES2020内建API与离线工具排除",
+    "status": "通过",
+    "evidence": "runtime/wechat-p2-c.json、wechat-p2-b.log、wechat-regression.log；wechat-build.json.metafile"
+  },
+  {
+    "requirement": "验收门：HANDOFF当前/历史、逐文件diff自审与Git边界",
+    "status": "通过",
+    "evidence": "HANDOFF.md顶部P2-C、P2-B标历史；diff-review.json；无Git写操作"
+  },
+  {
+    "requirement": "微信真机与低端性能",
+    "status": "待真机",
+    "evidence": "D06真机另验；本片仅Chrome与微信API桩。真实服务端/账号/广告按范围留P3，未部署发行"
+  }
+]

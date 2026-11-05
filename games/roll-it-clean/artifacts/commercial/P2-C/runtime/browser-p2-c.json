@@ -1,0 +1,1644 @@
+{
+  "flows": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "realMain1To3": true,
+      "lookback": true,
+      "sameSetOnce": true,
+      "distinctGrant": true,
+      "featuredNoMainReward": true,
+      "offlineColdRestore": true,
+      "acceptanceDay": "2026-11-06",
+      "frozenQuestionDay": "2026-11-04",
+      "crossMidnightAwardDay": "2026-11-05"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "realMain1To3": true,
+      "lookback": true,
+      "sameSetOnce": true,
+      "distinctGrant": true,
+      "featuredNoMainReward": true,
+      "offlineColdRestore": true,
+      "acceptanceDay": "2026-11-06",
+      "frozenQuestionDay": "2026-11-04",
+      "crossMidnightAwardDay": "2026-11-05"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "realMain1To3": true,
+      "lookback": true,
+      "sameSetOnce": true,
+      "distinctGrant": true,
+      "featuredNoMainReward": true,
+      "offlineColdRestore": true,
+      "acceptanceDay": "2026-11-06",
+      "frozenQuestionDay": "2026-11-04",
+      "crossMidnightAwardDay": "2026-11-05"
+    }
+  ],
+  "renders": [
+    {
+      "name": "home",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/home-320.png",
+      "screen": "home",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "before-level-3-locked",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "featured-question",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-question-320.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "featured-playing",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-playing-320.png",
+      "screen": "playing",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": true,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "featured-completed-replay",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-320.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "same-set-different-entry",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/same-set-different-entry-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "level-3-unlock-lookback-two-claimed",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/level-3-unlock-lookback-two-claimed-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 2,
+        "claimed": true,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "unlocked-lookback-one",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "two-distinct-ticket-claimed",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/two-distinct-ticket-claimed-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 2,
+        "claimed": true,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "same-set-reordered-fixture",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/same-set-reordered-fixture-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "offline-pending",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/offline-pending-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 1,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "offline-cold-restored",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/offline-cold-restored-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 1,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-05",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "online-accepted-next-day",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/online-accepted-next-day-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-06",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-06",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-06",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "frozen-question-after-midnight",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/frozen-question-after-midnight-320.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": true,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "cross-midnight-featured-win",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/cross-midnight-featured-win-320.png",
+      "screen": "win",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-05",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "cross-midnight-question-4-award-5",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/cross-midnight-question-4-award-5-320.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-05",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 109,
+        "w": 344,
+        "h": 779.5
+      }
+    },
+    {
+      "name": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/home-390.png",
+      "screen": "home",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "before-level-3-locked",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "featured-question",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-question-390.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "featured-playing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-playing-390.png",
+      "screen": "playing",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": true,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "featured-completed-replay",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-390.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "same-set-different-entry",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/same-set-different-entry-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "level-3-unlock-lookback-two-claimed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/level-3-unlock-lookback-two-claimed-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 2,
+        "claimed": true,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "unlocked-lookback-one",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "two-distinct-ticket-claimed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/two-distinct-ticket-claimed-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 2,
+        "claimed": true,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "same-set-reordered-fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/same-set-reordered-fixture-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "offline-pending",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/offline-pending-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 1,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "offline-cold-restored",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/offline-cold-restored-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 1,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-05",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "online-accepted-next-day",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/online-accepted-next-day-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-06",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-06",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-06",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "frozen-question-after-midnight",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/frozen-question-after-midnight-390.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": true,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "cross-midnight-featured-win",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/cross-midnight-featured-win-390.png",
+      "screen": "win",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-05",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "cross-midnight-question-4-award-5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/cross-midnight-question-4-award-5-390.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-05",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 107.38461538461539,
+        "w": 344,
+        "h": 612.3076923076924
+      }
+    },
+    {
+      "name": "home",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/home-1280.png",
+      "screen": "home",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "before-level-3-locked",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/before-level-3-locked-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "featured-question",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-question-1280.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "featured-playing",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-playing-1280.png",
+      "screen": "playing",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": true,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "featured-completed-replay",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/featured-completed-replay-1280.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "same-set-different-entry",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/same-set-different-entry-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": false,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "level-3-unlock-lookback-two-claimed",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/level-3-unlock-lookback-two-claimed-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 2,
+        "claimed": true,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "unlocked-lookback-one",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/unlocked-lookback-one-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "two-distinct-ticket-claimed",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/two-distinct-ticket-claimed-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 2,
+        "claimed": true,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "same-set-reordered-fixture",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/same-set-reordered-fixture-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-04",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": true,
+        "lastCompletionDay": "2026-11-04",
+        "lastQuestionDate": null,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "offline-pending",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/offline-pending-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 1,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "offline-cold-restored",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/offline-cold-restored-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 1,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-05",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "online-accepted-next-day",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/online-accepted-next-day-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-06",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-06",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-06",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "frozen-question-after-midnight",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/frozen-question-after-midnight-1280.png",
+      "screen": "featured",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 0,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": false,
+        "canResume": true,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "cross-midnight-featured-win",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/cross-midnight-featured-win-1280.png",
+      "screen": "win",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-05",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    },
+    {
+      "name": "cross-midnight-question-4-award-5",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "screenshot": "artifacts/commercial/P2-C/screenshots/cross-midnight-question-4-award-5-1280.png",
+      "screen": "daily-ticket",
+      "daily": {
+        "day": "2026-11-05",
+        "unlocked": true,
+        "count": 1,
+        "claimed": false,
+        "pending": 0,
+        "waitingForDraw": false,
+        "duplicate": false,
+        "lastCompletionDay": "2026-11-05",
+        "lastQuestionDate": "2026-11-04",
+        "question": {
+          "questionDate": "2026-11-04",
+          "listVersion": "featured-fixture-list-v1",
+          "questionId": "placeholder-main-1"
+        },
+        "completed": true,
+        "canResume": false,
+        "localSimulation": true
+      },
+      "board": {
+        "x": 8,
+        "y": 106.26086956521739,
+        "w": 344,
+        "h": 539.8260869565219
+      }
+    }
+  ],
+  "errors": [],
+  "realDevice": false,
+  "method": "Chrome构建preview，所有按钮与卷端经真实touchscreen.tap；时间/网络/已开放档为显式本地fixture，未接真实服务端。"
+}

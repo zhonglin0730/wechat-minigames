@@ -1,6 +1,9 @@
 import { levels } from './levels';
 import { defineWholeLevel,legacyIdentity,sampleIdentity,type SampleManifest } from './content';
 
+export const featuredPlaceholder=defineWholeLevel({contentVersion:'featured-placeholder-v1',rulesVersion:'single-v1',progressSlot:'roll-it-clean:featured:v1'},
+ 'placeholder-main-1','开发占位题，非正式精选题库',[{stageId:'stage-1',level:levels[0]}]);
+
 // 仅做适配，不复制/改写Level或ribbons；现有平台入口仍直接使用levels。
 export const legacyWholeLevels=levels.map(level=>defineWholeLevel(legacyIdentity,String(level.id),`第${level.id}关`,[{stageId:'stage-1',level}]));
 // D04身份登记，不含运行坐标、候选条数或未经P1-10确认的幕数。
