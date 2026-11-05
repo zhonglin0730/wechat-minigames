@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "check:levels": "vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/end-fairness.test.ts tests/tutorial-samples.test.ts tests/regular-samples.test.ts",
+    "check:levels": "vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/end-fairness.test.ts tests/tutorial-samples.test.ts tests/regular-samples.test.ts tests/midgame-samples.test.ts",
     "test:browser": "node scripts/test-browser.mjs",
     "build:wechat": "node scripts/build-wechat.mjs",
     "test:wechat": "node scripts/verify-wechat.mjs",

@@ -1,0 +1,87 @@
+[
+  {
+    "requirement": "M1/M2/M3七幕预算及独立入口",
+    "status": "做到",
+    "evidence": "18＋18、12＋12＋12、18＋18，各36成功移除；runtime-samples.json；不覆盖旧1–20/T/O，不发正式猫券。"
+  },
+  {
+    "requirement": "七种轮廓并与O六幕比较，避免梳子模板",
+    "status": "做到",
+    "evidence": "七幕实际手机/桌面审阅；63对IoU最高0.503＜0.70；新增主梳骨检查，旧O反例能被检出，新M均无主梳骨。Mika识别判断待审阅。"
+  },
+  {
+    "requirement": "逐幕深度/入口/单入口比例与进阶理由",
+    "status": "做到",
+    "evidence": "progression.json、midgame-samples.md：深度7/10、5/7/6、9/7；明确12条幕开局比例较高、部分深度未超O最高9，不统一声称更难。"
+  },
+  {
+    "requirement": "M2第三幕体现合用",
+    "status": "做到",
+    "evidence": "真实确认链：link-1同时受压/出口→step-2移走后只受出口→step-3移走后可卷；114项定向与专项M2三尺寸通过。"
+  },
+  {
+    "requirement": "七幕合法可清空、完整状态无硬死局",
+    "status": "做到",
+    "evidence": "M1-s1 168状态/18步/死局0；M1-s2 85状态/18步/死局0；M2-s1 49状态/12步/死局0；M2-s2 58状态/12步/死局0；M2-s3 68状态/12步/死局0；M3-s1 159状态/18步/死局0；M3-s2 180状态/18步/死局0；level-audit.json。"
+  },
+  {
+    "requirement": "卷端达到推荐12/24 CSS px和50%",
+    "status": "做到",
+    "evidence": "exposure-audit.json：所有在场卷端暴露下界，含诱饵；真实可见卷端实触，无纸面中心冒充；阈值待样板审阅后固化。"
+  },
+  {
+    "requirement": "跨幕误卷/机会/连击/提示/唯一续玩保持",
+    "status": "做到",
+    "evidence": "9组实触首次3错→唯一续玩2次→跨幕保留同grant；M2跨两次切幕后再错两次必须失败，且无第二次续玩。quota-regression.json。"
+  },
+  {
+    "requirement": "幕间现场冷恢复",
+    "status": "做到",
+    "evidence": "cold-restore.json：M2第三幕原challenge、正连击、错误/机会/提示/已用凭证逐字段一致；旧O前缀快照在新目录恢复。"
+  },
+  {
+    "requirement": "三尺寸实触连续完成、逐幕截图和整关录屏",
+    "status": "做到",
+    "evidence": "9组build-preview可信touch；42张逐幕开局/完成图（手机28张），9份整关录像均＜2MB；独立额度耗尽诊断另标。"
+  },
+  {
+    "requirement": "B组实值/混杂/不作因果结论",
+    "status": "做到",
+    "evidence": "b-controls.md/json：总36、每幕18对12、切幕1对2，层数/配额/长度/密度/显示比例/卷端差异如实列出；不发布纯幕数优劣。"
+  },
+  {
+    "requirement": "按顺序全部指定检查及旧专项",
+    "status": "做到",
+    "evidence": "validation/result.json：679单测、440关卡检查；指定10项顺序全通过，另有Web构建和本轮专项。P1-11六组、P1-12九组均通过。"
+  },
+  {
+    "requirement": "微信包体及默认包依赖",
+    "status": "做到",
+    "evidence": "game.js 61512字节，较61326增加186；主包61802/262144；新素材/SDK 0，七幕坐标/分析器不进微信默认包。"
+  },
+  {
+    "requirement": "旧产物无改写，不复制大目录",
+    "status": "做到",
+    "evidence": "702份原有产物（含原有未跟踪文件）哈希不变；旧回归临时目录删除，仅留日志摘要。scope-comparison.json。"
+  },
+  {
+    "requirement": "HANDOFF踩坑与逐处diff自审",
+    "status": "做到",
+    "evidence": "HANDOFF.md、diff-review.md：闭环出口、主梳骨、真实合用、历史高亮、目录追加与续玩凭证。"
+  },
+  {
+    "requirement": "2–4分钟、错误集中位置、观察负荷与真人行为实测",
+    "status": "没做到",
+    "evidence": "待真人测；已记录停扩量风险，不以自动化诊断错误/时长或低IoU冒充真人效果。"
+  },
+  {
+    "requirement": "微信样板真机与低端性能",
+    "status": "没做到",
+    "evidence": "待真机；本轮只做默认微信静态/API桩，未上传/发布。"
+  },
+  {
+    "requirement": "不执行Git写操作，附建议提交信息",
+    "status": "做到",
+    "evidence": "commit message: feat(roll-it-clean): 实现M组七幕样板与B组进阶复核"
+  }
+]

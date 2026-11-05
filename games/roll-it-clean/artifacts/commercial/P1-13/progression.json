@@ -1,0 +1,2486 @@
+{
+  "oldGroup": [
+    {
+      "stageId": "O1-s1",
+      "N": 16,
+      "depthEdges": 6,
+      "initialRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 70,
+        "3": 48,
+        "4": 9
+      },
+      "singleEntryRatio": 0.11188811188811189
+    },
+    {
+      "stageId": "O1-s2",
+      "N": 16,
+      "depthEdges": 2,
+      "initialRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 94,
+        "3": 280,
+        "4": 575,
+        "5": 852,
+        "6": 948,
+        "7": 796,
+        "8": 495,
+        "9": 220,
+        "10": 66,
+        "11": 12,
+        "12": 1
+      },
+      "singleEntryRatio": 0.0036739380022962113
+    },
+    {
+      "stageId": "O2-s1",
+      "N": 16,
+      "depthEdges": 2,
+      "initialRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 91,
+        "3": 297,
+        "4": 630,
+        "5": 932,
+        "6": 988,
+        "7": 754,
+        "8": 405,
+        "9": 145,
+        "10": 31,
+        "11": 3
+      },
+      "singleEntryRatio": 0.003727865796831314
+    },
+    {
+      "stageId": "O2-s2",
+      "N": 16,
+      "depthEdges": 2,
+      "initialRatio": 0.125,
+      "entryHistogram": {
+        "0": 1,
+        "1": 16,
+        "2": 79,
+        "3": 286,
+        "4": 715,
+        "5": 1287,
+        "6": 1716,
+        "7": 1716,
+        "8": 1287,
+        "9": 715,
+        "10": 286,
+        "11": 78,
+        "12": 13,
+        "13": 1
+      },
+      "singleEntryRatio": 0.0019524100061012813
+    },
+    {
+      "stageId": "O3-s1",
+      "N": 18,
+      "depthEdges": 3,
+      "initialRatio": 0.1111111111111111,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 113,
+        "3": 310,
+        "4": 460,
+        "5": 406,
+        "6": 217,
+        "7": 66,
+        "8": 9
+      },
+      "singleEntryRatio": 0.01125703564727955
+    },
+    {
+      "stageId": "O3-s2",
+      "N": 18,
+      "depthEdges": 9,
+      "initialRatio": 0.16666666666666666,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 46,
+        "3": 70,
+        "4": 59,
+        "5": 25,
+        "6": 4
+      },
+      "singleEntryRatio": 0.08108108108108109
+    }
+  ],
+  "midgame": [
+    {
+      "stageId": "M1-s1",
+      "N": 18,
+      "depthEdges": 7,
+      "coverDepthEdges": 6,
+      "entryIds": [
+        "upper-edge-1",
+        "lower-edge-4"
+      ],
+      "initialRatio": 0.1111111111111111,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 87,
+        "3": 54,
+        "4": 8
+      },
+      "singleEntryRatio": 0.10778443113772455,
+      "maxRelease": 2,
+      "reachableStates": 168,
+      "maxStackLayers": 3,
+      "angles": {
+        "0": 6,
+        "60": 6,
+        "120": 6
+      },
+      "rollDirections": [
+        {
+          "id": "upper-edge-0",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "upper-edge-1",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-2",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-3",
+          "angle": 120,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-4",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "upper-edge-5",
+          "angle": 60,
+          "from": "end"
+        },
+        {
+          "id": "upper-cross-a",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "upper-cross-b",
+          "angle": 60,
+          "from": "end"
+        },
+        {
+          "id": "upper-cross-c",
+          "angle": 120,
+          "from": "start"
+        },
+        {
+          "id": "lower-edge-0",
+          "angle": 120,
+          "from": "start"
+        },
+        {
+          "id": "lower-edge-1",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "lower-edge-2",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "lower-edge-3",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "lower-edge-4",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "lower-edge-5",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "lower-cross-a",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "lower-cross-b",
+          "angle": 60,
+          "from": "start"
+        },
+        {
+          "id": "lower-cross-c",
+          "angle": 120,
+          "from": "end"
+        }
+      ],
+      "lengths": [
+        110,
+        110,
+        110,
+        110,
+        155,
+        155,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        180,
+        180,
+        180,
+        180
+      ],
+      "lengthRange": "110–180",
+      "meanLength": 152.778,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 16.143594,
+        "y": 49.41669739448983,
+        "w": 322.712812,
+        "h": 521.1666052110204
+      },
+      "unionOccupancyApprox": 0.4009331597222222,
+      "reasons": {
+        "rows": [
+          {
+            "id": "upper-edge-0",
+            "covered": [
+              "upper-edge-1",
+              "upper-edge-5",
+              "upper-cross-a"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-edge-1",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "upper-edge-2",
+            "covered": [
+              "upper-edge-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-edge-3",
+            "covered": [
+              "upper-edge-2"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-edge-4",
+            "covered": [
+              "upper-edge-3"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-edge-5",
+            "covered": [
+              "upper-edge-4"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-cross-a",
+            "covered": [
+              "upper-edge-2",
+              "upper-edge-3",
+              "upper-edge-5",
+              "upper-cross-b",
+              "upper-cross-c"
+            ],
+            "exit": [
+              "upper-edge-2",
+              "upper-edge-3"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "upper-cross-b",
+            "covered": [
+              "upper-cross-c"
+            ],
+            "exit": [
+              "upper-edge-3",
+              "upper-edge-4"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "upper-cross-c",
+            "covered": [],
+            "exit": [
+              "upper-edge-1",
+              "upper-edge-2"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "lower-edge-0",
+            "covered": [
+              "lower-edge-5",
+              "lower-cross-a"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-edge-1",
+            "covered": [
+              "lower-edge-0",
+              "lower-edge-2"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-edge-2",
+            "covered": [
+              "lower-edge-3"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-edge-3",
+            "covered": [
+              "lower-edge-4"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-edge-4",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "lower-edge-5",
+            "covered": [
+              "lower-edge-4",
+              "lower-cross-a"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-cross-a",
+            "covered": [
+              "lower-edge-2",
+              "lower-edge-3"
+            ],
+            "exit": [
+              "lower-edge-2",
+              "lower-edge-3"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "lower-cross-b",
+            "covered": [
+              "lower-cross-a",
+              "lower-cross-c"
+            ],
+            "exit": [
+              "lower-edge-0",
+              "lower-edge-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "lower-cross-c",
+            "covered": [
+              "lower-cross-a"
+            ],
+            "exit": [
+              "lower-edge-4",
+              "lower-edge-5"
+            ],
+            "kind": "both"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 10,
+          "exit": 1,
+          "both": 5
+        },
+        "decoys": [
+          "upper-cross-c"
+        ]
+      },
+      "viewports": [
+        {
+          "sample": "M1",
+          "stageId": "M1-s1",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8263281058288651,
+          "minAlongCssPx": 16.483818665263005,
+          "minAcrossCssPx": 30.47421661546459,
+          "minVisibleFraction": 0.5874932863324561
+        },
+        {
+          "sample": "M1",
+          "stageId": "M1-s1",
+          "width": 390,
+          "height": 844,
+          "scale": 1.0070873789789294,
+          "minAlongCssPx": 20.08965399828929,
+          "minAcrossCssPx": 37.14045150009747,
+          "minVisibleFraction": 0.5874932863324561
+        },
+        {
+          "sample": "M1",
+          "stageId": "M1-s1",
+          "width": 460,
+          "height": 900,
+          "scale": 1.1878466521289937,
+          "minAlongCssPx": 23.69548933131557,
+          "minAcrossCssPx": 43.806686384730355,
+          "minVisibleFraction": 0.5874932863324561
+        }
+      ]
+    },
+    {
+      "stageId": "M1-s2",
+      "N": 18,
+      "depthEdges": 10,
+      "coverDepthEdges": 8,
+      "entryIds": [
+        "left-1",
+        "left-5"
+      ],
+      "initialRatio": 0.1111111111111111,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 41,
+        "3": 22,
+        "4": 3
+      },
+      "singleEntryRatio": 0.21428571428571427,
+      "maxRelease": 2,
+      "reachableStates": 85,
+      "maxStackLayers": 4,
+      "angles": {
+        "25": 6,
+        "70": 3,
+        "110": 3,
+        "155": 6
+      },
+      "rollDirections": [
+        {
+          "id": "stem-0",
+          "angle": 70,
+          "from": "end"
+        },
+        {
+          "id": "left-0",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-0",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-1",
+          "angle": 110,
+          "from": "end"
+        },
+        {
+          "id": "left-1",
+          "angle": 25,
+          "from": "end"
+        },
+        {
+          "id": "right-1",
+          "angle": 155,
+          "from": "end"
+        },
+        {
+          "id": "stem-2",
+          "angle": 70,
+          "from": "end"
+        },
+        {
+          "id": "left-2",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-2",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-3",
+          "angle": 110,
+          "from": "end"
+        },
+        {
+          "id": "left-3",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-3",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-4",
+          "angle": 70,
+          "from": "end"
+        },
+        {
+          "id": "left-4",
+          "angle": 25,
+          "from": "end"
+        },
+        {
+          "id": "right-4",
+          "angle": 155,
+          "from": "start"
+        },
+        {
+          "id": "stem-5",
+          "angle": 110,
+          "from": "start"
+        },
+        {
+          "id": "left-5",
+          "angle": 25,
+          "from": "start"
+        },
+        {
+          "id": "right-5",
+          "angle": 155,
+          "from": "end"
+        }
+      ],
+      "lengths": [
+        100,
+        100,
+        100,
+        100,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        137,
+        145,
+        145,
+        145,
+        175,
+        175,
+        175,
+        175
+      ],
+      "lengthRange": "100–175",
+      "meanLength": 136.222,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 66.43617662429763,
+        "y": 18.447657,
+        "w": 227.1276473757024,
+        "h": 579.104685702168
+      },
+      "unionOccupancyApprox": 0.4332682291666667,
+      "reasons": {
+        "rows": [
+          {
+            "id": "stem-0",
+            "covered": [
+              "left-0",
+              "right-0"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "left-0",
+            "covered": [
+              "right-0"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "right-0",
+            "covered": [],
+            "exit": [
+              "left-1"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "stem-1",
+            "covered": [
+              "stem-0",
+              "left-1",
+              "right-1"
+            ],
+            "exit": [
+              "stem-0",
+              "left-0",
+              "right-0"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "left-1",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "right-1",
+            "covered": [
+              "left-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "stem-2",
+            "covered": [
+              "stem-1",
+              "left-1",
+              "right-1"
+            ],
+            "exit": [
+              "left-0",
+              "right-0",
+              "stem-1",
+              "left-1",
+              "right-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "left-2",
+            "covered": [
+              "stem-2",
+              "right-2",
+              "right-3"
+            ],
+            "exit": [
+              "stem-2",
+              "right-3"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "right-2",
+            "covered": [
+              "stem-2"
+            ],
+            "exit": [
+              "left-3"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "stem-3",
+            "covered": [
+              "stem-2",
+              "left-2",
+              "right-2",
+              "left-3",
+              "right-3"
+            ],
+            "exit": [
+              "left-1",
+              "right-1",
+              "stem-2",
+              "left-2",
+              "right-2"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "left-3",
+            "covered": [],
+            "exit": [
+              "right-4"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "right-3",
+            "covered": [
+              "stem-2",
+              "left-3"
+            ],
+            "exit": [
+              "left-3",
+              "left-4"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "stem-4",
+            "covered": [
+              "stem-3",
+              "left-3",
+              "left-4",
+              "right-4",
+              "stem-5"
+            ],
+            "exit": [
+              "stem-1",
+              "left-1",
+              "right-1",
+              "left-2",
+              "right-2",
+              "stem-3",
+              "left-3",
+              "right-3"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "left-4",
+            "covered": [
+              "right-4",
+              "stem-5"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "right-4",
+            "covered": [
+              "stem-5"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "stem-5",
+            "covered": [
+              "left-5"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "left-5",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "right-5",
+            "covered": [
+              "stem-5",
+              "left-5"
+            ],
+            "exit": [
+              "stem-4",
+              "left-5"
+            ],
+            "kind": "both"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 6,
+          "exit": 2,
+          "both": 8
+        },
+        "decoys": [
+          "right-0",
+          "left-3"
+        ]
+      },
+      "viewports": [
+        {
+          "sample": "M1",
+          "stageId": "M1-s2",
+          "width": 320,
+          "height": 844,
+          "scale": 1.1289457569922237,
+          "minAlongCssPx": 22.57891513984441,
+          "minAcrossCssPx": 44.028884522696686,
+          "minVisibleFraction": 0.9129158184303261
+        },
+        {
+          "sample": "M1",
+          "stageId": "M1-s2",
+          "width": 390,
+          "height": 844,
+          "scale": 1.063135356814057,
+          "minAlongCssPx": 21.262707136281076,
+          "minAcrossCssPx": 41.46227891574818,
+          "minVisibleFraction": 0.9129158184303261
+        },
+        {
+          "sample": "M1",
+          "stageId": "M1-s2",
+          "width": 460,
+          "height": 900,
+          "scale": 1.0940259528160536,
+          "minAlongCssPx": 21.88051905632101,
+          "minAcrossCssPx": 42.66701215982605,
+          "minVisibleFraction": 0.9129158184303261
+        }
+      ]
+    },
+    {
+      "stageId": "M2-s1",
+      "N": 12,
+      "depthEdges": 5,
+      "coverDepthEdges": 5,
+      "entryIds": [
+        "upper-down-1",
+        "lower-down-1"
+      ],
+      "initialRatio": 0.16666666666666666,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 36
+      },
+      "singleEntryRatio": 0.25,
+      "maxRelease": 1,
+      "reachableStates": 49,
+      "maxStackLayers": 2,
+      "angles": {
+        "30": 3,
+        "70": 3,
+        "120": 3,
+        "160": 3
+      },
+      "rollDirections": [
+        {
+          "id": "upper-across-0",
+          "angle": 30,
+          "from": "start"
+        },
+        {
+          "id": "upper-down-0",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "upper-across-1",
+          "angle": 30,
+          "from": "start"
+        },
+        {
+          "id": "upper-down-1",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "upper-across-2",
+          "angle": 30,
+          "from": "start"
+        },
+        {
+          "id": "upper-down-2",
+          "angle": 120,
+          "from": "end"
+        },
+        {
+          "id": "lower-across-0",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "lower-down-0",
+          "angle": 70,
+          "from": "start"
+        },
+        {
+          "id": "lower-across-1",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "lower-down-1",
+          "angle": 70,
+          "from": "start"
+        },
+        {
+          "id": "lower-across-2",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "lower-down-2",
+          "angle": 70,
+          "from": "start"
+        }
+      ],
+      "lengths": [
+        160,
+        160,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "lengthRange": "160–200",
+      "meanLength": 193.333,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 63.397459999999995,
+        "y": 43.39746000000001,
+        "w": 233.20508075688772,
+        "h": 531.093010743603
+      },
+      "unionOccupancyApprox": 0.4512803819444444,
+      "reasons": {
+        "rows": [
+          {
+            "id": "upper-across-0",
+            "covered": [
+              "upper-down-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-down-0",
+            "covered": [
+              "upper-across-0"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-across-1",
+            "covered": [
+              "upper-down-0",
+              "upper-down-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-down-1",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "upper-across-2",
+            "covered": [
+              "upper-down-0",
+              "upper-down-1",
+              "upper-down-2"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "upper-down-2",
+            "covered": [
+              "upper-across-0",
+              "upper-across-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-across-0",
+            "covered": [
+              "lower-down-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-down-0",
+            "covered": [
+              "lower-across-0"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-across-1",
+            "covered": [
+              "lower-down-0",
+              "lower-down-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-down-1",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "lower-across-2",
+            "covered": [
+              "lower-down-0",
+              "lower-down-1",
+              "lower-down-2"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "lower-down-2",
+            "covered": [
+              "lower-across-0",
+              "lower-across-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 10,
+          "exit": 0,
+          "both": 0
+        },
+        "decoys": []
+      },
+      "viewports": [
+        {
+          "sample": "M2",
+          "stageId": "M2-s1",
+          "width": 320,
+          "height": 844,
+          "scale": 1.143485664210987,
+          "minAlongCssPx": 22.869713284219706,
+          "minAcrossCssPx": 44.595940904228456,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "M2",
+          "stageId": "M2-s1",
+          "width": 390,
+          "height": 844,
+          "scale": 1.1592445281941275,
+          "minAlongCssPx": 23.184890563882515,
+          "minAcrossCssPx": 45.210536599570936,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "M2",
+          "stageId": "M2-s1",
+          "width": 460,
+          "height": 900,
+          "scale": 1.1929276844906904,
+          "minAlongCssPx": 23.858553689813775,
+          "minAcrossCssPx": 46.524179695136894,
+          "minVisibleFraction": 1
+        }
+      ]
+    },
+    {
+      "stageId": "M2-s2",
+      "N": 12,
+      "depthEdges": 7,
+      "coverDepthEdges": 0,
+      "entryIds": [
+        "outer-top",
+        "outer-bottom"
+      ],
+      "initialRatio": 0.16666666666666666,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 29,
+        "3": 16
+      },
+      "singleEntryRatio": 0.21052631578947367,
+      "maxRelease": 3,
+      "reachableStates": 58,
+      "maxStackLayers": 1,
+      "angles": {
+        "0": 6,
+        "90": 6
+      },
+      "rollDirections": [
+        {
+          "id": "outer-top",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "outer-right",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "outer-bottom",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "outer-left",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "middle-top",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "middle-right",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "middle-bottom",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "middle-left",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "inner-top",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "inner-right",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "inner-bottom",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "inner-left",
+          "angle": 90,
+          "from": "start"
+        }
+      ],
+      "lengths": [
+        76,
+        105,
+        120,
+        164,
+        180,
+        208,
+        252,
+        275,
+        290,
+        320,
+        430,
+        450
+      ],
+      "lengthRange": "76–450",
+      "meanLength": 239.167,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 16,
+        "y": 25,
+        "w": 320,
+        "h": 582
+      },
+      "unionOccupancyApprox": 0.4911024305555556,
+      "reasons": {
+        "rows": [
+          {
+            "id": "outer-top",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "outer-right",
+            "covered": [],
+            "exit": [
+              "outer-top"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "outer-bottom",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "outer-left",
+            "covered": [],
+            "exit": [
+              "outer-bottom"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "middle-top",
+            "covered": [],
+            "exit": [
+              "outer-right"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "middle-right",
+            "covered": [],
+            "exit": [
+              "outer-top",
+              "middle-top"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "middle-bottom",
+            "covered": [],
+            "exit": [
+              "outer-right"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "middle-left",
+            "covered": [],
+            "exit": [
+              "outer-bottom",
+              "middle-bottom"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-top",
+            "covered": [],
+            "exit": [
+              "outer-right",
+              "middle-right"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-right",
+            "covered": [],
+            "exit": [
+              "outer-top",
+              "middle-top",
+              "inner-top"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-bottom",
+            "covered": [],
+            "exit": [
+              "outer-right",
+              "middle-right",
+              "inner-right"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-left",
+            "covered": [],
+            "exit": [
+              "outer-bottom",
+              "middle-bottom",
+              "inner-bottom"
+            ],
+            "kind": "exit"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 0,
+          "exit": 10,
+          "both": 0
+        },
+        "decoys": [
+          "outer-right",
+          "outer-left",
+          "middle-top",
+          "middle-right",
+          "middle-bottom",
+          "middle-left",
+          "inner-top",
+          "inner-right",
+          "inner-bottom",
+          "inner-left"
+        ]
+      },
+      "viewports": [
+        {
+          "sample": "M2",
+          "stageId": "M2-s2",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8333333333333333,
+          "minAlongCssPx": 16.666666666666664,
+          "minAcrossCssPx": 32.5,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "M2",
+          "stageId": "M2-s2",
+          "width": 390,
+          "height": 844,
+          "scale": 1.015625,
+          "minAlongCssPx": 20.3125,
+          "minAcrossCssPx": 39.609375,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "M2",
+          "stageId": "M2-s2",
+          "width": 460,
+          "height": 900,
+          "scale": 1.0885834287896146,
+          "minAlongCssPx": 21.77166857579229,
+          "minAcrossCssPx": 42.45475372279497,
+          "minVisibleFraction": 1
+        }
+      ]
+    },
+    {
+      "stageId": "M2-s3",
+      "N": 12,
+      "depthEdges": 6,
+      "coverDepthEdges": 4,
+      "entryIds": [
+        "step-2",
+        "step-5"
+      ],
+      "initialRatio": 0.16666666666666666,
+      "entryHistogram": {
+        "0": 1,
+        "1": 12,
+        "2": 30,
+        "3": 22,
+        "4": 3
+      },
+      "singleEntryRatio": 0.1791044776119403,
+      "maxRelease": 3,
+      "reachableStates": 68,
+      "maxStackLayers": 2,
+      "angles": {
+        "0": 6,
+        "90": 6
+      },
+      "rollDirections": [
+        {
+          "id": "step-0",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "link-0",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "step-1",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "link-1",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-2",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "link-2",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-3",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "link-3",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-4",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "link-4",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "step-5",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "link-5",
+          "angle": 90,
+          "from": "start"
+        }
+      ],
+      "lengths": [
+        100,
+        110,
+        120,
+        120,
+        120,
+        120,
+        120,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "lengthRange": "100–180",
+      "meanLength": 142.5,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 30,
+        "y": 35,
+        "w": 300,
+        "h": 560
+      },
+      "unionOccupancyApprox": 0.2568359375,
+      "reasons": {
+        "rows": [
+          {
+            "id": "step-0",
+            "covered": [
+              "link-0"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "link-0",
+            "covered": [
+              "step-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "step-1",
+            "covered": [
+              "link-1"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "link-1",
+            "covered": [
+              "step-2"
+            ],
+            "exit": [
+              "step-3"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "step-2",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "link-2",
+            "covered": [
+              "step-2",
+              "step-3"
+            ],
+            "exit": [
+              "step-4"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "step-3",
+            "covered": [
+              "link-3"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "link-3",
+            "covered": [],
+            "exit": [
+              "step-5"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "step-4",
+            "covered": [
+              "link-3",
+              "link-4"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "link-4",
+            "covered": [
+              "step-5"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "step-5",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "link-5",
+            "covered": [
+              "step-5"
+            ],
+            "exit": [],
+            "kind": "covered"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 7,
+          "exit": 1,
+          "both": 2
+        },
+        "decoys": [
+          "link-3"
+        ]
+      },
+      "viewports": [
+        {
+          "sample": "M2",
+          "stageId": "M2-s3",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8888888888888888,
+          "minAlongCssPx": 15.555555555555555,
+          "minAcrossCssPx": 32.444444444444436,
+          "minVisibleFraction": 0.886531797893257
+        },
+        {
+          "sample": "M2",
+          "stageId": "M2-s3",
+          "width": 390,
+          "height": 844,
+          "scale": 1.0833333333333333,
+          "minAlongCssPx": 18.958333333333332,
+          "minAcrossCssPx": 39.54166666666666,
+          "minVisibleFraction": 0.886531797893257
+        },
+        {
+          "sample": "M2",
+          "stageId": "M2-s3",
+          "width": 460,
+          "height": 900,
+          "scale": 1.1313492063492065,
+          "minAlongCssPx": 19.798611111111114,
+          "minAcrossCssPx": 41.294246031746034,
+          "minVisibleFraction": 0.886531797893257
+        }
+      ]
+    },
+    {
+      "stageId": "M3-s1",
+      "N": 18,
+      "depthEdges": 9,
+      "coverDepthEdges": 4,
+      "entryIds": [
+        "ear-right-out",
+        "chin-right"
+      ],
+      "initialRatio": 0.1111111111111111,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 58,
+        "3": 62,
+        "4": 18,
+        "5": 2
+      },
+      "singleEntryRatio": 0.11392405063291139,
+      "maxRelease": 3,
+      "reachableStates": 159,
+      "maxStackLayers": 3,
+      "angles": {
+        "5": 1,
+        "10": 1,
+        "12": 1,
+        "20": 1,
+        "45": 1,
+        "55": 1,
+        "65": 2,
+        "80": 1,
+        "100": 1,
+        "115": 2,
+        "125": 1,
+        "135": 1,
+        "160": 1,
+        "168": 1,
+        "170": 1,
+        "175": 1
+      },
+      "rollDirections": [
+        {
+          "id": "ear-left-out",
+          "angle": 65,
+          "from": "start"
+        },
+        {
+          "id": "ear-left-in",
+          "angle": 115,
+          "from": "start"
+        },
+        {
+          "id": "ear-right-in",
+          "angle": 65,
+          "from": "start"
+        },
+        {
+          "id": "ear-right-out",
+          "angle": 115,
+          "from": "end"
+        },
+        {
+          "id": "brow-left",
+          "angle": 5,
+          "from": "start"
+        },
+        {
+          "id": "brow-right",
+          "angle": 175,
+          "from": "start"
+        },
+        {
+          "id": "cheek-left",
+          "angle": 80,
+          "from": "start"
+        },
+        {
+          "id": "cheek-right",
+          "angle": 100,
+          "from": "start"
+        },
+        {
+          "id": "jaw-left",
+          "angle": 55,
+          "from": "start"
+        },
+        {
+          "id": "jaw-right",
+          "angle": 125,
+          "from": "start"
+        },
+        {
+          "id": "chin-left",
+          "angle": 20,
+          "from": "start"
+        },
+        {
+          "id": "chin-right",
+          "angle": 160,
+          "from": "end"
+        },
+        {
+          "id": "eye-left",
+          "angle": 170,
+          "from": "start"
+        },
+        {
+          "id": "eye-right",
+          "angle": 10,
+          "from": "start"
+        },
+        {
+          "id": "nose-left",
+          "angle": 45,
+          "from": "start"
+        },
+        {
+          "id": "nose-right",
+          "angle": 135,
+          "from": "end"
+        },
+        {
+          "id": "whisker-left",
+          "angle": 168,
+          "from": "end"
+        },
+        {
+          "id": "whisker-right",
+          "angle": 12,
+          "from": "start"
+        }
+      ],
+      "lengths": [
+        65,
+        65,
+        85,
+        85,
+        100,
+        100,
+        105,
+        105,
+        115,
+        115,
+        125,
+        125,
+        135,
+        135,
+        150,
+        150,
+        155,
+        155
+      ],
+      "lengthRange": "65–155",
+      "meanLength": 115,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 18.64845,
+        "y": 77.922718,
+        "w": 322.70310009906376,
+        "h": 460.0684219143443
+      },
+      "unionOccupancyApprox": 0.3969184027777778,
+      "reasons": {
+        "rows": [
+          {
+            "id": "ear-left-out",
+            "covered": [
+              "brow-left"
+            ],
+            "exit": [
+              "brow-left",
+              "jaw-right",
+              "chin-right",
+              "eye-left",
+              "nose-left",
+              "nose-right",
+              "whisker-left"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "ear-left-in",
+            "covered": [
+              "ear-left-out"
+            ],
+            "exit": [
+              "ear-left-out",
+              "brow-left",
+              "cheek-left"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "ear-right-in",
+            "covered": [
+              "ear-right-out"
+            ],
+            "exit": [
+              "ear-right-out",
+              "brow-right",
+              "cheek-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "ear-right-out",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "brow-left",
+            "covered": [
+              "brow-right"
+            ],
+            "exit": [
+              "brow-right",
+              "cheek-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "brow-right",
+            "covered": [
+              "ear-right-out"
+            ],
+            "exit": [
+              "ear-right-out"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "cheek-left",
+            "covered": [
+              "jaw-left",
+              "eye-left",
+              "whisker-left"
+            ],
+            "exit": [
+              "jaw-left",
+              "chin-left",
+              "whisker-left"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "cheek-right",
+            "covered": [
+              "jaw-right",
+              "whisker-right"
+            ],
+            "exit": [
+              "jaw-right",
+              "chin-right",
+              "whisker-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "jaw-left",
+            "covered": [
+              "chin-left"
+            ],
+            "exit": [
+              "chin-left",
+              "chin-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "jaw-right",
+            "covered": [
+              "chin-right"
+            ],
+            "exit": [
+              "chin-left",
+              "chin-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "chin-left",
+            "covered": [
+              "chin-right"
+            ],
+            "exit": [
+              "chin-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "chin-right",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "eye-left",
+            "covered": [],
+            "exit": [
+              "cheek-right",
+              "eye-right"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "eye-right",
+            "covered": [
+              "cheek-right"
+            ],
+            "exit": [
+              "cheek-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "nose-left",
+            "covered": [
+              "nose-right",
+              "whisker-left"
+            ],
+            "exit": [
+              "jaw-right",
+              "nose-right",
+              "whisker-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "nose-right",
+            "covered": [
+              "whisker-right"
+            ],
+            "exit": [
+              "cheek-right",
+              "eye-right"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "whisker-left",
+            "covered": [
+              "jaw-left"
+            ],
+            "exit": [],
+            "kind": "covered"
+          },
+          {
+            "id": "whisker-right",
+            "covered": [
+              "jaw-right"
+            ],
+            "exit": [],
+            "kind": "covered"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 2,
+          "exit": 1,
+          "both": 13
+        },
+        "decoys": [
+          "eye-left"
+        ]
+      },
+      "viewports": [
+        {
+          "sample": "M3",
+          "stageId": "M3-s1",
+          "width": 320,
+          "height": 844,
+          "scale": 0.8263529745602227,
+          "minAlongCssPx": 16.527059491204447,
+          "minAcrossCssPx": 32.227766007848636,
+          "minVisibleFraction": 0.995073046963846
+        },
+        {
+          "sample": "M3",
+          "stageId": "M3-s1",
+          "width": 390,
+          "height": 844,
+          "scale": 1.0071176877452714,
+          "minAlongCssPx": 20.142353754905418,
+          "minAcrossCssPx": 39.27758982206552,
+          "minVisibleFraction": 0.995073046963846
+        },
+        {
+          "sample": "M3",
+          "stageId": "M3-s1",
+          "width": 460,
+          "height": 900,
+          "scale": 1.1878824009303202,
+          "minAlongCssPx": 23.75764801860639,
+          "minAcrossCssPx": 46.32741363628241,
+          "minVisibleFraction": 0.995073046963846
+        }
+      ]
+    },
+    {
+      "stageId": "M3-s2",
+      "N": 18,
+      "depthEdges": 7,
+      "coverDepthEdges": 3,
+      "entryIds": [
+        "outer-1",
+        "bridge-left"
+      ],
+      "initialRatio": 0.1111111111111111,
+      "entryHistogram": {
+        "0": 1,
+        "1": 18,
+        "2": 71,
+        "3": 75,
+        "4": 15
+      },
+      "singleEntryRatio": 0.1005586592178771,
+      "maxRelease": 3,
+      "reachableStates": 180,
+      "maxStackLayers": 2,
+      "angles": {
+        "0": 4,
+        "25": 1,
+        "90": 4,
+        "155": 1,
+        "62.152422": 2,
+        "63.304137": 2,
+        "116.695863": 1,
+        "116.69586300000003": 1,
+        "117.847578": 2
+      },
+      "rollDirections": [
+        {
+          "id": "outer-0",
+          "angle": 117.847578,
+          "from": "start"
+        },
+        {
+          "id": "outer-1",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "outer-2",
+          "angle": 62.152422,
+          "from": "end"
+        },
+        {
+          "id": "outer-3",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "outer-4",
+          "angle": 117.847578,
+          "from": "end"
+        },
+        {
+          "id": "outer-5",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "outer-6",
+          "angle": 62.152422,
+          "from": "end"
+        },
+        {
+          "id": "outer-7",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "inner-0",
+          "angle": 116.69586300000003,
+          "from": "start"
+        },
+        {
+          "id": "inner-1",
+          "angle": 0,
+          "from": "start"
+        },
+        {
+          "id": "inner-2",
+          "angle": 63.304137,
+          "from": "end"
+        },
+        {
+          "id": "inner-3",
+          "angle": 90,
+          "from": "end"
+        },
+        {
+          "id": "inner-4",
+          "angle": 116.695863,
+          "from": "end"
+        },
+        {
+          "id": "inner-5",
+          "angle": 0,
+          "from": "end"
+        },
+        {
+          "id": "inner-6",
+          "angle": 63.304137,
+          "from": "end"
+        },
+        {
+          "id": "inner-7",
+          "angle": 90,
+          "from": "start"
+        },
+        {
+          "id": "bridge-left",
+          "angle": 25,
+          "from": "end"
+        },
+        {
+          "id": "bridge-right",
+          "angle": 155,
+          "from": "end"
+        }
+      ],
+      "lengths": [
+        45.352284,
+        84.009527,
+        84.009527,
+        84.009527,
+        84.009527,
+        85.151361,
+        111.939201,
+        111.939201,
+        115,
+        125,
+        140.200904,
+        140.200904,
+        140.200904,
+        140.200904,
+        180.822219,
+        180.822219,
+        197.352284,
+        237.151361
+      ],
+      "lengthRange": "45.352284–237.151361",
+      "meanLength": 127.076,
+      "widths": [
+        32
+      ],
+      "bbox": {
+        "x": 16.593870624297615,
+        "y": 49.171924,
+        "w": 308.7492643757024,
+        "h": 521.656152
+      },
+      "unionOccupancyApprox": 0.4182942708333333,
+      "reasons": {
+        "rows": [
+          {
+            "id": "outer-0",
+            "covered": [
+              "outer-1",
+              "inner-1"
+            ],
+            "exit": [
+              "outer-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "outer-1",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "outer-2",
+            "covered": [
+              "outer-1"
+            ],
+            "exit": [
+              "outer-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "outer-3",
+            "covered": [
+              "bridge-left"
+            ],
+            "exit": [
+              "outer-1",
+              "outer-2"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "outer-4",
+            "covered": [],
+            "exit": [
+              "outer-3",
+              "bridge-left"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "outer-5",
+            "covered": [],
+            "exit": [
+              "outer-4"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "outer-6",
+            "covered": [],
+            "exit": [
+              "outer-5"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "outer-7",
+            "covered": [
+              "bridge-right"
+            ],
+            "exit": [
+              "outer-0",
+              "outer-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "inner-0",
+            "covered": [
+              "inner-1"
+            ],
+            "exit": [
+              "outer-1",
+              "inner-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "inner-1",
+            "covered": [
+              "outer-2"
+            ],
+            "exit": [
+              "outer-2"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "inner-2",
+            "covered": [
+              "inner-1"
+            ],
+            "exit": [
+              "outer-1",
+              "inner-1"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "inner-3",
+            "covered": [
+              "bridge-left"
+            ],
+            "exit": [
+              "outer-1",
+              "outer-2",
+              "inner-1",
+              "inner-2"
+            ],
+            "kind": "both"
+          },
+          {
+            "id": "inner-4",
+            "covered": [],
+            "exit": [
+              "outer-3",
+              "inner-3",
+              "bridge-left"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-5",
+            "covered": [],
+            "exit": [
+              "outer-4",
+              "inner-4"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-6",
+            "covered": [],
+            "exit": [
+              "outer-5",
+              "inner-5"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "inner-7",
+            "covered": [],
+            "exit": [
+              "outer-0",
+              "outer-1",
+              "inner-0",
+              "inner-1"
+            ],
+            "kind": "exit"
+          },
+          {
+            "id": "bridge-left",
+            "covered": [],
+            "exit": [],
+            "kind": "available"
+          },
+          {
+            "id": "bridge-right",
+            "covered": [
+              "inner-7"
+            ],
+            "exit": [
+              "outer-2",
+              "inner-2"
+            ],
+            "kind": "both"
+          }
+        ],
+        "counts": {
+          "available": 2,
+          "covered": 0,
+          "exit": 7,
+          "both": 9
+        },
+        "decoys": [
+          "outer-4",
+          "outer-5",
+          "outer-6",
+          "inner-4",
+          "inner-5",
+          "inner-6",
+          "inner-7"
+        ]
+      },
+      "viewports": [
+        {
+          "sample": "M3",
+          "stageId": "M3-s2",
+          "width": 320,
+          "height": 844,
+          "scale": 0.863699763644368,
+          "minAlongCssPx": 17.273995272887333,
+          "minAcrossCssPx": 33.684290782130304,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "M3",
+          "stageId": "M3-s2",
+          "width": 390,
+          "height": 844,
+          "scale": 1.0526340869415736,
+          "minAlongCssPx": 21.052681738831442,
+          "minAcrossCssPx": 41.05272939072131,
+          "minVisibleFraction": 1
+        },
+        {
+          "sample": "M3",
+          "stageId": "M3-s2",
+          "width": 460,
+          "height": 900,
+          "scale": 1.2145079725917918,
+          "minAlongCssPx": 24.2901594518358,
+          "minAcrossCssPx": 47.36581093107981,
+          "minVisibleFraction": 1
+        }
+      ]
+    }
+  ],
+  "stageDesign": [
+    {
+      "id": "M1-s1",
+      "outline": "双环结",
+      "focus": "在同一较大盘面中识别两片局部关系，清一片后自主转向下一片。",
+      "progress": "对O1-s1：深度6→7，开局2/16→2/18，方向从H/V变为0°/60°/120°；两片完全无跨区依赖，保留选区，不靠单入口长链代替切换。"
+    },
+    {
+      "id": "M1-s2",
+      "outline": "羽状斜枝",
+      "focus": "在相邻斜枝中同时核对交界和出口，找到下一段连续释放。",
+      "progress": "对O3-s2：深度9→10、开局3/18→2/18；四种斜向与短释/出口相混。单入口状态约21%，并非一条18步强制长链；最多4层必须作为局部信息复杂度和B组混杂披露。"
+    },
+    {
+      "id": "M2-s1",
+      "outline": "双织结",
+      "focus": "在小盘面先辨清交叉上下，短条解放较长纸带后继续辨下一层。",
+      "progress": "对O2-s1/s2的深度2，提升到5；没有出口依赖，避免把两类原因混在初幕。开局2/12高于O常见2/16，并未在这一项进阶；160短条释放200长条。"
+    },
+    {
+      "id": "M2-s2",
+      "outline": "三层门框",
+      "focus": "纸面都已露出，沿清楚的通道逐层查出口。",
+      "progress": "深度7、覆盖链0，10条清楚出口候选；对O常见深度2增加通道追认，对O3-s2深度9并无更深优势。开局2/12较宽松，观察重点是原因切换而非更少入口。"
+    },
+    {
+      "id": "M2-s3",
+      "outline": "折阶",
+      "focus": "同一片中交替核对层级和出口，再串起释放后的连卷。",
+      "progress": "深度6、单入口约18%；link-1从同时受压/出口受阻转为只受出口阻挡，须另清step-3。对O常见深度2延长辨认关系，但不是再做一次单独辨层或单独查出口。"
+    },
+    {
+      "id": "M3-s1",
+      "outline": "猫脸",
+      "focus": "沿跨区出口找到真正挡路小片，再回到刚释放的卷端。",
+      "progress": "深度9与O3-s2相同，不声称单靠更深进阶；开局3/18→2/18，角度/长度和面部多区关系更丰富。chin-left解除后，jaw-right的可见卷端在另一侧出现。"
+    },
+    {
+      "id": "M3-s2",
+      "outline": "八角回环",
+      "focus": "释放线索换到另一侧时打断旧扫描方向，再接续清理。",
+      "progress": "深度7低于O3-s2的9，但仍高于O常见2；开局2/18、方向/长度变化、左右侧卷端跳转服务新重点。outer-2移走后释放另一侧inner-1，几何与猫脸不同，非镜像复用。"
+    }
+  ],
+  "limits": "O组完整深度为6/2/2/2/3/9，并非全部为2。所有状态等权统计，不是玩家访问概率；不拼接幕间先后为单幕深度，不把代理指标当实测难度。"
+}

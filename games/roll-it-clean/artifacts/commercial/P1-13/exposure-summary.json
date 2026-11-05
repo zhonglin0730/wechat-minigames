@@ -1,0 +1,212 @@
+[
+  {
+    "sample": "M1",
+    "stageId": "M1-s1",
+    "width": 320,
+    "height": 844,
+    "scale": 0.8263281058288651,
+    "minAlongCssPx": 16.483818665263005,
+    "minAcrossCssPx": 30.47421661546459,
+    "minVisibleFraction": 0.5874932863324561
+  },
+  {
+    "sample": "M1",
+    "stageId": "M1-s2",
+    "width": 320,
+    "height": 844,
+    "scale": 1.1289457569922237,
+    "minAlongCssPx": 22.57891513984441,
+    "minAcrossCssPx": 44.028884522696686,
+    "minVisibleFraction": 0.9129158184303261
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s1",
+    "width": 320,
+    "height": 844,
+    "scale": 1.143485664210987,
+    "minAlongCssPx": 22.869713284219706,
+    "minAcrossCssPx": 44.595940904228456,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s2",
+    "width": 320,
+    "height": 844,
+    "scale": 0.8333333333333333,
+    "minAlongCssPx": 16.666666666666664,
+    "minAcrossCssPx": 32.5,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s3",
+    "width": 320,
+    "height": 844,
+    "scale": 0.8888888888888888,
+    "minAlongCssPx": 15.555555555555555,
+    "minAcrossCssPx": 32.444444444444436,
+    "minVisibleFraction": 0.886531797893257
+  },
+  {
+    "sample": "M3",
+    "stageId": "M3-s1",
+    "width": 320,
+    "height": 844,
+    "scale": 0.8263529745602227,
+    "minAlongCssPx": 16.527059491204447,
+    "minAcrossCssPx": 32.227766007848636,
+    "minVisibleFraction": 0.995073046963846
+  },
+  {
+    "sample": "M3",
+    "stageId": "M3-s2",
+    "width": 320,
+    "height": 844,
+    "scale": 0.863699763644368,
+    "minAlongCssPx": 17.273995272887333,
+    "minAcrossCssPx": 33.684290782130304,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M1",
+    "stageId": "M1-s1",
+    "width": 390,
+    "height": 844,
+    "scale": 1.0070873789789294,
+    "minAlongCssPx": 20.08965399828929,
+    "minAcrossCssPx": 37.14045150009747,
+    "minVisibleFraction": 0.5874932863324561
+  },
+  {
+    "sample": "M1",
+    "stageId": "M1-s2",
+    "width": 390,
+    "height": 844,
+    "scale": 1.063135356814057,
+    "minAlongCssPx": 21.262707136281076,
+    "minAcrossCssPx": 41.46227891574818,
+    "minVisibleFraction": 0.9129158184303261
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s1",
+    "width": 390,
+    "height": 844,
+    "scale": 1.1592445281941275,
+    "minAlongCssPx": 23.184890563882515,
+    "minAcrossCssPx": 45.210536599570936,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s2",
+    "width": 390,
+    "height": 844,
+    "scale": 1.015625,
+    "minAlongCssPx": 20.3125,
+    "minAcrossCssPx": 39.609375,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s3",
+    "width": 390,
+    "height": 844,
+    "scale": 1.0833333333333333,
+    "minAlongCssPx": 18.958333333333332,
+    "minAcrossCssPx": 39.54166666666666,
+    "minVisibleFraction": 0.886531797893257
+  },
+  {
+    "sample": "M3",
+    "stageId": "M3-s1",
+    "width": 390,
+    "height": 844,
+    "scale": 1.0071176877452714,
+    "minAlongCssPx": 20.142353754905418,
+    "minAcrossCssPx": 39.27758982206552,
+    "minVisibleFraction": 0.995073046963846
+  },
+  {
+    "sample": "M3",
+    "stageId": "M3-s2",
+    "width": 390,
+    "height": 844,
+    "scale": 1.0526340869415736,
+    "minAlongCssPx": 21.052681738831442,
+    "minAcrossCssPx": 41.05272939072131,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M1",
+    "stageId": "M1-s1",
+    "width": 460,
+    "height": 900,
+    "scale": 1.1878466521289937,
+    "minAlongCssPx": 23.69548933131557,
+    "minAcrossCssPx": 43.806686384730355,
+    "minVisibleFraction": 0.5874932863324561
+  },
+  {
+    "sample": "M1",
+    "stageId": "M1-s2",
+    "width": 460,
+    "height": 900,
+    "scale": 1.0940259528160536,
+    "minAlongCssPx": 21.88051905632101,
+    "minAcrossCssPx": 42.66701215982605,
+    "minVisibleFraction": 0.9129158184303261
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s1",
+    "width": 460,
+    "height": 900,
+    "scale": 1.1929276844906904,
+    "minAlongCssPx": 23.858553689813775,
+    "minAcrossCssPx": 46.524179695136894,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s2",
+    "width": 460,
+    "height": 900,
+    "scale": 1.0885834287896146,
+    "minAlongCssPx": 21.77166857579229,
+    "minAcrossCssPx": 42.45475372279497,
+    "minVisibleFraction": 1
+  },
+  {
+    "sample": "M2",
+    "stageId": "M2-s3",
+    "width": 460,
+    "height": 900,
+    "scale": 1.1313492063492065,
+    "minAlongCssPx": 19.798611111111114,
+    "minAcrossCssPx": 41.294246031746034,
+    "minVisibleFraction": 0.886531797893257
+  },
+  {
+    "sample": "M3",
+    "stageId": "M3-s1",
+    "width": 460,
+    "height": 900,
+    "scale": 1.1878824009303202,
+    "minAlongCssPx": 23.75764801860639,
+    "minAcrossCssPx": 46.32741363628241,
+    "minVisibleFraction": 0.995073046963846
+  },
+  {
+    "sample": "M3",
+    "stageId": "M3-s2",
+    "width": 460,
+    "height": 900,
+    "scale": 1.2145079725917918,
+    "minAlongCssPx": 24.2901594518358,
+    "minAcrossCssPx": 47.36581093107981,
+    "minVisibleFraction": 1
+  }
+]

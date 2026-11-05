@@ -1,0 +1,195 @@
+{
+  "sample": "M2",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "before": {
+    "version": 2,
+    "challengeId": "challenge-1",
+    "levelId": 7,
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "stageIndex": 2,
+    "status": "playing",
+    "remaining": [
+      "step-0",
+      "link-0",
+      "step-1",
+      "link-1",
+      "link-2",
+      "step-3",
+      "link-3",
+      "step-4",
+      "link-4",
+      "link-5"
+    ],
+    "opportunities": 1,
+    "totalErrors": 4,
+    "score": 32600,
+    "combo": 1,
+    "maxCombo": 25,
+    "hint": {
+      "used": true
+    },
+    "continue": {
+      "used": true
+    },
+    "failureResolution": {
+      "branch": "tutorial",
+      "cancelledVideo": false,
+      "pendingRequestId": "request-1",
+      "redemptionRequestId": "request-1"
+    },
+    "pendingReward": null,
+    "whole": {
+      "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"M2\",[[\"M2-s1\",1203,\"single-v1:f2409496\"],[\"M2-s2\",1204,\"single-v1:98653db6\"],[\"M2-s3\",1205,\"single-v1:dd8e09ee\"]]]",
+      "stageId": "M2-s3",
+      "phase": "playing",
+      "events": [
+        {
+          "score": 7800,
+          "combo": 12,
+          "maxCombo": 12,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-1",
+          "levelId": "M2",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"M2\",[[\"M2-s1\",1203,\"single-v1:f2409496\"],[\"M2-s2\",1204,\"single-v1:98653db6\"],[\"M2-s3\",1205,\"single-v1:dd8e09ee\"]]]",
+          "stageIndex": 0,
+          "stageId": "M2-s1",
+          "type": "stage_completed"
+        },
+        {
+          "score": 30000,
+          "combo": 24,
+          "maxCombo": 24,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-1",
+          "levelId": "M2",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"M2\",[[\"M2-s1\",1203,\"single-v1:f2409496\"],[\"M2-s2\",1204,\"single-v1:98653db6\"],[\"M2-s3\",1205,\"single-v1:dd8e09ee\"]]]",
+          "stageIndex": 1,
+          "stageId": "M2-s2",
+          "type": "stage_completed"
+        }
+      ],
+      "delta": 0,
+      "firstComplete": false
+    }
+  },
+  "after": {
+    "version": 2,
+    "challengeId": "challenge-1",
+    "levelId": 7,
+    "contentVersion": "commercial-samples-v1.1",
+    "rulesVersion": "whole-v1.1",
+    "stageIndex": 2,
+    "status": "playing",
+    "remaining": [
+      "step-0",
+      "link-0",
+      "step-1",
+      "link-1",
+      "link-2",
+      "step-3",
+      "link-3",
+      "step-4",
+      "link-4",
+      "link-5"
+    ],
+    "opportunities": 1,
+    "totalErrors": 4,
+    "score": 32600,
+    "combo": 1,
+    "maxCombo": 25,
+    "hint": {
+      "used": true
+    },
+    "continue": {
+      "used": true
+    },
+    "failureResolution": {
+      "branch": "tutorial",
+      "cancelledVideo": false,
+      "pendingRequestId": "request-1",
+      "redemptionRequestId": "request-1"
+    },
+    "pendingReward": null,
+    "whole": {
+      "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"M2\",[[\"M2-s1\",1203,\"single-v1:f2409496\"],[\"M2-s2\",1204,\"single-v1:98653db6\"],[\"M2-s3\",1205,\"single-v1:dd8e09ee\"]]]",
+      "stageId": "M2-s3",
+      "phase": "playing",
+      "events": [
+        {
+          "score": 7800,
+          "combo": 12,
+          "maxCombo": 12,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-1",
+          "levelId": "M2",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"M2\",[[\"M2-s1\",1203,\"single-v1:f2409496\"],[\"M2-s2\",1204,\"single-v1:98653db6\"],[\"M2-s3\",1205,\"single-v1:dd8e09ee\"]]]",
+          "stageIndex": 0,
+          "stageId": "M2-s1",
+          "type": "stage_completed"
+        },
+        {
+          "score": 30000,
+          "combo": 24,
+          "maxCombo": 24,
+          "errors": 3,
+          "opportunities": 2,
+          "continueUsed": true,
+          "challengeId": "challenge-1",
+          "levelId": "M2",
+          "recordKey": "[1,\"whole-v1.1\",\"commercial-samples-v1.1\",\"M2\",[[\"M2-s1\",1203,\"single-v1:f2409496\"],[\"M2-s2\",1204,\"single-v1:98653db6\"],[\"M2-s3\",1205,\"single-v1:dd8e09ee\"]]]",
+          "stageIndex": 1,
+          "stageId": "M2-s2",
+          "type": "stage_completed"
+        }
+      ],
+      "delta": 0,
+      "firstComplete": false
+    }
+  },
+  "ledger": {
+    "version": 1,
+    "migrationIds": [
+      "commercial-v1.1-teaching-continue-v1"
+    ],
+    "tutorial": {
+      "eligible": false,
+      "claimed": true
+    },
+    "challengeSequence": 1,
+    "requestSequence": 1,
+    "failures": {
+      "challenge-1": {
+        "branch": "tutorial",
+        "cancelledVideo": false,
+        "pendingRequestId": "request-1",
+        "redemptionRequestId": "request-1"
+      }
+    },
+    "requests": {
+      "request-1": {
+        "requestId": "request-1",
+        "challengeId": "challenge-1",
+        "key": "challenge-1:continue_index_1",
+        "source": "tutorial",
+        "phase": "granted",
+        "applied": true,
+        "grantedDay": "2026-11-05"
+      }
+    },
+    "emergencyDays": {}
+  },
+  "diagnostic": {
+    "writeBlocked": false,
+    "restored": true
+  }
+}

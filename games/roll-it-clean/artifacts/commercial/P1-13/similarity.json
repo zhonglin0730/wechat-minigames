@@ -1,0 +1,978 @@
+{
+  "method": "沿用P1-12的96×96联合纸面IoU、包围盒归一化、8种旋转/镜像最大值；另检查主梳骨。数值不证明真人一眼识别或喜欢。",
+  "warningThreshold": 0.7,
+  "pairs": [
+    {
+      "a": "M1-s1",
+      "b": "O1-s1",
+      "iou": 0.37734375
+    },
+    {
+      "a": "M1-s1",
+      "b": "O1-s2",
+      "iou": 0.42143489813994683
+    },
+    {
+      "a": "M1-s1",
+      "b": "O2-s1",
+      "iou": 0.32524049473202016
+    },
+    {
+      "a": "M1-s1",
+      "b": "O2-s2",
+      "iou": 0.40946019137028344
+    },
+    {
+      "a": "M1-s1",
+      "b": "O3-s1",
+      "iou": 0.3569523174391464
+    },
+    {
+      "a": "M1-s1",
+      "b": "O3-s2",
+      "iou": 0.35238265854532425
+    },
+    {
+      "a": "M1-s2",
+      "b": "O1-s1",
+      "iou": 0.3632011967090501
+    },
+    {
+      "a": "M1-s2",
+      "b": "O1-s2",
+      "iou": 0.325370281892021
+    },
+    {
+      "a": "M1-s2",
+      "b": "O2-s1",
+      "iou": 0.35604229607250754
+    },
+    {
+      "a": "M1-s2",
+      "b": "O2-s2",
+      "iou": 0.5025954764553208
+    },
+    {
+      "a": "M1-s2",
+      "b": "O3-s1",
+      "iou": 0.304421768707483
+    },
+    {
+      "a": "M1-s2",
+      "b": "O3-s2",
+      "iou": 0.2587423804940648
+    },
+    {
+      "a": "M1-s2",
+      "b": "M1-s1",
+      "iou": 0.383480295123268
+    },
+    {
+      "a": "M2-s1",
+      "b": "O1-s1",
+      "iou": 0.4473561066916238
+    },
+    {
+      "a": "M2-s1",
+      "b": "O1-s2",
+      "iou": 0.4792610665737191
+    },
+    {
+      "a": "M2-s1",
+      "b": "O2-s1",
+      "iou": 0.3950259383582545
+    },
+    {
+      "a": "M2-s1",
+      "b": "O2-s2",
+      "iou": 0.3851951096968682
+    },
+    {
+      "a": "M2-s1",
+      "b": "O3-s1",
+      "iou": 0.46135552913198574
+    },
+    {
+      "a": "M2-s1",
+      "b": "O3-s2",
+      "iou": 0.4521565784704603
+    },
+    {
+      "a": "M2-s1",
+      "b": "M1-s1",
+      "iou": 0.4644788364721238
+    },
+    {
+      "a": "M2-s1",
+      "b": "M1-s2",
+      "iou": 0.3935042735042735
+    },
+    {
+      "a": "M2-s2",
+      "b": "O1-s1",
+      "iou": 0.33287273732209477
+    },
+    {
+      "a": "M2-s2",
+      "b": "O1-s2",
+      "iou": 0.36251731035543927
+    },
+    {
+      "a": "M2-s2",
+      "b": "O2-s1",
+      "iou": 0.3671650373778033
+    },
+    {
+      "a": "M2-s2",
+      "b": "O2-s2",
+      "iou": 0.3800926665601534
+    },
+    {
+      "a": "M2-s2",
+      "b": "O3-s1",
+      "iou": 0.3212549712770658
+    },
+    {
+      "a": "M2-s2",
+      "b": "O3-s2",
+      "iou": 0.29042192793347704
+    },
+    {
+      "a": "M2-s2",
+      "b": "M1-s1",
+      "iou": 0.34881050041017225
+    },
+    {
+      "a": "M2-s2",
+      "b": "M1-s2",
+      "iou": 0.3422089175988656
+    },
+    {
+      "a": "M2-s2",
+      "b": "M2-s1",
+      "iou": 0.37573261523839696
+    },
+    {
+      "a": "M2-s3",
+      "b": "O1-s1",
+      "iou": 0.2219683368695936
+    },
+    {
+      "a": "M2-s3",
+      "b": "O1-s2",
+      "iou": 0.2577009767092412
+    },
+    {
+      "a": "M2-s3",
+      "b": "O2-s1",
+      "iou": 0.24995749022275124
+    },
+    {
+      "a": "M2-s3",
+      "b": "O2-s2",
+      "iou": 0.2890966971746916
+    },
+    {
+      "a": "M2-s3",
+      "b": "O3-s1",
+      "iou": 0.22258122419673307
+    },
+    {
+      "a": "M2-s3",
+      "b": "O3-s2",
+      "iou": 0.20119714230546437
+    },
+    {
+      "a": "M2-s3",
+      "b": "M1-s1",
+      "iou": 0.28869047619047616
+    },
+    {
+      "a": "M2-s3",
+      "b": "M1-s2",
+      "iou": 0.26040428061831156
+    },
+    {
+      "a": "M2-s3",
+      "b": "M2-s1",
+      "iou": 0.24210125618576323
+    },
+    {
+      "a": "M2-s3",
+      "b": "M2-s2",
+      "iou": 0.20908612524118575
+    },
+    {
+      "a": "M3-s1",
+      "b": "O1-s1",
+      "iou": 0.39955357142857145
+    },
+    {
+      "a": "M3-s1",
+      "b": "O1-s2",
+      "iou": 0.3407755581668625
+    },
+    {
+      "a": "M3-s1",
+      "b": "O2-s1",
+      "iou": 0.3402605459057072
+    },
+    {
+      "a": "M3-s1",
+      "b": "O2-s2",
+      "iou": 0.295
+    },
+    {
+      "a": "M3-s1",
+      "b": "O3-s1",
+      "iou": 0.35168501835168503
+    },
+    {
+      "a": "M3-s1",
+      "b": "O3-s2",
+      "iou": 0.3087108013937282
+    },
+    {
+      "a": "M3-s1",
+      "b": "M1-s1",
+      "iou": 0.30418588151826886
+    },
+    {
+      "a": "M3-s1",
+      "b": "M1-s2",
+      "iou": 0.3173209366391185
+    },
+    {
+      "a": "M3-s1",
+      "b": "M2-s1",
+      "iou": 0.37720225510923183
+    },
+    {
+      "a": "M3-s1",
+      "b": "M2-s2",
+      "iou": 0.2815533980582524
+    },
+    {
+      "a": "M3-s1",
+      "b": "M2-s3",
+      "iou": 0.2137389202256245
+    },
+    {
+      "a": "M3-s2",
+      "b": "O1-s1",
+      "iou": 0.38738599474416446
+    },
+    {
+      "a": "M3-s2",
+      "b": "O1-s2",
+      "iou": 0.34362173698900017
+    },
+    {
+      "a": "M3-s2",
+      "b": "O2-s1",
+      "iou": 0.3746500777604977
+    },
+    {
+      "a": "M3-s2",
+      "b": "O2-s2",
+      "iou": 0.23442826154322902
+    },
+    {
+      "a": "M3-s2",
+      "b": "O3-s1",
+      "iou": 0.33811673653660107
+    },
+    {
+      "a": "M3-s2",
+      "b": "O3-s2",
+      "iou": 0.3175525551187831
+    },
+    {
+      "a": "M3-s2",
+      "b": "M1-s1",
+      "iou": 0.29791988997765173
+    },
+    {
+      "a": "M3-s2",
+      "b": "M1-s2",
+      "iou": 0.3036544850498339
+    },
+    {
+      "a": "M3-s2",
+      "b": "M2-s1",
+      "iou": 0.3971408647140865
+    },
+    {
+      "a": "M3-s2",
+      "b": "M2-s2",
+      "iou": 0.38988391376451076
+    },
+    {
+      "a": "M3-s2",
+      "b": "M2-s3",
+      "iou": 0.16407857811038354
+    },
+    {
+      "a": "M3-s2",
+      "b": "M3-s1",
+      "iou": 0.3222456881379796
+    }
+  ],
+  "oldCombs": [
+    {
+      "stageId": "O1-s1",
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "left-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "left-spine",
+          "parallelCrossings": 5,
+          "spanRatio": 1,
+          "dominant": true
+        },
+        {
+          "id": "left-upper",
+          "parallelCrossings": 2,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "left-lower",
+          "parallelCrossings": 2,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "left-upper-link",
+          "parallelCrossings": 2,
+          "spanRatio": 0.29545454545454547,
+          "dominant": false
+        },
+        {
+          "id": "left-lower-link",
+          "parallelCrossings": 2,
+          "spanRatio": 0.3522727272727273,
+          "dominant": false
+        },
+        {
+          "id": "left-upper-tail",
+          "parallelCrossings": 2,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "left-lower-tail",
+          "parallelCrossings": 2,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "right-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4756097560975609,
+          "dominant": false
+        },
+        {
+          "id": "right-spine",
+          "parallelCrossings": 5,
+          "spanRatio": 1,
+          "dominant": true
+        },
+        {
+          "id": "right-upper",
+          "parallelCrossings": 2,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "right-lower",
+          "parallelCrossings": 2,
+          "spanRatio": 0.4756097560975609,
+          "dominant": false
+        },
+        {
+          "id": "right-upper-link",
+          "parallelCrossings": 2,
+          "spanRatio": 0.29545454545454547,
+          "dominant": false
+        },
+        {
+          "id": "right-lower-link",
+          "parallelCrossings": 2,
+          "spanRatio": 0.3522727272727273,
+          "dominant": false
+        },
+        {
+          "id": "right-upper-tail",
+          "parallelCrossings": 2,
+          "spanRatio": 0.47560975609756095,
+          "dominant": false
+        },
+        {
+          "id": "right-lower-tail",
+          "parallelCrossings": 2,
+          "spanRatio": 0.4756097560975609,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": [
+        "left-spine",
+        "right-spine"
+      ]
+    },
+    {
+      "stageId": "O1-s2",
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "left-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.3048780487804878,
+          "dominant": false
+        },
+        {
+          "id": "left-long",
+          "parallelCrossings": 7,
+          "spanRatio": 1,
+          "dominant": true
+        },
+        {
+          "id": "left-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4329268292682927,
+          "dominant": false
+        },
+        {
+          "id": "left-b",
+          "parallelCrossings": 1,
+          "spanRatio": 0.39634146341463417,
+          "dominant": false
+        },
+        {
+          "id": "left-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4725609756097561,
+          "dominant": false
+        },
+        {
+          "id": "left-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4146341463414634,
+          "dominant": false
+        },
+        {
+          "id": "left-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4573170731707317,
+          "dominant": false
+        },
+        {
+          "id": "left-f",
+          "parallelCrossings": 1,
+          "spanRatio": 0.38109756097560976,
+          "dominant": false
+        },
+        {
+          "id": "right-key",
+          "parallelCrossings": 1,
+          "spanRatio": 0.3048780487804878,
+          "dominant": false
+        },
+        {
+          "id": "right-long",
+          "parallelCrossings": 7,
+          "spanRatio": 1,
+          "dominant": true
+        },
+        {
+          "id": "right-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4329268292682927,
+          "dominant": false
+        },
+        {
+          "id": "right-b",
+          "parallelCrossings": 1,
+          "spanRatio": 0.39634146341463417,
+          "dominant": false
+        },
+        {
+          "id": "right-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4725609756097561,
+          "dominant": false
+        },
+        {
+          "id": "right-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4146341463414634,
+          "dominant": false
+        },
+        {
+          "id": "right-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4573170731707317,
+          "dominant": false
+        },
+        {
+          "id": "right-f",
+          "parallelCrossings": 1,
+          "spanRatio": 0.38109756097560976,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": [
+        "left-long",
+        "right-long"
+      ]
+    },
+    {
+      "stageId": "O2-s1",
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "shared-key",
+          "parallelCrossings": 3,
+          "spanRatio": 1,
+          "dominant": false
+        },
+        {
+          "id": "top-entry",
+          "parallelCrossings": 0,
+          "spanRatio": 0.28846153846153844,
+          "dominant": false
+        },
+        {
+          "id": "left-branch",
+          "parallelCrossings": 7,
+          "spanRatio": 0.9154929577464789,
+          "dominant": true
+        },
+        {
+          "id": "middle-branch",
+          "parallelCrossings": 2,
+          "spanRatio": 0.9154929577464789,
+          "dominant": false
+        },
+        {
+          "id": "right-branch",
+          "parallelCrossings": 7,
+          "spanRatio": 0.9154929577464789,
+          "dominant": true
+        },
+        {
+          "id": "left-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4166666666666667,
+          "dominant": false
+        },
+        {
+          "id": "right-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.40064102564102566,
+          "dominant": false
+        },
+        {
+          "id": "left-b",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4166666666666667,
+          "dominant": false
+        },
+        {
+          "id": "right-b",
+          "parallelCrossings": 1,
+          "spanRatio": 0.40064102564102566,
+          "dominant": false
+        },
+        {
+          "id": "left-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4166666666666667,
+          "dominant": false
+        },
+        {
+          "id": "right-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.40064102564102566,
+          "dominant": false
+        },
+        {
+          "id": "left-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4166666666666667,
+          "dominant": false
+        },
+        {
+          "id": "right-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.40064102564102566,
+          "dominant": false
+        },
+        {
+          "id": "left-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4166666666666667,
+          "dominant": false
+        },
+        {
+          "id": "right-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.40064102564102566,
+          "dominant": false
+        },
+        {
+          "id": "shared-tail",
+          "parallelCrossings": 3,
+          "spanRatio": 1,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": [
+        "left-branch",
+        "right-branch"
+      ]
+    },
+    {
+      "stageId": "O2-s2",
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "upper-entry",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4878048780487805,
+          "dominant": false
+        },
+        {
+          "id": "lower-entry",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4878048780487805,
+          "dominant": false
+        },
+        {
+          "id": "common-long",
+          "parallelCrossings": 15,
+          "spanRatio": 1,
+          "dominant": true
+        },
+        {
+          "id": "tail-a",
+          "parallelCrossings": 1,
+          "spanRatio": 1,
+          "dominant": false
+        },
+        {
+          "id": "tail-b",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4573170731707317,
+          "dominant": false
+        },
+        {
+          "id": "tail-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4725609756097561,
+          "dominant": false
+        },
+        {
+          "id": "tail-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.38109756097560976,
+          "dominant": false
+        },
+        {
+          "id": "tail-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4573170731707317,
+          "dominant": false
+        },
+        {
+          "id": "tail-f",
+          "parallelCrossings": 1,
+          "spanRatio": 0.39634146341463417,
+          "dominant": false
+        },
+        {
+          "id": "tail-g",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4725609756097561,
+          "dominant": false
+        },
+        {
+          "id": "tail-h",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4268292682926829,
+          "dominant": false
+        },
+        {
+          "id": "tail-i",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4573170731707317,
+          "dominant": false
+        },
+        {
+          "id": "tail-j",
+          "parallelCrossings": 1,
+          "spanRatio": 0.38109756097560976,
+          "dominant": false
+        },
+        {
+          "id": "tail-k",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4725609756097561,
+          "dominant": false
+        },
+        {
+          "id": "tail-l",
+          "parallelCrossings": 1,
+          "spanRatio": 0.4268292682926829,
+          "dominant": false
+        },
+        {
+          "id": "tail-m",
+          "parallelCrossings": 1,
+          "spanRatio": 0.9512195121951219,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": [
+        "common-long"
+      ]
+    },
+    {
+      "stageId": "O3-s1",
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "upper-key",
+          "parallelCrossings": 3,
+          "spanRatio": 0.9939393939393939,
+          "dominant": false
+        },
+        {
+          "id": "upper-slant-a",
+          "parallelCrossings": 2,
+          "spanRatio": 0.3882001703535974,
+          "dominant": false
+        },
+        {
+          "id": "upper-slant-b",
+          "parallelCrossings": 2,
+          "spanRatio": 0.4072210508529608,
+          "dominant": false
+        },
+        {
+          "id": "upper-slant-c",
+          "parallelCrossings": 3,
+          "spanRatio": 0.40735248369897037,
+          "dominant": false
+        },
+        {
+          "id": "upper-slant-d",
+          "parallelCrossings": 3,
+          "spanRatio": 0.3885550751371144,
+          "dominant": false
+        },
+        {
+          "id": "upper-tail-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.30303030303030304,
+          "dominant": false
+        },
+        {
+          "id": "upper-tail-b",
+          "parallelCrossings": 2,
+          "spanRatio": 0.2727272727272727,
+          "dominant": false
+        },
+        {
+          "id": "upper-tail-c",
+          "parallelCrossings": 2,
+          "spanRatio": 0.30303030303030304,
+          "dominant": false
+        },
+        {
+          "id": "upper-tail-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.30303030303030304,
+          "dominant": false
+        },
+        {
+          "id": "lower-key",
+          "parallelCrossings": 3,
+          "spanRatio": 0.9939393939393938,
+          "dominant": false
+        },
+        {
+          "id": "lower-slant-a",
+          "parallelCrossings": 2,
+          "spanRatio": 0.3882001703535974,
+          "dominant": false
+        },
+        {
+          "id": "lower-slant-b",
+          "parallelCrossings": 2,
+          "spanRatio": 0.4072210508529606,
+          "dominant": false
+        },
+        {
+          "id": "lower-slant-c",
+          "parallelCrossings": 3,
+          "spanRatio": 0.40735248369897037,
+          "dominant": false
+        },
+        {
+          "id": "lower-slant-d",
+          "parallelCrossings": 3,
+          "spanRatio": 0.3885550751371144,
+          "dominant": false
+        },
+        {
+          "id": "lower-tail-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.303030303030303,
+          "dominant": false
+        },
+        {
+          "id": "lower-tail-b",
+          "parallelCrossings": 2,
+          "spanRatio": 0.2727272727272727,
+          "dominant": false
+        },
+        {
+          "id": "lower-tail-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.30303030303030304,
+          "dominant": false
+        },
+        {
+          "id": "lower-tail-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.30303030303030304,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": []
+    },
+    {
+      "stageId": "O3-s2",
+      "method": "真实纸面相交；长轴≥全盘同方向跨度60%，横交≥4条近似平行纸带（角差≤10°、与长轴≥45°）判为主梳骨。旋转/镜像不改变判定。",
+      "spines": [
+        {
+          "id": "left-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "left-b",
+          "parallelCrossings": 0,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "left-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "left-d",
+          "parallelCrossings": 0,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "left-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "left-f",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "local-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.14705882352941177,
+          "dominant": false
+        },
+        {
+          "id": "local-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.14705882352941177,
+          "dominant": false
+        },
+        {
+          "id": "local-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.14705882352941177,
+          "dominant": false
+        },
+        {
+          "id": "local-f",
+          "parallelCrossings": 1,
+          "spanRatio": 0.17647058823529413,
+          "dominant": false
+        },
+        {
+          "id": "right-upper",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "right-lower",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "cross-gate",
+          "parallelCrossings": 7,
+          "spanRatio": 1,
+          "dominant": true
+        },
+        {
+          "id": "right-a",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "right-b",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "right-c",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "right-d",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        },
+        {
+          "id": "right-e",
+          "parallelCrossings": 1,
+          "spanRatio": 0.390625,
+          "dominant": false
+        }
+      ],
+      "dominantSpines": [
+        "cross-gate"
+      ]
+    }
+  ]
+}

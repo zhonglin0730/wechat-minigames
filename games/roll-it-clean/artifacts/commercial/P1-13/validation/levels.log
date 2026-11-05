@@ -1,0 +1,41 @@
+$ npm run check:levels
+
+> roll-it-clean@0.1.0 check:levels
+> vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/end-fairness.test.ts tests/tutorial-samples.test.ts tests/regular-samples.test.ts tests/midgame-samples.test.ts
+
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/content.test.ts (29 tests) 210ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 357ms
+ ✓ tests/tutorial-samples.test.ts (20 tests) 383ms
+ ✓ tests/whole-run.test.ts (16 tests) 177ms
+ ✓ tests/core.test.ts (32 tests) 76ms
+ ✓ tests/geometry.test.ts (29 tests) 24ms
+ ✓ tests/metrics.test.ts (25 tests) 50ms
+ ✓ tests/regular-samples.test.ts (39 tests) 1251ms
+ ✓ tests/difficulty.test.ts (32 tests) 445ms
+ ✓ tests/midgame-samples.test.ts (114 tests) 2893ms
+   ✓ M1 > 整关定义合法，续玩后跨幕误卷/机会/连击/提示/唯一凭证保留并冷恢复  312ms
+ ✓ tests/end-fairness.test.ts (80 tests) 10756ms
+   ✓ P1-09真实产品输入的公平性 > 新卷端实际像素优先于旧目标空白扩展，密集第20关可零等待连续清空  485ms
+   ✓ 320px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  398ms
+   ✓ 320px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  455ms
+   ✓ 320px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  581ms
+   ✓ 320px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  705ms
+   ✓ 390px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  351ms
+   ✓ 390px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  422ms
+   ✓ 390px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  562ms
+   ✓ 390px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  659ms
+   ✓ 460px第17关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  370ms
+   ✓ 460px第18关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  475ms
+   ✓ 460px第19关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  660ms
+   ✓ 460px第20关的每个合法状态：available必须有实际暴露且可归属的卷端（不冻结暴露阈值）  683ms
+
+ Test Files  11 passed (11)
+      Tests  440 passed (440)
+   Start at  15:01:22
+   Duration  11.15s (transform 629ms, setup 0ms, collect 3.77s, tests 16.62s, environment 1ms, prepare 551ms)
+
+
+退出码：0

@@ -24,7 +24,7 @@ function boot(sampleIndex:number,raw?:Progress,definition=regularSamples[sampleI
  return {app,tap,tick,clear,save,durable:()=>structuredClone(durable!)};
 }
 it('只追加O样板，旧T1/T2目录索引/身份保留，规则不伪装教学',()=>{
- expect(playableSamples.slice(0,2)).toEqual(tutorialSamples);expect(playableSamples.map(s=>s.id)).toEqual(['T1','T2','O1','O2','O3']);
+ expect(playableSamples.slice(0,2)).toEqual(tutorialSamples);expect(playableSamples.slice(0,5).map(s=>s.id)).toEqual(['T1','T2','O1','O2','O3']);
  expect(regularSamples.map(s=>s.stages.map(t=>t.level.ribbons.length))).toEqual([[16,16],[16,16],[18,18]]);
  for(const s of regularSamples){expect(wholeRuleLevel(s)).toBe(4);expect(s.rulesPolicy).toBeUndefined();expect(s.stages.every(t=>t.level.id>20)).toBe(true);expect(s.progressSlot).toBe('roll-it-clean:save:samples:v1.1');}
 });
