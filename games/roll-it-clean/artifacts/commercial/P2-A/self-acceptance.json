@@ -1,0 +1,57 @@
+[
+  {
+    "requirement": "8猫与6池猫、进池档和权重",
+    "status": "做到",
+    "evidence": "parameters.json；recruitment.test.ts逐项对照revision.json，含关1直赠和重放。"
+  },
+  {
+    "requirement": "普通/保底归一、未开放0、两赠猫不入池",
+    "status": "做到",
+    "evidence": "probabilities.json；recruitment.test.ts的14个主线边界及权重区间测试。"
+  },
+  {
+    "requirement": "随机注入、poolVersion与请求冻结、同请求只授予一次",
+    "status": "做到",
+    "evidence": "recruitment.test.ts：同种子重放、Math.random禁入、100次回调、重载、来源冲突、串行冻结与拒写补原结果。"
+  },
+  {
+    "requirement": "免费/视频共保底，取消/不可用不计抽",
+    "status": "做到",
+    "evidence": "recruitment.test.ts：两重第三抽必新、0/1/2计数新猫清零、两取消终态及迟到回调。"
+  },
+  {
+    "requirement": "重复1印、3印任选、兑换原子且不清保底",
+    "status": "做到",
+    "evidence": "recruitment.test.ts：糯糯可选、锁定/已有/非池拒绝、不足/拒写、同回执重载、保底继承。"
+  },
+  {
+    "requirement": "当前池全拥有停抽并保留券/印/保底",
+    "status": "做到",
+    "evidence": "recruitment.test.ts：部分池/全六池停止、零随机/写入、下一目标与再次解锁继承保底。"
+  },
+  {
+    "requirement": "≤16/≤10条件上界与可复现见证",
+    "status": "做到",
+    "evidence": "bounds.json：不兑换942状态、及时兑换483状态；全身份分支与兑换选择枚举，持续账本回放及独立类别枚举。"
+  },
+  {
+    "requirement": "固定顺序验收门及methods/边界证据",
+    "status": "做到",
+    "evidence": "validation/result.json：相关单测→tsc→check→67项定向测试→报告→报告实渲染；methods.json说明方法与未验证边界。"
+  },
+  {
+    "requirement": "旧证据与12样板坐标保护、微信包开销",
+    "status": "做到",
+    "evidence": "scope-comparison.json：239个旧源码/配置及1136份旧产物哈希不变；wechat-build.json：game.js 61764字节，较d72452e增量0，主包62054，预算262144。"
+  },
+  {
+    "requirement": "只做本地合同，无P2-B/C/D、服务端或P4扩量",
+    "status": "做到",
+    "evidence": "仅新增core规则、analysis离线证明、测试/验收脚本；旧平台入口哈希未变，wechatInputs无离线/样板/新招募模块。"
+  },
+  {
+    "requirement": "真实广告/微信真机/跨设备及低端性能验证",
+    "status": "没做到",
+    "evidence": "不在P2-A1范围；未把本地测试、Chrome报告检查或内存打包当作这些验收。"
+  }
+]

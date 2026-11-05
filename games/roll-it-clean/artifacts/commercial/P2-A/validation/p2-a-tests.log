@@ -1,0 +1,15 @@
+$ npx vitest run tests/recruitment.test.ts tests/recruitment-proof.test.ts --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-A/validation/tests.json
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/recruitment.test.ts (64 tests) 59ms
+ ✓ tests/recruitment-proof.test.ts (3 tests) 254ms
+
+ Test Files  2 passed (2)
+      Tests  67 passed (67)
+   Start at  23:50:13
+   Duration  545ms (transform 105ms, setup 0ms, collect 151ms, tests 312ms, environment 0ms, prepare 106ms)
+
+JSON report written to /workspace/wechat-minigames/games/roll-it-clean/artifacts/commercial/P2-A/validation/tests.json
+
+退出码：0

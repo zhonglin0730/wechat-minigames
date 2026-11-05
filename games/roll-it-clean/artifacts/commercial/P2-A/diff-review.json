@@ -1,0 +1,65 @@
+{
+  "reviewer": "本轮Codex自审",
+  "files": [
+    {
+      "path": "src/core/cat-collection.ts",
+      "reason": "定义8猫样测基线、所有权/资源结构和普通/保底概率；与平台隔离。",
+      "sha256": "663864eb70472ff977c6303cee7ab0797be67b0fd69af04ee35417101a6676c1",
+      "bytes": 4320
+    },
+    {
+      "path": "src/core/recruitment.ts",
+      "reason": "实现冻结请求、重复回调幂等、单次本地原子写入、券/视频共保底、兑换和首通直赠规则。",
+      "sha256": "12d1887fec05b8d63fed2a90ceacc2e246230d0b6144ad71a4207340adfe634e",
+      "bytes": 10898
+    },
+    {
+      "path": "src/analysis/recruitment-proof.ts",
+      "reason": "离线枚举全部合法抽取及兑换分支并回放最长见证；不进入默认微信依赖图。",
+      "sha256": "ce3365ac9ca6cc4450c60cea8a2a5c10073a93e6c10a61c8d8e3b7b051249c63",
+      "bytes": 5815
+    },
+    {
+      "path": "tests/recruitment.test.ts",
+      "reason": "定向覆盖权威参数、概率、随机注入、保底、兑换、停抽、重放、拒写与载入边界。",
+      "sha256": "357e5971b13ad687c8d64f5d1d74055d46631ce11b8c1f9331b1bab693b033b6",
+      "bytes": 21932
+    },
+    {
+      "path": "tests/recruitment-proof.test.ts",
+      "reason": "验证16/10抽上界、真实账本见证回放及独立新/重复类别枚举。",
+      "sha256": "839050319217adb97530df5b817c33640864218ecbb415ca6533920da15539ba",
+      "bytes": 2553
+    },
+    {
+      "path": "scripts/validate-p2-a.mjs",
+      "reason": "固定顺序运行验收并复用旧证据原字节保护；只读取Git。",
+      "sha256": "ec3c5d0aea4be505f9a1b80ebe6d33eca342a8cfe594b275512a825b86b98512",
+      "bytes": 4263
+    },
+    {
+      "path": "scripts/report-p2-a.mjs",
+      "reason": "生成方法/边界、逐条自验、概率、证明和微信包体及旧证据哈希记录。",
+      "sha256": "772b0a7f7e1586da97f131daf54c8659e44c74094da3fe262c4771ddc0737afe",
+      "bytes": 15937
+    },
+    {
+      "path": "scripts/verify-p2-a.mjs",
+      "reason": "实际Chrome渲染离线报告，检查本地链接、溢出及状态文本不逐字换行。",
+      "sha256": "2ed26eae3114a3ea72c2b6f683d2c06e6cea16e0b7c515ec2eb2c9eb143253b8",
+      "bytes": 3365
+    },
+    {
+      "path": "HANDOFF.md",
+      "reason": "记录可复用事务、证明、兼容与报告排版约束，保留所有旧章节。",
+      "sha256": "222605aed30e6c1e0f7f1362c205e4957c455f1a1d643a95b09e8116420be818",
+      "bytes": 89414
+    }
+  ],
+  "findings": "改动均服务P2-A1及其验收；无无关重构，旧运行入口/几何/旧产物未改。",
+  "unverified": [
+    "未接正式存储适配与P1完成事件。",
+    "未验微信真机、低端性能、真实广告或跨设备并发。"
+  ],
+  "gitPolicy": "未执行git add/commit/push或其他Git写操作。"
+}

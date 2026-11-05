@@ -1,0 +1,65 @@
+{
+  "task": "P2-A1",
+  "status": "passed",
+  "startedAt": "2026-11-05T15:50:06.716Z",
+  "completedAt": "2026-11-05T15:50:17.296Z",
+  "requiredOrder": [
+    "related-tests",
+    "tsc",
+    "check",
+    "p2-a-tests",
+    "report",
+    "verify-report"
+  ],
+  "jobs": [
+    {
+      "id": "related-tests",
+      "command": "npx vitest run tests/continue-ledger.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/content.test.ts tests/p1-17-evidence.test.mjs",
+      "startedAt": "2026-11-05T15:50:07.955Z",
+      "completedAt": "2026-11-05T15:50:09.246Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A/validation/related-tests.log"
+    },
+    {
+      "id": "tsc",
+      "command": "npx tsc --noEmit",
+      "startedAt": "2026-11-05T15:50:09.246Z",
+      "completedAt": "2026-11-05T15:50:11.595Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A/validation/tsc.log"
+    },
+    {
+      "id": "check",
+      "command": "npm run check",
+      "startedAt": "2026-11-05T15:50:11.595Z",
+      "completedAt": "2026-11-05T15:50:13.010Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A/validation/check.log"
+    },
+    {
+      "id": "p2-a-tests",
+      "command": "npx vitest run tests/recruitment.test.ts tests/recruitment-proof.test.ts --reporter=default --reporter=json --outputFile=artifacts/commercial/P2-A/validation/tests.json",
+      "startedAt": "2026-11-05T15:50:13.010Z",
+      "completedAt": "2026-11-05T15:50:14.085Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A/validation/p2-a-tests.log"
+    },
+    {
+      "id": "report",
+      "command": "node scripts/report-p2-a.mjs",
+      "startedAt": "2026-11-05T15:50:14.085Z",
+      "completedAt": "2026-11-05T15:50:15.146Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A/validation/report.log"
+    },
+    {
+      "id": "verify-report",
+      "command": "node scripts/verify-p2-a.mjs",
+      "startedAt": "2026-11-05T15:50:15.146Z",
+      "completedAt": "2026-11-05T15:50:16.324Z",
+      "exitCode": 0,
+      "log": "artifacts/commercial/P2-A/validation/verify-report.log"
+    }
+  ],
+  "errors": []
+}

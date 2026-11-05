@@ -1,0 +1,449 @@
+[
+  {
+    "promptExchange": false,
+    "maxDraws": 16,
+    "states": 942,
+    "drawBranches": 4500,
+    "exchangeBranches": 0,
+    "witness": [
+      {
+        "draw": 1,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "new-cat",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 0
+      },
+      {
+        "draw": 2,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 1
+      },
+      {
+        "draw": 3,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 2
+      },
+      {
+        "draw": 4,
+        "sample": 0.16666666666666666,
+        "catId": "tabby",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 0
+      },
+      {
+        "draw": 5,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 3,
+        "pityAfter": 1
+      },
+      {
+        "draw": 6,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 4,
+        "pityAfter": 2
+      },
+      {
+        "draw": 7,
+        "sample": 0.15,
+        "catId": "british",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 4,
+        "pityAfter": 0
+      },
+      {
+        "draw": 8,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 5,
+        "pityAfter": 1
+      },
+      {
+        "draw": 9,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 6,
+        "pityAfter": 2
+      },
+      {
+        "draw": 10,
+        "sample": 0.21428571428571427,
+        "catId": "siamese",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 6,
+        "pityAfter": 0
+      },
+      {
+        "draw": 11,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 7,
+        "pityAfter": 1
+      },
+      {
+        "draw": 12,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 8,
+        "pityAfter": 2
+      },
+      {
+        "draw": 13,
+        "sample": 0.375,
+        "catId": "american",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 8,
+        "pityAfter": 0
+      },
+      {
+        "draw": 14,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 9,
+        "pityAfter": 1
+      },
+      {
+        "draw": 15,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 10,
+        "pityAfter": 2
+      },
+      {
+        "draw": 16,
+        "sample": 0.5,
+        "catId": "ragdoll",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american",
+          "ragdoll"
+        ],
+        "marksAfter": 10,
+        "pityAfter": 0
+      }
+    ],
+    "replay": {
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "freeTickets": 16,
+      "duplicateMarks": 10,
+      "consecutiveDuplicates": 0,
+      "grantedRequests": 16,
+      "exchanges": 0
+    }
+  },
+  {
+    "promptExchange": true,
+    "maxDraws": 10,
+    "states": 483,
+    "drawBranches": 2382,
+    "exchangeBranches": 900,
+    "witness": [
+      {
+        "draw": 1,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "new-cat",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 0
+      },
+      {
+        "draw": 2,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 1
+      },
+      {
+        "draw": 3,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 2
+      },
+      {
+        "draw": 4,
+        "sample": 0.16666666666666666,
+        "catId": "tabby",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 0
+      },
+      {
+        "draw": 5,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [
+          "british"
+        ],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 1
+      },
+      {
+        "draw": 6,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 2
+      },
+      {
+        "draw": 7,
+        "sample": 0.21428571428571427,
+        "catId": "siamese",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 1,
+        "pityAfter": 0
+      },
+      {
+        "draw": 8,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese"
+        ],
+        "marksAfter": 2,
+        "pityAfter": 1
+      },
+      {
+        "draw": 9,
+        "sample": 0.125,
+        "catId": "black",
+        "outcome": "duplicate-mark",
+        "pityUsed": false,
+        "exchanges": [
+          "american"
+        ],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 2
+      },
+      {
+        "draw": 10,
+        "sample": 0.5,
+        "catId": "ragdoll",
+        "outcome": "new-cat",
+        "pityUsed": true,
+        "exchanges": [],
+        "ownedAfter": [
+          "black",
+          "tabby",
+          "british",
+          "siamese",
+          "american",
+          "ragdoll"
+        ],
+        "marksAfter": 0,
+        "pityAfter": 0
+      }
+    ],
+    "replay": {
+      "ownedCats": [
+        "orange",
+        "black",
+        "tabby",
+        "british",
+        "siamese",
+        "american",
+        "ragdoll"
+      ],
+      "freeTickets": 22,
+      "duplicateMarks": 0,
+      "consecutiveDuplicates": 0,
+      "grantedRequests": 10,
+      "exchanges": 2
+    }
+  }
+]

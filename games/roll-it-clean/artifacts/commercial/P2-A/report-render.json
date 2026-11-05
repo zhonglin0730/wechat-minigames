@@ -1,0 +1,97 @@
+{
+  "renders": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "layout": {
+        "width": 320,
+        "documentWidth": 320,
+        "tableWidths": [
+          760,
+          760,
+          760,
+          760
+        ],
+        "statusLines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "screenshot": "artifacts/commercial/P2-A/report-320.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "width": 390,
+        "documentWidth": 390,
+        "tableWidths": [
+          760,
+          760,
+          760,
+          760
+        ],
+        "statusLines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "screenshot": "artifacts/commercial/P2-A/report-390.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "layout": {
+        "width": 1280,
+        "documentWidth": 1280,
+        "tableWidths": [
+          1100,
+          1100,
+          1100,
+          1100
+        ],
+        "statusLines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "screenshot": "artifacts/commercial/P2-A/report-1280.png"
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "scope": "仅离线报告的Chrome渲染，不是游戏UI或微信真机验收"
+}

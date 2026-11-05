@@ -1,0 +1,382 @@
+{
+  "normal": [
+    {
+      "highestMainLevelCleared": 0,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "tabby",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "british",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "siamese",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "american",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      ],
+      "nextAchievement": "black"
+    },
+    {
+      "highestMainLevelCleared": 3,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25]]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 25,
+          "probability": 1
+        },
+        {
+          "catId": "tabby",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "british",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "siamese",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "american",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      ],
+      "nextAchievement": "tabby"
+    },
+    {
+      "highestMainLevelCleared": 10,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25]]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 25,
+          "probability": 0.5
+        },
+        {
+          "catId": "tabby",
+          "weight": 25,
+          "probability": 0.5
+        },
+        {
+          "catId": "british",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "siamese",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "american",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      ],
+      "nextAchievement": "british"
+    },
+    {
+      "highestMainLevelCleared": 20,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15]]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 25,
+          "probability": 0.38461538461538464
+        },
+        {
+          "catId": "tabby",
+          "weight": 25,
+          "probability": 0.38461538461538464
+        },
+        {
+          "catId": "british",
+          "weight": 15,
+          "probability": 0.23076923076923078
+        },
+        {
+          "catId": "siamese",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "american",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      ],
+      "nextAchievement": "siamese"
+    },
+    {
+      "highestMainLevelCleared": 40,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15]]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 25,
+          "probability": 0.3125
+        },
+        {
+          "catId": "tabby",
+          "weight": 25,
+          "probability": 0.3125
+        },
+        {
+          "catId": "british",
+          "weight": 15,
+          "probability": 0.1875
+        },
+        {
+          "catId": "siamese",
+          "weight": 15,
+          "probability": 0.1875
+        },
+        {
+          "catId": "american",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      ],
+      "nextAchievement": "american"
+    },
+    {
+      "highestMainLevelCleared": 70,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15]]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 25,
+          "probability": 0.2631578947368421
+        },
+        {
+          "catId": "tabby",
+          "weight": 25,
+          "probability": 0.2631578947368421
+        },
+        {
+          "catId": "british",
+          "weight": 15,
+          "probability": 0.15789473684210525
+        },
+        {
+          "catId": "siamese",
+          "weight": 15,
+          "probability": 0.15789473684210525
+        },
+        {
+          "catId": "american",
+          "weight": 15,
+          "probability": 0.15789473684210525
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 0,
+          "probability": 0
+        }
+      ],
+      "nextAchievement": "ragdoll"
+    },
+    {
+      "highestMainLevelCleared": 100,
+      "poolVersion": "[\"cat-collection-v1.1-playtest-2026-11-04\",[[\"black\",25],[\"tabby\",25],[\"british\",15],[\"siamese\",15],[\"american\",15],[\"ragdoll\",5]]]",
+      "normalProbabilities": [
+        {
+          "catId": "orange",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "calico",
+          "weight": 0,
+          "probability": 0
+        },
+        {
+          "catId": "black",
+          "weight": 25,
+          "probability": 0.25
+        },
+        {
+          "catId": "tabby",
+          "weight": 25,
+          "probability": 0.25
+        },
+        {
+          "catId": "british",
+          "weight": 15,
+          "probability": 0.15
+        },
+        {
+          "catId": "siamese",
+          "weight": 15,
+          "probability": 0.15
+        },
+        {
+          "catId": "american",
+          "weight": 15,
+          "probability": 0.15
+        },
+        {
+          "catId": "ragdoll",
+          "weight": 5,
+          "probability": 0.05
+        }
+      ],
+      "nextAchievement": null
+    }
+  ],
+  "pityExample": {
+    "ownedPoolCats": [
+      "black",
+      "ragdoll"
+    ],
+    "consecutiveDuplicates": 2,
+    "probabilities": [
+      {
+        "catId": "orange",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "calico",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "black",
+        "weight": 0,
+        "probability": 0
+      },
+      {
+        "catId": "tabby",
+        "weight": 25,
+        "probability": 0.35714285714285715
+      },
+      {
+        "catId": "british",
+        "weight": 15,
+        "probability": 0.21428571428571427
+      },
+      {
+        "catId": "siamese",
+        "weight": 15,
+        "probability": 0.21428571428571427
+      },
+      {
+        "catId": "american",
+        "weight": 15,
+        "probability": 0.21428571428571427
+      },
+      {
+        "catId": "ragdoll",
+        "weight": 0,
+        "probability": 0
+      }
+    ]
+  }
+}

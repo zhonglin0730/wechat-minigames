@@ -1,0 +1,17 @@
+$ npx vitest run tests/continue-ledger.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/content.test.ts tests/p1-17-evidence.test.mjs
+
+ RUN  v3.2.7 /workspace/wechat-minigames/games/roll-it-clean
+
+ ✓ tests/p1-17-evidence.test.mjs (1 test) 10ms
+ ✓ tests/continue-ledger.test.ts (33 tests) 24ms
+ ✓ tests/whole-run.test.ts (16 tests) 170ms
+ ✓ tests/content.test.ts (29 tests) 261ms
+ ✓ tests/whole-snapshot.test.ts (24 tests) 325ms
+
+ Test Files  5 passed (5)
+      Tests  103 passed (103)
+   Start at  23:50:08
+   Duration  763ms (transform 478ms, setup 0ms, collect 926ms, tests 791ms, environment 1ms, prepare 286ms)
+
+
+退出码：0
