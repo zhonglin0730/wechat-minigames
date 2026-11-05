@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {runtime,conflictMatrix} from './p3-a1-fixtures.mjs';
+import {auditP3A1Sources} from './p3-a1-scope.mjs';
+const root='artifacts/commercial/P3-A1';mkdirSync(root,{recursive:true});
+const output=(name,value)=>writeFileSync(`${root}/${name}`,JSON.stringify(value,null,2)+'\n');
+const m=await runtime(),matrix=await conflictMatrix(m),spec=JSON.parse(readFileSync('docs/commercial-v1/p3-a1-cloud-save.json','utf8'));
+assert.equal(spec.identity.localPromotionAllowed,false);assert.equal(spec.identity.formalWrites,'not-integrated');
+assert(Object.entries(spec.costRecord).filter(([k])=>!['state','fixtureCountersAreBillingEvidence'].includes(k)).every(([,v])=>v===null));
+assert.equal(spec.permissions.verified,false);assert.equal(spec.backup.restoreDrillVerified,false);
+const identity={platform:'wechat',appId:'fixture-app',platformUserId:'fixture-openid-a'},account={kind:'formal',accountId:'fixture-account-a'};
+const mapper=m.createFixtureIdentityPort([{identity,account}]),mapped=[];
+for(let i=0;i<100;i++)mapped.push(await mapper.resolve(identity));assert(mapped.every(row=>row.account.accountId===account.accountId));
+output('scope-comparison.json',auditP3A1Sources());output('conflict-matrix.json',{boundary:matrix.boundary,rows:matrix.rows});output('document-example.json',matrix.firstDocument);
+output('device-fixtures.json',matrix);output('identity-fixture.json',{boundary:'伪造fixture身份，未经微信认证，不是真实账户接入',identity,account,replays:mapped.length,stable:true,realIdentity:await m.notIntegratedIdentity.resolve(identity),formalRead:await m.createFakeCloud().port.read(account)});
+output('operations-placeholders.json',spec);output('revision-check.json',{authority:'revision.json / backlog P3-A / D06 / D07',conflicts:[],algorithmDecision:'修订未规定合并算法；A1明确采用revision条件写入与整档恢复，冲突保留本地最近草稿，不合并余额或资格',d01d02:'沿用既有建议默认，本片不改政策',realIntegration:'未完成，待钟麟另授权 P3-A2'});
+console.log(`P3-A1合同证据通过：身份映射100次稳定、${matrix.rows.length}格冲突矩阵、完整文档/设备现场、权限/备份/成本占位；正式路径not-integrated。`);

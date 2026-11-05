@@ -1,0 +1,23 @@
+{
+  "review": "逐处自审；只保留完成P3-A1合同脚手架与验收所需改动",
+  "existingChanges": [
+    {"path": "src/platform/progress.ts", "reason": "把原读写包装为可替换本地ProgressSavePort，原存储键、迁移回退和拒写语义保留；两端入口不改"},
+    {"path": "docs/commercial-v1/backlog.md", "reason": "明确A1仅合同脚手架，A2需另授权；保留P3-A实际接入成功才完成标准"},
+    {"path": "HANDOFF.md", "reason": "顶部新增A1边界、合同决策、能力限制、门禁与证据入口；P2-F标历史"},
+    {"path": "tests/p2-a2-scope.test.mjs / tests/p2-b-scope.test.mjs", "reason": "仅将旧范围检查转当前A1授权清单；原中文路径、大图、样板、依赖、两端入口与发奖代码保护断言保留"}
+  ],
+  "newChanges": [
+    {"path": "src/core/account.ts", "reason": "提供本地/正式账户分型与保留ID校验；复用原LOCAL_ACCOUNT_ID，不改P2经济"},
+    {"path": "src/cloud/identity.ts", "reason": "平台身份映射接口、显式稳定fixture绑定与真实not-integrated适配点"},
+    {"path": "src/cloud/contract.ts", "reason": "最小开发云文档、内容/规则版本、完整局面与pending引用；复用P2解析器，不发奖"},
+    {"path": "src/cloud/fake-cloud.ts", "reason": "内存CAS、离线与旧备份注入；拒正式账户；用于验证协议，不进默认包"},
+    {"path": "src/cloud/session.ts", "reason": "一次保存本地known高水位/草稿/最近冲突备份；显式拉取/推送；未知/回滚/冲突拒写；与ProductHost可替换接线"},
+    {"path": "tests/p3-a1.test.mjs / scripts/p3-a1-fixtures.mjs", "reason": "真实Product生成四类局面，覆盖身份、两设备、断网、回滚、拒写/丢响应、并发；不改12样板或编造正式权益"},
+    {"path": "docs/commercial-v1/p3-a1-cloud-save.md / .json", "reason": "记录算法决策、正式接入边界、权限/备份/成本占位与新设备抗回滚限制"},
+    {"path": "scripts/p3-a1-scope.mjs / verify-p3-a1-contract.mjs / validate-p3-a1.mjs", "reason": "当前范围校验、可复现矩阵和固定24步门禁；沿用旧证据保护器与旧P1输入适配"},
+    {"path": "scripts/report-p3-a1.mjs / verify-p3-a1.mjs", "reason": "本地三页HTML、机器证据、包体/依赖图、Chrome三宽度与原图目检复核"}
+  ],
+  "unchanged": ["P1/P2奖励与续玩业务实现", "12样板的10份几何/目录源码", "运行依赖和锁文件", "素材", "两端入口", "旧证据与开工dist/clay（门禁finally恢复）"],
+  "limitations": ["正式账户与云档未接入", "新设备无已见高水位无法识别整体旧云档", "最近草稿备份不是云多版本备份", "真实权限、私钥、费用、两真机与低端性能未验证"],
+  "gitWritesPerformed": false
+}

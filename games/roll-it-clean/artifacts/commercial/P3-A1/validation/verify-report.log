@@ -1,0 +1,4 @@
+$ node scripts/verify-p3-a1.mjs
+P3-A1三页HTML Chrome 320/390/1280实渲染：27张截图；标题/状态可读、表格横滑、无页面溢出/外链/联网。原图目检另记visual-review.json。
+
+退出码：0

@@ -1,0 +1,7 @@
+{
+  "authority": "revision.json / backlog P3-A / D06 / D07",
+  "conflicts": [],
+  "algorithmDecision": "修订未规定合并算法；A1明确采用revision条件写入与整档恢复，冲突保留本地最近草稿，不合并余额或资格",
+  "d01d02": "沿用既有建议默认，本片不改政策",
+  "realIntegration": "未完成，待钟麟另授权 P3-A2"
+}

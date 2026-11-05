@@ -1,6 +1,6 @@
 import {readFileSync,statSync} from 'node:fs';
 import {describe,it,expect} from 'vitest';
-import {auditP2FSources as auditP2BSources} from '../scripts/p2-f-scope.mjs';
+import {auditP3A1Sources as auditP2BSources} from '../scripts/p3-a1-scope.mjs';
 
 describe('P2-B继承中文路径、大文件与12样板保护',()=>{
  const scope=auditP2BSources();

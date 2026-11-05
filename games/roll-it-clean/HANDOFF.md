@@ -1,6 +1,18 @@
 # 交接
 
-## 商业 v1.1 P2-F：免费路径与新经济审查（当前，本地合同与可复现样测，非真实供应预测）
+## 商业 v1.1 P3-A1：可信账户本地合同与假云档接口（当前，合同脚手架）
+
+- **真实账户接入待钟麟授权。** 本片只做本地合同与可注入 FakeCloud，真实账户/云档接入未完成，需另授权 P3-A2；P3-A 继续以“实际账户接入成功才写完成”为标准。Mika 建议默认边界按本次用户明确授权执行：不建云环境、不申请 AppID、不写私钥/secret、不部署、不发布、不连接真实账户。倾向微信云开发只作选型注释与适配点。D01/D02 延续已写建议默认，不改教学迁移与日券归日政策。
+- `core/account.ts` 区分本地开发账户与正式 accountId。平台身份合同按 platform/appId/platformUserId 映射稳定 ID，fixture 显式绑定，拒绝身份重绑冲突，不随机造号。真实身份/云端适配器均 `not-integrated`；正式路径拒绝本地进度提升与假发放。P2 的 `LOCAL_ACCOUNT_ID`、余额/资格/永久与日券唯一键、运行发奖代码均保持原字节。
+- 原 `loadProgress/saveProgress` 内部经过 `createLocalSavePort`，两端原存储键/调用链保留。可选 `CloudSavePort` + `createCloudSaveSession` 用隔离设备存储实现相同同步读/保存合同，并显式注入 FakeCloud。默认入口不自动同步；假云、会话、身份 fixture 与审计代码不进入默认微信依赖图。当前开发云档只接受正式20关单幕/精选占位及原wholeProgress结构，未把12样板或未知多幕同步成正式内容。
+- 云文档包含 schema/authority、分型账户、单调 revision、内容几何版本/规则/客户端代际/Progress 版本、完整原Progress和待操作引用。pending 仅引用原续玩请求/完成事件/prepared招募/永久与主线待补键，不在同步中接纳日券、抽取或发奖。未知版本/坏嵌套档拒绝且保留原文档，复用原P2解析器。
+- revision 条件写入与整档恢复是本片对修订未指定算法的明确决策：冲突不合并余额/资格，原草稿保留；显式pull采用整档并留最近一次conflictBackup。设备合同同次保存已见known文档与高水位、草稿、备份。离线/云提交后响应丢失/本地回执拒写不伪报成功；重试先冲突再取回原提交。同设备同步期间busy/拒写防异步覆盖。**新设备无历史高水位无法识别整体云回滚，本地数据也不是正式抗作弊/钱包；最近草稿备份不是云多版本备份。** 对应反例入测试，真实备份恢复世代/权限/事务仍待A2/B。
+- 合同文档与JSON：`docs/commercial-v1/p3-a1-cloud-save.md/.json`。权限/备份/成本均占位，实际成本字段为null，不接计费API，不把Fake读写计数当云账单。固定门为 `node scripts/validate-p3-a1.mjs`，证据只写 `artifacts/commercial/P3-A1/`；沿用P1-17保护器覆盖开工所有artifacts/dist-wechat含未跟踪/忽略文件，额外恢复Web dist。新包捕获runtime/game.js后恢复开工dist/clay，报告write:false核对新包。旧P1输入/Chrome只复用P2-D已验适配，不改业务断言/时限；旧范围回归转当前授权清单，不放松中文路径/大图/12样板保护。独立验收时因 main 已有 a43992d（t117u）对 `docs/commercial-v1/decisions-v1.1.md` 的提交，范围允许清单纳入该已拍板决策文档。
+- 固定24步通过：全量1370项（本片43项、原1327项），levels 642项、tsc/check、双端构建及全部列定旧专项。1796份旧证据与19份Web dist原字节恢复；新game.js 115060字节，相对2fca388 / 114922增量138，SHA-256 `b909d14aadc6293c249f6ff9f38eeae1f798ce56af11d5723fd262c42bc4ea91`，主包115350/262144、clay 356032。三页HTML Chrome 320/390/1280共27张最终原图已逐张目检，修后再确认通过。最终包体/原图sha与逐处自审见本片 `summary.json`、`wechat-build.json`、`validation/result.json`、`visual-review.json`、`diff-review.json`、`validation/final-review.json` 和 `index.html`。未安装 answer-me-with-html/frontend-quality-loop，使用普通本地HTML与Chrome实渲染，不声称调用缺失技能。
+- HTML表格内横滑不能保护普通段落：pendingClearKeys/pendingMainLevels等连续标识符会撑开窄屏方法页，`dd`须允许任意处换行；Chrome门同时检查页面宽度与段落溢出，失败状态也写入report-render，不靠只看表格。多列表格固定布局并为证据列保留220px，新增列宽断言，避免文件路径被自动列宽挤成逐字换行。首轮320宽溢出日志及诊断保留在本片 diagnostics；attempts/regression 为临时目录，不入库。修后重跑固定门，不改业务断言或时限。
+- 未验证：真实开通/账户/SDK、两真机、服务端权限与私钥保管/轮换、云备份恢复及实际费用、P3-B权威续玩/钱包事务、P3-C/D真实广告/权威随机、P3-E服务端日券、低端P95/帧率/内存和Cocos。无新增运行依赖/素材，不改12样板，不执行Git写操作、对外消息或发布。
+
+## 商业 v1.1 P2-F：免费路径与新经济审查（历史，本地合同与可复现样测，非真实供应预测）
 
 - **经济样测参数：Mika 建议默认，待钟麟确认。** 以revision.json为准，本片未发现必须修改运行实现的规则冲突，src不改。永久到100关：关3首券1 + 20/40/60/80/100章券各1 = 6券，不计120；另计最多4个达标日，每天两不同集合日券1张，合计来源上限10。**来源上限计算，不是十券保证历时，也不是玩家必得天数。** 这些高关与日标签是离线合同输入，当前正式可玩内容仍20关，不扩120、不按旧收入模型预测。
 - 六池猫进池3/10/20/40/70/100，糯糯unlock_main_level=100。审计逐整数0–100、普通/保底共202组，检查普通/保底/实际三张表，未到100权重/概率均0，全部正权重区间中点及0/1−EPSILON真实账本抽取不出糯糯；3印不能兑换未开放猫。普通七阶段表与所有权组合127组保底条件表共用原概率/两位小数公示函数，不手写UI权重。

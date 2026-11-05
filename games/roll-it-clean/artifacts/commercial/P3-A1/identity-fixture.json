@@ -1,0 +1,20 @@
+{
+  "boundary": "伪造fixture身份，未经微信认证，不是真实账户接入",
+  "identity": {
+    "platform": "wechat",
+    "appId": "fixture-app",
+    "platformUserId": "fixture-openid-a"
+  },
+  "account": {
+    "kind": "formal",
+    "accountId": "fixture-account-a"
+  },
+  "replays": 100,
+  "stable": true,
+  "realIdentity": {
+    "status": "not-integrated"
+  },
+  "formalRead": {
+    "status": "not-integrated"
+  }
+}

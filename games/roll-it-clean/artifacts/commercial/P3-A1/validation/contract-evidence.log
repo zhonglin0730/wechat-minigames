@@ -1,0 +1,4 @@
+$ node scripts/verify-p3-a1-contract.mjs
+P3-A1合同证据通过：身份映射100次稳定、14格冲突矩阵、完整文档/设备现场、权限/备份/成本占位；正式路径not-integrated。
+
+退出码：0

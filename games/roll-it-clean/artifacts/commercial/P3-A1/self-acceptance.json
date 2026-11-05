@@ -1,0 +1,62 @@
+[
+  {
+    "requirement": "身份映射与账户隔离",
+    "status": "通过",
+    "evidence": "identity-fixture.json；validation/targeted-tests.log",
+    "detail": "稳定映射、AppID隔离、保留本地ID分型，正式路径拒绝假发放"
+  },
+  {
+    "requirement": "云档形状与运维占位",
+    "status": "通过",
+    "evidence": "document-example.json；operations-placeholders.json",
+    "detail": "版本/完整Progress/待操作引用；权限/备份/费用明确未接"
+  },
+  {
+    "requirement": "两设备与冲突规则",
+    "status": "通过",
+    "evidence": "conflict-matrix.json；device-fixtures.json",
+    "detail": "14格；恢复原challenge，余额/免费资格不叠加，冲突不合并"
+  },
+  {
+    "requirement": "版本、断网与回滚",
+    "status": "通过",
+    "evidence": "validation/targeted-tests.log",
+    "detail": "未知/旧客户端拒写；known高水位冷恢复；丢回包与拒写重试不重复写"
+  },
+  {
+    "requirement": "默认客户端端口与包体",
+    "status": "通过",
+    "evidence": "wechat-build.json；runtime/game.js",
+    "detail": "默认仍本地storage，假云/审计未打入；game.js 115060（+138）"
+  },
+  {
+    "requirement": "P2及完整工程回归",
+    "status": "通过",
+    "evidence": "validation/tests.json；validation/full.log",
+    "detail": "全量1370项，其中新增43项，旧P2及既有1327项；levels 642项、tsc/check/双端与桩"
+  },
+  {
+    "requirement": "P1/P2旧证据与12样板",
+    "status": "通过",
+    "evidence": "protection.json；scope-comparison.json",
+    "detail": "1796份旧证据和19份Web dist恢复原字节；10份样板源码/依赖/素材保护"
+  },
+  {
+    "requirement": "Chrome报告三宽度",
+    "status": "通过",
+    "evidence": "report-render.json；visual-review.json",
+    "detail": "320/390/1280真实Chrome渲染；报告原图目检与可读性检查"
+  },
+  {
+    "requirement": "真实账户与云档接入",
+    "status": "待真机·待开通",
+    "evidence": "unverified.json",
+    "detail": "未完成；P3-A2需另授权，P3-A不标完成"
+  },
+  {
+    "requirement": "无外发及Git写操作",
+    "status": "通过",
+    "evidence": "methods.json；validation/full.log",
+    "detail": "未执行git add/commit/push、开通、部署、发消息或发布"
+  }
+]

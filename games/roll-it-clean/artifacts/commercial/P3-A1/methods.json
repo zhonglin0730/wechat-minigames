@@ -1,0 +1,14 @@
+{
+  "scope": "P3-A1本地合同脚手架；不标P3-A完成。实际账户接入成功才写完成，真实账户接入待钟麟授权P3-A2。倾向微信云开发仅作适配点。",
+  "authority": "revision.json + backlog P3-A/D06/D07 + design-principles + decisions-v1.1；未发现规则冲突。D01/D02继续建议默认，不改教学迁移和首次接纳日。",
+  "identity": "fixture明确绑定platform/appId/platformUserId→稳定正式accountId，100次解析及两设备重建一致；真实适配器not-integrated。正式账户不接本地P2档。",
+  "fixture": "真实createProduct从旧成绩生成P2迁移/券/装饰，实际卷完关11产生daily pending；关12移条/提示/失败/请求/领取生成四种快照。不是120关或两真机。",
+  "conflict": "先读revision，再CAS原子比较替换（仅内存模型）。整档恢复，不求和券/印/保底或免费资格；冲突草稿保留，显式pull备份最近一次草稿。",
+  "version": "文档版本+generation/content/rules/progress精确匹配；嵌套档复用P2真实解析器。设备持久化known高水位，低revision/缺档拒绝，同revision变内容拒绝，字段顺序无关。",
+  "pending": "引用原续玩requestId/日券完成eventId/prepared draw/pendingClearKeys/pendingMainLevels；同步不接纳事件、不发奖、不重抽、不改D02。",
+  "failures": "离线、重连、云提交后响应丢失、本地回执拒写、冷恢复、并发CAS均有测试；错误原样返回并保留原档，不伪造已接入。",
+  "evidence": "沿用P1-17保护器覆盖开工artifacts/dist-wechat（含未跟踪/忽略文件）并额外保护Web dist；旧专项临时输出，P1输入/Chrome适配复用P2-D，原断言与时限不改。",
+  "performance": "默认无新网络调用、无运行依赖或素材；包装同步storage有一次小对象/闭包开销，未做真机P95基准。game.js较2fca388增加138字节，主包115350/262144，clay 356032。",
+  "limitations": "新设备无高水位不能识别整体云回滚；本地fixture可被用户修改，不是正式账户权限/抗作弊/权威随机/钱包。最近一次冲突备份不是云多版本备份。",
+  "tooling": "answer-me-with-html/frontend-quality-loop未安装；直接生成本地HTML，以Chrome实际渲染和原图目检验收，不声称使用缺失技能。"
+}

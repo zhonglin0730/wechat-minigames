@@ -1,0 +1,117 @@
+{
+  "boundary": "仅本地开发账户与内存fixture；不等于两真机或真实账号事务。",
+  "rows": [
+    {
+      "id": "C01",
+      "scenario": "设备A首次发布开发fixture",
+      "expected": "saved",
+      "actual": "saved",
+      "status": "通过",
+      "detail": "revision=1；仅内存假云，不是正式权益"
+    },
+    {
+      "id": "C02",
+      "scenario": "设备B恢复原挑战",
+      "expected": "restored",
+      "actual": "restored",
+      "status": "通过",
+      "detail": "整档替换，不求和余额，不重新创建challenge"
+    },
+    {
+      "id": "C03",
+      "scenario": "恢复100次后无额外提交",
+      "expected": "unchanged",
+      "actual": "unchanged",
+      "status": "通过",
+      "detail": "余额/保底/所有权/免费续玩回执均原值，FakeCloud只写1次"
+    },
+    {
+      "id": "C04",
+      "scenario": "双设备同时修改，较旧base拒绝覆盖",
+      "expected": "conflict",
+      "actual": "conflict",
+      "status": "通过",
+      "detail": "不按本地时钟比较；保留B草稿，显式pull后留conflictBackup"
+    },
+    {
+      "id": "C05",
+      "scenario": "显式选择恢复云档",
+      "expected": "restored",
+      "actual": "restored",
+      "status": "通过",
+      "detail": "采用revision=2整档；原B草稿写入最近一次冲突备份"
+    },
+    {
+      "id": "C06",
+      "scenario": "离线推送保留本地草稿",
+      "expected": "offline",
+      "actual": "offline",
+      "status": "通过",
+      "detail": "日券pending仍为引用；不按设备日期接纳，不伪造发奖"
+    },
+    {
+      "id": "C07",
+      "scenario": "重连后原base条件写入",
+      "expected": "saved",
+      "actual": "saved",
+      "status": "通过",
+      "detail": "revision=3；券/印与教学claimed保持"
+    },
+    {
+      "id": "C08",
+      "scenario": "本设备已见revision=3后云端回滚到1",
+      "expected": "rollback",
+      "actual": "rollback",
+      "status": "通过",
+      "detail": "持久化known高水位；拒读入、拒推送，不覆盖本地/云端"
+    },
+    {
+      "id": "C09",
+      "scenario": "冷恢复仍拒绝旧revision",
+      "expected": "rollback",
+      "actual": "rollback",
+      "status": "通过",
+      "detail": "高水位保存在同一设备合同；新设备无历史不能识别服务端回滚，列入未验证"
+    },
+    {
+      "id": "C10",
+      "scenario": "较旧客户端遇到较新云档",
+      "expected": "unsupported-version",
+      "actual": "unsupported-version",
+      "status": "通过",
+      "detail": "generation/content/rules/progress必须精确已知；不允许旧客户端覆盖"
+    },
+    {
+      "id": "C11",
+      "scenario": "未知文档schema不覆盖",
+      "expected": "unsupported-version",
+      "actual": "unsupported-version",
+      "status": "通过",
+      "detail": "原云档字节与本地草稿均保留"
+    },
+    {
+      "id": "C12",
+      "scenario": "真实SDK未接入",
+      "expected": "not-integrated",
+      "actual": "not-integrated",
+      "status": "通过",
+      "detail": "不存在假成功或SDK网络调用"
+    },
+    {
+      "id": "C13",
+      "scenario": "同revision内容被替换",
+      "expected": "revision-reused",
+      "actual": "revision-reused",
+      "status": "通过",
+      "detail": "相同revision必须是同一份文档，字段顺序不影响判断"
+    },
+    {
+      "id": "C14",
+      "scenario": "已见云档被删除",
+      "expected": "rollback",
+      "actual": "rollback",
+      "status": "通过",
+      "detail": "不会自动以空云档重新创建并丢失已花权益"
+    }
+  ]
+}

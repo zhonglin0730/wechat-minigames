@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "authority": "development-fixture",
+  "account": {
+    "kind": "local-development",
+    "accountId": "local-development-account"
+  },
+  "revision": 1,
+  "versions": {
+    "generation": 1,
+    "contentVersion": "main-20:single-v1:b585cf24,single-v1:bfa684d5,single-v1:d2510047,single-v1:451d84d2,single-v1:36f60bc0,single-v1:4ea85e42,single-v1:cbd0048d,single-v1:dd27611d,single-v1:363fcd14,single-v1:eb2ae05e,single-v1:2a1e17a1,single-v1:66e5162a,single-v1:d577691c,single-v1:c1b9fc3b,single-v1:78f6c252,single-v1:512120ad,single-v1:3b3d0066,single-v1:3ab9fbbb,single-v1:30e4b833,single-v1:368be818",
+    "rulesVersion": "commercial-v1.1-local-a1",
+    "progressVersion": 3
+  },
+  "progress": {
+    "version": 3,
+    "bests": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100,
+      "6": 100,
+      "7": 100,
+      "8": 100,
+      "9": 100,
+      "10": 100,
+      "11": 13600
+    },
+    "currentLevel": 12,
+    "unlockedLevel": 12,
+    "tutorialDone": true,
+    "soundEnabled": true,
+    "freeContinueUsed": true,
+    "failureStreaks": {},
+    "mistakeRuleSeen": true,
+    "continueData": {
+      "version": 1,
+      "migrationIds": [
+        "commercial-v1.1-teaching-continue-v1"
+      ],
+      "tutorial": {
+        "eligible": false,
+        "claimed": true
+      },
+      "challengeSequence": 2,
+      "requestSequence": 1,
+      "failures": {
+        "challenge-2": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        }
+      },
+      "requests": {
+        "request-1": {
+          "requestId": "request-1",
+          "challengeId": "challenge-2",
+          "key": "challenge-2:continue_index_1",
+          "source": "tutorial",
+          "phase": "granted",
+          "applied": true,
+          "grantedDay": "2026-11-06"
+        }
+      },
+      "emergencyDays": {},
+      "teachingMigration": {
+        "id": "commercial-v1.1-teaching-continue-v1",
+        "evidence": "no-claim-evidence",
+        "restored": false
+      }
+    },
+    "challengeState": {
+      "version": 1,
+      "current": {
+        "version": 1,
+        "challengeId": "challenge-2",
+        "levelId": 12,
+        "contentVersion": "single-v1:66e5162a",
+        "rulesVersion": 1,
+        "stageIndex": 0,
+        "status": "playing",
+        "remaining": [
+          "right-1",
+          "left-2",
+          "right-2",
+          "left-3",
+          "right-3",
+          "left-4",
+          "right-4",
+          "left-5",
+          "right-5",
+          "left-6",
+          "right-6",
+          "left-7",
+          "right-7",
+          "left-8",
+          "right-8",
+          "bridge-1",
+          "bridge-2"
+        ],
+        "opportunities": 2,
+        "totalErrors": 3,
+        "score": 100,
+        "combo": 0,
+        "maxCombo": 1,
+        "hint": {
+          "used": true,
+          "target": "right-1"
+        },
+        "continue": {
+          "used": true,
+          "target": "right-1"
+        },
+        "failureResolution": {
+          "branch": "tutorial",
+          "cancelledVideo": false,
+          "pendingRequestId": "request-1",
+          "redemptionRequestId": "request-1"
+        },
+        "pendingReward": null
+      },
+      "pending": {}
+    },
+    "recruitmentData": {
+      "version": 2,
+      "rulesVersion": "cat-collection-v1.1-playtest-2026-11-04",
+      "collection": {
+        "highestMainLevelCleared": 11,
+        "ownedCats": [
+          "orange",
+          "calico"
+        ],
+        "freeTickets": 1,
+        "duplicateMarks": 0,
+        "consecutiveDuplicates": 0
+      },
+      "draws": {},
+      "exchanges": {},
+      "firstRecruitmentTicketGranted": true,
+      "pendingMainLevels": []
+    },
+    "companionCat": "orange",
+    "dailyData": {
+      "version": 1,
+      "accountId": "local-development-account",
+      "pending": [
+        {
+          "type": "level_completed",
+          "eventId": "challenge-1:level_completed",
+          "challengeId": "challenge-1",
+          "canonicalIdentity": "[\"[\\\"[110.23192827980651,86.65233877238741,1.4835298641951802,154,30,\\\\\\\"end\\\\\\\",6]\\\",\\\"[110.75486273629245,310.6295069609379,1.4835298641951802,142,30,\\\\\\\"end\\\\\\\",3]\\\",\\\"[129.10113690953517,170.0167055344705,1.7453292519943295,142,30,\\\\\\\"end\\\\\\\",5]\\\",\\\"[130.14302597553674,382.1078590163973,1.7453292519943295,154,30,\\\\\\\"end\\\\\\\",2]\\\",\\\"[259.4012066148295,376.89841368638935,1.3962634015954636,154,30,\\\\\\\"end\\\\\\\",2]\\\",\\\"[260.44309568083105,164.8072602044626,1.3962634015954636,142,30,\\\\\\\"end\\\\\\\",5]\\\",\\\"[279.13097820645993,313.2441792433676,1.6580627893946132,142,30,\\\\\\\"end\\\\\\\",3]\\\",\\\"[279.65391266294586,89.26701105481716,1.6580627893946132,154,30,\\\\\\\"end\\\\\\\",6]\\\",\\\"[296.3788194879111,30.412126074085528,1.9198621771937625,142,30,\\\\\\\"end\\\\\\\",7]\\\",\\\"[296.3788194879111,466.4121260740855,1.9198621771937625,142,30,\\\\\\\"end\\\\\\\",1]\\\",\\\"[298.4309403478651,242.77397034937007,1.9198621771937625,154,30,\\\\\\\"end\\\\\\\",4]\\\",\\\"[55,199,0,250,30,\\\\\\\"start\\\\\\\",5.521100917431193]\\\",\\\"[55,423,0,250,30,\\\\\\\"end\\\\\\\",2.438532110091743]\\\",\\\"[89.75983827571213,232.51336604960002,1.2217304763960306,154,30,\\\\\\\"end\\\\\\\",4]\\\",\\\"[91.81195913566613,20.151521774315476,1.2217304763960306,142,30,\\\\\\\"end\\\\\\\",7]\\\",\\\"[91.81195913566613,456.1515217743155,1.2217304763960306,142,30,\\\\\\\"end\\\\\\\",1]\\\"]\"]",
+          "entryMode": "main",
+          "questionDate": null
+        }
+      ],
+      "accepted": [],
+      "ticketGrants": [],
+      "featuredRecords": {},
+      "active": null
+    },
+    "permanentData": {
+      "version": 1,
+      "rulesVersion": "permanent-rewards-v1.1",
+      "accountId": "local-development-account",
+      "firstClears": [
+        {
+          "permanentId": "main-1",
+          "mainLevel": 1,
+          "recordKey": "roll-it-clean:save:v3:bests:1",
+          "key": "[\"local-development-account\",\"main-1\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-2",
+          "mainLevel": 2,
+          "recordKey": "roll-it-clean:save:v3:bests:2",
+          "key": "[\"local-development-account\",\"main-2\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-3",
+          "mainLevel": 3,
+          "recordKey": "roll-it-clean:save:v3:bests:3",
+          "key": "[\"local-development-account\",\"main-3\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-4",
+          "mainLevel": 4,
+          "recordKey": "roll-it-clean:save:v3:bests:4",
+          "key": "[\"local-development-account\",\"main-4\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-5",
+          "mainLevel": 5,
+          "recordKey": "roll-it-clean:save:v3:bests:5",
+          "key": "[\"local-development-account\",\"main-5\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-6",
+          "mainLevel": 6,
+          "recordKey": "roll-it-clean:save:v3:bests:6",
+          "key": "[\"local-development-account\",\"main-6\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-7",
+          "mainLevel": 7,
+          "recordKey": "roll-it-clean:save:v3:bests:7",
+          "key": "[\"local-development-account\",\"main-7\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-8",
+          "mainLevel": 8,
+          "recordKey": "roll-it-clean:save:v3:bests:8",
+          "key": "[\"local-development-account\",\"main-8\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-9",
+          "mainLevel": 9,
+          "recordKey": "roll-it-clean:save:v3:bests:9",
+          "key": "[\"local-development-account\",\"main-9\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-10",
+          "mainLevel": 10,
+          "recordKey": "roll-it-clean:save:v3:bests:10",
+          "key": "[\"local-development-account\",\"main-10\"]",
+          "source": "legacy-best"
+        },
+        {
+          "permanentId": "main-11",
+          "mainLevel": 11,
+          "recordKey": "legacy-single-v1:11",
+          "key": "[\"local-development-account\",\"main-11\"]",
+          "source": "whole-completion"
+        }
+      ],
+      "pendingClearKeys": [],
+      "grants": [
+        {
+          "key": "[\"local-development-account\",\"cat\",\"orange\"]",
+          "kind": "initial-cat",
+          "itemId": "orange",
+          "clearKey": null,
+          "source": "initial"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-1\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"cat\",\"calico\"]",
+          "kind": "direct-cat",
+          "itemId": "calico"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-3\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"first_recruitment_ticket\"]",
+          "kind": "first-ticket",
+          "itemId": "draw_ticket"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-5\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_1\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_1"
+        },
+        {
+          "clearKey": "[\"local-development-account\",\"main-10\"]",
+          "source": "completion",
+          "key": "[\"local-development-account\",\"decor_c1_2\"]",
+          "kind": "decor",
+          "itemId": "decor_c1_2"
+        }
+      ],
+      "migration": {
+        "id": "p2-d-permanent-legacy-v1",
+        "legacyContentVersion": "legacy-single-v1",
+        "legacyBests": {
+          "1": 100,
+          "2": 100,
+          "3": 100,
+          "4": 100,
+          "5": 100,
+          "6": 100,
+          "7": 100,
+          "8": 100,
+          "9": 100,
+          "10": 100
+        },
+        "recruitmentImported": false,
+        "teachingMigrationId": "commercial-v1.1-teaching-continue-v1",
+        "unmappedFields": {}
+      }
+    },
+    "sceneDisplayData": {
+      "version": 1,
+      "selectedSceneId": 1,
+      "enabledDecorIds": []
+    }
+  },
+  "pending": {
+    "continueRequests": [],
+    "dailyCompletions": [
+      "challenge-1:level_completed"
+    ],
+    "recruitmentDraws": [],
+    "permanentClearKeys": [],
+    "recruitmentMainLevels": []
+  }
+}

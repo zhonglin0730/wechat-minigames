@@ -1,0 +1,55 @@
+{
+  "task": "P3-A1 合同脚手架",
+  "realIntegration": "未完成，需钟麟另授权 P3-A2；实际账户接入成功才写完成",
+  "adapterPreference": "倾向微信云开发；仅注释与适配点，未创建环境或部署",
+  "identity": {
+    "mappingKey": ["platform", "appId", "platformUserId"],
+    "mappingValue": "稳定正式 accountId，真实身份需服务端认证；fixture 不构成认证",
+    "localAccount": {"kind": "local-development", "accountId": "local-development-account"},
+    "formalAccountShape": {"kind": "formal", "accountId": "<服务端映射的稳定ID>"},
+    "localPromotionAllowed": false,
+    "formalWrites": "not-integrated"
+  },
+  "document": {
+    "schemaVersion": 1,
+    "authority": "development-fixture",
+    "versions": ["generation", "contentVersion", "rulesVersion", "progressVersion"],
+    "progress": "完整原 Progress v3；snapshot 内原 challenge/content/rules 身份保持",
+    "pendingReferences": ["continueRequests", "dailyCompletions", "recruitmentDraws", "permanentClearKeys", "recruitmentMainLevels"],
+    "example": "../../artifacts/commercial/P3-A1/document-example.json"
+  },
+  "permissions": {
+    "state": "占位，未接真实权限规则",
+    "owner": "认证服务端按 accountId 核验归属；客户端不可自报身份或改正式余额",
+    "credentialsInRepository": false,
+    "platformIdentityInSaveDocument": false,
+    "verified": false
+  },
+  "backup": {
+    "state": "占位，未创建云备份",
+    "local": "设备合同 known 高水位与最近一次 conflictBackup；原 P2 存档不挪键",
+    "restore": "云端恢复未来须以新 revision 提交，另验证恢复世代；旧 revision 拒覆盖",
+    "newDeviceLimitation": "无历史高水位的新设备不能识别整体云端回滚",
+    "retentionDays": null,
+    "restoreDrillVerified": false
+  },
+  "costRecord": {
+    "state": "占位，无计费 API 或实际服务账单",
+    "billingPeriod": null,
+    "environment": null,
+    "actualReadCount": null,
+    "actualWriteCount": null,
+    "storageBytes": null,
+    "egressBytes": null,
+    "backupBytes": null,
+    "actualCostCNY": null,
+    "source": null,
+    "fixtureCountersAreBillingEvidence": false
+  },
+  "decisions": {
+    "conflicts": "revision 条件写入，冲突不合并；显式恢复整档，保留最近本地草稿",
+    "unknownVersions": "精确已知才接受，旧客户端不得覆盖新档",
+    "D01D02": "沿用建议默认，本片不改政策",
+    "D07": "本地权益不升格为跨设备可消费正式权益"
+  }
+}
