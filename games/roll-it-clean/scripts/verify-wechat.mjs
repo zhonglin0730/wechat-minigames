@@ -1,29 +1,31 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
-const bundle=await build({stdin:{contents:"export * from './src/core/levels';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,available,paperPoint,hitRibbon,visibleEndPoint,fitBoard,productLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const bundle=await build({stdin:{contents:"export {PAPER_MAIN_SAVE_SUFFIX} from './src/content/paper-main';export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {levels,PAPER_MAIN_SAVE_SUFFIX,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
-const source=readFileSync('dist-wechat/game.js','utf8');
+const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
+const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
 const hits=source.match(/\b(document|window|localStorage|AudioContext|ResizeObserver|devicePixelRatio|HTMLElement|HTMLCanvasElement|performance)\b/g);
 if(hits)throw Error(`微信产物含浏览器专属全局：${hits.join(', ')}`);
-const config=JSON.parse(readFileSync('dist-wechat/game.json','utf8'));
-if(!config.subpackages.some(p=>p.name==='clay'&&p.root==='clay/'))throw Error('缺少 clay 分包声明');
-const manifest=JSON.parse(readFileSync('assets/clay/manifest.json','utf8'));
+const config=JSON.parse(readFileSync(`${buildDirectory}/game.json`,'utf8'));
+if(!config.subpackages.some(p=>p.name==='paper'&&p.root==='paper/'))throw Error('缺少 paper 分包声明');
+const manifest=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const assert=(value,message)=>{if(!value)throw Error(message);};
 async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  let played=0,drawn=0,loaded=0,failed=0,frames=0,scheduled,subpackage,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[];
- if(migrate){storage.set('roll-it-clean:records:v1',{1:600,2:1000});storage.set('sound','off');}
- const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{assert(image.decoded,'图片未就绪就绘制');drawn++;}};
+ const oldSave={version:3,currentLevel:17,untouched:'旧版进度隔离探针'};storage.set('roll-it-clean:save:v3',structuredClone(oldSave));
+ if(migrate){storage.set('roll-it-clean:records:v1'+PAPER_MAIN_SAVE_SUFFIX,{1:600,2:1000});storage.set('sound','off');}
+ const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{if(image.surface)return;assert(image.decoded,'图片未就绪就绘制');drawn++;}};
  for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
  ctx.fillText=(text,x,y)=>{texts.push(text);positions.push({text,x,y});};
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
  const wx={loadSubpackage:options=>{subpackage=options;},createImage:()=>{
-  const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>'clay/'+r.file===path);assert(row&&existsSync('dist-wechat/'+path),'资源路径不存在 '+path);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='black'){failed++;image.onerror();}else{image.decoded=true;loaded++;image.onload();}});}};return image;
- },createCanvas:()=>({getContext:()=>ctx}),getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,structuredClone(v)),getSystemInfoSync:()=>info,onTouchStart:f=>handlers.start=f,onTouchMove:f=>handlers.move=f,onTouchEnd:f=>handlers.end=f,onTouchCancel:f=>handlers.cancel=f,onWindowResize:f=>handlers.resize=f,onShow:f=>handlers.show=f,onHide:f=>handlers.hide=f};
+  const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>'paper/'+r.file===path);assert(row&&existsSync(buildDirectory+'/'+path),'资源路径不存在 '+path);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='cats'){failed++;image.onerror();}else{image.decoded=true;loaded++;image.onload();}});}};return image;
+ },createCanvas:()=>({surface:true,getContext:()=>ctx}),getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,structuredClone(v)),getSystemInfoSync:()=>info,onTouchStart:f=>handlers.start=f,onTouchMove:f=>handlers.move=f,onTouchEnd:f=>handlers.end=f,onTouchCancel:f=>handlers.cancel=f,onWindowResize:f=>handlers.resize=f,onShow:f=>handlers.show=f,onHide:f=>handlers.hide=f};
  if(audioEnabled)wx.createWebAudioContext=()=>({sampleRate:22050,currentTime:0,destination:{},resume:()=>Promise.resolve(),createBuffer:(_,length)=>({getChannelData:()=>new Float32Array(length)}),createBufferSource:()=>({connect:noop,start:()=>played++}),createGain:()=>({gain:{value:0},connect:noop})});
  if(!legacy){wx.getWindowInfo=()=>info;wx.getMenuButtonBoundingClientRect=()=>({bottom:54});}
- const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;
+ const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;const trayLayout=trayPlayLayout(layout.height,layout.top,layout.bottom);layout.board=trayLayout.board;
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
  function tick(dt=16){now+=dt;texts=[];positions=[];const f=scheduled;scheduled=undefined;f(now);}
@@ -38,7 +40,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
   assert(texts.includes('卷个干净')&&JSON.stringify([...storage])===before,'微信拖动/取消仍激活按钮或改存档');
   gestureProbes.push({kind:cancel?'touchCancel':'累计移动18px返回原点',holdDidNotCommit:true,cancelled:true,duplicateEnds:10});
  }
- const saved=()=>storage.get('roll-it-clean:save:v3');
+ const saved=()=>storage.get('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX);
  for(let i=0;i<10;i++)tick();assert(!drawn,'分包返回前绘制了图片');
  if(mode==='subpackageFailure')subpackage.fail();else{subpackage.success();assert(!drawn,'图片解码前绘制');pending.forEach(f=>f());await Promise.resolve();await Promise.resolve();}
  tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
@@ -47,30 +49,41 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  cancelProbe(false);cancelProbe(true);
  // 胶囊下方才允许点按按钮。
  touch(307,layout.header.y+24);assert(texts.includes('设置'),'设置入口无法点按');
- assert(texts.includes(migrate?'声音关':'声音开'),'音效迁移错误');touch(180,center-4);assert(saved().soundEnabled===migrate,'声音设置未保存');touch(180,center-4);assert(saved().soundEnabled===!migrate,'声音无法恢复');touch(180,center+58);
+ assert(texts.includes(migrate?'声音关':'声音开'),'音效迁移错误');action(migrate?'声音关':'声音开');assert(saved().soundEnabled===migrate,'声音设置未保存');action(migrate?'声音开':'声音关');assert(saved().soundEnabled===!migrate,'声音无法恢复');action('返回');
  action('选择关卡');assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
  action(migrate?'继续游戏':'开始游戏');assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
- if(!migrate){assert(texts.includes('跳过教学')&&texts.includes('点一下最上面那条，把它卷走'),'首次教学文字或跳过按钮缺失');touch(180,layout.decoration.y+13);assert(!texts.includes('跳过教学'),'无法跳过教学');}
+ if(!migrate)assert(texts.includes('同色三卷，收成一包。'),'首次收纳教学缺失');
  // 从暂停音效开关、重来、继续与切后台恢复。
- touch(310,layout.header.y+24);assert(texts.includes('继续卷'),'暂停失败');touch(180,center-4);assert(saved().soundEnabled===migrate,'局内音效未保存');touch(180,center-4);touch(180,center+58);assert(texts.includes(migrate?'第 3 关':'第 1 关'),'重来失败');
- handlers.hide();tick();assert(texts.includes('继续卷'),'切后台未暂停');tick(5000);touch(180,center-66);
+ action('暂停');assert(texts.includes('倒计时已暂停'),'暂停未显示计时');action(migrate?'声音关':'声音开');assert(saved().soundEnabled===migrate,'局内音效未保存');action(migrate?'声音开':'声音关');action('重来');assert(texts.includes(migrate?'第 3 关':'第 1 关'),'重来失败');
+ handlers.hide();tick();assert(texts.includes('继续卷'),'切后台未暂停');tick(5000);action('继续卷');
  const startLevel=migrate?3:1;
  for(let n=startLevel;n<=20;n++){
   if(texts.includes('知道了'))touch(180,center+76);
-  const level=levels[n-1],removed=new Set(),fit=fitBoard(level.ribbons,layout.board.w,layout.board.h);
-  while(removed.size<level.ribbons.length){const r=available(level,removed)[0];let target;
-   target=visibleEndPoint(level.ribbons,removed,r.id);
-   assert(target,'未找到清关点');touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);removed.add(r.id);
+  const level=levels[n-1],removed=new Set(),fit=fitBoard(level.ribbons,layout.board.w,layout.board.h,10);
+  for(const id of createStorageSolver(level).solve()){
+   const target=visibleEndPoint(level.ribbons,removed,id);assert(target,'未找到清关点');
+   touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);
+   assert(saved().mainTray.current?.events.some(e=>e.kind==='take'&&e.id===id)||saved().bests[n]!==undefined,`第${n}关 ${id} 实触未移除`);
+   removed.add(id);tick(1200);
   }
-  tick(1100);assert(texts.includes('干净了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
-  touch(180,center+207);assert(texts.includes(n===20?'都卷完了':`第 ${n+1} 关`),'下一关/完结无法点按');
+  tick(1100);assert(texts.includes(n===1?'花花来啦':'收好了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
+  action(n===1?'和花花一起卷':n===20?'完成':'下一关');assert(texts.includes(n===20?'都卷完了':`第 ${n+1} 关`),'下一关/完结无法点按');
+  if(n===1)assert(saved().companionCat==='calico','首次邀请未带上花花');
  }
- assert(texts.includes(`总分 ${perfectTotal}`)&&saved().currentLevel===20,'终局总分或进度错误');
- touch(180,center+188);assert(texts.includes('选择关卡'),'完结选关失败');touch(50,layout.header.y+24);assert(texts.includes('都卷完了'),'选关返回错误');touch(180,center+256);assert(texts.includes('卷个干净'),'完结回首页失败');
+ const expectedTotal=migrate?perfectTotal-1100:perfectTotal;assert(texts.includes(`总分 ${expectedTotal}`)&&saved().currentLevel===20,'终局总分或进度错误');
+ action('通关成绩');assert(texts.includes('选择关卡'),'完结选关失败');action('返回');assert(texts.includes('都卷完了'),'选关返回错误');action('回到首页');assert(texts.includes('卷个干净'),'完结回首页失败');
+
+ action('继续游戏');action('加一格');action('算了');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
+ action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(20),'主线扩格未保存');
+ action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===8,'重玩丢失扩格');
+ const last=levels[19],id=createStorageSolver(last).solve([],8)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
+ touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);tick(1200);action('撤回一步');action('撤回');assert(saved().mainTray.current.events.at(-1).kind==='undo','主线撤回未保存');
+ action('暂停');action('保存退出');
  handlers.resize();handlers.show();tick();if(audioEnabled&&!migrate)assert(played>0,'未覆盖音频分支');
+ assert(JSON.stringify(storage.get('roll-it-clean:save:v3'))===JSON.stringify(oldSave),'新版覆盖了旧版存档');
  // 重载同一构建产物，验证原生对象存档确实恢复。
- vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${perfectTotal}`),'重启丢失总分');action('继续游戏');assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
- return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,migratedLegacyRecords:migrate,frames,loaded,failed,drawCalls:drawn,allTwentyLevels:!migrate,completeFlow:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:layout.cats.every(c=>c.y>layout.board.y+layout.board.h&&c.y+c.h<=layout.height-layout.bottom)};
+ vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');action('继续游戏');assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
+ return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,migratedLegacyRecords:migrate,frames,loaded,failed,drawCalls:drawn,allTwentyLevels:!migrate,completeFlow:true,mainlineTray:true,inGameUndoAndExpansion:true,cancelAndRestart:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:trayLayout.companion.y>layout.board.y+layout.board.h&&trayLayout.companion.y+trayLayout.companion.h<=layout.height-layout.bottom};
 }
 const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true)],realDevice:false};
 const outputDirectory=process.env.ROLL_IT_CLEAN_WECHAT_OUT??'artifacts';mkdirSync(outputDirectory,{recursive:true});writeFileSync(`${outputDirectory}/wechat-result.json`,JSON.stringify(result,null,2));console.log('微信产物静态与四组API桩完整流程通过（未做微信真机验证）',result);

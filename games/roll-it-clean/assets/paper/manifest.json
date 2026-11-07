@@ -1,0 +1,241 @@
+{
+  "version": 3,
+  "assets": [
+    {
+      "name": "cats",
+      "file": "cats.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "name": "materials",
+      "file": "materials.webp",
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "name": "orangeIdle",
+      "file": "orange-idle.webp",
+      "source": "concepts-cats/paper/orange-motion-v1/assets/idle.webp",
+      "crop": null,
+      "width": 864,
+      "height": 576,
+      "bytes": 135054,
+      "sha256": "897de4869111862f4d0e1911b7aafd4e288d65409cdf4824ebd481c33bb98834"
+    },
+    {
+      "name": "orangePet",
+      "file": "orange-pet.webp",
+      "source": "concepts-cats/paper/orange-motion-v1/assets/pet.webp",
+      "crop": null,
+      "width": 864,
+      "height": 576,
+      "bytes": 123176,
+      "sha256": "3a2d0249bb6976e225e023249c302ba9e4ee973475d8e95b7aa99bf357b8b945"
+    },
+    {
+      "name": "orangeWin",
+      "file": "orange-win.webp",
+      "source": "concepts-cats/paper/orange-motion-v1/assets/win.webp",
+      "crop": null,
+      "width": 864,
+      "height": 576,
+      "bytes": 142440,
+      "sha256": "969d7b7ee26b2dbfde0a1231d9f4fc58a6835109ad3b03365d18246af50a6286"
+    },
+    {
+      "name": "environments",
+      "file": "environments.webp",
+      "source": "concepts-cats/paper/strategy-v2/07-six-environments.png",
+      "crop": [
+        [
+          12,
+          12,
+          171,
+          254
+        ],
+        [
+          520,
+          12,
+          660,
+          245
+        ],
+        [
+          1030,
+          12,
+          1160,
+          246
+        ],
+        [
+          12,
+          522,
+          176,
+          778
+        ],
+        [
+          520,
+          522,
+          662,
+          764
+        ],
+        [
+          1300,
+          520,
+          1521,
+          744
+        ]
+      ],
+      "width": 768,
+      "height": 512,
+      "bytes": 41964,
+      "sha256": "867fbfa7e058f5ab23e749165e79d528e53da893ae3f910d5690ee593e921800"
+    },
+    {
+      "name": "roomDetails",
+      "file": "room-details.webp",
+      "source": "concepts-cats/paper/strategy-v2/07-six-environments.png",
+      "crop": [
+        [
+          10,
+          10,
+          158,
+          270
+        ],
+        [
+          421,
+          10,
+          508,
+          211
+        ],
+        [
+          422,
+          219,
+          508,
+          414
+        ],
+        [
+          248,
+          406,
+          415,
+          444
+        ],
+        [
+          520,
+          12,
+          622,
+          246
+        ],
+        [
+          897,
+          318,
+          1017,
+          444
+        ],
+        [
+          881,
+          10,
+          1017,
+          83
+        ],
+        [
+          654,
+          398,
+          874,
+          442
+        ]
+      ],
+      "width": 1024,
+      "height": 576,
+      "bytes": 21292,
+      "sha256": "27e1120add4e4b28e34e1dd22b077203a996c257492a99d2ae51d5d9773b25f1"
+    },
+    {
+      "name": "packedPaper",
+      "file": "packed-paper.webp",
+      "source": "concepts-cats/paper/strategy-v3-expansion/01-eighth-slot-sequence.png",
+      "crop": [
+        1197,
+        745,
+        1480,
+        958
+      ],
+      "width": 283,
+      "height": 213,
+      "bytes": 12374,
+      "sha256": "4413a0e8880ab6fae34570ebef6ada5f6d4df6a2ae66e0f4d54ab366776b087d"
+    },
+    {
+      "name": "keepsakes",
+      "file": "keepsakes.webp",
+      "source": "concepts-cats/paper/ui-redesign-v1/02-memorial.png",
+      "crop": [
+        [
+          80,
+          1145,
+          256,
+          1266
+        ],
+        [
+          306,
+          1132,
+          470,
+          1266
+        ],
+        [
+          555,
+          1134,
+          718,
+          1266
+        ],
+        [
+          781,
+          1132,
+          967,
+          1266
+        ]
+      ],
+      "width": 640,
+      "height": 160,
+      "bytes": 8200,
+      "sha256": "d9fc404b8a56281e10e02dc571473bc16fef5100db372bcb9ce4cbfc68f16796"
+    },
+    {
+      "name": "paperLabels",
+      "file": "paper-labels.webp",
+      "source": "concepts-cats/paper/strategy-v2/05-progress-and-cats.png",
+      "crop": [
+        [
+          516,
+          712,
+          742,
+          778
+        ],
+        [
+          528,
+          786,
+          725,
+          842
+        ]
+      ],
+      "width": 256,
+      "height": 144,
+      "bytes": 4154,
+      "sha256": "703d863374a745f35798316563a81a04adb1ee7523653ca5ce745e081288c1ca"
+    },
+    {
+      "name": "invitation",
+      "file": "invitation.webp",
+      "source": "concepts-cats/paper/strategy-v2/05-progress-and-cats.png",
+      "crop": [
+        1265,
+        160,
+        1646,
+        596
+      ],
+      "width": 381,
+      "height": 436,
+      "bytes": 24304,
+      "sha256": "fdd74b87213bdee013bcfefd22ac65ee8dad987ab3695db1d47f26065e09308b"
+    }
+  ]
+}

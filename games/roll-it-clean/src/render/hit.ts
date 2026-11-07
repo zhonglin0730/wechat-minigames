@@ -3,7 +3,8 @@ import type { Ribbon } from '../core/game';
 
 export const TOUCH_TARGET_PX=44;
 export const ROLL_RADIUS=10;
-export const PAPER_THICKNESS=4.5;
+export const ROLL_DEPTH_RATIO=.65;
+export const PAPER_THICKNESS=1.2;
 const EPS=1e-7;
 type Polygon=Point[];
 const boundsCache=new WeakMap<Polygon,ReturnType<typeof polygonBounds>>();
@@ -41,7 +42,7 @@ export function rollEndPolygons(r:Ribbon,move=0,radius=ROLL_RADIUS,exitX=0,exitY
  const cx=move+3,left=cx-radius,right=cx+radius,top=-1,bottom=r.width+3,corner=radius*.6,rounded:Polygon=[];
  const corners=[[[right-corner,top],[right,top],[right,top+corner]],[[right,bottom-corner],[right,bottom],[right-corner,bottom]],[[left+corner,bottom],[left,bottom],[left,bottom-corner]],[[left,top+corner],[left,top],[left+corner,top]]];
  for(const [a,b,c] of corners)for(let i=0;i<=5;i++){const t=i/5,s=1-t;rounded.push({x:s*s*a[0]+2*s*t*b[0]+t*t*c[0],y:s*s*a[1]+2*s*t*b[1]+t*t*c[1]});}
- const ellipse=Array.from({length:32},(_,i)=>({x:cx+radius*Math.cos(i*Math.PI/16),y:r.width+1+5*Math.sin(i*Math.PI/16)}));
+ const ellipse=Array.from({length:32},(_,i)=>({x:cx+radius*Math.cos(i*Math.PI/16),y:r.width+1+radius*ROLL_DEPTH_RATIO*Math.sin(i*Math.PI/16)}));
  const world=(p:Point)=>{const u=p.x+exitX,v=p.y+exitY;return paperPoint(r,r.from==='start'?u:r.length-u,r.from==='start'?v:r.width-v);};
  // 椭圆与圆角轴身去重，防止把暴露面积重复统计。
  return [rounded,...subtract(ellipse,rounded)].map(poly=>poly.map(world));
@@ -54,15 +55,16 @@ export function createHitMap(ribbons:readonly Ribbon[],removed:ReadonlySet<strin
  const targets:EndTarget[]=surfaces.map((s,i)=>{
   let exposed=s.outline;
   for(const upper of surfaces.slice(0,i))for(const clip of [upper.paper,...upper.outline])exposed=exposed.flatMap(p=>subtract(p,clip));
-  const padX=Math.max(0,(targetSize-ROLL_RADIUS*2)/2),padY=Math.max(0,(targetSize-(s.ribbon.width+7))/2);
+  const padX=Math.max(0,(targetSize-ROLL_RADIUS*2)/2),padY=Math.max(0,(targetSize-(s.ribbon.width+2+ROLL_RADIUS*ROLL_DEPTH_RATIO))/2);
   const touch=exposed.map(poly=>hull(poly.flatMap(p=>{const q=localPoint(s.ribbon,p.x,p.y);return [-padX,padX].flatMap(dx=>[-padY,padY].map(dy=>paperPoint(s.ribbon,q.x+dx,q.y+dy)));})));
   return {ribbon:s.ribbon,outline:s.outline,exposed,touch};
  });
- function pick(x:number,y:number){
+ function pick(x:number,y:number,paperTap=false){
   const surface=surfaces.find(s=>[s.paper,...s.outline].some(p=>contains(p,x,y)));
   // 实际上层纸面拥有这个点；它不是卷端时，不能穿透寻找下层目标。
   const direct=surface&&targets.find(t=>t.ribbon===surface.ribbon&&t.exposed.some(p=>contains(p,x,y)));
   if(direct)return {ribbon:direct.ribbon,confirmed:true,kind:'end' as const};
+  if(paperTap&&surface)return {ribbon:surface.ribbon,confirmed:true,kind:'body' as const};
   const candidates=targets.filter(t=>(!surface||surface.ribbon===t.ribbon)&&t.touch.some(p=>contains(p,x,y)));
   // 归属按暴露卷端判断，绝不查询available或用z替玩家消解扩展歧义。
   if(candidates.length===1){

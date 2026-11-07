@@ -1,8 +1,8 @@
 import {readFileSync, statSync} from 'node:fs';
 import {describe, it, expect} from 'vitest';
-import {auditP3A1Sources as auditP2BSources} from '../scripts/p3-a1-scope.mjs';
+import {auditPaperSources as auditP2BSources} from '../scripts/paper-scope.mjs';
 
-describe('P2-A2 报告路径保护继承到当前P3-A1范围', () => {
+describe('P2-A2 报告路径保护继承到纸艺接手范围', () => {
   const scope = auditP2BSources();
   it('真实中文文档按原路径保护，Git转义不变成不存在的文件名', () => {
     const path = 'docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx';

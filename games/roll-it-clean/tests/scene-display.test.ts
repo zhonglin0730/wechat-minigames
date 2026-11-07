@@ -26,6 +26,8 @@ function boot(raw:Progress=seed()){
  return {app,save,random,texts,art,tick,memorial,durable:()=>structuredClone(durable),allow:(v:boolean)=>{allow=v;}};
 }
 
+function visitScene(app:ReturnType<typeof createProduct>,id:number){for(let step=0;step<6&&app.state().sceneDisplay!.previewSceneId!==id;step++)app.activate('scene-next');expect(app.state().sceneDisplay!.previewSceneId).toBe(id);}
+
 describe('P2-E 六场景与24固定槽合同',()=>{
  it('六景、24个ID/名称/scene/slot_index与revision逐一相同，奖励规则源保持不变',()=>{
   const revision=JSON.parse(readFileSync(new URL('../docs/commercial-v1/revision.json',import.meta.url),'utf8'));
@@ -40,11 +42,11 @@ describe('P2-E 六场景与24固定槽合同',()=>{
   const t=boot(seed(highest,[]));expect(t.save).not.toHaveBeenCalled();t.memorial();
   expect(t.app.state().sceneDisplay!.scenes.map(s=>s.open)).toEqual(SCENES.map(s=>highest>=s.opensAfter));
   const original=t.app.state().collection!;
-  for(const s of SCENES){t.app.activate(`scene-preview-${s.id}`);t.app.activate('scene-use');expect(t.app.state().sceneDisplay!.activeSceneId).toBe(s.opensAfter<=highest?s.id:Math.floor(highest/20)+1);}
+  for(const s of SCENES){visitScene(t.app,s.id);t.app.activate('scene-use');expect(t.app.state().sceneDisplay!.activeSceneId).toBe(s.opensAfter<=highest?s.id:Math.floor(highest/20)+1);}
   expect(t.app.state().collection!.draw_tickets).toBe(original.draw_tickets);expect(t.app.state().collection!.duplicateMarks).toBe(original.duplicateMarks);
  });
  it.each(DECORATIONS)('$id只在对应固定槽展示，重复开关不改所有权、发奖键与幂等',d=>{
-  const t=boot();t.memorial();t.app.activate(`scene-preview-${d.chapterId}`);const before=t.durable(),grants=t.app.state().permanent;
+  const t=boot();t.memorial();visitScene(t.app,d.chapterId);const before=t.durable(),grants=t.app.state().permanent;
   for(let i=0;i<100;i++)t.app.activate(`decor-${d.id}`);
   expect(t.app.state().sceneDisplay!.enabledDecorIds).toEqual([]);expect(t.app.state().permanent).toEqual(grants);
   t.app.activate(`decor-${d.id}`);t.app.activate('scene-use');const v=t.app.state().sceneDisplay!;
@@ -72,25 +74,25 @@ describe('P2-E 六场景与24固定槽合同',()=>{
   expect(view).not.toMatch(/price|currency|shop|drag|position|offset|cost/i);
   const sources=['src/core/scene-display.ts','src/render/product.ts'].map(p=>readFileSync(p,'utf8')).join('\n');
   expect(sources).not.toMatch(/商城|金币|buyDecor|decorationPrice|dragDecor/);
-  for(const scene of SCENES){t.app.activate(`scene-preview-${scene.id}`);expect(t.app.state().controls.filter(c=>c.id.startsWith('decor-'))).toHaveLength(4);}
+  for(const scene of SCENES){visitScene(t.app,scene.id);expect(t.app.state().controls.filter(c=>c.id.startsWith('decor-'))).toHaveLength(4);}
  });
 });
 
 describe('P2-E 持久化、占位与既有合同共存',()=>{
  it('缺图及加载失败画开发占位，刷新不丢所有权和槽选择',()=>{
-  const t=boot();t.memorial();t.app.activate('decor-decor_c1_1');t.tick();expect(t.texts).toContain('开发占位');
+  const t=boot();t.memorial();t.app.activate('decor-decor_c1_1');t.tick();expect(t.texts).toContain('图稿暂不可用');
   const saved=t.durable(),cold=boot(saved);cold.memorial();expect(cold.durable()).toEqual(saved);expect(cold.app.state().sceneDisplay!.scenes[0].slots[0]).toMatchObject({owned:true,enabled:true,placeholder:true});
-  expect(cold.texts).toContain('猫爪杯垫');expect(cold.texts).toContain('开发占位');expect(cold.save).not.toHaveBeenCalled();
+  expect(cold.texts).toContain('猫爪杯垫');expect(cold.texts).toContain('图稿暂不可用');expect(cold.save).not.toHaveBeenCalled();
  });
  it('拒写不生效、不改最近全档，重试同次保存且冷恢复保留',()=>{
   const t=boot();t.memorial();const before=t.durable();t.allow(false);t.app.activate('decor-decor_c1_1');t.tick();
   expect(t.texts).toContain('暂时没能保存，请重试');expect(t.durable()).toEqual(before);expect(t.app.state().sceneDisplay!.enabledDecorIds).toEqual([]);
-  t.app.activate('scene-preview-6');t.app.activate('scene-use');expect(t.app.state().sceneDisplay!.activeSceneId).toBe(1);
+  visitScene(t.app,6);t.app.activate('scene-use');expect(t.app.state().sceneDisplay!.activeSceneId).toBe(1);
   t.allow(true);t.app.activate('scene-use');t.app.activate('decor-decor_c6_4');
   const cold=boot(t.durable());expect(cold.app.state().sceneDisplay).toMatchObject({activeSceneId:6,enabledDecorIds:['decor_c6_4']});
  });
  it('prepared中改外观不露候选、不变池/保底/券/日券/唯一回执，100次终态仍幂等',()=>{
-  const t=boot();t.app.recruitment!.beginDraw('scene-busy','ticket');const before=t.durable();t.memorial();t.app.activate('scene-preview-2');t.app.activate('scene-use');t.app.activate('decor-decor_c2_2');
+  const t=boot();t.app.recruitment!.beginDraw('scene-busy','ticket');const before=t.durable();t.memorial();visitScene(t.app,2);t.app.activate('scene-use');t.app.activate('decor-decor_c2_2');
   const next=t.durable();expect(next.recruitmentData).toEqual(before.recruitmentData);expect(next.permanentData).toEqual(before.permanentData);expect(next.dailyData).toEqual(before.dailyData);
   expect(t.app.state().recruitment!.data.draws['scene-busy']).not.toHaveProperty('catId');
   const cold=boot(next);for(let i=0;i<100;i++)cold.app.recruitment!.resolveDraw('scene-busy','rewarded');

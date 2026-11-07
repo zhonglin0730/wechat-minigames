@@ -3,7 +3,7 @@ export interface CanvasGradient { addColorStop(offset:number,color:string):void;
 export interface CanvasContext {
  fillStyle: unknown; strokeStyle: unknown;
  shadowColor:string; shadowBlur:number; shadowOffsetX:number; shadowOffsetY:number;
- globalAlpha:number; lineWidth:number; font:string; textAlign:string;
+ globalAlpha:number; globalCompositeOperation:string; lineWidth:number; font:string; textAlign:string;
  save():void; restore():void; translate(x:number,y:number):void;
  rotate(angle:number):void; scale(x:number,y:number):void;
  fillRect(x:number,y:number,w:number,h:number):void;
@@ -19,9 +19,10 @@ export interface CanvasContext {
  createLinearGradient(x1:number,y1:number,x2:number,y2:number):CanvasGradient;
  drawImage(image:any,...coordinates:number[]):void;
 }
-export type ArtKey='felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill';
+export type ArtKey='felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'paperLabels'|'invitation';
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
 export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone',combo?:number):void;}
 import type { Records } from '../core/records';
-export interface GameHost {art?:ArtAssets;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}
+import type {blockedCopy} from '../copy';
+export interface GameHost {paperTap?:boolean;boardPadding?:number;ruleLevel?:number;canInput?():boolean;chooseHint?():string|undefined;onMove?(id:string,legal:boolean,reason?:keyof typeof blockedCopy):boolean;art?:ArtAssets;reducedMotion?:boolean;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}

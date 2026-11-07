@@ -1,0 +1,2 @@
+import type { ArtKey } from '../render/types';
+export const paperFiles:Partial<Record<ArtKey,string>>={cats:'cats.webp',materials:'materials.webp',orangeIdle:'orange-idle.webp',orangePet:'orange-pet.webp',orangeWin:'orange-win.webp',environments:'environments.webp',roomDetails:'room-details.webp',packedPaper:'packed-paper.webp',keepsakes:'keepsakes.webp',paperLabels:'paper-labels.webp',invitation:'invitation.webp'};

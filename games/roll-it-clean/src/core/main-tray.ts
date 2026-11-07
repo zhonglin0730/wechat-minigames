@@ -1,0 +1,24 @@
+import type {Level} from './game';
+import {replayStorage,storageClear,type Capacity,type StorageEvent} from './storage-game';
+import {strategyIdentity} from './strategy-session';
+export interface MainTrayRun {level:number;challengeId:string;initialCapacity:Capacity;events:StorageEvent[];elapsedMs:number;hint?:string;}
+export interface MainTrayData {version:1;content:string;current:MainTrayRun|null;expandedLevels:number[];bestTimes:Record<number,number>;}
+const identity=(levels:Level[])=>strategyIdentity(levels.map(l=>({id:l.id,stages:[l]})));
+export function parseMainTray(raw:unknown,levels:Level[]):MainTrayData {
+ if(raw===undefined)return {version:1,content:identity(levels),current:null,expandedLevels:[],bestTimes:{}};
+ const d=raw as MainTrayData;
+ if(!d||d.version!==1||d.content!==identity(levels)||!Array.isArray(d.expandedLevels)||new Set(d.expandedLevels).size!==d.expandedLevels.length||d.expandedLevels.some(n=>!Number.isInteger(n)||n<1||n>levels.length)||!d.bestTimes||typeof d.bestTimes!=='object'||Array.isArray(d.bestTimes))throw Error('invalid-main-tray');
+ for(const [n,t] of Object.entries(d.bestTimes))if(!levels.some(l=>l.id===Number(n))||!Number.isFinite(t)||t<0)throw Error('invalid-best-time');
+ if(d.current!==null){const r=d.current,l=levels[r.level-1];
+  if(!l||!Number.isInteger(r.level)||!/^challenge-\d+$/.test(r.challengeId)||![7,8].includes(r.initialCapacity)||!Number.isFinite(r.elapsedMs)||r.elapsedMs<0||!Array.isArray(r.events)||r.events.length>20000||r.hint!==undefined&&!l.ribbons.some(p=>p.id===r.hint))throw Error('invalid-tray-run');
+  for(const e of r.events)if(!e||!['take','blocked','undo','expand'].includes(e.kind)||('id' in e&&typeof e.id!=='string'))throw Error('invalid-tray-event');
+  const b=replayStorage(l,r.events,r.initialCapacity);
+  if(!storageClear(l,b)&&d.expandedLevels.includes(r.level)!==(b.capacity===8))throw Error('invalid-tray-expansion');
+ }
+ return JSON.parse(JSON.stringify(d));
+}
+export function formatRunTime(ms:number){const seconds=Math.floor(ms/1000);return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
+// 每关独立时限，存档仍保存已用时间；退出和辅助不能刷新倒计时。
+const timeLimits=[45,50,55,65,70,75,80,85,90,90,95,100,100,105,110,115,115,120,120,120];
+export const mainTimeLimitMs=(level:number)=>timeLimits[level-1]*1000;
+export const formatCountdown=(ms:number)=>formatRunTime(Math.ceil(Math.max(0,ms)/1000)*1000);

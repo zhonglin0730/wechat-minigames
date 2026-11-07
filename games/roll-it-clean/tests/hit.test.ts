@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {createHitMap,hitRibbon,pickRibbon,visibleEndPoint,contains} from '../src/render/hit';
+import {createHitMap,hitRibbon,pickRibbon,visibleEndPoint,contains,PAPER_THICKNESS} from '../src/render/hit';
 import {paperPoint,polygonArea} from '../src/core/geometry';
 import type {Ribbon} from '../src/core/game';
 const bottom:Ribbon={id:'bottom',x:100,y:150,length:160,width:30,axis:'h',from:'start',color:0,z:0};
@@ -12,7 +12,8 @@ describe('P1-09卷端几何与真实层级',()=>{
  it('卷轴伸出纸面的可见部分也能命中，阴影与外接矩形空角不能',()=>{
   expect(hitRibbon([bottom],none,94,165)?.id).toBe('bottom');
   expect(hitRibbon([bottom],none,93,149)).toBeUndefined();
-  expect(hitRibbon([bottom],none,103,187)).toBeUndefined();
+  expect(hitRibbon([bottom],none,103,187)?.id).toBe('bottom');
+  expect(hitRibbon([bottom],none,103,190)).toBeUndefined();
  });
  it('目标44按卷轴纵横两轴扩展，唯一扩展明确归属，越界不命中',()=>{
   expect(pickRibbon([bottom],none,82,165,44)).toMatchObject({ribbon:bottom,kind:'expanded'});
@@ -24,9 +25,9 @@ describe('P1-09卷端几何与真实层级',()=>{
   const other={...bottom,id:'other',y:195,z:3};
   expect(hitRibbon([bottom,other],none,103,165,44)?.id).toBe('bottom');
   expect(hitRibbon([bottom,other],none,103,210,44)?.id).toBe('other');
-  const close={...other,y:190};
-  expect(hitRibbon([bottom,close],none,103,188,44)).toBeUndefined();
-  expect(hitRibbon([close,bottom],none,103,188,44)).toBeUndefined();
+  const close={...other,y:192};
+  expect(hitRibbon([bottom,close],none,103,190,44)).toBeUndefined();
+  expect(hitRibbon([close,bottom],none,103,190,44)).toBeUndefined();
  });
  it('上层卷端盖住下层卷端时，实际层级决定归属，与数组顺序无关',()=>{
   const top={...bottom,id:'top',z:2};
@@ -37,12 +38,14 @@ describe('P1-09卷端几何与真实层级',()=>{
   const top={...bottom,id:'top',x:50,y:140,length:100,width:55,z:2};
   expect(hitRibbon([bottom,top],none,103,165,44)).toBeUndefined();
   expect(hitRibbon([bottom,top],none,85,165,44)).toBeUndefined();
+  expect(createHitMap([bottom,top],none,44).pick(103,165,true)).toMatchObject({ribbon:top,kind:'body'});
  });
- it.each(['start','end'] as const)('上层%s朝向的4.5单位实体侧沿也不能穿透，阴影不算实体',from=>{
+ it.each(['start','end'] as const)('上层%s朝向的薄纸实体侧沿不能穿透，旧厚边之外可见卷端可以点',from=>{
   const top={...bottom,id:'top',x:50,y:from==='start'?120:184,length:100,width:30,z:2,from};
-  const y=from==='start'?152:182;
+  const y=from==='start'?150+PAPER_THICKNESS/2:184-PAPER_THICKNESS/2;
   // 该点在原纸面矩形外、可见的实体侧沿内，不能落到下层卷轴。
   expect(hitRibbon([bottom,top],none,103,y,44)).toBeUndefined();
+  expect(hitRibbon([bottom,top],none,103,from==='start'?152:182,44)?.id).toBe('bottom');
  });
  it('部分暴露只围绕暴露部分扩展，隐藏半边不会凭空长出触区',()=>{
   const top={...bottom,id:'top',x:50,y:168,length:100,width:40,z:2};

@@ -1,10 +1,11 @@
 import { createArtAssets,loadArt } from '../clay';
-declare const __CLAY_DATA__:Record<string,string>|undefined;
+import { paperFiles } from '../paper';
+declare const __PAPER_DATA__:Record<string,string>|undefined;
 export function loadWebArt(){
  const art=createArtAssets();
  void loadArt(art,file=>new Promise((resolve,reject)=>{
   const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;
-  img.src=typeof __CLAY_DATA__==='undefined'?new URL(`assets/clay/${file}`,location.href).href:__CLAY_DATA__[file];
- }));
+  img.src=typeof __PAPER_DATA__==='undefined'?new URL(`assets/paper/${file}`,location.href).href:__PAPER_DATA__[file];
+ }),paperFiles);
  return art;
 }

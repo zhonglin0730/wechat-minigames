@@ -30,7 +30,7 @@ export function legacyScan() {
   const matches = [], scanned = [];
   for (const path of paths) {
     const bytes = readFileSync(path);
-    const text = path.endsWith('.docx') ? execFileSync('python3', ['-c',
+    const text = path.endsWith('.docx') ? execFileSync(process.env.PYTHON??(process.platform==='win32'?'python':'python3'), ['-X','utf8','-c',
       'import sys,zipfile,xml.etree.ElementTree as E\nr=E.fromstring(zipfile.ZipFile(sys.argv[1]).read("word/document.xml"))\nns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}\nprint("\\n".join("".join(p.itertext()) for p in r.findall(".//w:p",ns)))', path], {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024}) : bytes.toString('utf8');
     scanned.push({path, sha256: sha256(bytes), textCoordinates: path.endsWith('.docx') ? '提取的段落号' : '行号'});
     matches.push(...scanText(path, text));

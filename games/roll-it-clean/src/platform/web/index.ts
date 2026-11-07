@@ -1,10 +1,13 @@
 import { localServerDay,createLocalServerAccept } from '../day';
-import { levels as defaultLevels } from '../../core/levels';
+import { levels as legacyLevels } from '../../core/levels';
+import {paperMainLevels,PAPER_MAIN_SAVE_SUFFIX} from '../../content/paper-main';
+import {trayMainLevels as defaultLevels,TRAY_MAIN_SAVE_SUFFIX} from '../../content/tray-main';
+import {loadMainProgress} from '../main-progress';
 import { baselineLevels } from '../../core/baseline-levels';
 import { copy } from '../../copy';
 import { loadProgress,saveProgress } from '../progress';
 import { createRecordStorage } from './records';
-import { createProduct } from '../../render/product';
+import { createExperience } from '../../render/experience';
 import { PaperAudio } from './audio';
 import { loadWebArt } from './art';
 import type { WholeLevel } from '../../core/content';
@@ -13,15 +16,16 @@ function launch(whole?:WholeLevel,wholeIndex=0,definitions?:WholeLevel[]){
 const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d',{alpha:false,desynchronized:true})!;
 const overlay=document.getElementById('controls')!,status=document.getElementById('status')!;
 const root=document.getElementById('app')!;
-const levels=whole?whole.stages.map(s=>s.level):new URLSearchParams(location.search).get('levels')==='baseline'?baselineLevels:defaultLevels;
-const suffix=levels===baselineLevels?':baseline':'';
-const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix),legacy=whole?{read:()=>undefined,write(){}}:createRecordStorage('roll-it-clean:records:v1'+suffix);
-const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,whole?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
+const edition=new URLSearchParams(location.search).get('levels');
+const levels=whole?whole.stages.map(s=>s.level):edition==='baseline'?baselineLevels:edition==='legacy'?legacyLevels:edition==='paper-v2'?paperMainLevels:defaultLevels;
+const suffix=levels===baselineLevels?':baseline':levels===defaultLevels?TRAY_MAIN_SAVE_SUFFIX:levels===paperMainLevels?PAPER_MAIN_SAVE_SUFFIX:'';
+const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix),legacy=whole?{read:()=>undefined,write(){}}:createRecordStorage('roll-it-clean:records:v1'+(levels===defaultLevels?PAPER_MAIN_SAVE_SUFFIX:suffix));
+const progress=levels===defaultLevels?loadMainProgress(storage,createRecordStorage('roll-it-clean:save:v3'+PAPER_MAIN_SAVE_SUFFIX),legacy,()=>localStorage.getItem('sound'),levels.length):loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,whole?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
 const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
 let wholeProgress=emptyWholeProgress();
 if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
 const serverDay=()=>localServerDay(Date.now());
-const app=createProduct(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
+const app=createExperience(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
 window.addEventListener('online',()=>app.syncDaily());
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
@@ -33,7 +37,10 @@ function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  status.textContent=`${s.levelLabel}，${copy.score(s.score,s.combo,s.total)}`;
  canvas.setAttribute('aria-label',s.screen==='playing'?`${copy.title}，${s.levelLabel}`:copy.title);
 }
-function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const style=getComputedStyle(document.documentElement);app.resize(r.width,r.height,parseFloat(style.getPropertyValue('--safe-top'))||8,parseFloat(style.getPropertyValue('--safe-bottom'))||8);signature='';update();}
+function resize(){const r=canvas.getBoundingClientRect(),style=getComputedStyle(document.documentElement);
+ // 隐藏面板会报告 0×0；保留最后一个有效布局，也不要清空画布。
+ if(!app.resize(r.width,r.height,parseFloat(style.getPropertyValue('--safe-top'))||8,parseFloat(style.getPropertyValue('--safe-bottom'))||8))return;
+ const dpr=Math.min(devicePixelRatio,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);signature='';update();}
 new ResizeObserver(resize).observe(canvas);
 function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 root.addEventListener('pointerdown',e=>{
@@ -50,7 +57,7 @@ root.addEventListener('click',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){app.pause();update();}});
 document.title=copy.title;
-function frame(now:number){app.draw(now);update();requestAnimationFrame(frame);}
+function frame(now:number){requestAnimationFrame(frame);app.draw(now);update();}
 resize();requestAnimationFrame(frame);
 Object.defineProperty(window,'__game',{get:()=>app.state()});
 

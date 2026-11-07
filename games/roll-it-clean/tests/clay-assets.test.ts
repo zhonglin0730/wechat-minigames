@@ -2,6 +2,7 @@ import { expect,it } from 'vitest';
 import { createArtAssets,loadArt,clayFiles } from '../src/platform/clay';
 import { loadWechatArt } from '../src/platform/wechat/art';
 import { vi } from 'vitest';
+import {paperFiles} from '../src/platform/paper';
 import { catSlots,clayHeader } from '../src/render/clay';
 import { stageLayout } from '../src/render/layout';
 import type { CanvasContext } from '../src/render/types';
@@ -19,7 +20,7 @@ it('全部加载失败继续保留可诊断的失败状态',async()=>{
 });
 it('微信分包成功前不创建图片，分包失败直接进入程序画面',()=>{
  let callbacks:any;const createImage=vi.fn();vi.stubGlobal('wx',{loadSubpackage:(options:any)=>{callbacks=options;},createImage});
- try{const art=loadWechatArt();expect(callbacks.name).toBe('clay');expect(createImage).not.toHaveBeenCalled();callbacks.fail();expect(art.status).toBe('failed');expect(art.failed).toHaveLength(Object.keys(clayFiles).length);}finally{vi.unstubAllGlobals();}
+ try{const art=loadWechatArt();expect(callbacks.name).toBe('paper');expect(createImage).not.toHaveBeenCalled();callbacks.fail();expect(art.status).toBe('failed');expect(art.failed).toEqual(Object.keys(paperFiles));}finally{vi.unstubAllGlobals();}
 });
 it('四猫静态包围盒在玩法矩形外',()=>{
  const top=stageLayout.boardY,bottom=top+620*stageLayout.boardScale;

@@ -1,11 +1,12 @@
 import {build} from 'esbuild';
-import {readFileSync,writeFileSync} from 'node:fs';
-import {readdirSync} from 'node:fs';
-const data=Object.fromEntries(readdirSync('public/assets/clay').map(file=>[file,`data:image/${file.endsWith('.webp')?'webp':'png'};base64,${readFileSync('public/assets/clay/'+file).toString('base64')}`]));
-const bundle=await build({entryPoints:['src/platform/web/index.ts'],bundle:true,write:false,minify:true,format:'iife',define:{__CLAY_DATA__:JSON.stringify(data)}});
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {dirname} from 'node:path';
+const {assets}=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
+const data=Object.fromEntries(assets.map(({file})=>[file,`data:image/${file.endsWith('.webp')?'webp':'png'};base64,${readFileSync('public/assets/paper/'+file).toString('base64')}`]));
+const bundle=await build({entryPoints:['src/platform/web/index.ts'],bundle:true,write:false,minify:true,format:'iife',define:{__PAPER_DATA__:JSON.stringify(data)}});
 let html=readFileSync('index.html','utf8');
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js'))??bundle.outputFiles[0];
 const css=readFileSync('src/style.css','utf8');
 html=html.replace(/<script type="module" src="[^"]+"><\/script>/,()=>`<style>${css}</style><script>${js.text.replaceAll('</script','<\\/script')}</script>`);
-writeFileSync('/workspace/卷个干净-试玩-v11.html',html);
-console.log('v11 单文件字节数',Buffer.byteLength(html));
+const output=process.argv[2]??'artifacts/paper-v1/play.html';mkdirSync(dirname(output),{recursive:true});writeFileSync(output,html);
+console.log('纸艺试玩单文件',output,'字节数',Buffer.byteLength(html));

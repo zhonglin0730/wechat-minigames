@@ -5,7 +5,7 @@ import {parseProgress, type Progress} from '../src/core/progress';
 import {createProduct} from '../src/render/product';
 import {visibleEndPoint} from '../src/render/hit';
 import {boardPoint} from '../src/render/layout';
-import {collectionCopy as copy} from '../src/copy';
+import {collectionCopy as copy,catPersonalityCopy} from '../src/copy';
 import type {CanvasContext, ArtAssets} from '../src/render/types';
 
 function fixture(level = 10, cats: CatId[] = ['orange', 'calico', 'black']) {
@@ -20,7 +20,7 @@ function boot(data = emptyRecruitmentData(), companionCat?: unknown, raw?: Progr
   const ctx = {createLinearGradient: () => ({addColorStop: noop})} as unknown as CanvasContext;
   for (const key of ['save', 'restore', 'translate', 'rotate', 'scale', 'fillRect', 'strokeRect', 'clearRect', 'clip', 'beginPath', 'closePath', 'fill', 'stroke', 'ellipse', 'moveTo', 'lineTo', 'quadraticCurveTo', 'bezierCurveTo', 'setLineDash'] as const) (ctx[key] as unknown) = noop;
   ctx.fillText = text => texts.push(text); ctx.drawImage = image => images.push(image);
-  const art: ArtAssets = {status: 'ready', failed: [], images: {orange: {width: 100, height: 100}, black: {width: 100, height: 100}, ragdoll: {width: 100, height: 100}, siamese: {width: 100, height: 100}}};
+  const art: ArtAssets = {status: 'ready', failed: [], images: {cats:{width:1774,height:887}}};
   const save = vi.fn((next: Progress) => {if (!allow(next)) return false; durable = structuredClone(next); return true;});
   const random = vi.fn(() => 0);
   const app = createProduct(ctx, {art, progress: parseProgress(durable, {}, 'off', 20), save, now: () => now, random,
@@ -64,18 +64,20 @@ describe('P2-B 两套概率与图鉴视图', () => {
   it('第3关前图鉴含8猫、获得方式与开放条件；未拥有无陪伴按钮，无概率数字', () => {
     const t = boot(); t.app.activate('cats'); t.tick(); expect(t.app.state().collection!.cats).toHaveLength(8);
     expect(t.app.state().collection!.cats.filter(cat => cat.status === 'locked')).toHaveLength(7);
-    expect(t.texts).toContain(copy.gift); expect(t.texts).toContain(copy.unlock(100)); expect(t.texts.filter(text => text === copy.excluded)).toHaveLength(2);
+    expect(t.texts).toContain(copy.gift); expect(t.texts).toContain(copy.initial);
     expect(t.texts.some(text => text.includes('%'))).toBe(false);
-    expect(t.app.state().controls.filter(c => c.id.startsWith('companion-')).map(c => c.id)).toEqual(['companion-orange']); expect(t.texts).toContain(copy.placeholder);
+    expect(t.app.state().controls.filter(c => c.id.startsWith('companion-')).map(c => c.id)).toEqual(['companion-orange']); expect(t.images).toHaveLength(4);expect(t.texts).not.toContain(copy.placeholder);
+    t.app.activate('cats-next');t.tick();expect(t.images).toHaveLength(4);expect(t.texts).toContain(copy.unlock(100));expect(t.app.state().controls.some(c=>c.id.startsWith('companion-'))).toBe(false);
+    t.app.activate('cats-prev');t.tick();expect(t.app.state().controls.some(c=>c.id==='companion-orange')).toBe(true);
   });
   it('两套概率分别展示，无券禁用并说明来源，视频禁用且标明本地开发边界', () => {
     const data = fixture(); data.collection.freeTickets = 0; const t = boot(data); t.app.activate('recruitment'); t.tick();
-    expect(t.texts).toContain(copy.normalDetail); expect(t.texts).toContain(copy.noTicket); expect(t.texts).toContain(copy.videoPending);
+    expect(t.texts).toContain(copy.noTicket); expect(t.texts).toContain(copy.videoPending);
     expect(t.app.state().controls.find(c => c.id === 'ticket-draw')!.disabled).toBe(true);
     expect(t.app.state().controls.find(c => c.id === 'recruitment-video')!.disabled).toBe(true);
     t.app.activate('ticket-draw'); t.app.activate('recruitment-video'); expect(t.save).not.toHaveBeenCalled(); expect(t.random).not.toHaveBeenCalled();
-    t.app.activate('probability-pity'); t.tick(); expect(t.texts).toContain(copy.pityDetail); expect(t.texts).toContain('100.00%');
-    for (const text of [copy.localRandom, copy.formalRandom, copy.formalOwner]) expect(t.texts).toContain(text);
+    t.app.activate('recruitment-probability'); t.tick(); expect(t.texts).toContain(copy.normalDetail); t.app.activate('probability-pity'); t.tick(); expect(t.texts).toContain(copy.pityDetail); expect(t.texts).toContain('100.00%');
+    expect(t.texts).toContain(copy.localRandom); expect(t.texts).not.toContain(copy.formalOwner);
   });
 });
 
@@ -90,7 +92,7 @@ describe('P2-B 券招募与兑换界面合同', () => {
   it('券经begin/resolve，结果区分新猫/重复；保底后按保底表抽新猫', () => {
     const t = boot(fixture()); t.app.activate('recruitment');
     t.app.activate('ticket-draw'); t.tick(); expect(t.texts).toContain(copy.duplicate); expect(t.texts).toContain(copy.duplicateReward(1));
-    t.app.activate('recruitment'); t.tick(); expect(t.texts).toContain(copy.pity(0)); expect(t.texts).toContain(copy.pityDetail);
+    t.app.activate('recruitment'); t.tick(); expect(t.texts).toContain(copy.pity(0)); t.app.activate('recruitment-probability'); t.tick(); expect(t.texts).toContain(copy.pityDetail); t.app.activate('recruitment');
     t.app.activate('ticket-draw'); t.tick(); expect(t.texts).toContain(copy.newCat);
     expect(t.app.state().recruitmentResult!.request).toMatchObject({catId: 'tabby', pity: true});
     expect(t.app.state().collection).toMatchObject({draw_tickets: 3, duplicateMarks: 4, consecutiveDuplicates: 0}); expect(t.random).toHaveBeenCalledTimes(2);
@@ -128,6 +130,15 @@ describe('P2-B 券招募与兑换界面合同', () => {
 });
 
 describe('P2-B 陪伴校验、兼容与真实绘制', () => {
+  it('换猫后继续原关卡，招呼按恢复后的游戏时钟重新开始', () => {
+    const t=boot(fixture());t.app.activate('start');t.app.activate('skip');t.tick();t.tick(4000);
+    const original=t.app.state();expect(original.catPerformance.line).toBe('');
+    t.app.activate('pause');t.app.activate('home');t.app.activate('cats');t.app.activate('companion-calico');t.tick(100);
+    t.app.activate('collection-home');t.app.activate('start');t.tick(16);
+    expect(t.app.state()).toMatchObject({challengeId:original.challengeId,score:original.score,removed:original.removed,
+      catPerformance:{cat:'calico',line:catPersonalityCopy.calico.greeting[0]}});
+    t.tick(3200);expect(t.app.state().catPerformance.line).toBe('');expect(t.random).not.toHaveBeenCalled();
+  });
   it('旧P2-A2档无陪伴字段可读，默认小橘；花花选择整条保存，冷载保持', () => {
     const t = boot(fixture()); expect(t.app.state().companionCat).toBe('orange'); expect(t.save).not.toHaveBeenCalled();
     t.app.activate('cats'); t.app.activate('companion-calico');
@@ -157,11 +168,11 @@ describe('P2-B 陪伴校验、兼容与真实绘制', () => {
       expect(t.app.selectCompanion('black')).toBe(false); expect(t.save).not.toHaveBeenCalled(); expect(t.durable()).toEqual(before);
     }
   });
-  it('关内只画一只陪伴，结算只画已拥有猫，缺图如实占位、不画六猫群', () => {
+  it('关内与结算只画当前陪伴猫、不画未拥有猫', () => {
     const t = boot(fixture(3), 'black'); t.app.activate('start'); t.app.activate('skip'); t.tick();
-    expect(t.app.state().displayedCats).toEqual(['black']); expect(t.images).toEqual([t.art.images.black]);
-    t.finish(); t.tick(); expect(t.app.state().displayedCats).toEqual(['orange', 'calico', 'black']);
-    expect(t.images).toEqual([t.art.images.orange, t.art.images.black]); expect(t.texts).toContain(copy.placeholder);
+    expect(t.app.state().displayedCats).toEqual(['black']); expect(t.images).toEqual([t.art.images.cats]);
+    t.finish(); t.tick(); expect(t.app.state().displayedCats).toEqual(['black']);
+    expect(t.images).toEqual([t.art.images.cats]); expect(t.texts).not.toContain(copy.placeholder);
     for (const cat of rules.cats.filter(cat => !t.app.state().displayedCats.includes(cat.id))) expect(t.texts).not.toContain(cat.name);
   });
   it('打开页面/切换概率不取随机也不写存储，所有控件处于三尺寸画布内', () => {

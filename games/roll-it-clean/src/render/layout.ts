@@ -6,21 +6,64 @@ export const stageLayout={width:360,height:700,boardX:27,boardY:88,boardScale:.8
 export const nextButton={x:75,y:620,w:210,h:64};
 export function stageUnit(w:number,h:number){return Math.min(w/stageLayout.width,h/stageLayout.height);}
 export function boardPoint(x:number,y:number,layout:BoardLayout=stageLayout){return {x:layout.boardX+x*layout.boardScale,y:layout.boardY+y*layout.boardScale};}
-export function fitBoard(ribbons:readonly Ribbon[],w:number,h:number):BoardLayout {
- const b=polygonBounds(ribbons.flatMap(paperPolygon)),margin=22;
+export function fitBoard(ribbons:readonly Ribbon[],w:number,h:number,margin=22):BoardLayout {
+ const b=polygonBounds(ribbons.flatMap(paperPolygon));
  const boardScale=Math.min((w-margin*2)/b.w,(h-margin*2)/b.h,1.8);
  return {boardX:(w-b.w*boardScale)/2-b.x*boardScale,boardY:(h-b.h*boardScale)/2-b.y*boardScale,boardScale};
 }
 export interface Rect {x:number;y:number;w:number;h:number;}
+export function trayPlayLayout(height:number,top:number,bottom:number){
+ const compact=height-top-bottom<670,actions=height-bottom-52;
+ const companion={x:16,y:actions-(compact?70:82),w:compact?112:124,h:compact?100:116};
+ const rack={x:20,y:companion.y-(compact?70:80),w:320,h:compact?52:60};
+ const board={x:8,y:top+78,w:344,h:Math.max(120,rack.y-(top+78)-(compact?20:28))};
+ const speech={x:148,y:companion.y+6,w:192,h:62};
+ return {board,rack,companion,speech,actions,compact};
+}
+export function clearLayout(height:number,top:number,bottom:number){
+ const h=Math.min(620,height-top-bottom-24),y=top+(height-top-bottom-h)/2,compact=h<500;
+ const heroY=y+(compact?74:94),heroH=compact?Math.max(48,h-390):h-414;
+ return {panel:{x:20,y,w:320,h},cat:{x:75,y:heroY,w:174,h:heroH},hero:{x:48,y:heroY,w:264,h:heroH},titleY:y+(compact?54:63),noteY:y+20,
+  reward:{x:32,y:y+h-212,w:296,h:66},statsY:y+h-292,timeY:y+h-235,primaryY:y+h-126,secondaryY:y+h-61};
+}
+export function resultLayout(height:number,top:number,bottom:number){
+ const h=Math.min(530,height-top-bottom-24),y=top+(height-top-bottom-h)/2;
+ return {panel:{x:20,y,w:320,h},cat:{x:110,y:y+77,w:140,h:Math.max(80,h-340)},titleY:y+40,noteY:y+65,statsY:y+h-207,timeY:y+h-143,primaryY:y+h-124,secondaryY:y+h-60};
+}
+export function pauseLayout(height:number,top:number,bottom:number){
+ const h=Math.min(448,height-top-bottom-24),y=top+(height-top-bottom-h)/2;
+ return {panel:{x:32,y,w:296,h},cat:{x:122,y:y+55,w:116,h:Math.max(56,h-321)},titleY:y+38,timeY:y+h-227,resumeY:y+h-174,optionsY:y+h-112,homeY:y+h-54};
+}
+export function bookLayout(height:number,top:number,bottom:number){
+ const y=top+66,end=height-bottom-12;
+ return {y,end,h:end-y,panel:{x:18,y,w:324,h:end-y},compact:height-top-bottom<650};
+}
+export function recruitmentLayout(height:number,top:number,bottom:number){
+ const b=bookLayout(height,top,bottom),primaryY=b.end-170;
+ return {...b,walletY:b.y+14,hero:{x:40,y:b.y+46,w:280,h:Math.max(100,primaryY-b.y-112)},noteY:primaryY-35,primaryY,exchangeY:b.end-61,linksY:b.end-61};
+}
+export function noticeLayout(height:number,top:number,bottom:number){
+ const h=Math.min(410,height-top-bottom-28),y=top+(height-top-bottom-h)/2;
+ return {panel:{x:32,y,w:296,h},titleY:y+43,art:{x:121,y:y+65,w:118,h:Math.max(64,h-260)},noteY:y+h-170,primaryY:y+h-128,secondaryY:y+h-66};
+}
 export function productLayout(w:number,h:number,top=0,bottom=0){
  const unit=w/360,height=h/unit,safeTop=top/unit,safeBottom=bottom/unit;
  const header={x:12,y:safeTop+4,w:336,h:48};
- const hud={x:16,y:header.y+50,w:328,h:44};
- const board={x:8,y:hud.y+46,w:344,h:height-safeBottom-52-(hud.y+46)};
- const decoration={x:12,y:height-safeBottom-48,w:336,h:44};
+ const hud={x:16,y:header.y+44,w:328,h:38};
+ const board={x:8,y:hud.y+42,w:344,h:height-safeBottom-86-(hud.y+42)};
+ const decoration={x:12,y:height-safeBottom-82,w:336,h:78};
  const homePanel={x:12,y:safeTop+64,w:336,h:height-safeTop-safeBottom-84};
  // 内容上界 -281、下界 234；让整组内容的包围盒与底板中点重合。
  const homeCenter=homePanel.y+homePanel.h/2-(-281+234)/2;
+ // 操作区从安全底边向上排，标题和猫咪使用剩余空间。
+ const bottomY=height-safeBottom-12,dailyY=bottomY-64,selectY=dailyY-54,startY=selectY-70;
+ const contentTop=header.y+64,room=startY-20-contentTop,titleSize=room<240?32:44;
+ const portraitHeight=Math.min(190,Math.max(48,room-titleSize-74));
+ const groupTop=contentTop+Math.max(0,(room-titleSize-74-portraitHeight)/2);
+ const home={titleSize,titleY:groupTop+titleSize*.85,subtitleY:groupTop+titleSize+20,
+  portrait:{x:82,y:groupTop+titleSize+30,w:196,h:portraitHeight},
+  petY:groupTop+titleSize+portraitHeight+47,scoreY:groupTop+titleSize+portraitHeight+69,
+  start:{x:64,y:startY,w:232,h:56},select:{x:64,y:selectY,w:232,h:44},dailyY,statusY:bottomY};
  const cats=[{key:'orange' as const,x:12,y:decoration.y,w:50,h:44},{key:'black' as const,x:298,y:decoration.y,w:50,h:44}];
- return {unit,height,header,hud,board,decoration,cats,homePanel,homeCenter,top:safeTop,bottom:safeBottom};
+ return {unit,height,header,hud,board,decoration,cats,homePanel,homeCenter,home,top:safeTop,bottom:safeBottom};
 }

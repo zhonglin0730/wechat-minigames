@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 // 固定端口且禁止静默换端口，避免验收误连另一个项目。
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], { stdio: ['ignore', 'pipe', 'pipe'] });
 let output = '';
 try {
   await new Promise((resolve, reject) => {
@@ -13,7 +13,9 @@ try {
       if (output.includes('http://127.0.0.1:5173/')) { clearTimeout(timeout); resolve(); }
     });
   });
-  await import('./verify-browser.mjs');
+  process.env.PAPER_URL='http://127.0.0.1:5173';
+  await import('./verify-mainline-browser.mjs');
+  if(!process.env.MAINLINE_QUICK)await import('./verify-pages-browser.mjs');
 } finally {
   server.kill();
 }
