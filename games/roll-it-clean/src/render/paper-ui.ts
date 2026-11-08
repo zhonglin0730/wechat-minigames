@@ -1,6 +1,91 @@
 import type {ArtAssets,CanvasContext} from './types';
 import type {Rect} from './layout';
 import {paperMaterial,paperPalette,paperPanel} from './paper';
+import {paperFont} from './typography';
+
+export function paperTitle(c:CanvasContext,label:string,x:number,y:number,size:number,align='center'){
+ c.save();c.font=paperFont(size);c.textAlign=align;
+ c.fillStyle='#8a68444f';c.fillText(label,x+1,y+2);
+ c.fillStyle=paperPalette.ink;c.fillText(label,x,y);c.restore();
+}
+
+/** 薄纸签用于页眉、页签与索引。四角的小裁口保留纸边，但不抢主按钮。 */
+export function paperSlip(c:CanvasContext,art:ArtAssets,r:Rect,tone:'light'|'selected'|'recessed'='light'){
+ const {x,y,w,h}=r;
+ const cut=4;
+ c.save();
+ c.beginPath();
+ c.moveTo(x+cut,y);
+ c.lineTo(x+w-cut,y);
+ c.lineTo(x+w,y+cut);
+ c.lineTo(x+w,y+h-cut);
+ c.lineTo(x+w-cut,y+h);
+ c.lineTo(x+cut,y+h);
+ c.lineTo(x,y+h-cut);
+ c.lineTo(x,y+cut);
+ c.closePath();
+ if(tone!=='recessed'){
+  c.shadowColor='#70563726';
+  c.shadowBlur=3;
+  c.shadowOffsetY=2;
+ }
+ c.fillStyle=tone==='selected'?'#2c5848':tone==='recessed'?'#f6eddc88':'#faf1df';
+ c.fill();
+ c.shadowColor='transparent';
+ c.strokeStyle=tone==='selected'?'#254a3c':'#c4ab826e';
+ c.lineWidth=.8;
+ c.stroke();
+ if(tone!=='recessed'){
+  c.clip();
+  c.globalAlpha=tone==='selected'?.12:.21;
+  paperMaterial(c,art,tone==='selected'?2:6,r);
+ }
+ c.restore();
+}
+
+export type PaperNavIcon='book'|'letter'|'settings'|'left'|'right'|'pause'|'room'|'lock';
+export function paperNavIcon(c:CanvasContext,icon:PaperNavIcon,x:number,y:number,color=paperPalette.teal){
+ c.save();
+ c.translate(x,y);
+ c.strokeStyle=color;
+ c.fillStyle=color;
+ c.lineWidth=1.25;
+ c.beginPath();
+ switch(icon){
+  case 'book':
+   c.moveTo(0,-5);c.quadraticCurveTo(-4,-8,-8,-6);c.lineTo(-8,5);c.quadraticCurveTo(-4,3,0,6);
+   c.quadraticCurveTo(4,3,8,5);c.lineTo(8,-6);c.quadraticCurveTo(4,-8,0,-5);c.lineTo(0,6);
+   break;
+  case 'letter':
+   c.moveTo(-8,-5);c.lineTo(8,-5);c.lineTo(8,6);c.lineTo(-8,6);c.closePath();
+   c.moveTo(-8,-5);c.lineTo(0,1);c.lineTo(8,-5);
+   break;
+  case 'settings':
+   for(const [line,notch] of [[-5,2],[0,-3],[5,4]]){
+    c.moveTo(-8,line);c.lineTo(8,line);c.moveTo(notch,line-2);c.lineTo(notch,line+2);
+   }
+   break;
+  case 'left':case 'right':{
+   const direction=icon==='left'?-1:1;
+   c.moveTo(-3*direction,-5);c.lineTo(2*direction,0);c.lineTo(-3*direction,5);
+   break;
+  }
+  case 'pause':
+   c.fillRect(-4,-5,2.7,10);c.fillRect(1.3,-5,2.7,10);
+   break;
+  case 'room':
+   c.moveTo(-7,-1);c.lineTo(0,-7);c.lineTo(7,-1);
+   c.moveTo(-5,-2);c.lineTo(-5,6);c.lineTo(5,6);c.lineTo(5,-2);
+   c.moveTo(-1.5,6);c.lineTo(-1.5,1);c.lineTo(1.5,1);c.lineTo(1.5,6);
+   break;
+  case 'lock':
+   c.moveTo(-3,-1);c.lineTo(-3,-3);c.quadraticCurveTo(0,-8,3,-3);c.lineTo(3,-1);
+   c.moveTo(-4.5,-1);c.lineTo(4.5,-1);c.lineTo(4.5,5);c.lineTo(-4.5,5);c.closePath();
+   break;
+ }
+ c.stroke();
+ c.restore();
+}
 
 /** 页面共用的剪纸边、压纹、封套；文字由产品层排版。 */
 export function paperSprig(c:CanvasContext,x:number,y:number,size=1,color='#82917a'){

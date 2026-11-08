@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {build} from 'esbuild';
 import assert from 'node:assert/strict';
 const out=process.env.PAPER_PAGES_OUT||'artifacts/paper-v1/mainline/pages-final',url=process.env.PAPER_URL||'http://127.0.0.1:4173/';await mkdir(out,{recursive:true});
-const b=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export * from './src/core/permanent-rewards';export * from './src/core/storage-game';export * from './src/core/main-tray';export * from './src/content/tray-main';export * from './src/render/hit';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const b=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export * from './src/core/permanent-rewards';export * from './src/core/storage-game';export * from './src/core/main-tray';export * from './src/core/geometry';export * from './src/content/tray-main';export * from './src/render/hit';export {blockedCopy} from './src/copy';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const m=await import('data:text/javascript;base64,'+Buffer.from(b.outputFiles[0].text).toString('base64'));
 function fixture(){const p={...m.parseProgress(undefined,Object.fromEntries(Array.from({length:20},(_,i)=>[i+1,600])),'off',20),currentLevel:12,unlockedLevel:20,tutorialDone:true};let r=m.emptyRecruitmentData();Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});r.firstRecruitmentTicketGranted=true;let permanent=m.preparePermanentData({...p,recruitmentData:r},r,[]);for(let n=1;n<=20;n++)permanent=m.queueMainClear(permanent,{permanentId:m.legacyMainId(n),mainLevel:n,recordKey:`legacy-single-v1:${n}`},'whole-completion');({permanent,recruitment:r}=m.settlePermanentRewards(permanent,r));m.parsePermanentData(permanent,m.parseRecruitmentData(r));return {...p,recruitmentData:r,permanentData:permanent};}
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']}),checks=[],errors=[];
@@ -22,31 +22,84 @@ async function shot(p,name){await p.evaluate(()=>new Promise(r=>requestAnimation
  for(const c of s.controls){assert(c.x>=0&&c.x+c.w<=360,`${name}: ${c.id} horizontal`);assert(c.y*s.viewport.unit>=7,`${name}: ${c.id} above`);assert((c.y+c.h)*s.viewport.unit<=s.viewport.canvasHeight-7,`${name}: ${c.id} below`);}
  assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight));
  const text=await p.evaluate(()=>window.__drawnText),outside=text.filter(t=>t.x<-.5||t.right>s.viewport.width+.5||t.y<-.5||t.bottom>s.viewport.canvasHeight+.5);assert.deepEqual(outside,[],`${name} text clipped`);
+ const header=s.viewport.header,headerControls=s.controls.filter(c=>c.y===header.y);
+ for(const c of headerControls){assert(c.w*s.viewport.unit>=44&&c.h*s.viewport.unit>=44,`${name}: ${c.id} header touch target`);}
+ if(['pause','settings','daily-ticket','deadlock'].includes(s.screen)&&!s.mainTray?.assist)for(const c of s.controls){assert(c.h*s.viewport.unit>=44,`${name}: ${c.id} touch height`);}
+ if(headerControls.length){
+  const paperEdge=(header.y+47)*s.viewport.unit;
+  assert(!text.some(t=>t.y<paperEdge-1&&t.bottom>paperEdge+1),`${name}: text crosses header edge`);
+ }
+ const top=text.filter(t=>t.y>=header.y*s.viewport.unit&&t.bottom<=(header.y+header.h)*s.viewport.unit);
+ for(const [i,a] of top.entries())for(const b of top.slice(i+1)){
+  assert(Math.min(a.right,b.right)-Math.max(a.x,b.x)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)<=1,`${name}: header overlaps ${a.text} / ${b.text}`);
+ }
  await p.screenshot({path:`${out}/${name}-${viewport.width}.png`});checks.push({name,screen:s.screen,viewport,canvas:[s.viewport.width,s.viewport.canvasHeight],controls:s.controls.length,textBounds:true,fixture:!name.startsWith('fresh-')});
 }
 async function tap(p,id){await p.waitForFunction(()=>!window.__game.mainTray?.motion.busy);const s=await state(p),point=m.visibleEndPoint(s.ribbons,new Set(s.removed),id);assert(point);const r=await p.locator('#game').boundingBox();await p.mouse.click(r.x+s.layout.boardX+point.x*s.layout.boardScale,r.y+s.layout.boardY+point.y*s.layout.boardScale);}
+async function checkBlockedTag(p){
+ const s=await state(p),removed=new Set(s.removed);
+ const blocked=s.blockers.find(r=>r.by.length&&m.visibleEndPoint(s.ribbons,removed,r.id));assert(blocked);
+ const r=s.ribbons.find(r=>r.id===blocked.id),head=m.paperPoint(r,r.from==='start'?3:r.length-3,r.width/2);
+ const x=s.layout.boardX+head.x*s.layout.boardScale,y=s.layout.boardY+head.y*s.layout.boardScale;
+ await tap(p,r.id);
+ const after=await state(p),label=m.blockedCopy[after.feedback.blocked?.reason];assert(label);
+ await shot(p,'blocked-at-head');
+ const tags=await p.evaluate(label=>window.__drawnText.filter(t=>t.text===label),label);assert.equal(tags.length,1);
+ const t=tags[0];assert(x>=t.x-18&&x<=t.right+18&&Math.min(Math.abs(y-t.y),Math.abs(y-t.bottom))<42,'挡路提示应贴着卷头');
+ return label;
+}
 try{
  for(const [width,height] of [[390,844],[320,568],[1280,600]]){
-  const p=await open(width,height);await shot(p,'home');await p.locator('#settings').click();await shot(p,'settings');await p.locator('#sound').click();await p.locator('#close').click();
-  await p.locator('#cats').click();await shot(p,'cats-1');await p.locator('#companion-calico').click();assert.equal((await state(p)).companionCat,'calico');await p.locator('#cats-next').click();await shot(p,'cats-2');await p.locator('#memorial').click();await p.locator('#decor-decor_c1_1').click();await shot(p,'memorial');await p.locator('#scene-next').click();await shot(p,'memorial-room2');await p.locator('#scene-use').click();assert.equal((await state(p)).sceneDisplay.activeSceneId,2);await p.locator('#scene-next').click();await shot(p,'memorial-locked');assert(await p.locator('#scene-use').isDisabled());
-  await p.locator('#cats').click();await p.locator('#recruitment').click();await shot(p,'recruitment');await p.locator('#recruitment-probability').click();await shot(p,'probability');await p.locator('#probability-pity').click();await shot(p,'probability-pity');await p.locator('#recruitment').click();await p.locator('#exchange').click();await shot(p,'exchange');await p.locator('#exchange-cat-tabby').click();await shot(p,'exchange-confirm');await p.locator('#exchange-confirm').click();await shot(p,'exchange-result');await p.locator('#cats').click();
+  const p=await open(width,height);await shot(p,'home');await p.locator('#settings').click();await shot(p,'settings');
+  assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');await p.locator('#sound').click();assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'true');await p.locator('#close').click();
+  await p.locator('#recruitment').click();await p.locator('#cats').click();assert.equal((await state(p)).screen,'home');
+  await p.locator('#cats').click();await shot(p,'cats-1');assert(await p.locator('#cats-prev').isDisabled());await p.locator('#companion-calico').click();assert.equal((await state(p)).companionCat,'calico');await p.locator('#cats-next').click();await shot(p,'cats-2');assert(await p.locator('#cats-next').isDisabled());await p.locator('#memorial').click();await p.locator('#decor-decor_c1_1').click();await shot(p,'memorial');await p.locator('#scene-next').click();await shot(p,'memorial-room2');await p.locator('#scene-use').click();assert.equal((await state(p)).sceneDisplay.activeSceneId,2);await p.locator('#scene-next').click();await shot(p,'memorial-locked');assert(await p.locator('#scene-use').isDisabled());
+  await p.locator('#cats').click();await p.locator('#recruitment').click();await shot(p,'recruitment');await p.locator('#recruitment-probability').click();assert.equal(await p.locator('#probability-normal').getAttribute('aria-pressed'),'true');await shot(p,'probability');await p.locator('#probability-pity').click();assert.equal(await p.locator('#probability-pity').getAttribute('aria-pressed'),'true');await shot(p,'probability-pity');await p.locator('#recruitment').click();await p.locator('#exchange').click();await shot(p,'exchange');await p.locator('#exchange-cat-tabby').click();await shot(p,'exchange-confirm');await p.locator('#exchange-confirm').click();await shot(p,'exchange-result');await p.locator('#cats').click();
   await p.locator('#recruitment').click();await p.locator('#ticket-draw').click();await shot(p,'recruitment-duplicate');assert.equal((await state(p)).recruitmentResult.request.reward,'duplicate-mark');
   for(let i=0;i<3&&(await state(p)).recruitmentResult.request.reward!=='new-cat';i++){await p.locator('#recruitment').click();await p.locator('#ticket-draw').click();}assert.equal((await state(p)).recruitmentResult.request.reward,'new-cat');await shot(p,'recruitment-new');await p.locator('#cats').click();await p.locator('#recruitment').click();await shot(p,'recruitment-all-owned');
-  await p.locator('#cats').click();await p.locator('#collection-home').click();await p.locator('#daily-ticket').click();await shot(p,'daily');await p.locator('#featured').click();await shot(p,'featured');await p.locator('#daily-home').click();await p.locator('#levels').click();await shot(p,'levels');await p.locator('#level-12').click();await shot(p,'playing');
-  const before=(await state(p)).remainingMs;await p.waitForTimeout(1100);assert((await state(p)).remainingMs<before-900);await p.locator('#pause').click();await shot(p,'pause');const paused=(await state(p)).remainingMs;await p.waitForTimeout(250);assert.equal((await state(p)).remainingMs,paused);await p.locator('#resume').click();await p.locator('#expand').click();await shot(p,'expand');await p.locator('#assist-confirm').click();assert.equal((await state(p)).mainTray.capacity,8);const route=m.createStorageSolver(m.trayMainLevels[11]).solve([],8);await tap(p,route[0]);await p.waitForFunction(()=>!window.__game.mainTray.motion.busy);await shot(p,'roll-in-rack');await p.locator('#undo').click();await shot(p,'undo');await p.locator('#assist-confirm').click();assert.deepEqual((await state(p)).removed,[]);
+  await p.locator('#cats').click();await p.locator('#collection-home').click();await p.locator('#daily-ticket').click();await shot(p,'daily');await p.locator('#featured').click();await shot(p,'featured');await p.locator('#daily-home').click();assert.equal((await state(p)).screen,'daily-ticket');
+  await p.locator('#featured').click();await p.locator('#featured-start').click();await shot(p,'featured-playing');
+  const featured=await state(p),ribbon=featured.ribbons.find(r=>r.id==='key'),body=m.paperPoint(ribbon,ribbon.length*.25,ribbon.width/2),canvas=await p.locator('#game').boundingBox();
+  await p.mouse.click(canvas.x+featured.layout.boardX+body.x*featured.layout.boardScale,canvas.y+featured.layout.boardY+body.y*featured.layout.boardScale);
+  assert.deepEqual((await state(p)).removed,[ribbon.id]);
+  await p.locator('#pause').click();await p.locator('#home').click();await p.locator('#levels').click();await shot(p,'levels');await p.locator('#level-12').click();await shot(p,'playing');
+  const before=(await state(p)).remainingMs;await p.waitForTimeout(1100);assert((await state(p)).remainingMs<before-900);
+  const blockedLabel=await checkBlockedTag(p);
+  await p.locator('#pause').click();await shot(p,'pause');
+  assert(!await p.evaluate(label=>window.__drawnText.some(t=>t.text===label),blockedLabel),'暂停卡片下不能漏出挡路提示');
+  const paused=(await state(p)).remainingMs;await p.waitForTimeout(250);assert.equal((await state(p)).remainingMs,paused);
+  await p.locator('#resume').click();await p.locator('#expand').click();await shot(p,'expand');await p.locator('#assist-confirm').click();assert.equal((await state(p)).mainTray.capacity,8);const route=m.createStorageSolver(m.trayMainLevels[11]).solve([],8);await tap(p,route[0]);await p.waitForFunction(()=>!window.__game.mainTray.motion.busy);await shot(p,'roll-in-rack');await p.locator('#undo').click();await shot(p,'undo');await p.locator('#assist-confirm').click();assert.deepEqual((await state(p)).removed,[]);
   await p.locator('#pause').click();await p.evaluate(()=>window.__denyWrites=true);await p.locator('#home').click();await shot(p,'save-error');await p.evaluate(()=>window.__denyWrites=false);await p.locator('#retry-save').click();assert.equal((await state(p)).screen,'home');await p.close();
   const fresh=await open(width,height,null);await fresh.locator('#start').click();for(let i=0;i<3;i++)await tap(fresh,(await state(fresh)).available[0]);await fresh.waitForFunction(()=>window.__game.screen==='win');await shot(fresh,'fresh-win');await fresh.close();
   const pending=await open(width,height);await pending.locator('#recruitment').click();await pending.evaluate(()=>window.__denyWrites=true);await pending.locator('#ticket-draw').click();await shot(pending,'recruitment-pending');assert.equal((await state(pending)).recruitmentResult.request?.catId,undefined);await pending.evaluate(()=>window.__denyWrites=false);await pending.locator('#draw-retry').click();assert.equal((await state(pending)).screen,'recruitment-result');await pending.close();
   const clockPage=await open(width,height);await clockPage.locator('#start').click();await clockPage.locator('#pause').click();const expired=await clockPage.evaluate(()=>JSON.parse(localStorage.getItem('roll-it-clean:save:v3:paper-v3')));await clockPage.close();expired.mainTray.current.elapsedMs=m.mainTimeLimitMs(12)-500;
   const timeout=await open(width,height,expired);await timeout.locator('#start').click();try{await timeout.waitForFunction(()=>window.__game.screen==='timeout');}catch(error){await timeout.screenshot({path:`${out}/timeout-failure-${width}.png`});await writeFile(`${out}/timeout-failure-${width}.json`,JSON.stringify({input:expired,state:await state(timeout),visibility:await timeout.evaluate(()=>document.visibilityState)},null,2));throw error;}await shot(timeout,'timeout');assert.equal((await state(timeout)).remainingMs,0);assert.equal(await timeout.locator('#undo').count(),0);await timeout.locator('#restart').click();assert((await state(timeout)).remainingMs>99000);await timeout.close();
   const bad=await open(width,height,{...fixture(),mainTray:{version:999}});await bad.locator('#cats').click();await shot(bad,'storage-notice');await bad.close();
-  const empty=await open(width,height,null);await empty.locator('#recruitment').click();await shot(empty,'recruitment-locked');await empty.locator('#cats').click();await empty.locator('#memorial').click();await shot(empty,'memorial-new');await empty.locator('#cats').click();await empty.locator('#collection-home').click();await empty.locator('#daily-ticket').click();await shot(empty,'daily-locked');await empty.close();
+  const empty=await open(width,height,null);await empty.locator('#recruitment').click();await shot(empty,'recruitment-locked');await empty.locator('#cats').click();assert.equal((await state(empty)).screen,'home');await empty.locator('#cats').click();await empty.locator('#memorial').click();await shot(empty,'memorial-new');await empty.locator('#cats').click();await empty.locator('#collection-home').click();await empty.locator('#daily-ticket').click();await shot(empty,'daily-locked');await empty.close();
   const noTickets=fixture();noTickets.recruitmentData.collection.freeTickets=0;const noTicket=await open(width,height,noTickets);await noTicket.locator('#recruitment').click();assert(await noTicket.locator('#ticket-draw').isDisabled());await shot(noTicket,'recruitment-no-tickets');await noTicket.close();
   // 对照稿使用与 pages-before 完全相同的解锁、余额、陪伴猫和场景。
   const baseline={...fixture(),permanentData:undefined};baseline.recruitmentData=m.emptyRecruitmentData();Object.assign(baseline.recruitmentData.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});baseline.recruitmentData.firstRecruitmentTicketGranted=true;
-  const compare=await open(width,height,baseline);await compare.locator('#recruitment').click();await shot(compare,'compare-recruitment');await compare.locator('#cats').click();await compare.locator('#collection-home').click();await compare.locator('#start').click();await shot(compare,'compare-playing');await compare.close();
+  const compare=await open(width,height,baseline);await compare.locator('#recruitment').click();await shot(compare,'compare-recruitment');await compare.locator('#cats').click();await compare.locator('#start').click();await shot(compare,'compare-playing');await compare.close();
   console.log(`all pages ${width}×${height} passed`);
  }
+ // 两种第 18 关的 7/8 局面，只有无解的一种需要停表。
+ const late=await open(390,844,{...fixture(),currentLevel:18});await late.locator('#start').click();
+ await late.locator('#expand').click();await late.locator('#assist-confirm').click();
+ for(const n of [15,18,16,17,7,9,14,10,13,12])await tap(late,`m18-${n}`);
+ await late.waitForFunction(()=>!window.__game.mainTray.motion.busy);
+ assert.equal((await state(late)).mainTray.tray.length,7);assert.equal((await state(late)).screen,'playing');await shot(late,'solvable-seven-of-eight');
+ await tap(late,'m18-3');assert.equal((await state(late)).mainTray.packed,2);
+ await late.locator('#pause').click();await late.locator('#restart').click();
+ for(const n of [15,18,16,17,7,13,12,3,6,9])await tap(late,`m18-${n}`);
+ const stuck=await state(late);assert.equal(stuck.mainTray.tray.length,7);assert.equal(stuck.screen,'deadlock');
+ await late.waitForFunction(()=>!window.__game.mainTray.motion.busy);
+ for(const [width,height] of [[390,844],[320,568],[1280,600]]){
+  await late.setViewportSize({width,height});await shot(late,'deadlock');
+  const s=await state(late),rackText=await late.evaluate(()=>window.__drawnText.find(t=>t.text==='7 / 8'));
+  assert(rackText.y>=Math.max(...s.controls.map(c=>c.y+c.h))*s.viewport.unit+8,'失败卡应留出收纳数字');
+ }
+ assert.equal((await state(late)).remainingMs,stuck.remainingMs);
+ await late.locator('#undo').click();await late.locator('#assist-confirm').click();assert.equal((await state(late)).screen,'playing');await late.close();
  // 历史入口仍在，检查规则提示和失败页的自适应底板。
  const legacy=await open(320,568,{...m.parseProgress(undefined,{},'off',20),currentLevel:4,unlockedLevel:4,tutorialDone:true},'?levels=paper-v2','roll-it-clean:save:v3:paper-v2');await legacy.locator('#start').click();await shot(legacy,'legacy-rule');await legacy.locator('#understood').click();for(let i=0;i<3;i++){const s=await state(legacy),r=s.blockers.find(r=>r.by.length&&m.visibleEndPoint(s.ribbons,new Set(s.removed),r.id));await tap(legacy,r.id);await legacy.waitForTimeout(700);}await legacy.waitForFunction(()=>window.__game.screen==='failure');await shot(legacy,'legacy-failure');await legacy.close();
  const stages=await open(390,844,null,'?fixture=two-stage');await stages.locator('#start').click();while((await state(stages)).removed.length<(await state(stages)).ribbons.length)await tap(stages,(await state(stages)).available[0]);assert.equal((await state(stages)).screen,'stage-transition');await shot(stages,'legacy-stage-transition');await stages.close();

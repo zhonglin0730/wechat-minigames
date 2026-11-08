@@ -20,7 +20,10 @@ it('暂停与辅助页冻结光影，恢复才继续；不改游戏时间与规�
  const c=context();let now=0,serial=0;const make=()=>({image:{id:++serial},ctx:context()});
  const app=createProduct(c,{art:{images:{},failed:[],status:'failed'},progress:parseProgress(undefined,{},'off',20),save:()=>true,now:()=>now,serverDay:()=>'2026-11-07',sound:{enabled:false,unlock(){},play(){}},createSurface:make},trayMainLevels);
  const tick=(dt:number)=>{now+=dt;app.draw(now);},light=()=>vi.mocked(c.drawImage).mock.calls.filter(([image])=>image.id===2||image.id===3).slice(-2);
- app.activate('start');tick(1000);app.activate('pause');tick(0);const paused=light(),remaining=app.state().remainingMs;tick(8000);expect(light()).toEqual(paused);expect(app.state().remainingMs).toBe(remaining);
+ app.activate('start');tick(1000);app.activate('pause');tick(0);
+ const paused=light(),remaining=app.state().remainingMs;
+ if(remaining===undefined)throw Error('主线暂停必须保留倒计时');
+ tick(8000);expect(light()).toEqual(paused);expect(app.state().remainingMs).toBe(remaining);
  app.activate('resume');tick(1000);expect(light()).not.toEqual(paused);app.activate('expand');tick(0);const assist=light();tick(4000);expect(light()).toEqual(assist);expect(app.state().remainingMs).toBe(remaining-1000);
 });
 it('四件纪念物先裁轮廓再绘制，未就绪和未来物件不冒用礼盒',()=>{

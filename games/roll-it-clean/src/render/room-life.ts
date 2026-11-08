@@ -28,14 +28,60 @@ export function createRoomLight(createSurface?: (w:number,h:number)=>{image:unkn
   if(!createSurface)return;
   if(cache?.height!==height){
    const sun=createSurface(180,height/2),leaves=createSurface(180,height/2);
-   const p=sun.ctx;p.scale(.5,.5);const beam=p.createLinearGradient(0,60,340,height*.72);beam.addColorStop(0,'#fff5ce00');beam.addColorStop(.3,'#fff5ceb0');beam.addColorStop(1,'#fff5ce00');p.fillStyle=beam;
-   for(let i=0;i<3;i++){p.beginPath();p.moveTo(-90,50+i*72);p.lineTo(-30,24+i*72);p.lineTo(440,height*.55+i*125);p.lineTo(328,height*.62+i*125);p.closePath();p.fill();}
-   const q=leaves.ctx;q.scale(.5,.5);q.fillStyle='#54633c';q.shadowColor='#54633c';q.shadowBlur=12;
-   for(let i=0;i<17;i++){const x=i%2?320+(i%3)*15:22+(i%4)*16,y=90+i*23;q.beginPath();q.ellipse(x,y,11+i%4*3,22+i%3*7,(i%3-1)*.8,0,Math.PI*2);q.fill();}
+   const p=sun.ctx;
+   p.scale(.5,.5);
+   const windowY=height*.22;
+   const beam=p.createLinearGradient(65,windowY,345,windowY+height*.30);
+   beam.addColorStop(0,'#fff7d828');
+   beam.addColorStop(.46,'#fff8dfe8');
+   beam.addColorStop(1,'#fff7d856');
+   p.fillStyle=beam;
+   p.shadowColor='#fff7db85';
+   p.shadowBlur=7;
+   // 四块投在墙上的窗格，横竖窗棂由光斑间的留白形成。
+   for(const row of [0,1])for(const col of [0,1]){
+    const x=81+col*129-row*24,y=windowY+col*64+row*height*.133;
+    const paneHeight=height*.115;
+    p.beginPath();
+    p.moveTo(x,y);
+    p.lineTo(x+116,y+58);
+    p.lineTo(x+95,y+58+paneHeight);
+    p.lineTo(x-21,y+paneHeight);
+    p.closePath();
+    p.fill();
+   }
+   const q=leaves.ctx;
+   q.scale(.5,.5);
+   q.fillStyle='#786746';
+   q.strokeStyle='#786746';
+   q.shadowColor='#786746ad';
+   q.shadowBlur=6;
+   // 把枝影伸进窗光覆盖的墙面，留出中间的纸卷操作区。
+   for(const [x,y,side] of [[63,height*.34,1],[319,height*.43,-1],[333,height*.62,-1]]){
+    q.save();
+    q.translate(x,y);
+    q.scale(side,1);
+    q.lineWidth=2;
+    q.beginPath();
+    q.moveTo(-47,43);
+    q.quadraticCurveTo(-8,28,31,-32);
+    q.stroke();
+    for(const [leafX,leafY,rx,ry,angle] of [[-26,19,8,18,-.82],[-13,35,7,16,1.2],[-4,0,8,17,-.47],[12,15,8,18,1.03],[19,-21,7,16,-.22],[33,-17,7,14,1.06]]){
+     q.beginPath();
+     q.ellipse(leafX,leafY,rx,ry,angle,0,Math.PI*2);
+     q.fill();
+    }
+    q.restore();
+   }
    cache={height,sun:sun.image,leaves:leaves.image};
   }
-  const t=reduced?0:time/1000,dx=Math.sin(t*.38)*8,dy=Math.sin(t*.23)*5;
-  c.save();c.globalAlpha=.22+Math.sin(t*.3)*.035;c.drawImage(cache.sun,dx-10,dy,380,height);c.globalAlpha=.045+Math.sin(t*.44)*.009;c.drawImage(cache.leaves,-dx,-dy,360,height);c.restore();
+  const t=reduced?0:time/1000;
+  c.save();
+  c.globalAlpha=.68;
+  c.drawImage(cache.sun,Math.sin(t*.31)*4,0,360,height);
+  c.globalAlpha=.17+Math.sin(t*.61)*.025;
+  c.drawImage(cache.leaves,Math.sin(t*.87)*19,Math.sin(t*.71)*8,360,height);
+  c.restore();
  }
  return {draw};
 }

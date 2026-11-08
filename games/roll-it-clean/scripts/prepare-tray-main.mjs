@@ -25,5 +25,32 @@ for(let i=0;i<20;i++){
  }
  if(!chosen)throw Error(`no level ${i+1}`);levels.push(chosen.level);analysis.push({...chosen,level:i+1,ribbons:n,colors});console.log(`关 ${i+1}: ${n} 条 / ${colors} 色 / 随机模拟 ${chosen.randomRate}`);
 }
-writeFileSync('src/content/tray-main.ts',`import type {Level} from '../core/game';\nexport const TRAY_MAIN_SAVE_SUFFIX=':paper-v3';\n// 固定二十关；每色为三的倍数，全部通过七格求解。\nexport const trayMainLevels:Level[]=${JSON.stringify(levels)};\n`);
+// 在旧二十关都生成后换配色，避免消耗第 9–20 关使用的随机序列。
+const palettes={5:[2,4,0,0,1,2,0,2,0,1,1,0,0,4,4],8:[0,1,1,2,1,0,0,5,5,2,4,2,4,4,5]};
+function choices(level){
+ const memo=new Map();
+ const colors=new Map(level.ribbons.map(r=>[r.id,r.color]));
+ function visit(s){
+  const key=s.removed.slice().sort().join(',');if(memo.has(key))return memo.get(key);
+  let result;
+  if(m.storageClear(level,s))result=[1,1];
+  else if(m.storageFull(s))result=[0,0];
+  else{
+   const moves=m.storageAvailable(level,s.removed).map(r=>({match:s.tray.filter(id=>colors.get(id)===r.color).length,odds:visit(m.storageStep(level,s,{kind:'take',id:r.id}))}));
+   const best=Math.max(...moves.map(move=>move.match)),preferred=moves.filter(move=>move.match===best);
+   result=[moves.reduce((sum,move)=>sum+move.odds[0],0)/moves.length,preferred.reduce((sum,move)=>sum+move.odds[1],0)/preferred.length];
+  }
+  memo.set(key,result);return result;
+ }
+ const [uniform,matching]=visit(m.emptyStorageBoard());
+ return {uniform,matching,reachable:memo.size,deadlocks:[...memo.values()].filter(odds=>odds[0]===0).length};
+}
+const previous={};
+for(const [n,colors] of Object.entries(palettes)){
+ const i=Number(n)-1,old=levels[i];previous[n]=old.ribbons.map(r=>r.color);
+ const level={...old,ribbons:old.ribbons.map((r,j)=>({...r,color:colors[j]}))},route=m.createStorageSolver(level).solve();
+ if(!route||m.validateLevel(level).length)throw Error(`invalid tuned level ${n}`);
+ levels[i]=level;analysis[i]={...analysis[i],route,randomRate:trials(level,false),greedyRate:trials(level,true),exact:choices(level),previousExact:choices(old)};
+}
+writeFileSync('src/content/tray-main.ts',`import type {Level} from '../core/game';\nexport const TRAY_MAIN_SAVE_SUFFIX=':paper-v3';\n// 固定二十关；每色为三的倍数，全部通过七格求解。\nexport const trayMainLevels:Level[]=${JSON.stringify(levels)};\n// 旧的第 5、8 关只为已开局的存档保留原配色。\nconst previousPalettes:Record<number,number[]>=${JSON.stringify(previous)};\nexport const previousTrayMainLevels=trayMainLevels.map(level=>{\n const palette=previousPalettes[level.id];\n return palette?{...level,ribbons:level.ribbons.map((r,i)=>({...r,color:palette[i]}))}:level;\n});\n`);
 mkdirSync('artifacts/paper-v1/mainline',{recursive:true});writeFileSync('artifacts/paper-v1/mainline/level-analysis.json',JSON.stringify({seed:20261107,trials:80,analysis},null,2));

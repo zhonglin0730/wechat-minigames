@@ -44,7 +44,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  for(let i=0;i<10;i++)tick();assert(!drawn,'分包返回前绘制了图片');
  if(mode==='subpackageFailure')subpackage.fail();else{subpackage.success();assert(!drawn,'图片解码前绘制');pending.forEach(f=>f());await Promise.resolve();await Promise.resolve();}
  tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
- assert(texts.includes('卷个干净')&&texts.includes(migrate?'总分 1600':'总分 0'),'微信首页未渲染或旧总分丢失');
+ assert(texts.includes('卷个干净')&&(migrate?texts.includes('总分 1600'):!texts.includes('总分 0')),'微信首页未渲染、首屏残留零分或旧总分丢失');
  // 所有点按都走start→end；每次重复10次end，声音开关必须仍只切换一次。
  cancelProbe(false);cancelProbe(true);
  // 胶囊下方才允许点按按钮。
@@ -70,7 +70,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
   action(n===1?'和花花一起卷':n===20?'完成':'下一关');assert(texts.includes(n===20?'都卷完了':`第 ${n+1} 关`),'下一关/完结无法点按');
   if(n===1)assert(saved().companionCat==='calico','首次邀请未带上花花');
  }
- const expectedTotal=migrate?perfectTotal-1100:perfectTotal;assert(texts.includes(`总分 ${expectedTotal}`)&&saved().currentLevel===20,'终局总分或进度错误');
+ const expectedTotal=migrate?perfectTotal-1100:perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes('已通关 20 / 20')&&saved().currentLevel===20,'终局总分或进度错误');
  action('通关成绩');assert(texts.includes('选择关卡'),'完结选关失败');action('返回');assert(texts.includes('都卷完了'),'选关返回错误');action('回到首页');assert(texts.includes('卷个干净'),'完结回首页失败');
 
  action('继续游戏');action('加一格');action('算了');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');

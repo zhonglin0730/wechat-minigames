@@ -31,6 +31,7 @@ let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  if(signature!==controls){signature=controls;overlay.replaceChildren(...s.controls.map(c=>{
   const button=document.createElement('button');button.id=c.id;button.textContent=c.label;button.disabled=!!c.disabled;
+  if(c.pressed!==undefined)button.setAttribute('aria-pressed',String(c.pressed));
   const u=s.viewport.unit;Object.assign(button.style,{left:`${c.x*u}px`,top:`${c.y*u}px`,width:`${c.w*u}px`,height:`${c.h*u}px`});
   return button;
  }));}

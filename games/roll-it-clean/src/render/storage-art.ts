@@ -15,11 +15,14 @@ export function paperMark(c:CanvasContext,color:number,x:number,y:number,size:nu
 }
 export function smallPaperRoll(c:CanvasContext,art:ArtAssets,color:number,r:Rect){
  c.save();const cx=r.x+r.w*.34,cy=r.y+r.h*.55,rx=r.w*.31,ry=r.h*.36;
- c.shadowColor='#55351f35';c.shadowBlur=4;c.shadowOffsetY=3;c.fillStyle=ribbonColors[color];c.fillRect(cx,r.y+r.h*.1,r.w*.63,r.h*.85);c.shadowColor='transparent';
- paperMaterial(c,art,color,{x:cx,y:r.y+r.h*.1,w:r.w*.63,h:r.h*.85});
- const shade=c.createLinearGradient(0,r.y,0,r.y+r.h);shade.addColorStop(0,'#fff6d660');shade.addColorStop(.5,'#ffffff00');shade.addColorStop(1,'#2b211c55');c.fillStyle=shade;c.fillRect(cx,r.y+r.h*.1,r.w*.63,r.h*.85);
- c.fillStyle=ribbonColors[color];c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill();c.strokeStyle='#fff5dba0';c.lineWidth=.8;c.stroke();
- c.fillStyle='#465340';c.beginPath();c.ellipse(cx,cy,rx*.34,ry*.34,0,0,Math.PI*2);c.fill();c.strokeStyle='#f8e5b8a8';c.lineWidth=.75;
+ const y=cy-ry,edge=r.x+r.w*.85;
+ c.save();c.beginPath();c.moveTo(cx,y);c.lineTo(edge,y);c.bezierCurveTo(edge+r.w*.2,y,edge+r.w*.2,cy+ry,edge,cy+ry);c.lineTo(cx,cy+ry);c.closePath();
+ c.shadowColor='#55351f45';c.shadowBlur=4;c.shadowOffsetY=3;c.fillStyle=ribbonColors[color];c.fill();c.shadowColor='transparent';c.clip();
+ paperMaterial(c,art,color,{x:cx,y,w:r.w*.66,h:ry*2});
+ const shade=c.createLinearGradient(0,y,0,cy+ry);shade.addColorStop(0,'#fff6d66c');shade.addColorStop(.44,'#ffffff05');shade.addColorStop(1,'#2b211c77');c.fillStyle=shade;c.fillRect(cx,y,r.w*.66,ry*2);c.restore();
+ c.fillStyle=ribbonColors[color];c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill();c.strokeStyle='#fff5db88';c.lineWidth=.8;c.stroke();
+ c.fillStyle='#2c251ac2';c.beginPath();c.ellipse(cx,cy,rx*.34,ry*.34,0,0,Math.PI*2);c.fill();
+ const lip=c.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);lip.addColorStop(0,'#fff0ccac');lip.addColorStop(1,'#3a241e9a');c.strokeStyle=lip;c.lineWidth=.85;
  for(const n of [.44,.64,.83]){c.beginPath();c.ellipse(cx,cy,rx*n,ry*n,0,.15,Math.PI*1.96);c.stroke();}
  paperMark(c,color,r.x+r.w*.72,cy,r.w*.16);c.restore();
 }
@@ -43,8 +46,60 @@ export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[]
  c.fillStyle='#f7ead1';c.fillRect(r.x,r.y+r.h-4,r.w,3);c.fillStyle='#c6ab80';c.fillRect(r.x+1,r.y+r.h-1,r.w-2,1);
  c.restore();
 }
+export function paperBundleCells(r:Rect):Rect[]{
+ return [{x:r.x+r.w*.22,y:r.y+r.h*.02,w:r.w*.71,h:r.h*.65},
+  {x:r.x+r.w*.02,y:r.y+r.h*.34,w:r.w*.63,h:r.h*.65},
+  {x:r.x+r.w*.37,y:r.y+r.h*.32,w:r.w*.63,h:r.h*.65}];
+}
 export function paperBundle(c:CanvasContext,art:ArtAssets,color:number,r:Rect,tie=1){
- for(let i=0;i<3;i++)smallPaperRoll(c,art,color,{x:r.x+i*r.w*.26,y:r.y+(i===1?0:r.h*.2),w:r.w*.48,h:r.h*.8});
- c.save();c.globalAlpha=tie;c.strokeStyle='#fff4d8';c.lineWidth=2;c.beginPath();c.moveTo(r.x+r.w*.15,r.y+r.h*.43);c.lineTo(r.x+r.w*.9,r.y+r.h*.5);c.moveTo(r.x+r.w*.58,r.y+r.h*.1);c.lineTo(r.x+r.w*.55,r.y+r.h*.9);c.stroke();
- const x=r.x+r.w*.55,y=r.y+r.h*.46;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-19,y-15,x-20,y+9,x,y);c.bezierCurveTo(x+19,y-13,x+15,y+11,x,y);c.stroke();c.restore();
+ for(const cell of paperBundleCells(r))smallPaperRoll(c,art,color,cell);
+ if(tie<=0)return;
+ c.save();c.globalAlpha=tie;c.translate(r.x+r.w*.7,r.y+r.h*.28);c.scale(r.w/62,r.h/44);
+ c.beginPath();c.moveTo(-4,-10);c.bezierCurveTo(3,-5,5,10,-1,24);
+ c.moveTo(-1,-10);c.bezierCurveTo(6,-5,8,10,2,24);
+ const wing=9+5*(1-tie);
+ c.moveTo(1,-1);c.bezierCurveTo(-wing,-14,-wing-2,-2,1,-1);c.bezierCurveTo(wing,-15,wing+1,-5,1,-1);
+ c.moveTo(1,-1);c.quadraticCurveTo(-5,4,-10,7);c.moveTo(1,-1);c.quadraticCurveTo(7,3,12,2);
+ c.strokeStyle='#7048318a';c.lineWidth=2.8;c.stroke();c.strokeStyle='#fff3d2';c.lineWidth=1.65;c.stroke();c.restore();
+}
+
+/** 从已认可的三卷扎包图取轮廓，封面与首页不用素材的矩形底。 */
+export function paperPrize(c:CanvasContext,art:ArtAssets,r:Rect){
+ const image=art.images.packedPaper;
+ if(!image){paperBundle(c,art,0,r);return;}
+ c.save();c.translate(r.x,r.y);c.scale(r.w/283,r.h/213);
+ c.beginPath();c.moveTo(12,147);c.bezierCurveTo(17,125,29,110,52,107);
+ c.bezierCurveTo(48,85,59,58,82,47);c.lineTo(115,37);
+ c.bezierCurveTo(84,9,114,1,150,21);c.bezierCurveTo(177,0,223,5,204,35);
+ c.bezierCurveTo(230,38,245,72,233,94);c.bezierCurveTo(254,96,270,121,270,145);
+ c.bezierCurveTo(272,182,235,190,186,200);c.bezierCurveTo(149,209,117,216,88,199);
+ c.bezierCurveTo(41,204,4,179,12,147);c.closePath();
+ c.shadowColor='#50391c3d';c.shadowBlur=4;c.shadowOffsetY=2;c.fillStyle='#a55437';c.fill();c.shadowColor='transparent';c.clip();
+ c.drawImage(image,0,0,283,213);c.restore();
+}
+
+/** 纸艺封面和首页共用的松卷静物。使用与实盘相同的纸纹和卷口压纹。 */
+export function paperShowpiece(c:CanvasContext,art:ArtAssets,r:Rect){
+ c.save();c.translate(r.x,r.y);c.scale(r.w/144,r.h/112);
+ function strip(x:number,y:number,angle:number,length:number,w:number,color:number){
+  c.save();c.translate(x,y);c.rotate(angle);
+  c.beginPath();c.moveTo(2,-w/2);c.bezierCurveTo(length*.34,-w*.64,length*.69,-w*.57,length-2,-w*.47);
+  c.quadraticCurveTo(length+7,-w*.41,length+3,0);c.quadraticCurveTo(length+1,w*.3,length-4,w*.45);
+  c.bezierCurveTo(length*.68,w*.35,length*.38,w*.5,2,w/2);c.closePath();
+  c.fillStyle=ribbonColors[color];c.shadowColor='#46342258';c.shadowBlur=10;c.shadowOffsetX=3;c.shadowOffsetY=6;c.fill();
+  c.shadowColor='transparent';c.save();c.clip();paperMaterial(c,art,color,{x:0,y:-w*.68,w:length+8,h:w*1.3});
+  const face=c.createLinearGradient(9,0,length,0);face.addColorStop(0,'#39271956');face.addColorStop(.31,'#fff5d818');face.addColorStop(.8,'#fff5d82b');face.addColorStop(1,'#47301d3d');c.fillStyle=face;c.fillRect(0,-w*.7,length+8,w*1.4);c.restore();
+  c.strokeStyle='#fff2d85c';c.lineWidth=.7;c.stroke();
+  c.beginPath();c.moveTo(-6,-w*.53);c.quadraticCurveTo(4,-w*.8,16,-w*.53);c.lineTo(16,w*.44);
+  c.quadraticCurveTo(3,w*.32,-6,w*.46);c.closePath();c.fillStyle=ribbonColors[color];c.fill();
+  c.save();c.clip();paperMaterial(c,art,color,{x:-6,y:-w*.8,w:22,h:w*1.4});
+  const roll=c.createLinearGradient(-6,0,17,0);roll.addColorStop(0,'#2e2b2068');roll.addColorStop(.46,'#fff5df44');roll.addColorStop(1,'#352a1d34');c.fillStyle=roll;c.fillRect(-6,-w*.8,23,w*1.4);c.restore();
+  c.beginPath();c.ellipse(5,w*.44,11,w*.21,0,0,Math.PI*2);c.fillStyle=ribbonColors[color];c.fill();c.strokeStyle='#fff2d8bb';c.stroke();
+  c.beginPath();c.ellipse(5,w*.44,9.2,w*.16,0,0,Math.PI*2);c.fillStyle='#302c21b0';c.fill();paperMark(c,color,5,-w*.18,4.2);
+  c.restore();
+ }
+ strip(25,38,-.25,98,31,2);
+ strip(29,53,.17,94,29,1);
+ strip(13,84,-.19,98,32,0);
+ c.restore();
 }

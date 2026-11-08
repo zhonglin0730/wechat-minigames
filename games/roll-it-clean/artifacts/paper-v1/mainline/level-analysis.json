@@ -80,8 +80,8 @@
         "m5-11",
         "m5-2",
         "m5-1",
-        "m5-13",
         "m5-6",
+        "m5-13",
         "m5-15",
         "m5-5",
         "m5-14",
@@ -91,11 +91,23 @@
         "m5-12",
         "m5-3"
       ],
-      "randomRate": 0.6,
+      "randomRate": 0.875,
       "greedyRate": 1,
       "attempt": 0,
       "ribbons": 15,
-      "colors": 4
+      "colors": 4,
+      "exact": {
+        "uniform": 0.8686342592592593,
+        "matching": 1,
+        "reachable": 38,
+        "deadlocks": 1
+      },
+      "previousExact": {
+        "uniform": 0.6493055555555556,
+        "matching": 1,
+        "reachable": 38,
+        "deadlocks": 2
+      }
     },
     {
       "level": 6,
@@ -146,22 +158,34 @@
         "m8-2",
         "m8-8",
         "m8-11",
+        "m8-9",
         "m8-15",
         "m8-7",
         "m8-6",
-        "m8-9",
         "m8-12",
         "m8-14",
         "m8-13",
-        "m8-3",
         "m8-10",
+        "m8-3",
         "m8-5"
       ],
-      "randomRate": 0.1,
-      "greedyRate": 0.15,
+      "randomRate": 0.5,
+      "greedyRate": 1,
       "attempt": 0,
       "ribbons": 15,
-      "colors": 5
+      "colors": 5,
+      "exact": {
+        "uniform": 0.5322265625,
+        "matching": 1,
+        "reachable": 32,
+        "deadlocks": 2
+      },
+      "previousExact": {
+        "uniform": 0.1298828125,
+        "matching": 0.1875,
+        "reachable": 29,
+        "deadlocks": 5
+      }
     },
     {
       "level": 9,

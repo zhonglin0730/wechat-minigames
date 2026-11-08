@@ -8,6 +8,11 @@ export const catMotion:Record<CatId,{lean:number;lift:number;duration:number}>={
  british:{lean:.012,lift:.3,duration:1500},siamese:{lean:-.085,lift:3,duration:540},
  american:{lean:0,lift:1.5,duration:650},ragdoll:{lean:.035,lift:.8,duration:1200},
 };
+// 坐、抬爪和低伏三种落点沿用纸艺立绘的脚位。
+export const catCatch:Partial<Record<CatId,{x:number;y:number;shift:number;bow:number}>>={
+ orange:{x:.77,y:.82,shift:4,bow:2},calico:{x:.76,y:.74,shift:3,bow:-2},black:{x:.84,y:.85,shift:8,bow:4},
+ tabby:{x:.8,y:.84,shift:8,bow:3},british:{x:.77,y:.84,shift:2,bow:1},
+};
 export function createCatPerformance(){
  let cat:CatId='orange',moment:CatMoment='greeting',at=-Infinity,serial=0,line='';
  const counts:Partial<Record<CatMoment,number>>={};

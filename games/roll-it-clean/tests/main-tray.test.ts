@@ -1,12 +1,13 @@
 import {describe,it,expect,vi} from 'vitest';
 import {createProduct} from '../src/render/product';
-import {trayMainLevels} from '../src/content/tray-main';
+import {trayMainLevels,previousTrayMainLevels} from '../src/content/tray-main';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown} from '../src/core/main-tray';
 import {emptyRecruitmentData} from '../src/core/recruitment';
 import {loadMainProgress} from '../src/platform/main-progress';
-import {createStorageSolver,storageStep,emptyStorageBoard,storageClear} from '../src/core/storage-game';
+import {createStorageSolver,storageStep,emptyStorageBoard,storageClear,storageFull,storageAvailable,type StorageBoard} from '../src/core/storage-game';
 import {validateLevel} from '../src/core/game';
+import {paperPoint} from '../src/core/geometry';
 import {visibleEndPoint,createHitMap} from '../src/render/hit';
 import {blockedCopy,mainPlayCopy as playWords} from '../src/copy';
 import {clearLayout,pauseLayout,fitBoard} from '../src/render/layout';
@@ -23,10 +24,60 @@ function boot(progress=parseProgress(undefined,undefined,'off',20),motion=false)
  const app=createProduct(ctx,{progress,art:{images:{},status:'failed',failed:[]},now:()=>now,random:()=>0,serverDay:()=>'2026-11-07',sound:{enabled:false,unlock:noop,play:noop},reducedMotion:!motion,save(p){if(!allow)return false;durable=structuredClone(p);return true;}},trayMainLevels);
  const tick=(dt=500)=>{now+=dt;texts.length=0;paperFaces.length=0;app.draw(now);};
  const tap=(id:string)=>{const s=app.state(),p=visibleEndPoint(s.ribbons,new Set(s.removed),id);expect(p).toBeTruthy();const x=s.layout.boardX+p.x*s.layout.boardScale,y=s.layout.boardY+p.y*s.layout.boardScale;app.pointerDown(1,x,y);app.pointerUp(1,x,y);};
- const clear=()=>{const s=app.state();for(const id of createStorageSolver(trayMainLevels[s.level-1]).solve(s.removed,s.mainTray!.capacity)!){tap(id);tick(1200);}tick(1200);};
+ const clear=()=>{const s=app.state();for(const id of createStorageSolver({id:s.level,ribbons:s.ribbons}).solve(s.removed,s.mainTray!.capacity)!){tap(id);tick(1200);}tick(1200);};
  return {app,tick,tap,clear,texts,paperFaces,jump:(dt:number)=>{now+=dt;},durable:()=>durable!,allow:(v:boolean)=>allow=v};
 }
 describe('统一主线收纳',()=>{
+ const level18=()=>({...parseProgress(undefined,{},'off',20),currentLevel:18,unlockedLevel:18,tutorialDone:true});
+ it('第 18 关截图的 7/8 盘面仍可用深蓝卷凑三',()=>{
+  const t=boot(level18());t.app.activate('start');t.app.activate('expand');t.app.activate('assist-confirm');
+  for(const n of [15,18,16,17,7,9,14,10,13,12])t.tap(`m18-${n}`);
+  expect(t.app.state()).toMatchObject({screen:'playing',timerRunning:true,mainTray:{capacity:8,packed:1}});
+  expect(t.app.state().mainTray!.tray).toHaveLength(7);
+  t.tap('m18-3');expect(t.app.state()).toMatchObject({screen:'playing',mainTray:{packed:2}});
+  t.clear();expect(t.app.state().screen).toBe('win');
+ });
+ it('真正无解的 7/8 立即停表，动画收尾，保存后仍可撤回',()=>{
+  const t=boot(level18(),true);t.app.activate('start');t.app.activate('expand');t.app.activate('assist-confirm');
+  for(const n of [15,18,16,17,7,13,12,3,6]){t.tap(`m18-${n}`);t.tick(1500);expect(t.app.state().screen).toBe('playing');}
+  t.tap('m18-9');const stuck=t.app.state();
+  expect(stuck).toMatchObject({screen:'deadlock',timerRunning:false,mainTray:{capacity:8,packed:1,full:false,motion:{busy:true}}});
+  expect(stuck.mainTray!.tray).toHaveLength(7);
+  expect(stuck.controls.map(c=>c.id)).toEqual(['undo','restart','home']);
+  t.tick(3000);expect(t.app.state().remainingMs).toBe(stuck.remainingMs);
+  expect(t.app.state().mainTray!.motion.busy).toBe(false);
+  expect(t.texts).toContain(playWords.deadlock);
+  t.app.activate('home');const cold=boot(t.durable());cold.app.activate('start');
+  expect(cold.app.state()).toMatchObject({screen:'deadlock',remainingMs:stuck.remainingMs});
+  cold.app.activate('undo');cold.app.activate('assist-cancel');expect(cold.app.state().screen).toBe('deadlock');
+  cold.app.activate('undo');cold.allow(false);cold.app.activate('assist-confirm');expect(new Set(cold.app.state().removed)).toEqual(new Set(stuck.removed));
+  cold.allow(true);cold.app.activate('assist-confirm');
+  expect(cold.app.state()).toMatchObject({screen:'playing',timerRunning:true,remainingMs:stuck.remainingMs,mainTray:{packed:1}});
+  cold.clear();expect(cold.app.state().screen).toBe('win');
+ });
+ it('七格无解而八格有解时，失败卡提供扩格且原地续玩',()=>{
+  const t=boot({...level18(),currentLevel:8,unlockedLevel:8});t.app.activate('start');
+  for(const n of [4,1,2,8,11,9,15,7,12,14])t.tap(`m8-${n}`);
+  expect(t.app.state()).toMatchObject({screen:'deadlock',mainTray:{capacity:7,full:true}});
+  expect(t.app.state().controls.some(c=>c.id==='expand')).toBe(true);
+  const before=t.app.state();t.app.activate('expand');t.app.activate('assist-confirm');
+  const resumed=t.app.state();
+  expect(resumed).toMatchObject({screen:'playing',remainingMs:before.remainingMs,mainTray:{capacity:8,tray:before.mainTray!.tray}});
+  expect(new Set(resumed.removed)).toEqual(new Set(before.removed));
+  t.clear();expect(t.app.state().screen).toBe('win');
+ });
+ it('旧第 8 关保留原盘面与已用时间，下一次重来使用新配色',()=>{
+  const progress={...level18(),currentLevel:8,unlockedLevel:8};
+  const raw=parseMainTray(undefined,previousTrayMainLevels);
+  expect(raw.content).toBe('storage-7-dual-undo-unpacked-v1:e2701e0a');
+  raw.current={level:8,challengeId:'challenge-1',initialCapacity:7,events:[4,1,2,8,11,9].map(n=>({kind:'take',id:`m8-${n}`})),elapsedMs:25000};
+  const t=boot({...progress,continueData:{...progress.continueData,challengeSequence:1},mainTray:raw});
+  t.app.activate('start');expect(t.app.state()).toMatchObject({screen:'deadlock',elapsedMs:25000,mainTray:{capacity:7,full:false}});
+  expect(t.app.state().ribbons.map(r=>r.color)).toEqual(previousTrayMainLevels[7].ribbons.map(r=>r.color));
+  t.app.activate('expand');t.app.activate('assist-confirm');expect(t.app.state().screen).toBe('playing');
+  const cold=boot(t.durable());cold.app.activate('start');expect(cold.app.state().ribbons).toEqual(previousTrayMainLevels[7].ribbons);
+  cold.app.pause();cold.app.activate('restart');expect(cold.app.state()).toMatchObject({ribbons:trayMainLevels[7].ribbons,elapsedMs:0,mainTray:{capacity:8}});
+ });
  it('局内退出保存当前操作、扩格和剩余时间，首页及冷启动均可续玩',()=>{
   const t=boot();t.app.activate('start');t.app.activate('expand');t.app.activate('assist-confirm');t.tap(t.app.state().available[0]);t.tick(1240);
   const before=t.app.state();expect(before.controls.find(c=>c.id==='exit')?.label).toBe(playWords.exit);t.app.activate('exit');expect(t.app.state().screen).toBe('home');t.tick(20000);
@@ -63,12 +114,51 @@ describe('统一主线收纳',()=>{
   expect(preview).toHaveLength(t.app.state().ribbons.length);
   expect(t.paperFaces).toEqual(preview);
  });
+ it('从日券进入精选预览返回原页，开局可点击远离卷头的纸身',()=>{
+  const t=boot();
+  t.app.activate('daily-ticket');t.app.activate('featured');t.app.activate('daily-home');
+  expect(t.app.state().screen).toBe('daily-ticket');
+  t.app.activate('featured');t.app.activate('featured-start');
+  const s=t.app.state(),ribbon=s.ribbons.find(r=>r.id==='key')!;
+  const point=paperPoint(ribbon,ribbon.length*.25,ribbon.width/2);
+  expect(createHitMap(s.ribbons,new Set()).pick(point.x,point.y)).toBeUndefined();
+  const x=s.layout.boardX+point.x*s.layout.boardScale,y=s.layout.boardY+point.y*s.layout.boardScale;
+  t.app.pointerDown(1,x,y);t.app.pointerUp(1,x,y);
+  expect(t.app.state().removed).toEqual([ribbon.id]);
+ });
+ it('招募的返回跟随入口，查看概率后也能回到首页或图鉴',()=>{
+  const t=boot();
+  for(const origin of ['home','cats']){
+   if(origin==='cats')t.app.activate('cats');
+   t.app.activate('recruitment');t.app.activate('recruitment-probability');t.app.activate('recruitment');t.app.activate('cats');
+   expect(t.app.state().screen).toBe(origin);
+  }
+ });
  it('并行收三卷的视觉占用按到达提交，凑三后只交付一次',()=>{
   const level=trayMainLevels[0],motion=createTrayMotion(),board={x:0,y:0,w:344,h:400},layout=fitBoard(level.ribbons,344,400),ids=createStorageSolver(level).solve()!;
   let s=emptyStorageBoard();for(const [i,id] of ids.entries()){const before=s;s=storageStep(level,s,{kind:'take',id});motion.take(level,id,before,s,board,layout,i*20);}
   expect(s.packed).toBe(1);expect(motion.view(0,s)).toEqual({tray:[],packed:0});expect(motion.state(50).active).toBe(3);
+  expect(motion.pendingPack(50)).toBe(true);expect(motion.cues(0)).toEqual({land:false,tie:false});
   let previous=0;for(let time=0;time<1600;time+=10){const view=motion.view(time,s);expect(view.tray.length).toBeLessThanOrEqual(2);expect(view.packed).toBeGreaterThanOrEqual(previous);previous=view.packed;}
   expect(motion.view(1600,s)).toEqual({tray:[],packed:1});expect(motion.deliveries(1600)).toEqual([{color:level.ribbons[0].color,packed:1}]);expect(motion.deliveries(2000)).toEqual([]);expect(motion.busy(2000)).toBe(false);
+  expect(motion.cues(1600)).toEqual({land:true,tie:true});expect(motion.cues(2000)).toEqual({land:false,tie:false});
+ });
+ it.each([[5,38,1],[8,32,2]])('第 %i 关的可达盘面与死局数锁定', (n,reachable,deadlocks)=>{
+  const level=trayMainLevels[n-1],solver=createStorageSolver(level),seen=new Set<string>();let dead=0;
+  function visit(s:StorageBoard){
+   const key=s.removed.slice().sort().join(',');if(seen.has(key))return;seen.add(key);
+   if(!solver.solve(s.removed,s.capacity))dead++;
+   if(storageFull(s)||storageClear(level,s))return;
+   for(const r of storageAvailable(level,s.removed))visit(storageStep(level,s,{kind:'take',id:r.id}));
+  }
+  visit(emptyStorageBoard());expect(seen.size).toBe(reachable);expect(dead).toBe(deadlocks);expect(solver.solve()).toHaveLength(15);
+ });
+ it('新手提示出现于对应叠压、出口和配对局面，普通提示次数仍可用',()=>{
+  for(const [n,steps,line] of [[2,0,playWords.lessonLayer],[3,3,playWords.lessonMatch],[4,2,playWords.lessonExit],[7,5,playWords.lessonMatch],[8,6,playWords.lessonMatch]] as const){
+   const t=boot({...level18(),currentLevel:n,unlockedLevel:n});t.app.activate('start');
+   const level=trayMainLevels[n-1];for(const id of createStorageSolver(level).solve()!.slice(0,steps))t.tap(id);
+   t.tick(0);expect(t.texts).toContain(line);expect(t.app.state().hint.used).toBe(false);
+  }
  });
  it.each(trayMainLevels.map(l=>[l.id,l] as const))('第 %i 关配平并能用七格通关',(_,level)=>{expect(validateLevel(level)).toEqual([]);for(let color=0;color<6;color++)expect(level.ribbons.filter(r=>r.color===color).length%3).toBe(0);const route=createStorageSolver(level).solve();expect(route).not.toBeNull();const end=route!.reduce((s,id)=>storageStep(level,s,{kind:'take',id}),emptyStorageBoard());expect(storageClear(level,end)).toBe(true);});
  it('主线二十关顺序解锁，花花、首券、章券与纪念物走原奖励账本',()=>{const t=boot();expect(t.app.state().controls.some(c=>c.id==='strategy')).toBe(false);t.app.activate('start');for(let n=1;n<=20;n++){t.clear();expect(t.app.state()).toMatchObject({screen:'win',level:n,progress:{unlockedLevel:Math.min(n+1,20)}});if(n===1){expect(t.app.state().collection!.cats.find(c=>c.id==='calico')!.status).toBe('owned');t.app.activate('next');expect(t.app.state().companionCat).toBe('calico');}else{
@@ -121,7 +211,7 @@ describe('倒计时与全页比例回归',()=>{
   const t=boot({...p,recruitmentData:r});t.app.resize(w,h,8,8);
   const check=()=>{t.tick(0);const s=t.app.state();for(const c of s.controls){expect(c.x,c.id).toBeGreaterThanOrEqual(0);expect(c.x+c.w,c.id).toBeLessThanOrEqual(360);expect(c.y*s.viewport.unit,c.id).toBeGreaterThanOrEqual(8);expect((c.y+c.h)*s.viewport.unit,c.id).toBeLessThanOrEqual(h-8);}
    for(let i=0;i<s.controls.length;i++)for(let j=i+1;j<s.controls.length;j++){const a=s.controls[i],b=s.controls[j];expect(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>1&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>1,`${s.screen}: ${a.id}/${b.id}`).toBe(false);}};
-  for(const action of ['settings','close','cats','cats-next','memorial','scene-next','cats','recruitment','recruitment-probability','probability-pity','recruitment','exchange','exchange-cat-tabby','exchange-confirm','recruitment','ticket-draw','cats','collection-home','daily-ticket','featured','daily-home','levels','level-12','pause','resume']){t.app.activate(action);check();}
+  for(const action of ['settings','close','cats','cats-next','memorial','scene-next','cats','recruitment','recruitment-probability','probability-pity','recruitment','exchange','exchange-cat-tabby','exchange-confirm','recruitment','ticket-draw','cats','collection-home','daily-ticket','featured','daily-home','daily-home','levels','level-12','pause','resume']){t.app.activate(action);check();}
   t.tick(mainTimeLimitMs(12));expect(t.app.state().screen).toBe('timeout');check();
  });
 });

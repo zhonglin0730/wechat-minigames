@@ -13,7 +13,7 @@ function setup(progress=initial(),cache=false){
  let now=0;const save=vi.fn(()=>true),play=vi.fn();
  const noop=()=>{},ctx={fillStyle:'',strokeStyle:'',font:'',textAlign:'',shadowColor:'',shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,globalAlpha:1,lineWidth:1,createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const k of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText','drawImage'] as const)(ctx[k] as unknown)=noop;
- const art:ArtAssets={status:'failed',images:{},failed:[]},surfaceCtx={...ctx,fill:vi.fn(),moveTo:vi.fn()},createSurface=vi.fn(()=>({image:{},ctx:surfaceCtx}));
+ const art:ArtAssets={status:'failed',images:{},failed:[]},surfaceCtx={...ctx,fill:vi.fn(),moveTo:vi.fn()},createSurface=vi.fn((width:number,height:number)=>({image:{width,height},ctx:surfaceCtx}));
  const app=createProduct(ctx,{art,progress,save,now:()=>now,serverDay:()=>'2026-11-05',sound:{enabled:true,unlock:noop,play},createSurface:cache?createSurface:undefined},levels.slice(0,10));
  const tick=(dt=16)=>{now+=dt;app.draw(now);};
  function tapNext(){const s=app.state(),r=s.ribbons.find(r=>r.id===s.available[0])!;
@@ -40,8 +40,15 @@ describe('完整产品流程',()=>{
  });
  it('暂停冻结收卷与结算倒计时',()=>{const {app,tick,tapNext}=setup();app.activate('start');for(let i=0;i<3;i++)tapNext();app.activate('pause');tick(5000);expect(app.state().won).toBe(false);app.activate('resume');tick(179);expect(app.state().screen).toBe('playing');tick(182);expect(app.state().screen).toBe('win');});
  it('保存失败不阻塞清关并暴露诊断',()=>{const p=setup();p.save.mockReturnValue(false);p.app.activate('start');p.clear();expect(p.app.state()).toMatchObject({screen:'win',storageSaved:false,total:600});});
- it('纸面缓存跨画面复用，resize后才重建',()=>{const t=setup(initial(),true);t.app.activate('start');t.tick();expect(t.createSurface).toHaveBeenCalledTimes(1);t.tick();t.app.activate('pause');t.tick();expect(t.createSurface).toHaveBeenCalledTimes(1);t.app.resize(390,844);t.tick();expect(t.createSurface).toHaveBeenCalledTimes(2);});
- it('猫咪图集后到不重建纸面，也不重置当前局面',()=>{const t=setup(initial(),true);t.art.status='loading';t.app.activate('start');t.tick();t.tapNext();const id=t.app.state().challengeId;t.art.images.cats={width:1774,height:887};t.art.status='ready';t.tick();expect(t.createSurface).toHaveBeenCalledTimes(1);expect(t.app.state()).toMatchObject({score:100,challengeId:id,removed:['key']});});
+ it('一张纸面与两张半尺寸光影缓存跨画面复用，尺寸变化才重建',()=>{
+  const t=setup(initial(),true);t.app.activate('start');t.tick();
+  const halfHeight=t.app.state().viewport.height/2;
+  expect(t.createSurface.mock.calls).toEqual([[390,844],[180,halfHeight],[180,halfHeight]]);
+  t.tick();t.app.activate('pause');t.tick();expect(t.createSurface).toHaveBeenCalledTimes(3);
+  t.app.resize(320,568);t.tick();const resizedHalf=t.app.state().viewport.height/2;
+  expect(t.createSurface.mock.calls.slice(3)).toEqual([[320,568],[180,resizedHalf],[180,resizedHalf]]);
+ });
+ it('猫咪图集后到不重建纸面，也不重置当前局面',()=>{const t=setup(initial(),true);t.art.status='loading';t.app.activate('start');t.tick();const cached=t.createSurface.mock.calls.length;t.tapNext();const id=t.app.state().challengeId;t.art.images.cats={width:1774,height:887};t.art.status='ready';t.tick();expect(t.createSurface).toHaveBeenCalledTimes(cached);expect(t.app.state()).toMatchObject({score:100,challengeId:id,removed:['key']});});
 });
 describe('共享比例与命中约束',()=>{
  it('按整关包围盒适配，留出卷头安全边距；不同关卡不复用固定缩放',()=>{for(const level of levels){const l=fitBoard(level.ribbons,344,626),b=polygonBounds(level.ribbons.flatMap(paperPolygon));expect(b.x*l.boardScale+l.boardX).toBeGreaterThanOrEqual(21.99);expect((b.x+b.w)*l.boardScale+l.boardX).toBeLessThanOrEqual(322.01);expect(b.y*l.boardScale+l.boardY).toBeGreaterThanOrEqual(21.99);}expect(fitBoard(levels[0].ribbons,344,626).boardScale).toBeGreaterThan(fitBoard(levels[9].ribbons,344,626).boardScale);});

@@ -54,12 +54,34 @@ try{
   }checks.push({level:n,mainClear:true,elapsedMs:s.elapsedMs});if([1,5,12,20].includes(n))await shot(p,`clear-${n}`);console.log(`main level ${n} cleared`);await p.locator('#next').click();}
   if(maxLevel===20){assert.equal((await state(p)).screen,'end');await shot(p,'all-clear');
   await p.locator('#home').click();await p.locator('#daily-ticket').click();assert((await state(p)).daily.claimed);await shot(p,'daily-earned');await p.locator('#daily-home').click();await p.locator('#cats').click();await p.locator('#memorial').click();await shot(p,'memorial-earned');await p.locator('#cats').click();await p.locator('#collection-home').click();await p.locator('#levels').click();await p.locator('#level-8').click();
-  const l=m.trayMainLevels[7],seen=new Set();function full(s,path=[]){if(m.storageFull(s))return path;const key=s.removed.slice().sort().join(',');if(seen.has(key))return;seen.add(key);for(const r of m.storageAvailable(l,s.removed)){const found=full(m.storageStep(l,s,{kind:'take',id:r.id}),[...path,r.id]);if(found)return found;}}
-  const failure=full(m.emptyStorageBoard());assert(failure);for(const id of failure)await tap(p,id);assert((await state(p)).mainTray.full);await shot(p,'rack-full');await p.locator('#undo').click();await p.locator('#assist-confirm').click();assert(!(await state(p)).mainTray.full);checks.push({dailyAutoGranted:true,realFullRackUndo:true});}
+  const l=m.trayMainLevels[7],solver=m.createStorageSolver(l),seen=new Set();function stuck(s,path=[]){if(!solver.solve(s.removed,s.capacity))return path;const key=s.removed.slice().sort().join(',');if(seen.has(key))return;seen.add(key);for(const r of m.storageAvailable(l,s.removed)){const found=stuck(m.storageStep(l,s,{kind:'take',id:r.id}),[...path,r.id]);if(found)return found;}}
+  const failure=stuck(m.emptyStorageBoard());assert(failure);for(const id of failure)await tap(p,id);assert.equal((await state(p)).screen,'deadlock');await shot(p,'deadlock');await p.locator('#undo').click();await p.locator('#assist-confirm').click();assert.equal((await state(p)).screen,'playing');checks.push({dailyAutoGranted:true,deadlockUndo:true});}
   else assert.equal((await state(p)).level,maxLevel+1);await p.close();
   // 原 captureStream 录制会干扰绘帧；独立上下文录制真实页面，不等待易错过的短相位。
   const motionContext=await browser.newContext({viewport:{width:390,height:844},recordVideo:{dir:out,size:{width:390,height:844}}}),motion=await motionContext.newPage();motion.setDefaultTimeout(10000);motion.on('pageerror',e=>errors.push(e.message));await motion.goto(url);await motion.waitForFunction(()=>window.__game?.art.status==='ready');await motion.locator('#start').click();
-  const video=motion.video();for(let i=0;i<3;i++){await tap(motion,(await state(motion)).available[0],false);await motion.waitForTimeout(320);await shot(motion,`motion-take-${i+1}`);await motion.waitForFunction(()=>!window.__game.mainTray.motion.busy);}await motion.waitForFunction(()=>window.__game.screen==='win');await shot(motion,'motion-win');await motionContext.close();await video.saveAs(`${out}/tray-motion.webm`);assert((await stat(`${out}/tray-motion.webm`)).size>2000,'recording has no frames');await video.delete();checks.push({actualPageMotionRecorded:true});
+  const video=motion.video();
+  await motion.evaluate(()=>{
+   window.__paintAfterTap=[];
+   document.querySelector('#game').addEventListener('pointerup',()=>{
+    const before=window.__game.removed.length,at=performance.now();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(window.__game.removed.length>before)window.__paintAfterTap.push(performance.now()-at);}));
+   },true);
+  });
+  for(let i=0;i<2;i++){
+   await tap(motion,(await state(motion)).available[0],false);
+   await motion.waitForFunction(()=>window.__game.mainTray.motion.phase==='flying');await shot(motion,`motion-take-${i+1}`);
+   await motion.waitForFunction(()=>!window.__game.mainTray.motion.busy);
+  }
+  await tap(motion,(await state(motion)).available[0],false);
+  assert((await state(motion)).mainTray.motion.pendingPack);await shot(motion,'motion-take-3');
+  await motion.waitForFunction(()=>window.__game.mainTray.motion.phase==='packing');await shot(motion,'motion-gather');
+  await motion.waitForFunction(()=>window.__game.mainTray.motion.phase==='passing');await shot(motion,'motion-pass');
+  await motion.waitForFunction(()=>window.__game.catPerformance.moment==='catch');await shot(motion,'motion-catch');
+  await motion.waitForFunction(()=>window.__game.screen==='win');await shot(motion,'motion-win');
+  const renderWait=await motion.evaluate(()=>window.__paintAfterTap);assert.equal(renderWait.length,3);
+  await motionContext.close();await video.saveAs(`${out}/tray-motion.webm`);
+  assert((await stat(`${out}/tray-motion.webm`)).size>2000,'recording has no frames');await video.delete();
+  checks.push({actualPageMotionRecorded:true,desktopChromePointerUpToTwoFramesMs:renderWait.map(n=>Math.round(n))});
   const offline=await browser.newPage({viewport:{width:390,height:844}});await offline.goto(pathToFileURL(resolve(process.env.PAPER_STANDALONE_PATH||`${out}/play.html`)).href);await offline.waitForFunction(()=>window.__game?.art.status==='ready');await offline.locator('#start').click();await clear(offline);checks.push({standaloneFirstLevel:true});await offline.close();
  }
  assert.deepEqual(errors,[]);await writeFile(`${out}/browser-checks${process.env.MAINLINE_QUICK?'-quick':''}.json`,JSON.stringify({checks,taps,errors},null,2));console.log(JSON.stringify({checks,taps,errors},null,2));
