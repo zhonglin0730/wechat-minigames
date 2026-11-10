@@ -5,7 +5,7 @@ import {parseProgress,type Progress} from '../src/core/progress';
 import {parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown} from '../src/core/main-tray';
 import {emptyRecruitmentData} from '../src/core/recruitment';
 import {loadMainProgress} from '../src/platform/main-progress';
-import {createStorageSolver,storageStep,emptyStorageBoard,storageClear,storageFull,storageAvailable,type StorageBoard} from '../src/core/storage-game';
+import {createStorageSolver,storageStep,replayStorage,emptyStorageBoard,storageClear,storageFull,storageAvailable,type StorageBoard} from '../src/core/storage-game';
 import {validateLevel} from '../src/core/game';
 import {paperPoint} from '../src/core/geometry';
 import {visibleEndPoint,createHitMap} from '../src/render/hit';
@@ -29,6 +29,56 @@ function boot(progress=parseProgress(undefined,undefined,'off',20),motion=false)
 }
 describe('统一主线收纳',()=>{
  const level18=()=>({...parseProgress(undefined,{},'off',20),currentLevel:18,unlockedLevel:18,tutorialDone:true});
+ it.each(['undo','expand','shuffle'] as const)('%s 免费恢复后正常操作、退出冷恢复与通关的字段一致',kind=>{
+  const number=kind==='undo'?18:8;
+  const t=boot({...level18(),currentLevel:number});t.app.activate('start');
+  if(kind==='undo'){t.app.activate('expand');t.app.activate('assist-confirm');}
+  const sequence=kind==='undo'?[15,18,16,17,7,13,12,3,6,9]:[4,1,2,8,11,9,15,7,12,14];
+  for(const n of sequence)t.tap(`m${number}-${n}`);
+  const before=t.app.state();expect(before.screen).toBe('deadlock');
+  expect(before.controls.find(c=>c.id===kind)).toMatchObject({label:playWords[kind]});
+  expect(['undo','expand','shuffle']).toContain(before.controls.find(c=>c.primary)!.id);
+  t.app.activate(kind);t.tick(0);expect(t.texts).toContain(playWords.adPreview);
+  t.app.activate('assist-cancel');
+  expect(t.app.state().removed).toEqual(before.removed);
+  t.app.activate(kind);t.allow(false);t.app.activate('assist-confirm');
+  expect(t.app.state().mainTray!.tray).toEqual(before.mainTray!.tray);
+  expect(t.app.state().removed).toEqual(before.removed);
+  t.allow(true);t.app.activate('assist-confirm');
+  const recovered=t.app.state();
+  expect(recovered).toMatchObject({screen:'playing',challengeId:before.challengeId,elapsedMs:before.elapsedMs,remainingMs:before.remainingMs});
+  const savedAfterConfirm=structuredClone(t.durable().mainTray);
+  t.app.activate('assist-confirm');expect(t.durable().mainTray).toEqual(savedAfterConfirm);
+  if(kind==='expand')expect(recovered.mainTray).toMatchObject({capacity:8,tray:before.mainTray!.tray,packed:before.mainTray!.packed});
+  if(kind==='shuffle')expect(recovered).toMatchObject({score:before.score,combo:before.combo,maxCombo:before.maxCombo,mainTray:{tray:before.mainTray!.tray,packed:before.mainTray!.packed,shuffled:true,fullMatch:true,canUndo:false}});
+  if(kind==='undo')expect(new Set(recovered.removed)).toEqual(new Set(before.removed.filter(id=>id!==`m${number}-${sequence.at(-1)}`)));
+  const solution=createStorageSolver({id:number,ribbons:recovered.ribbons}).solve(recovered.removed,recovered.mainTray!.capacity,recovered.mainTray!.fullMatch)!;
+  t.tap(solution[0]);t.tick(640);
+  const normal=t.app.state();expect(normal.mainTray!.tray.length).toBeLessThanOrEqual(normal.mainTray!.capacity);
+  const fields=(s:ReturnType<typeof t.app.state>)=>({
+   challengeId:s.challengeId,
+   removed:[...s.removed].sort(),
+   ribbons:s.ribbons,
+   score:s.score,combo:s.combo,maxCombo:s.maxCombo,
+   elapsedMs:s.elapsedMs,remainingMs:s.remainingMs,
+   capacity:s.mainTray!.capacity,tray:s.mainTray!.tray,packed:s.mainTray!.packed,
+   canUndo:s.mainTray!.canUndo,shuffled:s.mainTray!.shuffled,fullMatch:s.mainTray!.fullMatch,
+  });
+  t.app.activate('exit');expect(t.app.state().screen).toBe('home');
+  const durable=parseMainTray(t.durable().mainTray,trayMainLevels),run=durable.current!;
+  const board=replayStorage(trayMainLevels[number-1],run.events,run.initialCapacity);
+  expect(new Set(board.removed)).toEqual(new Set(normal.removed));
+  expect(board).toMatchObject({tray:normal.mainTray!.tray,capacity:normal.mainTray!.capacity,packed:normal.mainTray!.packed,score:normal.score,combo:normal.combo,maxCombo:normal.maxCombo});
+  const cold=boot(t.durable());cold.app.activate('start');
+  expect(fields(cold.app.state())).toEqual(fields(normal));
+  cold.app.pause();
+  const coldRun=parseMainTray(cold.durable().mainTray,trayMainLevels).current!;
+  expect(replayStorage(trayMainLevels[number-1],coldRun.events,coldRun.initialCapacity)).toEqual(board);
+  cold.app.activate('resume');
+  cold.clear();expect(cold.app.state().screen).toBe('win');
+  expect(cold.app.state().mainTray).toMatchObject({tray:[],canUndo:false,packed:trayMainLevels[number-1].ribbons.length/3});
+  expect(cold.app.state().progress.bests[number]).toBe(cold.app.state().score);
+ });
  it('第 18 关截图的 7/8 盘面仍可用深蓝卷凑三',()=>{
   const t=boot(level18());t.app.activate('start');t.app.activate('expand');t.app.activate('assist-confirm');
   for(const n of [15,18,16,17,7,9,14,10,13,12])t.tap(`m18-${n}`);

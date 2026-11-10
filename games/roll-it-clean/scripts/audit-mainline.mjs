@@ -3,15 +3,18 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const out = 'artifacts/paper-v1/mainline/audit-20261110';
+const out = process.env.AUDIT_OUT ?? 'artifacts/paper-v1/mainline/audit-20261110';
 const limit = Number(process.env.AUDIT_STATE_LIMIT ?? 20000);
+const timeLimitMs = Number(process.env.AUDIT_TIME_LIMIT_MS ?? 450000);
 assert.ok(Number.isSafeInteger(limit) && limit > 0);
+assert.ok(Number.isSafeInteger(timeLimitMs) && timeLimitMs > 0 && timeLimitMs <= 450000);
 const compiled = await build({stdin:{contents:`export {trayMainLevels} from './src/content/tray-main'; export * from './src/core/storage-game';`, resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm'});
 const {trayMainLevels, storageStep, storageAvailable, storageClear, emptyStorageBoard, createStorageSolver} = await import(`data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].contents).toString('base64')}`);
-const sourceFiles = ['src/content/tray-main.ts','src/core/storage-game.ts','src/core/game.ts','src/core/geometry.ts','src/render/product.ts'];
+const sourceFiles = ['scripts/audit-mainline.mjs','src/content/tray-main.ts','src/core/storage-game.ts','src/core/game.ts','src/core/geometry.ts','src/render/product.ts'];
 const sources = Object.fromEntries(await Promise.all(sourceFiles.map(async path=>[path,createHash('sha256').update(await readFile(path)).digest('hex')])));
 
 function audit(level, capacity, assists) {
+  const started = performance.now();
   const solvers = new WeakMap();
   function route(board, cap=board.capacity) {
     const active=board.shuffledLevel??level;
@@ -48,7 +51,7 @@ function audit(level, capacity, assists) {
   }
   const start=emptyStorageBoard(capacity),nodes=[{board:start,parent:-1,event:null}],seen=new Set([key(start)]);
   const pending=[0];
-  let truncated=false,processed=0,deadlocks=0,spentDeadlocks=0,unrecoverable=0,firstDeadlock=null,firstSpent=null,counterexample=null;
+  let truncated=false,timedOut=false,processed=0,deadlocks=0,spentDeadlocks=0,unrecoverable=0,firstDeadlock=null,firstSpent=null,counterexample=null;
   function events(index) {
     const sequence=[];
     for(let n=nodes[index];n.parent>=0;n=nodes[n.parent])sequence.push(n.event);
@@ -67,6 +70,7 @@ function audit(level, capacity, assists) {
   }
   // DFS 优先到达打包检查点后继。达到上限仍处理已发现状态，统计均为下界。
   while(pending.length) {
+    if(performance.now()-started>=timeLimitMs) { truncated=true; timedOut=true; break; }
     const index=assists?pending.pop():pending.shift(),board=nodes[index].board,solution=route(board);
     processed++;
     if(!solution) {
@@ -99,7 +103,7 @@ function audit(level, capacity, assists) {
       seen.add(identity);nodes.push({board:next,parent:index,event});pending.push(nodes.length-1);
     }
   }
-  return {complete:!truncated,limit,reachableStates:nodes.length,processedStates:processed,deadlockStates:deadlocks,shuffleSpentDeadlockStates:spentDeadlocks,unrecoverableStates:unrecoverable,allHaveFreeRecovery:unrecoverable?false:truncated?null:true,firstDeadlock,firstSpent,counterexample};
+  return {complete:!truncated,limit,timeLimitMs,timedOut,elapsedMs:Math.round(performance.now()-started),reachableStates:nodes.length,processedStates:processed,deadlockStates:deadlocks,shuffleSpentDeadlockStates:spentDeadlocks,unrecoverableStates:unrecoverable,allHaveFreeRecovery:unrecoverable?false:truncated?null:true,firstDeadlock,firstSpent,counterexample};
 }
 
 await mkdir(out,{recursive:true});
@@ -144,6 +148,8 @@ for(const [number,capacity,sequence,solvable] of [
 }
 await writeFile(`${out}/probes.json`,JSON.stringify(probes,null,2));
 const truncated=results.filter(r=>r.capacities.some(c=>!c.withAssists.complete)).map(r=>r.level);
+const totalStates=results.reduce((sum,r)=>sum+r.capacities.reduce((n,c)=>n+c.withAssists.reachableStates,0),0);
+const counterexamples=results.flatMap(r=>r.capacities.filter(c=>c.withAssists.counterexample).map(c=>`${r.level}/${c.capacity}`));
 const rows=results.map(r=>{
   const pair=fn=>r.capacities.map(fn).join(' / ');
   return `| ${r.level} | ${pair(c=>c.minTakeSteps)} | ${pair(c=>c.unassisted.reachableStates)} | ${pair(c=>c.unassisted.deadlockStates)} | ${pair(c=>(c.withAssists.complete?'':'≥')+c.withAssists.reachableStates)} | ${pair(c=>(c.withAssists.complete?'':'≥')+c.withAssists.deadlockStates)} | ${pair(c=>(c.withAssists.complete?'':'≥')+c.withAssists.shuffleSpentDeadlockStates)} | ${pair(c=>c.withAssists.allHaveFreeRecovery===null?'未知':c.withAssists.allHaveFreeRecovery?'是':'否')} |`;
@@ -154,7 +160,7 @@ template: doc
 theme: paper
 lang: zh
 ---
-二十关七格与八格起点均可解，颜色数量均为三的倍数。已处理状态未发现无免费原地恢复路径的反例。
+二十关七格与八格起点均可解，颜色数量均为三的倍数。辅助图共发现 ${totalStates} 个状态。无免费原地恢复路径的反例组合为 ${counterexamples.join('、')||'无'}。
 
 ## A 逐关指标
 
@@ -166,19 +172,19 @@ ${rows.join('\n')}
 
 ## B 审计边界与复现
 
-状态上限为每关、每起始容量、每种图 ${limit} 个。辅助图存在截断的关卡为 ${truncated.join('、')||'无'}。基础图完整度见 audit.json。没有达到完整枚举的组合，无法判定全局免费恢复能力。
+状态上限为每关、每起始容量、每种图 ${limit} 个，每图时限 ${timeLimitMs/1000} 秒。辅助图存在截断的关卡为 ${truncated.join('、')||'无'}。基础图完整度、逐图耗时与 timedOut 见 audit.json。没有达到完整枚举的组合，无法判定全局免费恢复能力。
 
 死局指剩余棋盘无法仅靠取卷清空，产品进入死局页后禁止继续取卷。撤回链止于最近打包或打乱检查点。恢复检查逐次撤回，在每个节点核验直接解、可用扩格和剩余打乱。死局页允许的这三类动作已覆盖，重来不计恢复。忽略误触与计分，它们不改变合法后继。
 
 初始最少取卷等于纸带条数，每卷必须取一次。基础反例以 BFS 找到最短到达序列，辅助 DFS 见证不保证最短。audit.json 保存源码 SHA-256、逐关完整度、计数和可回放见证。firstSpent 保存打乱用尽后的死局及恢复步骤，counterexample 为 null 表示本次未发现反例。probes.json 保存第 18 关两种 7/8、第 8 关满架打乱首卷与清空路径。
 
-重跑命令为 node scripts/audit-mainline.mjs，可用环境变量 AUDIT_STATE_LIMIT 提高状态上限。
+重跑命令为 AUDIT_OUT=artifacts/paper-v1/mainline/audit-20261110b AUDIT_STATE_LIMIT=${limit} node --max-old-space-size=6144 scripts/audit-mainline.mjs（PowerShell 用 $env: 设置环境变量）。AUDIT_TIME_LIMIT_MS 默认 450000，每个起始容量的单图最多 7.5 分钟。此次沿用 A1 状态键，未引入新的状态合并或对称约简。
 
 ## C A2 输入，按严重度排列
 
-- P1 证据缺口。第 ${truncated.join('、')} 关辅助组合截断，所有可达状态均有恢复路径的承诺尚未获得完整证明。A2 应先扩大枚举或给出可验证的状态合并证明。
+${truncated.length?`- P1 证据缺口。第 ${truncated.join('、')} 关辅助组合截断，所有可达状态均有恢复路径的承诺尚未获得完整证明。`:'- 完整枚举。二十关两种起始容量的基础图和辅助图均完整，免费恢复结论逐项见表。'}
 - P2 恢复体验。一次打乱后仍有死局，逐关数量见表。已处理的此类状态都能免费恢复，复现与恢复路线见 firstSpent。打乱提供一条解，后续选择仍会影响可解性。
 - P2 验收边界。倒计时、保存失败、退出冷恢复与真实触控不纳入本状态图。已有定向测试和微信桩分别记录，真人和微信真机待验。
 
-本次只审计，关卡与规则保持任务开始时的源码。不存在已证实的无恢复反例，未知组合保留未知状态。
+关卡与规则使用任务开始时的源码。无恢复反例与截断状态以上述表格及 audit.json 为准。
 `);
