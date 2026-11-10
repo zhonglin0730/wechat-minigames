@@ -1,0 +1,3 @@
+﻿"participant_id","level","attempt_id","issue_code","at_ms","x","y","ribbon_id","scene","observation","intervention"
+"EX02","4","EX02-L04-A01","exit-obstacle","800","","","","示例：另一条纸出口受阻","示例：重复相同误解",""
+"EX01","4","EX01-L04-A01","exit-obstacle","1500","120","230","example-ribbon","示例：右出口被短条挡住","示例：以为没被盖住就能卷",""

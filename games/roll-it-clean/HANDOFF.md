@@ -1,5 +1,11 @@
 # 交接
 
+## A3 本机记录与新人小轮
+
+- A3 冻结目录为 `artifacts/paper-v1/mainline/a3-playtest/build/`，`freeze.json` 同时记录 HEAD、源码清单与逐产物 SHA-256。只拷运行清单中的纸艺资源。记录器在冻结 HTML 中由 `?a3=匿名编号` 加载，不接入 `src`、普通 Web 或微信依赖图。`fresh=1` 仅在专用 origin 开测时清理游戏前缀的旧/新档，随后移除 URL 参数，避免刷新重置；同编号已有记录时先保留导出并换编号。
+- 观察结果要在游戏 `root` 的 pointerup 提交后读取。捕获阶段安排的微任务可能先于冒泡监听器执行，不能以它代替“提交后”；记录器的 pointerup 使用 document 冒泡，浏览器冒烟核对三次 touch、take/clear 与下载 JSON，防止空操作日志假通过。
+- 主持指南和表在 `docs/playtest/`，分析脚本为 `scripts/analyze-a3.mjs`。恢复沿用 challenge 对应的尝试，重来新建；无效触点不推断心理动机。CSV 与 JSON 合并时手工只补观察/干预，不重复 start。示例与工具记录分目录、拒绝混入真人分析，自动冒烟的真人分母始终为 0。自然试玩和手机下载兼容须由钟麟线下验证。
+
 ## 包体控制与恢复审计（2026-11-10）
 
 - A2 已将辅助枚举上限提高到 500000，二十关七／八格共 40 个辅助图完整，原未知的第 4、9、10、15、18、19 关全部闭合，无免费原地恢复反例。完整表、源码指纹、耗时和可回放见证在 `artifacts/paper-v1/mainline/audit-20261110b/`。沿用 A1 状态区分，没有新增合并或对称约简。重跑设置 `AUDIT_OUT` 为该目录、`AUDIT_STATE_LIMIT=500000`，Node 可用 `--max-old-space-size=6144`。

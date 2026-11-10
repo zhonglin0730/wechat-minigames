@@ -20,6 +20,7 @@ export function auditPaperSources(){
  const newFiles=['src/platform/paper.ts','src/render/paper.ts','src/render/cat-personality.ts','tests/paper-cats.test.ts','scripts/paper-scope.mjs','scripts/prepare-paper-assets.mjs','scripts/verify-paper-browser.mjs','scripts/capture-paper-ribbons.mjs','assets/paper/manifest.json'];
  newFiles.push('scripts/verify-paper-finish.mjs');
  newFiles.push('scripts/audit-mainline.mjs');
+ newFiles.push('scripts/a3-recorder.mjs','scripts/freeze-a3.mjs','scripts/analyze-a3.mjs','scripts/smoke-a3.mjs','tests/a3.test.mjs','docs/playtest/a3-host-guide.md','docs/playtest/a3-record-template.csv','docs/playtest/examples/a3-example.csv');
  newFiles.push(...added.filter(buildOutput),'docs/roadmap-20261110.md');
  newFiles.push('scripts/capture-first-eight.mjs','src/platform/paper-audio.ts');
  newFiles.push('src/render/room-life.ts','tests/room-life.test.ts','scripts/verify-room-life.mjs');

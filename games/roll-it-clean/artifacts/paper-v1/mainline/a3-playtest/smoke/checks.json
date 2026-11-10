@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "data_kind": "tool",
+  "natural_sample_count": 0,
+  "checks": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "realBrowser": "Chrome",
+      "pointerType": "touch",
+      "touches": 3,
+      "defaultRecorderAbsent": true,
+      "blankSave": true,
+      "firstLevelClear": true,
+      "downloadParsed": true,
+      "refreshKeepsProgress": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "realBrowser": "Chrome",
+      "pointerType": "touch",
+      "touches": 3,
+      "defaultRecorderAbsent": true,
+      "blankSave": true,
+      "firstLevelClear": true,
+      "downloadParsed": true,
+      "refreshKeepsProgress": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1280,
+        600
+      ],
+      "realBrowser": "Chrome",
+      "pointerType": "touch",
+      "touches": 3,
+      "defaultRecorderAbsent": true,
+      "blankSave": true,
+      "firstLevelClear": true,
+      "downloadParsed": true,
+      "refreshKeepsProgress": true,
+      "noOverflow": true
+    }
+  ],
+  "errors": []
+}

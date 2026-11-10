@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "head": "81caf9246633cd57b145825aa8f892248df8d1cf",
+  "frozen_source_sha256": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+  "artifact_tree_sha256": "351d893df972074439553f450bb8de4443b3a1b0adea9bc792cd252dd40022ea",
+  "frozen_web_bytes": 2042666,
+  "frozen_file_count": 27,
+  "gameplay_source_diff": "",
+  "baseline": "artifacts/paper-v1/mainline/a2-validation",
+  "game_js": {
+    "bytes": 253875,
+    "delta_bytes": 0,
+    "sha256": "2fdb8a343fb5c665cd43ef8cc40800b92c227d22a978e65942175d599441b08f",
+    "identical_to_baseline": true
+  },
+  "wechat": {
+    "main_bytes": 254167,
+    "main_delta": 0,
+    "paper_bytes": 1747369,
+    "paper_delta": 0,
+    "total_bytes": 2001536,
+    "total_delta": 0
+  },
+  "checks": {
+    "a3_tests": 8,
+    "main_tray_tests": 67,
+    "scope_tests": 4,
+    "check": "PASS",
+    "web_build": "PASS",
+    "wechat_build": "PASS",
+    "wechat_stub": "PASS",
+    "real_wechat_device": "NOT_RUN",
+    "natural_playtest": "MANUAL_REQUIRED",
+    "targeted_total": 79
+  },
+  "notes": [
+    "Isolated output had no previous build report; deltas here explicitly compare A2 validation.",
+    "No source, level, rule, balance, or player copy changes."
+  ],
+  "tool_sha256": {
+    "scripts/analyze-a3.mjs": "927a0577c3d22aa718d3de027214f690203253622e6ee925200e922deeb336a8",
+    "scripts/smoke-a3.mjs": "368a3016606bda093b91b6de45a2ddcc02cd8fde592789140ec731af6e15663b",
+    "tests/a3.test.mjs": "ee0140755e82094c89a9aefeec7a6644b940aa89c785d04dfc7051a813e6e7b0"
+  },
+  "visual_review": {
+    "status": "PASS",
+    "method": "Inspected final screenshots; export is restricted to home/pause and does not cover controls.",
+    "viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        600
+      ]
+    ],
+    "screenshots": {
+      "smoke/clear1-1280.png": "5640e1756cfdb68b7d6817de20bf12872e65ada2715aef38d3e95e4c395650ca",
+      "smoke/clear1-320.png": "cc37a6d70cc0353d88c897dd76772da689f456cca30a0a2cce545c974d41703a",
+      "smoke/clear1-390.png": "7208a3f0ac8224b145885c4f57444e5fe0743d11623baedaf4ff6a72e7941100",
+      "smoke/home-1280.png": "2d25abc3716c38299901280dd86f13d768498da758909be39f21f5f6f0a90fd7",
+      "smoke/home-320.png": "da1c1cf6948b2ffa95a8561ad7a6197a79a6cc729c98f096d84e2e03ed127bab",
+      "smoke/home-390.png": "8552d4bf102a53ed0ed88cab17f7d45ccdd75cf96613ea5146c07427d1f93ef8",
+      "smoke/level1-1280.png": "6d842e3b23c4bbe80d298283a4167a3612e7912fdadf8dbf716e70bcc76296f5",
+      "smoke/level1-320.png": "ff03d66457a46367261cbe55638162680436537c130c89a1f1f8772e874c0d6a",
+      "smoke/level1-390.png": "8c29b8e8bcc86b638c683e9fa95491039ed5cbe63a95c4e9397e00846b35e536",
+      "smoke/pause-1280.png": "5d5fa9d6474b9f35d2213bd4f49aebaa72e817ed0706b6e6b0f2ee40f8c0cea1",
+      "smoke/pause-320.png": "281e68309a3b14e46b3b072b0b9515d9d07967a8dd585aacf77aff8ddc58bcf2",
+      "smoke/pause-390.png": "51d24b3ccde8b2b69c229f4e47b330033a40d3f44a8be9015c337b6fa18bdc21"
+    }
+  },
+  "natural_sample_count": 0
+}

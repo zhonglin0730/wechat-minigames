@@ -1,0 +1,215 @@
+{
+  "head": "81caf9246633cd57b145825aa8f892248df8d1cf",
+  "source_sha256": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+  "sources": {
+    "assets/paper/manifest.json": "b716b428f08dd6d0b4e9a2674e1b450975654b30d167ccc63ef61cf6bf969e8c",
+    "index.html": "db2757bbeb25e6e6cff13b344eed1db86715dc83936e131777aa9d17a59c0be3",
+    "package-lock.json": "64bd2a6ccca4cda89a7ffd9be2d8f9b2602a8f263af011e237222dc0f404771e",
+    "package.json": "4cb39e220d35c0950c5aba0b8b18bccf30cc2d43044cf706fc64885438027cc8",
+    "scripts/a3-recorder.mjs": "204851358defa3480f1707d7d249b21a38f9c8682726f9081b29fde9ff896c60",
+    "scripts/freeze-a3.mjs": "f3589575af67e9b6e2aafc3f9e527489eb59d9b053faba5faa5528c6d33c99a0",
+    "src/analysis/calm-samples.ts": "a146e9780f70b0f01cbb4e32cc89c82396eac5aebd4e5b41158701d0986e206f",
+    "src/analysis/challenge-samples.ts": "f9a587f7312be92fe7f439ff74bb0822f272ab617cce79c73d4d7a48c909dee1",
+    "src/analysis/midgame-samples.ts": "f6883ff08488e625ce2f74bbdbbd54f340a67947c2fff10387df4156c1cfbf84",
+    "src/analysis/prototype-metrics.ts": "865faf0a839aa10382f9261f2a5166e9f8e2168e9238cc196c77cd7b8a7ea941",
+    "src/analysis/prototype-records.ts": "956083778cf1a23013f980eaa8a0f598b9fab68d88f6e15e28eb9b9c36461cac",
+    "src/analysis/recruitment-proof.ts": "c0969f57de3288c3dfb2fb12a656053fbebe49a80cdf26196d38eab18980836c",
+    "src/analysis/regular-samples.ts": "0c1073283af5d0a9128ac9e23a1a04d87357b8531b2dd5db22eab6cc35cf8fae",
+    "src/cloud/contract.ts": "9b985fa7e11bb349e16284f55e16ac5e87ce8c5bde9eacf4250abd51f4ee7b39",
+    "src/cloud/fake-cloud.ts": "632c59b5985cd5031e94a073c1be789f06d779235bcc4bfd80594aa98e5969ae",
+    "src/cloud/identity.ts": "0bad1ab880c336bb87d38eb820869d09c456287a5fa91df1b4261d462d331e9b",
+    "src/cloud/session.ts": "f2bdf8d0a7f39cdd64233367755653b3fddf596fd1be347b18f65a2fdcb222c0",
+    "src/content/calm-samples.ts": "5971538ba34b83ac5727daba82cb8e3fe393e06d240e7108cc8d05cf1623ad19",
+    "src/content/challenge-samples.ts": "cf625caefb349f7953475d1c862edcc27c619845db5ab63a430615c181525023",
+    "src/content/midgame-samples.ts": "223a88a2654a364ff26658a1232325f4e3cffd7a337d3e8e360c35538426d350",
+    "src/content/paper-main.ts": "45a4b705954a5290f7f6c15b0c5b781bf21d450a2eee2c08775867547078410e",
+    "src/content/playable-samples.ts": "92f44a9e097da574dbcb1bf541d2af7d91d8737d7df07b16dc9b98a233b6cd1f",
+    "src/content/regular-samples.ts": "15dc5d3ece28b00c41cc90bc4b8f4327b77ec1b1c6f02bdd9d542ba9b95230a1",
+    "src/content/strategy-samples.ts": "cda04923657c2397ea91e3b4934cb368da959a1e196b6da2ff71eab3334b738a",
+    "src/content/tray-main.ts": "ccf62c867ae5b396414dcef4e3a77bb1171869a1de2345931925935176f50183",
+    "src/content/tutorial-samples.ts": "c5180c7ddf3c19dc9a00068ff474043eea41a63157cea8a9b789c381d1996f8d",
+    "src/copy.ts": "9b7ea74f41a3f2f494b8bb13980aa242e5a41f9c082216b08e05cdfa23031066",
+    "src/core/account.ts": "9b52cbc6ced739cefa59e7ee35bbffce31a8c27c9d4b1966311a9b15cd368b80",
+    "src/core/baseline-levels.ts": "7f9213e0b88e5aced071a4c2dd0fcbde414974c9d6c6c5eb057ba5a119fc06f9",
+    "src/core/cat-collection.ts": "bcc103fdf5c6d3d54472d38416f41343f7a79d6afe8edc5eb76ed1f11b48a0c0",
+    "src/core/content-catalog.ts": "eba86f8b66df6d5a7da56a01260a5d5b483b73856e2766d56aec4e9838bdd703",
+    "src/core/content.ts": "4e17bb5bf3c6eac04869bbe1fcfa3b0fa8626e12d0b8e632e0bff190c06fdd49",
+    "src/core/continue-ledger.ts": "169c81742b5f767f624b4d266d2c87bb40ffb62fe502f683f25d479f8dba836d",
+    "src/core/continue.ts": "7c038d59bcd08e564407227c11741faffcf3374d4d0845062da60d5caf8d60ae",
+    "src/core/daily.ts": "776b1b403c2e6c885dd62478925ece4f97227d9c2637fdc4c149336608c32df2",
+    "src/core/difficulty-levels.ts": "75849d0aff18a0bd32e6be2625256cfbf4ba1b569beb0c1bfc711c40c10d6d58",
+    "src/core/difficulty.ts": "7da028e687f6ce6ad6a173cd5c600d2fa039f2b0780961d3df0ee139a08ba363",
+    "src/core/game.ts": "2033a1b5337f666db9702001561d3a80651f9ee0d105b7f7eea9518bfba154af",
+    "src/core/geometry.ts": "9958a0984106df503c65538ab3862261aeb4096249632fba61b314ddffbd2435",
+    "src/core/gestures.ts": "73ce9f981140077c7fce5a3e875aec3f9e25c9addf2c489a484638106c941df1",
+    "src/core/levels.ts": "d80ea7836584c6dd7f02a8296347defb8cc3f25d476671d60b3c83f8810f4710",
+    "src/core/main-tray.ts": "fd7240d2c6c031916ff2212a85bc77e492ff2f39078f8b59237e0e5158ffcf26",
+    "src/core/metrics.ts": "bdd769d877702023aeff7104aa369e7d3cc06b17226ecd07a0a3f739ac88c3b4",
+    "src/core/mistakes.ts": "2dbd384b4e5d3a4e7befb434d0d13843c555423bdd06f3e3b089232d696de9dc",
+    "src/core/permanent-rewards.ts": "b6dbc07fd7a2da193777e5b18d8d1ee6f0196c7f407e15d005703d2088f4c094",
+    "src/core/progress.ts": "5f6cf8319eee01c8350f733b1cb9147ab415b7bb98fe5d7e42bcf8bdebccb923",
+    "src/core/records.ts": "1fb8a3d6e782a87abcbe833fe17dbbf9203edfa0b0c50f600d9d3d2caaf1b719",
+    "src/core/recruitment-video.ts": "bc6d00a2251fb5e7f05b4f847ae929961b38c5e2d742bcd54cdda51053b8a920",
+    "src/core/recruitment.ts": "a7f361f9a871f7f1025cd1a501d68ee802a623c1bbd915f52ff2df0438fae442",
+    "src/core/scene-display.ts": "356ac1f048c5c7ef137ac1e162edd87523a7d960acd9595fe72945db19625b84",
+    "src/core/score.ts": "c660dfdb4f06b194761a35bff10be8fb82c03eda08ee8b2f8d386344a631e34c",
+    "src/core/snapshot.ts": "7bba09582518f8871ed6a4f79a54278b691fafdf792464d5be70958269cb341c",
+    "src/core/storage-game.ts": "79cfc806dbdbd6b1c1dec32217c7f5a622c4992073c063b39f1dd79129f65766",
+    "src/core/strategy-session.ts": "3e784293ae7a11717b3b1645518fe6d6ceddc2d19eb2a567f60c5995083d4a07",
+    "src/core/whole-run.ts": "856747997570c1331fa6c4b4627f3e850934506982b27e10437ce1a14a1bd347",
+    "src/diagnostics/hit-fixtures.ts": "8ef30c40262355f4f2906bb398bc6fecbbe1f58b2813da65d73293fb4135b5e8",
+    "src/diagnostics/whole-fixtures.ts": "dbf5ad71268fb40d9f9cf42afd0ca6dc728cd5e86173642abce3c1e63fb009cf",
+    "src/main.ts": "8ed991129f67ae662bd15739f48fd739b168f91df852272e9dba453a3444942c",
+    "src/platform/ads.ts": "8d4eae8ce6aa65c2e8628326970ae0c1e3c3efa009ae274d843560de4c89a92e",
+    "src/platform/clay.ts": "d08b57a062b21375cb144c8dc2d072175faa7908ed6f24d0d03bf2b83d7134f5",
+    "src/platform/day.ts": "e0f31f0154d733f6bb3a9b7d28e9349a54639b5b7f9612936720214603fffe27",
+    "src/platform/main-progress.ts": "e0262a4c8b6e5f18abbe8a0794ecd45c211c4a69160c679f25850f31213cdf52",
+    "src/platform/paper-audio.ts": "f685107ca4ba20cf0a783a0ee7bb075541604be20d597c61ac33cb5b2bbabf7b",
+    "src/platform/paper.ts": "d116efdb2407575089b37e396cf81d4a9e60b25f34d24a72b82bc0bc6e3dba97",
+    "src/platform/progress.ts": "934626e3b0335a4bdab775c635572b84846b083facc6f584c57c47332dd4791a",
+    "src/platform/records.ts": "16c36397a2012066b2c8910f60c3269baef72c25eba8e0423762f25493f0873f",
+    "src/platform/web/ads.ts": "b25575b3a56bfd1363e01f4febcbd22b09990dee86024c3a0084a4086e9690b3",
+    "src/platform/web/art.ts": "f4a67709ddd03f4c0515cabf30f00cbfaae9c35bf1be6a4c0774cbdab4e79d24",
+    "src/platform/web/audio.ts": "1e36f15ab0af681548a5904725d2f5674a3140a0e56f87a5cdb8905fa8ee31d8",
+    "src/platform/web/index.ts": "104f9deed3a2cfc7b7abaa3165628ca354924f9c5f583e9b47329bcdf4614e89",
+    "src/platform/web/records.ts": "094e1bf3ad2f293bfc049174552e7643b3be373475a00e92a4ae51c1457818a5",
+    "src/platform/wechat/ads.ts": "b25575b3a56bfd1363e01f4febcbd22b09990dee86024c3a0084a4086e9690b3",
+    "src/platform/wechat/art.ts": "d49c3b6f4374a81708011febd25029de251d16f6f3343764723c34909961855b",
+    "src/platform/wechat/audio.ts": "aa0e363a8d7d612980d23197d94db9759a1e0ae7366932ec8ff3e43a2b32f59a",
+    "src/platform/wechat/index.ts": "ac6987a5fc57f2ef10e12c6802d979ed39b4830b0ad73e76ae0089b3e24cee9a",
+    "src/platform/wechat/records.ts": "f5055bce49e581c820a84b7a69329553ef988c228526722b07e4a9da8c36bb00",
+    "src/render/art.ts": "8b4cf4e54ca134c4a98d5ed28f0c7d35d82b65dcbbb512ce89c10824cebe6c0d",
+    "src/render/cat-personality.ts": "9cdc28e106eb0c2ee97d19d3114e24ea042e1ea4fb8d34beb2a9de455907c027",
+    "src/render/clay.ts": "f5c24716b2972dcd34b284299eaa09c7f32553e64ba8c67d8172bc48b79d6257",
+    "src/render/effects.ts": "30ecbed6226830ea243199d1885f453a22f906e2891b68a1173f2fe32339b00d",
+    "src/render/experience.ts": "9076f4e589a5b9d2566f2c97ac68e72d9a47a6b40f89d79c56101c73c0f02c4c",
+    "src/render/game.ts": "9d4c1fbe7830b39847e9cb03733a725bafe6d5c4ec06f81b37c2c5c41695d369",
+    "src/render/hit.ts": "4be50814501eb10bdb4e74425252dc99242ec78f1e888fedd17d005e1820f03a",
+    "src/render/layout.ts": "21b04b2de0e6e4624ccbbd418cd3f0d46cdced8e6251102323525f3b0737d31d",
+    "src/render/motion.ts": "9b7c4f056dcce014cb647075c448f8f7f780fba86a4b5f79e430e6e0a291ef42",
+    "src/render/orange-motion.ts": "6e7c8c76df8c1e49191045d806468eec1a476f377e7146bec1933cc2c1b969f1",
+    "src/render/paper-ui.ts": "a6d98c2a7e24b8f691af79fb22f632d8d5fe15d065754139adf2b8de7c02cde6",
+    "src/render/paper.ts": "002d856d9d46b7c4ea5ca6fdb26f6be2ce7b837dfa9aee9c06388dc5100aa1a7",
+    "src/render/product.ts": "bd3a60acb5e10469b4a1343b46aa73ec225d75bbaa3eb141010847b34275d8a0",
+    "src/render/room-life.ts": "cb56862e3262532c3cf94c15cff3685073e6519a2679d6febb9a09f1fd0ba628",
+    "src/render/storage-art.ts": "0c046740cbadd888b482e312ac8f403df9452412dec17b41d20db6baf370d829",
+    "src/render/tray-motion.ts": "eb9c93a2e612572a72e085c44d6f05d0faddaae7febd55d7b3a2b9783aef12c7",
+    "src/render/types.ts": "14861703c2bde3a619239c778607af160a6c7e6f751db305030f2f77f34a5128",
+    "src/render/typography.ts": "2b831a2a57cc0794fb1fb6588fcbb469ecbb6df896f2de786421809abf394103",
+    "src/style.css": "4780234363864886863a2e3690b4ed093e19c81e75d6eb1dc1bcb479ce549593"
+  },
+  "artifacts": {
+    "a3-recorder.js": {
+      "bytes": 7475,
+      "sha256": "204851358defa3480f1707d7d249b21a38f9c8682726f9081b29fde9ff896c60"
+    },
+    "a3-version.json": {
+      "bytes": 143,
+      "sha256": "8e37c8ad681d2c7811d7879c0ec76b1622e1746b8deb1fdf9a3f7f7584c990e6"
+    },
+    "assets/hit-fixtures-DS3ZyoaE.js": {
+      "bytes": 1016,
+      "sha256": "058924c02bbe22e93b3ce550d3ed355cd44f45e2ddb063a10f06fb4b8fd41223"
+    },
+    "assets/index-BZbf5sQB.js": {
+      "bytes": 255626,
+      "sha256": "dbc332494e7032e80e9bdc1e700b53a4c169be5c665a4bf4eddb38b9d15cc3f3"
+    },
+    "assets/index-C_4kInON.css": {
+      "bytes": 948,
+      "sha256": "46b2d968e1fda7eb63e265bcd5db354775d58ff4c6bdead24eae4834571ceacd"
+    },
+    "assets/paper/american-catch.webp": {
+      "bytes": 75630,
+      "sha256": "cd1d9bc16397217b5805a20362c2b2d19e5efd48aea019b3685676a4ef7beb84"
+    },
+    "assets/paper/black-catch-v2.webp": {
+      "bytes": 54058,
+      "sha256": "c69b79d002f65297ca97c4cd03e066741032fca8cb0a281e49c90a8566bd2fbe"
+    },
+    "assets/paper/british-catch.webp": {
+      "bytes": 61820,
+      "sha256": "fefb145d40955a56c787dc286cbdba40bc7e0ffbd047c2cf1c22b598ebc1d2bd"
+    },
+    "assets/paper/calico-catch-v2.webp": {
+      "bytes": 92388,
+      "sha256": "5b9c63a02f767c7b7b49643c38ecf94367233a2d51b97c308b508dd6327e7c81"
+    },
+    "assets/paper/cats.webp": {
+      "bytes": 510464,
+      "sha256": "8f8b17360dd6ad9c20fd83340fb3c83e2ac35cdf74fc53aaef3dc9453cd9dd19"
+    },
+    "assets/paper/environments.webp": {
+      "bytes": 41964,
+      "sha256": "867fbfa7e058f5ab23e749165e79d528e53da893ae3f910d5690ee593e921800"
+    },
+    "assets/paper/invitation.webp": {
+      "bytes": 24304,
+      "sha256": "fdd74b87213bdee013bcfefd22ac65ee8dad987ab3695db1d47f26065e09308b"
+    },
+    "assets/paper/keepsakes.webp": {
+      "bytes": 8200,
+      "sha256": "d9fc404b8a56281e10e02dc571473bc16fef5100db372bcb9ce4cbfc68f16796"
+    },
+    "assets/paper/materials.webp": {
+      "bytes": 83692,
+      "sha256": "b0f9fe9f6c28f1431fbd0ee013c944de761db8f616e5519d67d476f645e9f92e"
+    },
+    "assets/paper/orange-catch.webp": {
+      "bytes": 103084,
+      "sha256": "e6296121f056dac06734ce3637dfaad6979c935b5c4f5b96ab0b285f3524c731"
+    },
+    "assets/paper/orange-idle.webp": {
+      "bytes": 135054,
+      "sha256": "897de4869111862f4d0e1911b7aafd4e288d65409cdf4824ebd481c33bb98834"
+    },
+    "assets/paper/orange-pet.webp": {
+      "bytes": 123176,
+      "sha256": "3a2d0249bb6976e225e023249c302ba9e4ee973475d8e95b7aa99bf357b8b945"
+    },
+    "assets/paper/orange-win.webp": {
+      "bytes": 142440,
+      "sha256": "969d7b7ee26b2dbfde0a1231d9f4fc58a6835109ad3b03365d18246af50a6286"
+    },
+    "assets/paper/packed-paper.webp": {
+      "bytes": 12374,
+      "sha256": "4413a0e8880ab6fae34570ebef6ada5f6d4df6a2ae66e0f4d54ab366776b087d"
+    },
+    "assets/paper/paper-labels.webp": {
+      "bytes": 4154,
+      "sha256": "703d863374a745f35798316563a81a04adb1ee7523653ca5ce745e081288c1ca"
+    },
+    "assets/paper/ragdoll-catch.webp": {
+      "bytes": 60534,
+      "sha256": "8c202adf563b82d7c8bfb80e60d120a0a491caca11b2c620e2210c13a3f3df1d"
+    },
+    "assets/paper/room-details.webp": {
+      "bytes": 21292,
+      "sha256": "27e1120add4e4b28e34e1dd22b077203a996c257492a99d2ae51d5d9773b25f1"
+    },
+    "assets/paper/siamese-catch.webp": {
+      "bytes": 80566,
+      "sha256": "c4b53b7c1441a5e94d9dee0f59579716400b11d4885c54e218f465ccc3ea5620"
+    },
+    "assets/paper/tabby-catch.webp": {
+      "bytes": 112138,
+      "sha256": "95d1a178de76d4d6d1d0f13178fcced2340384e280a4267c8fa429735e1cd9f4"
+    },
+    "assets/playable-samples-CGmZQjSy.js": {
+      "bytes": 29105,
+      "sha256": "8a29186a6fa4f1953ac7eb8485d4da6105a4ebbe1e5f052bec64083295dbd982"
+    },
+    "assets/whole-fixtures-B-bXrVDV.js": {
+      "bytes": 385,
+      "sha256": "866ab5e215a3b38ccfda246cb4b87000c1850a4748529f228f6313b4d0b9915e"
+    },
+    "index.html": {
+      "bytes": 636,
+      "sha256": "698d3e78063b4bc4dd9127e05859b12dbfbcf5ac541f792a4ec536389fccd183"
+    }
+  },
+  "total_bytes": 2042666,
+  "artifact_tree_sha256": "351d893df972074439553f450bb8de4443b3a1b0adea9bc792cd252dd40022ea",
+  "gameplay_source_diff": "",
+  "note": "A3 本地 URL 记录器；无真人样本；无 Git 写操作"
+}

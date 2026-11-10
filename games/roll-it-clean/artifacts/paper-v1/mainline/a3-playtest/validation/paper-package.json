@@ -1,0 +1,14 @@
+{
+  "mainBytes": 254167,
+  "mainLimit": 4194304,
+  "totalLimit": 31457280,
+  "subpackages": [
+    {
+      "root": "paper",
+      "bytes": 1747369,
+      "deltaBytes": null
+    }
+  ],
+  "totalBytes": 2001536,
+  "deltaBytes": null
+}

@@ -1,0 +1,5528 @@
+{
+  "data_kind": "tool",
+  "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+  "warning": "非真人样本，禁止用于真人结论",
+  "participants": [
+    "TOOL1280",
+    "TOOL320",
+    "TOOL390"
+  ],
+  "participant_count": 3,
+  "natural_participant_count": 0,
+  "registrations": [
+    {
+      "event_id": "TOOL320:1",
+      "data_kind": "tool",
+      "participant_id": "TOOL320",
+      "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+      "level": null,
+      "attempt_id": "",
+      "event": "session",
+      "at_ms": 0,
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "observation": "屏幕 320×568，DPR 1；设备型号由主持补记"
+    },
+    {
+      "event_id": "TOOL390:1",
+      "data_kind": "tool",
+      "participant_id": "TOOL390",
+      "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+      "level": null,
+      "attempt_id": "",
+      "event": "session",
+      "at_ms": 1,
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "observation": "屏幕 390×844，DPR 1；设备型号由主持补记"
+    },
+    {
+      "event_id": "TOOL1280:1",
+      "data_kind": "tool",
+      "participant_id": "TOOL1280",
+      "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+      "level": null,
+      "attempt_id": "",
+      "event": "session",
+      "at_ms": 0,
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "observation": "屏幕 1280×600，DPR 1；设备型号由主持补记"
+    }
+  ],
+  "denominators": [
+    {
+      "level": 1,
+      "registered": 3,
+      "entered": 3,
+      "not_entered": 0,
+      "unassisted_first": 3,
+      "intervened_first": 0,
+      "first_clear_unassisted": 3,
+      "cleared_people": 3
+    },
+    {
+      "level": 2,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    },
+    {
+      "level": 3,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    },
+    {
+      "level": 4,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    },
+    {
+      "level": 5,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    },
+    {
+      "level": 6,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    },
+    {
+      "level": 7,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    },
+    {
+      "level": 8,
+      "registered": 3,
+      "entered": 0,
+      "not_entered": 3,
+      "unassisted_first": 0,
+      "intervened_first": 0,
+      "first_clear_unassisted": 0,
+      "cleared_people": 0
+    }
+  ],
+  "person_levels": [
+    {
+      "participant_id": "TOOL1280",
+      "level": 1,
+      "entered": true,
+      "attempts": 1,
+      "first_attempt": "TOOL1280-L01-A01",
+      "first_result": "clear",
+      "first_intervened": false,
+      "first_touch_ms": 161,
+      "first_elapsed_wall_ms": 3553,
+      "first_game_elapsed_ms": 1497,
+      "total_elapsed_wall_ms": 3553,
+      "total_game_elapsed_ms": 1497,
+      "cleared": true,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 1,
+      "restart": 0,
+      "exit": 1,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [
+        "home"
+      ],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 2,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 3,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 4,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 5,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 6,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 7,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL1280",
+      "level": 8,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 1,
+      "entered": true,
+      "attempts": 1,
+      "first_attempt": "TOOL320-L01-A01",
+      "first_result": "clear",
+      "first_intervened": false,
+      "first_touch_ms": 250,
+      "first_elapsed_wall_ms": 3733,
+      "first_game_elapsed_ms": 1603,
+      "total_elapsed_wall_ms": 3733,
+      "total_game_elapsed_ms": 1603,
+      "cleared": true,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 1,
+      "restart": 0,
+      "exit": 1,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [
+        "home"
+      ],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 2,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 3,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 4,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 5,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 6,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 7,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 8,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 1,
+      "entered": true,
+      "attempts": 1,
+      "first_attempt": "TOOL390-L01-A01",
+      "first_result": "clear",
+      "first_intervened": false,
+      "first_touch_ms": 224,
+      "first_elapsed_wall_ms": 3713,
+      "first_game_elapsed_ms": 1562,
+      "total_elapsed_wall_ms": 3713,
+      "total_game_elapsed_ms": 1562,
+      "cleared": true,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 1,
+      "restart": 0,
+      "exit": 1,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [
+        "home"
+      ],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 2,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 3,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 4,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 5,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 6,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 7,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 8,
+      "entered": false,
+      "attempts": 0,
+      "first_attempt": "",
+      "first_result": "not_entered",
+      "first_intervened": false,
+      "first_touch_ms": null,
+      "first_elapsed_wall_ms": null,
+      "first_game_elapsed_ms": null,
+      "total_elapsed_wall_ms": null,
+      "total_game_elapsed_ms": null,
+      "cleared": false,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 0,
+      "restart": 0,
+      "exit": 0,
+      "timeout": 0,
+      "first_bundle": [],
+      "exit_obstacle": [],
+      "color_plan": [],
+      "continuous_clear": [],
+      "reward_destination": [],
+      "exit_reason": []
+    }
+  ],
+  "attempts": [
+    {
+      "participant_id": "TOOL1280",
+      "level": 1,
+      "attempt_id": "TOOL1280-L01-A01",
+      "start_ms": 229,
+      "first_touch_ms": 161,
+      "elapsed_wall_ms": 3553,
+      "result": "clear",
+      "intervened": false,
+      "game_elapsed_ms": 1497,
+      "take": 3,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 1,
+      "restart": 0,
+      "exit": 1,
+      "timeout": 0,
+      "timeline": [
+        {
+          "event_id": "TOOL1280:2",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "start",
+          "at_ms": 229,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 0,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "observation": ""
+        },
+        {
+          "event_id": "TOOL1280:3",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "first_touch",
+          "at_ms": 390,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 161,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 298.69000244140625,
+          "y": 36.02000045776367,
+          "pointer_type": "touch"
+        },
+        {
+          "event_id": "TOOL1280:4",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "control",
+          "at_ms": 392,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 161,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 298.69000244140625,
+          "y": 36.02000045776367,
+          "pointer_type": "touch",
+          "down_x": 298.69000244140625,
+          "down_y": 36.02000045776367,
+          "control": "pause",
+          "ribbon_id": "",
+          "after": {
+            "screen": "pause",
+            "elapsed_ms": 163,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:5",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "pause",
+          "at_ms": 392,
+          "scene": {
+            "screen": "pause",
+            "elapsed_ms": 163,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:6",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "control",
+          "at_ms": 575,
+          "scene": {
+            "screen": "pause",
+            "elapsed_ms": 163,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 173.97998046875,
+          "y": 347.3500061035156,
+          "pointer_type": "touch",
+          "down_x": 173.97998046875,
+          "down_y": 347.3500061035156,
+          "control": "resume",
+          "ribbon_id": "",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 163,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:7",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "resume",
+          "at_ms": 575,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 163,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:8",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "take",
+          "at_ms": 613,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 194,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 21.31500244140625,
+          "y": 145.18833923339844,
+          "pointer_type": "touch",
+          "down_x": 21.31500244140625,
+          "down_y": 145.18833923339844,
+          "control": "",
+          "ribbon_id": "m1-1",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 200,
+            "removed": [
+              "m1-1"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:9",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "take",
+          "at_ms": 1260,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 844,
+            "removed": [
+              "m1-1"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 21.31500244140625,
+          "y": 236.538330078125,
+          "pointer_type": "touch",
+          "down_x": 21.31500244140625,
+          "down_y": 236.538330078125,
+          "control": "",
+          "ribbon_id": "m1-2",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 847,
+            "removed": [
+              "m1-1",
+              "m1-2"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              },
+              {
+                "id": "m1-2",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:10",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "take",
+          "at_ms": 1913,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 1494,
+            "removed": [
+              "m1-1",
+              "m1-2"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              },
+              {
+                "id": "m1-2",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 21.31500244140625,
+          "y": 327.8883361816406,
+          "pointer_type": "touch",
+          "down_x": 21.31500244140625,
+          "down_y": 327.8883361816406,
+          "control": "",
+          "ribbon_id": "m1-3",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:11",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "clear",
+          "at_ms": 3782,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:12",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "control",
+          "at_ms": 3891,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 77.32000732421875,
+          "y": 539.780029296875,
+          "pointer_type": "touch",
+          "down_x": 77.32000732421875,
+          "down_y": 539.780029296875,
+          "control": "home",
+          "ribbon_id": "",
+          "after": {
+            "screen": "home",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:13",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "reward",
+          "at_ms": 3891,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "reward_destination": "home",
+          "after": {
+            "screen": "home",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:14",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "exit",
+          "at_ms": 3891,
+          "scene": {
+            "screen": "home",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL1280:15",
+          "data_kind": "tool",
+          "participant_id": "TOOL1280",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL1280-L01-A01",
+          "event": "export",
+          "at_ms": 3957,
+          "scene": {
+            "screen": "home",
+            "elapsed_ms": 1497,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "participant_id": "TOOL320",
+      "level": 1,
+      "attempt_id": "TOOL320-L01-A01",
+      "start_ms": 497,
+      "first_touch_ms": 250,
+      "elapsed_wall_ms": 3733,
+      "result": "clear",
+      "intervened": false,
+      "game_elapsed_ms": 1603,
+      "take": 3,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 1,
+      "restart": 0,
+      "exit": 1,
+      "timeout": 0,
+      "timeline": [
+        {
+          "event_id": "TOOL320:2",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "start",
+          "at_ms": 497,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 0,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "observation": ""
+        },
+        {
+          "event_id": "TOOL320:3",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "first_touch",
+          "at_ms": 747,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 267,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 274.6600036621094,
+          "y": 33.7599983215332,
+          "pointer_type": "touch"
+        },
+        {
+          "event_id": "TOOL320:4",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "control",
+          "at_ms": 749,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 267,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 274.6600036621094,
+          "y": 33.7599983215332,
+          "pointer_type": "touch",
+          "down_x": 274.6600036621094,
+          "down_y": 33.7599983215332,
+          "control": "pause",
+          "ribbon_id": "",
+          "after": {
+            "screen": "pause",
+            "elapsed_ms": 269,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:5",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "pause",
+          "at_ms": 749,
+          "scene": {
+            "screen": "pause",
+            "elapsed_ms": 269,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:6",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "control",
+          "at_ms": 898,
+          "scene": {
+            "screen": "pause",
+            "elapsed_ms": 269,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 159.97999572753906,
+          "y": 327.5400085449219,
+          "pointer_type": "touch",
+          "down_x": 159.97999572753906,
+          "down_y": 327.5400085449219,
+          "control": "resume",
+          "ribbon_id": "",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 269,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:7",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "resume",
+          "at_ms": 898,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 269,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:8",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "take",
+          "at_ms": 960,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 317,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 19.600000381469727,
+          "y": 141.64443969726562,
+          "pointer_type": "touch",
+          "down_x": 19.600000381469727,
+          "down_y": 141.64443969726562,
+          "control": "",
+          "ribbon_id": "m1-1",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 324,
+            "removed": [
+              "m1-1"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:9",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "take",
+          "at_ms": 1584,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 950,
+            "removed": [
+              "m1-1"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 19.600000381469727,
+          "y": 225.64443969726562,
+          "pointer_type": "touch",
+          "down_x": 19.600000381469727,
+          "down_y": 225.64443969726562,
+          "control": "",
+          "ribbon_id": "m1-2",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 953,
+            "removed": [
+              "m1-1",
+              "m1-2"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              },
+              {
+                "id": "m1-2",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:10",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "take",
+          "at_ms": 2236,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 1600,
+            "removed": [
+              "m1-1",
+              "m1-2"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              },
+              {
+                "id": "m1-2",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 19.600000381469727,
+          "y": 309.6444396972656,
+          "pointer_type": "touch",
+          "down_x": 19.600000381469727,
+          "down_y": 309.6444396972656,
+          "control": "",
+          "ribbon_id": "m1-3",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:11",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "clear",
+          "at_ms": 4230,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:12",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "control",
+          "at_ms": 4231,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 71.0999984741211,
+          "y": 511.989990234375,
+          "pointer_type": "touch",
+          "down_x": 71.0999984741211,
+          "down_y": 511.989990234375,
+          "control": "home",
+          "ribbon_id": "",
+          "after": {
+            "screen": "home",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:13",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "reward",
+          "at_ms": 4231,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "reward_destination": "home",
+          "after": {
+            "screen": "home",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:14",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "exit",
+          "at_ms": 4231,
+          "scene": {
+            "screen": "home",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL320:15",
+          "data_kind": "tool",
+          "participant_id": "TOOL320",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL320-L01-A01",
+          "event": "export",
+          "at_ms": 4298,
+          "scene": {
+            "screen": "home",
+            "elapsed_ms": 1603,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "participant_id": "TOOL390",
+      "level": 1,
+      "attempt_id": "TOOL390-L01-A01",
+      "start_ms": 288,
+      "first_touch_ms": 224,
+      "elapsed_wall_ms": 3713,
+      "result": "clear",
+      "intervened": false,
+      "game_elapsed_ms": 1562,
+      "take": 3,
+      "blocked": 0,
+      "ineffective": 0,
+      "undo": 0,
+      "expand": 0,
+      "shuffle": 0,
+      "deadlock": 0,
+      "resume": 1,
+      "restart": 0,
+      "exit": 1,
+      "timeout": 0,
+      "timeline": [
+        {
+          "event_id": "TOOL390:2",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "start",
+          "at_ms": 288,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 0,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "observation": ""
+        },
+        {
+          "event_id": "TOOL390:3",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "first_touch",
+          "at_ms": 512,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 225,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 334.75,
+          "y": 39.400001525878906,
+          "pointer_type": "touch"
+        },
+        {
+          "event_id": "TOOL390:4",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "control",
+          "at_ms": 514,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 225,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 334.75,
+          "y": 39.400001525878906,
+          "pointer_type": "touch",
+          "down_x": 334.75,
+          "down_y": 39.400001525878906,
+          "control": "pause",
+          "ribbon_id": "",
+          "after": {
+            "screen": "pause",
+            "elapsed_ms": 227,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:5",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "pause",
+          "at_ms": 514,
+          "scene": {
+            "screen": "pause",
+            "elapsed_ms": 227,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:6",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "control",
+          "at_ms": 713,
+          "scene": {
+            "screen": "pause",
+            "elapsed_ms": 227,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 194.97999572753906,
+          "y": 475.07000732421875,
+          "pointer_type": "touch",
+          "down_x": 194.97999572753906,
+          "down_y": 475.07000732421875,
+          "control": "resume",
+          "ribbon_id": "",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 227,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:7",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "resume",
+          "at_ms": 713,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 227,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:8",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "take",
+          "at_ms": 751,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 258,
+            "removed": [],
+            "tray": [],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 23.887500762939453,
+          "y": 232.25416564941406,
+          "pointer_type": "touch",
+          "down_x": 23.887500762939453,
+          "down_y": 232.25416564941406,
+          "control": "",
+          "ribbon_id": "m1-1",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 262,
+            "removed": [
+              "m1-1"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:9",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "take",
+          "at_ms": 1398,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 908,
+            "removed": [
+              "m1-1"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-2",
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 23.887500762939453,
+          "y": 334.6291809082031,
+          "pointer_type": "touch",
+          "down_x": 23.887500762939453,
+          "down_y": 334.6291809082031,
+          "control": "",
+          "ribbon_id": "m1-2",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 911,
+            "removed": [
+              "m1-1",
+              "m1-2"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              },
+              {
+                "id": "m1-2",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:10",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "take",
+          "at_ms": 2051,
+          "scene": {
+            "screen": "playing",
+            "elapsed_ms": 1558,
+            "removed": [
+              "m1-1",
+              "m1-2"
+            ],
+            "tray": [
+              {
+                "id": "m1-1",
+                "color": 0
+              },
+              {
+                "id": "m1-2",
+                "color": 0
+              }
+            ],
+            "capacity": 7,
+            "packed": 0,
+            "available": [
+              "m1-3"
+            ],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 23.887500762939453,
+          "y": 437.0041809082031,
+          "pointer_type": "touch",
+          "down_x": 23.887500762939453,
+          "down_y": 437.0041809082031,
+          "control": "",
+          "ribbon_id": "m1-3",
+          "after": {
+            "screen": "playing",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:11",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "clear",
+          "at_ms": 4001,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:12",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "control",
+          "at_ms": 4114,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "x": 86.66000366210938,
+          "y": 712.3200073242188,
+          "pointer_type": "touch",
+          "down_x": 86.66000366210938,
+          "down_y": 712.3200073242188,
+          "control": "home",
+          "ribbon_id": "",
+          "after": {
+            "screen": "home",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:13",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "reward",
+          "at_ms": 4114,
+          "scene": {
+            "screen": "win",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          },
+          "reward_destination": "home",
+          "after": {
+            "screen": "home",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:14",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "exit",
+          "at_ms": 4114,
+          "scene": {
+            "screen": "home",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "TOOL390:15",
+          "data_kind": "tool",
+          "participant_id": "TOOL390",
+          "build_sha": "54f6495056f0fdb651ff27d7cd86d523f47b7db0870a4704f42ef614ed1dd4e3",
+          "level": 1,
+          "attempt_id": "TOOL390-L01-A01",
+          "event": "export",
+          "at_ms": 4179,
+          "scene": {
+            "screen": "home",
+            "elapsed_ms": 1562,
+            "removed": [
+              "m1-1",
+              "m1-2",
+              "m1-3"
+            ],
+            "tray": [],
+            "capacity": 7,
+            "packed": 1,
+            "available": [],
+            "blockers": [
+              {
+                "id": "m1-1",
+                "by": []
+              },
+              {
+                "id": "m1-2",
+                "by": []
+              },
+              {
+                "id": "m1-3",
+                "by": []
+              }
+            ],
+            "ribbons": [
+              {
+                "id": "m1-1",
+                "x": 60,
+                "y": 160,
+                "length": 240,
+                "width": 44,
+                "z": 1,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-2",
+                "x": 60,
+                "y": 230,
+                "length": 240,
+                "width": 44,
+                "z": 2,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              },
+              {
+                "id": "m1-3",
+                "x": 60,
+                "y": 300,
+                "length": 240,
+                "width": 44,
+                "z": 3,
+                "color": 0,
+                "axis": "h",
+                "from": "start"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "problems": [],
+  "interventions": [],
+  "repeated": [],
+  "next_round": []
+}
