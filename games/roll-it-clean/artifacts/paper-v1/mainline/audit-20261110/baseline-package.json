@@ -1,0 +1,11 @@
+{
+  "mainBytes": 254167,
+  "budget": 262144,
+  "subpackages": [
+    {
+      "root": "paper",
+      "bytes": 1747369
+    }
+  ],
+  "totalBytes": 2001536
+}

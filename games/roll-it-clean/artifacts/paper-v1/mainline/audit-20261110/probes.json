@@ -1,0 +1,209 @@
+[
+  {
+    "level": 18,
+    "capacity": 8,
+    "events": [
+      {
+        "kind": "take",
+        "id": "m18-15"
+      },
+      {
+        "kind": "take",
+        "id": "m18-18"
+      },
+      {
+        "kind": "take",
+        "id": "m18-16"
+      },
+      {
+        "kind": "take",
+        "id": "m18-17"
+      },
+      {
+        "kind": "take",
+        "id": "m18-7"
+      },
+      {
+        "kind": "take",
+        "id": "m18-9"
+      },
+      {
+        "kind": "take",
+        "id": "m18-14"
+      },
+      {
+        "kind": "take",
+        "id": "m18-10"
+      },
+      {
+        "kind": "take",
+        "id": "m18-13"
+      },
+      {
+        "kind": "take",
+        "id": "m18-12"
+      }
+    ],
+    "solvable": true,
+    "occupied": 7,
+    "shuffleRecovery": null
+  },
+  {
+    "level": 18,
+    "capacity": 8,
+    "events": [
+      {
+        "kind": "take",
+        "id": "m18-15"
+      },
+      {
+        "kind": "take",
+        "id": "m18-18"
+      },
+      {
+        "kind": "take",
+        "id": "m18-16"
+      },
+      {
+        "kind": "take",
+        "id": "m18-17"
+      },
+      {
+        "kind": "take",
+        "id": "m18-7"
+      },
+      {
+        "kind": "take",
+        "id": "m18-13"
+      },
+      {
+        "kind": "take",
+        "id": "m18-12"
+      },
+      {
+        "kind": "take",
+        "id": "m18-3"
+      },
+      {
+        "kind": "take",
+        "id": "m18-6"
+      },
+      {
+        "kind": "take",
+        "id": "m18-9"
+      }
+    ],
+    "solvable": false,
+    "occupied": 7,
+    "shuffleRecovery": [
+      {
+        "kind": "shuffle"
+      },
+      {
+        "kind": "take",
+        "id": "m18-14"
+      },
+      {
+        "kind": "take",
+        "id": "m18-10"
+      },
+      {
+        "kind": "take",
+        "id": "m18-5"
+      },
+      {
+        "kind": "take",
+        "id": "m18-8"
+      },
+      {
+        "kind": "take",
+        "id": "m18-4"
+      },
+      {
+        "kind": "take",
+        "id": "m18-11"
+      },
+      {
+        "kind": "take",
+        "id": "m18-1"
+      },
+      {
+        "kind": "take",
+        "id": "m18-2"
+      }
+    ]
+  },
+  {
+    "level": 8,
+    "capacity": 7,
+    "events": [
+      {
+        "kind": "take",
+        "id": "m8-4"
+      },
+      {
+        "kind": "take",
+        "id": "m8-1"
+      },
+      {
+        "kind": "take",
+        "id": "m8-2"
+      },
+      {
+        "kind": "take",
+        "id": "m8-8"
+      },
+      {
+        "kind": "take",
+        "id": "m8-11"
+      },
+      {
+        "kind": "take",
+        "id": "m8-9"
+      },
+      {
+        "kind": "take",
+        "id": "m8-15"
+      },
+      {
+        "kind": "take",
+        "id": "m8-7"
+      },
+      {
+        "kind": "take",
+        "id": "m8-12"
+      },
+      {
+        "kind": "take",
+        "id": "m8-14"
+      }
+    ],
+    "solvable": false,
+    "occupied": 7,
+    "shuffleRecovery": [
+      {
+        "kind": "shuffle"
+      },
+      {
+        "kind": "take",
+        "id": "m8-6"
+      },
+      {
+        "kind": "take",
+        "id": "m8-13"
+      },
+      {
+        "kind": "take",
+        "id": "m8-10"
+      },
+      {
+        "kind": "take",
+        "id": "m8-3"
+      },
+      {
+        "kind": "take",
+        "id": "m8-5"
+      }
+    ]
+  }
+]
