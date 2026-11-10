@@ -14,7 +14,7 @@ const GATHER=140,TIE=110,PASS=330,REACH=150;
 interface Transfer {
  id:string;at:number;rollMs:number;arrival:number;settled:number;end:number;
  from:{x:number;y:number};before:string[];after:string[];pack:string[];
- packedBefore:number;packedAfter:number;color:number;landed:boolean;tied:boolean;delivered:boolean;
+ packedBefore:number;packedAfter:number;color:number;slotIndex:number;landed:boolean;tied:boolean;delivered:boolean;
 }
 
 /** 规则立即提交；卷起可并行，入架按操作顺序排队。每关最多 24 条。 */
@@ -35,7 +35,8 @@ export function createTrayMotion(){
    const previous=transfers.at(-1),arrival=Math.max(now+rollMs+175,previous?previous.settled+62:0),settled=arrival+(pack.length?GATHER+TIE:0);
    transfers.push({id,at:now,rollMs,arrival,settled,end:settled+(pack.length?PASS:110),
     from:{x:board.x+layout.boardX+p.x*layout.boardScale,y:board.y+layout.boardY+p.y*layout.boardScale},
-    before:before.tray,after:after.tray,pack,packedBefore:before.packed,packedAfter:after.packed,color:ribbon.color,landed:false,tied:false,delivered:false});
+    before:before.tray,after:after.tray,pack,packedBefore:before.packed,packedAfter:after.packed,color:ribbon.color,
+    slotIndex:before.fullMatch?before.tray.indexOf(pack[0]):before.tray.length,landed:false,tied:false,delivered:false});
   },
   reach(now:number){
    const arriving=transfers.find(f=>f.pack.length&&now>=f.end-REACH&&now<f.end);
@@ -89,14 +90,14 @@ export function createTrayMotion(){
    }
    if(reduced)return;
    for(const f of transfers){
-    const flightStart=f.at+f.rollMs,destination=slot(f.before.length);
+    const flightStart=f.at+f.rollMs,destination=slot(f.slotIndex);
     if(now>=flightStart&&now<f.arrival){
      const t=(now-flightStart)/(f.arrival-flightStart),e=smooth(t);
      c.save();c.translate(f.from.x+(destination.x+destination.w/2-f.from.x)*e,f.from.y+(destination.y+destination.h/2-f.from.y)*e-23*Math.sin(Math.PI*t));
      c.rotate((1-e)*-.34);roll(f.id,{x:-destination.w/2,y:-destination.h/2,w:destination.w,h:destination.h});c.restore();
     }
     if(!f.pack.length||now<f.arrival||now>=f.end)continue;
-    const packed=now-f.arrival,slots=f.pack.map(id=>slot(id===f.id?f.before.length:f.before.indexOf(id)));
+    const packed=now-f.arrival,slots=f.pack.map(id=>slot(id===f.id?f.slotIndex:f.before.indexOf(id)));
     const cx=slots.reduce((n,s)=>n+s.x+s.w/2,0)/3,cy=rack.y+10;
     if(packed<GATHER){
      const t=smooth(packed/GATHER),cells=paperBundleCells({x:cx-31,y:cy-22,w:62,h:44});

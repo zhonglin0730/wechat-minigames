@@ -75,8 +75,9 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
 
  action('继续游戏');action('加一格');action('算了');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
  action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(20),'主线扩格未保存');
- action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===8,'重玩丢失扩格');
- const last=levels[19],id=createStorageSolver(last).solve([],8)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
+ action('打乱');action('模拟看视频');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
+ action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(20)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
+ const last=levels[19],id=createStorageSolver(last).solve([],7)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
  touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);tick(1200);action('撤回一步');action('撤回');assert(saved().mainTray.current.events.at(-1).kind==='undo','主线撤回未保存');
  action('暂停');action('保存退出');
  handlers.resize();handlers.show();tick();if(audioEnabled&&!migrate)assert(played>0,'未覆盖音频分支');

@@ -1,0 +1,297 @@
+{
+  "tabby": {
+    "file": "tabby-catch.webp",
+    "source": "source/tabby-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 112138,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 69,
+        "top": 33,
+        "right": 478,
+        "bottom": 477
+      },
+      {
+        "sx": 512,
+        "sy": 0,
+        "left": 48,
+        "top": 49,
+        "right": 429,
+        "bottom": 461
+      },
+      {
+        "sx": 980,
+        "sy": 0,
+        "left": 37,
+        "top": 12,
+        "right": 535,
+        "bottom": 403
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 67,
+        "top": 44,
+        "right": 467,
+        "bottom": 492
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 26,
+        "top": 20,
+        "right": 490,
+        "bottom": 493
+      },
+      {
+        "sx": 1040,
+        "sy": 512,
+        "left": 46,
+        "top": 46,
+        "right": 462,
+        "bottom": 491
+      }
+    ],
+    "sha256": "95d1a178de76d4d6d1d0f13178fcced2340384e280a4267c8fa429735e1cd9f4",
+    "sourceSha256": "615c60de3fd1a3fea623504f32b2c587f570546dd4735a2d7b0c8c45ba07ba9a"
+  },
+  "british": {
+    "file": "british-catch.webp",
+    "source": "source/british-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 61820,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 34,
+        "top": 102,
+        "right": 478,
+        "bottom": 417
+      },
+      {
+        "sx": 512,
+        "sy": 0,
+        "left": 35,
+        "top": 102,
+        "right": 479,
+        "bottom": 415
+      },
+      {
+        "sx": 1024,
+        "sy": 0,
+        "left": 35,
+        "top": 102,
+        "right": 496,
+        "bottom": 419
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 34,
+        "top": 102,
+        "right": 480,
+        "bottom": 415
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 34,
+        "top": 102,
+        "right": 479,
+        "bottom": 415
+      },
+      {
+        "sx": 1024,
+        "sy": 512,
+        "left": 35,
+        "top": 102,
+        "right": 480,
+        "bottom": 415
+      }
+    ],
+    "sha256": "fefb145d40955a56c787dc286cbdba40bc7e0ffbd047c2cf1c22b598ebc1d2bd",
+    "sourceSha256": "2a6ef4eca73f6500a35f7098839d2ae1f2973487ddc9bf56d863eed66eb2d7c4"
+  },
+  "siamese": {
+    "file": "siamese-catch.webp",
+    "source": "source/siamese-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 80566,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 146,
+        "top": 22,
+        "right": 408,
+        "bottom": 472
+      },
+      {
+        "sx": 512,
+        "sy": 0,
+        "left": 132,
+        "top": 6,
+        "right": 385,
+        "bottom": 472
+      },
+      {
+        "sx": 1024,
+        "sy": 0,
+        "left": 104,
+        "top": 6,
+        "right": 410,
+        "bottom": 471
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 145,
+        "top": 14,
+        "right": 440,
+        "bottom": 471
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 126,
+        "top": 9,
+        "right": 418,
+        "bottom": 472
+      },
+      {
+        "sx": 1024,
+        "sy": 512,
+        "left": 100,
+        "top": 16,
+        "right": 373,
+        "bottom": 472
+      }
+    ],
+    "sha256": "c4b53b7c1441a5e94d9dee0f59579716400b11d4885c54e218f465ccc3ea5620",
+    "sourceSha256": "eb49eb373c293e2d81c6f8dc6cf6d185a2434d3b4a78995d2c5a8806ce5dd0f7"
+  },
+  "american": {
+    "file": "american-catch.webp",
+    "source": "source/american-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 75630,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 76,
+        "top": 20,
+        "right": 445,
+        "bottom": 465
+      },
+      {
+        "sx": 512,
+        "sy": 0,
+        "left": 48,
+        "top": 19,
+        "right": 441,
+        "bottom": 464
+      },
+      {
+        "sx": 1024,
+        "sy": 0,
+        "left": 30,
+        "top": 19,
+        "right": 406,
+        "bottom": 464
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 77,
+        "top": 43,
+        "right": 466,
+        "bottom": 475
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 49,
+        "top": 24,
+        "right": 424,
+        "bottom": 474
+      },
+      {
+        "sx": 1024,
+        "sy": 512,
+        "left": 32,
+        "top": 26,
+        "right": 394,
+        "bottom": 475
+      }
+    ],
+    "sha256": "cd1d9bc16397217b5805a20362c2b2d19e5efd48aea019b3685676a4ef7beb84",
+    "sourceSha256": "11625c26d655fe4db1113b42ba7d20c0a652225f0c0fdb250865edc77a77f4ad"
+  },
+  "ragdoll": {
+    "file": "ragdoll-catch.webp",
+    "source": "source/ragdoll-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 60534,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 17,
+        "top": 75,
+        "right": 434,
+        "bottom": 446
+      },
+      {
+        "sx": 458,
+        "sy": 0,
+        "left": 26,
+        "top": 95,
+        "right": 559,
+        "bottom": 439
+      },
+      {
+        "sx": 1029,
+        "sy": 0,
+        "left": 13,
+        "top": 136,
+        "right": 489,
+        "bottom": 431
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 25,
+        "top": 103,
+        "right": 503,
+        "bottom": 421
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 9,
+        "top": 141,
+        "right": 495,
+        "bottom": 416
+      },
+      {
+        "sx": 1020,
+        "sy": 512,
+        "left": 12,
+        "top": 118,
+        "right": 481,
+        "bottom": 415
+      }
+    ],
+    "sha256": "8c202adf563b82d7c8bfb80e60d120a0a491caca11b2c620e2210c13a3f3df1d",
+    "sourceSha256": "a662a3d656b15193a86288b6cc91b9abe96b2e11c08410796dde2479812b31ce"
+  }
+}

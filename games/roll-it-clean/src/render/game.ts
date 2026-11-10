@@ -94,9 +94,10 @@ function contactShadow(r:Ribbon){
  ctx.save();ctx.beginPath();for(const b of lower)paperPath(b);ctx.clip();ctx.beginPath();paperPath(r);
  ctx.strokeStyle='#49312416';ctx.lineWidth=12;ctx.stroke();ctx.strokeStyle='#49312438';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#39291f80';ctx.lineWidth=2;ctx.stroke();ctx.restore();
 }
+function visibleBlockedTag(now:number){return blockedTag&&now-blockedTag.time<1600?blockedTag:undefined;}
 function drawBlockedTag(now:number){
- if(!blockedTag||now-blockedTag.time>=1600)return;
- const {r,reason}=blockedTag;
+ const tag=visibleBlockedTag(now);if(!tag)return;
+ const {r,reason}=tag;
  const head=paperPoint(r,r.from==='start'?3:r.length-3,r.width/2);
  const x=layout.boardX+head.x*layout.boardScale,y=layout.boardY+head.y*layout.boardScale;
  const label=blockedCopy[reason],font=12,w=label.length*font+20,h=24;
@@ -151,5 +152,5 @@ function state(){
  return {stageIndex:index,stageCleared,rolling:[...rolls.keys()],mistakes:mistakes.state(),continueHint,hint:{used:hintUsed,target:hintTarget},layout,art:{status:host.art?.status??'failed',loaded:Object.keys(host.art?.images??{}),failed:host.art?.failed??[]},...scoring.state(),total:totalScore(bests),bests,delta,newRecord,storageSaved,effects:effects.state(),level:index+1,won,removed:[...removed],feedback:{shaken:shake.id,highlighted:[...highlights.keys()],path:pathHint?.r.id,blocked:blockedFeedback},ribbons:levels[index].ribbons,available:geometryCache.available,blockers:geometryCache.blockers};
 }
 
-return {setTutorial,advanceStage,highlightHint(id:string|undefined){hintTarget=id;},useHint(){if(hintUsed||mistakes.state().failed||mistakes.state().completed)return false;const id=host.chooseHint?host.chooseHint():available(levels[index],removed)[0]?.id;if(!id)return false;hintUsed=true;hintTarget=id;host.update();return true;},continueRun(){if(!mistakes.continue())return false;continueHint=available(levels[index],removed)[0]?.id;host.update();return true;},start:(n:number,snapshot?:GameSnapshot)=>{won=false;chainSoundAt=Infinity;start(n,snapshot);},resize,input,targetAt,state,draw:(now:number,showBlockedTag=true,guide?:BoardGuide)=>{if(now>=chainSoundAt){chainSoundAt=Infinity;host.sound.play('chain');}draw(now,showBlockedTag,guide);}};
+return {setTutorial,advanceStage,highlightHint(id:string|undefined){hintTarget=id;},useHint(){if(hintUsed||mistakes.state().failed||mistakes.state().completed)return false;const id=host.chooseHint?host.chooseHint():available(levels[index],removed)[0]?.id;if(!id)return false;hintUsed=true;hintTarget=id;host.update();return true;},continueRun(){if(!mistakes.continue())return false;continueHint=available(levels[index],removed)[0]?.id;host.update();return true;},start:(n:number,snapshot?:GameSnapshot)=>{won=false;chainSoundAt=Infinity;start(n,snapshot);},resize,input,targetAt,state,visibleBlockedTag,draw:(now:number,showBlockedTag=true,guide?:BoardGuide)=>{if(now>=chainSoundAt){chainSoundAt=Infinity;host.sound.play('chain');}draw(now,showBlockedTag,guide);}};
 }

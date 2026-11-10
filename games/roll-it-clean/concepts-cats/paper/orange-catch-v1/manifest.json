@@ -1,0 +1,61 @@
+{
+  "orange": {
+    "file": "orange-catch.webp",
+    "source": "source/orange-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 103084,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 20,
+        "top": 21,
+        "right": 475,
+        "bottom": 455
+      },
+      {
+        "sx": 512,
+        "sy": 0,
+        "left": 9,
+        "top": 13,
+        "right": 461,
+        "bottom": 455
+      },
+      {
+        "sx": 1024,
+        "sy": 0,
+        "left": 18,
+        "top": 19,
+        "right": 464,
+        "bottom": 455
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 16,
+        "top": 13,
+        "right": 496,
+        "bottom": 455
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 18,
+        "top": 20,
+        "right": 467,
+        "bottom": 457
+      },
+      {
+        "sx": 1024,
+        "sy": 512,
+        "left": 9,
+        "top": 18,
+        "right": 469,
+        "bottom": 457
+      }
+    ],
+    "sha256": "e6296121f056dac06734ce3637dfaad6979c935b5c4f5b96ab0b285f3524c731",
+    "sourceSha256": "b6afc13d3a02b5cfec048c406f4a78b186f6b30a34cea119abf08c75ebbf6683"
+  }
+}

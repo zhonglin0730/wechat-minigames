@@ -1,0 +1,18 @@
+{
+  "tool": "image_gen",
+  "clips": {
+    "calico": {
+      "reference": "../cat-catch-v1/source/calico-catch.png",
+      "source": "source/calico-catch.png",
+      "file": "calico-catch-v2.webp",
+      "prompt": "Redo the supplied calico catch sprite sheet for a phone game. Its biggest defect is the six poses look almost identical. Keep the exact female calico identity, amber eyes, dark left brow patch, orange/charcoal asymmetry, white chest, tall slim cut-paper silhouette and right-facing three-quarter camera. Use the supplied sheet only as identity and material reference. Make six readable full-body theatrical poses on an evenly spaced transparent 3-column by 2-row landscape sprite sheet, left to right then down. Same size, same view, consistent planted feet and seated haunches, generous transparent gutters. Pose 1 tall neutral sit, single wrist tucked at chest. Pose 2 very tall chin-up and paw raised almost beside her cheek, elbow clearly folded, looking at an incoming parcel. Pose 3 fast diagonal DOWNWARD strike pose, arm visibly long and paw flat, chest leaning forward from planted haunches. Pose 4 elegant side-sweep to viewer-right with the wrist extended far outside the body silhouette and her head looking DOWN at the paw, as if straightening an invisible parcel. Pose 5 the signature flourish: sit upright, elbow tucked, flick wrist upward back beside chest, chin raised and tail tip lifted in a neat curl. Pose 6 relaxed tall sit similar to pose 1. At miniature size we must see a clearly different downward push, sideways sweep, and proud upward reset. Stable facial features and proportions. Only cat, no parcel, no other items, no typography, no panels, no ground or shadows. Genuine alpha around every pose, no clipping."
+    },
+    "black": {
+      "reference": "../cat-catch-v1/source/black-catch.png",
+      "source": "source/black-catch.png",
+      "file": "black-catch-v2.webp",
+      "columns": [[0, 500, 948, 1536], [0, 524, 1010, 1536]],
+      "prompt": "Redo the supplied charcoal black cat catch sprite sheet for a phone game. The old six silhouettes are too similar. Keep the exact charcoal paper-cut cat identity, amber eyes, narrow body, question-mark tail and right-facing three-quarter camera. Make six big readable full-body poses in a perfectly spaced 3-column by 2-row landscape transparent PNG, left-to-right then down. Same scale and floor baseline, large transparent gutters. Pose 1 low neutral crouch with ears alert and tall upright hook tail. Pose 2 deep anticipation, shoulder and belly press down, forepaws gathered under the chin, tail tips forward. Pose 3 a wide low stalking lunge: hind legs remain behind, shoulders and head stretch strongly forward, one long low foreleg reaches to the right, hook tail straightens slightly backward. Pose 4 hook: front paw curls inwards along the floor, head low beside the stretched foreleg; opposing rear haunches stay anchored. Pose 5 tug back: forepaw firmly tucked back under chest, head shifts toward viewer-left, chest lifts a little and tail whips to a pronounced tight hook. Pose 6 settle in alert crouch with head raised and tail still in tight hook. Make the difference between maximum stretch and compact pull-back obvious in thumbnail. Keep anatomy and identity consistent; preserve complete tail and ears. Only cat, no parcel, background, shadows, ground, borders or text. Genuine alpha and separation."
+    }
+  }
+}

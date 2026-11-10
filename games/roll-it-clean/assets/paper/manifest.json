@@ -44,6 +44,78 @@
       "sha256": "969d7b7ee26b2dbfde0a1231d9f4fc58a6835109ad3b03365d18246af50a6286"
     },
     {
+      "name": "orangeCatch",
+      "file": "orange-catch.webp",
+      "source": "concepts-cats/paper/orange-catch-v1/source/orange-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 103084,
+      "sha256": "e6296121f056dac06734ce3637dfaad6979c935b5c4f5b96ab0b285f3524c731"
+    },
+    {
+      "name": "calicoCatch",
+      "file": "calico-catch-v2.webp",
+      "source": "concepts-cats/paper/cat-catch-v2/source/calico-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 92388,
+      "sha256": "5b9c63a02f767c7b7b49643c38ecf94367233a2d51b97c308b508dd6327e7c81"
+    },
+    {
+      "name": "blackCatch",
+      "file": "black-catch-v2.webp",
+      "source": "concepts-cats/paper/cat-catch-v2/source/black-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 54058,
+      "sha256": "c69b79d002f65297ca97c4cd03e066741032fca8cb0a281e49c90a8566bd2fbe"
+    },
+    {
+      "name": "tabbyCatch",
+      "file": "tabby-catch.webp",
+      "source": "concepts-cats/paper/cat-catch-v3/source/tabby-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 112138,
+      "sha256": "95d1a178de76d4d6d1d0f13178fcced2340384e280a4267c8fa429735e1cd9f4"
+    },
+    {
+      "name": "britishCatch",
+      "file": "british-catch.webp",
+      "source": "concepts-cats/paper/cat-catch-v3/source/british-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 61820,
+      "sha256": "fefb145d40955a56c787dc286cbdba40bc7e0ffbd047c2cf1c22b598ebc1d2bd"
+    },
+    {
+      "name": "siameseCatch",
+      "file": "siamese-catch.webp",
+      "source": "concepts-cats/paper/cat-catch-v3/source/siamese-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 80566,
+      "sha256": "c4b53b7c1441a5e94d9dee0f59579716400b11d4885c54e218f465ccc3ea5620"
+    },
+    {
+      "name": "americanCatch",
+      "file": "american-catch.webp",
+      "source": "concepts-cats/paper/cat-catch-v3/source/american-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 75630,
+      "sha256": "cd1d9bc16397217b5805a20362c2b2d19e5efd48aea019b3685676a4ef7beb84"
+    },
+    {
+      "name": "ragdollCatch",
+      "file": "ragdoll-catch.webp",
+      "source": "concepts-cats/paper/cat-catch-v3/source/ragdoll-catch.png",
+      "width": 720,
+      "height": 480,
+      "bytes": 60534,
+      "sha256": "8c202adf563b82d7c8bfb80e60d120a0a491caca11b2c620e2210c13a3f3df1d"
+    },
+    {
       "name": "environments",
       "file": "environments.webp",
       "source": "concepts-cats/paper/strategy-v2/07-six-environments.png",

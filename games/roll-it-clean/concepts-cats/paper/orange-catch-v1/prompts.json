@@ -1,0 +1,11 @@
+{
+  "tool": "image_gen",
+  "clips": {
+    "orange": {
+      "reference": "../orange-motion-v1/source/idle-v2.png",
+      "source": "source/orange-catch.png",
+      "file": "orange-catch.webp",
+      "prompt": "Create an original catch-animation sprite sheet for the exact chunky orange tabby cat in the reference sprite sheet, called Xiaoju. Keep exact broad round head, half-smile, amber eyes, orange stripe shapes, ivory muzzle and HUGE round ivory belly, short paws, visible pink hind paw pads, thick curled tail and warm handmade fibrous cut-paper texture. Match reference 3/4 view toward the right, seated with two feet forward; belly and face toward camera. Only the cat. Remove the white loose paper roll seen in the reference: the game supplies a separate tied parcel in front of the cat's belly. Exactly six isolated full-body key poses in a 1536 by 1024 transparent landscape PNG, 3 evenly spaced columns by 2 rows, read row-major. Generous transparent padding and gutters at all edges, no clipping. Same scale, consistent rear seated floor baseline. Silhouette must change substantially for readability at 100 pixels, no six near-identical smiles. 1 relaxed seated, feet forward and both empty short forepaws visible by the belly. 2 surprised and delighted, eyes wide, head raises, both forepaws open wide away from the belly to prepare a big scoop. 3 two-paw scoop: both forepaws swing forwards and upwards from either side, leaving a clear EMPTY area between the two paws across the lower chest/belly, each paw visible distinctly left and right of the invisible parcel. 4 the comedy beat: weight tips the seated body notably backward, round belly comes forward, feet tilt slightly up, both short forepaws curl in symmetrically around the sides of the empty belly space, expression briefly astonished; no falling over. 5 belly and body bounce back into an upright sitting hug, cheeks lift and eyes closed in a pleased smile, both forepaws still framing lower belly. 6 settled seated warm smile, short forepaws lowered on either side of belly to reveal it, thick tail relaxed, original baseline. Cat only, no parcel, no objects, no words or labels, no ground or backdrop, no projected shadows. Real transparency in negative space and gutters. Preserve soft paper texture and natural feline paws, no human hands."
+    }
+  }
+}

@@ -2,7 +2,7 @@ import {expect,it,vi} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {CAT_COLLECTION_PLAYTEST_V1_1 as rules} from '../src/core/cat-collection';
 import {catPersonalityCopy} from '../src/copy';
-import {createCatPerformance,catMotion} from '../src/render/cat-personality';
+import {createCatPerformance,catMotion,catCatchClips,catCatchSprite,catBundlePose,drawCatCatch} from '../src/render/cat-personality';
 import {paperCat} from '../src/render/paper';
 import {createArtAssets,loadArt} from '../src/platform/clay';
 import {paperFiles} from '../src/platform/paper';
@@ -10,6 +10,58 @@ import type {CanvasContext} from '../src/render/types';
 it('构建清单与运行加载完全一致，历史素材不混进试玩包',()=>{
  const {assets}=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
  expect(Object.fromEntries(assets.map((a:{name:string;file:string})=>[a.name,a.file]))).toEqual(paperFiles);
+});
+it('花花、墨墨接包使用各自图集，按预备、接触、收势取帧',()=>{
+ const drawImage=vi.fn(),ctx={drawImage} as unknown as CanvasContext;
+ const calicoCatch={width:720,height:480},blackCatch={width:720,height:480};
+ const art={images:{calicoCatch,blackCatch},failed:[],status:'ready' as const};
+ const rect={x:0,y:0,w:112,h:100};
+ expect(catCatchSprite(art,'calico',0,Infinity)).toBeUndefined();
+ drawCatCatch(ctx,catCatchSprite(art,'calico',.9,Infinity)!,rect);
+ expect(drawImage.mock.lastCall?.slice(0,3)).toEqual([calicoCatch,480,0]);
+ drawCatCatch(ctx,catCatchSprite(art,'black',0,0)!,rect);
+ expect(drawImage.mock.lastCall?.slice(0,3)).toEqual([blackCatch,0,240]);
+ drawCatCatch(ctx,catCatchSprite(art,'black',0,0,true)!,rect);
+ expect(drawImage.mock.lastCall?.slice(0,3)).toEqual([blackCatch,480,240]);
+ expect(catCatchSprite(art,'black',0,680)).toBeUndefined();
+ expect(catCatchSprite({...art,images:{}},'black',.9,0)).toBeUndefined();
+ expect(catBundlePose(art,'calico',105).angle).toBeGreaterThan(.2);
+ expect(catBundlePose(art,'calico',390)).toEqual({x:4,y:-0,angle:0});
+ expect(catBundlePose(art,'black',0)).toEqual({x:-0,y:0,angle:-0});
+ expect(catBundlePose(art,'black',340)).toEqual({x:-15,y:5,angle:-.13});
+ expect(catBundlePose(art,'black',0,true)).toEqual(catBundlePose(art,'black',340));
+});
+it('小橘用双爪接包图集，触包后坐并把纸包收向肚前',()=>{
+ const orangeCatch={width:720,height:480};
+ const art={images:{orangeCatch},failed:[],status:'ready' as const};
+ expect(catCatchSprite(art,'orange',.6,Infinity)).toMatchObject({image:orangeCatch,frame:1});
+ expect(catCatchSprite(art,'orange',0,95)).toMatchObject({frame:3,shift:-7});
+ expect(catCatchSprite(art,'orange',0,360)).toMatchObject({frame:4,shift:0});
+ expect(catCatchSprite(art,'orange',0,0,true)).toMatchObject({frame:5,shift:0});
+ expect(catBundlePose(art,'orange',95).y).toBeGreaterThan(0);
+ expect(catBundlePose(art,'orange',360)).toMatchObject({x:-6,y:-5});
+});
+it('其余五只猫使用独立图集、接触节奏和纸包落位',()=>{
+ const image={width:720,height:480};
+ const art={images:{tabbyCatch:image,britishCatch:image,siameseCatch:image,americanCatch:image,ragdollCatch:image},failed:[],status:'ready' as const};
+ const cats=['tabby','british','siamese','american','ragdoll'] as const;
+ expect(new Set(Object.values(catCatchClips).map(clip=>clip.asset)).size).toBe(8);
+ const timings=new Set(),settled=new Set();
+ for(const cat of cats){
+  const {contact}=catCatchClips[cat];
+  timings.add(contact);
+  expect(catCatchSprite(art,cat,.95,Infinity)).toMatchObject({image,frame:2});
+  expect(catCatchSprite(art,cat,0,contact-1)?.frame).toBe(3);
+  expect(catCatchSprite(art,cat,0,contact)?.frame).toBe(4);
+  expect(catCatchSprite(art,cat,0,0,true)?.frame).toBe(5);
+  expect(catCatchSprite(art,cat,0,680)).toBeUndefined();
+  const final=catBundlePose(art,cat,680);
+  expect(catBundlePose(art,cat,0,true)).toEqual(final);
+  settled.add(JSON.stringify(final));
+ }
+ expect(timings.size).toBe(5);expect(settled.size).toBe(5);
+ expect(catCatchSprite(art,'tabby',.6,Infinity)?.lift).toBeGreaterThan(10);
+ expect(catBundlePose(art,'siamese',159)).toEqual({x:0,y:0,angle:0});
 });
 it('八只猫有不同剪影格、性格与情境台词，裁切不越过图集',()=>{
  const drawImage=vi.fn(),image={width:1774,height:887};

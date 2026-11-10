@@ -21,6 +21,46 @@ export function paperKeepsake(c:CanvasContext,art:ArtAssets,index:number,r:Rect)
  c.clip();c.drawImage(image,index*160,0,160,160,0,0,160,160);c.restore();return true;
 }
 
+const keepsakeBase=[.75,.9,.86,.81];
+/** 窗台承托花瓶，桌面承托软毯、靠枕和杯垫。猫咪独立绘制。 */
+export function drawRoomKeepsakes(c:CanvasContext,art:ArtAssets,ids:readonly string[],cat:Rect,view:'play'|'home'|'display'){
+ const floor=cat.y+cat.h;
+ function contact(x:number,y:number,w:number,h:number){
+  c.fillStyle='#81603f21';c.beginPath();c.ellipse(x+w*.13,y+1,w,h,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#71523928';c.beginPath();c.ellipse(x,y,w*.74,h*.49,0,0,Math.PI*2);c.fill();
+ }
+ if(view==='play')contact(cat.x+cat.w*.5,floor,cat.w*.29,4);
+ if(!art.images.keepsakes)return;
+ const enabled=(index:number)=>ids.includes(`decor_c1_${index+1}`);
+ function object(index:number,x:number,ground:number,w:number,depth=1){
+  if(!enabled(index))return;
+  contact(x+w*.47,ground,w*(index===1?.16:.32),w*(index===1?.045:.068));
+  c.save();c.translate(x,ground);c.scale(1,depth);
+  paperKeepsake(c,art,index,{x:0,y:-w*keepsakeBase[index],w,h:w});c.restore();
+ }
+ if(enabled(1)){
+  const ledgeY=245;
+  // 从窗框内侧伸出的木托，沿着场景里原有窗台的走向收窄。
+  c.fillStyle='#84664724';c.beginPath();c.moveTo(0,ledgeY+3);c.lineTo(57,ledgeY-3);c.lineTo(53,ledgeY+7);c.lineTo(0,ledgeY+11);c.closePath();c.fill();
+  c.fillStyle='#ba9b68';c.beginPath();c.moveTo(0,ledgeY+1);c.lineTo(57,ledgeY-5);c.lineTo(57,ledgeY-1);c.lineTo(0,ledgeY+6);c.closePath();c.fill();
+  c.fillStyle='#e5cda0';c.beginPath();c.moveTo(0,ledgeY-6);c.lineTo(49,ledgeY-10);c.lineTo(57,ledgeY-5);c.lineTo(0,ledgeY+1);c.closePath();c.fill();
+  object(1,1,ledgeY-4,view==='play'?42:53);
+ }
+ if(view==='play'){
+  object(3,5,floor+1,49,.78);
+  object(2,103,floor-7,40,.94);
+  object(0,107,floor+4,34,.66);
+ }else if(view==='home'){
+  object(3,18,floor+1,70,.72);
+  object(2,280,floor-6,61);
+  object(0,300,floor+3,43,.66);
+ }else{
+  object(3,23,floor+1,66,.78);
+  object(2,276,floor-5,66);
+  object(0,294,floor+5,44,.68);
+ }
+}
+
 /** 仅两个低分辨率透明缓存；逐帧只合成，不创建纹理或采样像素。 */
 export function createRoomLight(createSurface?: (w:number,h:number)=>{image:unknown;ctx:CanvasContext}){
  let cache:{height:number;sun:unknown;leaves:unknown}|undefined;

@@ -1,5 +1,6 @@
 import {it,expect,vi} from 'vitest';
-import {createRoomLight,paperKeepsake} from '../src/render/room-life';
+import {createRoomLight,drawRoomKeepsakes,paperKeepsake} from '../src/render/room-life';
+import {paperRoomTile} from '../src/render/paper';
 import {createProduct} from '../src/render/product';
 import {parseProgress} from '../src/core/progress';
 import {trayMainLevels} from '../src/content/tray-main';
@@ -30,4 +31,20 @@ it('四件纪念物先裁轮廓再绘制，未就绪和未来物件不冒用礼�
  const c=context(),art={images:{keepsakes:{width:640,height:160}},failed:[],status:'ready' as const};
  for(let i=0;i<4;i++){vi.mocked(c.clip).mockClear();paperKeepsake(c,art,i,{x:0,y:0,w:72,h:72});expect(c.clip).toHaveBeenCalledOnce();expect(vi.mocked(c.drawImage).mock.lastCall?.slice(1,5)).toEqual([160*i,0,160,160]);}
  expect(paperKeepsake(c,art,4,{x:0,y:0,w:50,h:50})).toBe(false);
+});
+it('花瓶贴窗台，其余摆件落在猫咪两侧，不侵入卷纸操作区',()=>{
+ const c=context(),art={images:{keepsakes:{width:640,height:160}},failed:[],status:'ready' as const};
+ const cat={x:27,y:638,w:102,h:98};
+ drawRoomKeepsakes(c,art,['decor_c1_1','decor_c1_2','decor_c1_3','decor_c1_4'],cat,'play');
+ const positions=vi.mocked(c.translate).mock.calls.filter((_,i)=>i%2===0);
+ expect(positions).toEqual([[1,241],[5,737],[103,729],[107,740]]);
+ expect(vi.mocked(c.drawImage).mock.calls.map(call=>call[1])).toEqual([160,480,320,0]);
+ vi.mocked(c.drawImage).mockClear();
+ drawRoomKeepsakes(c,art,[],cat,'play');expect(c.drawImage).not.toHaveBeenCalled();
+});
+it('阳台和茶室只取图集猫尾和猫耳上方的环境',()=>{
+ const atlas={width:768,height:512},balcony=paperRoomTile(atlas,4),tearoom=paperRoomTile(atlas,5);
+ expect(balcony.x).toBe(0);expect(balcony.y+balcony.h).toBeLessThan(454);
+ expect(tearoom.x).toBe(256);expect(tearoom.y+tearoom.h).toBeLessThan(467);
+ expect(paperRoomTile(atlas,6)).toEqual({x:512,y:256,w:256,h:256});
 });

@@ -16,9 +16,10 @@ export function auditPaperSources(){
  const added=[...new Set([...diff.filter(p=>!baselinePaths.has(p)),...git('ls-files','--others','--exclude-standard','-z','--','.')])];
  const newFiles=['src/platform/paper.ts','src/render/paper.ts','src/render/cat-personality.ts','tests/paper-cats.test.ts','scripts/paper-scope.mjs','scripts/prepare-paper-assets.mjs','scripts/verify-paper-browser.mjs','scripts/capture-paper-ribbons.mjs','assets/paper/manifest.json'];
  newFiles.push('scripts/verify-paper-finish.mjs');
- newFiles.push('scripts/capture-first-eight.mjs');
+ newFiles.push('scripts/capture-first-eight.mjs','src/platform/paper-audio.ts');
  newFiles.push('src/render/room-life.ts','tests/room-life.test.ts','scripts/verify-room-life.mjs');
  newFiles.push('src/render/paper-ui.ts','scripts/verify-pages-browser.mjs','src/core/main-tray.ts','src/platform/main-progress.ts','src/content/tray-main.ts','src/render/tray-motion.ts','tests/main-tray.test.ts','scripts/prepare-tray-main.mjs','scripts/verify-mainline-browser.mjs','src/render/typography.ts','src/content/paper-main.ts','tests/paper-feedback.test.ts','src/core/storage-game.ts','src/core/strategy-session.ts','src/content/strategy-samples.ts','src/render/orange-motion.ts','src/render/storage-art.ts','src/render/strategy-product.ts','src/render/experience.ts','tests/strategy.test.ts','tests/strategy-ui.test.ts','scripts/prepare-integration-assets.py','scripts/prepare-strategy-samples.mjs','scripts/verify-integration-browser.mjs');
- assert.deepEqual(added.filter(p=>!newFiles.includes(p)&&!p.startsWith('artifacts/paper-v1/')&&!p.startsWith('concepts-cats/paper/')&&!p.startsWith('public/assets/paper/')),[],'纸艺新增文件超出接手范围');
+ const studioConfig=/^\.codex\/(config\.toml|agents\/roll_[a-z_]+\.toml)$/;
+ assert.deepEqual(added.filter(p=>!newFiles.includes(p)&&!studioConfig.test(p)&&!p.startsWith('artifacts/paper-v1/')&&!p.startsWith('concepts-cats/paper/')&&!p.startsWith('public/assets/paper/')),[],'纸艺新增文件超出接手范围');
  return {reference,allowedChanged,changed,added,protectedSources:Object.fromEntries(paths.filter(p=>!allowedChanged.includes(p)).map(p=>[p,sha256(readFileSync(p))])),sampleCoordinatesUnchanged:paths.filter(p=>/^src\/(analysis|content)\/.*samples\.ts$/.test(p))};
 }

@@ -1,0 +1,59 @@
+{
+  "tool": "image_gen",
+  "reference": "../cats-character-v2-source.png",
+  "clips": {
+    "tabby": {
+      "source": "source/tabby-catch.png",
+      "file": "tabby-catch.webp",
+      "columns": [
+        [
+          0,
+          512,
+          980,
+          1536
+        ],
+        [
+          0,
+          512,
+          1040,
+          1536
+        ]
+      ],
+      "prompt": "Create a production sprite sheet for ONLY the fourth cat of TOP row, muscular warm-brown striped tabby, green eyes, long legs and high striped curled tail, energetic rear raised stance in the supplied eight-cat reference. Match its exact face, color markings, body and layered warm fibrous cut-paper styling. Facing viewer-right three-quarter view. Exactly six isolated full-body frames, uniformly arranged as 3 columns × 2 rows on one 1536×1024 landscape PNG, row-major. A clean and wide transparent gutter around every figure, including tail and ears, same camera and scale, consistent baseline across frames except where action calls for a jump. Frame staging: 1 crouch with raised rump and bent front legs. 2 coil hind legs and briefly lift both front paws, ready to pounce. 3 leap FORWARD with both front paws stretched low and parallel, rear paws just off floor, tail counterbalances. 4 land sharply on two forepaws side by side, shoulders drop and hind legs return down. 5 rear rises in a proud SHORT play-bow, paws spread and pinning the empty space. 6 restore original poised crouch. Preserve huge readable difference between spring, impact and play-bow, with obvious changes in forelegs, shoulder and tail. Strong silhouettes readable at 100px. Cat only, the parcel is drawn by game code: absolutely no paper roll, parcel, objects, text, border, ground, shadows, gradient background, or other cats. True alpha and no clipping."
+    },
+    "british": {
+      "source": "source/british-catch.png",
+      "file": "british-catch.webp",
+      "prompt": "Create a production sprite sheet for ONLY the first cat of BOTTOM row, heavy round solid gray British Shorthair, amber eyes, folded low relaxed side-lying stance with cheek propped on one paw, plush layered paper coat in the supplied eight-cat reference. Match its exact face, color markings, body and layered warm fibrous cut-paper styling. Facing viewer-right three-quarter view. Exactly six isolated full-body frames, uniformly arranged as 3 columns × 2 rows on one 1536×1024 landscape PNG, row-major. A clean and wide transparent gutter around every figure, including tail and ears, same camera and scale, consistent baseline across frames except where action calls for a jump. Frame staging: 1 side lying cheek supported and bored eyes. 2 stay lying down, rotate just the eyes toward the right and lift free forepaw. 3 extend the free near forepaw a conspicuously long distance along floor to the right while cheek stays propped. 4 rotate extended wrist to upright palm like a little stop sign, forepaw still extended, eyes open wider. 5 arm folds slowly, curl front paw back toward cheek, leisurely blink and body stays on floor. 6 resume propped cheek pose. Deliberately deadpan laziness, single paw blocks, no pounce or rising up. Major movement is the distinct one-limb straight reach and wrist brake. Strong silhouettes readable at 100px. Cat only, the parcel is drawn by game code: absolutely no paper roll, parcel, objects, text, border, ground, shadows, gradient background, or other cats. True alpha and no clipping."
+    },
+    "siamese": {
+      "source": "source/siamese-catch.png",
+      "file": "siamese-catch.webp",
+      "prompt": "Create a production sprite sheet for ONLY the second cat of BOTTOM row, slim tall cream Siamese with dark chocolate face, paws and ears, very blue eyes and tapered curved tail, upright poised sit in the supplied eight-cat reference. Match its exact face, color markings, body and layered warm fibrous cut-paper styling. Facing viewer-right three-quarter view. Exactly six isolated full-body frames, uniformly arranged as 3 columns × 2 rows on one 1536×1024 landscape PNG, row-major. A clean and wide transparent gutter around every figure, including tail and ears, same camera and scale, consistent baseline across frames except where action calls for a jump. Frame staging: 1 tall alert sit with a curled forepaw. 2 straighten shoulders and extend narrow neck UP dramatically, ears tall, eyes follow something high on the right. 3 reach one long chocolate foreleg UP and right with palm curled upward, as a waiter balancing a tray, body elongated, rear seated. 4 drop shoulders a tiny bit under weight, upward palm remains clearly under EMPTY space and head tilts right, mouth opens in a quick cheerful meow. 5 lift chin and straighten the tray paw momentarily before lowering foreleg. 6 return to poised sit, tail flicks. Very distinct high single-paw underhand catch, body stays narrow, no wrapping both paws. Strong silhouettes readable at 100px. Cat only, the parcel is drawn by game code: absolutely no paper roll, parcel, objects, text, border, ground, shadows, gradient background, or other cats. True alpha and no clipping."
+    },
+    "american": {
+      "source": "source/american-catch.png",
+      "file": "american-catch.webp",
+      "prompt": "Create a production sprite sheet for ONLY the third cat of BOTTOM row, sturdy silver American Shorthair, bold black classic spiral tabby markings, pale green eyes, neatly paired front paws, seated upright and broad-chested in the supplied eight-cat reference. Match its exact face, color markings, body and layered warm fibrous cut-paper styling. Facing viewer-right three-quarter view. Exactly six isolated full-body frames, uniformly arranged as 3 columns × 2 rows on one 1536×1024 landscape PNG, row-major. A clean and wide transparent gutter around every figure, including tail and ears, same camera and scale, consistent baseline across frames except where action calls for a jump. Frame staging: 1 sit centered and square, paired front paws flat, steady expression. 2 raise BOTH short front paws apart like two parallel clamps, chest stable. 3 bring both paws toward each other from sides, leaving a gap across lower chest for an invisible parcel. 4 decisive simultaneous two-side grip, elbows wide, head dips to check alignment, avoid closed hugging paws. 5 carefully move left paw a little down and right paw inward in a visibly asymmetric squaring gesture, head tilts to inspect. 6 return both paws to exact aligned sitting position, small satisfied downward nod. The action is neat and mechanical, stationary torso and precise left-right clamp, not pouncing or rounding body around it. Strong silhouettes readable at 100px. Cat only, the parcel is drawn by game code: absolutely no paper roll, parcel, objects, text, border, ground, shadows, gradient background, or other cats. True alpha and no clipping."
+    },
+    "ragdoll": {
+      "source": "source/ragdoll-catch.png",
+      "file": "ragdoll-catch.webp",
+      "columns": [
+        [
+          0,
+          458,
+          1029,
+          1536
+        ],
+        [
+          0,
+          512,
+          1020,
+          1536
+        ]
+      ],
+      "prompt": "Create a six-frame transparent 3×2 sprite sheet for ONLY the rightmost cat on the bottom row of the reference, the soft cream-and-taupe Ragdoll named Nuo Nuo. Preserve its blue eyes, white inverted V blaze, very thick paper-cut chest ruff, huge plumed tail, short front paws, and right-facing low resting pose. Six evenly spaced isolated full-body poses, 1536×1024 with generous gutters. Left to right, top then bottom: (1) sphinx lie with head up and forepaws together; (2) lower neck and extend one soft forepaw right; (3) forepaw curves down and elbows bend, dropping body closer to the floor; (4) chest and ruff roll downward over an empty space between paws, eyes half closed; (5) tail curls around the front paws from the left like a blanket, head sinks down and eyes close, compact body; (6) little head lift with tail still wrapped nearby. Make frame 2 visibly elongated and frame 5 notably lower and compact, keeping the same size, face and brown marks. Layered hand-cut textured paper, cat only. The game draws the parcel separately, so no prop, no paper roll, no ground, no shadow, no text. True alpha between and around all six poses. No clipping."
+    }
+  }
+}

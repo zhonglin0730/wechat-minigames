@@ -1,0 +1,120 @@
+{
+  "calico": {
+    "file": "calico-catch-v2.webp",
+    "source": "source/calico-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 92388,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 119,
+        "top": 16,
+        "right": 418,
+        "bottom": 476
+      },
+      {
+        "sx": 512,
+        "sy": 0,
+        "left": 100,
+        "top": 10,
+        "right": 386,
+        "bottom": 477
+      },
+      {
+        "sx": 1024,
+        "sy": 0,
+        "left": 49,
+        "top": 98,
+        "right": 436,
+        "bottom": 475
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 106,
+        "top": 26,
+        "right": 493,
+        "bottom": 477
+      },
+      {
+        "sx": 512,
+        "sy": 512,
+        "left": 94,
+        "top": 11,
+        "right": 399,
+        "bottom": 477
+      },
+      {
+        "sx": 1024,
+        "sy": 512,
+        "left": 89,
+        "top": 15,
+        "right": 390,
+        "bottom": 477
+      }
+    ],
+    "sha256": "5b9c63a02f767c7b7b49643c38ecf94367233a2d51b97c308b508dd6327e7c81",
+    "sourceSha256": "d3a6650d0dc4228402edce3bfb1f63574225469450b0f55eba0ea83715c82423"
+  },
+  "black": {
+    "file": "black-catch-v2.webp",
+    "source": "source/black-catch.png",
+    "width": 720,
+    "height": 480,
+    "bytes": 54058,
+    "frames": [
+      {
+        "sx": 0,
+        "sy": 0,
+        "left": 35,
+        "top": 29,
+        "right": 476,
+        "bottom": 444
+      },
+      {
+        "sx": 500,
+        "sy": 0,
+        "left": 24,
+        "top": 106,
+        "right": 438,
+        "bottom": 441
+      },
+      {
+        "sx": 948,
+        "sy": 0,
+        "left": 11,
+        "top": 134,
+        "right": 564,
+        "bottom": 444
+      },
+      {
+        "sx": 0,
+        "sy": 512,
+        "left": 34,
+        "top": 71,
+        "right": 494,
+        "bottom": 426
+      },
+      {
+        "sx": 524,
+        "sy": 512,
+        "left": 32,
+        "top": 13,
+        "right": 452,
+        "bottom": 426
+      },
+      {
+        "sx": 1010,
+        "sy": 512,
+        "left": 42,
+        "top": 13,
+        "right": 482,
+        "bottom": 427
+      }
+    ],
+    "sha256": "c69b79d002f65297ca97c4cd03e066741032fca8cb0a281e49c90a8566bd2fbe",
+    "sourceSha256": "76799ea4c338790f3884df4e80164033951ca855ae2af76631b5b18e8ed98dc6"
+  }
+}

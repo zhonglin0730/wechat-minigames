@@ -17,7 +17,7 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[]):Main
   if(migrating&&changed)current={...r,previousPalette:true};
   const l=(current.previousPalette?previous!:levels)[n];
   if(!l||!Number.isInteger(r.level)||!/^challenge-\d+$/.test(r.challengeId)||![7,8].includes(r.initialCapacity)||!Number.isFinite(r.elapsedMs)||r.elapsedMs<0||!Array.isArray(r.events)||r.events.length>20000||r.hint!==undefined&&!l.ribbons.some(p=>p.id===r.hint))throw Error('invalid-tray-run');
-  for(const e of r.events)if(!e||!['take','blocked','undo','expand'].includes(e.kind)||('id' in e&&typeof e.id!=='string'))throw Error('invalid-tray-event');
+  for(const e of r.events)if(!e||!['take','blocked','undo','expand','shuffle'].includes(e.kind)||('id' in e&&typeof e.id!=='string'))throw Error('invalid-tray-event');
   const b=replayStorage(l,r.events,r.initialCapacity);
   if(!storageClear(l,b)&&d.expandedLevels.includes(r.level)!==(b.capacity===8))throw Error('invalid-tray-expansion');
  }

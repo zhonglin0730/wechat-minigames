@@ -25,6 +25,11 @@ export function paperTexture(c:CanvasContext,r:Rect,art?:ArtAssets){
 export function paperPanel(c:CanvasContext,r:Rect){
  c.save();c.shadowColor='#342b2020';c.shadowBlur=10;c.shadowOffsetY=4;c.fillStyle='#faf8f0';c.fillRect(r.x,r.y,r.w,r.h);c.shadowColor='transparent';c.strokeStyle='#ded8c7';c.lineWidth=.7;c.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);c.restore();
 }
+/** 概念图的阳台和茶室底边画入了猫；场景层只取完整的上半部环境。 */
+export function paperRoomTile(image:{width:number;height:number},scene:number):Rect{
+ const w=image.width/3,h=image.height/2,i=Math.max(0,Math.min(5,scene-1));
+ return {x:(i%3)*w,y:Math.floor(i/3)*h,w,h:h*(i===3?.74:i===4?.81:1)};
+}
 /** 复用已确认环境图，只在背景缓存重建时绘制。 */
 export function paperRoom(c:CanvasContext,r:Rect,art:ArtAssets,scene:number,createSurface:(w:number,h:number)=>{image:unknown;ctx:CanvasContext}){
  paperTexture(c,r,art);const image=art.images.environments,details=art.images.roomDetails;
@@ -49,12 +54,12 @@ export function paperRoom(c:CanvasContext,r:Rect,art:ArtAssets,scene:number,crea
    piece(4,102,234,-16,81,90,'right');piece(6,136,73,267,-44,104,'left');
    piece(5,120,126,290,r.h-318,83,'left');piece(7,220,44,0,r.h-57,360,'floor');
   }
- }else if(image){const sw=image.width/3,sh=image.height/2,i=Math.max(0,Math.min(5,scene-1)),layer=createSurface(218,218),m=layer.ctx;
-  m.drawImage(image,(i%3)*sw,Math.floor(i/3)*sh,sw,sh,0,0,218,218);
+ }else if(image){const tile=paperRoomTile(image,scene),h=Math.round(218*tile.h/tile.w),layer=createSurface(218,h),m=layer.ctx;
+  m.drawImage(image,tile.x,tile.y,tile.w,tile.h,0,0,218,h);
   m.globalCompositeOperation='destination-in';
-  const fade=m.createLinearGradient(70,0,218,0);fade.addColorStop(0,'#000');fade.addColorStop(1,'#0000');m.fillStyle=fade;m.fillRect(0,0,218,218);
-  const down=m.createLinearGradient(0,100,0,218);down.addColorStop(0,'#000');down.addColorStop(1,'#0000');m.fillStyle=down;m.fillRect(0,0,218,218);m.globalCompositeOperation='source-over';
-  c.save();c.globalAlpha=.62;c.drawImage(layer.image,r.x,r.y,218,218);c.restore();
+  const fade=m.createLinearGradient(70,0,218,0);fade.addColorStop(0,'#000');fade.addColorStop(1,'#0000');m.fillStyle=fade;m.fillRect(0,0,218,h);
+  const down=m.createLinearGradient(0,h*.46,0,h);down.addColorStop(0,'#000');down.addColorStop(1,'#0000');m.fillStyle=down;m.fillRect(0,0,218,h);m.globalCompositeOperation='source-over';
+  c.save();c.globalAlpha=.62;c.drawImage(layer.image,r.x,r.y,218,h);c.restore();
  }
  c.save();const light=c.createLinearGradient(0,0,360,r.h);light.addColorStop(0,'#fffbee08');light.addColorStop(.5,'#fff9e700');light.addColorStop(1,'#c9ac7920');c.fillStyle=light;c.fillRect(r.x,r.y,r.w,r.h);c.restore();
 }

@@ -97,13 +97,14 @@ export const mainPlayCopy={
  pauseTitle:'休息一下',paused:'倒计时已暂停',clearTime:(s:string)=>`过关用时  ${s}`,
  remainingTime:(s:string)=>`还剩  ${s}`,timeUp:'时间到啦',timeUpNote:'差一点，再卷一次吧。',timeLimit:(s:string)=>`本关限时 ${s}`,retry:'再试一次',
  undo:'撤回一步',expand:'加一格',expanded:'已扩格',undoTitle:'拿回这一卷？',expandTitle:'再添一个位置',
- undoDetail:'退回刚卷的那条纸。',undoLimit:'打好包的不能拆。',expandDetail:'本关增加一个格子，重来也保留。',
+ undoDetail:'退回刚卷的那条纸。',undoLimit:'打好包的不能拆。',expandDetail:'这一局多用一个格子。',
  adPreview:'体验版暂不播放广告',confirmUndo:'撤回',confirmExpand:'打开格子',cancel:'算了',
+ shuffle:'打乱',shuffled:'已打乱',shuffleTitle:'换个摆法？',shuffleDetail:'架上照旧，只换桌上的卷。',shuffleLimit:'每局一次。',confirmShuffle:'模拟看视频',shuffleDone:'换好了，接着卷。',shuffleFull:'先卷同色的第三卷，腾出位置。',
  tray:(n:number,c:number)=>`${n} / ${c}`,full:'放满了',deadlock:'这局走不通了',stoppedAt:(s:string)=>`已停表 · 还剩 ${s}`,
- lastSlot:'只剩一格，先找已有两卷的颜色。',landing:'纸卷入架中',gathering:'三卷已成组',
+ lastSlot:'只剩一格，先找已有两卷的颜色。',landing:'纸卷入架中',gathering:'三卷待捆，格子已腾出',
  noHint:'先撤回一卷试试。',saveError:'没存上，再点一次。',
  firstPack:'同色三卷，收成一包。',pack:(n:number)=>`收好 ${n} 包`,total:'总分',
- lessonLayer:'先卷压在上面的那条。',lessonExit:'先把卷头前的路腾开。',lessonMatch:'架上这两卷，等一卷同色。',
+ lessonLayer:'先卷压在上面的那条。',lessonExit:'先卷走挡在出口的一条。',lessonExitClear:'卷走这条，出口就通了。',lessonMatch:'架上这两卷，等一卷同色。',
 };
 
 export const pageCopy={

@@ -13,7 +13,8 @@ export function orangePose(clock:number,moment:CatMoment,age:number,reduced=fals
  return {selected,clip,frame:index===5?0:index};
 }
 export function drawOrangeMotion(ctx:CanvasContext,art:ArtAssets,r:Rect,clock:number,moment:CatMoment='greeting',age=Infinity,reduced=false){
- const p=orangePose(clock,moment,age,reduced),image=art.images[p.clip.key];if(!image)return false;
+ const poseMoment=moment==='catch'&&art.images.orangeCatch?'greeting':moment;
+ const p=orangePose(clock,poseMoment,age,reduced),image=art.images[p.clip.key];if(!image)return false;
  const [x,y,w,h]=p.clip.bounds[p.frame],unit=image.width/1536,scale=Math.min(r.w/480,r.h/460),breath=!reduced&&p.selected==='idle'?Math.sin(clock/4200*Math.PI*2)*.008:0;
  const hop=!reduced&&p.selected==='win'?Math.sin(Math.max(0,Math.min(1,(age-200)/350))*Math.PI)*r.h*.025:0;
  ctx.save();ctx.translate(r.x+r.w/2,r.y+r.h-hop);ctx.scale(1,1+breath);

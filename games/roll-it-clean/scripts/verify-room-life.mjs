@@ -43,6 +43,13 @@ function wallPixels(p){
 try{
  for(const viewport of [{width:390,height:844},{width:320,height:568},{width:1280,height:600}]){
   const p=await open(viewport);await shot(p,'home-decorated');await p.locator('#cats').click();await p.locator('#memorial').click();await shot(p,'room-decorated');
+  if(viewport.width===390){
+   for(const id of [2,3,4,5]){
+    await p.locator('#scene-next').click();assert.equal((await state(p)).sceneDisplay.previewSceneId,id);
+    if(id>=4)await shot(p,`room-preview-${id}`);
+   }
+   await p.locator('#cats').click();await p.locator('#memorial').click();assert.equal((await state(p)).sceneDisplay.previewSceneId,1);
+  }
   await p.locator('#decor-decor_c1_2').click();assert(!(await state(p)).sceneDisplay.enabledDecorIds.includes('decor_c1_2'));await shot(p,'room-vase-stored');await p.reload();await p.waitForFunction(()=>window.__game?.art.status==='ready');assert(!(await state(p)).sceneDisplay.enabledDecorIds.includes('decor_c1_2'));await p.locator('#cats').click();await p.locator('#memorial').click();await p.locator('#decor-decor_c1_2').click();await p.reload();await p.waitForFunction(()=>window.__game?.art.status==='ready');assert.equal((await state(p)).sceneDisplay.enabledDecorIds.length,4);
   await p.locator('#start').click();await shot(p,'playing-decorated');const surfaceCount=await p.evaluate(()=>window.__surfaces),light=await p.evaluate(()=>window.__light);
   // 只采样右侧墙面，避开倒计时和猫咪。仅有图层坐标变化不能证明光影看得见。
