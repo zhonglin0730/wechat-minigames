@@ -1,6 +1,6 @@
 import type {ArtAssets,CanvasContext} from './types';
 import type {Rect} from './layout';
-import {paperMaterial,paperPalette,paperPanel} from './paper';
+import {paperCutPath,paperMaterial,paperPalette,paperPanel} from './paper';
 import {paperFont} from './typography';
 
 export function paperTitle(c:CanvasContext,label:string,x:number,y:number,size:number,align='center'){
@@ -12,24 +12,14 @@ export function paperTitle(c:CanvasContext,label:string,x:number,y:number,size:n
 /** 薄纸签用于页眉、页签与索引。四角的小裁口保留纸边，但不抢主按钮。 */
 export function paperSlip(c:CanvasContext,art:ArtAssets,r:Rect,tone:'light'|'selected'|'recessed'='light'){
  const {x,y,w,h}=r;
- const cut=4;
  c.save();
- c.beginPath();
- c.moveTo(x+cut,y);
- c.lineTo(x+w-cut,y);
- c.lineTo(x+w,y+cut);
- c.lineTo(x+w,y+h-cut);
- c.lineTo(x+w-cut,y+h);
- c.lineTo(x+cut,y+h);
- c.lineTo(x,y+h-cut);
- c.lineTo(x,y+cut);
- c.closePath();
+ paperCutPath(c,r,tone==='selected'?7:5);
  if(tone!=='recessed'){
   c.shadowColor='#70563726';
   c.shadowBlur=3;
   c.shadowOffsetY=2;
  }
- c.fillStyle=tone==='selected'?'#2c5848':tone==='recessed'?'#f6eddc88':'#faf1df';
+ c.fillStyle=tone==='selected'?'#174633':tone==='recessed'?'#f3e1c390':'#faecd3';
  c.fill();
  c.shadowColor='transparent';
  c.strokeStyle=tone==='selected'?'#254a3c':'#c4ab826e';
@@ -37,7 +27,7 @@ export function paperSlip(c:CanvasContext,art:ArtAssets,r:Rect,tone:'light'|'sel
  c.stroke();
  if(tone!=='recessed'){
   c.clip();
-  c.globalAlpha=tone==='selected'?.12:.21;
+  c.globalAlpha=tone==='selected'?.27:.32;
   paperMaterial(c,art,tone==='selected'?2:6,r);
  }
  c.restore();
@@ -97,8 +87,9 @@ export function paperPaw(c:CanvasContext,x:number,y:number,size:number,color=pap
  for(const [px,py,rot] of [[-9,-5,-.4],[-3,-10,-.1],[4,-10,.1],[10,-4,.4]]){c.beginPath();c.ellipse(px,py,3,4,rot,0,Math.PI*2);c.fill();}c.restore();
 }
 export function paperMount(c:CanvasContext,art:ArtAssets,r:Rect,accent=paperPalette.teal){
- paperPanel(c,r);c.save();c.globalAlpha=.16;paperMaterial(c,art,6,{x:r.x+1,y:r.y+1,w:r.w-2,h:r.h-2});c.restore();
- c.save();c.fillStyle=accent;c.beginPath();c.moveTo(r.x+r.w-31,r.y);c.lineTo(r.x+r.w,r.y);c.lineTo(r.x+r.w,r.y+31);c.closePath();c.fill();
+ paperPanel(c,r);c.save();paperCutPath(c,r,9);c.clip();c.globalAlpha=.33;paperMaterial(c,art,6,r);c.globalAlpha=1;
+ const fold=Math.min(29,r.h*.28,r.w*.2);
+ c.fillStyle=accent;c.beginPath();c.moveTo(r.x+r.w-fold,r.y);c.lineTo(r.x+r.w,r.y);c.lineTo(r.x+r.w,r.y+fold);c.closePath();c.fill();
  c.strokeStyle='#fffaf0b0';c.lineWidth=1;c.beginPath();c.moveTo(r.x+8,r.y+r.h-10);c.lineTo(r.x+r.w-8,r.y+r.h-10);c.stroke();c.restore();
 }
 export function paperSpeech(c:CanvasContext,art:ArtAssets,r:Rect){

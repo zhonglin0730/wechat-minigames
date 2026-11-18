@@ -69,8 +69,13 @@ try{
   assert(!await p.evaluate(label=>window.__drawnText.some(t=>t.text===label),blockedLabel),'暂停卡片下不能漏出挡路提示');
   const paused=(await state(p)).remainingMs;await p.waitForTimeout(250);assert.equal((await state(p)).remainingMs,paused);
   await p.locator('#resume').click();await p.locator('#expand').click();await shot(p,'expand');await p.locator('#assist-confirm').click();assert.equal((await state(p)).mainTray.capacity,8);const route=m.createStorageSolver(m.trayMainLevels[11]).solve([],8);await tap(p,route[0]);await p.waitForFunction(()=>!window.__game.mainTray.motion.busy);await shot(p,'roll-in-rack');await p.locator('#undo').click();await shot(p,'undo');await p.locator('#assist-confirm').click();assert.deepEqual((await state(p)).removed,[]);
+  await p.locator('#shuffle').click();await shot(p,'shuffle');await p.locator('#assist-cancel').click();
   await p.locator('#pause').click();await p.evaluate(()=>window.__denyWrites=true);await p.locator('#home').click();await shot(p,'save-error');await p.evaluate(()=>window.__denyWrites=false);await p.locator('#retry-save').click();assert.equal((await state(p)).screen,'home');await p.close();
-  const fresh=await open(width,height,null);await fresh.locator('#start').click();for(let i=0;i<3;i++)await tap(fresh,(await state(fresh)).available[0]);await fresh.waitForFunction(()=>window.__game.screen==='win');await shot(fresh,'fresh-win');await fresh.close();
+  const fresh=await open(width,height,null);
+  await fresh.bringToFront();await fresh.locator('#start').click();
+  assert.equal((await state(fresh)).screen,'playing');
+  for(let i=0;i<3;i++)await tap(fresh,(await state(fresh)).available[0]);
+  await fresh.waitForFunction(()=>window.__game.screen==='win');await fresh.waitForTimeout(350);await shot(fresh,'fresh-win');await fresh.close();
   const pending=await open(width,height);await pending.locator('#recruitment').click();await pending.evaluate(()=>window.__denyWrites=true);await pending.locator('#ticket-draw').click();await shot(pending,'recruitment-pending');assert.equal((await state(pending)).recruitmentResult.request?.catId,undefined);await pending.evaluate(()=>window.__denyWrites=false);await pending.locator('#draw-retry').click();assert.equal((await state(pending)).screen,'recruitment-result');await pending.close();
   const clockPage=await open(width,height);await clockPage.locator('#start').click();await clockPage.locator('#pause').click();const expired=await clockPage.evaluate(()=>JSON.parse(localStorage.getItem('roll-it-clean:save:v3:paper-v3')));await clockPage.close();expired.mainTray.current.elapsedMs=m.mainTimeLimitMs(12)-500;
   const timeout=await open(width,height,expired);await timeout.locator('#start').click();try{await timeout.waitForFunction(()=>window.__game.screen==='timeout');}catch(error){await timeout.screenshot({path:`${out}/timeout-failure-${width}.png`});await writeFile(`${out}/timeout-failure-${width}.json`,JSON.stringify({input:expired,state:await state(timeout),visibility:await timeout.evaluate(()=>document.visibilityState)},null,2));throw error;}await shot(timeout,'timeout');assert.equal((await state(timeout)).remainingMs,0);assert.equal(await timeout.locator('#undo').count(),0);await timeout.locator('#restart').click();assert((await state(timeout)).remainingMs>99000);await timeout.close();
@@ -100,6 +105,11 @@ try{
  }
  assert.equal((await state(late)).remainingMs,stuck.remainingMs);
  await late.locator('#undo').click();await late.locator('#assist-confirm').click();assert.equal((await state(late)).screen,'playing');await late.close();
+ const last=await open(390,844,{...fixture(),currentLevel:20});
+ await last.locator('#start').click();
+ for(const id of m.createStorageSolver(m.trayMainLevels[19]).solve([],7))await tap(last,id);
+ await last.waitForFunction(()=>window.__game.screen==='win');await last.locator('#next').click();
+ assert.equal((await state(last)).screen,'end');await shot(last,'all-clear');await last.close();
  // 历史入口仍在，检查规则提示和失败页的自适应底板。
  const legacy=await open(320,568,{...m.parseProgress(undefined,{},'off',20),currentLevel:4,unlockedLevel:4,tutorialDone:true},'?levels=paper-v2','roll-it-clean:save:v3:paper-v2');await legacy.locator('#start').click();await shot(legacy,'legacy-rule');await legacy.locator('#understood').click();for(let i=0;i<3;i++){const s=await state(legacy),r=s.blockers.find(r=>r.by.length&&m.visibleEndPoint(s.ribbons,new Set(s.removed),r.id));await tap(legacy,r.id);await legacy.waitForTimeout(700);}await legacy.waitForFunction(()=>window.__game.screen==='failure');await shot(legacy,'legacy-failure');await legacy.close();
  const stages=await open(390,844,null,'?fixture=two-stage');await stages.locator('#start').click();while((await state(stages)).removed.length<(await state(stages)).ribbons.length)await tap(stages,(await state(stages)).available[0]);assert.equal((await state(stages)).screen,'stage-transition');await shot(stages,'legacy-stage-transition');await stages.close();

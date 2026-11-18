@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
 const bundle=await build({stdin:{contents:"export {PAPER_MAIN_SAVE_SUFFIX} from './src/content/paper-main';export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,PAPER_MAIN_SAVE_SUFFIX,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const {levels,PAPER_MAIN_SAVE_SUFFIX,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
 const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
@@ -13,10 +13,10 @@ if(!config.subpackages.some(p=>p.name==='paper'&&p.root==='paper/'))throw Error(
 const manifest=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const assert=(value,message)=>{if(!value)throw Error(message);};
 async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
- let played=0,drawn=0,loaded=0,failed=0,frames=0,scheduled,subpackage,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[];
+ let played=0,drawn=0,loaded=0,failed=0,frames=0,wordmarkDrawn=false,scheduled,subpackage,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[];
  const oldSave={version:3,currentLevel:17,untouched:'旧版进度隔离探针'};storage.set('roll-it-clean:save:v3',structuredClone(oldSave));
  if(migrate){storage.set('roll-it-clean:records:v1'+PAPER_MAIN_SAVE_SUFFIX,{1:600,2:1000});storage.set('sound','off');}
- const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{if(image.surface)return;assert(image.decoded,'图片未就绪就绘制');drawn++;}};
+ const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{if(image.surface)return;assert(image.decoded,'图片未就绪就绘制');drawn++;if(image.width===412&&image.height===400)wordmarkDrawn=true;}};
  for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
  ctx.fillText=(text,x,y)=>{texts.push(text);positions.push({text,x,y});};
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
@@ -28,30 +28,34 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;const trayLayout=trayPlayLayout(layout.height,layout.top,layout.bottom);layout.board=trayLayout.board;
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
- function tick(dt=16){now+=dt;texts=[];positions=[];const f=scheduled;scheduled=undefined;f(now);}
+ function tick(dt=16){now+=dt;wordmarkDrawn=false;texts=[];positions=[];const f=scheduled;scheduled=undefined;f(now);}
  const touch=(x,y)=>{const p={identifier:1,clientX:x*u,clientY:y*u};handlers.start({touches:[p],changedTouches:[p]});for(let i=0;i<10;i++)handlers.end({touches:[],changedTouches:[p]});tick();};
  const action=label=>{const point=positions.findLast(p=>p.text===label);assert(point,`微信未画出${label}`);touch(point.x,point.y-6);};
  const gestureProbes=[];
  function cancelProbe(cancel){
   const p={identifier:8,clientX:307*u,clientY:(layout.header.y+24)*u},before=JSON.stringify([...storage]);
-  handlers.start({touches:[p],changedTouches:[p]});tick();assert(texts.includes('卷个干净'),'微信按下就执行了按钮');
+  handlers.start({touches:[p],changedTouches:[p]});tick();assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'微信按下就执行了按钮');
   if(cancel)handlers.cancel({touches:[],changedTouches:[p]});else handlers.move({touches:[{...p,clientX:p.clientX+9}],changedTouches:[{...p,clientX:p.clientX+9}]});
   for(let i=0;i<10;i++)handlers.end({touches:[],changedTouches:[p]});tick();
-  assert(texts.includes('卷个干净')&&JSON.stringify([...storage])===before,'微信拖动/取消仍激活按钮或改存档');
+  assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净'))&&JSON.stringify([...storage])===before,'微信拖动/取消仍激活按钮或改存档');
   gestureProbes.push({kind:cancel?'touchCancel':'累计移动18px返回原点',holdDidNotCommit:true,cancelled:true,duplicateEnds:10});
  }
  const saved=()=>storage.get('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX);
  for(let i=0;i<10;i++)tick();assert(!drawn,'分包返回前绘制了图片');
  if(mode==='subpackageFailure')subpackage.fail();else{subpackage.success();assert(!drawn,'图片解码前绘制');pending.forEach(f=>f());await Promise.resolve();await Promise.resolve();}
  tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
- assert(texts.includes('卷个干净')&&(migrate?texts.includes('总分 1600'):!texts.includes('总分 0')),'微信首页未渲染、首屏残留零分或旧总分丢失');
+ assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净'))&&(migrate?texts.includes('总分 1600'):!texts.includes('总分 0')),'微信首页未渲染、首屏残留零分或旧总分丢失');
  // 所有点按都走start→end；每次重复10次end，声音开关必须仍只切换一次。
  cancelProbe(false);cancelProbe(true);
  // 胶囊下方才允许点按按钮。
  touch(307,layout.header.y+24);assert(texts.includes('设置'),'设置入口无法点按');
  assert(texts.includes(migrate?'声音关':'声音开'),'音效迁移错误');action(migrate?'声音关':'声音开');assert(saved().soundEnabled===migrate,'声音设置未保存');action(migrate?'声音开':'声音关');assert(saved().soundEnabled===!migrate,'声音无法恢复');action('返回');
  action('选择关卡');assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
- action(migrate?'继续游戏':'开始游戏');assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
+ if(migrate)action('继续游戏');else{
+  const start=trayHomeLayout(layout.height,layout.top,layout.bottom).start;
+  touch(start.x+start.w/2,start.y+start.h/2);
+ }
+ assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
  if(!migrate)assert(texts.includes('同色三卷，收成一包。'),'首次收纳教学缺失');
  // 从暂停音效开关、重来、继续与切后台恢复。
  action('暂停');assert(texts.includes('倒计时已暂停'),'暂停未显示计时');action(migrate?'声音关':'声音开');assert(saved().soundEnabled===migrate,'局内音效未保存');action(migrate?'声音开':'声音关');action('重来');assert(texts.includes(migrate?'第 3 关':'第 1 关'),'重来失败');
@@ -71,11 +75,11 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
   if(n===1)assert(saved().companionCat==='calico','首次邀请未带上花花');
  }
  const expectedTotal=migrate?perfectTotal-1100:perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes('已通关 20 / 20')&&saved().currentLevel===20,'终局总分或进度错误');
- action('通关成绩');assert(texts.includes('选择关卡'),'完结选关失败');action('返回');assert(texts.includes('都卷完了'),'选关返回错误');action('回到首页');assert(texts.includes('卷个干净'),'完结回首页失败');
+ action('通关成绩');assert(texts.includes('选择关卡'),'完结选关失败');action('返回');assert(texts.includes('都卷完了'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'完结回首页失败');
 
- action('继续游戏');action('加一格');action('算了');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
+ action('继续游戏');action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
  action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(20),'主线扩格未保存');
- action('打乱');action('模拟看视频');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
+ action('打乱');action('免费打乱');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
  action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(20)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
  const last=levels[19],id=createStorageSolver(last).solve([],7)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
  touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);tick(1200);action('撤回一步');action('撤回');assert(saved().mainTray.current.events.at(-1).kind==='undo','主线撤回未保存');

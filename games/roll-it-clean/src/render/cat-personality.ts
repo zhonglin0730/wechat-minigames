@@ -34,6 +34,8 @@ function easeBetween(age:number,start:number,end:number){
  return t*t*(3-2*t);
 }
 export function catCatchSprite(art:ArtAssets,id:CatId,reach:number,age:number,reduced=false){
+ if(art.images.catsPaperCut)return;
+ if(id==='orange'&&art.images.orangeApproved)return;
  const {asset,ready,contact,hold}=catCatchClips[id],image=art.images[asset];
  if(!image||(reach<=0&&age>=680))return;
  const frame=reduced?5:reach>0?(reach<.18?0:reach<ready?1:2):age<contact?3:age<hold?4:5;

@@ -23,7 +23,14 @@ export function paperTexture(c:CanvasContext,r:Rect,art?:ArtAssets){
  for(let i=0;i<2100;i++){seed=(seed*1664525+1013904223)>>>0;const x=r.x+(seed%10000)/10000*r.w;seed=(seed*1664525+1013904223)>>>0;const y=r.y+(seed%10000)/10000*r.h;c.fillStyle=i%3?'#786c5210':'#ffffff70';c.fillRect(x,y,i%4===0?1.5:.65,.5);}
 }
 export function paperPanel(c:CanvasContext,r:Rect){
- c.save();c.shadowColor='#342b2020';c.shadowBlur=10;c.shadowOffsetY=4;c.fillStyle='#faf8f0';c.fillRect(r.x,r.y,r.w,r.h);c.shadowColor='transparent';c.strokeStyle='#ded8c7';c.lineWidth=.7;c.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);c.restore();
+ c.save();paperCutPath(c,r,9);c.shadowColor='#49302138';c.shadowBlur=8;c.shadowOffsetY=4;
+ c.fillStyle='#ffefd4';c.fill();c.shadowColor='transparent';c.strokeStyle='#b99b755e';c.lineWidth=.8;c.stroke();c.restore();
+}
+export function paperCutPath(c:CanvasContext,{x,y,w,h}:Rect,cut:number){
+ const edge=Math.max(0,Math.min(cut,w*.24,h*.44));
+ c.beginPath();c.moveTo(x+edge,y);c.lineTo(x+w-edge,y);c.lineTo(x+w,y+edge);
+ c.lineTo(x+w,y+h-edge);c.lineTo(x+w-edge,y+h);c.lineTo(x+edge,y+h);
+ c.lineTo(x,y+h-edge);c.lineTo(x,y+edge);c.closePath();
 }
 /** 概念图的阳台和茶室底边画入了猫；场景层只取完整的上半部环境。 */
 export function paperRoomTile(image:{width:number;height:number},scene:number):Rect{
@@ -64,26 +71,31 @@ export function paperRoom(c:CanvasContext,r:Rect,art:ArtAssets,scene:number,crea
  c.save();const light=c.createLinearGradient(0,0,360,r.h);light.addColorStop(0,'#fffbee08');light.addColorStop(.5,'#fff9e700');light.addColorStop(1,'#c9ac7920');c.fillStyle=light;c.fillRect(r.x,r.y,r.w,r.h);c.restore();
 }
 export function paperButton(c:CanvasContext,r:Rect,primary=false,art?:ArtAssets){
- const skin=art?.images.paperLabels;
- if(skin&&r.w>=70&&r.h>=32){
-  const {x,y,w,h}=r,sw=primary?226:197,sy=primary?0:80,sh=primary?66:56,cap=Math.min(h*.52,w*.22),s=h/sh;
-  c.save();c.beginPath();c.moveTo(x+cap,y+2);c.lineTo(x+w-cap,y+2);c.bezierCurveTo(x+w-cap*.35,y-1,x+w-cap*.38,y+h*.16,x+w-5,y+h*.27);c.bezierCurveTo(x+w+2,y+h*.35,x+w+2,y+h*.64,x+w-5,y+h*.74);c.bezierCurveTo(x+w-cap*.4,y+h*.84,x+w-cap*.35,y+h-1,x+w-cap,y+h-2);c.lineTo(x+cap,y+h-2);c.bezierCurveTo(x+cap*.35,y+h-1,x+cap*.4,y+h*.84,x+5,y+h*.74);c.bezierCurveTo(x-2,y+h*.64,x-2,y+h*.35,x+5,y+h*.27);c.bezierCurveTo(x+cap*.38,y+h*.16,x+cap*.35,y-1,x+cap,y+2);c.closePath();
-  c.shadowColor='#57402732';c.shadowBlur=3;c.shadowOffsetY=2;c.fillStyle=primary?'#245747':'#f8e8ce';c.fill();c.shadowColor='transparent';c.clip();
-  c.drawImage(skin,0,sy,37,sh,x,y,cap,h);
-  c.fillStyle=primary?'#295b40':'#fae1c2';c.fillRect(x+cap,y,w-cap*2,h);c.globalAlpha=.055;paperMaterial(c,art,primary?2:6,{x:x+cap,y,w:w-cap*2,h});c.globalAlpha=1;
-  // 中部只复用无文字的上下纸边，避免窄纹理条重复成栅格。
-  c.drawImage(skin,37,sy,sw-74,9,x+cap,y,w-cap*2,9*s);
-  c.drawImage(skin,37,sy+sh-9,sw-74,9,x+cap,y+h-9*s,w-cap*2,9*s);
-  c.drawImage(skin,sw-37,sy,37,sh,x+w-cap,y,cap,h);c.restore();return;
- }
- c.save();const {x,y,w,h}=r,radius=Math.min(20,h*.42);
- c.beginPath();c.moveTo(x+radius,y+1);c.lineTo(x+w-radius,y+1);c.quadraticCurveTo(x+w-1,y+1,x+w-1,y+radius);c.lineTo(x+w-1,y+h-radius-2);c.quadraticCurveTo(x+w-1,y+h-2,x+w-radius,y+h-2);c.lineTo(x+radius,y+h-2);c.quadraticCurveTo(x+1,y+h-2,x+1,y+h-radius-2);c.lineTo(x+1,y+radius);c.quadraticCurveTo(x+1,y+1,x+radius,y+1);c.closePath();
- c.shadowColor=primary?'#30453738':'#70522d25';c.shadowBlur=4;c.shadowOffsetY=2;c.fillStyle=primary?paperPalette.teal:'#fcf2dd';c.fill();c.shadowColor='transparent';
- c.strokeStyle=primary?'#214c42':'#d3ba92';c.lineWidth=.9;c.stroke();
- c.clip();c.globalAlpha=primary?.22:.2;paperMaterial(c,art,primary?2:6,r);c.globalAlpha=1;
- c.strokeStyle=primary?'#b6c8ab40':'#fffaf2c0';c.lineWidth=.7;c.beginPath();c.moveTo(x+radius,y+3);c.lineTo(x+w-radius,y+3);c.quadraticCurveTo(x+w-4,y+3,x+w-4,y+radius);c.stroke();c.restore();
+ const {x,y,w,h}=r,cut=primary?Math.min(18,h*.31):Math.min(8,h*.20);
+ c.save();paperCutPath(c,r,cut);
+ c.shadowColor=primary?'#1c3e323d':'#7357332a';c.shadowBlur=5;c.shadowOffsetY=2.5;
+ const grad=c.createLinearGradient(x,y,x,y+h);
+ if(primary){grad.addColorStop(0,'#245540');grad.addColorStop(.52,'#174633');grad.addColorStop(1,'#103827');}
+ else{grad.addColorStop(0,'#fff6e5');grad.addColorStop(.55,'#faebd1');grad.addColorStop(1,'#f2dec0');}
+ c.fillStyle=grad;c.fill();c.shadowColor='transparent';
+ c.strokeStyle=primary?'#1a3f34':'#d2b890';c.lineWidth=1;c.stroke();
+ c.clip();c.globalAlpha=primary?.30:.27;paperMaterial(c,art,primary?2:6,r);c.globalAlpha=1;
+ c.strokeStyle=primary?'#b9d1be36':'#ffffffb8';c.lineWidth=.8;
+ const inset=cut;
+ c.beginPath();c.moveTo(x+inset,y+3.5);c.lineTo(x+w-inset,y+3.5);c.stroke();
+ c.restore();
 }
 export function paperCat(c:CanvasContext,art:ArtAssets,id:CatId,r:Rect){
+ const paperCut=art.images.catsPaperCut;
+ if(paperCut){
+  const index=atlasOrder.indexOf(id),cell=paperCut.width/4,size=Math.min(r.w,r.h);
+  c.drawImage(paperCut,index%4*cell,Math.floor(index/4)*cell,cell,cell,r.x+(r.w-size)/2,r.y+r.h-size,size,size);
+  return true;
+ }
+ if(id==='orange'&&art.images.orangeApproved){
+  const image=art.images.orangeApproved,w=Math.min(r.w,r.h*image.width/image.height),h=w*image.height/image.width;
+  c.drawImage(image,r.x+(r.w-w)/2,r.y+r.h-h,w,h);return true;
+ }
  const image=art.images.cats;if(!image)return false;
  const index=atlasOrder.indexOf(id),unit=image.width/1774,sh=image.height/2;
  // 角色 v2 以源图 1774 px 的透明间隙分格，保留小橘的宽肚、团团和糯糯的尾巴。

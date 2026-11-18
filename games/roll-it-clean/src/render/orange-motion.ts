@@ -1,6 +1,7 @@
 import type {ArtAssets,CanvasContext} from './types';
 import type {Rect} from './layout';
 import type {CatMoment} from './cat-personality';
+import {paperCat} from './paper';
 const clips={
  idle:{key:'orangeIdle',durations:[1100,850,95,150,100,1700],bounds:[[17,21,468,436],[12,22,470,435],[10,22,470,435],[16,22,470,436],[13,22,469,436]]},
  pet:{key:'orangePet',durations:[70,100,160,220,140,240],bounds:[[20,27,465,438],[17,39,468,426],[17,43,468,422],[18,43,467,422],[18,38,467,427]]},
@@ -13,6 +14,14 @@ export function orangePose(clock:number,moment:CatMoment,age:number,reduced=fals
  return {selected,clip,frame:index===5?0:index};
 }
 export function drawOrangeMotion(ctx:CanvasContext,art:ArtAssets,r:Rect,clock:number,moment:CatMoment='greeting',age=Infinity,reduced=false){
+ if(art.images.catsPaperCut)return paperCat(ctx,art,'orange',r);
+ const approved=art.images.orangeApproved;
+ if(approved){
+  const w=Math.min(r.w,r.h*approved.width/approved.height),h=w*approved.height/approved.width;
+  const breath=reduced?0:Math.sin(clock/3600*Math.PI*2)*.009;
+  ctx.save();ctx.translate(r.x+r.w/2,r.y+r.h);ctx.scale(1,1+breath);
+  ctx.drawImage(approved,-w/2,-h,w,h);ctx.restore();return true;
+ }
  const poseMoment=moment==='catch'&&art.images.orangeCatch?'greeting':moment;
  const p=orangePose(clock,poseMoment,age,reduced),image=art.images[p.clip.key];if(!image)return false;
  const [x,y,w,h]=p.clip.bounds[p.frame],unit=image.width/1536,scale=Math.min(r.w/480,r.h/460),breath=!reduced&&p.selected==='idle'?Math.sin(clock/4200*Math.PI*2)*.008:0;

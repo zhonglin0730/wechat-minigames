@@ -19,6 +19,7 @@ export function auditPaperSources(){
  const added=[...new Set([...diff.filter(p=>!baselinePaths.has(p)),...git('ls-files','--others','--exclude-standard','-z','--','.')])];
  const newFiles=['src/platform/paper.ts','src/render/paper.ts','src/render/cat-personality.ts','tests/paper-cats.test.ts','scripts/paper-scope.mjs','scripts/prepare-paper-assets.mjs','scripts/verify-paper-browser.mjs','scripts/capture-paper-ribbons.mjs','assets/paper/manifest.json'];
  newFiles.push('scripts/verify-paper-finish.mjs');
+ newFiles.push('src/render/paper-cut-home.ts','scripts/prepare-home-composition.mjs','scripts/prepare-home-paper-details.mjs','scripts/prepare-home-roll.mjs','scripts/prepare-home-wordmark.mjs','scripts/prepare-orange-approved.mjs','scripts/prepare-paper-cut-cats.mjs','scripts/verify-home-paper-motion.mjs','scripts/verify-paper-cut-home.mjs');
  newFiles.push('scripts/audit-mainline.mjs');
  newFiles.push('scripts/a3-recorder.mjs','scripts/freeze-a3.mjs','scripts/analyze-a3.mjs','scripts/smoke-a3.mjs','tests/a3.test.mjs','docs/playtest/a3-host-guide.md','docs/playtest/a3-record-template.csv','docs/playtest/examples/a3-example.csv');
  newFiles.push(...added.filter(buildOutput),'docs/roadmap-20261110.md');

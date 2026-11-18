@@ -4,9 +4,22 @@ import {CAT_COLLECTION_PLAYTEST_V1_1 as rules} from '../src/core/cat-collection'
 import {catPersonalityCopy} from '../src/copy';
 import {createCatPerformance,catMotion,catCatchClips,catCatchSprite,catBundlePose,drawCatCatch} from '../src/render/cat-personality';
 import {paperCat} from '../src/render/paper';
+import {drawOrangeMotion} from '../src/render/orange-motion';
 import {createArtAssets,loadArt} from '../src/platform/clay';
 import {paperFiles} from '../src/platform/paper';
 import type {CanvasContext} from '../src/render/types';
+it('已认可小橘在待机、摸头与接包中保持同一形象，不切回旧动作猫',()=>{
+ const approved={width:809,height:439},old={width:864,height:576};
+ const art={images:{orangeApproved:approved,orangeIdle:old,orangePet:old,orangeWin:old,orangeCatch:old},failed:[],status:'ready' as const};
+ const drawImage=vi.fn(),ctx={drawImage,save:vi.fn(),restore:vi.fn(),translate:vi.fn(),scale:vi.fn()} as unknown as CanvasContext;
+ const r={x:0,y:0,w:102,h:98};
+ for(const moment of ['greeting','pet','catch','win'] as const){
+  expect(drawOrangeMotion(ctx,art,r,400,moment,100)).toBe(true);
+  expect(drawImage.mock.lastCall?.[0]).toBe(approved);
+ }
+ expect(catCatchSprite(art,'orange',.8,50)).toBeUndefined();
+ expect(paperCat(ctx,art,'orange',r)).toBe(true);expect(drawImage.mock.lastCall?.[0]).toBe(approved);
+});
 it('构建清单与运行加载完全一致，历史素材不混进试玩包',()=>{
  const {assets}=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
  expect(Object.fromEntries(assets.map((a:{name:string;file:string})=>[a.name,a.file]))).toEqual(paperFiles);

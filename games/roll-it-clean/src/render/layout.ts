@@ -22,12 +22,16 @@ export function trayPlayLayout(height:number,top:number,bottom:number){
  return {board,rack,companion,speech,actions,compact};
 }
 export function trayHomeLayout(height:number,top:number,bottom:number){
- const contentTop=top+64,usable=height-bottom-14-contentTop;
- const heroH=Math.max(108,Math.min(202,usable-248)),y=contentTop+Math.max(0,(usable-heroH-244)*.42);
- const foot=y+73+heroH;
- return {titleY:y+49,titleSize:heroH<160?38:44,noteY:y+73,foot,
-  portrait:{x:126,y:foot-heroH+9,w:168,h:heroH-9},stillLife:{x:24,y:foot-116,w:148,h:115},
-  start:{x:57,y:foot+34,w:246,h:55},linksY:foot+101,statusY:foot+164};
+ const compact=height-top-bottom<650;
+ const startY=height-bottom-(compact?111:132);
+ const rackY=startY-(compact?83:101);
+ const heroTop=top+24,heroH=rackY-heroTop+3;
+ const wordmarkW=compact?Math.min(112,Math.max(98,heroH*.35)):171;
+ return {wordmark:{x:15,y:top+(compact?56:54),w:wordmarkW,h:wordmarkW*400/412},
+  hero:{x:0,y:heroTop,w:360,h:heroH},
+  portrait:{x:-102,y:heroTop+heroH*(compact?.46:.39),w:255,h:heroH*.36},
+  rack:{x:14,y:rackY,w:332,h:compact?56:68},
+  start:{x:18,y:startY,w:324,h:compact?65:75},linksY:height-bottom-45,statusY:startY-8};
 }
 export function clearLayout(height:number,top:number,bottom:number){
  const h=Math.min(620,height-top-bottom-24),y=top+(height-top-bottom-h)/2,compact=h<500;

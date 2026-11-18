@@ -1,5 +1,13 @@
 # 交接
 
+首页动效只改入架卷的绘制位置。原来分别位移猫和大卷会让纸边、卷口和投影脱节。正常档用无字主插画保留这些接触关系，其他陪伴猫继续按真实选择绘制。用 `scripts/verify-paper-cut-home.mjs` 检查开场不同帧的上半屏像素相同，并核对第三格确实入卷。
+
+纸切猫咪源稿位于 `concepts-cats/paper/cats-paper-cut-source.png`。`scripts/prepare-paper-cut-cats.mjs` 按两排各自的实际透明间隙切格再压图。首页小橘和架子从确认稿中单独取出，由 `scripts/prepare-home-paper-details.mjs` 复现，原稿不当整页背景。换全身猫图时必须同时检查接包分支和图鉴，避免混回旧立绘。
+
+纸切首页的朱橘四字是固定标志，保留参考图的字形与纸纹，由 `scripts/prepare-home-wordmark.mjs` 提取为透明图。开始、继续和各菜单仍从真实状态绘制。微信桩对首页同时核对标志绘制与资源失败后的文字回退。
+
+首页候选稿曾连到旧独立 HTML，进关后会恢复旧猫。2026-11-18 已把纸切首页与认可的小橘独立透明素材接入正常共享 Canvas。首页、局内、图鉴走原陪伴猫链路；新素材就绪时，旧小橘接包帧也必须让位，避免瞬间变脸。保留八猫原图集和既有存档键。复跑 `node scripts/verify-paper-cut-home.mjs`，从正常 `artifacts/paper-v1/play.html` 点开始、实触三卷、退出后刷新续玩，并以隔离拥有档检查非橘猫。图稿拆成无字卷纸素材，卷口区域等比，只有上端长纸伸缩；菜单、标题与按钮继续实时绘制。旧独立样稿留作历史对照。
+
 ## A3 本机记录与新人小轮
 
 - A3 冻结目录为 `artifacts/paper-v1/mainline/a3-playtest/build/`，`freeze.json` 同时记录 HEAD、源码清单与逐产物 SHA-256。只拷运行清单中的纸艺资源。记录器在冻结 HTML 中由 `?a3=匿名编号` 加载，不接入 `src`、普通 Web 或微信依赖图。`fresh=1` 仅在专用 origin 开测时清理游戏前缀的旧/新档，随后移除 URL 参数，避免刷新重置；同编号已有记录时先保留导出并换编号。
