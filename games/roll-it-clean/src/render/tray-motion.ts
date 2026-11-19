@@ -10,9 +10,10 @@ import {ribbonColors} from './paper';
 const clamp=(t:number)=>Math.max(0,Math.min(1,t));
 const ease=(t:number)=>1-(1-clamp(t))**3;
 const smooth=(t:number)=>t*t*(3-2*t);
-const GATHER=140,TIE=110,PASS=330,REACH=150;
+const LAND=110,GATHER=140,TIE=110,PASS=330,REACH=150;
+export function restingBundleSize(art:ArtAssets){return art.images.catsPaperCut?{w:46,h:33}:{w:62,h:44};}
 interface Transfer {
- id:string;at:number;rollMs:number;arrival:number;settled:number;end:number;
+ id:string;at:number;rollMs:number;arrival:number;packStart:number;settled:number;end:number;
  from:{x:number;y:number};before:string[];after:string[];pack:string[];
  packedBefore:number;packedAfter:number;color:number;slotIndex:number;landed:boolean;tied:boolean;delivered:boolean;
 }
@@ -22,18 +23,22 @@ export function createTrayMotion(){
  let transfers:Transfer[]=[];
  const busy=(now:number)=>transfers.some(f=>now<f.end);
  const pendingPack=(now:number)=>transfers.some(f=>f.pack.length&&now<f.settled);
+ const packing=(now:number)=>transfers.some(f=>f.pack.length&&now>=f.packStart&&now<f.settled);
  function view(now:number,state:StorageBoard){
   if(!transfers.length)return {tray:state.tray,packed:state.packed};
   const settled=transfers.filter(f=>now>=f.settled).at(-1),first=transfers[0];
   return {tray:settled?.after??first.before,packed:settled?.packedAfter??first.packedBefore};
  }
- return {busy,view,pendingPack,clear(){transfers=[];},
+ return {busy,view,pendingPack,packing,clear(){transfers=[];},
   take(level:Level,id:string,before:StorageBoard,after:StorageBoard,board:Rect,layout:BoardLayout,now:number){
    if(!busy(now)&&transfers.every(f=>f.landed&&(!f.pack.length||f.delivered)))transfers=[];
    const ribbon=level.ribbons.find(r=>r.id===id)!,p=paperPoint(ribbon,ribbon.from==='start'?ribbon.length:0,ribbon.width/2),rollMs=rollDuration(ribbon.length);
    const pack=after.packed>before.packed?[...before.tray,id].filter(n=>level.ribbons.find(r=>r.id===n)!.color===ribbon.color):[];
-   const previous=transfers.at(-1),arrival=Math.max(now+rollMs+175,previous?previous.settled+62:0),settled=arrival+(pack.length?GATHER+TIE:0);
-   transfers.push({id,at:now,rollMs,arrival,settled,end:settled+(pack.length?PASS:110),
+   const previous=transfers.at(-1),arrival=Math.max(now+rollMs+175,previous?previous.settled+62:0);
+   // A full rack uses the matching compartment directly. Otherwise the third roll has its own landing.
+   const packStart=arrival+(pack.length&&!before.fullMatch?LAND:0);
+   const settled=packStart+(pack.length?GATHER+TIE:0);
+   transfers.push({id,at:now,rollMs,arrival,packStart,settled,end:settled+(pack.length?PASS:LAND),
     from:{x:board.x+layout.boardX+p.x*layout.boardScale,y:board.y+layout.boardY+p.y*layout.boardScale},
     before:before.tray,after:after.tray,pack,packedBefore:before.packed,packedAfter:after.packed,color:ribbon.color,
     slotIndex:before.fullMatch?before.tray.indexOf(pack[0]):before.tray.length,landed:false,tied:false,delivered:false});
@@ -53,13 +58,22 @@ export function createTrayMotion(){
   deliveries(now:number){
    const ready=transfers.filter(f=>f.pack.length&&!f.delivered&&now>=f.end);
    for(const f of ready)f.delivered=true;
-   return ready.map(f=>({color:f.color,packed:f.packedAfter}));
+   return ready.map(f=>({color:f.color,packed:f.packedAfter,at:f.end}));
   },
   draw(c:CanvasContext,art:ArtAssets,level:Level,state:StorageBoard,rack:Rect,catchPoint:{x:number;y:number},now:number,reduced=false,matchColor?:number){
    storageRack(c,art,rack,[],state.capacity);
    const cell=(rack.w-12)/8,slot=(i:number)=>({x:rack.x+6+i*cell+1,y:rack.y+7,w:cell-3,h:rack.h-15});
    const color=(id:string)=>level.ribbons.find(p=>p.id===id)!.color;
-   const roll=(id:string,r:Rect)=>smallPaperRoll(c,art,color(id),r);
+   function roll(id:string,r:Rect){
+    // Anchor the fiber pattern to the roll itself in flight, on the rack, and while gathering.
+    c.save();c.translate(r.x,r.y);
+    smallPaperRoll(c,art,color(id),{x:0,y:0,w:r.w,h:r.h});
+    c.restore();
+   }
+   function land(r:Rect,elapsed:number){
+    const bounce=Math.sin(Math.PI*clamp(elapsed/LAND));
+    return {...r,y:r.y-bounce*2.5};
+   }
    function mark(r:Rect,index:number,waiting=false){
     c.save();c.globalAlpha=waiting?.55:.9;c.strokeStyle=ribbonColors[index];c.lineWidth=1.3;
     if(waiting)c.setLineDash([3,3]);
@@ -71,8 +85,8 @@ export function createTrayMotion(){
     }else c.fillRect(r.x+r.w*.22,r.y+r.h-1,r.w*.56,3);
     c.restore();
    }
-   const display=view(now,state),gather=transfers.find(f=>f.pack.length&&now>=f.arrival&&now<f.settled);
-   const staged=transfers.filter(f=>f.pack.length&&now<f.settled),reserved=new Set<number>();
+   const display=view(now,state),gather=transfers.find(f=>f.pack.length&&now>=f.packStart&&now<f.settled);
+   const staged=transfers.filter(f=>f.pack.length&&now>=f.arrival&&now<f.settled),reserved=new Set<number>();
    if(!reduced)for(const f of transfers){
     const i=f.before.length;
     if(now>=f.arrival||i<display.tray.length||i>=state.capacity||reserved.has(i))continue;
@@ -84,8 +98,7 @@ export function createTrayMotion(){
     const r=slot(i),old=shift?.before.indexOf(id)??-1;
     if(old>=0)r.x=slot(old).x+(r.x-slot(old).x)*ease((now-shift!.settled)/140);
     const landed=transfers.find(f=>f.id===id&&!f.pack.length&&now>=f.arrival&&now<f.end);
-    if(landed){const bounce=Math.sin((now-landed.arrival)/110*Math.PI);r.y-=bounce*2.5;r.h-=bounce*2;}
-    roll(id,r);
+    roll(id,landed?land(r,now-landed.arrival):r);
     if(color(id)===matchColor||staged.some(f=>f.pack.includes(id)))mark(r,color(id));
    }
    if(reduced)return;
@@ -97,7 +110,12 @@ export function createTrayMotion(){
      c.rotate((1-e)*-.34);roll(f.id,{x:-destination.w/2,y:-destination.h/2,w:destination.w,h:destination.h});c.restore();
     }
     if(!f.pack.length||now<f.arrival||now>=f.end)continue;
-    const packed=now-f.arrival,slots=f.pack.map(id=>slot(id===f.id?f.slotIndex:f.before.indexOf(id)));
+    if(now<f.packStart){
+     roll(f.id,land(destination,now-f.arrival));
+     mark(destination,f.color);
+     continue;
+    }
+    const packed=now-f.packStart,slots=f.pack.map(id=>slot(id===f.id?f.slotIndex:f.before.indexOf(id)));
     const cx=slots.reduce((n,s)=>n+s.x+s.w/2,0)/3,cy=rack.y+10;
     if(packed<GATHER){
      const t=smooth(packed/GATHER),cells=paperBundleCells({x:cx-31,y:cy-22,w:62,h:44});
@@ -105,14 +123,15 @@ export function createTrayMotion(){
     }else{
      const tie=ease((packed-GATHER)/TIE),t=smooth(clamp((now-f.settled)/PASS));
      const x=cx+(catchPoint.x-cx)*t,y=cy+(catchPoint.y-cy)*t-22*Math.sin(Math.PI*t);
-     const arc=Math.sin(t*Math.PI),w=62+arc*4,h=44+arc*3;
+     const arc=Math.sin(t*Math.PI),rest=restingBundleSize(art);
+     const w=62+(rest.w-62)*t+arc*4,h=44+(rest.h-44)*t+arc*3;
      c.save();c.translate(x,y);c.rotate(-.11*arc);paperBundle(c,art,f.color,{x:-w/2,y:-h/2,w,h},tie);c.restore();
     }
    }
   },
   state(now:number){
    const active=transfers.filter(f=>now<f.end),f=active[0];
-   return {busy:!!f,active:active.length,pendingPack:pendingPack(now),phase:!f?'idle':now<f.at+f.rollMs?'rolling':now<f.arrival?'flying':!f.pack.length?'landing':now<f.settled?'packing':'passing'};
+   return {busy:!!f,active:active.length,pendingPack:pendingPack(now),phase:!f?'idle':now<f.at+f.rollMs?'rolling':now<f.arrival?'flying':!f.pack.length||now<f.packStart?'landing':now<f.settled?'packing':'passing'};
   },
  };
 }

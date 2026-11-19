@@ -3,6 +3,7 @@
   "assets": [
     {"name":"homeHero","file":"home-hero-composition.webp","width":852,"height":1189,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
     {"name":"homeStartPrint","file":"home-start-print.webp","width":782,"height":199,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
+    {"name":"homeContinuePrint","file":"home-continue-print.webp","width":782,"height":199},
     {"name":"catsPaperCut","file":"cats-paper-cut.webp","width":1536,"height":768,"source":"concepts-cats/paper/cats-paper-cut-source.png"},
     {"name":"homeOrangePeek","file":"home-orange-peek.webp","width":324,"height":362},
     {"name":"homePaperRack","file":"home-paper-rack.webp","width":804,"height":165},

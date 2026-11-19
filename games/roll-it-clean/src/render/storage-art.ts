@@ -36,11 +36,20 @@ export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[]
   c.fillStyle='#fff5df';c.fillRect(x+w,y,2,h);c.fillRect(x,y+h-1,w,1);
   if(i<colors.length)smallPaperRoll(c,art,colors[i],{x:x+1,y,w:w-1,h});
   if(i===7&&capacity===7){
-   c.fillStyle='#d8dfce';c.fillRect(x,y,w,h);paperMaterial(c,art,5,{x,y,w,h});c.fillStyle='#e6ebdbb8';c.fillRect(x,y,w,h);
-   c.strokeStyle='#60736588';c.lineWidth=.7;c.beginPath();c.moveTo(x+1,y+1);c.lineTo(x+w-8,y+1);c.lineTo(x+w-1,y+8);c.lineTo(x+w-1,y+h-1);c.stroke();
-   c.fillStyle='#bbc8b1';c.beginPath();c.moveTo(x+w-8,y);c.lineTo(x+w-8,y+8);c.lineTo(x+w,y+8);c.closePath();c.fill();
-   c.fillStyle=paperPalette.teal;c.beginPath();c.moveTo(x+w/2-3,y+7);c.lineTo(x+w/2+4,y+11);c.lineTo(x+w/2-3,y+15);c.closePath();c.fill();
-   c.font=paperFont(12);c.textAlign='center';c.fillText('+1',x+w/2,y+h-5);
+   // 第八格与首页架图中的浅橄榄绿折纸信封盖保持一致。
+   const rackImg=art.images.homePaperRack;
+   if(rackImg){
+    const sx=rackImg.width*683/804,sy=rackImg.height*19/165,sw=rackImg.width*98/804,sh=rackImg.height*127/165;
+    c.drawImage(rackImg,sx,sy,sw,sh,x,y,w,h);
+   }else{
+    c.fillStyle='#9ca979';c.fillRect(x,y,w,h);
+    c.save();c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);
+    c.quadraticCurveTo(x+w-2,y+h*.34,x+w/2,y+h*.38);
+    c.quadraticCurveTo(x+2,y+h*.34,x,y);c.closePath();
+    c.shadowColor='#34442a77';c.shadowBlur=2;c.shadowOffsetY=2;c.fillStyle='#c4ce9b';c.fill();
+    c.shadowColor='transparent';c.beginPath();c.ellipse(x+w/2,y+h*.37,w*.15,w*.12,0,0,Math.PI*2);c.fill();
+    c.restore();
+   }
   }
  }
  c.fillStyle='#f7ead1';c.fillRect(r.x,r.y+r.h-4,r.w,3);c.fillStyle='#c6ab80';c.fillRect(r.x+1,r.y+r.h-1,r.w-2,1);

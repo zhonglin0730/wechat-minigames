@@ -19,7 +19,7 @@ export interface CanvasContext {
  createLinearGradient(x1:number,y1:number,x2:number,y2:number):CanvasGradient;
  drawImage(image:any,...coordinates:number[]):void;
 }
-export type ArtKey='homeHero'|'homeStartPrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'paperLabels'|'invitation';
+export type ArtKey='homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'paperLabels'|'invitation';
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
 export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie',combo?:number):void;}

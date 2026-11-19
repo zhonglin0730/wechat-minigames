@@ -12,26 +12,63 @@ function layer(c:CanvasContext,art:ArtAssets,index:number,points:number[][],r:Re
  c.save();polygon(c,points);c.shadowColor='#482b2455';c.shadowBlur=9;c.shadowOffsetY=5;c.fillStyle=['#e95629','','#174e3b'][index]??'#f6e5c6';c.fill();c.shadowColor='transparent';c.clip();
  paperMaterial(c,art,index,r);c.fillStyle=index===2?'#063c2990':'#f548183c';c.fillRect(r.x,r.y,r.w,r.h);c.restore();
 }
-export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:Rect,drawCat:(r:Rect)=>void,time:number,reduced=false,orange=false){
+const heroWidth=852,lowerStart=505,lowerSource=684;
+function heroLower(r:Rect){
+ const h=Math.min(r.h*.64,lowerSource*r.w/heroWidth);
+ return {y:r.y+r.h-h,h};
+}
+export function homeOrangeTouchRect(r:Rect):Rect{
+ const lower=heroLower(r),scale=lower.h/lowerSource;
+ return {x:r.x,y:lower.y+18*scale,w:132,h:355*scale};
+}
+function smoothstep(t:number){const v=Math.min(1,Math.max(0,t));return v*v*(3-2*v);}
+export function homeOrangeGesture(age:number,reduced=false){
+ if(reduced||age<0||age>=730)return {blink:0,roll:0};
+ const blink=smoothstep(age/145)*(1-smoothstep((age-265)/215));
+ const phase=Math.max(0,Math.min(1,(age-300)/430));
+ return {blink,roll:Math.sin(Math.PI*phase)*(1-phase)};
+}
+function drawOrangeBlink(c:CanvasContext,blink:number){
+ if(blink<=0)return;
+ // Source coordinates of the two eyes in the lower part of the approved illustration.
+ for(const [x,y,w,h] of [[86,712,88,79],[230,670,67,70]]){
+  c.save();c.translate(x,y);c.scale(w,h);
+  c.beginPath();c.moveTo(.02,.58);c.bezierCurveTo(.14,.12,.44,0,.71,.11);
+  c.bezierCurveTo(.96,.23,1.03,.49,.94,.72);
+  c.bezierCurveTo(.84,.95,.6,1.02,.36,.97);
+  c.bezierCurveTo(.13,.93,.03,.76,.02,.58);c.closePath();c.clip();
+  const edge=.02+.99*blink;
+  const lid=c.createLinearGradient(0,0,0,1);
+  lid.addColorStop(0,'#e68131');lid.addColorStop(1,'#f2aa5b');
+  c.fillStyle=lid;c.fillRect(0,0,1.05,edge);
+  c.strokeStyle='#873e1f';c.lineWidth=.042;
+  const seam=Math.min(.72,edge);
+  c.beginPath();c.moveTo(.06,seam+.04);c.quadraticCurveTo(.48,seam+.24,.95,seam-.07);c.stroke();
+  c.restore();
+ }
+}
+export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:Rect,drawCat:(r:Rect)=>void,orange=false,blink=0){
  const {y,h}=r,tip=y+h*.72;
  const composition=orange&&art.images.homeHero;
  if(composition){
   // Keep the lower art nearly proportional and use the long sheet above it to absorb short-screen height.
-  const lowerSource=684;
-  const lowerHeight=Math.min(h*.64,lowerSource*360/composition.width);
-  const upperHeight=h-lowerHeight;
-  c.drawImage(composition,0,0,composition.width,505,0,y,360,upperHeight);
-  c.drawImage(composition,0,505,composition.width,lowerSource,0,y+upperHeight,360,lowerHeight);
+  const lower=heroLower(r);
+  c.drawImage(composition,0,0,composition.width,lowerStart,r.x,y,r.w,lower.y-y);
+  c.drawImage(composition,0,lowerStart,composition.width,lowerSource,r.x,lower.y,r.w,lower.h);
+  if(blink>0){
+   c.save();c.translate(r.x,lower.y);c.scale(r.w/heroWidth,lower.h/lowerSource);c.translate(0,-lowerStart);
+   drawOrangeBlink(c,blink);c.restore();
+  }
   return;
  }
  // The cut, cat and upper sheet share one diagonal. The cat is drawn first, then
  // occluded by the near paper edge; its body never floats over the opening.
  const edge=y+h*(h<400?.83:.72),peek=orange&&art.images.homeOrangePeek;
  const rise=peek?56:h*.23;
- layer(c,art,2,[[0,edge],[360,y+h*.41],[360,y+h*.52],[158,y+h-20],[0,y+h-20]],r);
+ layer(c,art,2,[[0,edge-18],[360,y+h*.36],[360,y+h*.58],[175,y+h-16],[0,y+h-16]],r);
  if(!peek)drawCat(portrait);
- c.save();polygon(c,[[0,edge],[151,edge-rise],[160,edge-rise+h*.08],[0,edge+h*.21]]);
- c.shadowColor='#62462650';c.shadowBlur=5;c.shadowOffsetY=4;c.fillStyle='#f7e7c9';c.fill();c.shadowColor='transparent';c.clip();paperTexture(c,r,art);c.restore();
+ c.save();polygon(c,[[0,edge],[156,edge-rise],[166,edge-rise+h*.08],[0,edge+h*.19]]);
+ c.shadowColor='#4a321a45';c.shadowBlur=7;c.shadowOffsetY=4;c.fillStyle='#f7e7c9';c.fill();c.shadowColor='transparent';c.clip();paperTexture(c,r,art);c.restore();
  if(peek){
   const w=h<400?116:137,ph=w*peek.height/peek.width;
   c.drawImage(peek,0,edge-ph+5,w,ph);
@@ -58,16 +95,36 @@ export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:R
  }
  c.restore();c.restore();
 }
-export function homeRack(c:CanvasContext,art:ArtAssets,r:Rect,time=0,reduced=false){
- if(art.images.homePaperRack){
-  c.drawImage(art.images.homePaperRack,r.x-4,r.y-3,r.w+8,r.h+6);
+export function homeRack(c:CanvasContext,art:ArtAssets,r:Rect,time=0,reduced=false,nudge=0){
+ const rackImage=art.images.homePaperRack;
+ if(rackImage){
+  c.drawImage(rackImage,r.x-4,r.y-3,r.w+8,r.h+6);
  }else drawRackFallback(c,art,r);
  if(reduced||time<440)return;
  const phase=Math.min(1,(time-440)/670);
  const eased=phase*phase*(3-2*phase);
+ const lift=phase===1?nudge*7:0;
+ if(rackImage){
+  // Use the first printed roll itself. The cutout omits the neighboring slot and walls.
+  const scaleX=(r.w+8)/804,scaleY=(r.h+6)/165;
+  c.save();
+  c.globalAlpha=Math.min(1,phase*7);
+  c.translate(r.x-4+224*scaleX,r.y-3+(23-125*(1-eased))*scaleY-lift);
+  c.scale(scaleX,scaleY);
+  c.beginPath();c.moveTo(50,1);
+  c.bezierCurveTo(69,-1,96,10,98,41);
+  c.bezierCurveTo(99,60,93,74,86,98);
+  c.bezierCurveTo(79,118,61,124,45,123);
+  c.bezierCurveTo(19,123,3,108,3,88);
+  c.bezierCurveTo(2,72,8,52,14,34);
+  c.bezierCurveTo(21,13,31,3,50,1);
+  c.closePath();c.clip();
+  c.drawImage(rackImage,18,23,100,125,0,0,100,125);
+  c.restore();return;
+ }
  const w=(r.w-10)/8-7,h=r.h-14;
- const x=r.x+8+2*(r.w-10)/8;
- const y=r.y+7-(h+7)*(1-eased);
+ const x=r.x+7+2*(r.w-10)/8;
+ const y=r.y+7-(h+7)*(1-eased)-lift;
  c.save();
  c.globalAlpha=Math.min(1,phase*7);
  frontRoll(c,art,{x,y,w,h});
@@ -101,10 +158,11 @@ function frontRoll(c:CanvasContext,art:ArtAssets,{x,y,w,h}:Rect){
   c.strokeStyle='#f37744';c.lineWidth=1.3;c.stroke();
  }
 }
-export function homeStartPaper(c:CanvasContext,art:ArtAssets,r:Rect,showPrint=false){
+export function homeStartPaper(c:CanvasContext,art:ArtAssets,r:Rect,isStart=false){
  const {x,y,w,h}=r;
- if(showPrint&&art.images.homeStartPrint){
-  c.drawImage(art.images.homeStartPrint,x-3,y-3,w+6,h+6);
+ const print=isStart?art.images.homeStartPrint:art.images.homeContinuePrint;
+ if(print){
+  c.drawImage(print,x-3,y-3,w+6,h+6);
   return true;
  }
  layer(c,art,2,[[x,y+h*.28],[x+21,y],[x+w-21,y],[x+w,y+h*.28],[x+w,y+h*.72],[x+w-21,y+h],[x+21,y+h],[x,y+h*.72]],r);

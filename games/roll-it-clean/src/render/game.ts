@@ -105,11 +105,11 @@ function drawBlockedTag(now:number){
  const below=y<h+24,top=below?y+18:y-h-18,edge=below?top:top+h;
  const leaderX=Math.max(left+8,Math.min(left+w-8,x));
  ctx.save();
- ctx.strokeStyle='#8f4c35';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(leaderX,edge);ctx.stroke();
- ctx.fillStyle='#8f4c35';ctx.beginPath();ctx.ellipse(x,y,3,3,0,0,Math.PI*2);ctx.fill();
- ctx.beginPath();roundedRect(left,top,w,h,4);ctx.fillStyle='#fff4dd';ctx.shadowColor='#4d2f3933';ctx.shadowBlur=3;ctx.shadowOffsetY=2;ctx.fill();
- ctx.shadowColor='transparent';ctx.stroke();
- ctx.fillStyle='#753c2b';ctx.font=paperFont(font);ctx.textAlign='center';ctx.fillText(label,left+w/2,top+16);
+ ctx.strokeStyle='#5a2617';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(leaderX,edge);ctx.stroke();
+ ctx.fillStyle='#5a2617';ctx.beginPath();ctx.ellipse(x,y,3,3,0,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();roundedRect(left,top,w,h,6);ctx.fillStyle='#73311f';ctx.shadowColor='#2a160f44';ctx.shadowBlur=5;ctx.shadowOffsetY=2;ctx.fill();
+ ctx.shadowColor='transparent';ctx.strokeStyle='#f7e5cc66';ctx.lineWidth=.8;ctx.stroke();
+ ctx.fillStyle='#fff6e8';ctx.font=paperFont(font);ctx.textAlign='center';ctx.fillText(label,left+w/2,top+16);
  ctx.restore();
 }
 function draw(now:number,showBlockedTag:boolean,guide?:BoardGuide,showEffects=true){

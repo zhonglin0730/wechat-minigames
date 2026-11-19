@@ -70,17 +70,20 @@ export function paperRoom(c:CanvasContext,r:Rect,art:ArtAssets,scene:number,crea
  }
  c.save();const light=c.createLinearGradient(0,0,360,r.h);light.addColorStop(0,'#fffbee08');light.addColorStop(.5,'#fff9e700');light.addColorStop(1,'#c9ac7920');c.fillStyle=light;c.fillRect(r.x,r.y,r.w,r.h);c.restore();
 }
-export function paperButton(c:CanvasContext,r:Rect,primary=false,art?:ArtAssets){
- const {x,y,w,h}=r,cut=primary?Math.min(18,h*.31):Math.min(8,h*.20);
- c.save();paperCutPath(c,r,cut);
- c.shadowColor=primary?'#1c3e323d':'#7357332a';c.shadowBlur=5;c.shadowOffsetY=2.5;
+export function paperButton(c:CanvasContext,r:Rect,primary=false,art?:ArtAssets,disabled=false){
+ const {x,y,w,h}=r,cut=primary?Math.min(11,h*.21):Math.min(6,h*.14);
+ c.save();
+ if(!disabled){paperCutPath(c,{x,y:y+2,w,h},cut);c.fillStyle=primary?'#0e2f22':'#d2b78e';c.fill();}
+ paperCutPath(c,r,cut);
+ c.shadowColor=primary?'#16382b3a':'#6e522f22';c.shadowBlur=primary?6:4;c.shadowOffsetY=primary?3:2;
  const grad=c.createLinearGradient(x,y,x,y+h);
- if(primary){grad.addColorStop(0,'#245540');grad.addColorStop(.52,'#174633');grad.addColorStop(1,'#103827');}
- else{grad.addColorStop(0,'#fff6e5');grad.addColorStop(.55,'#faebd1');grad.addColorStop(1,'#f2dec0');}
+ if(disabled){grad.addColorStop(0,'#f3e7d2');grad.addColorStop(1,'#eadbc1');}
+ else if(primary){grad.addColorStop(0,'#225641');grad.addColorStop(.55,'#174633');grad.addColorStop(1,'#113728');}
+ else{grad.addColorStop(0,'#fffcf4');grad.addColorStop(.6,'#fcf2e0');grad.addColorStop(1,'#f4e3c6');}
  c.fillStyle=grad;c.fill();c.shadowColor='transparent';
- c.strokeStyle=primary?'#1a3f34':'#d2b890';c.lineWidth=1;c.stroke();
- c.clip();c.globalAlpha=primary?.30:.27;paperMaterial(c,art,primary?2:6,r);c.globalAlpha=1;
- c.strokeStyle=primary?'#b9d1be36':'#ffffffb8';c.lineWidth=.8;
+ c.strokeStyle=disabled?'#cbb89988':primary?'#133a2c':'#c6aa80';c.lineWidth=primary?1:1.05;c.stroke();
+ c.clip();c.globalAlpha=primary?.28:.22;paperMaterial(c,art,primary?2:6,r);c.globalAlpha=1;
+ c.strokeStyle=primary?'#cde2d238':'#ffffffd4';c.lineWidth=.9;
  const inset=cut;
  c.beginPath();c.moveTo(x+inset,y+3.5);c.lineTo(x+w-inset,y+3.5);c.stroke();
  c.restore();

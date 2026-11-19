@@ -29,7 +29,7 @@ export function trayHomeLayout(height:number,top:number,bottom:number){
  const wordmarkW=compact?Math.min(112,Math.max(98,heroH*.35)):171;
  return {wordmark:{x:15,y:top+(compact?56:54),w:wordmarkW,h:wordmarkW*400/412},
   hero:{x:0,y:heroTop,w:360,h:heroH},
-  portrait:{x:-102,y:heroTop+heroH*(compact?.46:.39),w:255,h:heroH*.36},
+  portrait:{x:-16,y:heroTop+heroH*(compact?.40:.34),w:188,h:heroH*.38},
   rack:{x:14,y:rackY,w:332,h:compact?56:68},
   start:{x:18,y:startY,w:324,h:compact?65:75},linksY:height-bottom-45,statusY:startY-8};
 }

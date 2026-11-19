@@ -78,6 +78,40 @@ export function drawCatCatch(ctx:CanvasContext,{image,frame,shift,lift}:NonNulla
  const cell=image.width/3,scale=Math.min(r.w/210,r.h/224),size=240*scale;
  ctx.drawImage(image,frame%3*cell,Math.floor(frame/3)*cell,cell,cell,r.x+(r.w-size)/2+shift,r.y+r.h-232*scale-lift,size,size);
 }
+const atPhase=(age:number,start:number,end:number)=>Math.max(0,Math.min(1,(age-start)/(end-start)));
+function gesture(age:number,duration:number,contact=.24){
+ const q=atPhase(age,0,duration);
+ const t=q<contact?q/contact:(1-q)/(1-contact);
+ return t*t*(3-2*t);
+}
+function catGesture(id:CatId,moment:CatMoment,age:number,reduced:boolean){
+ const idle={shift:0,lean:0,lift:0,squash:0,affection:0};
+ if(reduced||age<0)return idle;
+ const m=catMotion[id],p=gesture(age,m.duration);
+ switch(moment){
+  case 'pet':
+   return {shift:p*(m.lean<0?3:-3),lean:m.lean*p*1.65,lift:p*(m.lift+3),squash:-.025*p,affection:Math.max(0,1-age/950)};
+  case 'blocked':{
+   const recoil=gesture(age,Math.min(420,m.duration),.17);
+   return {...idle,shift:-recoil*2.8,lean:-recoil*(.038+Math.abs(m.lean)*.45),lift:-recoil*1.8,squash:recoil*.018};
+  }
+  case 'hint':{
+   const look=gesture(age,Math.min(900,m.duration+200),.29);
+   return {...idle,shift:look*(id==='black'||id==='siamese'?5:3),lean:look*(.043+m.lean*.28),lift:look*m.lift*.55};
+  }
+  case 'catch':{
+   const press=gesture(age,Math.min(640,m.duration),.17);
+   return {...idle,shift:press*(id==='black'?4:1.5),lean:press*(.038+m.lean*.45),lift:-press*(2+m.lift*.35),squash:.036*press};
+  }
+  case 'combo':
+  case 'win':{
+   const hop=gesture(age,Math.min(830,m.duration),.37);
+   const weight=moment==='win'?1:.55;
+   return {...idle,lean:m.lean*hop*weight,lift:(2+m.lift)*hop*weight,squash:-.022*hop*weight};
+  }
+  default:return idle;
+ }
+}
 export function createCatPerformance(){
  let cat:CatId='orange',moment:CatMoment='greeting',at=-Infinity,serial=0,line='';
  const counts:Partial<Record<CatMoment,number>>={};
@@ -89,8 +123,7 @@ export function createCatPerformance(){
   const lines=next==='catch'?catCatchCopy[id]:next==='pet'||next==='hint'?catInteractionCopy[id][next]:catPersonalityCopy[id][next],count=counts[next]??0;line=lines[count%lines.length];counts[next]=count+1;return true;
  }
  return {react,reset(id:CatId,now:number){for(const key of Object.keys(counts) as CatMoment[])delete counts[key];at=-Infinity;react(id,'greeting',now);},
-  view(now:number,reduced=false){const age=now-at,m=catMotion[cat],pulse=!reduced&&age>=0&&age<m.duration?Math.sin(age/m.duration*Math.PI):0;
-   const pet=moment==='pet',catching=moment==='catch',reach=!reduced&&catching&&age>=0&&age<760?Math.sin(age/760*Math.PI):0;
-   return {cat,moment,serial,age,line:age>=0&&age<3200?line:'',lean:pulse?m.lean*pulse*(pet?1.7:1)-reach*.065:0,lift:(m.lift+(pet?4:0))*pulse+reach*5,
-    squash:pet?.035*pulse:reach*.025,affection:pet&&!reduced&&age>=0&&age<1400?1-age/1400:0};}};
+  view(now:number,reduced=false){const age=now-at;
+   return {cat,moment,serial,age,line:age>=0&&age<(moment==='pet'?1400:3200)?line:'',...catGesture(cat,moment,age,reduced)};
+  }};
 }

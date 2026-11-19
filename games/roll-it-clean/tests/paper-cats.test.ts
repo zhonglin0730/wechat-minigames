@@ -4,10 +4,31 @@ import {CAT_COLLECTION_PLAYTEST_V1_1 as rules} from '../src/core/cat-collection'
 import {catPersonalityCopy} from '../src/copy';
 import {createCatPerformance,catMotion,catCatchClips,catCatchSprite,catBundlePose,drawCatCatch} from '../src/render/cat-personality';
 import {paperCat} from '../src/render/paper';
+import {homeOrangeGesture,homeRack} from '../src/render/paper-cut-home';
 import {drawOrangeMotion} from '../src/render/orange-motion';
 import {createArtAssets,loadArt} from '../src/platform/clay';
 import {paperFiles} from '../src/platform/paper';
 import type {CanvasContext} from '../src/render/types';
+it('首页点小橘先眯眼，再晃动已落位的纸卷，最后回到原位',()=>{
+ expect(homeOrangeGesture(-1)).toEqual({blink:0,roll:0});
+ expect(homeOrangeGesture(205)).toEqual({blink:1,roll:0});
+ expect(homeOrangeGesture(510).roll).toBeGreaterThan(0);
+ expect(homeOrangeGesture(740)).toEqual({blink:0,roll:0});
+ expect(homeOrangeGesture(205,true)).toEqual({blink:0,roll:0});
+});
+it('首页前两卷用印刷架图时，第三卷飞入和落位都取同一张原图',()=>{
+ const drawImage=vi.fn(),noop=()=>{};
+ const ctx={drawImage,save:noop,restore:noop,translate:noop,scale:noop,beginPath:noop,moveTo:noop,bezierCurveTo:noop,closePath:noop,clip:noop} as unknown as CanvasContext;
+ const rackImage={width:804,height:165};
+ const art={images:{homePaperRack:rackImage},failed:[],status:'ready' as const};
+ const rack={x:14,y:14,w:332,h:68};
+ homeRack(ctx,art,rack,0);
+ expect(drawImage).toHaveBeenCalledTimes(1);
+ for(const time of [700,1200]){
+  homeRack(ctx,art,rack,time);
+  expect(drawImage).toHaveBeenLastCalledWith(rackImage,18,23,100,125,0,0,100,125);
+ }
+});
 it('已认可小橘在待机、摸头与接包中保持同一形象，不切回旧动作猫',()=>{
  const approved={width:809,height:439},old={width:864,height:576};
  const art={images:{orangeApproved:approved,orangeIdle:old,orangePet:old,orangeWin:old,orangeCatch:old},failed:[],status:'ready' as const};
@@ -102,6 +123,18 @@ it('猫咪台词节流、过期消失，通关优先；减少动态只停止动�
  expect(p.view(6200,true)).toMatchObject({lean:0,lift:0,line:catPersonalityCopy.black.blocked[1]});
  expect(p.react('black','win',6300)).toBe(true);expect(p.view(6400).line).toBe(catPersonalityCopy.black.win[0]);
  p.reset('ragdoll',0);expect(p.view(10).line).toBe(catPersonalityCopy.ragdoll.greeting[0]);
+});
+it('同一只猫被挡后缩、提示时前探、收到纸包时压身，减少动态仍保留台词',()=>{
+ const p=createCatPerformance();
+ for(const [moment,sign] of [['blocked',-1],['hint',1],['catch',1]] as const){
+  p.reset('black',0);p.react('black',moment,0);
+  const result=p.view(100);
+  expect(Math.sign(result.shift)).toBe(sign);
+  if(moment==='catch')expect(result.lift).toBeLessThan(0);
+  expect(p.view(100,true)).toMatchObject({shift:0,lean:0,lift:0,squash:0,line:result.line});
+  const rest=p.view(1000);
+  expect(Math.abs(rest.shift)+Math.abs(rest.lean)+Math.abs(rest.lift)+Math.abs(rest.squash)).toBe(0);
+ }
 });
 it('纸艺资源按清单加载；解码失败不使用旧软陶猫冒充',async()=>{
  const art=createArtAssets(),load=vi.fn(async()=>{throw Error('decode');});await loadArt(art,load,paperFiles);

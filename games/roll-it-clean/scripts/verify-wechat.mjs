@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
-const bundle=await build({stdin:{contents:"export {PAPER_MAIN_SAVE_SUFFIX} from './src/content/paper-main';export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,PAPER_MAIN_SAVE_SUFFIX,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const bundle=await build({stdin:{contents:"export {PAPER_MAIN_SAVE_SUFFIX} from './src/content/paper-main';export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeOrangeTouchRect} from './src/render/paper-cut-home';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {levels,PAPER_MAIN_SAVE_SUFFIX,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,homeOrangeTouchRect}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
 const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
@@ -47,16 +47,28 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净'))&&(migrate?texts.includes('总分 1600'):!texts.includes('总分 0')),'微信首页未渲染、首屏残留零分或旧总分丢失');
  // 所有点按都走start→end；每次重复10次end，声音开关必须仍只切换一次。
  cancelProbe(false);cancelProbe(true);
+ if(mode==='ready'&&!migrate){
+  let eyelidColors=[];
+  ctx.createLinearGradient=()=>({addColorStop:(_,color)=>eyelidColors.push(color)});
+  const {hero}=trayHomeLayout(layout.height,layout.top,layout.bottom);
+  const face=homeOrangeTouchRect(hero);
+  touch(face.x+face.w*.55,face.y+face.h*.6);
+  tick(180);
+  assert(eyelidColors.filter(color=>color==='#f2aa5b').length>=2,'微信首页点小橘后未画出双眼眨眼');
+  eyelidColors=[];
+  tick(800);
+  assert(!eyelidColors.includes('#f2aa5b'),'微信首页小橘眨眼后未恢复');
+  ctx.createLinearGradient=()=>({addColorStop:noop});
+  gestureProbes.push({kind:'首页点小橘',blinked:true,reopened:true});
+ }
  // 胶囊下方才允许点按按钮。
  touch(307,layout.header.y+24);assert(texts.includes('设置'),'设置入口无法点按');
  assert(texts.includes(migrate?'声音关':'声音开'),'音效迁移错误');action(migrate?'声音关':'声音开');assert(saved().soundEnabled===migrate,'声音设置未保存');action(migrate?'声音开':'声音关');assert(saved().soundEnabled===!migrate,'声音无法恢复');action('返回');
  action('选择关卡');assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
- if(migrate)action('继续游戏');else{
-  const start=trayHomeLayout(layout.height,layout.top,layout.bottom).start;
-  touch(start.x+start.w/2,start.y+start.h/2);
- }
+ const tapHomeStart=()=>{const start=trayHomeLayout(layout.height,layout.top,layout.bottom).start;touch(start.x+start.w/2,start.y+start.h/2);};
+ tapHomeStart();
  assert(texts.includes(migrate?'第 3 关':'第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');
- if(!migrate)assert(texts.includes('同色三卷，收成一包。'),'首次收纳教学缺失');
+ if(!migrate)assert(texts.includes('点一条纸，卷进架子。'),'首次收纳教学缺失');
  // 从暂停音效开关、重来、继续与切后台恢复。
  action('暂停');assert(texts.includes('倒计时已暂停'),'暂停未显示计时');action(migrate?'声音关':'声音开');assert(saved().soundEnabled===migrate,'局内音效未保存');action(migrate?'声音开':'声音关');action('重来');assert(texts.includes(migrate?'第 3 关':'第 1 关'),'重来失败');
  handlers.hide();tick();assert(texts.includes('继续卷'),'切后台未暂停');tick(5000);action('继续卷');
@@ -69,6 +81,8 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
    touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);
    assert(saved().mainTray.current?.events.some(e=>e.kind==='take'&&e.id===id)||saved().bests[n]!==undefined,`第${n}关 ${id} 实触未移除`);
    removed.add(id);tick(1200);
+   if(n===1&&removed.size===1)assert(texts.includes('再卷一条同色的。'),'第二卷教学缺失');
+   if(n===1&&removed.size===2)assert(texts.includes('还差一卷，就能打包。'),'第三卷教学缺失');
   }
   tick(1100);assert(texts.includes(n===1?'花花来啦':'收好了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
   action(n===1?'和花花一起卷':n===20?'完成':'下一关');assert(texts.includes(n===20?'都卷完了':`第 ${n+1} 关`),'下一关/完结无法点按');
@@ -77,7 +91,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  const expectedTotal=migrate?perfectTotal-1100:perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes('已通关 20 / 20')&&saved().currentLevel===20,'终局总分或进度错误');
  action('通关成绩');assert(texts.includes('选择关卡'),'完结选关失败');action('返回');assert(texts.includes('都卷完了'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'完结回首页失败');
 
- action('继续游戏');action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
+ tapHomeStart();action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
  action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(20),'主线扩格未保存');
  action('打乱');action('免费打乱');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
  action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(20)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
@@ -87,7 +101,7 @@ async function run(legacy,audioEnabled=false,mode='ready',migrate=false){
  handlers.resize();handlers.show();tick();if(audioEnabled&&!migrate)assert(played>0,'未覆盖音频分支');
  assert(JSON.stringify(storage.get('roll-it-clean:save:v3'))===JSON.stringify(oldSave),'新版覆盖了旧版存档');
  // 重载同一构建产物，验证原生对象存档确实恢复。
- vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');action('继续游戏');assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
+ vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');tapHomeStart();assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
  return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,migratedLegacyRecords:migrate,frames,loaded,failed,drawCalls:drawn,allTwentyLevels:!migrate,completeFlow:true,mainlineTray:true,inGameUndoAndExpansion:true,cancelAndRestart:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:trayLayout.companion.y>layout.board.y+layout.board.h&&trayLayout.companion.y+trayLayout.companion.h<=layout.height-layout.bottom};
 }
 const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true)],realDevice:false};

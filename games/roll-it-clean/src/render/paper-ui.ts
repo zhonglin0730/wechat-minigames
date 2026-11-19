@@ -9,27 +9,46 @@ export function paperTitle(c:CanvasContext,label:string,x:number,y:number,size:n
  c.fillStyle=paperPalette.ink;c.fillText(label,x,y);c.restore();
 }
 
-/** 薄纸签用于页眉、页签与索引。四角的小裁口保留纸边，但不抢主按钮。 */
-export function paperSlip(c:CanvasContext,art:ArtAssets,r:Rect,tone:'light'|'selected'|'recessed'='light'){
- const {x,y,w,h}=r;
+function roundRectPath(c:CanvasContext,{x,y,w,h}:Rect,r:number){
+ const radius=Math.min(r,w/2,h/2);
+ c.beginPath();c.moveTo(x+radius,y);c.lineTo(x+w-radius,y);c.quadraticCurveTo(x+w,y,x+w,y+radius);
+ c.lineTo(x+w,y+h-radius);c.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);c.lineTo(x+radius,y+h);
+ c.quadraticCurveTo(x,y+h,x,y+h-radius);c.lineTo(x,y+radius);c.quadraticCurveTo(x,y,x+radius,y);c.closePath();
+}
+
+/** 薄纸签用于页眉、页签与索引。柔和圆角纸边，不抢主按钮。 */
+export function paperSlip(c:CanvasContext,art:ArtAssets,r:Rect,tone:'light'|'selected'|'recessed'|'active-soft'='light'){
  c.save();
- paperCutPath(c,r,tone==='selected'?7:5);
+ roundRectPath(c,r,8);
  if(tone!=='recessed'){
-  c.shadowColor='#70563726';
-  c.shadowBlur=3;
+  c.shadowColor='#70563722';
+  c.shadowBlur=4;
   c.shadowOffsetY=2;
  }
- c.fillStyle=tone==='selected'?'#174633':tone==='recessed'?'#f3e1c390':'#faecd3';
+ c.fillStyle=tone==='selected'?'#174633':tone==='active-soft'?'#e3efe8':tone==='recessed'?'#efe1c8a8':'#fbf2e0';
  c.fill();
  c.shadowColor='transparent';
- c.strokeStyle=tone==='selected'?'#254a3c':'#c4ab826e';
- c.lineWidth=.8;
+ c.strokeStyle=tone==='selected'?'#174633':tone==='active-soft'?'#3a6e5b99':'#cbb38c88';
+ c.lineWidth=tone==='active-soft'?1.1:.85;
  c.stroke();
- if(tone!=='recessed'){
+ if(tone!=='recessed'&&tone!=='active-soft'){
   c.clip();
-  c.globalAlpha=tone==='selected'?.27:.32;
+  c.globalAlpha=tone==='selected'?.26:.22;
   paperMaterial(c,art,tone==='selected'?2:6,r);
  }
+ c.restore();
+}
+
+/** 统一弹窗厚纸卡：柔和圆角、纸纤维肌理与细内压框。 */
+export function paperModalCard(c:CanvasContext,art:ArtAssets,r:Rect){
+ c.save();
+ roundRectPath(c,r,14);
+ c.shadowColor='#33241848';c.shadowBlur=16;c.shadowOffsetY=8;
+ c.fillStyle='#fcf4e4';c.fill();c.shadowColor='transparent';
+ c.strokeStyle='#c8ae86aa';c.lineWidth=1.1;c.stroke();
+ c.clip();c.globalAlpha=.24;paperMaterial(c,art,6,r);c.globalAlpha=1;
+ c.strokeStyle='#d5be9766';c.lineWidth=.8;
+ roundRectPath(c,{x:r.x+6,y:r.y+6,w:r.w-12,h:r.h-12},10);c.stroke();
  c.restore();
 }
 

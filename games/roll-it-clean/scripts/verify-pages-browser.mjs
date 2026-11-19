@@ -95,6 +95,8 @@ try{
  assert.equal((await state(late)).mainTray.tray.length,7);assert.equal((await state(late)).screen,'playing');await shot(late,'solvable-seven-of-eight');
  await tap(late,'m18-3');assert.equal((await state(late)).mainTray.packed,2);
  await late.locator('#pause').click();await late.locator('#restart').click();
+ // K3 规则下重来清除本局扩格，测第二组 7/8 局面需先重新扩格。
+ await late.locator('#expand').click();await late.locator('#assist-confirm').click();
  for(const n of [15,18,16,17,7,13,12,3,6,9])await tap(late,`m18-${n}`);
  const stuck=await state(late);assert.equal(stuck.mainTray.tray.length,7);assert.equal(stuck.screen,'deadlock');
  await late.waitForFunction(()=>!window.__game.mainTray.motion.busy);
