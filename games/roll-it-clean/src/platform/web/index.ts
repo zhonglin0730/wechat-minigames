@@ -2,13 +2,13 @@ import { localServerDay,createLocalServerAccept } from '../day';
 import { levels as legacyLevels } from '../../core/levels';
 import {paperMainLevels,PAPER_MAIN_SAVE_SUFFIX} from '../../content/paper-main';
 import {trayMainLevels as defaultLevels,TRAY_MAIN_SAVE_SUFFIX} from '../../content/tray-main';
-import {loadMainProgress} from '../main-progress';
 import { baselineLevels } from '../../core/baseline-levels';
 import { copy } from '../../copy';
 import { loadProgress,saveProgress } from '../progress';
 import { createRecordStorage } from './records';
 import { createExperience } from '../../render/experience';
 import { PaperAudio } from './audio';
+import {createWebMusic} from './music';
 import { loadWebArt } from './art';
 import type { WholeLevel } from '../../core/content';
 import { emptyWholeProgress,parseWholeProgress } from '../../core/whole-run';
@@ -19,13 +19,17 @@ const root=document.getElementById('app')!;
 const edition=new URLSearchParams(location.search).get('levels');
 const levels=whole?whole.stages.map(s=>s.level):edition==='baseline'?baselineLevels:edition==='legacy'?legacyLevels:edition==='paper-v2'?paperMainLevels:defaultLevels;
 const suffix=levels===baselineLevels?':baseline':levels===defaultLevels?TRAY_MAIN_SAVE_SUFFIX:levels===paperMainLevels?PAPER_MAIN_SAVE_SUFFIX:'';
-const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix),legacy=whole?{read:()=>undefined,write(){}}:createRecordStorage('roll-it-clean:records:v1'+(levels===defaultLevels?PAPER_MAIN_SAVE_SUFFIX:suffix));
-const progress=levels===defaultLevels?loadMainProgress(storage,createRecordStorage('roll-it-clean:save:v3'+PAPER_MAIN_SAVE_SUFFIX),legacy,()=>localStorage.getItem('sound'),levels.length):loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,whole?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
+const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix);
+const separateSave=!!whole||levels===defaultLevels;
+const legacy=separateSave?{read:()=>undefined,write(){}}:createRecordStorage('roll-it-clean:records:v1'+suffix);
+const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,separateSave?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
 const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
 let wholeProgress=emptyWholeProgress();
 if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
 const serverDay=()=>localServerDay(Date.now());
-const app=createExperience(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
+const music=createWebMusic();
+music.setVisible(!document.hidden);
+const app=createExperience(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),music,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
 window.addEventListener('online',()=>app.syncDaily());
 let signature='';
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
@@ -45,21 +49,22 @@ function resize(){const r=canvas.getBoundingClientRect(),style=getComputedStyle(
  currentDpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*currentDpr);canvas.height=Math.round(r.height*currentDpr);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);signature='';update();}
 new ResizeObserver(resize).observe(canvas);
 window.addEventListener('resize',resize);
-window.addEventListener('pageshow',resize);
+window.addEventListener('pageshow',()=>{music.setVisible(!document.hidden);resize();});
+window.addEventListener('pagehide',()=>music.setVisible(false));
 function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 root.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;e.preventDefault();const p=point(e);root.setPointerCapture(e.pointerId);app.pointerDown(e.pointerId,p.x,p.y);update();
 });
 root.addEventListener('pointermove',e=>{const samples=e.getCoalescedEvents?.();for(const sample of samples?.length?samples:[e]){const p=point(sample);app.pointerMove(e.pointerId,p.x,p.y);}});
-root.addEventListener('pointerup',e=>{e.preventDefault();const p=point(e);app.pointerUp(e.pointerId,p.x,p.y);if(root.hasPointerCapture(e.pointerId))root.releasePointerCapture(e.pointerId);update();});
+root.addEventListener('pointerup',e=>{e.preventDefault();const p=point(e);app.pointerUp(e.pointerId,p.x,p.y);if(e.isTrusted&&e.button===0)music.unlock();if(root.hasPointerCapture(e.pointerId))root.releasePointerCapture(e.pointerId);update();});
 root.addEventListener('pointercancel',e=>{app.pointerCancel(e.pointerId);update();});
 root.addEventListener('lostpointercapture',e=>app.pointerCancel(e.pointerId));
 // 指针只经上面的确认链提交。合成click/mouse没有第二条执行路径；保留键盘/辅助技术激活。
 root.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- if(e.isTrusted&&e.detail===0&&!(e as PointerEvent).pointerType){const button=(e.target as HTMLElement).closest('button');if(button){app.activate(button.id);update();}}
+ if(e.isTrusted&&e.detail===0&&!(e as PointerEvent).pointerType){const button=(e.target as HTMLElement).closest('button');if(button){app.activate(button.id);music.unlock();update();}}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){app.pause();update();}else resize();});
+document.addEventListener('visibilitychange',()=>{music.setVisible(!document.hidden);if(document.hidden){app.pause();update();}else resize();});
 document.title=copy.title;
 function frame(now:number){requestAnimationFrame(frame);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);app.draw(now);update();}
 resize();requestAnimationFrame(frame);

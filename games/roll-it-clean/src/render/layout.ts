@@ -48,8 +48,8 @@ export function pauseLayout(height:number,top:number,bottom:number){
  return {panel:{x:25,y,w:310,h},cat:{x:51,y:y+65,w:98,h:89},resumeY:y+170,optionsY:y+231};
 }
 export function settingsLayout(height:number,top:number,bottom:number){
- const h=215,y=top+(height-top-bottom-h)/2;
- return {panel:{x:40,y,w:280,h},sound:{x:59,y:y+72,w:242,h:58},back:{x:59,y:y+150,w:242,h:50}};
+ const h=280,y=top+(height-top-bottom-h)/2;
+ return {panel:{x:40,y,w:280,h},music:{x:59,y:y+72,w:242,h:58},sound:{x:59,y:y+139,w:242,h:58},back:{x:59,y:y+215,w:242,h:50}};
 }
 export function assistLayout(height:number,top:number,bottom:number){
  const h=Math.min(448,height-top-bottom-24),y=top+(height-top-bottom-h)/2;

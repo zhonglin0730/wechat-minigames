@@ -2,7 +2,7 @@ import type {ChallengeSnapshot} from './snapshot';
 import type {RecruitmentData} from './recruitment';
 import {LOCAL_ACCOUNT_ID} from './permanent-rewards';
 
-export const DAILY_TICKET_RULE={tickets:1,requiredDistinct:2,maxClaimsPerDay:1,unlocksAfterMainLevel:3} as const;
+export const DAILY_TICKET_RULE={tickets:1,requiredDistinct:2,maxClaimsPerDay:1,unlocksAfterMainLevel:8} as const;
 export const FEATURED_LIST_VERSION='featured-fixture-list-v1';
 export interface FeaturedQuestion {questionDate:string;listVersion:typeof FEATURED_LIST_VERSION;questionId:'placeholder-main-1';}
 export interface CompletionEvent {
@@ -79,6 +79,16 @@ export function acceptCompletion(data:DailyData,eventId:string,reply:ServerAccep
  return {...data,pending:data.pending.filter(e=>e.eventId!==eventId),accepted:[...data.accepted,{event,completionDay,taskUnlocked}]};
 }
 export function distinctCompleted(data:DailyData,day:string){return new Set(data.accepted.filter(row=>row.completionDay===day).map(row=>row.event.canonicalIdentity)).size;}
+/** 精选按已接纳的题日累计。跨日重玩同一题只记一次。 */
+const featuredDayCounts=new WeakMap<AcceptedCompletion[],number>();
+export function featuredDays(data:DailyData):number{
+ const cached=featuredDayCounts.get(data.accepted);
+ if(cached!==undefined)return cached;
+ const days=new Set<string>();
+ for(const {event} of data.accepted)if(event.entryMode==='daily_featured'&&event.questionDate!==null)days.add(event.questionDate);
+ featuredDayCounts.set(data.accepted,days.size);
+ return days.size;
+}
 export function settleDailyTickets(data:DailyData,recruitment:RecruitmentData){
  if(!recruitment.firstRecruitmentTicketGranted||Object.values(recruitment.draws).some(r=>r.phase==='prepared'))return {daily:data,recruitment};
  const days=[...new Set(data.accepted.filter(row=>row.taskUnlocked).map(row=>row.completionDay))];

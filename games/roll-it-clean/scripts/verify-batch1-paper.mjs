@@ -21,6 +21,11 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{
+   // The art regression begins immediately before the real v2.0 milestone.
+   localStorage.setItem('roll-it-clean:save:v3:paper-v4',JSON.stringify({
+    version:3,bests:Object.fromEntries(Array.from({length:19},(_,i)=>[i+1,600])),
+    currentLevel:20,unlockedLevel:20,tutorialDone:true,soundEnabled:false,
+   }));
    const paint=CanvasRenderingContext2D.prototype.drawImage;
    window.paperEvidence={home:false,peek:false,frames:[],bundles:[],contact:null};
    CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
@@ -59,9 +64,13 @@ try{
    }
    await page.waitForFunction(()=>window.__game.screen==='win');
   }
-  await playLevel(1);
+  await playLevel(20);
   await page.locator('#next').tap();
-  await page.waitForFunction(()=>window.__game.screen==='playing'&&window.__game.companionCat==='calico');
+  await page.waitForFunction(()=>window.__game.screen==='end'&&window.__game.companionCat==='calico');
+  await page.locator('#home').tap();
+  await page.locator('#levels').tap();
+  await page.locator('#level-2').tap();
+  await page.waitForFunction(()=>window.__game.screen==='playing'&&window.__game.level===2);
   await playLevel(2);
   const {frames,bundles,contact}=await page.evaluate(()=>window.paperEvidence);
   assert.deepEqual([...new Set(frames)].sort(),[0,1,2,3]);

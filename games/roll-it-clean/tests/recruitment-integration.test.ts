@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {describe, it, expect, vi} from 'vitest';
-import {PERMANENT_FIRST_RECRUITMENT_GRANT as grant} from '../src/core/cat-collection';
+import {CAT_COLLECTION_V2,LEGACY_PERMANENT_FIRST_RECRUITMENT_GRANT as grant,type CatCollectionRules} from '../src/core/cat-collection';
 import {createRecruitmentLedger, emptyRecruitmentData, parseRecruitmentData, type RecruitmentData, type DrawSource} from '../src/core/recruitment';
 import {parseProgress, type Progress} from '../src/core/progress';
 import {mainIdentity, sampleIdentity, type WholeLevel} from '../src/core/content';
@@ -16,16 +16,16 @@ import {createRecordStorage as webStorage} from '../src/platform/web/records';
 import {createRecordStorage as wechatStorage} from '../src/platform/wechat/records';
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
-function ledger(initial = emptyRecruitmentData()) {
+function ledger(initial = emptyRecruitmentData(),rules?:CatCollectionRules) {
   let durable = clone(initial), allow = true;
   const random = vi.fn(() => .75), save = vi.fn((next: RecruitmentData) => {
     if (!allow) return false;
     durable = clone(next); return true;
   });
-  const local = createRecruitmentLedger(initial, {random, save});
+  const local = createRecruitmentLedger(initial, {random, save},rules);
   return {local, random, save, durable: () => clone(durable), allow: (value: boolean) => {allow = value;}};
 }
-const opened = () => {const data = emptyRecruitmentData(); data.collection.highestMainLevelCleared = 10; data.collection.freeTickets = 2; return data;};
+const opened = (rules?:CatCollectionRules) => {const data = emptyRecruitmentData(rules); data.collection.highestMainLevelCleared = 10; data.collection.freeTickets = 2; return data;};
 const main = (n: number): WholeLevel => ({...twoStageFixture, ...mainIdentity, id: `main-${n}`});
 function boot(raw?: unknown, definition?: WholeLevel, index = 0) {
   let durable = raw === undefined ? undefined : clone(raw), now = 0, policy = (_next: Progress) => true;
@@ -133,26 +133,26 @@ describe('P2-A2 关3永久券与完成队列', () => {
 });
 
 describe('P2-A2 产品真实完成、存档与隔离', () => {
-  it('默认主线真实清空关1至3：首通推进/花花/关3券/墨墨资格同条落盘，重玩不重发', () => {
+  it('新档真实清空关1至3，保留小橘，首通写档且重玩不重发', () => {
     const t = boot(); t.start();
     for (const n of [1, 2, 3]) {
       t.finish(); expect(recruit(t.durable()).collection.highestMainLevelCleared).toBe(n);
-      expect(recruit(t.durable()).collection.ownedCats).toEqual(['orange', 'calico']);
+      expect(recruit(t.durable()).collection.ownedCats).toEqual(['orange']);
       if (n < 3) t.app.activate('next');
     }
-    expect(recruit(t.durable()).collection.freeTickets).toBe(1); expect(t.app.recruitment!.pool().unlocked.map(cat => cat.id)).toEqual(['black']);
-    for (const [p] of t.save.mock.calls) if (p.bests[1] !== undefined) expect(recruit(p).collection.ownedCats).toContain('calico');
+    expect(recruit(t.durable()).collection.freeTickets).toBe(0); expect(t.app.recruitment!.pool().unlocked).toEqual([]);
+    for (const [p] of t.save.mock.calls) if (p.bests[1] !== undefined) expect(recruit(p).collection.ownedCats).toEqual(['orange']);
     const before = recruit(t.durable()); t.app.activate('replay'); t.finish(); expect(recruit(t.durable())).toEqual(before);
     const cold = boot(t.durable()); expect(cold.app.state().recruitment!.data.collection).toEqual(before.collection);
     expect(t.app.state().controls.map(c => c.id)).toEqual(['next', 'levels', 'replay']);
   });
   it('正式多幕只有level_completed+firstComplete推进，单幕/退出/重玩/已存完成恢复不补发', () => {
-    const definition = main(3), t = boot(undefined, definition, 2); t.start(); t.clear();
+    const definition = main(8), t = boot(undefined, definition, 7); t.start(); t.clear();
     expect(t.app.state().whole!.events.map(e => e.type)).toEqual(['stage_completed']); expect(recruit(t.durable()).collection.highestMainLevelCleared).toBe(0);
     t.app.pause(); t.app.activate('home'); expect(recruit(t.durable()).collection.freeTickets).toBe(0); t.start(); t.tick(); t.clear(); t.tick();
     expect(t.app.state().whole!.events[2]).toMatchObject({type: 'level_completed', firstComplete: true});
-    expect(recruit(t.durable())).toMatchObject({firstRecruitmentTicketGranted: true, collection: {highestMainLevelCleared: 3, freeTickets: 1}});
-    const cold = boot(t.durable(), definition, 2); cold.start(); expect(cold.save).not.toHaveBeenCalled();
+    expect(recruit(t.durable())).toMatchObject({firstRecruitmentTicketGranted: true, collection: {highestMainLevelCleared: 8, freeTickets: 1}});
+    const cold = boot(t.durable(), definition, 7); cold.start(); expect(cold.save).not.toHaveBeenCalled();
     cold.app.activate('replay'); cold.finish();
     expect(cold.app.state().whole!.events[2]).toMatchObject({firstComplete: false}); expect(recruit(cold.durable()).collection.freeTickets).toBe(1);
   });
@@ -160,36 +160,37 @@ describe('P2-A2 产品真实完成、存档与隔离', () => {
     const t = boot(undefined, definition, 99); t.start(); t.finish();
     expect(t.app.recruitment).toBeUndefined(); for (const [p] of t.save.mock.calls) expect(p).not.toHaveProperty('recruitmentData');
   });
-  it.each([1, 3])('prepared期间主线关%s首通排队并与整关同档；重载settle后不丢赠品', n => {
-    const raw = parseProgress(undefined, {}, 'off', 2); raw.recruitmentData = opened();
+  it.each([8, 20])('prepared期间主线关%s首通排队并与整关同档；重载settle后不丢赠品', n => {
+    const raw = parseProgress(undefined, {}, 'off', 2), data=emptyRecruitmentData(CAT_COLLECTION_V2);
+    Object.assign(data.collection,{highestMainLevelCleared:10,freeTickets:2});raw.recruitmentData=data;
     const definition = main(n), t = boot(raw, definition, n - 1); t.start(); t.app.recruitment!.beginDraw('during-run', 'video'); t.finish();
-    const persisted = recruit(t.durable()); expect(persisted.pendingMainLevels).toEqual([n]); expect(persisted.collection).toEqual(opened().collection);
+    const persisted = recruit(t.durable()); expect(persisted.pendingMainLevels).toEqual([n]); expect(persisted.collection).toEqual(data.collection);
     hidden(t.app.state().recruitment!.data.draws['during-run']); expect(t.app.state().progress).not.toHaveProperty('recruitmentData');
     const cold = boot(t.durable(), definition, n - 1); cold.start(); const reply = cold.app.recruitment!.resolveDraw('during-run', 'dismissed'); hidden(reply.request);
     expect(recruit(cold.durable()).pendingMainLevels).toEqual([]); expect(cold.random).not.toHaveBeenCalled();
-    if (n === 1) expect(recruit(cold.durable()).collection.ownedCats).toContain('calico');
+    if (n === 20) expect(recruit(cold.durable()).collection.ownedCats).toContain('calico');
     else expect(recruit(cold.durable())).toMatchObject({firstRecruitmentTicketGranted: true, collection: {freeTickets: 3}});
     expect(cold.app.state().whole!.events[2].firstComplete).toBe(true);
   });
   it.each([false, true])('整关完成拒写（prepared=%s）不提交半档；保存重试补原首通和赠品', prepared => {
-    const definition = main(3), raw = parseProgress(undefined, {}, 'off', 2); raw.recruitmentData = prepared ? opened() : emptyRecruitmentData();
-    const t = boot(raw, definition, 2); t.start(); if (prepared) t.app.recruitment!.beginDraw('busy-save', 'video');
+    const definition = main(8), raw = parseProgress(undefined, {}, 'off', 2); raw.recruitmentData = prepared ? opened(CAT_COLLECTION_V2) : emptyRecruitmentData(CAT_COLLECTION_V2);
+    const t = boot(raw, definition, 7); t.start(); if (prepared) t.app.recruitment!.beginDraw('busy-save', 'video');
     t.clear(); t.tick(); const before = t.durable();
     t.policy(p => !(p.wholeProgress as {completed: string[]}).completed.length); t.clear(); t.tick();
     expect(t.app.state().storageSaved).toBe(false); expect(t.durable().wholeProgress).toEqual(before.wholeProgress);
     expect(recruit(t.durable())).toEqual(recruit(before));
     expect((t.durable().challengeState as {current: {remaining: string[]}}).current.remaining).toHaveLength(1);
-    expect(t.app.state().recruitment!.pendingMainLevels).toEqual([3]);
+    expect(t.app.state().recruitment!.pendingMainLevels).toEqual([8]);
     const events = t.app.state().whole!.events; t.policy(() => true); t.app.pause();
     expect(t.app.state().storageSaved).toBe(true); expect(t.app.state().whole!.events).toEqual(events);
-    const cold = boot(t.durable(), definition, 2); cold.start();
+    const cold = boot(t.durable(), definition, 7); cold.start();
     if (prepared) cold.app.recruitment!.resolveDraw('busy-save', 'rewarded');
     expect(recruit(cold.durable()).firstRecruitmentTicketGranted).toBe(true); expect(recruit(cold.durable()).collection.freeTickets).toBe(prepared ? 3 : 1);
   });
-  it('默认单幕首通拒写后，bests已在内存仍能在重试时补记花花', () => {
+  it('默认单幕首通拒写后，bests已在内存仍能在重试时补记第1关', () => {
     const t = boot(); t.start(); t.policy(p => p.bests[1] === undefined); t.finish();
     expect(t.app.state().storageSaved).toBe(false); expect(t.app.state().recruitment!.pendingMainLevels).toEqual([1]); expect(t.durable().bests).toEqual({});
-    t.policy(() => true); t.app.pause(); expect(t.app.state().storageSaved).toBe(true); expect(recruit(t.durable()).collection.ownedCats).toEqual(['orange', 'calico']);
+    t.policy(() => true); t.app.pause(); expect(t.app.state().storageSaved).toBe(true); expect(recruit(t.durable()).collection.ownedCats).toEqual(['orange']);
   });
   it.each([null, {}, {...emptyRecruitmentData(), version: 99}, {...emptyRecruitmentData(), collection: {}}, {...emptyRecruitmentData(), pendingMainLevels: [0]}])('产品坏招募档%j阻止设置和开局覆盖，不暴露原始内容', bad => {
     const raw = {...parseProgress(undefined, {}, 'off', 20), recruitmentData: bad}, t = boot(raw);
@@ -206,7 +207,7 @@ describe('P2-A2 两平台真实同步存储适配', () => {
     vi.stubGlobal('wx', {getStorageSync: (key: string) => values.get(key), setStorageSync: (key: string, value: unknown) => values.set(key, clone(value))});
     try {
       const storage = (platform === 'web' ? webStorage : wechatStorage)('formal'), legacy = {read: () => undefined, write() {}};
-      const t = ledger(opened()); t.local.beginDraw('roundtrip', 'video'); t.local.completeMainLevel(3);
+      const t = ledger(opened(CAT_COLLECTION_V2),CAT_COLLECTION_V2); t.local.beginDraw('roundtrip', 'video'); t.local.completeMainLevel(8);
       const p = {...parseProgress(undefined, {}, 'off', 20), recruitmentData: t.durable()}; expect(saveProgress(storage, p)).toBe(true);
       const restored = loadProgress(storage, legacy, () => 'off', 20); expect(recruit(restored)).toEqual(t.durable());
       const cold = boot(restored); hidden(cold.app.state().recruitment!.data.draws.roundtrip); cold.app.recruitment!.resolveDraw('roundtrip', 'rewarded');

@@ -3,7 +3,7 @@ import {describe,it,expect} from 'vitest';
 import {canonicalContentIdentity} from '../src/core/content';
 import {featuredPlaceholder} from '../src/core/content-catalog';
 import {levels} from '../src/core/levels';
-import {emptyDailyData,parseDailyData,queueCompletion,acceptCompletion,distinctCompleted,settleDailyTickets,dailyTicketKey,featuredQuestion,featuredRecordKey,completionDayFromAcceptance,DAILY_TICKET_RULE,type CompletionEvent,type ServerAcceptance} from '../src/core/daily';
+import {emptyDailyData,parseDailyData,queueCompletion,acceptCompletion,distinctCompleted,featuredDays,settleDailyTickets,dailyTicketKey,featuredQuestion,featuredRecordKey,completionDayFromAcceptance,DAILY_TICKET_RULE,type CompletionEvent,type ServerAcceptance} from '../src/core/daily';
 import {emptyRecruitmentData,createRecruitmentLedger} from '../src/core/recruitment';
 import {createLocalServerAccept} from '../src/platform/day';
 
@@ -13,10 +13,10 @@ const accepted=(events:CompletionEvent[],day='2026-11-05',unlocked=true)=>events
 const opened=()=>{const r=emptyRecruitmentData();r.firstRecruitmentTicketGranted=true;r.collection.highestMainLevelCleared=3;r.collection.freeTickets=1;r.collection.consecutiveDuplicates=2;return r;};
 
 describe('P2-C canonical与冻结题单',()=>{
- it('revision的1题/两集合/单日1券/关3开放与五项忽略合同逐字段一致',()=>{
+ it('v2日券随第8关招募开放，其余题单与日券合同仍按revision',()=>{
   const revision=JSON.parse(readFileSync(new URL('../docs/commercial-v1/revision.json',import.meta.url),'utf8'));
   const r=revision.free_recruitment_tickets.daily_two_distinct_level_grant;
-  expect(DAILY_TICKET_RULE).toEqual({tickets:r.tickets,requiredDistinct:r.required_distinct_completed_content_sets,maxClaimsPerDay:r.max_claims_per_account_day,unlocksAfterMainLevel:r.unlocks_after_main_level});
+  expect(DAILY_TICKET_RULE).toEqual({tickets:r.tickets,requiredDistinct:r.required_distinct_completed_content_sets,maxClaimsPerDay:r.max_claims_per_account_day,unlocksAfterMainLevel:8});
   expect(revision.daily_featured.levels_offered_per_day).toBe(1);expect(r.can_include_same_day_completions_before_task_unlock).toBe(true);
   expect(revision.daily_featured.identity_ignores).toEqual(['entry_mode','display_date','retry_id','skin_or_palette','order_of_the_same_layout_set']);
   expect(JSON.parse(dailyTicketKey('account','2026-11-05'))).toEqual(['account','2026-11-05','daily_two_distinct_ticket']);
@@ -41,6 +41,20 @@ describe('P2-C canonical与冻结题单',()=>{
  });
 });
 describe('P2-C接纳、事实与日券原子候选',()=>{
+ it('点点统计已接纳的不同精选题日，忽略主线、拒绝、重复及跨日重玩',()=>{
+  const dates=Array.from({length:14},(_,i)=>`2026-11-${String(1+i*2).padStart(2,'0')}`);
+  let data=accepted([event(1),event(2,1,'replay')],'2026-11-01',false);
+  for(const [i,questionDate] of dates.entries()){
+   const e={...event(i+3,1,'daily_featured'),questionDate};
+   data=queueCompletion(data,e);
+   expect(featuredDays(acceptCompletion(data,e.eventId,{accepted:false},false))).toBe(i);
+   data=acceptCompletion(data,e.eventId,{accepted:true,serverDay:'2026-11-29'},false);
+  }
+  const duplicate={...event(17,1,'daily_featured'),questionDate:dates[0]};
+  data=acceptCompletion(queueCompletion(data,duplicate),duplicate.eventId,{accepted:true,serverDay:'2026-11-30'},false);
+  expect(featuredDays(parseDailyData(data))).toBe(14);
+  expect(settleDailyTickets(data,opened()).daily.ticketGrants).toEqual([]);
+ });
  it('同集合多入口1种，不同集合2种；题日不参与奖日',()=>{
   let d=accepted([event(1),event(2,1,'replay'),event(3,1,'daily_featured')]);expect(distinctCompleted(d,'2026-11-05')).toBe(1);
   d=acceptCompletion(queueCompletion(d,event(4,2)),event(4).eventId,{accepted:true,serverDay:'2026-11-05'},true);expect(distinctCompleted(d,'2026-11-05')).toBe(2);

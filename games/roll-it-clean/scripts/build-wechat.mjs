@@ -2,6 +2,7 @@ import { checkBudget } from './wechat-budget.mjs';
 import { build } from 'esbuild';
 import { mkdir, writeFile, readFile, stat, cp,rm } from 'node:fs/promises';
 import { resolve,relative,isAbsolute } from 'node:path';
+import {readMusicAssets} from './music-assets.mjs';
 const directory=resolve(process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat');
 const inside=relative(process.cwd(),directory);
 if(!inside||inside.startsWith('..')||isAbsolute(inside))throw Error('构建目录必须位于本游戏目录内');
@@ -12,6 +13,7 @@ catch(error) { if(error.code!=='ENOENT')throw error; }
 await mkdir(directory,{recursive:true});
 await rm(`${directory}/clay`,{recursive:true,force:true});
 const {assets}=JSON.parse(await readFile('assets/paper/manifest.json','utf8'));
+const musicAssets=readMusicAssets();
 const {outputFiles:[paperConfig]}=await build({entryPoints:['src/platform/paper.ts'],bundle:true,format:'esm',write:false});
 const {firstPaperArt,paperFiles}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
 if(assets.length!==Object.keys(paperFiles).length||assets.some(({name,file})=>paperFiles[name]!==file))throw Error('纸艺资源清单和加载表不一致');
@@ -25,6 +27,7 @@ for(const {name,file} of assets){
  const {root}=subpackages[firstPaperArt.has(name)?0:1];
  await cp(`public/assets/paper/${file}`,`${directory}/${root}${file}`);
 }
+for(const {file,data} of musicAssets)await writeFile(`${directory}/paper-more/${file}`,data);
 await build({entryPoints:['src/platform/wechat/index.ts'],outfile:`${directory}/game.js`,bundle:true,format:'iife',platform:'neutral',target:'es2020',minify:true});
 await writeFile(`${directory}/game.json`,JSON.stringify({deviceOrientation:'portrait',subpackages},null,2));
 await writeFile(`${directory}/project.config.json`,JSON.stringify({appid:'touristappid',projectname:'roll-it-clean',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true}},null,2));

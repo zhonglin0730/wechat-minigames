@@ -4,6 +4,7 @@ import {DECORATIONS,CHAPTER_TICKET_LEVELS,LOCAL_ACCOUNT_ID,PERMANENT_MIGRATION_I
   queueMainClear,settlePermanentRewards,mainFirstClearKey,chapterTicketKey,decorGrantKey,legacyMainId,type PermanentData} from '../src/core/permanent-rewards';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {emptyRecruitmentData,parseRecruitmentData,createRecruitmentLedger,type RecruitmentData} from '../src/core/recruitment';
+import {CAT_COLLECTION_V2} from '../src/core/cat-collection';
 import {parseContinueData,createContinueLedger,TEACHING_MIGRATION_ID} from '../src/core/continue-ledger';
 import {emptyDailyData,queueCompletion,acceptCompletion} from '../src/core/daily';
 import {mainIdentity,sampleIdentity,recordAddress,canonicalContentIdentity,type WholeLevel} from '../src/core/content';
@@ -19,6 +20,7 @@ import {createRecordStorage as wechatStorage} from '../src/platform/wechat/recor
 import type {CanvasContext} from '../src/render/types';
 
 const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
+const empty=()=>emptyRecruitmentData(CAT_COLLECTION_V2);
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/legacy-p2-d.json',import.meta.url),'utf8'));
 const definition=(n:number):WholeLevel=>({...twoStageFixture,...mainIdentity,id:legacyMainId(n)});
 function boot(raw?:unknown,whole?:WholeLevel,index=0){
@@ -43,10 +45,10 @@ const recruitment=(p:Progress)=>parseRecruitmentData(p.recruitmentData);
 const permanent=(p:Progress)=>parsePermanentData(p.permanentData,recruitment(p));
 const count=(p:PermanentData,kind:string)=>p.grants.filter(g=>g.kind===kind).length;
 function contract(initial?:{permanent:PermanentData;recruitment:RecruitmentData}){
-  let current=initial?.permanent??preparePermanentData(parseProgress(undefined,{},'off',20),emptyRecruitmentData(),[]),candidate=current,allow=true;
-  let durable=clone(initial??{permanent:current,recruitment:emptyRecruitmentData()});
+  let current=initial?.permanent??preparePermanentData(parseProgress(undefined,{},'off',20),empty(),[]),candidate=current,allow=true;
+  let durable=clone(initial??{permanent:current,recruitment:empty()});
   const random=vi.fn(()=>0),save=vi.fn((r:RecruitmentData)=>{if(!allow)return false;durable=clone({permanent:candidate,recruitment:r});current=candidate;return true;});
-  const ledger=createRecruitmentLedger(durable.recruitment,{random,settle(r){const next=settlePermanentRewards(current,r);candidate=next.permanent;return next.recruitment;},save});
+  const ledger=createRecruitmentLedger(durable.recruitment,{random,settle(r){const next=settlePermanentRewards(current,r);candidate=next.permanent;return next.recruitment;},save},CAT_COLLECTION_V2);
   function complete(n:number,id=legacyMainId(n)){const next=queueMainClear(current,{permanentId:id,mainLevel:n,recordKey:`record:${id}`},'whole-completion');if(next===current)return true;current=next;return ledger.flush();}
   return {ledger,complete,random,save,durable:()=>clone(durable),allow:(v:boolean)=>{allow=v;}};
 }
@@ -69,25 +71,33 @@ describe('P2-D永久奖励数量、来源与业务唯一键',()=>{
     expect(p.grants.find(g=>g.kind==='decor')).toEqual({key:decorGrantKey(decor.id),kind:'decor',itemId:decor.id,clearKey:mainFirstClearKey(legacyMainId(decor.mainLevel)),source:'completion'});
     expect(JSON.parse(decorGrantKey(decor.id))).toEqual([LOCAL_ACCOUNT_ID,decor.id]);
   });
-  it.each(CHAPTER_TICKET_LEVELS)('关%s章券只有本章1券，不推断前章或关3',n=>{
+  it.each(CHAPTER_TICKET_LEVELS)('关%s章券只有本章1券，不推断前章或关8',n=>{
     const t=contract();for(let i=0;i<100;i++)t.complete(n);
     const p=t.durable();expect(p.recruitment.collection.freeTickets).toBe(1);expect(p.recruitment.firstRecruitmentTicketGranted).toBe(false);
     expect(count(p.permanent,'chapter-ticket')).toBe(1);expect(p.permanent.grants.find(g=>g.kind==='chapter-ticket')!.key).toBe(chapterTicketKey(n/20));
     expect(JSON.parse(chapterTicketKey(n/20))).toEqual([LOCAL_ACCOUNT_ID,n/20,'chapter_first_clear_ticket']);
   });
-  it.each([1,3])('关%s来源、幂等、花掉关3券仍不再发',n=>{
-    const t=contract();for(let i=0;i<100;i++)t.complete(n);
-    const before=t.durable();expect(count(before.permanent,n===1?'direct-cat':'first-ticket')).toBe(1);
-    expect(before.recruitment.collection.ownedCats).toEqual(n===1?['orange','calico']:['orange']);
-    if(n===3){t.ledger.beginDraw('consume','ticket');t.ledger.resolveDraw('consume');}
-    const cold=contract(t.durable());for(let i=0;i<100;i++)cold.complete(n);
+  it('第8关首券和两只招募猫恰好在同一首通开放；券消费后重玩不补发',()=>{
+    const t=contract();
+    for(const level of [1,3,7])t.complete(level);
+    expect(t.ledger.pool().unlocked).toEqual([]);expect(t.durable().recruitment.collection.freeTickets).toBe(0);
+    t.complete(8);const before=t.durable();
+    expect(count(before.permanent,'first-ticket')).toBe(1);expect(t.ledger.pool().unlocked.map(cat=>cat.id)).toEqual(['black','british']);
+    t.ledger.beginDraw('consume','ticket');t.ledger.resolveDraw('consume');
+    const cold=contract(t.durable());for(let i=0;i<100;i++)cold.complete(8);
     expect(cold.durable().recruitment.collection.freeTickets).toBe(0);expect(cold.durable().permanent).toEqual(before.permanent);
   });
-  it('120个合同完成事实共24装饰、6章券、首招1券和2直赠猫；不是120关正式内容',()=>{
-    const t=contract();for(let n=1;n<=120;n++)t.complete(n);
-    const p=t.durable();expect(p.permanent.firstClears).toHaveLength(120);expect(count(p.permanent,'decor')).toBe(24);expect(count(p.permanent,'chapter-ticket')).toBe(6);
-    expect(p.recruitment.collection).toMatchObject({freeTickets:7,ownedCats:['orange','calico'],duplicateMarks:0,consecutiveDuplicates:0});
-    const cold=contract(p);for(let i=0;i<100;i++)for(let n=1;n<=120;n++)cold.complete(n);
+  it('300条首通记录保留装饰和章券；20/80/200直赠每只猫一次',()=>{
+    const t=contract();for(let n=1;n<=300;n++){
+      t.complete(n);
+      if(n===19)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange']);
+      if(n===79)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange','calico']);
+      if(n===199)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange','calico','tabby']);
+    }
+    const p=t.durable();expect(p.permanent.firstClears).toHaveLength(300);expect(count(p.permanent,'decor')).toBe(24);expect(count(p.permanent,'chapter-ticket')).toBe(6);
+    expect(p.recruitment.collection).toMatchObject({freeTickets:7,ownedCats:['orange','calico','tabby','american'],duplicateMarks:0,consecutiveDuplicates:0});
+    expect(parsePermanentData(p.permanent,p.recruitment)).toEqual(p.permanent);
+    const cold=contract(p);for(let i=0;i<10;i++)for(let n=1;n<=300;n++)cold.complete(n);
     expect(cold.durable()).toEqual(p);
   });
   it('永久ID不含设备、入口、挑战/重试和内容版本；版本成绩仍分开',()=>{
@@ -121,16 +131,16 @@ describe('P2-D真实主线事件与prepared、日券共存',()=>{
     const t=boot();t.app.activate('featured');t.app.activate('featured-start');t.finish();const p=permanent(t.durable());
     expect(p.firstClears).toEqual([]);expect(p.grants.map(g=>g.kind)).toEqual(['initial-cat']);expect(t.durable().bests).toEqual({});
   });
-  it('有误卷的低分整关同样开关3成就并满足两集合日券，不补精通星级',()=>{
+  it('有误卷的低分整关同样开关8成就并满足两集合日券，不补精通星级',()=>{
     const raw=parseProgress(undefined,{},'off',20);raw.continueData.challengeSequence=1;
     raw.dailyData=acceptCompletion(queueCompletion(emptyDailyData(),{type:'level_completed',eventId:'challenge-1:level_completed',challengeId:'challenge-1',canonicalIdentity:canonicalContentIdentity([{stageId:'a',level:levels[0]}]),entryMode:'main',questionDate:null}),'challenge-1:level_completed',{accepted:true,serverDay:'2026-11-06'},false);
-    const t=boot(raw,definition(3),2);t.online(true);t.start();t.clear();t.tick();t.blocked();t.clear();t.tick();
+    const t=boot(raw,definition(8),7);t.online(true);t.start();t.clear();t.tick();t.blocked();t.clear();t.tick();
     expect(t.app.state().score).toBeLessThan(4500);expect(t.app.recruitment!.pool().unlocked.map(c=>c.id)).toContain('black');
     expect(recruitment(t.durable()).collection.freeTickets).toBe(2);expect((t.durable().dailyData as {ticketGrants:string[]}).ticketGrants).toHaveLength(1);
     expect(JSON.stringify(t.durable())).not.toMatch(/stars|zeroError|mastery/);
   });
   it.each(['rewarded','dismissed','unavailable'] as const)('prepared繁忙队列冷恢复%s，原候选隐藏，章券/装饰与日券不丢不重',result=>{
-    const raw=parseProgress(undefined,{},'off',20),r=emptyRecruitmentData();Object.assign(r.collection,{highestMainLevelCleared:10,freeTickets:2,consecutiveDuplicates:2});r.collection.ownedCats.push('black');r.firstRecruitmentTicketGranted=true;raw.recruitmentData=r;
+    const raw=parseProgress(undefined,{},'off',20),r=empty();Object.assign(r.collection,{highestMainLevelCleared:10,freeTickets:2,consecutiveDuplicates:2});r.collection.ownedCats.push('black');r.firstRecruitmentTicketGranted=true;raw.recruitmentData=r;
     raw.continueData.challengeSequence=1;raw.dailyData=queueCompletion(emptyDailyData(),{type:'level_completed',eventId:'challenge-1:level_completed',challengeId:'challenge-1',canonicalIdentity:canonicalContentIdentity([{stageId:'a',level:levels[0]}]),entryMode:'main',questionDate:null});
     const t=boot(raw,definition(20),19);t.start();t.app.recruitment!.beginDraw('frozen','video');t.online(true);const frozen=recruitment(t.durable()).draws.frozen;t.finish();
     expect(recruitment(t.durable()).pendingMainLevels).toEqual([20]);expect(count(permanent(t.durable()),'decor')).toBe(0);
@@ -144,7 +154,7 @@ describe('P2-D真实主线事件与prepared、日券共存',()=>{
     for(let i=0;i<100;i++)cold.app.recruitment!.resolveDraw('frozen','rewarded');expect(cold.durable()).toEqual(done);expect(cold.random).not.toHaveBeenCalled();
   });
   it.each([false,true])('完成拒写prepared=%s保留最近成功全档，重试赠品/迁移回执同时提交',prepared=>{
-    const raw=parseProgress(undefined,{},'off',20),r=emptyRecruitmentData();r.collection.highestMainLevelCleared=10;raw.recruitmentData=r;
+    const raw=parseProgress(undefined,{},'off',20),r=empty();r.collection.highestMainLevelCleared=10;raw.recruitmentData=r;
     const t=boot(raw,definition(20),19);t.start();if(prepared)t.app.recruitment!.beginDraw('busy','video');t.clear();t.tick();const before=t.durable();t.allow(false);t.clear();t.tick();
     expect(t.durable()).toEqual(before);expect(t.app.state().storageSaved).toBe(false);expect(count(permanent(t.durable()),'chapter-ticket')).toBe(0);
     t.allow(true);t.app.pause();const cold=boot(t.durable(),definition(20),19);if(prepared)cold.app.recruitment!.resolveDraw('busy','dismissed');
@@ -153,7 +163,7 @@ describe('P2-D真实主线事件与prepared、日券共存',()=>{
 });
 
 describe('P2-D有来源的历史迁移及D01建议默认',()=>{
-  it('真实旧20关夹具保留全部历史分/ID/解锁；逐条证据补4装饰、章1券和关3券',()=>{
+  it('20关历史分的明细事实对应4装饰、章1券和关8券',()=>{
     const t=boot(fixture.completed20);expect(t.save).not.toHaveBeenCalled();t.persist();const p=t.durable(),m=permanent(p);
     expect(p.bests).toEqual(fixture.completed20.bests);expect(p.currentLevel).toBe(20);expect(p.unlockedLevel).toBe(20);
     expect(m.migration.legacyBests).toEqual(p.bests);expect(m.firstClears).toHaveLength(20);expect(m.firstClears.every(c=>c.source==='legacy-best')).toBe(true);
@@ -164,13 +174,13 @@ describe('P2-D有来源的历史迁移及D01建议默认',()=>{
   it('最高解锁/最高成就不补缺失历史领取事实，只迁档中明确的20关',()=>{
     const raw={...fixture.completed20,bests:{20:100}},t=boot(raw);t.persist();const p=permanent(t.durable());
     expect(p.firstClears.map(c=>c.mainLevel)).toEqual([20]);expect(count(p,'decor')).toBe(1);expect(count(p,'chapter-ticket')).toBe(1);
-    expect(recruitment(t.durable()).collection.ownedCats).toEqual(['orange']);expect(recruitment(t.durable()).firstRecruitmentTicketGranted).toBe(false);
+    expect(recruitment(t.durable()).collection.ownedCats).toEqual(['orange','calico']);expect(recruitment(t.durable()).firstRecruitmentTicketGranted).toBe(false);
   });
-  it('P2-A2/B/C已发猫/已消费券、印、保底、抽取/兑换回执原样保留，不再补关3券',()=>{
-    const r=emptyRecruitmentData();r.collection.highestMainLevelCleared=10;r.collection.freeTickets=1;r.collection.ownedCats.push('calico');r.firstRecruitmentTicketGranted=true;
-    let saved=r;const l=createRecruitmentLedger(r,{random:()=>0,save:v=>{saved=v;return true;}});l.beginDraw('already-spent','ticket');l.resolveDraw('already-spent');
+  it('已发猫/已消费券、印、保底、抽取/兑换回执原样保留，不再补关8券',()=>{
+    const r=empty();r.collection.highestMainLevelCleared=10;r.collection.freeTickets=1;r.collection.ownedCats.push('calico');r.firstRecruitmentTicketGranted=true;
+    let saved=r;const l=createRecruitmentLedger(r,{random:()=>0,save:v=>{saved=v;return true;}},CAT_COLLECTION_V2);l.beginDraw('already-spent','ticket');l.resolveDraw('already-spent');
     saved.collection.duplicateMarks=2;saved.collection.consecutiveDuplicates=1;
-    const t=boot({...fixture.completed20,bests:{1:600,3:1000},recruitmentData:saved});t.persist();
+    const t=boot({...fixture.completed20,bests:{1:600,8:1000},recruitmentData:saved});t.persist();
     expect(recruitment(t.durable())).toEqual(saved);expect(permanent(t.durable()).grants.filter(g=>g.source==='recruitment-receipt')).toHaveLength(2);
   });
   it('没有已知写入来源的旧币/旧猫券字段原样封存，绝不1:1转重复印',()=>{
@@ -210,16 +220,16 @@ describe('P2-D有来源的历史迁移及D01建议默认',()=>{
     const again=boot(cold.durable());expect(again.save).not.toHaveBeenCalled();expect(again.app.state().progress.continueData.tutorial).toEqual({eligible:false,claimed:true});
   });
   it('迁移与prepared持久队列共存：不先补赠/清保底，取消后一次提交',()=>{
-    const r=emptyRecruitmentData();r.collection.highestMainLevelCleared=10;r.collection.consecutiveDuplicates=2;
-    let saved=r;const l=createRecruitmentLedger(r,{random:()=>0,save:v=>{saved=v;return true;}});l.beginDraw('legacy-busy','video');l.completeMainLevel(20);
+    const r=empty();r.collection.highestMainLevelCleared=10;r.collection.consecutiveDuplicates=2;
+    let saved=r;const l=createRecruitmentLedger(r,{random:()=>0,save:v=>{saved=v;return true;}},CAT_COLLECTION_V2);l.beginDraw('legacy-busy','video');l.completeMainLevel(20);
     const t=boot({...fixture.completed20,recruitmentData:saved});t.persist();expect(count(permanent(t.durable()),'chapter-ticket')).toBe(0);
     const cold=boot(t.durable());cold.app.recruitment!.resolveDraw('legacy-busy','dismissed');const p=cold.durable();
     expect(count(permanent(p),'decor')).toBe(4);expect(recruitment(p).collection).toMatchObject({freeTickets:2,consecutiveDuplicates:2,duplicateMarks:0});
     for(let i=0;i<100;i++)cold.app.recruitment!.resolveDraw('legacy-busy','rewarded');expect(cold.durable()).toEqual(p);
   });
-  it('迁移关3事实在prepared中接纳两集合，终态同次补首券和日券，不丢开放日资格',()=>{
-    const raw=parseProgress(fixture.completed20,{},'off',20),r=emptyRecruitmentData();r.collection.highestMainLevelCleared=10;
-    let saved=r;const l=createRecruitmentLedger(r,{random:()=>0,save:v=>{saved=v;return true;}});l.beginDraw('migration-daily','video');raw.recruitmentData=saved;raw.continueData.challengeSequence=2;
+  it('关8事实在prepared中接纳两集合，终态同次补首券和日券，不丢开放日资格',()=>{
+    const raw=parseProgress(fixture.completed20,{},'off',20),r=empty();r.collection.highestMainLevelCleared=10;
+    let saved=r;const l=createRecruitmentLedger(r,{random:()=>0,save:v=>{saved=v;return true;}},CAT_COLLECTION_V2);l.beginDraw('migration-daily','video');raw.recruitmentData=saved;raw.continueData.challengeSequence=2;
     let daily=emptyDailyData();for(let n=1;n<=2;n++)daily=queueCompletion(daily,{type:'level_completed',eventId:`challenge-${n}:level_completed`,challengeId:`challenge-${n}`,canonicalIdentity:canonicalContentIdentity([{stageId:'a',level:levels[n-1]}]),entryMode:'main',questionDate:null});raw.dailyData=daily;
     const t=boot(raw);t.online(true);t.app.syncDaily();expect((t.durable().dailyData as {accepted:{taskUnlocked:boolean}[]}).accepted.every(row=>row.taskUnlocked)).toBe(true);
     expect(recruitment(t.durable()).collection.freeTickets).toBe(0);t.app.recruitment!.resolveDraw('migration-daily','dismissed');
@@ -239,7 +249,8 @@ describe('P2-D未知、损坏档零写保护',()=>{
     expect(p.loadIssue).toBe('unsupported-save');expect(previous).not.toHaveBeenCalled();
   });
   it.each(['rulesVersion','duplicate-grant','unknown-decor','missing-migration','missing-initial','bad-clears','missing-direct-receipt','pending-without-prepared'] as const)('坏永久档%s零写',kind=>{
-    const t=boot();t.start();t.finish();const raw=t.durable(),p=raw.permanentData as PermanentData;
+    const whole=kind==='missing-direct-receipt'?definition(20):undefined;
+    const t=boot(undefined,whole,whole?19:0);t.start();t.finish();const raw=t.durable(),p=raw.permanentData as PermanentData;
     if(kind==='rulesVersion')(p as {rulesVersion:string}).rulesVersion='future';
     if(kind==='duplicate-grant')p.grants.push(clone(p.grants[0]));
     if(kind==='unknown-decor')p.grants.push({key:decorGrantKey('future'),kind:'decor',itemId:'future',clearKey:p.firstClears[0].key,source:'completion'});
@@ -248,7 +259,7 @@ describe('P2-D未知、损坏档零写保护',()=>{
     if(kind==='bad-clears')p.firstClears[0].key='wrong';
     if(kind==='missing-direct-receipt')p.grants=p.grants.filter(g=>g.kind!=='direct-cat');
     if(kind==='pending-without-prepared')p.pendingClearKeys.push(p.firstClears[0].key);
-    const cold=boot(raw);cold.persist();cold.start();expect(cold.save).not.toHaveBeenCalled();expect(cold.durable()).toEqual(raw);
+    const cold=boot(raw,whole,whole?19:0);cold.persist();cold.start();expect(cold.save).not.toHaveBeenCalled();expect(cold.durable()).toEqual(raw);
   });
   it.each(['decor','chapter-ticket'] as const)('已结算%s凭证缺失不能静默再发',kind=>{
     const t=boot(undefined,definition(20),19);t.start();t.finish();const raw=t.durable(),p=raw.permanentData as PermanentData;

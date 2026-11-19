@@ -6,8 +6,8 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const out='artifacts/paper-v1/mainline/paper-cut-home';await mkdir(out,{recursive:true});
 const url=process.env.PAPER_URL??pathToFileURL(resolve('artifacts/paper-v1/play.html')).href;
-const code=await build({stdin:{contents:"export {visibleEndPoint} from './src/render/hit';export {emptyRecruitmentData} from './src/core/recruitment';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {visibleEndPoint,emptyRecruitmentData}=await import('data:text/javascript;base64,'+Buffer.from(code.outputFiles[0].text).toString('base64'));
+const code=await build({stdin:{contents:"export {visibleEndPoint} from './src/render/hit';export {emptyRecruitmentData} from './src/core/recruitment';export {CAT_COLLECTION_V2} from './src/core/cat-collection';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {visibleEndPoint,emptyRecruitmentData,CAT_COLLECTION_V2}=await import('data:text/javascript;base64,'+Buffer.from(code.outputFiles[0].text).toString('base64'));
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[];
 try{
@@ -97,8 +97,8 @@ try{
  }
  // A stored non-orange companion must remain the companion on both sides of Start.
  const p=await browser.newPage({viewport:{width:390,height:844}});
- const recruitment=emptyRecruitmentData();recruitment.collection.ownedCats=['orange','calico','black'];recruitment.collection.highestMainLevelCleared=20;recruitment.firstRecruitmentTicketGranted=true;
- await p.addInitScript(data=>localStorage.setItem('roll-it-clean:save:v3:paper-v3',JSON.stringify({version:3,currentLevel:1,unlockedLevel:1,bests:{},tutorialDone:false,soundEnabled:false,failureStreaks:{},recruitmentData:data,companionCat:'black'})),recruitment);
+ const recruitment=emptyRecruitmentData(CAT_COLLECTION_V2);recruitment.collection.ownedCats=['orange','calico','black'];recruitment.collection.highestMainLevelCleared=20;recruitment.firstRecruitmentTicketGranted=true;
+ await p.addInitScript(data=>localStorage.setItem('roll-it-clean:save:v3:paper-v4',JSON.stringify({version:3,currentLevel:1,unlockedLevel:1,bests:{},tutorialDone:false,soundEnabled:false,failureStreaks:{},recruitmentData:data,companionCat:'black'})),recruitment);
  await p.goto(url);await p.waitForFunction(()=>window.__game?.art.status==='ready');
  assert.equal(await p.evaluate(()=>window.__game.companionCat),'black');
  await p.screenshot({path:out+'/home-black-fixture-390.png'});

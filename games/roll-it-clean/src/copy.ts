@@ -25,6 +25,8 @@ export const catCatchCopy={
 export const clearCopy={
  nextLayer:'下关 · 交叉叠纸',
  stamp:'收好了',time:'用时',catGift:'花花来陪你了',catNote:'这次换我陪你。',
+ calicoProgress:(count:number,goal:number)=>`花花 ${count} / ${goal}`,
+ catArrived:(name:string)=>`${name}来啦`,
  tickets:(n:number)=>`招募券 × ${n}`,recruit:'去招募',
  place:'点击摆进小屋',placed:'已摆进小屋',
  distance:(n:number)=>`再过 ${n} 关带回家`,
@@ -44,14 +46,15 @@ export const blockedCopy={covered:'还被压着',exit:'出口被挡住了',both:
 
 export const collectionCopy = {
  atlas:'猫咪图鉴',recruitment:'招募',owned:'已拥有',unowned:'已开放 · 未拥有',locked:'未开放',
- initial:'初始拥有',gift:'主线第 1 关首通赠送',excluded:'不进奖池',
+ initial:'初始拥有',excluded:'不进奖池',
  unlock:(n:number)=>`主线第 ${n} 关首通`,
+ recruitmentUnlock:(n:number)=>`第 ${n} 关开放招募`,
  placeholder:'开发占位',companion:(name:string)=>`${name}陪伴中`,select:(name:string)=>`选${name}陪伴`,appearance:'陪伴只换外观，不影响玩法',
  selected:(name:string)=>`${name}来陪你卷`,tickets:(n:number)=>`招募券 ${n}`,marks:(n:number)=>`重复猫爪印 ${n}`,
- ticketSource:'券来源：关 3 首通、两不同内容日券',noTicket:'暂无招募券 · 关 3 首通或日券任务',
+ ticketSource:'第 8 关首通或完成日券任务可领券',noTicket:'暂无招募券 · 第 8 关首通或日券任务',
  pity:(n:number)=>n===0?'下一次招募必出新猫':`再抽到 ${n} 次重复，下一次必出新猫`,
  pityRetained:(n:number,limit:number)=>`保底计数保留：连续重复 ${n} / ${limit}`,
- poolLocked:'主线第 3 关首通后开放招募',allOwned:'当前开放的猫已全部拥有',allCollected:'奖池猫已全部收集',
+ poolLocked:'主线第 8 关首通后开放招募',allOwned:'当前开放的猫已全部拥有',allCollected:'奖池猫已全部收集',
  nextGoal:(name:string,n:number)=>`下一只${name}：主线第 ${n} 关首通开放`,
  draw:'用 1 券招募',video:'视频招募',videoPending:'视频招募 · 暂未开放',
  exchange:(n:number)=>`${n} 印选一只新猫`,exchangeTitle:'选择要兑换的猫',exchangeNone:'没有已开放且未拥有的池猫',
@@ -66,10 +69,18 @@ export const collectionCopy = {
  videoUnresolved:'视频结果待 P3-D 确认',saveFailed:'暂时没能保存，请重试',backRecruit:'返回招募',
 };
 
+export const longlineCopy={
+ featuredCount:(count:number)=>`已累计 ${count} / 14 天`,
+ featured:(count:number)=>`点点 · 已累计 ${count} / 14 天`,
+ hidden:'神秘猫咪',
+ bundle:(count:number)=>`打包 ${count} / 300`,
+ decor:(count:number)=>`小屋摆件 ${Math.min(count,3)} / 3`,
+ rescueOrPet:(rescue:number,pets:number)=>`救回 ${rescue} / 5 或摸猫 ${pets} / 50`,
+};
 export const dailyCopy={
  featured:'每日精选',ticket:'每日招募券',sync:'联网确认',completed:'已完成 · 可以重来',notCompleted:'尚未完成',
  placeholder:'开发占位题',notLibrary:'非正式精选题库 · 只读引用主线第 1 关',onePerDay:'每天换一题，今天随时可来卷',noExtra:'精选不推进主线，没有额外奖励',
- confirmFirst:'联网确认后计入当日',local:'本地模拟接纳 · 开发合同',locked:'日券未开放',unlock:'主线第 3 关首通后开放',
+ confirmFirst:'联网确认后计入当日',local:'本地模拟接纳 · 开发合同',locked:'日券未开放',unlock:'主线第 8 关首通后开放',
  twoDistinct:'完成两种不同内容，每天 1 张招募券',claimed:'日券已领取',sameContent:'同一关换入口不重复计数',duplicate:'重复内容：同一关换入口不重复计数',
  waitingForDraw:'已达标，待本次招募结束后发券',
  questionDate:(day:string)=>`题日 ${day}`,ticketDay:(day:string)=>`日券日 ${day}`,acceptedDay:(day:string)=>`接纳日 ${day} · 计入这一天`,
@@ -117,7 +128,7 @@ export const pageCopy={
  invite:'猫咪来做客',inviteNote:'一封邀请，等一位新朋友。',probabilities:'招募概率',probabilityTitle:'谁会来做客',
  ticketWallet:'招募券',markWallet:'猫爪印',
  exchange:'猫爪印换朋友',emptyExchange:'先去认识更多猫咪吧',
- collectionCount:(n:number)=>`已经认识 ${n} / 8 只`,soundNote:'卷纸声和猫咪的回应',
+ collectionCount:(n:number)=>`已经认识 ${n} / 8 只`,soundSwitch:'纸艺音效',soundNote:'卷纸、打包和轻震动',musicSwitch:'背景音乐',musicNote:'随房间和关卡切换',
  featuredPreview:'每日一局 · 轻松练手，不影响主线进度',featuredDate:(s:string)=>s.replaceAll('-',' / '),
  levelsCleared:(n:number,total:number)=>`已通关 ${n} / ${total}`,
 };

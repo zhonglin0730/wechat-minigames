@@ -3,19 +3,20 @@ import {paperMainLevels} from '../content/paper-main';
 import {trayMainLevels,previousTrayMainLevels} from '../content/tray-main';
 import {parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown,type MainTrayData} from '../core/main-tray';
 import {emptyStorageBoard,replayStorage,storageStep,storageFull,storageClear,storageAvailable,storageShuffle,createStorageSolver,type StorageEvent,type StorageBoard} from '../core/storage-game';
-import {createTrayMotion,restingBundleSize} from './tray-motion';
+import {createTrayMotion,lastSlotRescue,restingBundleSize} from './tray-motion';
 import {obstruction,type Level} from '../core/game';
 import { createContinueLedger,type ContinueData,type ContinueSource,type ContinueResponse,type VideoAvailability } from '../core/continue-ledger';
 import { inspectChallengeStore,contentVersion,withResolution,type ChallengeSnapshot,type ChallengeStore,type SnapshotIssue } from '../core/snapshot';
 import { createWholeRun,parseWholeProgress,STAGE_TRANSITION_MS,type WholeProgress,type WholeEvent } from '../core/whole-run';
 import { recordAddress,wholeRuleLevel,mainIdentity,sampleIdentity,canonicalContentIdentity,type WholeLevel } from '../core/content';
 import { featuredPlaceholder } from '../core/content-catalog';
-import {emptyDailyData,parseDailyData,featuredQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,
+import {emptyDailyData,parseDailyData,featuredQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,featuredDays,DAILY_TICKET_RULE,
  type DailyData,type FeaturedQuestion,type ServerAccept,type ServerAcceptance} from '../core/daily';
 import { createRecruitmentLedger,emptyRecruitmentData,type RecruitmentData,type DrawReply } from '../core/recruitment';
 import {DECORATIONS,preparePermanentData,queueMainClear,settlePermanentRewards,legacyMainId,type PermanentData} from '../core/permanent-rewards';
 import {SCENES,parseSceneDisplay,ownedDecorIds,sceneIsOpen,selectScene,toggleDecor,type SceneDisplayData} from '../core/scene-display';
-import { CAT_COLLECTION_PLAYTEST_V1_1 as catRules,disclosedPercentages,parseCompanionCat,type CatId } from '../core/cat-collection';
+import { CAT_COLLECTION_V2 as catRules,PERMANENT_FIRST_RECRUITMENT_GRANT,disclosedPercentages,parseCompanionCat,type CatId } from '../core/cat-collection';
+import {parseLonglineCats,recordLonglineAction,settleLonglineCats} from '../core/longline-cats';
 import { createRecruitmentVideo,disabledRecruitmentVideo } from '../core/recruitment-video';
 import type { Progress } from '../core/progress';
 import { createGestures } from '../core/gestures';
@@ -25,19 +26,19 @@ import { createGame,type BoardGuide } from './game';
 import {drawOrangeMotion} from './orange-motion';
 import {drawPaperCatCatch,paperCatContact,paperCatGrip} from './orange-paper-catch';
 import {drawPaperCutHome,homeOrangeGesture,homeOrangeTouchRect,homeRack,homeStartPaper} from './paper-cut-home';
-import {refreshCopy as fresh,mainPlayCopy as playWords,pageCopy as pages,clearCopy} from '../copy';
+import {refreshCopy as fresh,mainPlayCopy as playWords,pageCopy as pages,clearCopy,longlineCopy} from '../copy';
 import { paperPalette,paperRoom,paperRoomTile,paperPanel,paperButton,paperCat,paperTexture,paperCutPath } from './paper';
 import { createCatPerformance,catCatch,catCatchClips,catCatchSprite,catBundlePose,drawCatCatch } from './cat-personality';
 import {paperFont} from './typography';
 import { catPersonalityCopy,paperCopy } from '../copy';
 import { productLayout,trayPlayLayout,trayHomeLayout,resultLayout,clearLayout,pauseLayout,settingsLayout,assistLayout,bookLayout,recruitmentLayout,noticeLayout, type Rect } from './layout';
-import type { ArtAssets, CanvasContext, GameAudio } from './types';
+import type { ArtAssets, CanvasContext, GameAudio, MusicPlayback, MusicTrack } from './types';
 import {paperMount,paperPaw,paperTicket,paperInvitation,paperHourglass,paperSprig,paperSpeech,paperSlip,paperModalCard,paperNavIcon,paperTitle,type PaperNavIcon} from './paper-ui';
 import {paperBundle,paperPrize,printedBundle} from './storage-art';
 import {paperKeepsake,createRoomLight,drawRoomKeepsakes} from './room-life';
 export type Screen='timeout'|'deadlock'|'recruitment-probability'|'home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition'|'cats'|'recruitment'|'recruitment-result'|'recruitment-pending'|'exchange'|'exchange-confirm'|'exchange-result'|'featured'|'daily-ticket'|'memorial';
 export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;fontSize?:number;pressed?:boolean;}
-export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;reducedMotion?:boolean;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
+export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;music?:MusicPlayback;reducedMotion?:boolean;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
 export interface WholeMode {definition:WholeLevel;index:number;count:number;progress:WholeProgress;definitions?:WholeLevel[];}
 export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels,mode?:WholeMode){
  const sampleMode=mode?.definition.progressSlot===sampleIdentity.progressSlot;
@@ -62,6 +63,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  let progress=host.progress,screen:Screen='home',settingsReturn:Screen='home',levelReturn:Screen='home';
  let featuredReturn:'home'|'daily-ticket'='home';
  let width=390,height=844,layout=productLayout(width,height),tutorial=false,saved=true;
+ let lastMusicTrack:MusicTrack='lazy';
  let matSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,matMaterial=host.art.images.materials,roomImage=host.art.images.environments,roomDetails=host.art.images.roomDetails,roomScene=1;
  let packedSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,packedImage=host.art.images.packedPaper;
  const companionPerformance=createCatPerformance();let performanceSession='',catTime=0,runHadCalico=true;
@@ -77,6 +79,13 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  let permanent:PermanentData|undefined,permanentForSave:PermanentData|undefined;
  let sceneDisplay=parseSceneDisplay(undefined,[]),sceneForSave:SceneDisplayData|undefined,sceneIssue:SnapshotIssue|undefined,previewSceneId=1,sceneNotice='';
  let daily=emptyDailyData(),dailyForSave:DailyData|undefined,dailyIssue:SnapshotIssue|undefined,activeFeatured:FeaturedQuestion|undefined,featuredPreview:FeaturedQuestion|undefined;
+ let longline=parseLonglineCats(undefined),longlineIssue:SnapshotIssue|undefined;
+ if(mainMode)try{longline=parseLonglineCats(progress.longlineCats);}catch{longlineIssue='unsupported-save';}
+ let firstClearCalicoProgress=0;
+ const calicoLevel=catRules.cats.find(cat=>cat.id==='calico')!.unlockMainLevel;
+ function placedDecorCount(scene=sceneForSave??sceneDisplay){
+  return Math.max(0,...SCENES.map(room=>DECORATIONS.filter(d=>d.chapterId===room.id&&scene.enabledDecorIds.includes(d.id)).length));
+ }
  const acceptanceIntents=new Map<string,{reply:ServerAcceptance;taskUnlocked:boolean}>();
  if(mainMode){try{
   if(progress.dailyData!==undefined)daily=parseDailyData(progress.dailyData);
@@ -84,30 +93,37 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(daily.active?.snapshot){const checked=inspectChallengeStore({version:1,current:daily.active.snapshot,pending:{}},featuredPlaceholder.stages.map(s=>s.level),progress.continueData);if(checked.issue)throw Error(checked.issue);}
  }catch{dailyIssue='unsupported-save';}}
  let companionCat:CatId='orange',companionForSave:CatId|undefined,collectionNotice='',probabilityMode:'normal'|'pity'='normal',drawReply:DrawReply|undefined,exchangeCat:CatId|undefined,exchangeRequestId:string|undefined,requestSerial=0;
- if(mainMode){try{recruitment=createRecruitmentLedger(progress.recruitmentData===undefined?emptyRecruitmentData():progress.recruitmentData,{
+ if(mainMode){try{recruitment=createRecruitmentLedger(progress.recruitmentData===undefined?emptyRecruitmentData(catRules):progress.recruitmentData,{
   random(){if(!host.random)throw Error('missing-recruitment-random');return host.random();},
-  settle(data){const rewards=settlePermanentRewards(permanent!,data);permanentForSave=rewards.permanent;const next=settleDailyTickets(dailyForSave??daily,rewards.recruitment);dailyForSave=next.daily;return next.recruitment;},
+  settle(data){
+   const rewards=settlePermanentRewards(permanent!,data);permanentForSave=rewards.permanent;
+   const next=settleDailyTickets(dailyForSave??daily,rewards.recruitment);dailyForSave=next.daily;
+   return settleLonglineCats(next.recruitment,longline,featuredDays(next.daily),placedDecorCount());
+  },
   save(data){try{return commitProgress(continueForSave??ledger.state().data,data);}finally{dailyForSave=undefined;permanentForSave=undefined;}},
- });companionCat=parseCompanionCat(progress.companionCat,recruitment.state().data.collection.ownedCats);
+ },catRules);companionCat=parseCompanionCat(progress.companionCat,recruitment.state().data.collection.ownedCats);
  permanent=preparePermanentData(progress,recruitment.state().data,definitions.map(d=>({permanentId:d.definition.id,mainLevel:d.levelId,recordKey:d.recordKey})));}catch{recruitmentIssue='unsupported-save';}}
  if(mainMode&&!recruitmentIssue){try{sceneDisplay=parseSceneDisplay(progress.sceneDisplayData,ownedDecorIds(permanent!));previewSceneId=sceneDisplay.selectedSceneId;}catch{sceneIssue='unsupported-save';}}
  const recruitmentVideo=recruitment?createRecruitmentVideo(recruitment,disabledRecruitmentVideo):undefined;
- const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||trayIssue||wholeIssue||recruitmentIssue||dailyIssue||sceneIssue||loaded.issue);
- let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??trayIssue??wholeIssue??recruitmentIssue??dailyIssue??sceneIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
+ const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||trayIssue||wholeIssue||recruitmentIssue||dailyIssue||sceneIssue||longlineIssue||loaded.issue);
+ let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??trayIssue??wholeIssue??recruitmentIssue??dailyIssue??sceneIssue??longlineIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
  const versions=new Map(levels.map(l=>[l.id,contentVersion(l)]));
  const dailyIdentities=dailyMainLevels.map(level=>canonicalContentIdentity([{stageId:'stage-1',level}]));
  const previews=new Map<Level,ReturnType<typeof createGame>>();
  saved=!writeBlocked;
  const failureReason='soft-failure' as const;
  host.sound.enabled=progress.soundEnabled;
+ const musicEnabled=()=>progress.musicEnabled??progress.soundEnabled;
+ if(host.music)host.music.enabled=musicEnabled();
  function persist(){if(trayActive()&&trayData.current)trayData={...trayData,current:{...trayData.current,elapsedMs:runElapsed}};return !activeFeatured&&wholeRun?.state().dirty?wholeRun.flush():ledger.flush();}
  function syncDaily(){
   if(writeBlocked||!recruitment||!host.serverAccept)return;
   for(const event of [...daily.pending]){
    let reply:ServerAcceptance;
    try{const intent=acceptanceIntents.get(event.eventId);reply=intent?.reply??host.serverAccept({...event});
-    const taskUnlocked=intent?.taskUnlocked??(recruitment.state().data.firstRecruitmentTicketGranted||recruitment.state().pendingMainLevels.includes(3)
-     ||permanent!.firstClears.some(c=>c.mainLevel===3&&permanent!.pendingClearKeys.includes(c.key)));
+    const threshold=DAILY_TICKET_RULE.unlocksAfterMainLevel;
+    const taskUnlocked=intent?.taskUnlocked??(recruitment.state().data.firstRecruitmentTicketGranted||recruitment.state().pendingMainLevels.includes(threshold)
+     ||permanent!.firstClears.some(c=>c.mainLevel===threshold&&permanent!.pendingClearKeys.includes(c.key)));
     const next=acceptCompletion(daily,event.eventId,reply,taskUnlocked);
     if(next===daily)continue;
     acceptanceIntents.set(event.eventId,{reply,taskUnlocked});dailyForSave=next;
@@ -136,6 +152,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   previousClearTime=trayActive()?trayData.bestTimes[level]:undefined;
   if(trayActive())trayData={...trayData,current:null,expandedLevels:trayData.expandedLevels.filter(n=>n!==level),bestTimes:{...trayData.bestTimes,[level]:Math.min(trayData.bestTimes[level]??Infinity,runElapsed)}};
   progress={...progress,bests,currentLevel:Math.min(level+1,levels.length),unlockedLevel:Math.max(progress.unlockedLevel,Math.min(level+1,levels.length))};
+  firstClearCalicoProgress=firstComplete&&level<calicoLevel&&!ownedCats().includes('calico')?Object.keys(bests).filter(n=>Number(n)<calicoLevel).length:0;
   if(tutorial){tutorial=false;game.setTutorial(false);}
   return saveCompletion({type:'level_completed',firstComplete},level);
  }
@@ -224,10 +241,18 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function trayEvent(event:StorageEvent){
   const run=trayData.current;if(!run)return false;
   let next;try{next=storageStep(trayGameLevels[run.level-1],trayBoard,event);}catch{return false;}
-  const before=trayData,board=trayBoard;
+  const before=trayData,board=trayBoard,previousLongline=longline;
   trayData={...trayData,current:{...run,events:[...run.events,event],elapsedMs:runElapsed},expandedLevels:event.kind==='expand'?[...trayData.expandedLevels,run.level]:trayData.expandedLevels};trayBoard=next;
-  if(!persist()){trayData=before;trayBoard=board;trayNotice=playWords.saveError;return false;}
-  if(event.kind==='take')firstGuideAfter=gameTime+1800;
+  if(next.packed>board.packed)longline=recordLonglineAction(longline,lastSlotRescue(board)?'last-slot-save':'pack');
+  if(!persist()){trayData=before;trayBoard=board;longline=previousLongline;trayNotice=playWords.saveError;return false;}
+  if(event.kind==='take'){
+   firstGuideAfter=gameTime+1800;
+   if(next.tray.length===next.capacity-1&&board.tray.length<next.capacity-1)host.sound.play('tension');
+   if(host.reducedMotion){
+    if(next.packed>board.packed){host.sound.play('tie',board.combo+1);if(lastSlotRescue(board))host.sound.play('rescue');}
+    else host.sound.play('landing');
+   }
+  }
   trayNotice='';return true;
  }
  function restoreTrayBoard(){const r=trayData.current!;const b=trayBoard;const level=activeTrayLevel(r.level);if(b.shuffledLevel&&game.state().ribbons!==level.ribbons){game=createActiveGame();game.resize(layout.board.w,layout.board.h,layout.unit);}game.start(r.level-1,{remaining:level.ribbons.filter(p=>!b.removed.includes(p.id)).map(p=>p.id),opportunities:null,totalErrors:b.errors,continue:{used:false},hint:{used:!!r.hint,target:r.hint},score:b.score,combo:b.combo,maxCombo:b.maxCombo});tutorial=r.level===1&&progress.bests[1]===undefined&&!b.removed.length;game.setTutorial(tutorial);trayMotion.clear();}
@@ -264,7 +289,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   let nextDaily=dailyForSave??daily;
   if(activeFeatured&&nextDaily.active)nextDaily={...nextDaily,active:{...nextDaily.active,snapshot:liveSnapshot(continueData)}};
   const nextScene=sceneForSave??sceneDisplay;
-  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(trayMode?{mainTray:trayData}:{}),...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave,sceneDisplayData:nextScene}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
+  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(trayMode?{mainTray:trayData}:{}),...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave,sceneDisplayData:nextScene,longlineCats:longline}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
   try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';if(saved){progress=next;store=challengeState;companionCat=selected;daily=nextDaily;sceneDisplay=nextScene;if(permanentForSave)permanent=permanentForSave;}return saved;
  }
  const ledger=createContinueLedger(progress.continueData,{serverDay:host.serverDay,
@@ -328,7 +353,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function clearRewards(){
   const current=rewardFacts(),before=runRewardsBefore??current,highest=highestMainLevel();
   const cat=current.cats.find(id=>!before.cats.includes(id)),decor=DECORATIONS.find(d=>current.decor.includes(d.id)&&!before.decor.includes(d.id)),tickets=Math.max(0,current.tickets-before.tickets);
-  const goals=[{level:3,name:clearCopy.ticketGoal,kind:'ticket' as const,index:0},...DECORATIONS.filter(d=>d.mainLevel<=levels.length).map(d=>({level:d.mainLevel,name:d.name,kind:'decor' as const,index:d.slotIndex-1}))];
+  const goals=[...DECORATIONS.filter(d=>d.mainLevel<=levels.length).map(d=>({level:d.mainLevel,name:d.name,kind:'decor' as const,index:d.slotIndex-1})),
+   ...(!recruitment?.state().data.firstRecruitmentTicketGranted?[{level:PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear,name:clearCopy.ticketGoal,kind:'ticket' as const,index:0}]:[])].sort((a,b)=>a.level-b.level);
   const goal=goals.find(g=>g.level>highest);
   return {cat,decor,tickets,goal,remaining:goal?goal.level-highest:0,placed:!!decor&&sceneDisplay.enabledDecorIds.includes(decor.id)};
  }
@@ -344,8 +370,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   return {rulesVersion:data.rulesVersion,poolVersion:pool.poolVersion,draw_tickets:collection.freeTickets,duplicateMarks:collection.duplicateMarks,
    consecutiveDuplicates:collection.consecutiveDuplicates,pityRemaining:Math.max(0,catRules.duplicateThreshold-collection.consecutiveDuplicates),pity:pool.pity,
    canDraw:pool.canDraw&&!pending,canExchange:pool.unowned.length>0&&collection.duplicateMarks>=catRules.exchangeCost&&!pending,
-   pending,video:recruitmentVideo!.availability(),nextAchievement:pool.nextAchievement,unlocked:pool.unlocked.map(cat=>cat.id),exchangeCandidates:pool.unowned.map(cat=>cat.id),
-   cats:catRules.cats.map((cat,i)=>({...cat,status:collection.ownedCats.includes(cat.id)?'owned' as const:cat.unlockMainLevel<=collection.highestMainLevelCleared?'unowned' as const:'locked' as const,
+   pending,featuredDays:featuredDays(daily),video:recruitmentVideo!.availability(),nextAchievement:pool.nextAchievement,unlocked:pool.unlocked.map(cat=>cat.id),exchangeCandidates:pool.unowned.map(cat=>cat.id),
+   cats:catRules.cats.map((cat,i)=>({...cat,status:collection.ownedCats.includes(cat.id)?'owned' as const:pool.unowned.some(row=>row.id===cat.id)?'unowned' as const:'locked' as const,
     normalPercent:normal[i],pityPercent:pity[i]}))};
  }
  function nextRequestId(kind:'draw'|'exchange'){
@@ -364,6 +390,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   drawReply=recruitment!.beginDraw(id,'ticket');
   if(drawReply.status==='ok')drawReply=recruitment!.resolveDraw(id);
   screen=drawReply.request?.phase==='granted'?'recruitment-result':'recruitment-pending';
+  if(screen==='recruitment-result')host.sound.play('flip');
  }
  function selectCompanion(id:CatId){
   if(writeBlocked||!ownedCats().includes(id))return false;
@@ -388,7 +415,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function confirmExchange(){
   if(!exchangeCat||!exchangeRequestId)return;
   const reply=recruitment!.exchange(exchangeRequestId,exchangeCat);
-  if(reply.status==='ok'){collectionNotice='';screen='exchange-result';}else collectionNotice=catsCopy.saveFailed;
+  if(reply.status==='ok'){collectionNotice='';screen='exchange-result';host.sound.play('flip');}else collectionNotice=catsCopy.saveFailed;
  }
  function dailyView(){
   if(!mainMode)return;
@@ -399,7 +426,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   return {day,unlocked,count:Math.min(2,count),claimed,nextMainLevel,pending:daily.pending.length,waitingForDraw:unlocked&&count>=2&&!claimed,
    duplicate:!!last&&daily.accepted.slice(0,-1).some(row=>row.completionDay===last.completionDay&&row.event.canonicalIdentity===last.event.canonicalIdentity),
    lastCompletionDay:last?.completionDay,lastQuestionDate:last?.event.questionDate,question,completed:daily.featuredRecords[featuredRecordKey(question)]!==undefined,
-   canResume:!!daily.active?.snapshot,localSimulation:true};
+   featuredDays:featuredDays(daily),canResume:!!daily.active?.snapshot,localSimulation:true};
  }
  function book(){return bookLayout(layout.height,layout.top,layout.bottom);}
  function recruitLayout(){return recruitmentLayout(layout.height,layout.top,layout.bottom);}
@@ -500,16 +527,17 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(screen==='settings'){
    const r=settingsLayout(layout.height,layout.top,layout.bottom);
-   return [{...r.sound,id:'sound',label:progress.soundEnabled?copy.soundOn:copy.soundOff,pressed:progress.soundEnabled},{...r.back,id:'close',label:words.back}];
+   return [{...r.music,id:'music',label:pages.musicSwitch,pressed:musicEnabled()},
+    {...r.sound,id:'sound',label:pages.soundSwitch,pressed:progress.soundEnabled},{...r.back,id:'close',label:words.back}];
   }
   if(screen==='win'&&trayActive()){
    const reward=clearRewards(),cards=rewardRects(clearLayout(layout.height,layout.top,layout.bottom).reward,!!reward.decor&&reward.tickets>0);
-   const resultControls:Control[]=[button('next',friendJoined()?paperCopy.bringCalico:game.state().level===levels.length?words.finish:copy.next,64,result.primaryY,232,50,true),button('home',words.home,36,result.secondaryY,88,38),button('levels',words.select,136,result.secondaryY,88,38),button('replay',copy.replay,236,result.secondaryY,88,38)];
+   const resultControls:Control[]=[button('next',clearNextLabel(),64,result.primaryY,232,50,true),button('home',words.home,36,result.secondaryY,88,38),button('levels',words.select,136,result.secondaryY,88,38),button('replay',copy.replay,236,result.secondaryY,88,38)];
    if(saved&&reward.decor)resultControls.push({...cards.decor,id:'reward-place',label:reward.placed?clearCopy.placed:clearCopy.place,disabled:reward.placed});
    if(saved&&reward.tickets)resultControls.push({...cards.ticket,id:'reward-recruit',label:clearCopy.recruit});
    return resultControls;
   }
-  if(screen==='win')return [button('next',friendJoined()?paperCopy.bringCalico:game.state().level===levels.length?words.finish:copy.next,64,result.primaryY,232,52,true),button('levels',words.select,36,result.secondaryY,138,42),button('replay',copy.replay,186,result.secondaryY,138,42)];
+  if(screen==='win')return [button('next',clearNextLabel(),64,result.primaryY,232,52,true),button('levels',words.select,36,result.secondaryY,138,42),button('replay',copy.replay,186,result.secondaryY,138,42)];
   return [button('levels',words.endAction,64,result.primaryY,232,52,true),button('home',words.homeAction,64,result.secondaryY,232,42)];
  }
  function activate(id:string){
@@ -517,6 +545,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!controls().some(c=>c.id===id&&!c.disabled))return;
   gestures.cancelAll();
   host.sound.unlock();
+  if(['cats-prev','cats-next','scene-prev','scene-next','daily-ticket','featured','cats','memorial','levels','back','collection-home','daily-home','recruitment'].includes(id)||id.startsWith('scene-preview-'))host.sound.play('flip');
   if(id==='reward-recruit'){openRecruitment();return;}
   if(id==='reward-place'){const decor=clearRewards().decor;if(decor){const next=toggleDecor(sceneDisplay,decor.id,ownedDecorIds(permanent!),highestMainLevel());if(next)saveScene({...next,selectedSceneId:decor.chapterId});}return;}
   if(id==='join-cat'){const cat=screen==='exchange-result'?exchangeCat:drawReply?.request?.catId;if(cat&&selectCompanion(cat)){
@@ -545,7 +574,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(id==='cats-prev'||id==='cats-next'){catPage=id==='cats-prev'?0:1;return;}
   if(id==='scene-prev'||id==='scene-next'){previewSceneId=(previewSceneId+(id==='scene-next'?0:4))%6+1;sceneNotice='';return;}
   if(id==='daily-action'){if(dailyView()!.claimed||dailyView()!.waitingForDraw)openRecruitment();else openLevel(dailyView()!.nextMainLevel);return;}
-  if(id==='pet-cat'){companionPerformance.react(companionCat,'pet',catTime);return;}
+  if(id==='pet-cat'){
+   companionPerformance.react(companionCat,'pet',catTime);
+   if(mainMode&&!writeBlocked){const before=longline;longline=recordLonglineAction(longline,'pet');if(longline!==before&&!persist())longline=before;}
+   return;
+  }
   if(id==='memorial'){if(writeBlocked){screen='storage-notice';return;}previewSceneId=sceneDisplay.selectedSceneId;sceneNotice='';screen='memorial';return;}
   if(id.startsWith('scene-preview-')){previewSceneId=Number(id.slice(14));sceneNotice='';return;}
   if(id==='scene-use'){saveScene(selectScene(sceneDisplay,previewSceneId,highestMainLevel()));return;}
@@ -580,10 +613,18 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(id==='close'){screen=settingsReturn;return;}
   if(id==='resume'){screen=pauseReturn;lastFrame=host.now();return;}
   if(id==='skip'){tutorial=false;game.setTutorial(false);return;}
-  if(id==='sound'){progress={...progress,soundEnabled:!progress.soundEnabled};host.sound.enabled=progress.soundEnabled;persist();return;}
+  if(id==='sound'||id==='music'){
+   const before=progress;
+   const music=musicEnabled();
+   progress={...before,musicEnabled:id==='music'?!music:music,soundEnabled:id==='sound'?!before.soundEnabled:before.soundEnabled};
+   if(!persist())progress=before;
+   host.sound.enabled=progress.soundEnabled;
+   if(host.music)host.music.enabled=musicEnabled();
+   return;
+  }
   if(id==='home'||id==='exit'){if(challengeId)saveExit('home');else screen='home';return;}
   if(id==='restart'||id==='replay'){start(game.state().level);return;}
-  if(id==='next'){if(friendJoined()&&!selectCompanion('calico'))return;if(game.state().level===levels.length)screen='end';else start(game.state().level+1);}
+  if(id==='next'){const joined=joinedMainCat();if(joined&&!selectCompanion(joined.id))return;if(game.state().level===levels.length)screen='end';else start(game.state().level+1);}
  }
  function targetAt(x:number,y:number){
   const px=x/layout.unit,py=y/layout.unit;
@@ -698,7 +739,15 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function stat(label:string,value:string,x:number,y:number,pulse=0){text(label,x,y,12,paperPalette.muted);ctx.save();ctx.translate(x,y+27);ctx.scale(1+pulse,1+pulse);text(value,0,0,26);ctx.restore();}
  function catName(){return catRules.cats.find(cat=>cat.id===companionCat)!.name;}
- function friendJoined(){return screen==='win'&&mainMode&&!activeFeatured&&!runHadCalico&&ownedCats().includes('calico');}
+ function joinedMainCat(){
+  if(screen!=='win'||!mainMode||activeFeatured||!saved)return;
+  const before=runRewardsBefore?.cats,level=game.state().level;
+  return before&&catRules.cats.find(c=>c.acquisition==='first_clear_direct_grant'&&c.unlockMainLevel===level&&!before.includes(c.id)&&ownedCats().includes(c.id));
+ }
+ function clearNextLabel(){
+  const cat=joinedMainCat(),final=game.state().level===levels.length;
+  return cat?(final?clearCopy.joinHome(cat.name):cat.id==='calico'?paperCopy.bringCalico:clearCopy.join(cat.name)):final?words.finish:copy.next;
+ }
  function companionRect(){if(trayActive())return trayPlayLayout(layout.height,layout.top,layout.bottom).companion;return {x:19,y:layout.decoration.y,w:86,h:78};}
  function interactiveCat(r:Rect,reach=0){
   const p=companionPerformance.view(catTime,host.reducedMotion);
@@ -751,15 +800,16 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  function drawClear(){
   const r=clearLayout(layout.height,layout.top,layout.bottom),s=gameView(),reward=clearRewards(),card=r.reward;
-  const calico=friendJoined();
-  text(copy.level(s.level),180,r.noteY,14,paperPalette.muted);
-  completionStamp(calico?paperCopy.calicoArrived:clearCopy.stamp,r.titleY-12,calico?27:34);
-  if(calico)warmPaperLight(180,r.hero.y+r.hero.h*.55,77,r.hero.h*.42,.44);
+  const joined=joinedMainCat(),pendingCalico=saved&&firstClearCalicoProgress&&!ownedCats().includes('calico');
+  const note=pendingCalico?`${copy.level(s.level)} · ${clearCopy.calicoProgress(firstClearCalicoProgress,calicoLevel)}`:copy.level(s.level);
+  text(note,180,r.noteY-(pendingCalico?4:0),14,paperPalette.muted);
+  completionStamp(joined?clearCopy.catArrived(joined.name):clearCopy.stamp,r.titleY-12,joined?27:34);
+  if(joined)warmPaperLight(180,r.hero.y+r.hero.h*.55,77,r.hero.h*.42,.44);
   ctx.save();ctx.fillStyle='#a38c6320';ctx.beginPath();ctx.ellipse(181,r.hero.y+r.hero.h-2,91,8,0,0,Math.PI*2);ctx.fill();ctx.restore();
   roomDecor(r.cat,sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1);
   const bundleWidth=Math.min(86,r.hero.h*1.28);clearBundle({x:218,y:r.hero.y+r.hero.h-bundleWidth*.75,w:bundleWidth,h:bundleWidth*.75});
   ctx.save();const reveal=host.reducedMotion?1:Math.min(1,(catTime-clearedAt)/320);ctx.translate((1-reveal)*16,0);ctx.globalAlpha=.5+.5*reveal;
-  if(calico)catPortrait('calico',r.cat);else interactiveCat(r.cat);ctx.restore();
+  if(joined)catPortrait(joined.id,r.cat);else interactiveCat(r.cat);ctx.restore();
   const split=!!reward.decor&&reward.tickets>0;
   const cards=rewardRects(card,split);
   function rewardCard(box:Rect,kind:'decor'|'ticket'|'cat'|'goal',name:string,note:string){
@@ -773,8 +823,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    const labelX=box.x+(split?45:82);
    text(name,labelX,box.y+27,split?13:16,paperPalette.ink,'left');
    text(note,labelX,box.y+48,split?11:12,kind==='goal'||(kind==='decor'&&reward.placed)?paperPalette.muted:paperPalette.teal,'left');
-   if(kind==='cat'&&s.level===1&&calico){
-    const preview={x:box.x+box.w-106,y:box.y+22,w:97,h:20};
+   if(kind==='goal'&&s.level===1&&pendingCalico){
+    const preview={x:box.x+box.w-106,y:box.y+14,w:97,h:20};
     paperSlip(ctx,host.art,preview,'recessed');
     text(clearCopy.nextLayer,preview.x+preview.w/2,preview.y+14,10,paperPalette.teal);
    }
@@ -783,7 +833,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   else if(reward.decor)rewardCard(cards.decor,'decor',reward.decor.name,reward.placed?clearCopy.placed:clearCopy.place);
   if(saved&&reward.tickets)rewardCard(cards.ticket,'ticket',clearCopy.tickets(reward.tickets),clearCopy.recruit+' ›');
   if(saved&&!reward.decor&&!reward.tickets){
-   if(reward.cat)rewardCard(card,'cat',clearCopy.catGift,clearCopy.catNote);
+   if(reward.cat)rewardCard(card,'cat',clearCopy.catArrived(catRules.cats.find(c=>c.id===reward.cat)!.name),clearCopy.catNote);
    else if(reward.goal)rewardCard(card,'goal',reward.goal.name,clearCopy.distance(reward.remaining));
    else {paperPaw(ctx,180,card.y+15,20,'#ad9a75');text(catPersonalityCopy[companionCat].win[0],180,card.y+49,14,paperPalette.muted);}
   }
@@ -800,9 +850,25 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    heading(catsCopy.atlas);text(pages.collectionCount(ownedCats().length),180,y+67,13,paperPalette.muted);
    v.cats.slice(catPage*4,catPage*4+4).forEach((cat,i)=>{
     const r=catCard(i),selected=companionCat===cat.id,p=catPersonalityCopy[cat.id],owned=cat.status==='owned';
+    const hidden=!owned&&cat.acquisition==='hidden_easter_egg';
     ctx.save();round(r,12);ctx.shadowColor=selected?'#17463333':'#6e522f22';ctx.shadowBlur=selected?10:5;ctx.shadowOffsetY=3;
     ctx.fillStyle=owned?'#fcf5e6':'#f4ebda';ctx.fill();ctx.shadowColor='transparent';
     ctx.strokeStyle=selected?'#174633':'#d2bc9699';ctx.lineWidth=selected?1.8:.9;ctx.stroke();ctx.restore();
+    if(hidden){
+     ctx.save();const size=Math.min(64,r.h-96);
+     ctx.translate(r.x+r.w/2,r.y+Math.max(8,(r.h-78-size)/2));ctx.scale(size,size);
+     ctx.fillStyle='#827663';ctx.beginPath();
+     ctx.moveTo(-.47,.33);ctx.lineTo(-.43,.04);ctx.quadraticCurveTo(-.36,-.02,-.19,.16);
+     ctx.quadraticCurveTo(0,.11,.19,.16);ctx.quadraticCurveTo(.36,-.02,.43,.04);ctx.lineTo(.47,.33);
+     ctx.bezierCurveTo(.65,.77,.3,.95,0,.95);ctx.bezierCurveTo(-.3,.95,-.65,.77,-.47,.33);
+     ctx.closePath();ctx.fill();ctx.restore();
+     const mid=r.x+r.w/2;
+     text(longlineCopy.hidden,mid,r.y+r.h-62,15,paperPalette.ink);
+     text(longlineCopy.bundle(longline.packed),mid,r.y+r.h-44,11,paperPalette.muted);
+     text(longlineCopy.decor(placedDecorCount()),mid,r.y+r.h-29,11,paperPalette.muted);
+     text(longlineCopy.rescueOrPet(longline.lastSlotSaves,longline.pets),mid,r.y+r.h-14,10,paperPalette.muted);
+     return;
+    }
     ctx.fillStyle='#d9c9a948';ctx.beginPath();ctx.ellipse(r.x+r.w/2,r.y+r.h-97,r.w*.34,7,0,0,Math.PI*2);ctx.fill();
     ctx.save();if(!owned)ctx.globalAlpha=.62;catPortrait(cat.id,{x:r.x+7,y:r.y+8,w:r.w-14,h:r.h-116});ctx.restore();
     if(selected){ctx.fillStyle='#174633';ctx.beginPath();ctx.ellipse(r.x+r.w-14,r.y+15,4.2,4.2,0,0,Math.PI*2);ctx.fill();}
@@ -811,7 +877,9 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
      paperSlip(ctx,host.art,{x:r.x+9,y:r.y+9,w:22,h:22},'recessed');
      paperNavIcon(ctx,'lock',r.x+20,r.y+20,'#7e7058');
      paperSlip(ctx,host.art,{x:r.x+14,y:r.y+r.h-39,w:r.w-28,h:24},'recessed');
-     text(cat.acquisition==='first_clear_direct_grant'?catsCopy.gift:catsCopy.unlock(cat.unlockMainLevel),r.x+r.w/2,r.y+r.h-23,11,'#6d5f47');
+     const label=cat.acquisition==='daily_task_grant'?longlineCopy.featuredCount(Math.min(v.featuredDays,14)):
+      cat.acquisition==='achievement_unlocked_recruitment_pool'?catsCopy.recruitmentUnlock(cat.unlockMainLevel):catsCopy.unlock(cat.unlockMainLevel);
+     text(label,r.x+r.w/2,r.y+r.h-23,11,'#6d5f47');
     }
    });
    text(fresh.page(catPage+1),180,layout.height-layout.bottom-86,14);return;
@@ -879,7 +947,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    paperMount(ctx,host.art,b.panel,paperPalette.ochre);text(pages.featuredDate(v.question.questionDate),180,b.y+35,20);
    if(v.completed)text(dailyWords.completed,180,b.y+56,13,paperPalette.muted);
    paperPanel(ctx,hero);levelPreview(featuredPlaceholder.stages[0].level,{x:hero.x+14,y:hero.y+10,w:hero.w-28,h:hero.h-20},2);paperPaw(ctx,294,hero.y+18,22,'#ba9656');
-   text(pages.featuredPreview,180,b.end-166,13,paperPalette.muted);text(dailyWords.onePerDay,180,b.end-145,12,paperPalette.muted);
+   text(longlineCopy.featured(Math.min(v.featuredDays,14)),180,b.end-166,13,paperPalette.teal);text(dailyWords.onePerDay,180,b.end-145,12,paperPalette.muted);
    return;
   }
   const {card}=dailyLayout(v.claimed),y=card.y;
@@ -917,12 +985,12 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   paperModalCard(ctx,host.art,r.panel);
   paperNavIcon(ctx,'settings',75,y+35);
   text(words.settings,96,y+42,23,paperPalette.ink,'left');
-  ctx.fillStyle='#bba57e73';ctx.fillRect(59,y+57,242,1);ctx.fillRect(59,y+142,242,1);
+  ctx.fillStyle='#bba57e73';ctx.fillRect(59,y+57,242,1);
  }
  function drawSoundSwitch(c:Control){
   paperSlip(ctx,host.art,c,'recessed');
   text(c.label,c.x+12,c.y+24,16,paperPalette.ink,'left');
-  text(pages.soundNote,c.x+12,c.y+43,11,paperPalette.muted,'left');
+  text(c.id==='music'?pages.musicNote:pages.soundNote,c.x+12,c.y+43,11,paperPalette.muted,'left');
   const on=c.pressed,x=c.x+c.w-67,y=c.y+16;
   ctx.fillStyle=on?'#35624e':'#b0a083';round({x,y,w:54,h:26},13);ctx.fill();
   ctx.fillStyle='#fff2db';ctx.beginPath();ctx.ellipse(x+(on?41:13),y+13,9,9,0,0,Math.PI*2);ctx.fill();
@@ -981,6 +1049,15 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   ctx.clearRect(0,0,width,height);ctx.save();ctx.scale(layout.unit,layout.unit);
   backdrop();
   const activeScene=mainMode?(sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1):undefined;
+  if(host.music){
+   const inPlay=['playing','pause','rule','stage-transition','deadlock','failure','timeout'].includes(screen);
+   const lateMain=inPlay&&mainMode&&!activeFeatured&&game.state().level>=8;
+   const room=screen==='memorial'?previewSceneId:activeScene;
+   const afternoon=!!activeFeatured||screen==='featured'||lateMain||room===5&&(inPlay||screen==='memorial');
+   const duck=screen==='win'||screen==='end'||screen==='exchange-result'||screen==='recruitment-result'&&drawReply?.request?.reward==='new-cat';
+   host.music.update(duck?lastMusicTrack:afternoon?'afternoon':'lazy',inPlay,duck);
+   if(!duck)lastMusicTrack=afternoon?'afternoon':'lazy';
+  }
   const session=`${challengeId??'home'}:${companionCat}`;if(session!==performanceSession){performanceSession=session;companionPerformance.reset(companionCat,catTime);}
   const center=(layout.top+layout.height-layout.bottom)/2;
   if(['playing','pause','timeout','failure','deadlock','rule','stage-transition'].includes(screen)){
@@ -1003,7 +1080,9 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     const matchColor=lesson?.match??(lastSlot&&!assist?lastSlotMatch():undefined);
     const cat=r.companion;
     if((playing||screen==='deadlock'&&!assist)&&!host.reducedMotion){
-     const cues=trayMotion.cues(gameTime);if(cues.land)host.sound.play('landing');if(cues.tie)host.sound.play('tie');
+     const cues=trayMotion.cues(gameTime);
+     if(cues.tie){host.sound.play('tie',cues.tie.combo);if(cues.tie.rescue)host.sound.play('rescue');}
+     else if(cues.land)host.sound.play('landing');
      for(const delivery of trayMotion.deliveries(gameTime)){
       lastBundleColor=delivery.color;
       bundleAt=catTime-(gameTime-delivery.at);
@@ -1193,9 +1272,10 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!trayActive()&&(screen==='end'||screen==='win')){
    const ending=screen==='end',s=gameView(),r=resultLayout(layout.height,layout.top,layout.bottom);
    paperMount(ctx,host.art,r.panel);ctx.fillStyle=paperPalette.teal;ctx.fillRect(r.panel.x+24,r.panel.y,272,3);
-   title(friendJoined()?paperCopy.calicoArrived:ending?copy.allClear:copy.clear,180,r.titleY,30);
-   text(friendJoined()?saved?paperCopy.calicoWelcome:catsCopy.saveFailed:catPersonalityCopy[companionCat].win[0],180,r.noteY,13,paperPalette.muted);
-   catPortrait(friendJoined()?'calico':companionCat,r.cat);
+   const joined=joinedMainCat();
+   title(joined?clearCopy.catArrived(joined.name):ending?copy.allClear:copy.clear,180,r.titleY,30);
+   text(joined?clearCopy.catNote:catPersonalityCopy[companionCat].win[0],180,r.noteY,13,paperPalette.muted);
+   catPortrait(joined?.id??companionCat,r.cat);
    if(ending){text(words.end(levels.length),180,r.statsY,22);text(copy.total(totalScore(progress.bests)),180,r.statsY+34,20);}
    else {stat(copy.scoreLabel,String(s.score),84,r.statsY);stat(copy.bestComboLabel,`×${s.maxCombo}`,180,r.statsY);stat(copy.totalLabel,String(s.total),276,r.statsY);text(playWords.clearTime(formatRunTime(runElapsed)),180,r.timeY,15);}
   }
@@ -1286,7 +1366,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     continue;
    }
    if(screen==='settings'){
-    if(c.id==='sound')drawSoundSwitch(c);
+    if(c.id==='sound'||c.id==='music')drawSoundSwitch(c);
     else {paperNavIcon(ctx,'left',152,c.y+c.h/2);text(c.label,184,c.y+c.h/2+5,15);}
     continue;
    }
@@ -1319,7 +1399,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function gameView(){const raw=game.state(),s=trayActive()?{...raw,available:trayBoard.fullMatch?raw.available.filter(fitsFullRack):raw.available,score:trayBoard.score,combo:trayBoard.combo,maxCombo:trayBoard.maxCombo}:raw,w=!activeFeatured?wholeRun?.state():undefined;return {...s,...(w?{total:w.total,delta:w.delta,newRecord:w.delta>0}:{})};}
  function levelLabel(){if(activeFeatured)return dailyWords.inGame(activeFeatured.questionDate);if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
  function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,permanentData:storedPermanent,sceneDisplayData:storedScene,legacyUnmappedFields,...publicProgress}=progress;return {...s,elapsedMs:runElapsed,remainingMs:trayActive()?remainingTime():undefined,timeLimitMs:trayActive()?trayTimeLimit(s.level):undefined,timerRunning:screen==='playing'&&!assist&&!s.mistakes.completed,mainTray:trayActive()?{capacity:trayBoard.capacity,tray:trayBoard.tray,packed:trayBoard.packed,full:storageFull(trayBoard),canUndo:!!trayBoard.undo,shuffled:!!trayBoard.shuffledLevel,fullMatch:!!trayBoard.fullMatch,assist:assist?.kind,notice:trayNotice,motion:trayMotion.state(gameTime),bestTime:trayData.bestTimes[s.level]}:undefined,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),permanent:permanent?JSON.parse(JSON.stringify({firstClears:permanent.firstClears,grants:permanent.grants})):undefined,collection:collectionView(),companionCat,daily:dailyView(),sceneDisplay:sceneView(),
-  displayedCats:['home','playing','pause','timeout','failure','deadlock','rule','stage-transition'].includes(screen)?[companionCat]:friendJoined()?['calico']:['win','end'].includes(screen)?[companionCat]:[],catPerformance:companionPerformance.view(catTime,host.reducedMotion),
+  displayedCats:['home','playing','pause','timeout','failure','deadlock','rule','stage-transition','win','end'].includes(screen)?[joinedMainCat()?.id??companionCat]:[],longlineCats:{...longline,placedDecorCount:placedDecorCount(),calicoProgress:firstClearCalicoProgress},catPerformance:companionPerformance.view(catTime,host.reducedMotion),
   recruitmentResult:drawReply?{...drawReply,...(drawReply.request?{request:{...drawReply.request}}:{})}:undefined,levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...publicProgress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
  function useHint(){if(screen!=='playing'||!game.useHint()){if(trayActive())trayNotice=playWords.noHint;return false;}if(trayActive()&&trayData.current)trayData={...trayData,current:{...trayData.current,hint:game.state().hint.target}};companionPerformance.react(companionCat,'hint',catTime);persist();return true;}
  function resumePending(requestId:string){const s=store.pending[ledger.state().data.requests[requestId]?.challengeId];if(!s||s.pendingReward?.requestId!==requestId||writeBlocked)return false;if(activeFeatured){if(!persist())return false;leaveFeatured();}if(!restore(s))return false;persist();return saved;}

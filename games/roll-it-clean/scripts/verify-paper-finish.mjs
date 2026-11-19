@@ -7,11 +7,11 @@ const out=process.env.PAPER_FINISH_OUT||'artifacts/paper-v1/mainline/visual-fini
 const url=process.env.PAPER_URL||'http://127.0.0.1:4174/';
 const baseline=process.env.PAPER_FINISH_BASELINE==='1';
 await mkdir(out,{recursive:true});
-const bundle=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export * from './src/core/permanent-rewards';export * from './src/core/storage-game';export * from './src/content/tray-main';export * from './src/render/hit';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const bundle=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export {CAT_COLLECTION_V2} from './src/core/cat-collection';export * from './src/core/permanent-rewards';export * from './src/core/storage-game';export * from './src/content/tray-main';export * from './src/render/hit';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const m=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 function fixture(level,scene=1){
  const p={...m.parseProgress(undefined,Object.fromEntries(Array.from({length:level-1},(_,i)=>[i+1,600])),'off',20),currentLevel:level,unlockedLevel:level,tutorialDone:true,companionCat:level===1?'orange':'calico'};
- let recruitment=m.emptyRecruitmentData();Object.assign(recruitment.collection,{highestMainLevelCleared:level-1,ownedCats:level===1?['orange']:['orange','calico']});recruitment.firstRecruitmentTicketGranted=level>3;
+ let recruitment=m.emptyRecruitmentData(m.CAT_COLLECTION_V2);Object.assign(recruitment.collection,{highestMainLevelCleared:level-1,ownedCats:['orange']});recruitment.firstRecruitmentTicketGranted=level>8;
  let permanent=m.preparePermanentData({...p,recruitmentData:recruitment},recruitment,[]);
  for(let n=1;n<level;n++)permanent=m.queueMainClear(permanent,{permanentId:m.legacyMainId(n),mainLevel:n,recordKey:`legacy-single-v1:${n}`},'whole-completion');
  ({permanent,recruitment}=m.settlePermanentRewards(permanent,recruitment));
@@ -23,7 +23,7 @@ async function open(viewport,level,scene=1){
  const p=await browser.newPage({viewport,deviceScaleFactor:1,reducedMotion:'reduce'});
  p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(data=>{
-  localStorage.setItem('roll-it-clean:save:v3:paper-v3',JSON.stringify(data));
+  localStorage.setItem('roll-it-clean:save:v3:paper-v4',JSON.stringify(data));
   const draw=CanvasRenderingContext2D.prototype.drawImage;window.__roomDraws=0;window.__roomPieces=[];
   CanvasRenderingContext2D.prototype.drawImage=function(image,...args){if(image.naturalWidth===1024&&image.naturalHeight===576){window.__roomDraws++;window.__roomPieces.push(args.slice(0,2));}return draw.call(this,image,...args);};
  },fixture(level,scene));

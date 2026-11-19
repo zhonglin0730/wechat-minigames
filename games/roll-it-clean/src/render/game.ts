@@ -44,11 +44,14 @@ function start(n:number,snapshot?:GameSnapshot){mistakes=createMistakes(host.rul
 function advanceStage(){if(!host.staged||!stageCleared||index+1>=levels.length||mistakes.state().failed)return false;setBoard(index+1);mistakes.changed();hintTarget=undefined;host.update();return true;}
 function rollsFinishAt(){return host.reducedMotion?host.now():Math.max(...ordered.filter(r=>rolls.has(r.id)).map(r=>rolls.get(r.id)!+rollDuration(r.length)));}
 function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return false;const cause=obstruction(levels[index],r.id,removed),reason=cause.covered.length?(cause.path.length?'both':'covered'):'exit';if(host.onMove?.(r.id,false,reason)===false)return false;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=cause.path.length?{r,time:now}:undefined;blockedFeedback={reason,time:now};if(host.paperTap)blockedTag={r,reason,time:now};highlights.clear();for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return true;}if(host.onMove?.(r.id,true)===false)return false;blockedFeedback=undefined;mistakes.changed();continueHint=undefined;hintTarget=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;highlights.delete(r.id);
+ let peeled=false;
  for(const [id,cover] of covers){
   if(removed.has(id)||!cover.some(p=>p.id===r.id)||covered(id,removed))continue;
+  peeled=true;
   if(!host.reducedMotion)reveals.set(id,now);
   if(blockedTag?.r.id===id)blockedTag=undefined;
  }
+ if(peeled)host.sound.play('peel');
  reveals.delete(r.id);
  if(blockedTag?.r.id===r.id)blockedTag=undefined;
  if(pathHint&&(pathHint.r.id===r.id||now-pathHint.time>=BLOCKED_MERGE_MS||!obstruction(levels[index],pathHint.r.id,removed).path.length))pathHint=undefined;

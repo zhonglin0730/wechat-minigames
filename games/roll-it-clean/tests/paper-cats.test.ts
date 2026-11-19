@@ -26,7 +26,7 @@ it('首页前两卷用印刷架图时，第三卷飞入和落位都取同一张�
  expect(drawImage).toHaveBeenCalledTimes(1);
  for(const time of [700,1200]){
   homeRack(ctx,art,rack,time);
-  expect(drawImage).toHaveBeenLastCalledWith(rackImage,18,23,100,125,0,0,100,125);
+  expect(drawImage).toHaveBeenLastCalledWith(rackImage,115,17,90,132,0,0,90,132);
  }
 });
 it('已认可小橘在待机、摸头与接包中保持同一形象，不切回旧动作猫',()=>{

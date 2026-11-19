@@ -5,8 +5,8 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const out=process.env.PAPER_BROWSER_OUT||'artifacts/paper-v1';await mkdir(`${out}/feedback-v3`,{recursive:true});
-const bundle=await build({stdin:{contents:"export * from './src/render/hit';export * from './src/core/progress';export * from './src/core/recruitment';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {visibleEndPoint,parseProgress,emptyRecruitmentData}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const bundle=await build({stdin:{contents:"export * from './src/render/hit';export * from './src/core/progress';export * from './src/core/recruitment';export {CAT_COLLECTION_V2} from './src/core/cat-collection';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {visibleEndPoint,parseProgress,emptyRecruitmentData,CAT_COLLECTION_V2}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--no-proxy-server','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const checks=[],errors=[];
 async function open(viewport){const page=await browser.newPage({viewport,deviceScaleFactor:1});page.on('pageerror',error=>errors.push(error.message));await page.goto(process.env.PAPER_URL||'http://127.0.0.1:4173');await page.waitForFunction(()=>window.__game?.art.status==='ready');return page;}
@@ -28,7 +28,7 @@ try{
   await page.locator('#levels').click();await snapshot(page,`after-levels-${width}`);await page.locator('#back').click();
   await page.locator('#start').click();await snapshot(page,`after-playing-${width}`);
   if(await page.locator('#skip').count())await page.locator('#skip').click();
-  await clear(page);assert.equal((await state(page)).score,600);assert.equal(await page.locator('#next').textContent(),'和花花一起卷');await snapshot(page,`after-win-${width}`);
+  await clear(page);assert.equal((await state(page)).score,600);assert.equal(await page.locator('#next').textContent(),'下一关');await snapshot(page,`after-win-${width}`);
   await page.locator('#levels').click();await page.locator('#back').click();await page.locator('#next').click();
   await clear(page);await page.locator('#next').click();await clear(page);await page.locator('#next').click();
   await snapshot(page,`feedback-v3/rule-${width}`);await page.locator('#understood').click();
@@ -36,21 +36,21 @@ try{
   await page.waitForFunction(()=>window.__game.screen==='failure');await snapshot(page,`after-failure-${width}`);
   await page.locator('#free-continue').click();assert.equal((await state(page)).mistakes.remaining,2);
   await page.locator('#pause').click();await page.locator('#home').click();await page.locator('#cats').click();
-  assert.equal((await state(page)).companionCat,'calico');await page.reload();await page.waitForFunction(()=>window.__game?.companionCat==='calico');
+  assert.equal((await state(page)).companionCat,'orange');await page.reload();await page.waitForFunction(()=>window.__game?.companionCat==='orange');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   checks.push({width,height,firstThreeLevels:'real pointer clears',score:600,failure:true,continueRestoresTwo:true,companionPersists:true});await page.close();
  }
  const run=await open({width:390,height:844});await run.locator('#start').click();await run.locator('#skip').click();
  for(let level=1;level<=20;level++){if(await run.locator('#understood').count())await run.locator('#understood').click();
   if([4,8,12,13,16,18,19,20].includes(level))await snapshot(run,`feedback-v3/level-${level}-live`);
-  if(level===13){await run.locator('#pet-cat').click();await run.waitForTimeout(150);assert.equal((await state(run)).catPerformance.moment,'pet');await snapshot(run,'feedback-v3/pet-calico');await run.locator('#hint').click();assert((await state(run)).hint.used);assert.equal((await state(run)).catPerformance.moment,'hint');await snapshot(run,'feedback-v3/hint-calico');}
+  if(level===13){await run.locator('#pet-cat').click();await run.waitForTimeout(150);assert.equal((await state(run)).catPerformance.moment,'pet');await snapshot(run,'feedback-v3/pet-orange');await run.locator('#hint').click();assert((await state(run)).hint.used);assert.equal((await state(run)).catPerformance.moment,'hint');await snapshot(run,'feedback-v3/hint-orange');}
   if(level===20){const intervals=await run.evaluate(()=>new Promise(resolve=>{const stamps=[];function frame(now){stamps.push(now);if(stamps.length<61)requestAnimationFrame(frame);else resolve(stamps.slice(1).map((n,i)=>n-stamps[i]));}requestAnimationFrame(frame);}));intervals.sort((a,b)=>a-b);checks.push({level20DesktopChromeFrameIntervalP95Ms:intervals[Math.floor(intervals.length*.95)],realLowEndDevice:false});await snapshot(run,'after-playing-level20');}
   await clear(run,level===13);const s=await state(run);assert.equal(s.score,s.ribbons.length*(s.ribbons.length+1)*50);await run.locator('#next').click();
  }
  assert.equal((await state(run)).screen,'end');checks.push({allTwentyMainLevels:'real pointer clears, perfect scores'});await run.close();
  // 只用于验证八只猫的呈现与持久选择，明确为独立浏览器上下文的所有权 fixture。
  const page=await open({width:390,height:844});
- const progress=parseProgress(undefined,{},'off',20),recruitment=emptyRecruitmentData();
+ const progress=parseProgress(undefined,{},'off',20),recruitment=emptyRecruitmentData(CAT_COLLECTION_V2);
  recruitment.collection.ownedCats=['orange','calico','black','tabby','british','siamese','american','ragdoll'];recruitment.collection.highestMainLevelCleared=100;
  await page.evaluate(p=>localStorage.setItem('roll-it-clean:save:v3:paper-v2',JSON.stringify(p)),{...progress,recruitmentData:recruitment});await page.reload();await page.waitForFunction(()=>window.__game?.collection?.cats.length===8);
  await page.locator('#cats').click();await snapshot(page,'after-cats-all-owned-fixture');

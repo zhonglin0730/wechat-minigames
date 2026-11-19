@@ -1,6 +1,6 @@
 import { visibleEndPoint } from '../src/render/hit';
 import { describe,it,expect,vi } from 'vitest';
-import { parseProgress } from '../src/core/progress';
+import { parseProgress,type Progress } from '../src/core/progress';
 import { loadProgress,saveProgress } from '../src/platform/progress';
 import { createProduct } from '../src/render/product';
 import { boardPoint,fitBoard,productLayout } from '../src/render/layout';
@@ -10,7 +10,7 @@ import { levels } from '../src/core/levels';
 import type { CanvasContext,ArtAssets } from '../src/render/types';
 const initial=()=>parseProgress(undefined,{},'on',10);
 function setup(progress=initial(),cache=false){
- let now=0;const save=vi.fn(()=>true),play=vi.fn();
+ let now=0;const save=vi.fn((_progress:Progress)=>true),play=vi.fn();
  const noop=()=>{},ctx={fillStyle:'',strokeStyle:'',font:'',textAlign:'',shadowColor:'',shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,globalAlpha:1,lineWidth:1,createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const k of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText','drawImage'] as const)(ctx[k] as unknown)=noop;
  const art:ArtAssets={status:'failed',images:{},failed:[]},surfaceCtx={...ctx,fill:vi.fn(),moveTo:vi.fn()},createSurface=vi.fn((width:number,height:number)=>({image:{width,height},ctx:surfaceCtx}));
@@ -29,6 +29,15 @@ describe('产品存档迁移',()=>{
  it('存储异常隔离并如实返回保存失败',()=>{const s={read(){throw Error('读失败');},write(){throw Error('写失败');}};expect(loadProgress(s,s,()=>{throw Error();},10)).toEqual({...initial(),loadIssue:'read-failed'});expect(saveProgress(s,initial())).toBe(false);});
 });
 describe('完整产品流程',()=>{
+ it('背景音乐、纸艺音效分别保存，单开关静音档的原设置可独立切换',()=>{
+  const t=setup({...initial(),soundEnabled:false});t.app.activate('settings');
+  const toggles=()=>t.app.state().controls.filter(c=>c.id==='music'||c.id==='sound').map(c=>c.pressed);
+  expect(toggles()).toEqual([false,false]);
+  t.app.activate('sound');expect(toggles()).toEqual([false,true]);
+  expect(t.save.mock.lastCall?.[0]).toMatchObject({musicEnabled:false,soundEnabled:true});
+  t.app.activate('music');expect(toggles()).toEqual([true,true]);
+  t.save.mockReturnValue(false);t.app.activate('music');expect(toggles()).toEqual([true,true]);
+ });
  it('首页、锁关、一次性教学、暂停、设置、重来和返回',()=>{
   const {app,tick,tapNext,save}=setup();expect(app.state().screen).toBe('home');app.activate('levels');expect(app.state().controls.find(c=>c.id==='level-2')?.disabled).toBe(true);app.activate('level-2');expect(app.state().screen).toBe('levels');app.activate('back');app.activate('start');expect(app.state()).toMatchObject({screen:'playing',tutorial:true,progress:{tutorialDone:true}});expect(save).toHaveBeenCalled();
   app.activate('skip');expect(app.state().tutorial).toBe(false);tapNext();const s=app.state();app.activate('pause');tick(5000);expect(app.state().score).toBe(s.score);app.activate('sound');expect(app.state().soundEnabled).toBe(false);app.activate('resume');expect(app.state().removed).toEqual(s.removed);app.activate('pause');app.activate('restart');expect(app.state()).toMatchObject({score:0,tutorial:false});app.activate('pause');app.activate('home');expect(app.state().screen).toBe('home');app.activate('settings');app.activate('close');expect(app.state().screen).toBe('home');

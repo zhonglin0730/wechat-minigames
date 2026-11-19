@@ -14,7 +14,7 @@ const read = name => JSON.parse(readFileSync(`${directory}/${name}`, 'utf8'));
 const output = (name, value) => writeFileSync(`${directory}/${name}`, JSON.stringify(value, null, 2) + '\n');
 const compiled = await build({stdin: {contents: "export * from './src/core/recruitment';export * from './src/core/cat-collection';export * from './src/analysis/recruitment-proof';", resolveDir: process.cwd()},
   write: false, bundle: true, format: 'esm', platform: 'node'});
-const {createRecruitmentLedger, emptyRecruitmentData, CAT_COLLECTION_PLAYTEST_V1_1: rules, PERMANENT_FIRST_RECRUITMENT_GRANT: grant,
+const {createRecruitmentLedger, emptyRecruitmentData, CAT_COLLECTION_PLAYTEST_V1_1: rules, LEGACY_PERMANENT_FIRST_RECRUITMENT_GRANT: grant,
   proveRecruitmentBound, replayRecruitmentWitness} = await import(`data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString('base64')}`);
 const bounds = [false, true].map(prompt => {
   const proof = proveRecruitmentBound(prompt), final = replayRecruitmentWitness(proof);

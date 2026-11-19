@@ -2,18 +2,28 @@ import { createArtAssets,loadArt } from '../clay';
 import { firstPaperArt,paperFiles } from '../paper';
 import type { ArtImage } from '../../render/types';
 declare const wx:any;
+const packageTasks=new Map<string,Promise<void>>();
+let delayedPackage:Promise<void>|undefined;
+function readyPaperPackage(name:string){
+ let task=packageTasks.get(name);
+ if(!task){task=new Promise<void>((success,fail)=>wx.loadSubpackage({name,success,fail}));packageTasks.set(name,task);}
+ return task;
+}
+export function readyPaperMusic(){
+ return delayedPackage??readyPaperPackage('paper-more');
+}
 export function loadWechatArt(){
  const art=createArtAssets();
  const firstFiles=new Set([...firstPaperArt].map(key=>paperFiles[key]));
- const packageTasks=new Map<string,Promise<void>>();
- function ready(name:string){
-  let task=packageTasks.get(name);
-  if(!task){task=new Promise<void>((success,fail)=>wx.loadSubpackage({name,success,fail}));packageTasks.set(name,task);}
-  return task;
- }
+ let allowMore!:()=>void;
+ const waitForFirst=new Promise<void>(resolve=>{allowMore=resolve;});
+ const more=waitForFirst.then(()=>readyPaperPackage('paper-more'));
+ delayedPackage=more;
  void loadArt(art,async file=>{
   const name=firstFiles.has(file)?'paper':'paper-more';
-  await ready(name);
+  // 音乐即使已通过手势解锁，也和图片共用首屏阶段后的分包请求。
+  if(name==='paper-more')allowMore();
+  await (name==='paper-more'?more:readyPaperPackage(name));
   return new Promise<ArtImage>((resolve,reject)=>{
    const img=wx.createImage();img.onload=()=>resolve(img);img.onerror=reject;img.src=`${name}/${file}`;
   });

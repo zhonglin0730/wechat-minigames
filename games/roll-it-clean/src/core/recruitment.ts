@@ -1,4 +1,4 @@
-import {CAT_COLLECTION_PLAYTEST_V1_1, PERMANENT_FIRST_RECRUITMENT_GRANT, initialCatCollection, recruitmentPool, selectRecruitmentCat,
+import {CAT_COLLECTION_PLAYTEST_V1_1,CAT_COLLECTION_V2,LEGACY_FIRST_RECRUITMENT_LEVEL,PERMANENT_FIRST_RECRUITMENT_GRANT, initialCatCollection, recruitmentPool, selectRecruitmentCat,
   type CatCollection, type CatCollectionRules, type CatId} from './cat-collection';
 import type {RewardedResult} from './continue';
 
@@ -50,12 +50,14 @@ export function emptyRecruitmentData(rules = CAT_COLLECTION_PLAYTEST_V1_1): Recr
 }
 
 /** 只在载入边界校验；未知版本或坏档不降级成空档，也不写入原有正式进度。 */
-export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAYTEST_V1_1): RecruitmentData {
+export function parseRecruitmentData(value: unknown, suppliedRules?: CatCollectionRules): RecruitmentData {
   const row = object(value);
+  const rules = suppliedRules ?? (row.rulesVersion === CAT_COLLECTION_V2.version ? CAT_COLLECTION_V2 : CAT_COLLECTION_PLAYTEST_V1_1);
   if (row.version !== 2 || row.rulesVersion !== rules.version) throw Error('unsupported-recruitment-version');
   const collection = object(row.collection), draws = object(row.draws), exchanges = object(row.exchanges);
   const ownedCats = collection.ownedCats, highestMainLevelCleared = collection.highestMainLevelCleared;
   const ids = rules.cats.map(cat => cat.id);
+  const firstLevel=rules.firstRecruitmentMainLevel??LEGACY_FIRST_RECRUITMENT_LEVEL;
   if (!isCounter(highestMainLevelCleared) || !isCounter(collection.freeTickets) || !isCounter(collection.duplicateMarks)
     || !isCounter(collection.consecutiveDuplicates) || collection.consecutiveDuplicates > rules.duplicateThreshold
     || !Array.isArray(ownedCats) || !ownedCats.every(id => ids.includes(id))
@@ -64,7 +66,7 @@ export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAY
       || cat.acquisition === 'achievement_unlocked_recruitment_pool' && ownedCats.includes(cat.id) && cat.unlockMainLevel > highestMainLevelCleared)) throw Error('invalid-recruitment-collection');
   const pendingMainLevels = row.pendingMainLevels;
   if (typeof row.firstRecruitmentTicketGranted !== 'boolean'
-    || row.firstRecruitmentTicketGranted && highestMainLevelCleared < PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear
+    || row.firstRecruitmentTicketGranted && highestMainLevelCleared < firstLevel
     || !Array.isArray(pendingMainLevels) || !pendingMainLevels.every(level => isCounter(level) && level > 0)
     || new Set(pendingMainLevels).size !== pendingMainLevels.length) throw Error('invalid-recruitment-completions');
   const data = clone(row) as unknown as RecruitmentData;
@@ -103,6 +105,7 @@ export function parseRecruitmentData(value: unknown, rules = CAT_COLLECTION_PLAY
 /** D07：单实例串行的本地合同，不是可信随机、服务器账本或跨设备钱包。 */
 export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost, suppliedRules = CAT_COLLECTION_PLAYTEST_V1_1) {
   const rules = clone(suppliedRules);
+  const firstLevel=rules.firstRecruitmentMainLevel??LEGACY_FIRST_RECRUITMENT_LEVEL;
   let data = parseRecruitmentData(initial, rules), saved = true;
   const completionIntents = new Set<number>();
   const pending = () => Object.values(data.draws).some(request => request.phase === 'prepared');
@@ -121,7 +124,7 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
     for (const mainLevel of next.pendingMainLevels) {
       next.collection.highestMainLevelCleared = Math.max(next.collection.highestMainLevelCleared, mainLevel);
       for (const cat of rules.cats) if (cat.acquisition === 'first_clear_direct_grant' && cat.unlockMainLevel === mainLevel && !next.collection.ownedCats.includes(cat.id)) next.collection.ownedCats.push(cat.id);
-      if (mainLevel === PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear && !next.firstRecruitmentTicketGranted) {
+      if (mainLevel === firstLevel && !next.firstRecruitmentTicketGranted) {
         next.collection.freeTickets += PERMANENT_FIRST_RECRUITMENT_GRANT.tickets;
         next.firstRecruitmentTicketGranted = true;
       }
@@ -197,7 +200,7 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
   function completeMainLevel(mainLevel: number): RecruitmentStatus {
     if (!Number.isSafeInteger(mainLevel) || mainLevel < 1) throw Error('invalid-main-level-completion');
     const gifts = rules.cats.filter(cat => cat.acquisition === 'first_clear_direct_grant' && cat.unlockMainLevel === mainLevel && !data.collection.ownedCats.includes(cat.id));
-    const ticket = mainLevel === PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear && !data.firstRecruitmentTicketGranted;
+    const ticket = mainLevel === firstLevel && !data.firstRecruitmentTicketGranted;
     if (mainLevel <= data.collection.highestMainLevelCleared && gifts.length === 0 && !ticket && !completionIntents.size) return 'ok';
     if (data.pendingMainLevels.includes(mainLevel) && !completionIntents.size) return 'ok';
     completionIntents.add(mainLevel);

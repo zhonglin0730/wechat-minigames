@@ -5,11 +5,11 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const url=process.env.PAPER_URL||'http://127.0.0.1:4174/',out=process.env.PAPER_ROOM_OUT||'artifacts/paper-v1/mainline/room-life/final';
 await mkdir(out,{recursive:true});
-const bundle=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export * from './src/core/permanent-rewards';export * from './src/render/hit';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const bundle=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export {CAT_COLLECTION_V2} from './src/core/cat-collection';export * from './src/core/permanent-rewards';export * from './src/render/hit';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const m=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 function fixture(){
  const p={...m.parseProgress(undefined,Object.fromEntries(Array.from({length:20},(_,i)=>[i+1,600])),'off',20),currentLevel:11,unlockedLevel:20,tutorialDone:true,companionCat:'black'};
- let r=m.emptyRecruitmentData();Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:3,duplicateMarks:3});r.firstRecruitmentTicketGranted=true;
+ let r=m.emptyRecruitmentData(m.CAT_COLLECTION_V2);Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:3,duplicateMarks:3});r.firstRecruitmentTicketGranted=true;
  let permanent=m.preparePermanentData({...p,recruitmentData:r},r,[]);for(let n=1;n<=20;n++)permanent=m.queueMainClear(permanent,{permanentId:m.legacyMainId(n),mainLevel:n,recordKey:`legacy-single-v1:${n}`},'whole-completion');({permanent,recruitment:r}=m.settlePermanentRewards(permanent,r));
  return {...p,recruitmentData:r,permanentData:permanent,sceneDisplayData:{version:1,selectedSceneId:1,enabledDecorIds:['decor_c1_1','decor_c1_2','decor_c1_3','decor_c1_4']}};
 }
@@ -18,7 +18,7 @@ const checks=[],errors=[],state=p=>p.evaluate(()=>window.__game);
 async function open(viewport,reducedMotion='no-preference'){
  const p=await browser.newPage({viewport,deviceScaleFactor:viewport.width===390?2:1,reducedMotion});p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(data=>{
-  if(!localStorage.getItem('roll-it-clean:save:v3:paper-v3'))localStorage.setItem('roll-it-clean:save:v3:paper-v3',JSON.stringify(data));
+  if(!localStorage.getItem('roll-it-clean:save:v3:paper-v4'))localStorage.setItem('roll-it-clean:save:v3:paper-v4',JSON.stringify(data));
   window.__frames=[];window.__light=[];window.__surfaces=0;
   const raf=requestAnimationFrame;window.requestAnimationFrame=fn=>raf(t=>{const start=performance.now();fn(t);window.__frames.push(performance.now()-start);if(window.__frames.length>240)window.__frames.shift();});
   const create=document.createElement.bind(document);document.createElement=function(name,...args){if(name==='canvas')window.__surfaces++;return create(name,...args);};

@@ -1,3 +1,4 @@
+import {CAT_COLLECTION_V2} from '../src/core/cat-collection';
 import {readFileSync} from 'node:fs';
 import {describe,it,expect,vi} from 'vitest';
 import {SCENES,sceneIsOpen,parseSceneDisplay,ownedDecorIds,selectScene,toggleDecor} from '../src/core/scene-display';
@@ -8,7 +9,7 @@ import {createProduct} from '../src/render/product';
 import type {CanvasContext} from '../src/render/types';
 
 function seed(highest=120,clears:number[]=[1,3,...DECORATIONS.map(d=>d.mainLevel)]){
- const p=parseProgress(undefined,{},'off',20);let r=emptyRecruitmentData(),permanent=preparePermanentData(p,r,[]);
+ const p=parseProgress(undefined,{},'off',20);let r=emptyRecruitmentData(CAT_COLLECTION_V2),permanent=preparePermanentData(p,r,[]);
  for(const n of clears)permanent=queueMainClear(permanent,{permanentId:legacyMainId(n),mainLevel:n,recordKey:`offline-contract:${n}`},'whole-completion');
  ({permanent,recruitment:r}=settlePermanentRewards(permanent,r));r.collection.highestMainLevelCleared=highest;
  return {...p,recruitmentData:r,permanentData:permanent};

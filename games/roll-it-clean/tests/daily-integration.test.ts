@@ -1,7 +1,8 @@
 import {describe,it,expect,vi} from 'vitest';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {emptyRecruitmentData,parseRecruitmentData} from '../src/core/recruitment';
-import {emptyDailyData,parseDailyData,distinctCompleted,featuredQuestion,type ServerAccept,type ServerAcceptance} from '../src/core/daily';
+import {CAT_COLLECTION_V2} from '../src/core/cat-collection';
+import {emptyDailyData,parseDailyData,distinctCompleted,featuredDays,featuredQuestion,type ServerAccept,type ServerAcceptance} from '../src/core/daily';
 import {createProduct} from '../src/render/product';
 import {levels} from '../src/core/levels';
 import {mainIdentity,type WholeLevel} from '../src/core/content';
@@ -24,32 +25,81 @@ function boot(raw?:unknown,definition?:WholeLevel,accept?:ServerAccept){
  function tick(){now+=400;app.draw(now);}
  function tap(){const s=app.state(),p=visibleEndPoint(s.ribbons,new Set(s.removed),s.available[0]),q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);}
  function clear(){const n=app.state().ribbons.length;for(let i=0;i<n&&app.state().removed.length<n;i++)tap();expect(app.state().removed).toHaveLength(n);}
- function finish(){for(let i=0;i<(app.state().whole?.stageCount??1);i++){clear();tick();}expect(app.state().screen).toBe('win');}
+ function finish(){if(app.state().screen==='rule')app.activate('understood');for(let i=0;i<(app.state().whole?.stageCount??1);i++){clear();tick();}expect(app.state().screen).toBe('win');}
  return {app,save,serverAccept,tick,tap,clear,finish,start:()=>app.activate('start'),daily:()=>parseDailyData((durable as Progress).dailyData),
   durable:()=>clone(durable) as Progress,reply:(v:ServerAcceptance)=>{reply=v;},day:(v:string)=>{day=v;},allow:(v:boolean)=>{allow=v;}};
 }
-function unlocked(){const p=parseProgress(undefined,{},'off',20),r=emptyRecruitmentData();r.firstRecruitmentTicketGranted=true;r.collection.highestMainLevelCleared=3;r.collection.freeTickets=1;p.recruitmentData=r;return p;}
+function unlocked(){const p=parseProgress(undefined,{},'off',20),r=emptyRecruitmentData(CAT_COLLECTION_V2);r.firstRecruitmentTicketGranted=true;r.collection.highestMainLevelCleared=8;r.collection.freeTickets=1;p.recruitmentData=r;return p;}
 
 describe('P2-C真实完成与Progress整条合同',()=>{
- it('第3关前不可领；主线1/2事实先接纳，关3开放回看并发日券，重玩不重发',()=>{
+ it('第8关前不可领；主线事实先接纳，关8开放回看并发日券，重玩不重发',()=>{
   const t=boot();expect(t.app.state().daily).toMatchObject({unlocked:false,count:0,claimed:false});t.start();t.finish();
   expect(t.app.state().daily).toMatchObject({unlocked:false,count:1,claimed:false});t.app.activate('next');t.finish();
-  expect(t.app.state().daily).toMatchObject({unlocked:false,count:2,claimed:false});t.app.activate('next');t.finish();
+  for(let n=2;n<8;n++){
+   expect(t.app.state().daily).toMatchObject({unlocked:false,count:2,claimed:false});
+   t.app.activate('next');t.finish();
+  }
   expect(t.app.state().daily).toMatchObject({unlocked:true,count:2,claimed:true,pending:0});
   expect(parseRecruitmentData(t.durable().recruitmentData).collection.freeTickets).toBe(2);
   for(let i=0;i<100;i++)t.app.syncDaily();expect(t.daily().ticketGrants).toHaveLength(1);
   t.app.activate('replay');t.finish();expect(parseRecruitmentData(t.durable().recruitmentData).collection.freeTickets).toBe(2);
-  expect(t.app.state().daily!.duplicate).toBe(true);expect(t.daily().accepted.map(r=>r.event.entryMode)).toEqual(['main','main','main','replay']);
+  expect(t.app.state().daily!.duplicate).toBe(true);expect(t.daily().accepted.map(r=>r.event.entryMode)).toEqual([...Array(8).fill('main'),'replay']);
  });
- it('精选真实通关不改主线、首通、花花、关3券、章奖或额外货币；独立记录可重来',()=>{
+ it('精选真实通关不改主线、首通、花花、关8券、章奖或额外货币；独立记录可重来',()=>{
   const t=boot(),before=t.app.state().progress;t.app.activate('featured');t.app.activate('featured-start');t.finish();
   const p=t.durable(),r=parseRecruitmentData(p.recruitmentData);expect(p.bests).toEqual({});
   for(const k of ['currentLevel','unlockedLevel','tutorialDone'] as const)expect(p[k]).toBe(before[k]);
-  expect(r).toEqual(emptyRecruitmentData());expect(Object.keys(t.daily().featuredRecords)).toHaveLength(1);
+  expect(r.collection).toEqual(emptyRecruitmentData().collection);expect(Object.keys(t.daily().featuredRecords)).toHaveLength(1);
   expect(t.app.state().daily).toMatchObject({completed:true,count:1,claimed:false});
   t.app.activate('replay');t.finish();expect(t.daily().accepted).toHaveLength(2);expect(t.app.state().daily!.count).toBe(1);
   t.app.activate('daily-home');t.start();t.finish();expect(t.app.state().daily!.count).toBe(1);expect(t.app.state().daily!.duplicate).toBe(true);
-  expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats).toEqual(['orange','calico']);
+  expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats).toEqual(['orange']);
+ });
+ it('14 个不连续精选题日实玩解锁点点，同题日重玩无重复，冷启动保留',()=>{
+  const t=boot();
+  for(let i=0;i<14;i++){
+   const day=`2026-11-${String(1+i*2).padStart(2,'0')}`;
+   t.day(day);t.reply({accepted:true,serverDay:day});
+   t.app.activate('featured');t.app.activate('featured-start');t.finish();
+   expect(featuredDays(t.daily())).toBe(i+1);
+   expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats.includes('siamese')).toBe(i===13);
+   if(i===13){t.app.activate('replay');t.finish();expect(featuredDays(t.daily())).toBe(14);}
+   t.app.activate('daily-home');
+  }
+  const cold=boot(t.durable());
+  expect(cold.app.state().collection!.cats.find(cat=>cat.id==='siamese')?.status).toBe('owned');
+  expect(parseRecruitmentData(cold.durable().recruitmentData).collection.ownedCats).toEqual(['orange','siamese']);
+ });
+ it('糯糯在第3件摆件落盘时解锁，拆掉摆件及冷启动也不收回',()=>{
+  const raw={...parseProgress(undefined,{5:100,10:100,15:100},'off',20),currentLevel:1,longlineCats:{version:1,packed:300,pets:50,lastSlotSaves:0}};
+  const t=boot(raw);
+  t.start();t.app.pause();t.app.activate('home');t.app.activate('cats');t.app.activate('memorial');
+  for(const i of [1,2])t.app.activate(`decor-decor_c1_${i}`);
+  expect(t.app.state().longlineCats.placedDecorCount).toBe(2);
+  expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats).not.toContain('ragdoll');
+  const before=t.durable();
+  t.allow(false);t.app.activate('decor-decor_c1_3');
+  expect(t.durable()).toEqual(before);expect(t.app.state().longlineCats.placedDecorCount).toBe(2);
+  t.allow(true);t.app.activate('decor-decor_c1_3');
+  expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats).toContain('ragdoll');
+  t.app.activate('decor-decor_c1_3');
+  const cold=boot(t.durable());
+  expect(cold.app.state().longlineCats.placedDecorCount).toBe(2);
+  expect(cold.app.state().collection!.cats.find(cat=>cat.id==='ragdoll')?.status).toBe('owned');
+ });
+ it('摸猫达到门槛时与猫咪奖励一起持久化，拒写后可以重试',()=>{
+  const raw={...parseProgress(undefined,{5:100,10:100,15:100},'off',20),currentLevel:1,longlineCats:{version:1,packed:300,pets:49,lastSlotSaves:0}};
+  const t=boot(raw);
+  t.start();t.app.pause();t.app.activate('home');t.app.activate('cats');t.app.activate('memorial');
+  for(const i of [1,2,3])t.app.activate(`decor-decor_c1_${i}`);
+  t.app.activate('cats');t.app.activate('collection-home');
+  expect(t.app.state().longlineCats.placedDecorCount).toBe(3);
+  expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats).not.toContain('ragdoll');
+  t.allow(false);t.app.activate('pet-cat');
+  expect(t.app.state().longlineCats.pets).toBe(49);
+  t.allow(true);t.app.activate('pet-cat');
+  expect(t.app.state().longlineCats.pets).toBe(50);
+  expect(parseRecruitmentData(t.durable().recruitmentData).collection.ownedCats).toContain('ragdoll');
  });
  it('同一集合主线/重玩/精选都只有1种，不同集合第2种才发券',()=>{
   const t=boot(unlocked());t.start();t.finish();t.app.activate('replay');t.finish();
@@ -101,13 +151,15 @@ describe('P2-C真实完成与Progress整条合同',()=>{
   expect(t.durable()).toEqual(queued);expect(t.app.state().daily!.pending).toBe(1);t.reply({accepted:true,serverDay:'2026-11-06'});t.allow(true);t.app.syncDaily();
   expect(t.daily().accepted[0].completionDay).toBe('2026-11-05');expect(t.app.state().daily!.pending).toBe(0);
  });
- it('接纳拒写同时冻结当时开放状态，次日才过关3不能把昨日事实误当昨日已开放发券',()=>{
+ it('接纳拒写同时冻结当时开放状态，次日才过关8不能把昨日事实误当昨日已开放发券',()=>{
   let t:ReturnType<typeof boot>,calls=0,day='2026-11-04';
   t=boot(undefined,undefined,()=>{if(++calls===2)t.allow(false);return {accepted:true,serverDay:day};});
   t.start();t.finish();t.app.activate('next');t.finish();expect(t.app.state().daily!.pending).toBe(1);
-  t.allow(true);day='2026-11-05';t.day(day);t.app.activate('next');t.finish();
-  expect(t.daily().accepted[1]).toMatchObject({completionDay:'2026-11-04',taskUnlocked:false});expect(t.daily().ticketGrants).toEqual([]);
-  expect(parseRecruitmentData(t.durable().recruitmentData).collection.freeTickets).toBe(1);
+  t.allow(true);day='2026-11-05';t.day(day);
+  for(let n=3;n<=8;n++){t.app.activate('next');t.finish();}
+  expect(t.daily().accepted[1]).toMatchObject({completionDay:'2026-11-04',taskUnlocked:false});
+  expect(t.daily().ticketGrants).toEqual([JSON.stringify(['local-development-account','2026-11-05','daily_two_distinct_ticket'])]);
+  expect(parseRecruitmentData(t.durable().recruitmentData).collection.freeTickets).toBe(2);
  });
  it.each(['rewarded','dismissed','unavailable'] as const)('真实完成日券与prepared共存，冷恢复%s后同档发券，重试100次不重发',result=>{
   const raw=unlocked(),r=parseRecruitmentData(raw.recruitmentData);r.collection.highestMainLevelCleared=10;r.collection.freeTickets=3;raw.recruitmentData=r;

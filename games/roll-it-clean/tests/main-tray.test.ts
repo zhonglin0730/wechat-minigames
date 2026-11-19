@@ -4,6 +4,7 @@ import {trayMainLevels,previousTrayMainLevels} from '../src/content/tray-main';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown} from '../src/core/main-tray';
 import {emptyRecruitmentData} from '../src/core/recruitment';
+import {CAT_COLLECTION_V2} from '../src/core/cat-collection';
 import {loadMainProgress} from '../src/platform/main-progress';
 import {createStorageSolver,storageStep,replayStorage,emptyStorageBoard,storageClear,storageFull,storageAvailable,type StorageBoard} from '../src/core/storage-game';
 import {validateLevel} from '../src/core/game';
@@ -372,14 +373,14 @@ describe('统一主线收纳',()=>{
   const level=trayMainLevels[0],motion=createTrayMotion(),board={x:0,y:0,w:344,h:400},layout=fitBoard(level.ribbons,344,400),ids=createStorageSolver(level).solve()!;
   let s=emptyStorageBoard();for(const [i,id] of ids.entries()){const before=s;s=storageStep(level,s,{kind:'take',id});motion.take(level,id,before,s,board,layout,i*20);}
   expect(s.packed).toBe(1);expect(motion.view(0,s)).toEqual({tray:[],packed:0});expect(motion.state(50).active).toBe(3);
-  expect(motion.pendingPack(50)).toBe(true);expect(motion.cues(0)).toEqual({land:false,tie:false});
+  expect(motion.pendingPack(50)).toBe(true);expect(motion.cues(0)).toEqual({land:false,tie:undefined});
   let previous=0;for(let time=0;time<1600;time+=10){const view=motion.view(time,s);expect(view.tray.length).toBeLessThanOrEqual(2);expect(view.packed).toBeGreaterThanOrEqual(previous);previous=view.packed;}
   expect(motion.view(1600,s)).toEqual({tray:[],packed:1});
   const deliveries=motion.deliveries(1600);
   expect(deliveries).toMatchObject([{color:level.ribbons[0].color,packed:1,at:expect.any(Number)}]);
   expect(deliveries[0].at).toBeLessThan(1600);
   expect(motion.deliveries(2000)).toEqual([]);expect(motion.busy(2000)).toBe(false);
-  expect(motion.cues(1600)).toEqual({land:true,tie:true});expect(motion.cues(2000)).toEqual({land:false,tie:false});
+  expect(motion.cues(1600)).toEqual({land:true,tie:{combo:3,rescue:false}});expect(motion.cues(2000)).toEqual({land:false,tie:undefined});
  });
  it.each([[5,38,1],[8,32,2]])('第 %i 关的可达盘面与死局数锁定', (n,reachable,deadlocks)=>{
   const level=trayMainLevels[n-1],solver=createStorageSolver(level),seen=new Set<string>();let dead=0;
@@ -432,28 +433,49 @@ describe('统一主线收纳',()=>{
   expect(t.texts).not.toContain(playWords.lessonMatch);
  });
  it.each(trayMainLevels.map(l=>[l.id,l] as const))('第 %i 关配平并能用七格通关',(_,level)=>{expect(validateLevel(level)).toEqual([]);for(let color=0;color<6;color++)expect(level.ribbons.filter(r=>r.color===color).length%3).toBe(0);const route=createStorageSolver(level).solve();expect(route).not.toBeNull();const end=route!.reduce((s,id)=>storageStep(level,s,{kind:'take',id}),emptyStorageBoard());expect(storageClear(level,end)).toBe(true);});
- it('主线二十关顺序解锁，花花、首券、章券与纪念物走原奖励账本',()=>{const t=boot();expect(t.app.state().controls.some(c=>c.id==='strategy')).toBe(false);t.app.activate('start');for(let n=1;n<=20;n++){t.clear();expect(t.app.state()).toMatchObject({screen:'win',level:n,progress:{unlockedLevel:Math.min(n+1,20)}});if(n===1){expect(t.app.state().collection!.cats.find(c=>c.id==='calico')!.status).toBe('owned');t.app.activate('next');expect(t.app.state().companionCat).toBe('calico');}else{
-  if(n===20){
-   const cards=t.app.state().controls.filter(c=>c.id==='reward-place'||c.id==='reward-recruit');
-   expect(cards.map(c=>c.id)).toEqual(['reward-place','reward-recruit']);
-   expect(cards[0].x+cards[0].w).toBeLessThan(cards[1].x);
-   t.app.activate('reward-place');expect(t.app.state().sceneDisplay!.enabledDecorIds).toContain('decor_c1_4');
-   expect(t.app.state().collection!.draw_tickets).toBe(2);
-   t.app.activate('reward-recruit');expect(t.app.state().screen).toBe('recruitment');
-   t.app.activate('cats');expect(t.app.state().screen).toBe('win');
-   t.app.activate('reward-recruit');t.app.activate('ticket-draw');
-   expect(t.app.state().controls.find(c=>c.id==='join-cat')?.label).toBe('带墨墨回家');
-   t.app.activate('join-cat');expect(t.app.state()).toMatchObject({screen:'end',companionCat:'black'});
+ it('主线第八关开招募、第二十关接花花，前十九关结算显示进度',()=>{
+  const t=boot();t.app.activate('start');
+  for(let level=1;level<=20;level++){
+   t.clear();const state=t.app.state();
+   expect(state).toMatchObject({screen:'win',level,progress:{unlockedLevel:Math.min(level+1,20)}});
+   expect(state.collection!.cats.find(c=>c.id==='calico')!.status).toBe(level===20?'owned':'locked');
+   expect(state.collection!.unlocked).toEqual(level<8?[]:['black','british']);
+   expect(state.collection!.draw_tickets).toBe(level<8?0:level===20?2:1);
+   if(level<20)expect(t.texts).toContain(`第 ${level} 关 · 花花 ${level} / 20`);
+   if(level===20){
+    expect(state.controls.find(c=>c.id==='next')?.label).toBe('带花花回家');
+    const cards=state.controls.filter(c=>c.id==='reward-place'||c.id==='reward-recruit');
+    expect(cards.map(c=>c.id)).toEqual(['reward-place','reward-recruit']);
+    expect(cards[0].x+cards[0].w).toBeLessThan(cards[1].x);
+   }
+   t.app.activate('next');
   }
-  else t.app.activate('next');
- }}expect(t.app.state().screen).toBe('end');expect(t.app.state().collection!.draw_tickets).toBe(1);expect(t.app.state().permanent!.firstClears.length).toBe(20);expect(Object.keys(t.durable().bests)).toHaveLength(20);expect(Object.keys(parseMainTray(t.durable().mainTray,trayMainLevels).bestTimes)).toHaveLength(20);});
+  expect(t.app.state()).toMatchObject({screen:'end',companionCat:'calico'});
+  expect(t.app.state().permanent!.firstClears).toHaveLength(20);
+  expect(Object.keys(parseMainTray(t.durable().mainTray,trayMainLevels).bestTimes)).toHaveLength(20);
+ });
  it('局内扩格与一步撤回共存，打包不可拆，失败保存不发权益',()=>{const t=boot();t.app.activate('start');t.app.activate('expand');t.app.activate('assist-cancel');expect(t.app.state().mainTray!.capacity).toBe(7);t.app.activate('expand');t.allow(false);t.app.activate('assist-confirm');expect(t.app.state().mainTray!.capacity).toBe(7);expect(t.app.state().mainTray!.assist).toBe('expand');t.allow(true);t.app.activate('assist-confirm');expect(t.app.state().mainTray!.capacity).toBe(8);t.tap(t.app.state().available[0]);t.tick();t.app.activate('undo');t.app.activate('assist-confirm');expect(t.app.state().removed).toEqual([]);t.clear();expect(t.app.state().mainTray!.canUndo).toBe(false);expect(parseMainTray(t.durable().mainTray,trayMainLevels).expandedLevels).toEqual([]);});
  it('计时在暂停和辅助弹窗停止，冷恢复保留，重来归零并重置扩格',()=>{const t=boot();t.app.activate('start');t.tick(4200);t.app.pause();const time=t.app.state().elapsedMs;t.tick(60000);expect(t.app.state().elapsedMs).toBe(time);t.app.activate('resume');t.tick(800);t.app.activate('expand');t.tick(10000);expect(t.app.state().elapsedMs).toBe(time+800);t.app.activate('assist-confirm');t.app.pause();const cold=boot(t.durable());cold.app.activate('start');expect(cold.app.state().elapsedMs).toBe(time+800);expect(cold.app.state().mainTray!.capacity).toBe(8);cold.app.pause();cold.app.activate('restart');expect(cold.app.state().elapsedMs).toBe(0);expect(cold.app.state().mainTray!.capacity).toBe(7);});
  it('连续取卷立即响应、并行飞入；暂停冻结全部在途纸卷',()=>{const t=boot(undefined,true);t.app.activate('start');t.tap(t.app.state().available[0]);expect(t.app.state().mainTray!.motion.phase).toBe('rolling');const n=t.app.state().removed.length;t.tap(t.app.state().available[0]);expect(t.app.state().removed.length).toBe(n+1);expect(t.app.state().mainTray!.motion.active).toBe(2);t.tick(330);expect(t.app.state().mainTray!.motion.phase).toBe('flying');t.app.pause();t.tick(5000);expect(t.app.state().mainTray!.motion.phase).toBe('flying');t.app.activate('resume');t.tick(1000);expect(t.app.state().mainTray!.motion.phase).toBe('idle');});
  it('字体只用同一字重，结算与暂停操作全部在底板和安全区内',()=>{expect(paperFont(16,700)).toBe(paperFont(16,400));for(const [w,h] of [[320,568],[390,600],[390,844],[460,600],[460,900]]){const t=boot();t.app.resize(w,h,8,8);t.app.activate('start');t.tick();t.app.pause();for(const screen of ['pause','win']){if(screen==='win'){t.app.activate('resume');t.clear();}const s=t.app.state(),panel=(screen==='win'?clearLayout:pauseLayout)(s.viewport.height,s.viewport.top,s.viewport.bottom).panel;for(const c of s.controls){expect(c.y).toBeGreaterThanOrEqual(panel.y);expect(c.y+c.h).toBeLessThanOrEqual(panel.y+panel.h);expect((c.y+c.h)*s.viewport.unit).toBeLessThanOrEqual(h-8);}expect((panel.y+panel.h)*s.viewport.unit).toBeLessThanOrEqual(h-8);}t.app.activate('levels');for(const c of t.app.state().controls){expect(c.y*w/360).toBeGreaterThanOrEqual(8);expect((c.y+c.h)*w/360).toBeLessThanOrEqual(h-8);}}});
  it('零尺寸与非有限尺寸不污染有效布局，恢复后继续计时和操作',()=>{const t=boot();t.app.resize(390,844,8,8);t.app.activate('start');const viewport=t.app.state().viewport;for(const [w,h] of [[0,0],[0,844],[390,0],[NaN,844],[390,Infinity]]){expect(t.app.resize(w,h)).toBe(false);t.tick(16);expect(t.app.state().viewport).toEqual(viewport);}expect(t.app.resize(320,568,8,8)).toBe(true);t.clear();expect(t.app.state().screen).toBe('win');});
- it('主线点击露出纸面可取卷；三卷快速点击只结算一包，动画后才进结算',()=>{const t=boot(undefined,true);t.app.activate('start');for(const r of t.app.state().ribbons){const s=t.app.state(),x=s.layout.boardX+(r.x+r.length/2)*s.layout.boardScale,y=s.layout.boardY+(r.y+r.width/2)*s.layout.boardScale;t.app.pointerDown(1,x,y);t.app.pointerUp(1,x,y);}expect(t.app.state()).toMatchObject({screen:'playing',score:600,mainTray:{packed:1,tray:[],canUndo:false,motion:{active:3}}});t.tick(1100);expect(t.app.state().screen).toBe('playing');for(let i=0;i<12;i++)t.tick(100);expect(t.app.state().screen).toBe('win');expect(t.app.state().collection!.cats.filter(c=>c.id==='calico'&&c.status==='owned')).toHaveLength(1);});
- it('前五关奖励可从结算进入招募和摆放，重玩不重复赠送',()=>{const t=boot();t.app.activate('start');t.clear();t.app.activate('next');t.clear();t.app.activate('next');t.clear();expect(t.app.state().controls.some(c=>c.id==='reward-recruit')).toBe(true);t.app.activate('reward-recruit');t.app.activate('ticket-draw');expect(t.app.state().controls.some(c=>c.id==='join-cat')).toBe(true);t.app.activate('join-cat');expect(t.app.state()).toMatchObject({level:4,screen:'playing',companionCat:'black'});t.clear();t.app.activate('next');t.clear();expect(t.app.state().controls.some(c=>c.id==='reward-place')).toBe(true);t.app.activate('reward-place');expect(t.app.state().sceneDisplay!.enabledDecorIds).toContain('decor_c1_1');const grants=t.app.state().permanent!.grants.length;t.app.activate('replay');t.clear();expect(t.app.state().permanent!.grants).toHaveLength(grants);expect(t.app.state().controls.some(c=>c.id==='reward-place')).toBe(false);t.app.activate('home');expect(t.app.state().screen).toBe('home');});
+ it('主线点击露出纸面可取卷；三卷快速点击只结算一包，动画后才进结算',()=>{const t=boot(undefined,true);t.app.activate('start');for(const r of t.app.state().ribbons){const s=t.app.state(),x=s.layout.boardX+(r.x+r.length/2)*s.layout.boardScale,y=s.layout.boardY+(r.y+r.width/2)*s.layout.boardScale;t.app.pointerDown(1,x,y);t.app.pointerUp(1,x,y);}expect(t.app.state()).toMatchObject({screen:'playing',score:600,mainTray:{packed:1,tray:[],canUndo:false,motion:{active:3}}});t.tick(1100);expect(t.app.state().screen).toBe('playing');for(let i=0;i<12;i++)t.tick(100);expect(t.app.state().screen).toBe('win');expect(t.app.state().collection!.cats.filter(c=>c.id==='calico'&&c.status==='owned')).toHaveLength(0);expect(t.app.state().longlineCats.packed).toBe(1);});
+ it('第八关首券和第五关摆件可从结算操作，重玩不重复赠送',()=>{
+  const t=boot();t.app.activate('start');
+  for(let n=1;n<=8;n++){
+   t.clear();
+   if(n===5){
+    t.app.activate('reward-place');expect(t.app.state().sceneDisplay!.enabledDecorIds).toContain('decor_c1_1');
+    const grants=t.app.state().permanent!.grants.length;t.app.activate('replay');t.clear();
+    expect(t.app.state().permanent!.grants).toHaveLength(grants);
+   }
+   if(n<8)t.app.activate('next');
+  }
+  t.app.activate('reward-recruit');t.app.activate('ticket-draw');
+  expect(t.app.state().controls.some(c=>c.id==='join-cat')).toBe(true);
+  t.app.activate('join-cat');
+  expect(t.app.state()).toMatchObject({level:9,screen:'playing',companionCat:'black'});
+ });
  it('升级主线保留旧进度和收藏，封存旧盘，不写旧存储',()=>{const old={...parseProgress(undefined,{1:600,2:2100},'off',20),challengeState:{version:1,current:{old:true},pending:{}},companionCat:'calico'};const previous={read:()=>old,write:vi.fn()},storage={read:()=>undefined,write:vi.fn()};const next=loadMainProgress(storage,previous,{read:()=>undefined,write:vi.fn()},()=>undefined,20);expect(next).toMatchObject({unlockedLevel:3,bests:old.bests,companionCat:'calico',legacyUnmappedFields:{paperV2Challenge:old.challengeState}});expect(next.challengeState).toBeUndefined();expect(previous.write).not.toHaveBeenCalled();});
  it('损坏计时与未来挑战拒绝，原档不覆盖',()=>{const t=boot();t.app.activate('start');const raw=t.durable();(raw.mainTray as any).current.elapsedMs=-1;const cold=boot(raw);expect(cold.app.state().snapshotDiagnostic.writeBlocked).toBe(true);cold.app.activate('start');expect(cold.durable()).toBeUndefined();expect(formatRunTime(65234)).toBe('01:05');});
 });
@@ -478,7 +500,7 @@ describe('倒计时与全页比例回归',()=>{
   for(const l of trayMainLevels){const limit=mainTimeLimitMs(l.id);expect(limit).toBeGreaterThanOrEqual(45000);expect(limit).toBeLessThanOrEqual(120000);expect(limit).toBeGreaterThan(l.ribbons.length*1100);}
  });
  it.each([[320,568],[390,844],[348,600],[460,900]])('%i×%i：图鉴、纪念、招募、概率、兑换、日券和到时页控件不相交且均在安全区', (w,h)=>{
-  const p={...parseProgress(undefined,{},'off',20),unlockedLevel:20,currentLevel:12,tutorialDone:true},r=emptyRecruitmentData();Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});
+  const p={...parseProgress(undefined,{},'off',20),unlockedLevel:20,currentLevel:12,tutorialDone:true},r=emptyRecruitmentData(CAT_COLLECTION_V2);Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});
   const t=boot({...p,recruitmentData:r});t.app.resize(w,h,8,8);
   const check=()=>{t.tick(0);const s=t.app.state();for(const c of s.controls){expect(c.x,c.id).toBeGreaterThanOrEqual(0);expect(c.x+c.w,c.id).toBeLessThanOrEqual(360);expect(c.y*s.viewport.unit,c.id).toBeGreaterThanOrEqual(8);expect((c.y+c.h)*s.viewport.unit,c.id).toBeLessThanOrEqual(h-8);}
    for(let i=0;i<s.controls.length;i++)for(let j=i+1;j<s.controls.length;j++){const a=s.controls[i],b=s.controls[j];expect(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>1&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>1,`${s.screen}: ${a.id}/${b.id}`).toBe(false);}};

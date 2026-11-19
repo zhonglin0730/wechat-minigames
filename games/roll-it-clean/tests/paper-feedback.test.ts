@@ -8,7 +8,7 @@ import {available,blockers,solve,validateLevel} from '../src/core/game';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {createHitMap,visibleEndPoint} from '../src/render/hit';
 import {fitBoard,productLayout,boardPoint} from '../src/render/layout';
-import {catInteractionCopy,paperCopy} from '../src/copy';
+import {catInteractionCopy} from '../src/copy';
 import type {CanvasContext} from '../src/render/types';
 function setup(reducedMotion=false){
  let now=0,allowed=true,durable:Progress|undefined;const noop=()=>{},texts:string[]=[],fonts:string[]=[];
@@ -35,19 +35,19 @@ it('首页矮窗口：标题不碰导航，操作和底部状态完整处于安�
 it('触摸猫咪只改变表现，提示通过原有一次提示合同',()=>{
  const t=setup(),saved=t.save.mock.calls.length;t.app.activate('pet-cat');t.tick(100);
  expect(t.app.state().catPerformance).toMatchObject({moment:'pet',line:catInteractionCopy.orange.pet[0]});
- expect(t.app.state().catPerformance.affection).toBeGreaterThan(0);expect(t.save).toHaveBeenCalledTimes(saved);
+ expect(t.app.state().catPerformance.affection).toBeGreaterThan(0);expect(t.save).toHaveBeenCalledTimes(saved+1);
  t.app.activate('start');t.app.activate('skip');t.tick();const before=t.app.state(),writes=t.save.mock.calls.length;
- t.app.activate('pet-cat');t.tick(100);expect(t.app.state()).toMatchObject({score:before.score,removed:before.removed,hint:before.hint,mistakes:before.mistakes});expect(t.save).toHaveBeenCalledTimes(writes);
+ t.app.activate('pet-cat');t.tick(100);expect(t.app.state()).toMatchObject({score:before.score,removed:before.removed,hint:before.hint,mistakes:before.mistakes});expect(t.save).toHaveBeenCalledTimes(writes+1);
  t.app.activate('hint');expect(t.app.state()).toMatchObject({hint:{used:true,target:before.available[0]},catPerformance:{moment:'hint',line:catInteractionCopy.orange.hint[0]}});
  const serial=t.app.state().catPerformance.serial;t.app.activate('hint');expect(t.app.state().catPerformance.serial).toBe(serial);
  const reduced=setup(true);reduced.app.activate('pet-cat');reduced.tick(100);expect(reduced.app.state().catPerformance).toMatchObject({lean:0,lift:0,squash:0,affection:0,line:catInteractionCopy.orange.pet[0]});
 });
-it('花花首次出现有明确邀请，选择保存成功才带她进入下一关',()=>{
+it('首关结算预告花花，第 2 关仍由小橘陪伴',()=>{
  const t=setup();t.app.activate('start');t.app.activate('skip');t.tick();
  while(t.app.state().removed.length<t.app.state().ribbons.length)t.tap(t.app.state().available[0]);
- t.tick(500);expect(t.texts).toContain(paperCopy.calicoArrived);expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe(paperCopy.bringCalico);
- t.allow(false);t.app.activate('next');expect(t.app.state()).toMatchObject({screen:'win',companionCat:'orange'});
- t.allow(true);t.app.activate('next');expect(t.app.state()).toMatchObject({screen:'playing',level:2,companionCat:'calico'});expect(t.durable()?.companionCat).toBe('calico');
+ t.tick(500);expect(t.app.state().collection?.cats.find(c=>c.id==='calico')?.status).toBe('locked');
+ expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe('下一关');
+ t.app.activate('next');expect(t.app.state()).toMatchObject({screen:'playing',level:2,companionCat:'orange'});
 });
 it('实际绘制连击墨字和彩纸，快速连点保持有界，减少动态不撒纸屑',()=>{
  const t=setup(),e=createEffects();for(let i=1;i<=30;i++)e.success(i,180,300,i);expect(e.state().floats).toHaveLength(3);expect(e.state().bursts).toHaveLength(2);

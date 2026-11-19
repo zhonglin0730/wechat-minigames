@@ -2,8 +2,10 @@ import {build} from 'esbuild';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {dirname} from 'node:path';
+import {readMusicAssets} from './music-assets.mjs';
 const {assets}=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const data=Object.fromEntries(assets.map(({file})=>[file,`data:image/${file.endsWith('.webp')?'webp':'png'};base64,${readFileSync('public/assets/paper/'+file).toString('base64')}`]));
+const musicData=Object.fromEntries(readMusicAssets().map(({track,data})=>[track,`data:audio/mpeg;base64,${data.toString('base64')}`]));
 const kraft=process.argv.includes('--kraft');
 function loadKraftArt(){
  const directory='assets/kraft-preview';
@@ -37,7 +39,7 @@ const plugins=kraft?[{name:'kraft-playtest',setup(builder){
     .replaceAll('roll-it-clean:', 'roll-it-clean:kraft-preview:'),loader:'ts'};
  });
 }}]:[];
-const bundle=await build({entryPoints:['src/platform/web/index.ts'],bundle:true,write:false,minify:true,format:'iife',define:{__PAPER_DATA__:JSON.stringify(data)},plugins});
+const bundle=await build({entryPoints:['src/platform/web/index.ts'],bundle:true,write:false,minify:true,format:'iife',define:{__PAPER_DATA__:JSON.stringify(data),__PAPER_MUSIC__:JSON.stringify(musicData)},plugins});
 let html=readFileSync('index.html','utf8');
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js'))??bundle.outputFiles[0];
 const css=readFileSync('src/style.css','utf8');

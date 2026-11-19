@@ -1,0 +1,12 @@
+{
+  "lazy": {
+    "file": "bgm-lazy-cat-house.mp3",
+    "bytes": 467427,
+    "sha256": "542579745c21b8308752be8397d5aae833314f62a24b3ff7f36cb7cbb313e7ac"
+  },
+  "afternoon": {
+    "file": "bgm-afternoon-paper-room.mp3",
+    "bytes": 512186,
+    "sha256": "a517ac0421c9497962fe159ccadcbb1bcd5cf91bd66fa5c1fe42938a7371f2f9"
+  }
+}

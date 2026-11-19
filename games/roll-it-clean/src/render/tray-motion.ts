@@ -13,10 +13,13 @@ const ease=(t:number)=>1-(1-clamp(t))**3;
 const smooth=(t:number)=>t*t*(3-2*t);
 const LAND=110,GATHER=140,TIE=110,PASS=330,REACH=150;
 export function restingBundleSize(art:ArtAssets){return art.images.catsPaperCut?{w:46,h:33}:{w:62,h:44};}
+export const lastSlotRescue=(before:StorageBoard)=>!!before.fullMatch||before.tray.length===before.capacity-1;
+interface PackCue {combo:number;rescue:boolean;}
 interface Transfer {
  id:string;at:number;rollMs:number;arrival:number;packStart:number;settled:number;end:number;
  from:{x:number;y:number};before:string[];after:string[];pack:string[];
  packedBefore:number;packedAfter:number;color:number;slotIndex:number;landed:boolean;tied:boolean;delivered:boolean;
+ packCue?:PackCue;
 }
 
 /** 规则立即提交；卷起可并行，入架按操作顺序排队。每关最多 24 条。 */
@@ -42,6 +45,7 @@ export function createTrayMotion(){
    transfers.push({id,at:now,rollMs,arrival,packStart,settled,end:settled+(pack.length?PASS:LAND),
     from:{x:board.x+layout.boardX+p.x*layout.boardScale,y:board.y+layout.boardY+p.y*layout.boardScale},
     before:before.tray,after:after.tray,pack,packedBefore:before.packed,packedAfter:after.packed,color:ribbon.color,
+    packCue:pack.length?{combo:before.combo+1,rescue:lastSlotRescue(before)}:undefined,
     slotIndex:before.fullMatch?before.tray.indexOf(pack[0]):before.tray.length,landed:false,tied:false,delivered:false});
   },
   reach(now:number){
@@ -49,10 +53,10 @@ export function createTrayMotion(){
    return arriving?ease(1-(arriving.end-now)/REACH):0;
   },
   cues(now:number){
-   let land=false,tie=false;
+   let land=false,tie:PackCue|undefined;
    for(const f of transfers){
     if(!f.landed&&now>=f.arrival){f.landed=true;land=true;}
-    if(f.pack.length&&!f.tied&&now>=f.settled){f.tied=true;tie=true;}
+    if(f.packCue&&!f.tied&&now>=f.settled){f.tied=true;tie=f.packCue;}
    }
    return {land,tie};
   },

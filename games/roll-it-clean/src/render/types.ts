@@ -22,7 +22,14 @@ export interface CanvasContext {
 export type ArtKey='homeHeroBackdrop'|'homeCalicoPeek'|'calicoPaperCatch'|'packedBundles'|'homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'paperLabels'|'invitation';
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey|'kraftPaper'|'kraftPeel',ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
-export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie',combo?:number):void;}
+export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'tension'|'rescue',combo?:number):void;}
+export type MusicTrack='lazy'|'afternoon';
+export interface MusicPlayback {
+ enabled:boolean;
+ unlock():void;
+ update(track:MusicTrack,inPlay:boolean,duck:boolean):void;
+ setVisible(visible:boolean):void;
+}
 import type { Records } from '../core/records';
 import type {blockedCopy} from '../copy';
 export interface GameHost {paperTap?:boolean;boardPadding?:number;ruleLevel?:number;canInput?():boolean;chooseHint?():string|undefined;onMove?(id:string,legal:boolean,reason?:keyof typeof blockedCopy):boolean;art?:ArtAssets;reducedMotion?:boolean;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}

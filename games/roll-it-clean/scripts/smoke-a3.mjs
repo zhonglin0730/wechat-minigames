@@ -20,7 +20,7 @@ try{
   assert.equal(await page.locator('#a3-export').count(),0);assert(!requests.some(u=>u.includes('a3-recorder')));
   assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('a3:')).length),0);
   // 旧档探针必须在 fresh 时清掉，避免 paper-v2 迁移造成假空档。
-  await page.evaluate(()=>{localStorage.setItem('roll-it-clean:save:v3:paper-v3','bad');localStorage.setItem('roll-it-clean:save:v3:paper-v2','bad');localStorage.setItem('unrelated','keep');});
+  await page.evaluate(()=>{localStorage.setItem('roll-it-clean:save:v3:paper-v4','bad');localStorage.setItem('roll-it-clean:save:v3:paper-v2','bad');localStorage.setItem('unrelated','keep');});
   await page.goto(`${url}/?a3=TOOL${width}&fresh=1&a3kind=tool`);await page.waitForFunction(()=>window.__game?.art.status==='ready');
   assert(!page.url().includes('fresh='));assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated')),'keep');
   assert.equal(await page.evaluate(()=>window.__game.progress.currentLevel),1);assert.equal(await page.evaluate(()=>window.__game.snapshotDiagnostic.writeBlocked),false);

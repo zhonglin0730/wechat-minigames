@@ -165,7 +165,7 @@ export function migrationCoexistence(m, knownLedger = false) {
   const fixture = JSON.parse(readFileSync('tests/fixtures/legacy-p2-d.json', 'utf8'));
   const raw = {...fixture.completed20, coins: 123456, pawMarks: 850, oldWallet: {balance: 2530}};
   if (knownLedger) {
-    const r = m.emptyRecruitmentData(); r.firstRecruitmentTicketGranted = true;
+    const r = m.emptyRecruitmentData(m.CAT_COLLECTION_V2); r.firstRecruitmentTicketGranted = true;
     Object.assign(r.collection, {highestMainLevelCleared: 20, freeTickets: 7, duplicateMarks: 4, consecutiveDuplicates: 2});
     r.collection.ownedCats.push('calico', 'black'); raw.recruitmentData = r;
   }

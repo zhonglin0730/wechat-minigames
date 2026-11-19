@@ -1,5 +1,5 @@
 export type CatId = 'orange' | 'calico' | 'black' | 'tabby' | 'british' | 'siamese' | 'american' | 'ragdoll';
-export type CatAcquisition = 'initial_owned' | 'first_clear_direct_grant' | 'achievement_unlocked_recruitment_pool';
+export type CatAcquisition = 'initial_owned' | 'first_clear_direct_grant' | 'achievement_unlocked_recruitment_pool' | 'daily_task_grant' | 'hidden_easter_egg';
 export interface CatDefinition {
   readonly id: CatId;
   readonly name: string;
@@ -13,9 +13,12 @@ export interface CatCollectionRules {
   readonly duplicateThreshold: number;
   readonly marksPerDuplicate: number;
   readonly exchangeCost: number;
+  readonly firstRecruitmentMainLevel?: number;
 }
 
-export const PERMANENT_FIRST_RECRUITMENT_GRANT = {onMainFirstClear: 3, tickets: 1, maxPerAccount: 1} as const;
+export const LEGACY_FIRST_RECRUITMENT_LEVEL = 3;
+export const LEGACY_PERMANENT_FIRST_RECRUITMENT_GRANT = {onMainFirstClear: LEGACY_FIRST_RECRUITMENT_LEVEL, tickets: 1, maxPerAccount: 1} as const;
+export const PERMANENT_FIRST_RECRUITMENT_GRANT = {onMainFirstClear: 8, tickets: 1, maxPerAccount: 1} as const;
 
 /** revision.json 的 v1.1 样测基线；调整参数须升版并重新验证，不是永久产品常量。 */
 export const CAT_COLLECTION_PLAYTEST_V1_1: CatCollectionRules = {
@@ -33,6 +36,24 @@ export const CAT_COLLECTION_PLAYTEST_V1_1: CatCollectionRules = {
   duplicateThreshold: 2,
   marksPerDuplicate: 1,
   exchangeCost: 3,
+};
+
+export const CAT_COLLECTION_V2: CatCollectionRules = {
+  version: 'cat-collection-v2.0',
+  cats: [
+    {id: 'orange', name: '小橘', acquisition: 'initial_owned', unlockMainLevel: 0, poolWeight: 0},
+    {id: 'calico', name: '花花', acquisition: 'first_clear_direct_grant', unlockMainLevel: 20, poolWeight: 0},
+    {id: 'black', name: '墨墨', acquisition: 'achievement_unlocked_recruitment_pool', unlockMainLevel: 8, poolWeight: 25},
+    {id: 'tabby', name: '阿狸', acquisition: 'first_clear_direct_grant', unlockMainLevel: 80, poolWeight: 0},
+    {id: 'british', name: '团团', acquisition: 'achievement_unlocked_recruitment_pool', unlockMainLevel: 8, poolWeight: 15},
+    {id: 'siamese', name: '点点', acquisition: 'daily_task_grant', unlockMainLevel: 0, poolWeight: 0},
+    {id: 'american', name: '银豆', acquisition: 'first_clear_direct_grant', unlockMainLevel: 200, poolWeight: 0},
+    {id: 'ragdoll', name: '糯糯', acquisition: 'hidden_easter_egg', unlockMainLevel: 0, poolWeight: 0},
+  ],
+  duplicateThreshold: 2,
+  marksPerDuplicate: 1,
+  exchangeCost: 3,
+  firstRecruitmentMainLevel: PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear,
 };
 
 export interface CatCollection {

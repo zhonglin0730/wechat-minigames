@@ -1,15 +1,20 @@
 import type { GameAudio } from '../render/types';
 
 type Cue = Parameters<GameAudio['play']>[0];
-const seconds: Record<Cue, number> = {roll:.23, blocked:.095, landing:.105, tie:.22, chain:.19, milestone:.32};
+const seconds: Record<Cue, number> = {
+ roll:.23, blocked:.095, landing:.105, tie:.22, chain:.19, milestone:.32,
+ peel:.145, flip:.19, tension:.16, rescue:.36,
+};
 const rate = 24000;
 const tau = 2 * Math.PI;
+// C5, D5, E5, G5, A5 and the octave. Cap long combos at the final step.
+const pentatonic = [523.251, 587.330, 659.255, 783.991, 880, 1046.502];
 
 /** Short, mono sounds with soft attacks and material-specific decay. */
 export function paperCue(kind: Cue, variation: number): Float32Array {
  const samples = new Float32Array(Math.round(seconds[kind] * rate));
  let seed = 713 + variation * 67, slow = 0, fast = 0;
- const pitch = 1 + variation * .025;
+ const note = pentatonic[variation] ?? pentatonic[0];
  const tap = (t: number, hz: number, decay: number) => {
   if (t < 0) return 0;
   return Math.min(t / .003, 1) * Math.exp(-t / decay) *
@@ -26,11 +31,11 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
   let sound = 0;
   switch (kind) {
    case 'roll':
-    sound = fibers * .24 * fold * Math.min(t / .012, 1) * Math.exp(-t / .073) +
-     .025 * tap(t - .025, 240 * pitch, .023);
+    sound = fibers * .21 * fold * Math.min(t / .012, 1) * Math.exp(-t / .073) +
+     .035 * tap(t - .018, note, .027);
     break;
    case 'landing':
-    sound = .082 * tap(t, 165 * pitch, .024) + .13 * slow * Math.exp(-t / .019);
+    sound = .082 * tap(t, 165, .024) + .13 * slow * Math.exp(-t / .019);
     break;
    case 'blocked':
     sound = .037 * tap(t, 116, .024) + .10 * slow * Math.exp(-t / .022);
@@ -38,15 +43,33 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
    case 'tie': {
     const pull = t - .045;
     sound = .06 * slow * Math.exp(-t / .06) +
-     (pull > 0 ? .24 * fibers * Math.exp(-pull / .029) : 0) + .041 * tap(t - .073, 309, .043);
+     (pull > 0 ? .24 * fibers * Math.exp(-pull / .029) : 0) + .057 * tap(t - .073, note, .043);
     break;
    }
    case 'chain':
-    sound = .052 * tap(t, 392 * pitch, .041) + .041 * tap(t - .054, 523 * pitch, .049);
+    sound = .042 * tap(t, note * .5, .041) + .037 * tap(t - .054, note, .049);
     break;
    case 'milestone':
-    sound = .041 * tap(t, 392 * pitch, .062) + .046 * tap(t - .058, 494 * pitch, .065) +
-     .04 * tap(t - .118, 587 * pitch, .072);
+    sound = .036 * tap(t, note * .5, .062) + .040 * tap(t - .058, note * .75, .065) +
+     .035 * tap(t - .118, note, .072);
+    break;
+   case 'peel': {
+    // A quick fiber crackle means the cover has lifted. The soft, short tail
+    // keeps its bright transient distinct from the blocked-paper thud.
+    const lift = Math.max(0,t-.028);
+    sound = fibers * .34 * Math.exp(-t / .021) +
+     (lift>0?fibers*.2*Math.exp(-lift/.03):0) + .024 * tap(t, 325, .016);
+    break;
+   }
+   case 'flip':
+    sound = (.24 * fibers + .11 * slow) * Math.sin(Math.PI * t / seconds.flip) * Math.exp(-t / .083);
+    break;
+   case 'tension':
+    sound = .035 * tap(t, 241, .022) + .024 * tap(t - .056, 270, .021);
+    break;
+   case 'rescue':
+    sound = .061 * tap(t, pentatonic[0], .062) + .05 * tap(t - .038, pentatonic[2], .071) +
+     .043 * tap(t - .077, pentatonic[3], .079);
     break;
   }
   samples[i] = sound * Math.min(t / .002, 1, (samples.length - i - 1) / (rate * .015));
@@ -58,7 +81,7 @@ export class PaperAudioPlayer implements GameAudio {
  enabled = true;
  private context?: AudioContext;
  private buffers = new Map<string, AudioBuffer>();
- private takes = {roll:0, landing:0};
+ private landingTake = 0;
 
  constructor(private readonly createContext: () => AudioContext | undefined) {}
 
@@ -82,24 +105,30 @@ export class PaperAudioPlayer implements GameAudio {
   if (this.context !== context) return;
   this.context = undefined;
   this.buffers.clear();
+  try {context.close?.()?.catch?.(() => {});} catch {/* Partial native implementations can fail on close. */}
  }
 
  play(kind: Cue, combo = 1) {
   const context = this.context;
   if (!this.enabled || !context) return;
-  const variation = kind === 'roll' || kind === 'landing' ? this.takes[kind]++ % 4 :
-   kind === 'chain' || kind === 'milestone' ? Math.min(Math.max(combo - 1, 0), 5) : 0;
-  const key = kind + variation;
-  let buffer = this.buffers.get(key);
-  if (!buffer) {
-   const samples = paperCue(kind, variation);
-   buffer = context.createBuffer(1, samples.length, rate);
-   buffer.getChannelData(0).set(samples);
-   this.buffers.set(key, buffer);
+  const melodic = kind === 'roll' || kind === 'tie' || kind === 'chain' || kind === 'milestone';
+  const variation = melodic ? Math.min(Math.max(Math.floor(combo || 1) - 1, 0), pentatonic.length - 1) :
+   kind === 'landing' ? this.landingTake++ % 4 : 0;
+  const key = `${kind}:${variation}`;
+  try {
+   let buffer = this.buffers.get(key);
+   if (!buffer) {
+    const samples = paperCue(kind, variation);
+    buffer = context.createBuffer(1, samples.length, rate);
+    buffer.getChannelData(0).set(samples);
+    this.buffers.set(key, buffer);
+   }
+   const source = context.createBufferSource();
+   source.buffer = buffer;
+   source.connect(context.destination);
+   source.start();
+  } catch {
+   this.release(context);
   }
-  const source = context.createBufferSource();
-  source.buffer = buffer;
-  source.connect(context.destination);
-  source.start();
  }
 }
