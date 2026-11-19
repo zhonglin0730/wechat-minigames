@@ -5,6 +5,7 @@
     {"name":"homeStartPrint","file":"home-start-print.webp","width":782,"height":199,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
     {"name":"homeContinuePrint","file":"home-continue-print.webp","width":782,"height":199},
     {"name":"catsPaperCut","file":"cats-paper-cut.webp","width":1536,"height":768,"source":"concepts-cats/paper/cats-paper-cut-source.png"},
+    {"name":"orangePaperCatch","file":"orange-paper-catch.webp","width":768,"height":768,"source":"concepts-cats/paper/orange-paper-catch/orange-paper-catch.webp"},
     {"name":"homeOrangePeek","file":"home-orange-peek.webp","width":324,"height":362},
     {"name":"homePaperRack","file":"home-paper-rack.webp","width":804,"height":165},
     {
