@@ -11,13 +11,22 @@ try { previous=JSON.parse(await readFile(`${out}/paper-package.json`,'utf8')); }
 catch(error) { if(error.code!=='ENOENT')throw error; }
 await mkdir(directory,{recursive:true});
 await rm(`${directory}/clay`,{recursive:true,force:true});
-await rm(`${directory}/paper`,{recursive:true,force:true});
-await mkdir(`${directory}/paper`,{recursive:true});
 const {assets}=JSON.parse(await readFile('assets/paper/manifest.json','utf8'));
-for(const {file} of assets)await cp(`public/assets/paper/${file}`,`${directory}/paper/${file}`);
-await writeFile(`${directory}/paper/game.js`,'// 纸艺美术分包，仅资源。\n');
+const {outputFiles:[paperConfig]}=await build({entryPoints:['src/platform/paper.ts'],bundle:true,format:'esm',write:false});
+const {firstPaperArt,paperFiles}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
+if(assets.length!==Object.keys(paperFiles).length||assets.some(({name,file})=>paperFiles[name]!==file))throw Error('纸艺资源清单和加载表不一致');
+const subpackages=[{name:'paper',root:'paper/'},{name:'paper-more',root:'paper-more/'}];
+for(const {root} of subpackages){
+ await rm(`${directory}/${root}`,{recursive:true,force:true});
+ await mkdir(`${directory}/${root}`,{recursive:true});
+ await writeFile(`${directory}/${root}game.js`,'// 纸艺美术分包，仅资源。\n');
+}
+for(const {name,file} of assets){
+ const {root}=subpackages[firstPaperArt.has(name)?0:1];
+ await cp(`public/assets/paper/${file}`,`${directory}/${root}${file}`);
+}
 await build({entryPoints:['src/platform/wechat/index.ts'],outfile:`${directory}/game.js`,bundle:true,format:'iife',platform:'neutral',target:'es2020',minify:true});
-await writeFile(`${directory}/game.json`,JSON.stringify({deviceOrientation:'portrait',subpackages:[{name:'paper',root:'paper/'}]},null,2));
+await writeFile(`${directory}/game.json`,JSON.stringify({deviceOrientation:'portrait',subpackages},null,2));
 await writeFile(`${directory}/project.config.json`,JSON.stringify({appid:'touristappid',projectname:'roll-it-clean',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true}},null,2));
 const sizes=await checkBudget(directory,previous);
 await mkdir(out,{recursive:true});

@@ -13,7 +13,7 @@ import { loadWebArt } from './art';
 import type { WholeLevel } from '../../core/content';
 import { emptyWholeProgress,parseWholeProgress } from '../../core/whole-run';
 function launch(whole?:WholeLevel,wholeIndex=0,definitions?:WholeLevel[]){
-const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d',{alpha:false,desynchronized:true})!;
+const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d',{alpha:false})!;
 const overlay=document.getElementById('controls')!,status=document.getElementById('status')!;
 const root=document.getElementById('app')!;
 const edition=new URLSearchParams(location.search).get('levels');
@@ -38,11 +38,14 @@ function update(){const s=app.state();const controls=JSON.stringify(s.controls);
  status.textContent=`${s.levelLabel}，${copy.score(s.score,s.combo,s.total)}`;
  canvas.setAttribute('aria-label',s.screen==='playing'?`${copy.title}，${s.levelLabel}`:copy.title);
 }
+let currentDpr=Math.min(devicePixelRatio||1,2);
 function resize(){const r=canvas.getBoundingClientRect(),style=getComputedStyle(document.documentElement);
  // 隐藏面板会报告 0×0；保留最后一个有效布局，也不要清空画布。
  if(!app.resize(r.width,r.height,parseFloat(style.getPropertyValue('--safe-top'))||8,parseFloat(style.getPropertyValue('--safe-bottom'))||8))return;
- const dpr=Math.min(devicePixelRatio,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);signature='';update();}
+ currentDpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*currentDpr);canvas.height=Math.round(r.height*currentDpr);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);signature='';update();}
 new ResizeObserver(resize).observe(canvas);
+window.addEventListener('resize',resize);
+window.addEventListener('pageshow',resize);
 function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 root.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;e.preventDefault();const p=point(e);root.setPointerCapture(e.pointerId);app.pointerDown(e.pointerId,p.x,p.y);update();
@@ -56,9 +59,9 @@ root.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
  if(e.isTrusted&&e.detail===0&&!(e as PointerEvent).pointerType){const button=(e.target as HTMLElement).closest('button');if(button){app.activate(button.id);update();}}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){app.pause();update();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){app.pause();update();}else resize();});
 document.title=copy.title;
-function frame(now:number){requestAnimationFrame(frame);app.draw(now);update();}
+function frame(now:number){requestAnimationFrame(frame);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);app.draw(now);update();}
 resize();requestAnimationFrame(frame);
 Object.defineProperty(window,'__game',{get:()=>app.state()});
 

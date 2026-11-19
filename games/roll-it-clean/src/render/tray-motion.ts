@@ -6,6 +6,7 @@ import type {Rect,BoardLayout} from './layout';
 import {rollDuration} from './motion';
 import {smallPaperRoll,storageRack,paperBundle,paperBundleCells,paperMark} from './storage-art';
 import {ribbonColors} from './paper';
+import {paperFont} from './typography';
 
 const clamp=(t:number)=>Math.max(0,Math.min(1,t));
 const ease=(t:number)=>1-(1-clamp(t))**3;
@@ -60,7 +61,7 @@ export function createTrayMotion(){
    for(const f of ready)f.delivered=true;
    return ready.map(f=>({color:f.color,packed:f.packedAfter,at:f.end}));
   },
-  draw(c:CanvasContext,art:ArtAssets,level:Level,state:StorageBoard,rack:Rect,catchPoint:{x:number;y:number},now:number,reduced=false,matchColor?:number){
+  draw(c:CanvasContext,art:ArtAssets,level:Level,state:StorageBoard,rack:Rect,catchPoint:{x:number;y:number},now:number,reduced=false,matchColor?:number,firstMatch=false){
    storageRack(c,art,rack,[],state.capacity);
    const cell=(rack.w-12)/8,slot=(i:number)=>({x:rack.x+6+i*cell+1,y:rack.y+7,w:cell-3,h:rack.h-15});
    const color=(id:string)=>level.ribbons.find(p=>p.id===id)!.color;
@@ -75,7 +76,7 @@ export function createTrayMotion(){
     return {...r,y:r.y-bounce*2.5};
    }
    function mark(r:Rect,index:number,waiting=false){
-    c.save();c.globalAlpha=waiting?.55:.9;c.strokeStyle=ribbonColors[index];c.lineWidth=1.3;
+    c.save();c.globalAlpha=waiting?.55:.9;c.strokeStyle=firstMatch&&!waiting?'#a43d28':ribbonColors[index];c.lineWidth=firstMatch&&!waiting?2:1.3;
     if(waiting)c.setLineDash([3,3]);
     c.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);c.setLineDash([]);
     c.fillStyle=ribbonColors[index];
@@ -100,6 +101,18 @@ export function createTrayMotion(){
     const landed=transfers.find(f=>f.id===id&&!f.pack.length&&now>=f.arrival&&now<f.end);
     roll(id,landed?land(r,now-landed.arrival):r);
     if(color(id)===matchColor||staged.some(f=>f.pack.includes(id)))mark(r,color(id));
+   }
+   if(firstMatch&&matchColor!==undefined&&display.tray.length===2&&state.tray.length===2){
+    const target=slot(2),x=target.x+target.w/2,y=target.y+target.h/2;
+    const cellGuide='#9f3b26';
+    c.save();c.fillStyle='#fff2db';c.fillRect(target.x+2,target.y+2,target.w-4,target.h-4);
+    c.strokeStyle=cellGuide;c.lineWidth=1.6;c.setLineDash([3,2]);c.strokeRect(target.x+1,target.y+1,target.w-2,target.h-2);c.setLineDash([]);
+    c.fillStyle=cellGuide;c.textAlign='center';c.font=paperFont(13);c.fillText('+1',x,y+3);
+    for(let i=-1;i<=1;i++){
+     c.beginPath();c.ellipse(x+5*i,y+10,1.45,1.45,0,0,Math.PI*2);
+     if(i<1)c.fill();else c.stroke();
+    }
+    c.restore();
    }
    if(reduced)return;
    for(const f of transfers){

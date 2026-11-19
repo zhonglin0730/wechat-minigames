@@ -9,7 +9,7 @@ import {createStorageSolver,storageStep,replayStorage,emptyStorageBoard,storageC
 import {validateLevel} from '../src/core/game';
 import {paperPoint} from '../src/core/geometry';
 import {visibleEndPoint,createHitMap} from '../src/render/hit';
-import {blockedCopy,mainPlayCopy as playWords} from '../src/copy';
+import {blockedCopy,clearCopy,mainPlayCopy as playWords} from '../src/copy';
 import {clearLayout,pauseLayout,fitBoard} from '../src/render/layout';
 import {createTrayMotion} from '../src/render/tray-motion';
 import {ribbonColors} from '../src/render/paper';
@@ -83,8 +83,12 @@ describe('统一主线收纳',()=>{
   for(const line of [playWords.secondRoll,playWords.thirdRoll]){
    t.tap(t.app.state().available[0]);t.tick(0);expect(t.texts).toContain(line);
   }
+  expect(t.texts).toContain('+1');
+  expect(t.texts).not.toContain(playWords.firstPackDone);
   t.tap(t.app.state().available[0]);t.tick(1200);
+  expect(t.texts).not.toContain('+1');
   expect(t.app.state()).toMatchObject({screen:'win',score:600,mainTray:{packed:1}});
+  t.tick(0);expect(t.texts).toContain(clearCopy.nextLayer);
  });
  it('第 9 关末格提示对应可通关的同色三卷，退出续玩仍能打包',()=>{
   const t=boot({...level18(),currentLevel:9,unlockedLevel:9});t.app.activate('start');
@@ -391,8 +395,16 @@ describe('统一主线收纳',()=>{
   for(const [n,steps,line] of [[2,0,playWords.lessonLayer],[3,3,playWords.lessonMatch],[4,2,playWords.lessonExit],[7,5,playWords.lessonMatch],[8,6,playWords.lessonMatch]] as const){
    const t=boot({...level18(),currentLevel:n,unlockedLevel:n});t.app.activate('start');
    const level=trayMainLevels[n-1];for(const id of createStorageSolver(level).solve()!.slice(0,steps))t.tap(id);
-   t.tick(0);expect(t.texts).toContain(line);expect(t.app.state().hint.used).toBe(false);
+   t.tick(0);
+   if(n===2){expect(t.texts).not.toContain(line);t.tick(2400);}
+   expect(t.texts).toContain(line);expect(t.app.state().hint.used).toBe(false);
   }
+ });
+ it('第 2 关主动卷出第一条后不会再补首步提示',()=>{
+  const t=boot({...level18(),currentLevel:2,unlockedLevel:2});t.app.activate('start');
+  t.tap(createStorageSolver(trayMainLevels[1]).solve()![0]);t.tick(2500);
+  expect(t.app.state().removed).toHaveLength(1);
+  expect(t.texts).not.toContain(playWords.lessonLayer);
  });
  it('第 4 关有一步开路机会时，优先示范实际能放行的出口',()=>{
   const t=boot({...level18(),currentLevel:4,unlockedLevel:4});t.app.activate('start');

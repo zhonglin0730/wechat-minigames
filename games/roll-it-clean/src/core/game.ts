@@ -1,8 +1,11 @@
 import { polygonBounds, paperPolygon, pathPolygon, polygonsOverlap } from './geometry';
-export type Ribbon = { id: string; x: number; y: number; length: number; width: number; axis: 'h' | 'v'; from: 'start' | 'end'; color: number; z: number; angle?: number };
+export type Ribbon = { id: string; x: number; y: number; length: number; width: number; axis: 'h' | 'v'; from: 'start' | 'end'; color: number; z: number; angle?: number; kraft?: true };
 export type Level = { id: number; ribbons: Ribbon[] };
 export function bounds(r: Ribbon) { return polygonBounds(paperPolygon(r)); }
 export function overlaps(a: Ribbon, b: Ribbon): boolean { return polygonsOverlap(paperPolygon(a), paperPolygon(b)); }
+export function kraftCovers(level:Level,ribbon:Ribbon):Ribbon[]{
+ return ribbon.kraft?level.ribbons.filter(other=>other.z>ribbon.z&&overlaps(ribbon,other)):[];
+}
 // 出场通道从纸带末端延伸至画布边缘；实际旋转多边形参与判定。
 export function exitPath(r: Ribbon) { return polygonBounds(pathPolygon(r)); }
 export function obstruction(level: Level, id: string, removed: ReadonlySet<string>) {

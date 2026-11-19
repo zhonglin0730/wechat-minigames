@@ -18,9 +18,30 @@ it('全部加载失败继续保留可诊断的失败状态',async()=>{
  const art=createArtAssets();await loadArt(art,async()=>{throw Error('下载失败');});
  expect(art.status).toBe('failed');expect(art.failed).toHaveLength(Object.keys(clayFiles).length);
 });
-it('微信分包成功前不创建图片，分包失败直接进入程序画面',()=>{
- let callbacks:any;const createImage=vi.fn();vi.stubGlobal('wx',{loadSubpackage:(options:any)=>{callbacks=options;},createImage});
- try{const art=loadWechatArt();expect(callbacks.name).toBe('paper');expect(createImage).not.toHaveBeenCalled();callbacks.fail();expect(art.status).toBe('failed');expect(art.failed).toEqual(Object.keys(paperFiles));}finally{vi.unstubAllGlobals();}
+it('微信先请求首屏分包，两个分包都失败时使用程序画面',async()=>{
+ const callbacks:{name:string;fail():void}[]=[];const createImage=vi.fn();
+ vi.stubGlobal('wx',{loadSubpackage:(options:typeof callbacks[number])=>{callbacks.push(options);},createImage});
+ try{
+  const art=loadWechatArt();
+  expect(callbacks.map(c=>c.name)).toEqual(['paper']);
+  expect(createImage).not.toHaveBeenCalled();
+  callbacks[0].fail();await new Promise(resolve=>setTimeout(resolve,0));
+  expect(callbacks.map(c=>c.name)).toEqual(['paper','paper-more']);
+  callbacks[1].fail();await new Promise(resolve=>setTimeout(resolve,0));
+  expect(art.status).toBe('failed');expect([...art.failed].sort()).toEqual(Object.keys(paperFiles).sort());
+ }finally{vi.unstubAllGlobals();}
+});
+it('首屏资源先解码，失败后仍会请求后续资源',async()=>{
+ const art=createArtAssets(),image={width:100,height:100},calls:string[]=[];
+ let failFirst!:()=>void;
+ const done=loadArt(art,file=>{
+  calls.push(file);
+  return file==='title.png'?new Promise((_,reject)=>{failFirst=()=>reject(Error('首屏图解码失败'));}):Promise.resolve(image);
+ },{black:'black.png',title:'title.png'},new Set(['title']));
+ expect(calls).toEqual(['title.png']);
+ failFirst();await done;
+ expect(calls).toEqual(['title.png','black.png']);
+ expect(art).toEqual({images:{black:image},failed:['title'],status:'partial'});
 });
 it('四猫静态包围盒在玩法矩形外',()=>{
  const top=stageLayout.boardY,bottom=top+620*stageLayout.boardScale;

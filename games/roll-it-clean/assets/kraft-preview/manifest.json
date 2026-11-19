@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "assets": {
+    "kraft.webp": {
+      "width": 256,
+      "height": 256,
+      "seamless": true,
+      "transparent": false,
+      "bytes": 9766,
+      "sha256": "1c4872f42dcbe535e8cacfce95a305878f12ae81357693fda97bcd1b40231699"
+    },
+    "peel.webp": {
+      "width": 576,
+      "height": 96,
+      "frames": 6,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "layout": "horizontal-strip",
+      "transparent": true,
+      "durationMs": 280,
+      "peelDirection": "left-to-right (+x roll direction)",
+      "bytes": 11326,
+      "sha256": "74e348ab173c68f6fe0444122e6658cf65947b8ca3d861cfd871ab705c21634c"
+    }
+  }
+}

@@ -2,6 +2,10 @@
   "version": 3,
   "assets": [
     {"name":"homeHero","file":"home-hero-composition.webp","width":852,"height":1189,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
+    {"name":"homeHeroBackdrop","file":"home-hero-backdrop.webp","width":852,"height":1189,"source":"concepts-cats/paper/batch1-calico-bundles/home-hero-backdrop.webp"},
+    {"name":"homeCalicoPeek","file":"home-calico-peek.webp","width":324,"height":362,"source":"concepts-cats/paper/batch1-calico-bundles/home-calico-peek.webp"},
+    {"name":"calicoPaperCatch","file":"calico-paper-catch.webp","width":768,"height":768,"source":"concepts-cats/paper/batch1-calico-bundles/calico-paper-catch.webp"},
+    {"name":"packedBundles","file":"packed-bundles-6.webp","width":1698,"height":213,"source":"concepts-cats/paper/batch1-calico-bundles/packed-bundles-6.webp"},
     {"name":"homeStartPrint","file":"home-start-print.webp","width":782,"height":199,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
     {"name":"homeContinuePrint","file":"home-continue-print.webp","width":782,"height":199},
     {"name":"catsPaperCut","file":"cats-paper-cut.webp","width":1536,"height":768,"source":"concepts-cats/paper/cats-paper-cut-source.png"},

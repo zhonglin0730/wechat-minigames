@@ -36,10 +36,10 @@ export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[]
   c.fillStyle='#fff5df';c.fillRect(x+w,y,2,h);c.fillRect(x,y+h-1,w,1);
   if(i<colors.length)smallPaperRoll(c,art,colors[i],{x:x+1,y,w:w-1,h});
   if(i===7&&capacity===7){
-   // 第八格与首页架图中的浅橄榄绿折纸信封盖保持一致。
+   // 第八格与首页架图中的浅橄榄绿折纸信封盖保持一致（对齐等宽八格 x=697..787）。
    const rackImg=art.images.homePaperRack;
    if(rackImg){
-    const sx=rackImg.width*683/804,sy=rackImg.height*19/165,sw=rackImg.width*98/804,sh=rackImg.height*127/165;
+    const sx=rackImg.width*697/804,sy=rackImg.height*17/165,sw=rackImg.width*90/804,sh=rackImg.height*132/165;
     c.drawImage(rackImg,sx,sy,sw,sh,x,y,w,h);
    }else{
     c.fillStyle='#9ca979';c.fillRect(x,y,w,h);
@@ -56,24 +56,72 @@ export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[]
  c.restore();
 }
 export function paperBundleCells(r:Rect):Rect[]{
- return [{x:r.x+r.w*.22,y:r.y+r.h*.02,w:r.w*.71,h:r.h*.65},
-  {x:r.x+r.w*.02,y:r.y+r.h*.34,w:r.w*.63,h:r.h*.65},
-  {x:r.x+r.w*.37,y:r.y+r.h*.32,w:r.w*.63,h:r.h*.65}];
+ return [{x:r.x+r.w*.21,y:r.y+r.h*.04,w:r.w*.68,h:r.h*.62},
+  {x:r.x+r.w*.03,y:r.y+r.h*.35,w:r.w*.61,h:r.h*.62},
+  {x:r.x+r.w*.37,y:r.y+r.h*.34,w:r.w*.61,h:r.h*.62}];
+}
+export function printedBundle(c:CanvasContext,art:ArtAssets,color:number,r:Rect):boolean{
+ const image=art.images.packedBundles;
+ if(!image)return false;
+ c.drawImage(image,color*283,0,283,213,r.x,r.y,r.w,r.h);
+ return true;
 }
 export function paperBundle(c:CanvasContext,art:ArtAssets,color:number,r:Rect,tie=1){
- for(const cell of paperBundleCells(r))smallPaperRoll(c,art,color,cell);
+ if(tie>=1&&printedBundle(c,art,color,r))return;
+ const printBlend=art.images.packedBundles?Math.max(0,(tie-.7)/.3):0;
+ if(printBlend>0){c.save();c.globalAlpha*=1-printBlend;}
+ // 接地柔和投影，消除纸包漂浮感
+ c.save();
+ c.fillStyle='#5c3a1d30';
+ c.beginPath();c.ellipse(r.x+r.w*.51,r.y+r.h*.94,r.w*.46,r.h*.11,0,0,Math.PI*2);c.fill();
+ c.restore();
+ const cells=paperBundleCells(r);
+ // 先画顶卷，再画下方两卷，并在夹缝处补柔和接触阴影
+ smallPaperRoll(c,art,color,cells[0]);
+ c.save();
+ c.fillStyle='#3b241226';
+ c.beginPath();c.ellipse(r.x+r.w*.52,r.y+r.h*.52,r.w*.34,r.h*.14,0,0,Math.PI*2);c.fill();
+ c.restore();
+ smallPaperRoll(c,art,color,cells[1]);
+ smallPaperRoll(c,art,color,cells[2]);
  if(tie<=0)return;
- c.save();c.globalAlpha=tie;c.translate(r.x+r.w*.7,r.y+r.h*.28);c.scale(r.w/62,r.h/44);
- c.beginPath();c.moveTo(-4,-10);c.bezierCurveTo(3,-5,5,10,-1,24);
- c.moveTo(-1,-10);c.bezierCurveTo(6,-5,8,10,2,24);
- const wing=9+5*(1-tie);
- c.moveTo(1,-1);c.bezierCurveTo(-wing,-14,-wing-2,-2,1,-1);c.bezierCurveTo(wing,-15,wing+1,-5,1,-1);
- c.moveTo(1,-1);c.quadraticCurveTo(-5,4,-10,7);c.moveTo(1,-1);c.quadraticCurveTo(7,3,12,2);
- c.strokeStyle='#7048318a';c.lineWidth=2.8;c.stroke();c.strokeStyle='#fff3d2';c.lineWidth=1.65;c.stroke();c.restore();
+ // 温润双股亚麻绳 + 饱满蝴蝶结与圆润绳结
+ c.save();
+ c.globalAlpha=tie;
+ c.translate(r.x+r.w*.66,r.y+r.h*.32);
+ c.scale(r.w/62,r.h/44);
+ const drawStrands=(ox:number,oy:number,stroke:string,w:number)=>{
+  c.strokeStyle=stroke;c.lineWidth=w;c.beginPath();
+  c.moveTo(-5+ox,-11+oy);c.bezierCurveTo(3+ox,-5+oy,5+ox,11+oy,-1+ox,24+oy);
+  c.moveTo(-1+ox,-11+oy);c.bezierCurveTo(7+ox,-5+oy,9+ox,11+oy,3+ox,24+oy);
+  c.stroke();
+ };
+ // 麻绳在纸卷上的柔和投影 + 主体 + 浅高光
+ drawStrands(1.2,1.6,'#52321944',3.2);
+ drawStrands(0,0,'#b89872',2.7);
+ drawStrands(-0.3,-0.3,'#f7ebd1',1.6);
+ // 饱满蝴蝶结耳环 + 柔软垂尾
+ const wing=7.5+3.5*(1-tie);
+ c.beginPath();
+ c.moveTo(0,-2);c.bezierCurveTo(-wing-2,-11,-wing-5,1,-1,0);
+ c.moveTo(1,-2);c.bezierCurveTo(wing+2,-12,wing+5,0,2,0);
+ c.moveTo(0,0);c.quadraticCurveTo(-5,5,-8,9);
+ c.moveTo(1,0);c.quadraticCurveTo(6,4,10,7);
+ c.strokeStyle='#52321944';c.lineWidth=3.4;c.stroke();
+ c.strokeStyle='#c9ab84';c.lineWidth=2.5;c.stroke();
+ c.strokeStyle='#faf0da';c.lineWidth=1.45;c.stroke();
+ // 中心饱满绳结
+ c.fillStyle='#c9ab84';c.beginPath();c.ellipse(0.5,-1,2.8,2.2,0,0,Math.PI*2);c.fill();
+ c.fillStyle='#fbf2de';c.beginPath();c.ellipse(0.2,-1.3,1.8,1.3,0,0,Math.PI*2);c.fill();
+ c.restore();
+ if(printBlend>0){
+  c.restore();c.save();c.globalAlpha*=printBlend;printedBundle(c,art,color,r);c.restore();
+ }
 }
 
 /** 从已认可的三卷扎包图取轮廓，封面与首页不用素材的矩形底。 */
 export function paperPrize(c:CanvasContext,art:ArtAssets,r:Rect){
+ if(printedBundle(c,art,0,r))return;
  const image=art.images.packedPaper;
  if(!image){paperBundle(c,art,0,r);return;}
  c.save();c.translate(r.x,r.y);c.scale(r.w/283,r.h/213);

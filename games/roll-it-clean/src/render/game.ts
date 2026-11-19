@@ -4,7 +4,7 @@ import { createScore } from '../core/score';
 import { createEffects,drawPaperEffects } from './effects';
 import { frame, paperPoint, paperPolygon, pathPolygon } from '../core/geometry';
 import type { Level } from '../core/game';
-import { available, blockers, obstruction, bounds, overlaps, tryRemove, type Ribbon } from '../core/game';
+import { available, blockers, obstruction, bounds, kraftCovers, overlaps, tryRemove, type Ribbon } from '../core/game';
 import { createHitMap, contains, rollEndPolygons, ROLL_RADIUS, ROLL_DEPTH_RATIO, PAPER_THICKNESS, TOUCH_TARGET_PX, type EndTarget } from './hit';
 import { BLOCKED_MERGE_MS, createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
@@ -13,6 +13,7 @@ import {paperMark} from './storage-art';
 import { rollDuration, rollPose } from './motion';
 import { blockedCopy } from '../copy';
 import { paperFont } from './typography';
+import {kraftColor,kraftTone,kraftGrain,kraftMark,kraftPeel,peelMs} from './kraft';
 import type { CanvasContext, GameHost } from './types';
 import type { ChallengeSnapshot } from '../core/snapshot';
 export type GameSnapshot=Pick<ChallengeSnapshot,'opportunities'|'totalErrors'|'continue'|'hint'|'score'|'combo'|'maxCombo'|'remaining'|'whole'>;
@@ -28,6 +29,8 @@ let index=0,removed=new Set<string>(),rolls=new Map<string,number>(),shake={id:'
 let pathHint: {r:Ribbon;time:number}|undefined,blockedFeedback:{reason:keyof typeof blockedCopy;time:number}|undefined;
 let blockedTag: {r:Ribbon;reason:keyof typeof blockedCopy;time:number}|undefined;
 let ordered:Ribbon[]=[],contacts=new Map<string,Ribbon[]>();
+const covers=new Map<string,Ribbon[]>(),reveals=new Map<string,number>();
+function covered(id:string,gone:ReadonlySet<string>){return covers.get(id)?.some(r=>!gone.has(r.id))??false;}
 let pixelScale=1;
 let hitCache:{removed:ReadonlySet<string>;size:number;map:ReturnType<typeof createHitMap>}|undefined;
 const afterimages=new Map<string,EndTarget>();
@@ -36,11 +39,17 @@ let width=360,height=620,layout=fitBoard(levels[0].ribbons,width,height,host.boa
 let tutorial=false;
 function setTutorial(value:boolean){tutorial=value;}
 // 只重建盘面和瞬态；跨幕时沿用同一计分/误卷实例。
-function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();afterimages.clear();hitCache=undefined;highlights.clear();pathHint=undefined;blockedFeedback=undefined;blockedTag=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height,host.boardPadding);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));}
+function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();afterimages.clear();hitCache=undefined;highlights.clear();pathHint=undefined;blockedFeedback=undefined;blockedTag=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height,host.boardPadding);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));covers.clear();reveals.clear();for(const r of ordered)if(r.kraft)covers.set(r.id,kraftCovers(levels[n],r));}
 function start(n:number,snapshot?:GameSnapshot){mistakes=createMistakes(host.ruleLevel??host.staged?.ruleLevel??levels[n].id,snapshot);hintUsed=snapshot?.hint.used??false;delta=0;newRecord=false;scoring=createScore(snapshot);setBoard(n,snapshot?.remaining);continueHint=snapshot?.continue.target;hintTarget=snapshot?.hint.target;if(snapshot?.whole){stageCleared=!snapshot.remaining.length;if(snapshot.whole.phase==='completed'){mistakes.complete();won=true;}}host.update();}
 function advanceStage(){if(!host.staged||!stageCleared||index+1>=levels.length||mistakes.state().failed)return false;setBoard(index+1);mistakes.changed();hintTarget=undefined;host.update();return true;}
 function rollsFinishAt(){return host.reducedMotion?host.now():Math.max(...ordered.filter(r=>rolls.has(r.id)).map(r=>rolls.get(r.id)!+rollDuration(r.length)));}
 function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,removed);if(!result.ok){if(!mistakes.blocked(r.id,now,true))return false;const cause=obstruction(levels[index],r.id,removed),reason=cause.covered.length?(cause.path.length?'both':'covered'):'exit';if(host.onMove?.(r.id,false,reason)===false)return false;scoring.break();effects.break(now);host.update();shake={id:r.id,time:now};pathHint=cause.path.length?{r,time:now}:undefined;blockedFeedback={reason,time:now};if(host.paperTap)blockedTag={r,reason,time:now};highlights.clear();for(const id of result.blockedBy)highlights.set(id,now);host.sound.play('blocked');return true;}if(host.onMove?.(r.id,true)===false)return false;blockedFeedback=undefined;mistakes.changed();continueHint=undefined;hintTarget=undefined;scoring.success();const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;highlights.delete(r.id);
+ for(const [id,cover] of covers){
+  if(removed.has(id)||!cover.some(p=>p.id===r.id)||covered(id,removed))continue;
+  if(!host.reducedMotion)reveals.set(id,now);
+  if(blockedTag?.r.id===id)blockedTag=undefined;
+ }
+ reveals.delete(r.id);
  if(blockedTag?.r.id===r.id)blockedTag=undefined;
  if(pathHint&&(pathHint.r.id===r.id||now-pathHint.time>=BLOCKED_MERGE_MS||!obstruction(levels[index],pathHint.r.id,removed).path.length))pathHint=undefined;
  if(!host.reducedMotion)rolls.set(r.id,now);host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){stageCleared=true;if(host.staged){if(index===levels.length-1){mistakes.complete();winAt=rollsFinishAt();}host.staged.onStageComplete(index);}else{mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=rollsFinishAt();}host.update();}return true;}
@@ -53,13 +62,17 @@ function roundedRect(x:number,y:number,w:number,h:number,r:number){
 }
 function ribbon(r:Ribbon,now:number,pressed=false){const pose=rolls.has(r.id)?rollPose(r.length,now-rolls.get(r.id)!,host.paperTap):undefined;if(pose&&pose.t>=1){rolls.delete(r.id);afterimages.delete(r.id);return;}const move=pose?.move??0,radius=pose?.radius??(pressed?ROLL_RADIUS*.91:ROLL_RADIUS),length=r.length-move;
  const f=frame(r);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(r.from==='end'){ctx.translate(r.length,r.width);ctx.rotate(Math.PI);}const dt=now-shake.time;if(r.id===shake.id&&dt<350)ctx.translate(Math.sin(dt*.075)*3*(1-dt/350),0);
- const pale=r.color===4;
  if(pose&&pose.t>.76){ctx.translate(pose.exitX,pose.exitY);ctx.globalAlpha=pose.alpha;}
+ const cx=move+3;
+ function paint(concealed:boolean){
+ const pale=!concealed&&r.color===4;
+ const color=concealed?kraftColor:colors[r.color],tone=concealed?kraftTone:tones[r.color];
+ const material=(rect:{x:number;y:number;w:number;h:number})=>concealed?kraftGrain(ctx,host.art,rect):paperMaterial(ctx,host.art,r.color,rect);
  ctx.shadowColor='#332b2340';ctx.shadowBlur=(pressed?4:7)*layout.boardScale*pixelScale;ctx.shadowOffsetX=3;ctx.shadowOffsetY=pressed?2:5;
- ctx.fillStyle=colors[r.color];if(length>.1)ctx.fillRect(move,0,length,r.width);ctx.shadowColor='transparent';ctx.shadowBlur=0;
+ ctx.fillStyle=color;if(length>.1)ctx.fillRect(move,0,length,r.width);ctx.shadowColor='transparent';ctx.shadowBlur=0;
  if(length>.1){
-  ctx.fillStyle=tones[r.color].shade;ctx.fillRect(move,r.width,length,PAPER_THICKNESS);
-  paperMaterial(ctx,host.art,r.color,{x:move,y:0,w:length,h:r.width});
+  ctx.fillStyle=tone.shade;ctx.fillRect(move,r.width,length,PAPER_THICKNESS);
+  material({x:move,y:0,w:length,h:r.width});
   const shade=ctx.createLinearGradient(0,0,0,r.width);shade.addColorStop(0,'#fff9e714');shade.addColorStop(.2,'#fff9de00');shade.addColorStop(.75,'#fff9de00');shade.addColorStop(1,'#49321b12');ctx.fillStyle=shade;ctx.fillRect(move,0,length,r.width);
   ctx.fillStyle='#fff6dc60';ctx.fillRect(move,0,length,.55);
   if(pale&&length>2){ctx.strokeStyle='#92785cce';ctx.lineWidth=1.15;ctx.strokeRect(move+.65,.65,length-1.3,r.width-1.3);}
@@ -72,18 +85,29 @@ function ribbon(r:Ribbon,now:number,pressed=false){const pose=rolls.has(r.id)?ro
   }
  }
  // 纸卷横截面随着收纸增厚；阴影、纸芯和两道弧线表达实体厚度。
- const cx=move+3;
- ctx.shadowColor='#302b2255';ctx.shadowBlur=7*layout.boardScale*pixelScale;ctx.shadowOffsetX=4;ctx.shadowOffsetY=5;ctx.fillStyle=colors[r.color];ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
- ctx.save();ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.clip();paperMaterial(ctx,host.art,r.color,{x:cx-radius,y:-1,w:radius*2,h:r.width+4});
- const g=ctx.createLinearGradient(cx-radius,0,cx+radius,0);g.addColorStop(0,'#14291e75');g.addColorStop(.27,'#ffffff00');g.addColorStop(.52,'#fff7da28');g.addColorStop(.78,'#ffffff00');g.addColorStop(1,'#14291e60');ctx.fillStyle=g;ctx.fillRect(cx-radius,-1,radius*2,r.width+4);ctx.restore();paperMark(ctx,r.color,cx,r.width*.45,Math.min(6,r.width*.19));
+ ctx.shadowColor='#302b2255';ctx.shadowBlur=7*layout.boardScale*pixelScale;ctx.shadowOffsetX=4;ctx.shadowOffsetY=5;ctx.fillStyle=color;ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
+ ctx.save();ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.clip();material({x:cx-radius,y:-1,w:radius*2,h:r.width+4});
+ const g=ctx.createLinearGradient(cx-radius,0,cx+radius,0);g.addColorStop(0,'#14291e75');g.addColorStop(.27,'#ffffff00');g.addColorStop(.52,'#fff7da28');g.addColorStop(.78,'#ffffff00');g.addColorStop(1,'#14291e60');ctx.fillStyle=g;ctx.fillRect(cx-radius,-1,radius*2,r.width+4);ctx.restore();
+ if(concealed)kraftMark(ctx,cx,r.width*.45,r.width);else paperMark(ctx,r.color,cx,r.width*.45,Math.min(6,r.width*.19));
  if(pale){ctx.strokeStyle='#806749';ctx.lineWidth=1.1;ctx.beginPath();roundedRect(cx-radius+.5,-.5,radius*2-1,r.width+3,radius*.6);ctx.stroke();}
  // 薄纸松卷：大面积中空卷口与一层纸缘，去掉旧卷轴的实心纸芯和螺旋端盖。
  const depth=radius*ROLL_DEPTH_RATIO;
- ctx.fillStyle=tones[r.color].light;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius,depth,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=tone.light;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius,depth,0,0,Math.PI*2);ctx.fill();
  if(pale){ctx.strokeStyle='#806749';ctx.lineWidth=.9;ctx.stroke();}
- const inside=ctx.createLinearGradient(cx-radius,r.width-depth,cx+radius,r.width+depth);inside.addColorStop(0,tones[r.color].shade);inside.addColorStop(.55,'#26382adb');inside.addColorStop(1,colors[r.color]);ctx.fillStyle=inside;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius-1.3,Math.max(1,depth-1.3),0,0,Math.PI*2);ctx.fill();
+ const inside=ctx.createLinearGradient(cx-radius,r.width-depth,cx+radius,r.width+depth);inside.addColorStop(0,tone.shade);inside.addColorStop(.55,concealed?'#56402b':'#26382adb');inside.addColorStop(1,color);ctx.fillStyle=inside;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius-1.3,Math.max(1,depth-1.3),0,0,Math.PI*2);ctx.fill();
  ctx.strokeStyle='#fff4d780';ctx.lineWidth=.65;ctx.beginPath();ctx.ellipse(cx+.7,r.width+1,radius-2.1,Math.max(1,depth-2),0,.2,Math.PI*1.5);ctx.stroke();
- if(host.paperTap&&!pose){ctx.strokeStyle=r.color===4?'#61523f':'#fff5de';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(23,r.width/2-4);ctx.lineTo(28,r.width/2);ctx.lineTo(23,r.width/2+4);ctx.stroke();}
+ if(host.paperTap&&!pose&&!concealed){ctx.strokeStyle=pale?'#61523f':'#fff5de';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(23,r.width/2-4);ctx.lineTo(28,r.width/2);ctx.lineTo(23,r.width/2+4);ctx.stroke();}
+ }
+ const conceal=r.kraft&&covered(r.id,removed);
+ paint(!!conceal);
+ const age=now-(reveals.get(r.id)??-Infinity);
+ if(age<peelMs){
+  const t=age/peelMs,edge=-radius+(r.length+radius)*t;
+  ctx.save();ctx.beginPath();ctx.moveTo(edge,-16);ctx.lineTo(r.length+16,-16);
+  ctx.lineTo(r.length+16,r.width+20);ctx.lineTo(edge,r.width+20);ctx.closePath();ctx.clip();
+  paint(true);ctx.restore();
+  kraftPeel(ctx,host.art,{x:-radius,y:0,w:r.length+radius,h:r.width},t);
+ }
  ctx.restore();
  const hi=r.id===continueHint||r.id===hintTarget?now-BLOCKED_MERGE_MS/2:highlights.get(r.id);if(hi!==undefined&&now-hi<BLOCKED_MERGE_MS){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=Math.sin((now-hi)/BLOCKED_MERGE_MS*Math.PI);ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
 function hand(now:number,guide?:string){if(!tutorial&&!guide)return;const r=guide?ordered.find(r=>r.id===guide):available(levels[index],removed)[0];if(!r)return;const p=paperPoint(r,r.from==='start'?3:r.length-3,r.width/2),pulse=host.reducedMotion?0:(Math.sin(now/380)+1)/2;ctx.save();ctx.translate(p.x+5,p.y+15+pulse*5);ctx.rotate(-.3);ctx.fillStyle='#fff8e8';ctx.strokeStyle='#8d7960';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(-5,-12);ctx.quadraticCurveTo(0,-19,5,-12);ctx.lineTo(5,0);ctx.bezierCurveTo(18,-5,23,5,19,17);ctx.lineTo(14,27);ctx.lineTo(0,27);ctx.lineTo(-11,16);ctx.quadraticCurveTo(-15,8,-9,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}

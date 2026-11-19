@@ -1,6 +1,7 @@
 import type {ArtAssets,CanvasContext} from './types';
 import type {Rect} from './layout';
 import {paperMaterial,paperTexture} from './paper';
+import type {CatId} from '../core/cat-collection';
 
 
 function polygon(c:CanvasContext,points:number[][]){
@@ -47,17 +48,25 @@ function drawOrangeBlink(c:CanvasContext,blink:number){
   c.restore();
  }
 }
-export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:Rect,drawCat:(r:Rect)=>void,orange=false,blink=0){
+export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:Rect,drawCat:(r:Rect)=>void,cat:CatId='orange',blink=0){
  const {y,h}=r,tip=y+h*.72;
- const composition=orange&&art.images.homeHero;
+ const orange=cat==='orange';
+ const composition=orange?art.images.homeHero:art.images.homeHeroBackdrop;
  if(composition){
   // Keep the lower art nearly proportional and use the long sheet above it to absorb short-screen height.
   const lower=heroLower(r);
   c.drawImage(composition,0,0,composition.width,lowerStart,r.x,y,r.w,lower.y-y);
   c.drawImage(composition,0,lowerStart,composition.width,lowerSource,r.x,lower.y,r.w,lower.h);
-  if(blink>0){
+  if(!orange||blink>0){
    c.save();c.translate(r.x,lower.y);c.scale(r.w/heroWidth,lower.h/lowerSource);c.translate(0,-lowerStart);
-   drawOrangeBlink(c,blink);c.restore();
+   if(orange)drawOrangeBlink(c,blink);
+   else if(cat==='calico'&&art.images.homeCalicoPeek)c.drawImage(art.images.homeCalicoPeek,0,520,324,362);
+   else{
+    // The assembled artwork already contains the near paper, so clip the portrait at its cut edge.
+    polygon(c,[[0,480],[324,480],[324,751],[0,880]]);c.clip();
+    drawCat({x:0,y:534,w:304,h:344});
+   }
+   c.restore();
   }
   return;
  }
@@ -105,21 +114,23 @@ export function homeRack(c:CanvasContext,art:ArtAssets,r:Rect,time=0,reduced=fal
  const eased=phase*phase*(3-2*phase);
  const lift=phase===1?nudge*7:0;
  if(rackImage){
-  // Use the first printed roll itself. The cutout omits the neighboring slot and walls.
+  // 新版等宽架图 8 格均为 90px 内宽（槽 1: x=115..205，槽 2: x=212..302），1:1 平移零变形
   const scaleX=(r.w+8)/804,scaleY=(r.h+6)/165;
   c.save();
   c.globalAlpha=Math.min(1,phase*7);
-  c.translate(r.x-4+224*scaleX,r.y-3+(23-125*(1-eased))*scaleY-lift);
+  c.translate(r.x-4+212*scaleX,r.y-3+(17-132*(1-eased))*scaleY-lift);
   c.scale(scaleX,scaleY);
-  c.beginPath();c.moveTo(50,1);
-  c.bezierCurveTo(69,-1,96,10,98,41);
-  c.bezierCurveTo(99,60,93,74,86,98);
-  c.bezierCurveTo(79,118,61,124,45,123);
-  c.bezierCurveTo(19,123,3,108,3,88);
-  c.bezierCurveTo(2,72,8,52,14,34);
-  c.bezierCurveTo(21,13,31,3,50,1);
-  c.closePath();c.clip();
-  c.drawImage(rackImage,18,23,100,125,0,0,100,125);
+  if(phase<1||lift!==0){
+   c.beginPath();c.moveTo(47,5);
+   c.bezierCurveTo(67,4,87,16,89,46);
+   c.bezierCurveTo(90,66,84,84,78,106);
+   c.bezierCurveTo(72,124,56,130,43,130);
+   c.bezierCurveTo(19,130,4,115,2,94);
+   c.bezierCurveTo(1,76,7,56,14,38);
+   c.bezierCurveTo(20,18,30,6,47,5);
+   c.closePath();c.clip();
+  }
+  c.drawImage(rackImage,115,17,90,132,0,0,90,132);
   c.restore();return;
  }
  const w=(r.w-10)/8-7,h=r.h-14;
