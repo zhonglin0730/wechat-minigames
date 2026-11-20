@@ -6,9 +6,10 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 process.on('uncaughtException',error=>{console.error(error.message);process.exitCode=1;});
 const out=process.env.PAPER_BROWSER_OUT||'artifacts/paper-v1/mainline',url=process.env.PAPER_URL||'http://127.0.0.1:4173';await mkdir(out,{recursive:true});
-const maxLevel=Number(process.env.MAINLINE_MAX_LEVEL||20);assert(Number.isInteger(maxLevel)&&maxLevel>=1&&maxLevel<=20);
 const b=await build({stdin:{contents:`export * from './src/core/storage-game';export * from './src/render/hit';export * from './src/content/tray-main';export * from './src/core/progress';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const m=await import('data:text/javascript;base64,'+Buffer.from(b.outputFiles[0].text).toString('base64'));
+const lastLevel=m.trayMainLevels.length,maxLevel=Number(process.env.MAINLINE_MAX_LEVEL||lastLevel);
+assert(Number.isInteger(maxLevel)&&maxLevel>=1&&maxLevel<=lastLevel);
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--no-proxy-server','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const checks=[],errors=[];let taps=0;const state=p=>p.evaluate(()=>window.__game);
 async function open(width,height){const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message));await p.goto(url);await p.waitForFunction(()=>window.__game?.art.status==='ready');return p;}
@@ -42,7 +43,8 @@ try{
   const s=await state(p);assert.equal(s.level,8,JSON.stringify({level:s.level,issue:s.snapshotDiagnostic,progress:s.progress.currentLevel,screen:s.screen}));const route=m.createStorageSolver(m.trayMainLevels[7]).solve();for(let i=0;i<3;i++)await tap(p,route[i]);await shot(p,`play-${width}`);await p.locator('#pause').click();await shot(p,`pause-board-${width}`);checks.push({viewport:[width,height],controlsInside:true,noSeparateEntry:true,timerPaused:true,expansionResume:true,restartZeroTimer:true,undo:true,mainReward:true});await p.close();console.log(`viewport ${width}×${height} passed`);
  }
  if(!process.env.MAINLINE_QUICK){
-  const p=await open(390,844);await p.locator('#start').click();for(let n=1;n<=maxLevel;n++){await shot(p,`level-${String(n).padStart(2,'0')}`);await clear(p);const s=await state(p);assert.equal(s.progress.unlockedLevel,Math.min(n+1,20));assert(s.mainTray.bestTime>=0);if(n===3)assert.equal(s.collection.draw_tickets,0);if(n===8)assert.equal(s.collection.draw_tickets,1);if(n===20){
+  const p=await open(390,844);await p.locator('#start').click();for(let n=1;n<=maxLevel;n++){await shot(p,`level-${String(n).padStart(2,'0')}`);await clear(p);const s=await state(p);assert.equal(s.progress.unlockedLevel,Math.min(n+1,lastLevel));assert(s.mainTray.bestTime>=0);if(n===3)assert.equal(s.collection.draw_tickets,0);if(n===8)assert.equal(s.collection.draw_tickets,1);if(n===20){
+   assert.equal(await p.locator('#next').textContent(),'和花花一起卷');
    assert(s.collection.draw_tickets>=2);
    await bounds(p);
    const place=p.locator('#reward-place'),recruit=p.locator('#reward-recruit');
@@ -57,9 +59,9 @@ try{
    await p.locator('#recruitment-probability').click();await p.locator('#recruitment').click();
    await p.locator('#cats').click();assert.equal((await state(p)).screen,'win');
    checks.push({chapterRewardsBothUsable:true});
-  }checks.push({level:n,mainClear:true,elapsedMs:s.elapsedMs});if([1,5,12,20].includes(n))await shot(p,`clear-${n}`);console.log(`main level ${n} cleared`);await p.locator('#next').click();}
-  if(maxLevel===20){assert.equal((await state(p)).screen,'end');await shot(p,'all-clear');
-  await p.locator('#home').click();await p.locator('#daily-ticket').click();assert((await state(p)).daily.claimed);await shot(p,'daily-earned');await p.locator('#daily-home').click();await p.locator('#cats').click();await p.locator('#memorial').click();await shot(p,'memorial-earned');await p.locator('#cats').click();await p.locator('#collection-home').click();await p.locator('#levels').click();await p.locator('#level-8').click();
+  }checks.push({level:n,mainClear:true,elapsedMs:s.elapsedMs});if([1,5,12,20,40].includes(n))await shot(p,`clear-${n}`);console.log(`main level ${n} cleared`);await p.locator('#next').click();if(n===20)assert.equal((await state(p)).companionCat,'calico');}
+  if(maxLevel===lastLevel){assert.equal((await state(p)).screen,'end');await shot(p,'chapter-preview-finish');
+  await p.locator('#home').click();await p.locator('#daily-ticket').click();assert((await state(p)).daily.claimed);await shot(p,'daily-earned');await p.locator('#daily-home').click();await p.locator('#cats').click();await p.locator('#memorial').click();await shot(p,'memorial-earned');await p.locator('#cats').click();await p.locator('#collection-home').click();await p.locator('#levels').click();await p.locator('#paper-page-prev').click();await p.locator('#level-8').click();
   const l=m.trayMainLevels[7],solver=m.createStorageSolver(l),seen=new Set();function stuck(s,path=[]){if(!solver.solve(s.removed,s.capacity))return path;const key=s.removed.slice().sort().join(',');if(seen.has(key))return;seen.add(key);for(const r of m.storageAvailable(l,s.removed)){const found=stuck(m.storageStep(l,s,{kind:'take',id:r.id}),[...path,r.id]);if(found)return found;}}
   const failure=stuck(m.emptyStorageBoard());assert(failure);for(const id of failure)await tap(p,id);assert.equal((await state(p)).screen,'deadlock');await shot(p,'deadlock');await p.locator('#undo').click();await p.locator('#assist-confirm').click();assert.equal((await state(p)).screen,'playing');checks.push({dailyAutoGranted:true,deadlockUndo:true});}
   else assert.equal((await state(p)).level,maxLevel+1);await p.close();

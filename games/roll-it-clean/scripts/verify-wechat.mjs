@@ -108,7 +108,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  action('暂停');assert(texts.includes('倒计时已暂停'),'暂停未显示计时');action(startsMuted?'声音关':'声音开');assert(saved().soundEnabled===startsMuted,'局内音效未保存');action(startsMuted?'声音开':'声音关');action('重来');assert(texts.includes('第 1 关'),'重来失败');
  handlers.hide();tick();assert(texts.includes('继续卷'),'切后台未暂停');tick(5000);handlers.show();action('继续卷');
  const startLevel=1;
- for(let n=startLevel;n<=20;n++){
+ const lastLevel=levels.length;
+ for(let n=startLevel;n<=lastLevel;n++){
   if(texts.includes('知道了'))touch(180,center+76);
   const level=levels[n-1],removed=new Set(),fit=fitBoard(level.ribbons,layout.board.w,layout.board.h,10);
   for(const id of createStorageSolver(level).solve()){
@@ -121,7 +122,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   }
   tick(1100);assert(texts.includes(n===20?'花花来啦':'收好了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
   if(n<20)assert(texts.includes(`第 ${n} 关 · 花花 ${n} / 20`),'缺少花花进度预告');
-  action(n===20?'带花花回家':'下一关');assert(texts.includes(n===20?'都卷完了':`第 ${n+1} 关`),'下一关/完结无法点按');
+  action(n===20?'和花花一起卷':n===lastLevel?'看看收了多少':'下一关');
+  assert(texts.includes(n===lastLevel?'又收好一摞':`第 ${n+1} 关`),'下一关或本批成绩无法点按');
   if(n===7&&audioEnabled&&!startsMuted){
    await flush();tick(1700);
    assert(musicOutput?.src.endsWith('bgm-afternoon-paper-room.mp3')&&Math.abs(musicOutput.volume-.28*10**(-3/20))<.008,
@@ -129,14 +131,14 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   }
   if(n===20)assert(saved().companionCat==='calico','第20关邀请未带上花花');
  }
- const expectedTotal=perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes('已通关 20 / 20')&&saved().currentLevel===20,'终局总分或进度错误');
- action('通关成绩');assert(texts.includes('选择关卡'),'完结选关失败');action('返回');assert(texts.includes('都卷完了'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'完结回首页失败');
+ const expectedTotal=perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes(`已收好 ${lastLevel} 关`)&&saved().currentLevel===lastLevel,'本批总分或进度错误');
+ action('通关成绩');assert(texts.includes('选择关卡'),'成绩页选关失败');action('返回');assert(texts.includes('又收好一摞'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'成绩页回首页失败');
 
  tapHomeStart();action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
- action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(20),'主线扩格未保存');
+ action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(lastLevel),'主线扩格未保存');
  action('打乱');action('免费打乱');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
- action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(20)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
- const last=levels[19],id=createStorageSolver(last).solve([],7)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
+ action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(lastLevel)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
+ const last=levels[lastLevel-1],id=createStorageSolver(last).solve([],7)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
  touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);tick(1200);action('撤回一步');action('撤回');assert(saved().mainTray.current.events.at(-1).kind==='undo','主线撤回未保存');
  action('暂停');action('保存退出');
  handlers.resize();handlers.show();tick();await flush();
@@ -147,8 +149,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  }
  assert(JSON.stringify(storage.get('roll-it-clean:save:v3'))===JSON.stringify(oldSave),'新版覆盖了旧版存档');
  // 重载同一构建产物，验证原生对象存档确实恢复。
- vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');tapHomeStart();assert(texts.includes('第 20 关')&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
- return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,startsMuted,frames,loaded,failed,drawCalls:drawn,allTwentyLevels:true,completeFlow:true,mainlineTray:true,inGameUndoAndExpansion:true,cancelAndRestart:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:trayLayout.companion.y>layout.board.y+layout.board.h&&trayLayout.companion.y+trayLayout.companion.h<=layout.height-layout.bottom};
+ vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');tapHomeStart();assert(texts.includes(`第 ${lastLevel} 关`)&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
+ return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,startsMuted,frames,loaded,failed,drawCalls:drawn,mainlineLevelsVerified:lastLevel,completeFlow:true,mainlineTray:true,inGameUndoAndExpansion:true,cancelAndRestart:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:trayLayout.companion.y>layout.board.y+layout.board.h&&trayLayout.companion.y+trayLayout.companion.h<=layout.height-layout.bottom};
 }
 const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true)],realDevice:false};
 const outputDirectory=process.env.ROLL_IT_CLEAN_WECHAT_OUT??'artifacts';mkdirSync(outputDirectory,{recursive:true});writeFileSync(`${outputDirectory}/wechat-result.json`,JSON.stringify(result,null,2));console.log('微信产物静态与四组API桩完整流程通过（未做微信真机验证）',result);

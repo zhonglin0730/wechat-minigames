@@ -23,6 +23,8 @@ export const catCatchCopy={
  orange:['我抱住啦。','这包先放我这儿。'],calico:['接稳了，下一包。','摆整齐，看我的。'],black:['收到了，我看着。','这包藏好了。'],tabby:['接住！还有吗？','再来一包！'],british:['唔……给我吧。','放这儿，压不着尾巴。'],siamese:['我接到了！你看！','下一包是什么颜色？'],american:['放稳了。','这一包也收好了。'],ragdoll:['抱着软软的。','我替你守着。'],
 };
 export const clearCopy={
+ journey:'看看收了多少',stacked:'又收好一摞',clearedCount:(n:number)=>`已收好 ${n} 关`,
+ previousPage:'上一段关卡',nextPage:'下一段关卡',levelRange:(first:number,last:number)=>`第 ${first}–${last} 关`,
  nextLayer:'下关 · 交叉叠纸',
  stamp:'收好了',time:'用时',catGift:'花花来陪你了',catNote:'这次换我陪你。',
  calicoProgress:(count:number,goal:number)=>`花花 ${count} / ${goal}`,
@@ -106,7 +108,8 @@ export const refreshCopy={
 };
 
 export const mainPlayCopy={
- firstPackDone:'收好第 1 包！',
+ firstPackDone:'收好第 1 包！',calicoFirstPack:'花花接住第一包了',
+ kraftCovered:'卷开上面的纸，看看是什么颜色。',
  exit:'退出',
  pauseTitle:'休息一下',paused:'倒计时已暂停',clearTime:(s:string)=>`过关用时  ${s}`,fastestTime:'最快用时',
  remainingTime:(s:string)=>`还剩  ${s}`,timeUp:'时间到啦',timeUpNote:'差一点，再卷一次吧。',timeLimit:(s:string)=>`本关限时 ${s}`,retry:'再试一次',

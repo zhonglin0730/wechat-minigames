@@ -17,7 +17,7 @@ export function trayPlayLayout(height:number,top:number,bottom:number){
  const companionY=actions-(compact?70:82);
  const companion={x:27,y:companionY+18,w:compact?90:102,h:compact?82:98};
  const rack={x:20,y:companionY-(compact?70:80),w:320,h:compact?52:60};
- const board={x:8,y:top+78,w:344,h:Math.max(120,rack.y-(top+78)-(compact?20:28))};
+ const board={x:8,y:top+78,w:344,h:Math.max(120,rack.y-(top+78)-(compact?34:28))};
  const speech={x:148,y:companionY+6,w:192,h:62};
  return {board,rack,companion,speech,actions,compact};
 }

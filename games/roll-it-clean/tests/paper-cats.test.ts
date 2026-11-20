@@ -1,5 +1,5 @@
 import {expect,it,vi} from 'vitest';
-import {readFileSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 import {CAT_COLLECTION_PLAYTEST_V1_1 as rules} from '../src/core/cat-collection';
 import {catPersonalityCopy} from '../src/copy';
 import {createCatPerformance,catMotion,catCatchClips,catCatchSprite,catBundlePose,drawCatCatch} from '../src/render/cat-personality';
@@ -44,6 +44,9 @@ it('已认可小橘在待机、摸头与接包中保持同一形象，不切回�
 it('构建清单与运行加载完全一致，历史素材不混进试玩包',()=>{
  const {assets}=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
  expect(Object.fromEntries(assets.map((a:{name:string;file:string})=>[a.name,a.file]))).toEqual(paperFiles);
+ const music:Record<string,{file:string}>=JSON.parse(readFileSync('assets/paper/music.json','utf8'));
+ const files=[...Object.values(paperFiles),...Object.values(music).map(track=>track.file)];
+ expect(readdirSync('public/assets/paper').sort()).toEqual(files.sort());
 });
 it('花花、墨墨接包使用各自图集，按预备、接触、收势取帧',()=>{
  const drawImage=vi.fn(),ctx={drawImage} as unknown as CanvasContext;

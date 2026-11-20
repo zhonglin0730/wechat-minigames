@@ -1,4 +1,4 @@
-import type {ArtAssets,CanvasContext} from './types';
+import type {ArtAssets,ArtKey,CanvasContext} from './types';
 import type {Rect} from './layout';
 import {paperMaterial,paperTexture} from './paper';
 import type {CatId} from '../core/cat-collection';
@@ -14,6 +14,10 @@ function layer(c:CanvasContext,art:ArtAssets,index:number,points:number[][],r:Re
  paperMaterial(c,art,index,r);c.fillStyle=index===2?'#063c2990':'#f548183c';c.fillRect(r.x,r.y,r.w,r.h);c.restore();
 }
 const heroWidth=852,lowerStart=505,lowerSource=684;
+const peekKeys:Record<Exclude<CatId,'orange'>,ArtKey>={
+ calico:'homeCalicoPeekV2',black:'homeBlackPeek',tabby:'homeTabbyPeek',british:'homeBritishPeek',
+ siamese:'homeSiamesePeek',american:'homeAmericanPeek',ragdoll:'homeRagdollPeek',
+};
 function heroLower(r:Rect){
  const h=Math.min(r.h*.64,lowerSource*r.w/heroWidth);
  return {y:r.y+r.h-h,h};
@@ -59,8 +63,9 @@ export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:R
   c.drawImage(composition,0,lowerStart,composition.width,lowerSource,r.x,lower.y,r.w,lower.h);
   if(!orange||blink>0){
    c.save();c.translate(r.x,lower.y);c.scale(r.w/heroWidth,lower.h/lowerSource);c.translate(0,-lowerStart);
+   const peek=orange?undefined:art.images[peekKeys[cat]];
    if(orange)drawOrangeBlink(c,blink);
-   else if(cat==='calico'&&art.images.homeCalicoPeek)c.drawImage(art.images.homeCalicoPeek,0,520,324,362);
+   else if(peek)c.drawImage(peek,0,520,324,362);
    else{
     // The assembled artwork already contains the near paper, so clip the portrait at its cut edge.
     polygon(c,[[0,480],[324,480],[324,751],[0,880]]);c.clip();

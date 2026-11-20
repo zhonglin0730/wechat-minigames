@@ -3,8 +3,6 @@
   "assets": [
     {"name":"homeHero","file":"home-hero-composition.webp","width":852,"height":1189,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
     {"name":"homeHeroBackdrop","file":"home-hero-backdrop.webp","width":852,"height":1189,"source":"concepts-cats/paper/batch1-calico-bundles/home-hero-backdrop.webp"},
-    {"name":"homeCalicoPeek","file":"home-calico-peek.webp","width":324,"height":362,"source":"concepts-cats/paper/batch1-calico-bundles/home-calico-peek.webp"},
-    {"name":"calicoPaperCatch","file":"calico-paper-catch.webp","width":768,"height":768,"source":"concepts-cats/paper/batch1-calico-bundles/calico-paper-catch.webp"},
     {"name":"packedBundles","file":"packed-bundles-6.webp","width":1698,"height":213,"source":"concepts-cats/paper/batch1-calico-bundles/packed-bundles-6.webp"},
     {"name":"homeStartPrint","file":"home-start-print.webp","width":782,"height":199,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
     {"name":"homeContinuePrint","file":"home-continue-print.webp","width":782,"height":199},
@@ -339,6 +337,150 @@
       "height": 436,
       "bytes": 24304,
       "sha256": "fdd74b87213bdee013bcfefd22ac65ee8dad987ab3695db1d47f26065e09308b"
+    },
+    {
+      "name": "kraftPaper",
+      "file": "kraft.webp",
+      "source": "concepts-cats/paper/kraft-reveal/kraft.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 9766,
+      "sha256": "1c4872f42dcbe535e8cacfce95a305878f12ae81357693fda97bcd1b40231699"
+    },
+    {
+      "name": "kraftPeel",
+      "file": "peel.webp",
+      "source": "concepts-cats/paper/kraft-reveal/peel.webp",
+      "width": 576,
+      "height": 96,
+      "bytes": 11326,
+      "sha256": "74e348ab173c68f6fe0444122e6658cf65947b8ca3d861cfd871ab705c21634c"
+    },
+    {
+      "name": "homeCalicoPeekV2",
+      "file": "home-calico-peek-v2.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-calico-peek-v2.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 25274,
+      "sha256": "d604e8bf4388705cc68cb5cf57dca9f21d89165ff5aeac9eba354e1f31d1e0ea"
+    },
+    {
+      "name": "homeTabbyPeek",
+      "file": "home-tabby-peek.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-tabby-peek.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 29488,
+      "sha256": "e09cbdaec1049ae03086fd9cf507045b476c3ecf13fbbcb22de594886910a9ab"
+    },
+    {
+      "name": "homeBritishPeek",
+      "file": "home-british-peek.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-british-peek.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 27366,
+      "sha256": "351afd9e776198bbb89ee4a052eebbd24da6bb3b43f61f4b0f2afad37ee79355"
+    },
+    {
+      "name": "homeSiamesePeek",
+      "file": "home-siamese-peek.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-siamese-peek.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 22700,
+      "sha256": "1d32916f00bd18b75f7e477a3745f33fddc928da0d4afc89957a91100713b80d"
+    },
+    {
+      "name": "homeRagdollPeek",
+      "file": "home-ragdoll-peek.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-ragdoll-peek.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 28334,
+      "sha256": "cba469022f2a8f7ebb196745e2c2be7e576615c92ea94494574a9f78344c62cc"
+    },
+    {
+      "name": "homeBlackPeek",
+      "file": "home-black-peek.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-black-peek.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 31486,
+      "sha256": "75418ebe0c9163382fcb9984b62c727e6ef4519c1f2e4fbe96a801a6bc49fe96"
+    },
+    {
+      "name": "homeAmericanPeek",
+      "file": "home-american-peek.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/home-american-peek.webp",
+      "width": 324,
+      "height": 362,
+      "bytes": 31322,
+      "sha256": "0d407d17310780b8bacbf22a8e11fb4f3c587714bd2ebd9ce61ee22795d4d382"
+    },
+    {
+      "name": "calicoPaperCatchV2",
+      "file": "calico-paper-catch-v2.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/calico-paper-catch-v2.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 82128,
+      "sha256": "9cc5301778bc5215e88f966831501e9396546058a9b654753cb717fa8fd261cf"
+    },
+    {
+      "name": "blackPaperCatch",
+      "file": "black-paper-catch.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/black-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 87040,
+      "sha256": "a894e3ac5c93abd80a63ac5104d2733aca9396dbe46a95938d3513f85785d7fd"
+    },
+    {
+      "name": "tabbyPaperCatch",
+      "file": "tabby-paper-catch.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/tabby-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 105264,
+      "sha256": "ccc6291a72f957ab6576c8dddecf876ec90322aed7febd8aa86ee8ecc69673e4"
+    },
+    {
+      "name": "britishPaperCatch",
+      "file": "british-paper-catch.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/british-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 97168,
+      "sha256": "a0645b4024a3625202adc03836f88f31a58bf1dc8516c14861c2f4fe36f3f6d4"
+    },
+    {
+      "name": "siamesePaperCatch",
+      "file": "siamese-paper-catch.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/siamese-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 69680,
+      "sha256": "244a3a2ccb68b9b30531079b2014dd626eee0eac01e05c7899fe990297fbef7e"
+    },
+    {
+      "name": "americanPaperCatch",
+      "file": "american-paper-catch.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/american-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 90376,
+      "sha256": "3e255c12e01e4d265dda2bc879f402869b374e807aa605bcd4ce8b5d36270da8"
+    },
+    {
+      "name": "ragdollPaperCatch",
+      "file": "ragdoll-paper-catch.webp",
+      "source": "concepts-cats/paper/batch2-six-cats/ragdoll-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 94220,
+      "sha256": "455343e6c727df08152d8f0001f48cc0a830f331871b9db24d073776bd76bb2a"
     }
   ]
 }

@@ -1,17 +1,33 @@
 import type { Rect } from './layout';
-import type { ArtImage,CanvasContext } from './types';
+import type { CatId } from '../core/cat-collection';
+import type { ArtAssets,ArtImage,ArtKey,CanvasContext } from './types';
 
 const cell=384;
-export type PaperCatchCat='orange'|'calico';
 const grips={
  orange:[[323,323],[300,319],[277,315]],
- calico:[[318,286],[282,266],[274,268]],
+ calico:[[312,248],[306,286],[286,266]],
+ black:[[314,272],[284,268],[278,268]],
+ tabby:[[316,276],[284,266],[280,268]],
+ british:[[314,246],[286,270],[282,270]],
+ siamese:[[318,236],[298,280],[288,302]],
+ american:[[316,256],[284,266],[280,268]],
+ ragdoll:[[316,260],[286,268],[282,268]],
 } as const;
+type PaperCatchCat=keyof typeof grips;
+const catchKeys:Record<CatId,ArtKey>={
+ orange:'orangePaperCatch',calico:'calicoPaperCatchV2',black:'blackPaperCatch',
+ tabby:'tabbyPaperCatch',british:'britishPaperCatch',siamese:'siamesePaperCatch',
+ american:'americanPaperCatch',ragdoll:'ragdollPaperCatch',
+};
 const recoilEnd=90,holdStart=220,poseEnd=420;
+
+export function paperCatchAsset(art:ArtAssets,cat:CatId){
+ return art.images[catchKeys[cat]];
+}
 
 function box(r:Rect,cat:PaperCatchCat){
  const size=Math.min(r.w,r.h);
- return {size,x:r.x+(r.w-size)/2,y:r.y+r.h-size+(cat==='calico'?18/cell*size:0)};
+ return {size,x:r.x+(r.w-size)/2,y:r.y+r.h-size+(cat==='orange'?0:18/cell*size)};
 }
 
 export function paperCatContact(r:Rect,cat:PaperCatchCat){
@@ -21,7 +37,7 @@ export function paperCatContact(r:Rect,cat:PaperCatchCat){
 
 export function paperCatGrip(r:Rect,age:number,cat:PaperCatchCat){
  const anchors=grips[cat];
- if(cat==='calico'){
+ if(cat!=='orange'){
   const anchor=anchors[age<recoilEnd?0:age<holdStart?1:2],scale=box(r,cat).size/cell;
   return {x:(anchor[0]-anchors[0][0])*scale,y:(anchor[1]-anchors[0][1])*scale,angle:0};
  }
@@ -33,8 +49,8 @@ export function paperCatGrip(r:Rect,age:number,cat:PaperCatchCat){
  return {x:(a[0]+(b[0]-a[0])*t-anchors[0][0])*size,y:(a[1]+(b[1]-a[1])*t-anchors[0][1])*size,angle:0};
 }
 
-export function drawPaperCatCatch(c:CanvasContext,image:ArtImage,r:Rect,reach:number,age:number,cat:PaperCatchCat){
- const frame=reach>0?0:age<0||age>=poseEnd?-1:age<recoilEnd?1:age<holdStart?2:3;
+export function drawPaperCatCatch(c:CanvasContext,image:ArtImage,r:Rect,reach:number,age:number,cat:PaperCatchCat,keepHold=false){
+ const frame=reach>0?0:age<0||age>=poseEnd&&!keepHold?-1:age<recoilEnd?1:age<holdStart?2:3;
  if(frame<0)return false;
  const {x,y,size}=box(r,cat);
  c.drawImage(image,frame%2*cell,Math.floor(frame/2)*cell,cell,cell,x,y,size,size);

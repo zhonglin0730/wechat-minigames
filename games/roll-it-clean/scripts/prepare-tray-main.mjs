@@ -1,5 +1,5 @@
 import {build} from 'esbuild';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 const b=await build({stdin:{contents:`export {paperMainLevels} from './src/content/paper-main';export {strategySamples} from './src/content/strategy-samples';export * from './src/core/storage-game';export {validateLevel} from './src/core/game';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const m=await import('data:text/javascript;base64,'+Buffer.from(b.outputFiles[0].text).toString('base64'));
 let seed=20261107;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -52,5 +52,12 @@ for(const [n,colors] of Object.entries(palettes)){
  if(!route||m.validateLevel(level).length)throw Error(`invalid tuned level ${n}`);
  levels[i]=level;analysis[i]={...analysis[i],route,randomRate:trials(level,false),greedyRate:trials(level,true),exact:choices(level),previousExact:choices(old)};
 }
-writeFileSync('src/content/tray-main.ts',`import type {Level} from '../core/game';\nexport const TRAY_MAIN_SAVE_SUFFIX=':paper-v4';\n// 固定二十关；每色为三的倍数，全部通过七格求解。\nexport const trayMainLevels:Level[]=${JSON.stringify(levels)};\n// 旧的第 5、8 关只为已开局的存档保留原配色。\nconst previousPalettes:Record<number,number[]>=${JSON.stringify(previous)};\nexport const previousTrayMainLevels=trayMainLevels.map(level=>{\n const palette=previousPalettes[level.id];\n return palette?{...level,ribbons:level.ribbons.map((r,i)=>({...r,color:palette[i]}))}:level;\n});\n`);
+const contentPath='src/content/tray-main.ts';
+const content=readFileSync(contentPath,'utf8');
+const boards=/^export const baseTrayMainLevels:Level\[\]=.*;/m;
+const olderPalettes=/^const previousPalettes:Record<number,number\[\]>=.*;/m;
+if(!boards.test(content)||!olderPalettes.test(content))throw Error('旧二十关数据位置已改动');
+writeFileSync(contentPath,content
+ .replace(boards,`export const baseTrayMainLevels:Level[]=${JSON.stringify(levels)};`)
+ .replace(olderPalettes,`const previousPalettes:Record<number,number[]>=${JSON.stringify(previous)};`));
 mkdirSync('artifacts/paper-v1/mainline',{recursive:true});writeFileSync('artifacts/paper-v1/mainline/level-analysis.json',JSON.stringify({seed:20261107,trials:80,analysis},null,2));

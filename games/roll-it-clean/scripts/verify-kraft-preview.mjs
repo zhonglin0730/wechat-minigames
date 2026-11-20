@@ -1,14 +1,20 @@
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
-import {mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const out='artifacts/paper-v1/kraft-reveal';
-const {outputFiles:[hit]}=await build({entryPoints:['src/render/hit.ts'],bundle:true,write:false,format:'iife',globalName:'paperHit'});
-const browser=await chromium.launch({channel:'chrome'});
+const mainline=process.argv.includes('--mainline');
+const out=process.env.KRAFT_PREVIEW_OUT??(mainline?'artifacts/paper-v1/mainline/extension/kraft-mainline':'artifacts/paper-v1/kraft-reveal');
+const preview=process.env.KRAFT_PREVIEW_HTML??`${out}/play.html`;
+const {outputFiles:[hit]}=await build({stdin:{contents:`
+ export {visibleEndPoint} from './src/render/hit';
+ export {createStorageSolver} from './src/core/storage-game';
+`,resolveDir:process.cwd()},bundle:true,write:false,format:'iife',globalName:'paperHit'});
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const scratch=await mkdtemp(join(tmpdir(),'kraft-preview-'));
 try{
  for(const [width,height] of [[390,844],[1440,900]]){
@@ -39,12 +45,12 @@ try{
     return result;
    };
   });
-  await page.goto(pathToFileURL(resolve(out,'play.html')).href,{timeout:15000});
+  await page.goto(pathToFileURL(resolve(preview)).href,{timeout:15000});
   await page.addScriptTag({content:hit.text});
   await page.waitForFunction(()=>window.__game?.art.status==='ready');
   await page.locator('#start').tap();
-  await page.waitForFunction(()=>window.__game.screen==='playing'&&window.__game.level===5);
-  async function tap(id,legal=true){
+  async function tap(id,legal=true,settle=mainline){
+   if(settle)await page.waitForFunction(()=>!window.__game.mainTray?.motion.busy);
    const p=await page.evaluate(({id,legal})=>{
     const s=window.__game,r=s.ribbons.find(r=>r.id===id);
     if(legal&&!s.available.includes(id))throw Error('not available: '+id);
@@ -55,16 +61,32 @@ try{
    await page.touchscreen.tap(p.x,p.y);
    if(legal)await page.waitForFunction(id=>window.__game.removed.includes(id),id);
   }
+  const route=()=>page.evaluate(()=>{
+   const s=window.__game;
+   return paperHit.createStorageSolver({id:s.level,ribbons:s.ribbons}).solve(s.removed,s.mainTray.capacity);
+  });
+  if(mainline){
+   for(let level=1;level<5;level++){
+    await page.waitForFunction(level=>window.__game.screen==='playing'&&window.__game.level===level,level);
+    for(const id of await route())await tap(id);
+    await page.waitForFunction(()=>window.__game.screen==='win');
+    await page.locator('#next').tap();
+   }
+  }
+  await page.waitForFunction(()=>window.__game.screen==='playing'&&window.__game.level===5);
+  const hidden=mainline?'m5-6':'kraft';
+  const firstCover=mainline?'m5-8':'cover-left',lastCover=mainline?'m5-11':'cover-right';
   await page.waitForFunction(()=>performance.now()-window.lastKraftMark<80);
   assert(await page.evaluate(()=>window.kraftDraws>0));
   await page.screenshot({path:`${out}/closed-${width}.png`});
-  await tap('kraft',false);
+  await tap(hidden,false);
   await page.waitForFunction(()=>window.__game.feedback.blocked?.reason==='covered');
-  await tap('cover-left');
-  await page.waitForFunction(()=>performance.now()-window.lastKraftMark<80&&!window.__game.available.includes('kraft'));
+  await tap(firstCover);
+  await page.waitForFunction(id=>performance.now()-window.lastKraftMark<80&&!window.__game.available.includes(id),hidden);
+  if(mainline)await tap('m5-10');
   await page.waitForTimeout(370);
-  await tap('cover-right');
-  await page.waitForFunction(()=>window.__game.available.includes('kraft')&&performance.now()-window.lastKraftMark>290);
+  await tap(lastCover);
+  await page.waitForFunction(id=>window.__game.available.includes(id)&&performance.now()-window.lastKraftMark>290,hidden);
   const {frames,middle}=await page.evaluate(()=>({frames:window.peelFrames,middle:window.kraftMiddle}));
   assert((frames.includes(2)||frames.includes(3))&&frames.some(frame=>frame>=4),`揭开图集缺少中段或退场帧，实际帧 ${frames}`);
   assert(middle?.startsWith('data:image/png;base64,'));
@@ -72,16 +94,17 @@ try{
   await page.screenshot({path:`${out}/revealed-${width}.png`});
   await page.locator('#undo').tap();
   await page.locator('#assist-confirm').tap();
-  await page.waitForFunction(()=>!window.__game.available.includes('kraft')&&performance.now()-window.lastKraftMark<80);
-  for(const id of ['cover-right','kraft','orange','teal-top','teal-bottom'])await tap(id);
+  await page.waitForFunction(id=>!window.__game.available.includes(id)&&performance.now()-window.lastKraftMark<80,hidden);
+  await tap(lastCover);await tap(hidden);
+  for(const id of await route())await tap(id);
   await page.waitForFunction(()=>window.__game.screen==='win');
-  assert.equal(await page.evaluate(()=>window.__game.mainTray.packed),2);
+  assert.equal(await page.evaluate(()=>window.__game.mainTray.packed),mainline?5:2);
   assert.deepEqual(failures,[]);
   await page.waitForTimeout(420);
   const video=page.video();
   await page.close();
   if(video)await video.saveAs(`${out}/phone.webm`);
-  console.log(width,'双压、揭色、撤回、连点和打两包通过');
+  console.log(width,'双压、揭色、撤回、继续点卷和打包通过');
  }
 }finally{
  await browser.close();

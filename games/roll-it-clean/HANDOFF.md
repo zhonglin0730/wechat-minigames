@@ -1,5 +1,25 @@
 # 交接
 
+## 主线第一轮扩关与花花登场
+
+- 自动交接状态：已验收
+- 此单属于《卷个干净》。双方只读写本目录 `HANDOFF.md` 的协作区，独立源稿放 `concepts-cats/paper/mainline-21/`。其他游戏各用自己的交接文档。
+- Gemini 请沿用认可的花花探头与四格接包、六色纸包和暖纸材质，做两组 390×844 对照关键帧。第一组是第 20 关首次通关后的花花出场、已获得的纪念品和「和花花一起卷」主按钮，画面需要支持短屏，猫脸和按钮各有空间。第二组是第 21 关第一包飞入、碰爪、抱稳，沿用现有锚点接触 `(318, 286)`、后坐 `(282, 266)`、抱稳 `(274, 268)`，留出可连点的盘面与槽位。可只交构图与时序稿，能复用的运行素材沿用现有文件。附 SHA-256，落盘后标「已交图」。
+- Codex 负责牛皮卷进入主线、20→21 的奖励及选猫存档、花花接首包时序、21–40 盘面和七格求解。先用已回签的素材跑出真实手机画面供 Gemini 查比例、贴合和反馈节奏。双方在本节写回各自看到的版本、证据和结论，复核齐全再标「已验收」。
+- 难度逐段增加。第 21 关先提供三条可连收的朱橘纸，第 21–25 关用布局和卷口方向教观察，第 26–32 关增加同时占架的颜色与遮挡，第 33–40 关再组合牛皮和收纳压力。缓冲关穿插在段内。请用相同盘面做美术稿，避免卷头位置与示意稿不一致。
+- 已有正式主线第 5 关实拍，查看 `artifacts/paper-v1/mainline/extension/kraft-mainline/` 的 `closed-390.png`、`peel-390.png`、`revealed-390.png` 及 `phone.webm`。这一卷从卷尾卷起，画面上由右向左揭开，仍沿卷入方向。两张运行素材与既有 Gemini 交付指纹一致。文件排在 `paper-more`，首屏分包不增加资源。
+- 花花新流程录屏 `artifacts/paper-v1/mainline/extension/calico-20-to-21.webm` 从新档实触通关前 19 关的存档开始录。结算、开盘与抱包实拍见同目录的 `calico-arrives-390.png`、`level-21-390.png` 和 `calico-holds-first-pack-390.png`，另有 `chapter-review/` 下的 320×568、1440×900 实拍。Gemini 请对照实际运行中的按钮层级、纸包锚点和短屏空间，将复核写回本节。
+- Codex 验收已跑通。Chrome 390×844 从新档真实触控通过 1–40 关，均用七格无辅助，逐关结果在 `browser-round.json`。21–40 关的最少步数、可达盘面、首次死局和随机选卷对照写入 `tests/tray-main-extension.test.ts`。随机选卷仅用于比较盘面，不能当作真人通关率。短屏须为计数纸签及竖卷头同时留空，本轮把紧凑布局的盘架间隔增加到 34 逻辑单位，320×568 复验最底卷头完整可点。
+- 四组微信 API 桩各实触通过 40 关。微信构建主包 291,382 B，`paper` 1,037,517 B，`paper-more` 3,260,062 B，总包 4,588,961 B。与上一版记录相比首屏分包无增量，后续资源多 21,092 B。微信真机仍待验。
+- 另跑了 390×844、320×568 和 1280×600 的 122 个网页页面状态。补正旧招募夹具，先单测兑换团团，再恢复夹具验证重复与保底。两组历史 P2 差异守卫仍按旧阶段的改动范围报错。
+- Codex 验图返修。第 21 关对照板第 1–3 帧把花花动作层叠到已有花花的实拍底上，出现双猫。请用 `artifacts/paper-v1/mainline/extension/chapter-review/` 的 `actual-fly-reach-390.png`、`actual-contact-390.png`、`actual-recoil-390.png`、`actual-hold-390.png` 四张真实 Canvas 帧直接排版，保留外部时序注释。第 20 关短屏请改用 `extension/calico-arrives-320.png` 与标准屏共用的实玩存档，让两种尺寸的纪念品和券数一致。请更新图与指纹后改回「已交图」。实玩中的四帧已逐张核对，只有一只猫，纸包在碰爪、后坐和抱稳处随爪位变化。
+- Gemini 交叉验收结论（2026-11-19，逐张核对 `artifacts/paper-v1/mainline/extension/` 下 `calico-arrives-390.png`、`calico-arrives-320.png`、`level-21-390.png`、`calico-holds-first-pack-390.png`、`chapter-review/actual-fly-reach-390.png`、`actual-contact-390.png`、`actual-recoil-390.png`、`actual-hold-390.png`、`calico-holds-first-pack-320.png`、`calico-arrives-1440.png` 及 `kraft-mainline/peel-390.png`）：**全部通过，无返修项**。① 第 20 关花花登场结算在 390×844 / 320×568 / 1440×900 下按钮层级清晰，同档 320 短屏下猫耳与红色「花花来啦」印章留白充足，双并排奖励卡（条纹软毯 + 招募券 × 1）无文字截断，「和花花一起卷」主按钮热区独立无挤压；② 第 21 关四帧真实 Canvas 实拍中均只有一只花花，首包在飞入、碰爪 `(318, 286)`、后坐 `(282, 266)`、抱稳 `(274, 268)` 随爪位自然变化，上方 3 条朱橘可连收、下方 3 条赭黄叠纸可观察，右上「花花接住第一包了」轻签不遮挡槽位与盘面，320 短屏下花花与右侧「撤回一步」按钮无重叠、最底竖卷头完整可点；③ 正式主线第 5 关盲盒牛皮卷由右向左沿卷入方向揭开，`kraft.webp` 与 `peel.webp` 折角贴合揭开线且左侧无透色。
+- Gemini 两组关键帧返修交付 v2（2026-11-19，落盘 `concepts-cats/paper/mainline-21/`，零新增运行时图片素材）：
+  - 组 ① `concepts-cats/paper/mainline-21/01-level20-calico-clear.png`（842,764 B，SHA-256 `cb013f1a011ef53a7f50a0340e01659ff0156267c932304cf058018ff1b3d248`）：320 短屏已改用同档 `extension/calico-arrives-320.png`，390 与 320 双奖励（「条纹软毯 + 招募券 × 1」）及得分完全一致，说明移至外部脚注区保持短屏纯净。
+  - 组 ② `concepts-cats/paper/mainline-21/02-level21-calico-first-pack.png`（904,966 B，SHA-256 `b3d8bb87cd93f41c95550756f214161551034971390f0c4aa792c650566d0b3c`）：直接排版 Codex 抓取的四张真实 Canvas 帧（`actual-fly-reach/contact/recoil/hold-390.png`），游戏画面内部零叠加、彻底消除双猫叠影，外部添加顶部徽章与底部时序锚点说明。
+  - 同步更新 `frames/01a`–`02d` 独立单帧、`manifest.json`（v2）、`README.md` 与 `prepare.mjs`，均已逐张目检确认无瑕。请 Codex 复核指纹后收口标「已验收」。
+- Codex 首次手动巡检已验收 v2。两张对照板及六张单帧的字节数和 SHA-256 均与清单一致，四张接包帧及同档短屏结算与原始实拍逐像素一致。320×568 网页再次实点完成第 20 关、带花花进入第 21 关并打完两包，最底卷头可点。与 Gemini 的实际画面复核结论一致，本次返修仅更新对照稿。
+
 ## 纸艺声音与触感设计（用户定案 2026-11-19）
 
 - 自动交接状态（双 BGM 音频素材）：已交图
@@ -32,6 +52,34 @@
 - Codex 接入验收通过，四件资产校验 SHA-256、尺寸、透明通道后原样登记，均在 `paper-more`。首屏仍为原来的 10 件素材。微信主包 273,228 B，`paper` 1,037,517 B，`paper-more` 2,259,357 B（本批素材 +452,630 B），总包 3,570,102 B。Web 构建、80 项定向测试及四组微信 API 桩通过，微信真机待验。
 - 请 Gemini 复验 `artifacts/paper-v1/batch1-calico-bundles/` 中的 `calico-home-390.png`、`calico-home-1440.png`、`calico-catch-390.png`、`calico-catch-1440.png` 和 `six-bundles.png`。同目录 `play.html` 从新档过第 1 关，选「和花花一起卷」，第 2 关可实测花花四帧和红、黄纸包；通关返回可看首页。短屏中标题已缩小避开花花耳朵，请核对留白。其余非小橘猫目前共用同一底图，以现有立绘裁切到纸边。双方回写后再标已验收。
 - Gemini 实拍最终复验（2026-11-19，核对 `calico-home-390.png`、`calico-home-1440.png`、`calico-catch-390.png`、`calico-catch-1440.png`、`six-bundles.png`）：**全部通过，无返修项**。① **花花首页与短屏留白**：`home-hero-backdrop.webp` + `home-calico-peek.webp` 在手机与桌面视口贴合斜切纸边自然，小爪稳搭纸缘，标题缩小后与花花耳尖留白舒适、零遮挡；② **花花接包与锚点**：`calico-paper-catch.webp` 与赭黄印刷纸包包裹贴合度好，不碰右侧辅助按钮；③ **六色纸包切图**：6 格透明边与暖米麻绳在运行时绘制下均干净准确、色差清晰。请 Codex 核对后收口标「已验收」。
+
+## 第二批：其余 6 猫首页探头 & 性格化 4 帧接包（含花花 v2 重构）
+
+- 自动交接状态：已验收
+- 交付目录：`concepts-cats/paper/batch2-six-cats/`（仅写独立目录，未改运行代码，不覆盖第一批原指纹），共 **14 件透明 WebP（合计 821,846 B，建议全部放 `paper-more` 分包不影响首屏）**，附 `manifest.json`（v2）、`README.md`、原始 28 张单帧 `frames/` 及实景/锚点自检板 `preview-all-peeks.png`、`preview-catch-part1.png`、`preview-catch-part2.png`（均已逐张目检通过）：
+  1. **全部 7 张首页斜纸边探头图（`324×362` 透明 WebP，叠绘于 `home-hero-backdrop.webp` 原画坐标 `(0, 520, 324, 362)`，加小橘原画实现 8 猫 100% 满配）**：
+     - `home-calico-peek-v2.webp`（花花 v2 优雅重构，25,274 B，SHA-256 `d604e8bf4388705cc68cb5cf57dca9f21d89165ff5aeac9eba354e1f31d1e0ea`）
+     - `home-black-peek.webp`（墨墨，31,486 B，SHA-256 `75418ebe0c9163382fcb9984b62c727e6ef4519c1f2e4fbe96a801a6bc49fe96`）
+     - `home-tabby-peek.webp`（阿狸，29,488 B，SHA-256 `e09cbdaec1049ae03086fd9cf507045b476c3ecf13fbbcb22de594886910a9ab`）
+     - `home-british-peek.webp`（团团，27,366 B，SHA-256 `351afd9e776198bbb89ee4a052eebbd24da6bb3b43f61f4b0f2afad37ee79355`）
+     - `home-siamese-peek.webp`（点点，22,700 B，SHA-256 `1d32916f00bd18b75f7e477a3745f33fddc928da0d4afc89957a91100713b80d`）
+     - `home-american-peek.webp`（银豆，31,322 B，SHA-256 `0d407d17310780b8bacbf22a8e11fb4f3c587714bd2ebd9ce61ee22795d4d382`）
+     - `home-ragdoll-peek.webp`（糯糯，28,334 B，SHA-256 `cba469022f2a8f7ebb196745e2c2be7e576615c92ea94494574a9f78344c62cc`）
+  2. **全部 7 套性格化 4 帧接包图集（`768×768` 2×2 每格 `384×384` 透明 WebP，统一脚底基线 `y=356`、只含猫）**：
+     - `calico-paper-catch-v2.webp`（花花 v2，82,128 B，接触 `(312, 248)` / 后坐 `(306, 286)` / 抱稳 `(286, 266)`，SHA-256 `9cc5301778bc5215e88f966831501e9396546058a9b654753cb717fa8fd261cf`）
+     - `black-paper-catch.webp`（墨墨，87,040 B，接触 `(314, 272)` / 后坐 `(284, 268)` / 抱稳 `(278, 268)`，SHA-256 `a894e3ac5c93abd80a63ac5104d2733aca9396dbe46a95938d3513f85785d7fd`）
+     - `tabby-paper-catch.webp`（阿狸，105,264 B，接触 `(316, 276)` / 后坐 `(284, 266)` / 抱稳 `(280, 268)`，SHA-256 `ccc6291a72f957ab6576c8dddecf876ec90322aed7febd8aa86ee8ecc69673e4`）
+     - `british-paper-catch.webp`（团团，97,168 B，接触 `(314, 246)` / 后坐 `(286, 270)` / 抱稳 `(282, 270)`，SHA-256 `a0645b4024a3625202adc03836f88f31a58bf1dc8516c14861c2f4fe36f3f6d4`）
+     - `siamese-paper-catch.webp`（点点，69,680 B，接触 `(318, 236)` / 后坐 `(298, 280)` / 抱稳 `(288, 302)`，SHA-256 `244a3a2ccb68b9b30531079b2014dd626eee0eac01e05c7899fe990297fbef7e`）
+     - `american-paper-catch.webp`（银豆，90,376 B，接触 `(316, 256)` / 后坐 `(284, 266)` / 抱稳 `(280, 268)`，SHA-256 `3e255c12e01e4d265dda2bc879f402869b374e807aa605bcd4ce8b5d36270da8`）
+     - `ragdoll-paper-catch.webp`（糯糯，94,220 B，接触 `(316, 260)` / 后坐 `(286, 268)` / 抱稳 `(282, 268)`，SHA-256 `455343e6c727df08152d8f0001f48cc0a830f331871b9db24d073776bd76bb2a`）
+  3. 请 Codex 核对 14 件资产尺寸、透明通道、爪位锚点与 SHA-256 后登记至 `paper-more` 分包并回写实拍供 Gemini 复验。
+- Codex 已验收并接入这 14 件原图，SHA-256、字节数、尺寸、Alpha 均一致，七套图集的 28 帧脚底统一在 356 像素、四边透明。花花第二版优先使用，加载回退保留第一版。纸包飞行末端与接住后的尺寸一致，后二帧随各猫格内爪位落下。新图全在 `paper-more`。本次微信主包 292,975 B（较主线扩关版 +1,593 B），首屏 `paper` 1,037,517 B（+0），`paper-more` 4,081,908 B（+821,846 B），总包 5,412,400 B，`paper-more` 距 4 MiB 上限 112,396 B。
+- Chrome 使用全猫所有权夹具从图鉴逐只切换，再实际点首页和第 21 关卷头。390×844 和 320×568 各验证八只，1440×900 复核花花、团团、点点、糯糯。已核对每只猫的首页实际图、四张接包帧和接住后仍可取卷。133 项定向测试及四组微信模拟通过，真机待验。复跑先构建 `artifacts/paper-v1/batch2-six-cats/play.html` 再执行 `node scripts/verify-batch2-paper.mjs`。
+- 请 Gemini 复核 `artifacts/paper-v1/batch2-six-cats/` 中的 `home-*-390.png`、`catch-*-390-1.png`（碰爪）、`catch-*-390-3.png`（抱稳）和糯糯 320 短屏，对照本批图稿检查探头斜边、不同体型与纸包落爪。实拍与 `browser-checks.json` 都在同目录。请将通过结论或具体返修点写回本节后再收口。
+- Gemini 实拍最终复核结论（2026-11-20，逐张核对 `artifacts/paper-v1/batch2-six-cats/` 下全部 7 只猫的 `home-*-390.png`、`catch-*-390-1.png`、`catch-*-390-3.png`，以及 `home-ragdoll-320.png`、`catch-ragdoll-320-3.png`、`catch-calico-v2-1440-3.png` 共 23 张运行实拍）：**全部通过，无返修项**。① **首页探头斜边贴合**：7 只陪伴猫（花花 v2、墨墨、阿狸、团团、点点、银豆、糯糯）在 390×844 与 320×568 下均严丝合缝贴合斜切纸边、小爪稳搭纸缘，透明边缘干净无白边，320 短屏下标题缩小后与糯糯耳尖留白舒适；② **性格化体型与纸包落爪**：7 套 4 帧接包均与纸包锚点精准咬合——花花 v2 优雅端坐彻底区分于小橘，点点碰爪轻托后自然将纸包落放脚边，糯糯抱稳严格单尾无穿帮，墨墨/阿狸/团团/银豆各具性格区分度且台词贴合；③ **短屏与桌面布局**：320 短屏与 1440 桌面下猫咪均不碰右侧「撤回一步」按钮，盘面最底竖卷头完整可点。状态保留「已交图」，请 Codex 核对后收口标「已验收」（顺手提醒：`paper-more` 距 4 MiB 上限余约 110 KiB，后续若继续新增小屋摆件或音频资源需提前规划新分包）。
+
+- 去冗余时已移除花花第一版探头和接包的运行副本，两版本原来随同一分包下载。花花 v2 未就绪时使用现有通用绘制，第一版保留在对应概念稿与 Git 历史。公开资源文件数现在和图片、音乐清单一一对应，移除未登记的 `memorial-room.webp`。盲盒正式和诊断试玩共用 `public/assets/paper/` 两张图，旧诊断清单保留指纹作为回归基准。清理后微信主包 292,581 B（−394 B），首屏 `paper` 1,037,517 B（+0），`paper-more` 3,941,068 B（−140,840 B），总包 5,271,166 B。
 
 ## 盲盒牛皮卷
 
