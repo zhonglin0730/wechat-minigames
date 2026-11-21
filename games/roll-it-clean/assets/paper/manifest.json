@@ -397,29 +397,6 @@
       "sha256": "9dcb2560c5c99912f8950edf4f28321e0e5892b310568889badcd487e71c6ef0"
     },
     {
-      "name": "paperLabels",
-      "file": "paper-labels.webp",
-      "source": "concepts-cats/paper/strategy-v2/05-progress-and-cats.png",
-      "crop": [
-        [
-          516,
-          712,
-          742,
-          778
-        ],
-        [
-          528,
-          786,
-          725,
-          842
-        ]
-      ],
-      "width": 256,
-      "height": 144,
-      "bytes": 4154,
-      "sha256": "703d863374a745f35798316563a81a04adb1ee7523653ca5ce745e081288c1ca"
-    },
-    {
       "name": "invitation",
       "file": "invitation.webp",
       "source": "concepts-cats/paper/strategy-v2/05-progress-and-cats.png",

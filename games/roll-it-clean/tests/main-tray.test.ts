@@ -5,24 +5,26 @@ import {parseProgress,type Progress} from '../src/core/progress';
 import {beforeClipLevel,parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown} from '../src/core/main-tray';
 import {emptyRecruitmentData} from '../src/core/recruitment';
 import {CAT_COLLECTION_V2} from '../src/core/cat-collection';
+import {featuredTrayLevel} from '../src/content/featured-tray';
+import {featuredTrayQuestion} from '../src/core/daily';
 import {loadMainProgress} from '../src/platform/main-progress';
 import {createStorageSolver,storageStep,replayStorage,emptyStorageBoard,storageClear,storageFull,storageAvailable,storageTakeFits,type StorageBoard} from '../src/core/storage-game';
 import {kraftCovers,validateLevel} from '../src/core/game';
 import {paperPoint} from '../src/core/geometry';
 import {visibleEndPoint,createHitMap} from '../src/render/hit';
-import {blockedCopy,clearCopy,mainPlayCopy as playWords} from '../src/copy';
+import {blockedCopy,clearCopy,firstCraftCopy,mainPlayCopy as playWords} from '../src/copy';
 import {clearLayout,pauseLayout,fitBoard} from '../src/render/layout';
 import {createTrayMotion} from '../src/render/tray-motion';
 import {ribbonColors} from '../src/render/paper';
 import {paperFont} from '../src/render/typography';
 import type {ArtAssets,CanvasContext} from '../src/render/types';
-function boot(progress=parseProgress(undefined,undefined,'off',trayMainLevels.length),motion=false,images:ArtAssets['images']={}){let now=0,allow=true,durable:Progress|undefined;const texts:string[]=[];
+function boot(progress=parseProgress(undefined,undefined,'off',trayMainLevels.length),motion=false,images:ArtAssets['images']={},day=()=> '2026-11-07'){let now=0,allow=true,durable:Progress|undefined;const texts:string[]=[];
  const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const key of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','drawImage','fillText'] as const)(ctx[key] as unknown)=noop;
  ctx.fillText=(text:string)=>texts.push(text);
  const paperFaces:string[]=[];
  ctx.fillRect=(x,y,w,h)=>{if(x===0&&y===0&&ribbonColors.includes(String(ctx.fillStyle)))paperFaces.push(`${ctx.fillStyle}:${w}:${h}`);};
- const app=createProduct(ctx,{progress,art:{images,status:Object.keys(images).length?'ready':'failed',failed:[]},now:()=>now,random:()=>0,serverDay:()=>'2026-11-07',sound:{enabled:false,unlock:noop,play:noop},reducedMotion:!motion,save(p){if(!allow)return false;durable=structuredClone(p);return true;}},trayMainLevels);
+ const app=createProduct(ctx,{progress,art:{images,status:Object.keys(images).length?'ready':'failed',failed:[]},now:()=>now,random:()=>0,serverDay:day,sound:{enabled:false,unlock:noop,play:noop},reducedMotion:!motion,save(p){if(!allow)return false;durable=structuredClone(p);return true;}},trayMainLevels);
  const tick=(dt=500)=>{now+=dt;texts.length=0;paperFaces.length=0;app.draw(now);};
  const tap=(id:string)=>{const s=app.state(),p=visibleEndPoint(s.ribbons,new Set(s.removed),id);expect(p).toBeTruthy();const x=s.layout.boardX+p.x*s.layout.boardScale,y=s.layout.boardY+p.y*s.layout.boardScale;app.pointerDown(1,x,y);app.pointerUp(1,x,y);};
  const clear=()=>{const s=app.state();for(const id of createStorageSolver({id:s.level,ribbons:s.ribbons}).solve(s.removed,s.mainTray!.capacity,s.mainTray!.fullMatch)!){tap(id);tick(1200);}tick(1200);};
@@ -203,7 +205,7 @@ describe('统一主线收纳',()=>{
   expect(t.texts).not.toContain('+1');
   expect(t.app.state()).toMatchObject({screen:'win',score:600,mainTray:{packed:1}});
   expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe(clearCopy.nextNumber(2));
-  t.tick(0);expect(t.texts).toContain(clearCopy.nextLayer);
+  t.tick(0);expect(t.texts).toContain(firstCraftCopy.steps[0]);
  });
  it('第 9 关末格提示对应可通关的同色三卷，退出续玩仍能打包',()=>{
   const t=boot({...level18(),currentLevel:9,unlockedLevel:9});t.app.activate('start');
@@ -468,10 +470,12 @@ describe('统一主线收纳',()=>{
   expect(t.texts).not.toContain(playWords.gathering);
  });
  it('每日精选预览与实际开局绘制相同的纸带',()=>{
-  const t=boot();t.app.activate('featured');t.tick(0);
+  const t=boot();t.app.activate('daily-ticket');t.app.activate('featured');t.tick(0);
   const preview=t.paperFaces.slice();
   t.app.activate('featured-start');t.tick(0);
-  expect(preview).toHaveLength(t.app.state().ribbons.length);
+  const level=featuredTrayLevel(featuredTrayQuestion('2026-11-07'));
+  expect(t.app.state().ribbons).toEqual(level.ribbons);
+  expect(preview).toHaveLength(level.ribbons.filter(r=>!kraftCovers(level,r).length).length);
   expect(t.paperFaces).toEqual(preview);
  });
  it('从日券进入精选预览返回原页，开局可点击远离卷头的纸身',()=>{
@@ -479,12 +483,27 @@ describe('统一主线收纳',()=>{
   t.app.activate('daily-ticket');t.app.activate('featured');t.app.activate('daily-home');
   expect(t.app.state().screen).toBe('daily-ticket');
   t.app.activate('featured');t.app.activate('featured-start');
-  const s=t.app.state(),ribbon=s.ribbons.find(r=>r.id==='key')!;
-  const point=paperPoint(ribbon,ribbon.length*.25,ribbon.width/2);
-  expect(createHitMap(s.ribbons,new Set()).pick(point.x,point.y)).toBeUndefined();
+  const s=t.app.state(),ribbon=s.ribbons.find(r=>s.available.includes(r.id))!;
+  const point=paperPoint(ribbon,ribbon.length*.75,ribbon.width/2);
   const x=s.layout.boardX+point.x*s.layout.boardScale,y=s.layout.boardY+point.y*s.layout.boardScale;
   t.app.pointerDown(1,x,y);t.app.pointerUp(1,x,y);
   expect(t.app.state().removed).toEqual([ribbon.id]);
+ });
+ it('精选七格单独保存，跨日换盘，精选结束后的设置不覆盖主线计时',()=>{
+  let day='2026-11-21';const clock=()=>day;
+  const t=boot(undefined,false,{},clock);t.app.activate('start');t.tick(3210);t.tap(t.app.state().available[0]);t.app.activate('exit');
+  const original=structuredClone(t.durable().mainTray);
+  t.app.activate('daily-ticket');t.app.activate('featured');t.app.activate('featured-start');
+  const level=featuredTrayLevel(featuredTrayQuestion(day));
+  expect(t.app.state()).toMatchObject({mainTray:{capacity:7},ribbons:level.ribbons});
+  const first=createStorageSolver(level).solve()![0];t.tap(first);t.tick(250);t.app.activate('exit');
+  t.app.activate('settings');t.app.activate('sound');t.app.activate('close');
+  expect(t.durable().mainTray).toEqual(original);
+  const cold=boot(t.durable(),false,{},clock);cold.app.activate('daily-ticket');cold.app.activate('featured');cold.app.activate('featured-start');
+  expect(cold.app.state()).toMatchObject({removed:[first],ribbons:level.ribbons});
+  cold.clear();expect(cold.app.state().screen).toBe('win');expect(cold.durable().mainTray).toEqual(original);
+  cold.app.activate('daily-ticket');day='2026-11-22';cold.app.activate('featured');cold.app.activate('featured-start');
+  expect(cold.app.state().ribbons).toEqual(featuredTrayLevel(featuredTrayQuestion(day)).ribbons);
  });
  it('招募的返回跟随入口，查看概率后也能回到首页或图鉴',()=>{
   const t=boot();
@@ -558,7 +577,7 @@ describe('统一主线收纳',()=>{
   expect(t.texts).not.toContain(playWords.lessonMatch);
  });
  it.each(trayMainLevels.map(l=>[l.id,l] as const))('第 %i 关配平并能用七格通关',(_,level)=>{expect(validateLevel(level)).toEqual([]);for(let color=0;color<6;color++)expect(level.ribbons.filter(r=>r.color===color).length%3).toBe(0);const route=createStorageSolver(level).solve();expect(route).not.toBeNull();const end=route!.reduce((s,id)=>storageStep(level,s,{kind:'take',id}),emptyStorageBoard());expect(storageClear(level,end)).toBe(true);});
- it('主线第八关开招募、第二十关接花花，前十九关结算显示进度',()=>{
+ it('主线第八关开招募、第二十关接花花，杯垫制成后结算继续展示花花进度',()=>{
   const t=boot();t.app.activate('start');
   for(let level=1;level<=20;level++){
    t.clear();const state=t.app.state();
@@ -566,7 +585,8 @@ describe('统一主线收纳',()=>{
    expect(state.collection!.cats.find(c=>c.id==='calico')!.status).toBe(level===20?'owned':'locked');
    expect(state.collection!.unlocked).toEqual(level<8?[]:['black','british']);
    expect(state.collection!.draw_tickets).toBe(level<8?0:level===20?2:1);
-   if(level<20)expect(t.texts).toContain(`第 ${level} 关 · 花花 ${level} / 20`);
+   if(level<=5)expect(t.texts).toContain(firstCraftCopy.step(level));
+   if(level>5&&level<20)expect(t.texts).toContain(`第 ${level} 关 · 花花 ${level} / 20`);
    if(level===20){
     expect(state.controls.find(c=>c.id==='next')?.label).toBe('和花花一起卷');
     expect(state.displayedCats).toEqual(['calico']);

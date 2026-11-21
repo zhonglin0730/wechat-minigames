@@ -46,16 +46,11 @@ for i,rect in enumerate(rects):
 save(sheet,'keepsakes.webp',source,rects)
 source='concepts-cats/paper/strategy-v2/05-progress-and-cats.png'
 image=Image.open(root/source).convert('RGB')
-# 原稿纸签的左右边缘供运行时三段绘制；中间文字不采样。
-sheet=Image.new('RGB',(256,144),(249,238,217))
-sheet.paste(image.crop((516,712,742,778)),(0,0))
-sheet.paste(image.crop((528,786,725,842)),(0,80))
-save(sheet,'paper-labels.webp',source,[(516,712,742,778),(528,786,725,842)])
 rect=(1265,160,1646,596)
 save(image.crop(rect),'invitation.webp',source,rect)
 (root/'artifacts/paper-v1/integration').mkdir(parents=True,exist_ok=True)
 (root/'artifacts/paper-v1/integration/asset-reuse.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),'utf-8')
-names={'orange-idle.webp':'orangeIdle','orange-pet.webp':'orangePet','orange-win.webp':'orangeWin','environments.webp':'environments','room-details.webp':'roomDetails','packed-paper.webp':'packedPaper','keepsakes.webp':'keepsakes','paper-labels.webp':'paperLabels','invitation.webp':'invitation'}
+names={'orange-idle.webp':'orangeIdle','orange-pet.webp':'orangePet','orange-win.webp':'orangeWin','environments.webp':'environments','room-details.webp':'roomDetails','packed-paper.webp':'packedPaper','keepsakes.webp':'keepsakes','invitation.webp':'invitation'}
 runtime=root/'assets/paper/manifest.json'
 assets=json.loads(runtime.read_text('utf-8'))
 assets['version']=3

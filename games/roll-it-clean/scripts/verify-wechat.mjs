@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
 import ts from 'typescript';
-const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeCatTouchRect} from './src/render/paper-cut-home';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,homeCatTouchRect}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeCatTouchRect} from './src/render/paper-cut-home';export {paperFallbacks} from './src/platform/paper';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,homeCatTouchRect,paperFallbacks}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
 const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
@@ -22,6 +22,7 @@ const manifest=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const assert=(value,message)=>{if(!value)throw Error(message);};
 async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  let played=0,drawn=0,loaded=0,failed=0,frames=0,wordmarkDrawn=false,scheduled,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[],subpackages=new Map();
+ const requestedArt=new Set(),decodedArt=new Set();
  const musicEvents=[],vibration=[];let musicOutput;
  const oldSave={version:3,currentLevel:17,untouched:'旧版进度隔离探针'};storage.set('roll-it-clean:save:v3',structuredClone(oldSave));
  if(startsMuted)storage.set('sound','off');
@@ -30,7 +31,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  ctx.fillText=(text,x,y)=>{texts.push(text);positions.push({text,x,y});};
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
  const wx={loadSubpackage:options=>{subpackages.set(options.name,options);},createImage:()=>{
-  const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>r.file===path.split('/').at(-1));assert(row&&existsSync(buildDirectory+'/'+path),'资源路径不存在 '+path);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='cats'){failed++;image.onerror();}else{image.decoded=true;loaded++;image.onload();}});}};return image;
+  const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>r.file===path.split('/').at(-1));assert(row&&existsSync(buildDirectory+'/'+path),'资源路径不存在 '+path);requestedArt.add(row.name);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='catsPaperCut'){failed++;image.onerror();}else{image.decoded=true;decodedArt.add(row.name);loaded++;image.onload();}});}};return image;
  },createCanvas:()=>({surface:true,getContext:()=>ctx}),getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,structuredClone(v)),getSystemInfoSync:()=>info,onTouchStart:f=>handlers.start=f,onTouchMove:f=>handlers.move=f,onTouchEnd:f=>handlers.end=f,onTouchCancel:f=>handlers.cancel=f,onWindowResize:f=>handlers.resize=f,onShow:f=>handlers.show=f,onHide:f=>handlers.hide=f};
  if(audioEnabled)wx.createWebAudioContext=()=>({sampleRate:22050,currentTime:0,destination:{},resume:()=>Promise.resolve(),createBuffer:(_,length)=>({getChannelData:()=>new Float32Array(length)}),createBufferSource:()=>({connect:noop,start:()=>played++}),createGain:()=>({gain:{value:0},connect:noop})});
  if(audioEnabled){
@@ -77,8 +78,17 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   tick();
   if(name==='paper')assert(wordmarkDrawn&&loaded<manifest.assets.length,'后续分包就绪前应已绘制首屏标题');
  }
- const unavailable=mode==='roomFailure'?manifest.assets.filter(row=>row.file.startsWith('room-bg-')).length:0;
- tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length-unavailable,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
+ while(pending.length){pending.splice(0).forEach(f=>f());await flush();}
+ tick();
+ if(mode!=='subpackageFailure'){
+  const expected=manifest.assets.filter(row=>{
+   if(mode==='roomFailure'&&row.file.startsWith('room-bg-'))return false;
+   const originals=paperFallbacks[row.name];
+   return !originals||originals.some(key=>!decodedArt.has(key));
+  });
+  assert(drawn&&requestedArt.size===expected.length&&expected.every(row=>requestedArt.has(row.name)),'图片加载与按需回退不一致');
+  assert(mode==='partial'?failed===1&&decodedArt.has('cats')&&!decodedArt.has('catsPaperCut'):loaded===expected.length,'图片解码或旧猫图回退失败');
+ }else assert(!drawn&&!requestedArt.size,'分包失败未回退');
  assert(musicEvents.length===0,'首次手势前启动了背景音乐');
  assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净'))&&!texts.includes('总分 0'),'微信首页未渲染、首屏残留零分或总分错误');
  // 所有点按都走start→end；每次重复10次end，声音开关必须仍只切换一次。
@@ -133,7 +143,12 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   const title=n===20?'花花来啦':n===80?'阿狸来啦':'收好了';
   for(let elapsed=0;elapsed<2800&&!texts.includes(title);elapsed+=32)tick(32);
   assert(texts.includes(title),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
-  if(n<20)assert(texts.includes(`第 ${n} 关 · 花花 ${n} / 20`),'缺少花花进度预告');
+  if(n<=5)assert(texts.includes(`${n} / 5`),'缺少第一件手作进度');
+  if(n>5&&n<20)assert(texts.includes(`第 ${n} 关 · 花花 ${n} / 20`),'缺少花花进度预告');
+  if(n===5){
+   action('摆进小屋');assert(saved().sceneDisplayData?.homeShortcut,'摆放杯垫后未开放首页小屋');
+   assert(texts.includes('我的小屋'),'摆好杯垫后没有进小屋');action('返回');
+  }
   action(n===20?'和花花一起卷':n===80?(n===lastLevel?'带阿狸回家':'带阿狸一起卷'):n===lastLevel?'看看收了多少':n<=5?`继续第 ${n+1} 关`:'下一关');
   assert(texts.includes(n===lastLevel?'又收好一摞':`第 ${n+1} 关`),'下一关或本批成绩无法点按');
   if(n===7&&audioEnabled&&!startsMuted){

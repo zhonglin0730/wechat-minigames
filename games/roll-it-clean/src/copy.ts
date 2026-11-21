@@ -49,6 +49,9 @@ export const blockedCopy={covered:'还被压着',exit:'出口被挡住了',both:
 export const firstCraftCopy={
  received:'这包纸，我拿去做杯垫。',
  steps:['纸料齐了','压好了两层纸','剪出了猫爪轮廓','只差贴上爪垫'] as const,
+ finished:'猫爪杯垫做好了',
+ step:(n:number)=>`${n} / 5`,
+ stats:(score:number,combo:number,time:string,total:number)=>`${score} 分  ·  连击 ×${combo}  ·  ${time}  ·  总分 ${total}`,
  placed:'我们做的第一件手作。',
 };
 export const vaseCraftCopy={
@@ -100,7 +103,7 @@ export const longlineCopy={
  rescueOrPet:(rescue:number,pets:number)=>`救回 ${rescue} / 5 或摸猫 ${pets} / 50`,
 };
 export const dailyCopy={
- featured:'每日精选',ticket:'每日招募券',sync:'联网确认',completed:'已完成 · 可以重来',notCompleted:'尚未完成',
+ hub:'每日',featured:'每日精选',ticket:'每日招募券',sync:'联网确认',completed:'已完成 · 可以重来',notCompleted:'尚未完成',
  placeholder:'开发占位题',notLibrary:'非正式精选题库 · 只读引用主线第 1 关',onePerDay:'每天换一题，今天随时可来卷',noExtra:'精选不推进主线，没有额外奖励',
  confirmFirst:'联网确认后计入当日',local:'本地模拟接纳 · 开发合同',locked:'日券未开放',unlock:'主线第 8 关首通后开放',
  twoDistinct:'完成两种不同内容，每天 1 张招募券',claimed:'日券已领取',sameContent:'同一关换入口不重复计数',duplicate:'重复内容：同一关换入口不重复计数',

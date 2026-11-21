@@ -1,10 +1,17 @@
 import type {ChallengeSnapshot} from './snapshot';
 import type {RecruitmentData} from './recruitment';
+import type {StorageEvent} from './storage-game';
 import {LOCAL_ACCOUNT_ID} from './permanent-rewards';
 
 export const DAILY_TICKET_RULE={tickets:1,requiredDistinct:2,maxClaimsPerDay:1,unlocksAfterMainLevel:8} as const;
 export const FEATURED_LIST_VERSION='featured-fixture-list-v1';
-export interface FeaturedQuestion {questionDate:string;listVersion:typeof FEATURED_LIST_VERSION;questionId:'placeholder-main-1';}
+interface LegacyFeaturedQuestion {questionDate:string;listVersion:typeof FEATURED_LIST_VERSION;questionId:'placeholder-main-1';}
+export const FEATURED_TRAY_LIST_VERSION='featured-tray-list-v2';
+export const FEATURED_TRAY_LEVEL_NUMBERS=[9,15,6,16,7,12,14,10,17,11] as const;
+type FeaturedTrayLevelNumber=(typeof FEATURED_TRAY_LEVEL_NUMBERS)[number];
+export interface FeaturedTrayQuestion {questionDate:string;listVersion:typeof FEATURED_TRAY_LIST_VERSION;questionId:`main-${FeaturedTrayLevelNumber}`;}
+export type FeaturedQuestion=LegacyFeaturedQuestion|FeaturedTrayQuestion;
+export interface FeaturedTrayRun {events:StorageEvent[];elapsedMs:number;hint?:string;}
 export interface CompletionEvent {
  type:'level_completed';eventId:string;challengeId:string;canonicalIdentity:string;
  entryMode:'main'|'replay'|'daily_featured';questionDate:string|null;
@@ -14,7 +21,7 @@ export type ServerAccept=(event:CompletionEvent)=>ServerAcceptance;
 export interface AcceptedCompletion {event:CompletionEvent;completionDay:string;taskUnlocked:boolean;}
 export interface DailyData {
  version:1;accountId:'local-development-account';pending:CompletionEvent[];accepted:AcceptedCompletion[];ticketGrants:string[];
- featuredRecords:Record<string,number>;active:({question:FeaturedQuestion;challengeId:string;snapshot:ChallengeSnapshot|null})|null;
+ featuredRecords:Record<string,number>;active:{question:FeaturedQuestion;challengeId:string;snapshot:ChallengeSnapshot|null;tray?:FeaturedTrayRun}|null;
 }
 export function emptyDailyData():DailyData {return {version:1,accountId:LOCAL_ACCOUNT_ID,pending:[],accepted:[],ticketGrants:[],featuredRecords:{},active:null};}
 export function isDay(value:unknown):value is string {
@@ -22,9 +29,19 @@ export function isDay(value:unknown):value is string {
  const [y,m,d]=value.split('-').map(Number),days=[31,y%4===0&&(y%100!==0||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
  return y>0&&m>=1&&m<=12&&d>=1&&d<=days[m-1];
 }
-export function featuredQuestion(day:string):FeaturedQuestion {
+export function featuredQuestion(day:string):LegacyFeaturedQuestion {
  if(!isDay(day))throw Error('invalid-featured-day');
  return {questionDate:day,listVersion:FEATURED_LIST_VERSION,questionId:'placeholder-main-1'};
+}
+export function featuredTrayQuestion(day:string):FeaturedTrayQuestion {
+ if(!isDay(day))throw Error('invalid-featured-day');
+ const index=Math.floor(Date.parse(`${day}T00:00:00Z`)/86400000);
+ const count=FEATURED_TRAY_LEVEL_NUMBERS.length;
+ const level=FEATURED_TRAY_LEVEL_NUMBERS[(index%count+count)%count];
+ return {questionDate:day,listVersion:FEATURED_TRAY_LIST_VERSION,questionId:`main-${level}`};
+}
+export function isFeaturedTrayQuestion(question:FeaturedQuestion):question is FeaturedTrayQuestion {
+ return question.listVersion===FEATURED_TRAY_LIST_VERSION;
 }
 export function featuredRecordKey(q:FeaturedQuestion){return JSON.stringify([q.questionDate,q.listVersion,q.questionId]);}
 export function dailyTicketKey(accountId:string,day:string){return JSON.stringify([accountId,day,'daily_two_distinct_ticket']);}
@@ -48,14 +65,30 @@ function validEvent(value:unknown):value is CompletionEvent {
   &&(value.entryMode==='daily_featured'?isDay(value.questionDate):value.questionDate===null);
 }
 function validQuestion(value:unknown):value is FeaturedQuestion {
- return object(value)&&isDay(value.questionDate)&&value.listVersion===FEATURED_LIST_VERSION&&value.questionId==='placeholder-main-1';
+ if(!object(value)||!isDay(value.questionDate))return false;
+ if(value.listVersion===FEATURED_LIST_VERSION)return value.questionId==='placeholder-main-1';
+ return value.listVersion===FEATURED_TRAY_LIST_VERSION&&value.questionId===featuredTrayQuestion(value.questionDate).questionId;
+}
+function validFeaturedActive(value:unknown){
+ if(!object(value)||!validQuestion(value.question)||!challenge(value.challengeId))return false;
+ if(!isFeaturedTrayQuestion(value.question))return value.tray===undefined&&(value.snapshot===null||object(value.snapshot)&&value.snapshot.challengeId===value.challengeId);
+ if(value.snapshot!==null)return false;
+ const tray=value.tray;
+ if(tray===undefined)return true;
+ const ribbon=new RegExp(`^m${value.question.questionId.slice(5)}-[1-9]\\d*$`);
+ return object(tray)&&typeof tray.elapsedMs==='number'&&Number.isFinite(tray.elapsedMs)&&tray.elapsedMs>=0&&
+  (tray.hint===undefined||typeof tray.hint==='string'&&ribbon.test(tray.hint))&&Array.isArray(tray.events)&&tray.events.length<=20000&&tray.events.every(event=>{
+   if(!object(event))return false;
+   if(event.kind==='blocked'||event.kind==='take')return typeof event.id==='string'&&ribbon.test(event.id);
+   return ['undo','expand','shuffle'].includes(String(event.kind))&&event.id===undefined;
+  });
 }
 export function parseDailyData(value:unknown):DailyData {
  if(!object(value)||value.version!==1||value.accountId!==LOCAL_ACCOUNT_ID)throw Error('unsupported-daily-data');
  if(!Array.isArray(value.pending)||!value.pending.every(validEvent)||!Array.isArray(value.accepted)||!value.accepted.every(row=>object(row)&&validEvent(row.event)&&isDay(row.completionDay)&&typeof row.taskUnlocked==='boolean')
   ||!Array.isArray(value.ticketGrants)||!value.ticketGrants.every(k=>typeof k==='string')||!object(value.featuredRecords)
   ||!Object.entries(value.featuredRecords).every(([key,n])=>{try{const q=JSON.parse(key);return Array.isArray(q)&&validQuestion({questionDate:q[0],listVersion:q[1],questionId:q[2]})&&q.length===3&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n%100===0;}catch{return false;}})
-  ||value.active!==null&&(!object(value.active)||!validQuestion(value.active.question)||!challenge(value.active.challengeId)||value.active.snapshot!==null&&(!object(value.active.snapshot)||value.active.snapshot.challengeId!==value.active.challengeId)))throw Error('invalid-daily-data');
+  ||value.active!==null&&!validFeaturedActive(value.active))throw Error('invalid-daily-data');
  const data=clone(value) as unknown as DailyData,ids=[...data.pending.map(e=>e.eventId),...data.accepted.map(r=>r.event.eventId)];
  if(new Set(ids).size!==ids.length||new Set(data.ticketGrants).size!==data.ticketGrants.length
   ||data.ticketGrants.some(key=>!data.accepted.some(row=>row.taskUnlocked&&key===dailyTicketKey(data.accountId,row.completionDay)&&distinctCompleted(data,row.completionDay)>=DAILY_TICKET_RULE.requiredDistinct)))throw Error('invalid-daily-receipts');

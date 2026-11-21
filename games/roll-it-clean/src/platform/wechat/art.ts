@@ -1,5 +1,5 @@
 import { createArtAssets,loadArt } from '../clay';
-import { firstPaperArt,paperFiles,paperPackageFor } from '../paper';
+import { firstPaperArt,paperFallbacks,paperFiles,paperPackageFor } from '../paper';
 import type { ArtImage } from '../../render/types';
 declare const wx:any;
 const packageTasks=new Map<string,Promise<void>>();
@@ -27,6 +27,6 @@ export function loadWechatArt(){
   return new Promise<ArtImage>((resolve,reject)=>{
    const img=wx.createImage();img.onload=()=>resolve(img);img.onerror=reject;img.src=`${name}/${file}`;
   });
- },paperFiles,firstPaperArt);
+ },paperFiles,firstPaperArt,paperFallbacks);
  return art;
 }
