@@ -1,15 +1,75 @@
 {
   "version": 3,
   "assets": [
-    {"name":"homeHero","file":"home-hero-composition.webp","width":852,"height":1189,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
-    {"name":"homeHeroBackdrop","file":"home-hero-backdrop.webp","width":852,"height":1189,"source":"concepts-cats/paper/batch1-calico-bundles/home-hero-backdrop.webp"},
-    {"name":"packedBundles","file":"packed-bundles-6.webp","width":1698,"height":213,"source":"concepts-cats/paper/batch1-calico-bundles/packed-bundles-6.webp"},
-    {"name":"homeStartPrint","file":"home-start-print.webp","width":782,"height":199,"source":"concepts-cats/paper/home-paper-cut-red-approved.png"},
-    {"name":"homeContinuePrint","file":"home-continue-print.webp","width":782,"height":199},
-    {"name":"catsPaperCut","file":"cats-paper-cut.webp","width":1536,"height":768,"source":"concepts-cats/paper/cats-paper-cut-source.png"},
-    {"name":"orangePaperCatch","file":"orange-paper-catch.webp","width":768,"height":768,"source":"concepts-cats/paper/orange-paper-catch/orange-paper-catch.webp"},
-    {"name":"homeOrangePeek","file":"home-orange-peek.webp","width":324,"height":362},
-    {"name":"homePaperRack","file":"home-paper-rack.webp","width":804,"height":165},
+    {
+      "name": "homeHero",
+      "file": "home-hero-composition.webp",
+      "width": 852,
+      "height": 1189,
+      "source": "concepts-cats/paper/home-paper-cut-red-approved.png"
+    },
+    {
+      "name": "homeHeroBackdrop",
+      "file": "home-hero-backdrop.webp",
+      "width": 852,
+      "height": 1189,
+      "source": "concepts-cats/paper/batch1-calico-bundles/home-hero-backdrop.webp"
+    },
+    {
+      "name": "homeCompanions",
+      "file": "home-companions.webp",
+      "width": 1408,
+      "height": 768,
+      "source": "concepts-cats/paper/home-companions-v3/home-companions.webp",
+      "bytes": 185146,
+      "sha256": "00c70f4a900f5285ded7744e4bee9989edad08f4678806ed3ebdebf79f2e9bec"
+    },
+    {
+      "name": "packedBundles",
+      "file": "packed-bundles-6.webp",
+      "width": 1698,
+      "height": 213,
+      "source": "concepts-cats/paper/batch1-calico-bundles/packed-bundles-6.webp"
+    },
+    {
+      "name": "homeStartPrint",
+      "file": "home-start-print.webp",
+      "width": 782,
+      "height": 199,
+      "source": "concepts-cats/paper/home-paper-cut-red-approved.png"
+    },
+    {
+      "name": "homeContinuePrint",
+      "file": "home-continue-print.webp",
+      "width": 782,
+      "height": 199
+    },
+    {
+      "name": "catsPaperCut",
+      "file": "cats-paper-cut.webp",
+      "width": 1536,
+      "height": 768,
+      "source": "concepts-cats/paper/cats-paper-cut-source.png"
+    },
+    {
+      "name": "orangePaperCatch",
+      "file": "orange-paper-catch.webp",
+      "width": 768,
+      "height": 768,
+      "source": "concepts-cats/paper/orange-paper-catch/orange-paper-catch.webp"
+    },
+    {
+      "name": "homeOrangePeek",
+      "file": "home-orange-peek.webp",
+      "width": 324,
+      "height": 362
+    },
+    {
+      "name": "homePaperRack",
+      "file": "home-paper-rack.webp",
+      "width": 804,
+      "height": 165
+    },
     {
       "name": "homeWordmark",
       "file": "home-wordmark.webp",
@@ -301,6 +361,42 @@
       "sha256": "d9fc404b8a56281e10e02dc571473bc16fef5100db372bcb9ce4cbfc68f16796"
     },
     {
+      "name": "keepsakesC2",
+      "file": "keepsakes-c2.webp",
+      "source": "concepts-cats/paper/late-room-decor/keepsakes-c2.webp",
+      "width": 640,
+      "height": 160,
+      "bytes": 20852,
+      "sha256": "f63ba0e3c23ffea37a873a76dd5a011191842e480c4cc38fcfa472dfb483bd65"
+    },
+    {
+      "name": "keepsakesC3",
+      "file": "keepsakes-c3.webp",
+      "source": "concepts-cats/paper/late-room-decor/keepsakes-c3.webp",
+      "width": 640,
+      "height": 160,
+      "bytes": 23066,
+      "sha256": "571deb8b1387320c0ded5cd0c36227a72dc567cae02e18c09aa51f6990e03be4"
+    },
+    {
+      "name": "keepsakesC4",
+      "file": "keepsakes-c4.webp",
+      "source": "concepts-cats/paper/late-room-decor/keepsakes-c4.webp",
+      "width": 640,
+      "height": 160,
+      "bytes": 24778,
+      "sha256": "5c17091db115a21c96cb8aa3fed9a765ae5e8405dd37b6c1597761c5e3c488b5"
+    },
+    {
+      "name": "keepsakesC5",
+      "file": "keepsakes-c5.webp",
+      "source": "concepts-cats/paper/late-room-decor/keepsakes-c5.webp",
+      "width": 640,
+      "height": 160,
+      "bytes": 21648,
+      "sha256": "9dcb2560c5c99912f8950edf4f28321e0e5892b310568889badcd487e71c6ef0"
+    },
+    {
       "name": "paperLabels",
       "file": "paper-labels.webp",
       "source": "concepts-cats/paper/strategy-v2/05-progress-and-cats.png",
@@ -366,60 +462,6 @@
       "sha256": "d604e8bf4388705cc68cb5cf57dca9f21d89165ff5aeac9eba354e1f31d1e0ea"
     },
     {
-      "name": "homeTabbyPeek",
-      "file": "home-tabby-peek.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-tabby-peek.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 29488,
-      "sha256": "e09cbdaec1049ae03086fd9cf507045b476c3ecf13fbbcb22de594886910a9ab"
-    },
-    {
-      "name": "homeBritishPeek",
-      "file": "home-british-peek.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-british-peek.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 27366,
-      "sha256": "351afd9e776198bbb89ee4a052eebbd24da6bb3b43f61f4b0f2afad37ee79355"
-    },
-    {
-      "name": "homeSiamesePeek",
-      "file": "home-siamese-peek.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-siamese-peek.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 22700,
-      "sha256": "1d32916f00bd18b75f7e477a3745f33fddc928da0d4afc89957a91100713b80d"
-    },
-    {
-      "name": "homeRagdollPeek",
-      "file": "home-ragdoll-peek.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-ragdoll-peek.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 28334,
-      "sha256": "cba469022f2a8f7ebb196745e2c2be7e576615c92ea94494574a9f78344c62cc"
-    },
-    {
-      "name": "homeBlackPeek",
-      "file": "home-black-peek.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-black-peek.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 31486,
-      "sha256": "75418ebe0c9163382fcb9984b62c727e6ef4519c1f2e4fbe96a801a6bc49fe96"
-    },
-    {
-      "name": "homeAmericanPeek",
-      "file": "home-american-peek.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-american-peek.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 31322,
-      "sha256": "0d407d17310780b8bacbf22a8e11fb4f3c587714bd2ebd9ce61ee22795d4d382"
-    },
-    {
       "name": "calicoPaperCatchV2",
       "file": "calico-paper-catch-v2.webp",
       "source": "concepts-cats/paper/batch2-six-cats/calico-paper-catch-v2.webp",
@@ -481,6 +523,105 @@
       "height": 768,
       "bytes": 94220,
       "sha256": "455343e6c727df08152d8f0001f48cc0a830f331871b9db24d073776bd76bb2a"
+    },
+    {
+      "name": "uiBtnPrimary",
+      "file": "ui-btn-primary.webp",
+      "source": "concepts-cats/paper/paper-ui-kit/ui-btn-primary.webp",
+      "width": 464,
+      "height": 104,
+      "bytes": 8490,
+      "sha256": "8f9baf4003b3cdfb11f66dea10f77f4cddddfc34a594cddcead0bb06b6f65f2f"
+    },
+    {
+      "name": "uiBtnSecondary",
+      "file": "ui-btn-secondary.webp",
+      "source": "concepts-cats/paper/paper-ui-kit/ui-btn-secondary.webp",
+      "width": 220,
+      "height": 96,
+      "bytes": 3056,
+      "sha256": "313222f90047c86ca98ac4f2a0d238c95e34553aa8546b435bebb748eff481e2"
+    },
+    {
+      "name": "uiTicketKraft",
+      "file": "ui-ticket-kraft.webp",
+      "source": "concepts-cats/paper/paper-ui-kit/ui-ticket-kraft.webp",
+      "width": 144,
+      "height": 88,
+      "bytes": 3450,
+      "sha256": "d75de0e6c0dff81a78b2c7fb23e67dd085c93fbf358641cb4952157a7ffbf9cd"
+    },
+    {
+      "name": "uiStampCraft",
+      "file": "ui-stamp-craft.webp",
+      "source": "concepts-cats/paper/paper-ui-kit/ui-stamp-craft.webp",
+      "width": 240,
+      "height": 72,
+      "bytes": 3716,
+      "sha256": "5fa122a9e4d20f82c93739b8a547c4f2cd772ca1056e9227e748cf25c3d93d5b"
+    },
+    {
+      "name": "keepsakesC6",
+      "file": "keepsakes-c6.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/keepsakes.png",
+      "width": 640,
+      "height": 160,
+      "bytes": 28650,
+      "sha256": "4c7a42a89469a4d7717c9df8676f631a8f4e045febe107d3eb67fa11bfc2d902"
+    },
+    {
+      "name": "roomBackdrop1",
+      "file": "room-bg-1-window.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/window.png",
+      "width": 540,
+      "height": 960,
+      "bytes": 76608,
+      "sha256": "19c231ab56057bcc73a0ecde14efd64efde5e38f34111a92075d11fcf20674f8"
+    },
+    {
+      "name": "roomBackdrop2",
+      "file": "room-bg-2-desk.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/desk.png",
+      "width": 540,
+      "height": 960,
+      "bytes": 76522,
+      "sha256": "6748857352be34ca7b38a2b18f9c6682aea2fe707de4767a0d71ff4ab582e393"
+    },
+    {
+      "name": "roomBackdrop3",
+      "file": "room-bg-3-living.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/living.png",
+      "width": 540,
+      "height": 960,
+      "bytes": 73758,
+      "sha256": "67105bd60d6b14cc1d8fca4de480ee1661953fb025435b62a9cb2b1b9074fa7f"
+    },
+    {
+      "name": "roomBackdrop4",
+      "file": "room-bg-4-balcony.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/balcony.png",
+      "width": 540,
+      "height": 960,
+      "bytes": 69124,
+      "sha256": "da5b8999b0b8f83c64e6ebf65007a6e3d0bd1108976a98c5aed6ea8441a8dc67"
+    },
+    {
+      "name": "roomBackdrop5",
+      "file": "room-bg-5-tearoom.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/tearoom.png",
+      "width": 540,
+      "height": 960,
+      "bytes": 65188,
+      "sha256": "67905ffceae05706315c60bf0cf79eccd016a19989507499827559129c8874c0"
+    },
+    {
+      "name": "roomBackdrop6",
+      "file": "room-bg-6-rooftop.webp",
+      "source": "concepts-cats/paper/whole-paper-world/source/rooftop.png",
+      "width": 540,
+      "height": 960,
+      "bytes": 65054,
+      "sha256": "6344aa2294816a23e59c73a1f2e959f7b14771d333489fd041921df6040fbd14"
     }
   ]
 }

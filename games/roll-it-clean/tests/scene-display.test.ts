@@ -6,7 +6,8 @@ import {DECORATIONS,preparePermanentData,queueMainClear,settlePermanentRewards,p
 import {emptyRecruitmentData,parseRecruitmentData} from '../src/core/recruitment';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {createProduct} from '../src/render/product';
-import type {CanvasContext} from '../src/render/types';
+import type {ArtAssets,CanvasContext} from '../src/render/types';
+import {sceneCopy} from '../src/copy';
 
 function seed(highest=120,clears:number[]=[1,3,...DECORATIONS.map(d=>d.mainLevel)]){
  const p=parseProgress(undefined,{},'off',20);let r=emptyRecruitmentData(CAT_COLLECTION_V2),permanent=preparePermanentData(p,r,[]);
@@ -14,22 +15,76 @@ function seed(highest=120,clears:number[]=[1,3,...DECORATIONS.map(d=>d.mainLevel
  ({permanent,recruitment:r}=settlePermanentRewards(permanent,r));r.collection.highestMainLevelCleared=highest;
  return {...p,recruitmentData:r,permanentData:permanent};
 }
-function boot(raw:Progress=seed()){
+function boot(raw:Progress=seed(),reducedMotion=false){
  let durable=structuredClone(raw),allow=true,now=0;
  const noop=()=>{},texts:string[]=[],ctx={createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const k of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','drawImage'] as const)(ctx[k] as unknown)=noop;
  ctx.fillText=label=>texts.push(label);
  const save=vi.fn((p:Progress)=>{if(!allow)return false;durable=structuredClone(p);return true;}),random=vi.fn(()=>0);
- const art={status:'failed' as const,failed:[],images:{}};
- const app=createProduct(ctx,{progress:parseProgress(raw,{},'off',20),art,save,random,now:()=>now,serverDay:()=>'2026-11-06',sound:{enabled:false,unlock:noop,play:noop}});
- const tick=()=>{texts.length=0;now+=500;app.draw(now);};
+ const art:ArtAssets={status:'failed',failed:[],images:{}},sound=vi.fn();
+ const app=createProduct(ctx,{progress:parseProgress(raw,{},'off',20),art,save,random,now:()=>now,serverDay:()=>'2026-11-06',sound:{enabled:false,unlock:noop,play:sound},reducedMotion});
+ const tick=(elapsed=500)=>{texts.length=0;now+=elapsed;app.draw(now);};
  const memorial=()=>{app.activate('cats');app.activate('memorial');tick();};
- return {app,save,random,texts,art,tick,memorial,durable:()=>structuredClone(durable),allow:(v:boolean)=>{allow=v;}};
+ return {app,save,random,texts,art,sound,tick,memorial,durable:()=>structuredClone(durable),allow:(v:boolean)=>{allow=v;}};
 }
 
 function visitScene(app:ReturnType<typeof createProduct>,id:number){for(let step=0;step<6&&app.state().sceneDisplay!.previewSceneId!==id;step++)app.activate('scene-next');expect(app.state().sceneDisplay!.previewSceneId).toBe(id);}
 
 describe('P2-E 六场景与24固定槽合同',()=>{
+ it.each([false,true])('杯垫在摆上后露出爪印，和窗台花瓶分别响应，减少动态=%s',reduced=>{
+  const t=boot(seed(),reduced);
+  t.art.images.keepsakes={width:640,height:160};t.memorial();
+  expect(t.app.state().controls.some(c=>c.id==='room-coaster')).toBe(false);
+  t.app.activate('decor-decor_c1_2');t.app.activate('decor-decor_c1_1');t.tick(560);
+  expect(t.texts).toContain(sceneCopy.coasterPrint);
+  const controls=t.app.state().controls,coaster=controls.find(c=>c.id==='room-coaster')!,vase=controls.find(c=>c.id==='room-vase')!;
+  expect(coaster.x).toBeGreaterThan(vase.x+vase.w);
+  t.sound.mockClear();t.save.mockClear();t.app.activate('room-vase');t.tick(350);
+  expect(t.texts).toContain(sceneCopy.vaseLeaf);expect(t.texts).not.toContain(sceneCopy.coasterPrint);
+  t.app.activate('room-coaster');expect(t.sound).toHaveBeenCalledTimes(1);
+  t.tick(1000);t.app.activate('room-coaster');t.tick(350);
+  expect(t.texts).toContain(sceneCopy.coasterPrint);expect(t.sound).toHaveBeenCalledTimes(2);
+  expect(t.save).not.toHaveBeenCalled();
+  t.app.activate('decor-decor_c1_1');t.tick(20);
+  expect(t.app.state().controls.some(c=>c.id==='room-coaster')).toBe(false);
+  expect(t.texts).not.toContain(sceneCopy.coasterPrint);
+ });
+ it('窗台花瓶只在摆出后可点，冷却期间不会重启动画或写存档',()=>{
+  const t=boot();t.art.images.keepsakes={width:640,height:160};t.memorial();
+  expect(t.app.state().controls.some(c=>c.id==='room-vase')).toBe(false);
+  t.app.activate('decor-decor_c1_2');t.save.mockClear();
+  expect(t.app.state().controls.some(c=>c.id==='room-vase')).toBe(true);
+  t.app.activate('room-vase');t.tick(300);
+  expect(t.texts).toContain(sceneCopy.vaseLeaf);
+  t.app.activate('room-vase');t.tick(1300);
+  expect(t.texts).not.toContain(sceneCopy.vaseLeaf);
+  expect(t.save).not.toHaveBeenCalled();
+  t.tick(200);t.app.activate('room-vase');t.tick(300);
+  expect(t.texts).toContain(sceneCopy.vaseLeaf);
+  t.app.activate('scene-next');t.tick();
+  expect(t.texts).not.toContain(sceneCopy.vaseLeaf);
+  expect(t.app.state().controls.some(c=>c.id==='room-vase')).toBe(false);
+ });
+ it.each([
+  [2,4,'keepsakesC2',sceneCopy.lampLit,'flip'],[3,1,'keepsakesC3',sceneCopy.yarnRolled,'flip'],
+  [4,2,'keepsakesC4',sceneCopy.chimeRang,'chime'],[5,4,'keepsakesC5',sceneCopy.chairSoft,'flip'],
+  [6,4,'keepsakesC6',sceneCopy.tentLit,'flip'],
+ ] as const)('第 %i 章使用对应图集，摆件互动受冷却约束并且不写存档',(chapter,slot,asset,line,cue)=>{
+  const t=boot(seed(),true),id=`decor-decor_c${chapter}_${slot}`;
+  t.memorial();visitScene(t.app,chapter);t.app.activate(id);
+  expect(t.app.state().controls.some(c=>c.id==='room-prop')).toBe(false);
+  t.art.images[asset]={width:640,height:160};
+  expect(t.app.state().sceneDisplay!.scenes[chapter-1].slots.every(s=>!s.placeholder)).toBe(true);
+  expect(t.app.state().controls.some(c=>c.id==='room-prop')).toBe(true);
+  t.sound.mockClear();t.save.mockClear();t.app.activate('room-prop');t.tick(50);
+  expect(t.texts).toContain(line);
+  t.app.activate('room-prop');t.tick(1200);
+  expect(t.texts).not.toContain(line);
+  expect(t.sound).toHaveBeenCalledExactlyOnceWith(cue);
+  expect(t.save).not.toHaveBeenCalled();
+  t.app.activate(id);
+  expect(t.app.state().controls.some(c=>c.id==='room-prop')).toBe(false);
+ });
  it('六景、24个ID/名称/scene/slot_index与revision逐一相同，奖励规则源保持不变',()=>{
   const revision=JSON.parse(readFileSync(new URL('../docs/commercial-v1/revision.json',import.meta.url),'utf8'));
   expect(revision.decorations.fixed_display_slots&&revision.decorations.scene_background_free_on_chapter_open).toBe(true);

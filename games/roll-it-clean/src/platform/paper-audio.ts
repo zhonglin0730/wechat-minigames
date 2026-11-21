@@ -3,7 +3,7 @@ import type { GameAudio } from '../render/types';
 type Cue = Parameters<GameAudio['play']>[0];
 const seconds: Record<Cue, number> = {
  roll:.23, blocked:.095, landing:.105, tie:.22, chain:.19, milestone:.32,
- peel:.145, flip:.19, tension:.16, rescue:.36,
+ peel:.145, flip:.19, chime:.39, tension:.16, rescue:.36, pet:.27, hint:.24, clear:.44,
 };
 const rate = 24000;
 const tau = 2 * Math.PI;
@@ -31,11 +31,11 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
   let sound = 0;
   switch (kind) {
    case 'roll':
-    sound = fibers * .21 * fold * Math.min(t / .012, 1) * Math.exp(-t / .073) +
-     .035 * tap(t - .018, note, .027);
+    sound = fibers * .16 * fold * Math.min(t / .012, 1) * Math.exp(-t / .073) +
+     .043 * tap(t - .018, note, .033);
     break;
    case 'landing':
-    sound = .082 * tap(t, 165, .024) + .13 * slow * Math.exp(-t / .019);
+    sound = .078 * tap(t, 220, .024) + .083 * slow * Math.exp(-t / .019);
     break;
    case 'blocked':
     sound = .037 * tap(t, 116, .024) + .10 * slow * Math.exp(-t / .022);
@@ -64,12 +64,27 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
    case 'flip':
     sound = (.24 * fibers + .11 * slow) * Math.sin(Math.PI * t / seconds.flip) * Math.exp(-t / .083);
     break;
+   case 'chime':
+    sound = .065 * tap(t, 1318, .107) + .034 * tap(t - .05, 1760, .088) + .035 * fibers * Math.exp(-t / .026);
+    break;
    case 'tension':
     sound = .035 * tap(t, 241, .022) + .024 * tap(t - .056, 270, .021);
     break;
    case 'rescue':
     sound = .061 * tap(t, pentatonic[0], .062) + .05 * tap(t - .038, pentatonic[2], .071) +
      .043 * tap(t - .077, pentatonic[3], .079);
+    break;
+   case 'pet': {
+    const trill=.68+.32*Math.cos(tau*21*t);
+    const purr=Math.sin(tau*(222*t+135*t*t))+.24*Math.sin(tau*(444*t+270*t*t));
+    sound=.096*purr*trill*Math.min(t/.028,1)*Math.exp(-t/.105)+.024*tap(t-.086,392,.051);
+    break;
+   }
+   case 'hint':
+    sound=.070*tap(t,440,.046)+.062*tap(t-.064,659,.068);
+    break;
+   case 'clear':
+    sound=.066*tap(t,392,.080)+.065*tap(t-.084,523,.084)+.061*tap(t-.174,659,.104);
     break;
   }
   samples[i] = sound * Math.min(t / .002, 1, (samples.length - i - 1) / (rate * .015));

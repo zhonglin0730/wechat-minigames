@@ -1,15 +1,23 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
-const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeOrangeTouchRect} from './src/render/paper-cut-home';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,homeOrangeTouchRect}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+import ts from 'typescript';
+const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeCatTouchRect} from './src/render/paper-cut-home';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,homeCatTouchRect}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
 const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
-const hits=source.match(/\b(document|window|localStorage|AudioContext|ResizeObserver|devicePixelRatio|HTMLElement|HTMLCanvasElement|performance)\b/g);
-if(hits)throw Error(`微信产物含浏览器专属全局：${hits.join(', ')}`);
+const browserGlobals=new Set(['document','window','localStorage','AudioContext','ResizeObserver','devicePixelRatio','HTMLElement','HTMLCanvasElement','performance']);
+const hits=new Set();
+function visitIdentifiers(node){
+ if(ts.isIdentifier(node)&&browserGlobals.has(node.text))hits.add(node.text);
+ ts.forEachChild(node,visitIdentifiers);
+}
+visitIdentifiers(ts.createSourceFile('game.js',source,ts.ScriptTarget.ES2020,false,ts.ScriptKind.JS));
+if(hits.size)throw Error(`微信产物含浏览器专属全局：${[...hits].join(', ')}`);
 const config=JSON.parse(readFileSync(`${buildDirectory}/game.json`,'utf8'));
-for(const name of ['paper','paper-more'])if(!config.subpackages.some(p=>p.name===name&&p.root===name+'/'))throw Error('缺少 '+name+' 分包声明');
+const artPackages=['paper','paper-more','paper-rooms'];
+for(const name of artPackages)if(!config.subpackages.some(p=>p.name===name&&p.root===name+'/'))throw Error('缺少 '+name+' 分包声明');
 const manifest=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const assert=(value,message)=>{if(!value)throw Error(message);};
 async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
@@ -53,9 +61,10 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  for(let i=0;i<10;i++)tick();assert(!drawn,'分包返回前绘制了图片');
  assert(subpackages.has('paper')&&!subpackages.has('paper-more'),'打开游戏时应先请求首屏分包');
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
- for(const name of ['paper','paper-more']){
+ for(const name of artPackages){
   const group=subpackages.get(name);assert(group,'缺少阶段请求 '+name);
-  if(mode==='subpackageFailure'){group.fail();await flush();continue;}
+  if(name==='paper-more')assert(!subpackages.has('paper-rooms'),'场景分包早于通用美术分包请求');
+  if(mode==='subpackageFailure'||mode==='roomFailure'&&name==='paper-rooms'){group.fail();await flush();continue;}
   group.success();await flush();
   assert(pending.length>0,'分包下载后没有创建图片');
   if(name==='paper'){
@@ -68,7 +77,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   tick();
   if(name==='paper')assert(wordmarkDrawn&&loaded<manifest.assets.length,'后续分包就绪前应已绘制首屏标题');
  }
- tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
+ const unavailable=mode==='roomFailure'?manifest.assets.filter(row=>row.file.startsWith('room-bg-')).length:0;
+ tick();if(mode!=='subpackageFailure')assert(drawn&&loaded+failed===manifest.assets.length-unavailable,'未覆盖图片就绪绘制');else assert(!drawn,'分包失败未回退');
  assert(musicEvents.length===0,'首次手势前启动了背景音乐');
  assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净'))&&!texts.includes('总分 0'),'微信首页未渲染、首屏残留零分或总分错误');
  // 所有点按都走start→end；每次重复10次end，声音开关必须仍只切换一次。
@@ -77,7 +87,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   let eyelidColors=[];
   ctx.createLinearGradient=()=>({addColorStop:(_,color)=>eyelidColors.push(color)});
   const {hero}=trayHomeLayout(layout.height,layout.top,layout.bottom);
-  const face=homeOrangeTouchRect(hero);
+  const face=homeCatTouchRect(hero,'orange');
   touch(face.x+face.w*.55,face.y+face.h*.6);
   tick(180);
   assert(eyelidColors.filter(color=>color==='#f2aa5b').length>=2,'微信首页点小橘后未画出双眼眨眼');
@@ -116,13 +126,15 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
    const target=visibleEndPoint(level.ribbons,removed,id);assert(target,'未找到清关点');
    touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);
    assert(saved().mainTray.current?.events.some(e=>e.kind==='take'&&e.id===id)||saved().bests[n]!==undefined,`第${n}关 ${id} 实触未移除`);
-   removed.add(id);tick(1200);
+   removed.add(id);if(level.clip?.includes(id))for(const end of level.clip)removed.add(end);tick(1200);
    if(n===1&&removed.size===1)assert(texts.includes('再卷一条同色的。'),'第二卷教学缺失');
    if(n===1&&removed.size===2)assert(texts.includes('还差一卷，就能打包。'),'第三卷教学缺失');
   }
-  tick(1100);assert(texts.includes(n===20?'花花来啦':'收好了'),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
+  const title=n===20?'花花来啦':n===80?'阿狸来啦':'收好了';
+  for(let elapsed=0;elapsed<2800&&!texts.includes(title);elapsed+=32)tick(32);
+  assert(texts.includes(title),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
   if(n<20)assert(texts.includes(`第 ${n} 关 · 花花 ${n} / 20`),'缺少花花进度预告');
-  action(n===20?'和花花一起卷':n===lastLevel?'看看收了多少':'下一关');
+  action(n===20?'和花花一起卷':n===80?(n===lastLevel?'带阿狸回家':'带阿狸一起卷'):n===lastLevel?'看看收了多少':n<=5?`继续第 ${n+1} 关`:'下一关');
   assert(texts.includes(n===lastLevel?'又收好一摞':`第 ${n+1} 关`),'下一关或本批成绩无法点按');
   if(n===7&&audioEnabled&&!startsMuted){
    await flush();tick(1700);
@@ -130,6 +142,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
     `中后段关卡没有切换并压低音乐：${musicOutput?.src} @ ${musicOutput?.volume}, ${JSON.stringify(musicEvents.slice(-5))}`);
   }
   if(n===20)assert(saved().companionCat==='calico','第20关邀请未带上花花');
+  if(n===80)assert(saved().companionCat==='tabby','第80关邀请未带上阿狸');
  }
  const expectedTotal=perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes(`已收好 ${lastLevel} 关`)&&saved().currentLevel===lastLevel,'本批总分或进度错误');
  action('通关成绩');assert(texts.includes('选择关卡'),'成绩页选关失败');action('返回');assert(texts.includes('又收好一摞'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'成绩页回首页失败');
@@ -152,5 +165,5 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');tapHomeStart();assert(texts.includes(`第 ${lastLevel} 关`)&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
  return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,startsMuted,frames,loaded,failed,drawCalls:drawn,mainlineLevelsVerified:lastLevel,completeFlow:true,mainlineTray:true,inGameUndoAndExpansion:true,cancelAndRestart:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:trayLayout.companion.y>layout.board.y+layout.board.h&&trayLayout.companion.y+trayLayout.companion.h<=layout.height-layout.bottom};
 }
-const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true)],realDevice:false};
-const outputDirectory=process.env.ROLL_IT_CLEAN_WECHAT_OUT??'artifacts';mkdirSync(outputDirectory,{recursive:true});writeFileSync(`${outputDirectory}/wechat-result.json`,JSON.stringify(result,null,2));console.log('微信产物静态与四组API桩完整流程通过（未做微信真机验证）',result);
+const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true),await run(false,false,'roomFailure')],realDevice:false};
+const outputDirectory=process.env.ROLL_IT_CLEAN_WECHAT_OUT??'artifacts';mkdirSync(outputDirectory,{recursive:true});writeFileSync(`${outputDirectory}/wechat-result.json`,JSON.stringify(result,null,2));console.log(`微信产物静态检查及 ${result.stubRuns.length} 组 API 桩完整流程通过（未做微信真机验证）`,result);

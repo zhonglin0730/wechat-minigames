@@ -18,7 +18,7 @@ it('全部加载失败继续保留可诊断的失败状态',async()=>{
  const art=createArtAssets();await loadArt(art,async()=>{throw Error('下载失败');});
  expect(art.status).toBe('failed');expect(art.failed).toHaveLength(Object.keys(clayFiles).length);
 });
-it('微信先请求首屏分包，两个分包都失败时使用程序画面',async()=>{
+it('微信按顺序请求三个纸艺分包，全部失败时使用程序画面',async()=>{
  const callbacks:{name:string;fail():void}[]=[];const createImage=vi.fn();
  vi.stubGlobal('wx',{loadSubpackage:(options:typeof callbacks[number])=>{callbacks.push(options);},createImage});
  try{
@@ -28,6 +28,8 @@ it('微信先请求首屏分包，两个分包都失败时使用程序画面',as
   callbacks[0].fail();await new Promise(resolve=>setTimeout(resolve,0));
   expect(callbacks.map(c=>c.name)).toEqual(['paper','paper-more']);
   callbacks[1].fail();await new Promise(resolve=>setTimeout(resolve,0));
+  expect(callbacks.map(c=>c.name)).toEqual(['paper','paper-more','paper-rooms']);
+  callbacks[2].fail();await new Promise(resolve=>setTimeout(resolve,0));
   expect(art.status).toBe('failed');expect([...art.failed].sort()).toEqual(Object.keys(paperFiles).sort());
  }finally{vi.unstubAllGlobals();}
 });

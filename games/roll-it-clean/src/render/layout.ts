@@ -15,7 +15,8 @@ export interface Rect {x:number;y:number;w:number;h:number;}
 export function trayPlayLayout(height:number,top:number,bottom:number){
  const compact=height-top-bottom<670,actions=height-bottom-52;
  const companionY=actions-(compact?70:82);
- const companion={x:27,y:companionY+18,w:compact?90:102,h:compact?82:98};
+ // Leave two parcel columns beside the paws and keep the pet target clear of undo at x=136.
+ const companion={x:49,y:companionY+18,w:86,h:compact?82:98};
  const rack={x:20,y:companionY-(compact?70:80),w:320,h:compact?52:60};
  const board={x:8,y:top+78,w:344,h:Math.max(120,rack.y-(top+78)-(compact?34:28))};
  const speech={x:148,y:companionY+6,w:192,h:62};

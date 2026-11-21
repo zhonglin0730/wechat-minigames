@@ -19,11 +19,13 @@ export interface CanvasContext {
  createLinearGradient(x1:number,y1:number,x2:number,y2:number):CanvasGradient;
  drawImage(image:any,...coordinates:number[]):void;
 }
-type CompanionArtKey='homeCalicoPeekV2'|'homeBlackPeek'|'homeTabbyPeek'|'homeBritishPeek'|'homeSiamesePeek'|'homeAmericanPeek'|'homeRagdollPeek'|'calicoPaperCatchV2'|'blackPaperCatch'|'tabbyPaperCatch'|'britishPaperCatch'|'siamesePaperCatch'|'americanPaperCatch'|'ragdollPaperCatch';
-export type ArtKey=CompanionArtKey|'homeHeroBackdrop'|'packedBundles'|'homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'paperLabels'|'invitation'|'kraftPaper'|'kraftPeel';
+type CompanionArtKey='homeCalicoPeekV2'|'homeCompanions'|'calicoPaperCatchV2'|'blackPaperCatch'|'tabbyPaperCatch'|'britishPaperCatch'|'siamesePaperCatch'|'americanPaperCatch'|'ragdollPaperCatch';
+export type RoomKeepsakeArtKey=`keepsakesC${2|3|4|5|6}`;
+export type RoomBackdropArtKey=`roomBackdrop${1|2|3|4|5|6}`;
+export type ArtKey=CompanionArtKey|RoomKeepsakeArtKey|RoomBackdropArtKey|'uiBtnPrimary'|'uiBtnSecondary'|'uiTicketKraft'|'uiStampCraft'|'homeHeroBackdrop'|'packedBundles'|'homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'paperLabels'|'invitation'|'kraftPaper'|'kraftPeel';
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
-export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'tension'|'rescue',combo?:number):void;}
+export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'chime'|'tension'|'rescue'|'pet'|'hint'|'clear',combo?:number):void;}
 export type MusicTrack='lazy'|'afternoon';
 export interface MusicPlayback {
  enabled:boolean;
@@ -33,4 +35,4 @@ export interface MusicPlayback {
 }
 import type { Records } from '../core/records';
 import type {blockedCopy} from '../copy';
-export interface GameHost {paperTap?:boolean;boardPadding?:number;ruleLevel?:number;canInput?():boolean;chooseHint?():string|undefined;onMove?(id:string,legal:boolean,reason?:keyof typeof blockedCopy):boolean;art?:ArtAssets;reducedMotion?:boolean;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}
+export interface GameHost {paperTap?:boolean;boardPadding?:number;ruleLevel?:number;canInput?():boolean;canFit?(id:string):boolean;chooseHint?():string|undefined;onMove?(id:string,legal:boolean,reason?:keyof typeof blockedCopy):boolean;art?:ArtAssets;reducedMotion?:boolean;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}

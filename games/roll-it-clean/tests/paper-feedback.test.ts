@@ -9,6 +9,7 @@ import {parseProgress,type Progress} from '../src/core/progress';
 import {createHitMap,visibleEndPoint} from '../src/render/hit';
 import {fitBoard,productLayout,boardPoint} from '../src/render/layout';
 import {catInteractionCopy} from '../src/copy';
+import {homeCompanionGesture} from '../src/render/home-companions';
 import type {CanvasContext} from '../src/render/types';
 function setup(reducedMotion=false){
  let now=0,allowed=true,durable:Progress|undefined;const noop=()=>{},texts:string[]=[],fonts:string[]=[];
@@ -31,6 +32,26 @@ it('首页矮窗口：标题不碰导航，操作和底部状态完整处于安�
   for(const c of t.app.state().controls){expect(c.y*l.unit).toBeGreaterThanOrEqual(8);expect((c.y+c.h)*l.unit).toBeLessThanOrEqual(h-8);}
  }
  expect(new Set(t.fonts.map(f=>f.slice(f.indexOf('px')+3)))).toEqual(new Set([paperFont(16).split('px ')[1]]));
+});
+it('首页探头动作有各自的部位和节奏，在减少动态与放手后回到原姿态',()=>{
+ const at=homeCompanionGesture;
+ expect(at('calico',380).pawY).toBe(-14);
+ expect(at('black',165).ear).toBe(1);
+ expect(at('tabby',105).pawY).toBeLessThan(-12);
+ expect(at('tabby',345).pawY).toBeLessThan(-12);
+ expect(at('siamese',310).tongue).toBe(1);
+ expect(at('american',195).headY).toBe(19);
+ expect(at('ragdoll',355).headY).toBe(27);
+ const idle=at('orange',100);
+ expect(at('british',395).headY).toBe(22);
+ expect(at('calico',380).pressure).toBe(0);
+ expect(at('calico',535).pressure).toBeCloseTo(.82);
+ expect(at('tabby',250).pressure).toBe(1);
+ expect(at('tabby',385).pressure).toBe(0);
+ expect(at('tabby',545).pressure).toBe(1);
+ expect(at('siamese',370).tongue).toBe(1);
+ expect(at('siamese',310,true)).toEqual(idle);
+ expect(at('black',1200)).toEqual(idle);
 });
 it('触摸猫咪只改变表现，提示通过原有一次提示合同',()=>{
  const t=setup(),saved=t.save.mock.calls.length;t.app.activate('pet-cat');t.tick(100);

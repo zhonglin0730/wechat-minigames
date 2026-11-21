@@ -15,17 +15,16 @@ await rm(`${directory}/clay`,{recursive:true,force:true});
 const {assets}=JSON.parse(await readFile('assets/paper/manifest.json','utf8'));
 const musicAssets=readMusicAssets();
 const {outputFiles:[paperConfig]}=await build({entryPoints:['src/platform/paper.ts'],bundle:true,format:'esm',write:false});
-const {firstPaperArt,paperFiles}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
+const {paperFiles,paperPackageFor}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
 if(assets.length!==Object.keys(paperFiles).length||assets.some(({name,file})=>paperFiles[name]!==file))throw Error('纸艺资源清单和加载表不一致');
-const subpackages=[{name:'paper',root:'paper/'},{name:'paper-more',root:'paper-more/'}];
+const subpackages=['paper','paper-more','paper-rooms'].map(name=>({name,root:name+'/'}));
 for(const {root} of subpackages){
  await rm(`${directory}/${root}`,{recursive:true,force:true});
  await mkdir(`${directory}/${root}`,{recursive:true});
  await writeFile(`${directory}/${root}game.js`,'// 纸艺美术分包，仅资源。\n');
 }
-for(const {name,file} of assets){
- const {root}=subpackages[firstPaperArt.has(name)?0:1];
- await cp(`public/assets/paper/${file}`,`${directory}/${root}${file}`);
+for(const {file} of assets){
+ await cp(`public/assets/paper/${file}`,`${directory}/${paperPackageFor(file)}/${file}`);
 }
 for(const {file,data} of musicAssets)await writeFile(`${directory}/paper-more/${file}`,data);
 await build({entryPoints:['src/platform/wechat/index.ts'],outfile:`${directory}/game.js`,bundle:true,format:'iife',platform:'neutral',target:'es2020',minify:true});

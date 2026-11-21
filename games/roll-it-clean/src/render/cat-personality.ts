@@ -84,30 +84,50 @@ function gesture(age:number,duration:number,contact=.24){
  const t=q<contact?q/contact:(1-q)/(1-contact);
  return t*t*(3-2*t);
 }
-function catGesture(id:CatId,moment:CatMoment,age:number,reduced:boolean){
- const idle={shift:0,lean:0,lift:0,squash:0,affection:0};
+const idle={shift:0,lean:0,lift:0,squash:0,affection:0};
+type Pose=typeof idle;
+const beat=(age:number,start:number,duration:number,peak=.28)=>gesture(age-start,duration,peak);
+const petPose:Record<CatId,(age:number)=>Partial<Pose>>={
+ orange:age=>{const curl=beat(age,0,880,.24);return {shift:3*curl,lean:-.085*curl,lift:2*curl,squash:.11*curl};},
+ calico:age=>{const lift=beat(age,0,460,.29),pat=beat(age,240,490,.30);return {shift:6*pat,lean:.09*pat,lift:7*lift-2*pat,squash:.03*pat};},
+ black:age=>{const duck=beat(age,0,560,.24),peek=beat(age,390,540,.37);return {shift:-12*duck+4*peek,lean:-.13*duck,lift:-3*duck+4*peek,squash:.10*duck};},
+ tabby:age=>{const hop=beat(age,0,300,.38)+beat(age,255,340,.38);return {shift:4*hop,lean:.07*hop,lift:12*hop,squash:-.05*hop};},
+ british:age=>{const settle=beat(age,0,1280,.36);return {lean:.035*settle,lift:-3*settle,squash:.14*settle};},
+ siamese:age=>{const reach=beat(age,0,590,.28),flick=beat(age,310,330,.24);return {shift:7*reach,lean:.14*reach-.06*flick,lift:5*reach,squash:-.06*reach};},
+ american:age=>{const nod=beat(age,0,530,.24);return {shift:2*nod,lean:.055*nod,lift:-3*nod,squash:.07*nod};},
+ ragdoll:age=>{const rub=beat(age,0,1170,.35);return {shift:9*rub,lean:-.11*rub+Math.sin(age/115)*rub*.045,lift:-2*rub,squash:.063*rub};},
+};
+const winPose:Record<CatId,(age:number)=>Partial<Pose>>={
+ orange:age=>{const puff=beat(age,0,820,.42);return {lift:6*puff,squash:-.09*puff,lean:-.035*puff};},
+ calico:age=>{const salute=beat(age,0,830,.40);return {shift:-3*salute,lift:6*salute,lean:-.075*salute,squash:-.032*salute};},
+ black:age=>{const look=beat(age,0,870,.42);return {shift:7*look,lift:2*look,lean:.13*look,squash:-.05*look};},
+ tabby:age=>{const hop=beat(age,0,410,.42),landing=beat(age,315,350,.24);return {shift:7*hop,lift:13*hop-3*landing,squash:.10*landing-.05*hop};},
+ british:age=>{const proudly=beat(age,0,1050,.45);return {lift:2*proudly,squash:-.09*proudly};},
+ siamese:age=>{const bow=beat(age,0,810,.38);return {shift:-5*bow,lift:-3*bow,lean:-.13*bow};},
+ american:age=>{const bow=beat(age,0,680,.32),straighten=beat(age,360,490,.38);return {lean:.09*bow,lift:-4*bow+3*straighten,squash:-.06*straighten};},
+ ragdoll:age=>{const sway=beat(age,0,1160,.42);return {shift:-7*sway,lean:.095*sway,lift:-2*sway,squash:.04*sway};},
+};
+function catGesture(id:CatId,moment:CatMoment,age:number,reduced:boolean,settlement:boolean):Pose{
  if(reduced||age<0)return idle;
- const m=catMotion[id],p=gesture(age,m.duration);
+ const m=catMotion[id];
  switch(moment){
-  case 'pet':
-   return {shift:p*(m.lean<0?3:-3),lean:m.lean*p*1.65,lift:p*(m.lift+3),squash:-.025*p,affection:Math.max(0,1-age/950)};
+  case 'pet':return {...idle,...(settlement?winPose:petPose)[id](age),affection:Math.max(0,1-age/950)};
   case 'blocked':{
    const recoil=gesture(age,Math.min(420,m.duration),.17);
    return {...idle,shift:-recoil*2.8,lean:-recoil*(.038+Math.abs(m.lean)*.45),lift:-recoil*1.8,squash:recoil*.018};
   }
   case 'hint':{
-   const look=gesture(age,Math.min(900,m.duration+200),.29);
-   return {...idle,shift:look*(id==='black'||id==='siamese'?5:3),lean:look*(.043+m.lean*.28),lift:look*m.lift*.55};
+   const look=gesture(age,Math.min(900,m.duration+200),.16);
+   return {...idle,shift:look*4,lean:look*(.13+m.lean*.38),lift:look*(m.lift+4),squash:-.032*look};
   }
   case 'catch':{
    const press=gesture(age,Math.min(640,m.duration),.17);
    return {...idle,shift:press*(id==='black'?4:1.5),lean:press*(.038+m.lean*.45),lift:-press*(2+m.lift*.35),squash:.036*press};
   }
-  case 'combo':
-  case 'win':{
+  case 'win':return {...idle,...winPose[id](age)};
+  case 'combo':{
    const hop=gesture(age,Math.min(830,m.duration),.37);
-   const weight=moment==='win'?1:.55;
-   return {...idle,lean:m.lean*hop*weight,lift:(2+m.lift)*hop*weight,squash:-.022*hop*weight};
+   return {...idle,lean:m.lean*hop*.55,lift:(7+m.lift)*hop*.55,squash:-.025*hop};
   }
   default:return idle;
  }
@@ -123,7 +143,7 @@ export function createCatPerformance(){
   const lines=next==='catch'?catCatchCopy[id]:next==='pet'||next==='hint'?catInteractionCopy[id][next]:catPersonalityCopy[id][next],count=counts[next]??0;line=lines[count%lines.length];counts[next]=count+1;return true;
  }
  return {react,reset(id:CatId,now:number){for(const key of Object.keys(counts) as CatMoment[])delete counts[key];at=-Infinity;react(id,'greeting',now);},
-  view(now:number,reduced=false){const age=now-at;
-   return {cat,moment,serial,age,line:age>=0&&age<(moment==='pet'?1400:3200)?line:'',...catGesture(cat,moment,age,reduced)};
+  view(now:number,reduced=false,settlement=false){const age=now-at;
+   return {cat,moment,serial,age,line:age>=0&&age<(moment==='pet'?1400:3200)?line:'',...catGesture(cat,moment,age,reduced,settlement)};
   }};
 }

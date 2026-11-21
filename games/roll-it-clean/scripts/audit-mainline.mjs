@@ -8,9 +8,9 @@ const limit = Number(process.env.AUDIT_STATE_LIMIT ?? 20000);
 const timeLimitMs = Number(process.env.AUDIT_TIME_LIMIT_MS ?? 450000);
 assert.ok(Number.isSafeInteger(limit) && limit > 0);
 assert.ok(Number.isSafeInteger(timeLimitMs) && timeLimitMs > 0 && timeLimitMs <= 450000);
-const compiled = await build({stdin:{contents:`export {trayMainLevels} from './src/content/tray-main'; export * from './src/core/storage-game';`, resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm'});
-const {trayMainLevels, storageStep, storageAvailable, storageClear, emptyStorageBoard, createStorageSolver} = await import(`data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].contents).toString('base64')}`);
-const sourceFiles = ['scripts/audit-mainline.mjs','src/content/tray-main.ts','src/core/storage-game.ts','src/core/game.ts','src/core/geometry.ts','src/render/product.ts'];
+const compiled = await build({stdin:{contents:`export {trayMainLevels,beforeOpeningTrayMainLevels} from './src/content/tray-main'; export * from './src/core/storage-game';`, resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm'});
+const {trayMainLevels,beforeOpeningTrayMainLevels,storageStep,storageAvailable,storageTakeFits,storageClear,emptyStorageBoard,createStorageSolver} = await import(`data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].contents).toString('base64')}`);
+const sourceFiles = ['scripts/audit-mainline.mjs','src/content/tray-main.ts','src/content/tray-main-extension.ts','src/content/tray-campaign-curve.ts','src/content/tray-vase.ts','src/content/tray-window.ts','src/core/storage-game.ts','src/core/game.ts','src/core/geometry.ts','src/render/product.ts'];
 const sources = Object.fromEntries(await Promise.all(sourceFiles.map(async path=>[path,createHash('sha256').update(await readFile(path)).digest('hex')])));
 
 function audit(level, capacity, assists) {
@@ -85,7 +85,7 @@ function audit(level, capacity, assists) {
     const choices=[];
     // 产品在无完整解时进入死局页，不能继续取卷。
     if(solution)for(const r of storageAvailable(active,board.removed)) {
-      if(board.tray.length>=board.capacity && (!board.fullMatch || board.tray.filter(id=>active.ribbons.find(r=>r.id===id).color===r.color).length!==2))continue;
+      if(!storageTakeFits(active,board,r.id))continue;
       choices.push({kind:'take',id:r.id});
     }
     if(assists) {
@@ -111,8 +111,10 @@ const results=[];
 for(const level of trayMainLevels) {
   const counts=Array.from({length:6},(_,color)=>level.ribbons.filter(r=>r.color===color).length);
   const row={level:level.id,ribbons:level.ribbons.length,colorCounts:counts,balanced:counts.every(n=>n%3===0),capacities:[]};
+  assert.ok(row.balanced,`第 ${level.id} 关配色未凑足三卷`);
   for(const capacity of [7,8]) {
     const solution=createStorageSolver(level).solve([],capacity);
+    assert.ok(solution,`第 ${level.id} 关 ${capacity} 格无解`);
     const result={capacity,solvable:!!solution,minTakeSteps:solution?.length??null,solution,unassisted:audit(level,capacity,false),withAssists:audit(level,capacity,true)};
     row.capacities.push(result);
     console.log(`关 ${level.id} / ${capacity} 格：基础 ${result.unassisted.reachableStates}，死局 ${result.unassisted.deadlockStates}，辅助 ${result.withAssists.reachableStates}${result.withAssists.complete?' 完整':' 截断'}，无恢复 ${result.withAssists.unrecoverableStates}`);
@@ -128,7 +130,9 @@ for(const [number,capacity,sequence,solvable] of [
   [18,8,[15,18,16,17,7,13,12,3,6,9],false],
   [8,7,[4,1,2,8,11,9,15,7,12,14],false]
 ]) {
-  const level=trayMainLevels[number-1],events=sequence.map(n=>({kind:'take',id:`m${number}-${n}`}));
+  // 第 18 关两份留档截图来自重排难度之前，按截图对应的盘面重放。
+  const historical=number===18;
+  const level=(historical?beforeOpeningTrayMainLevels:trayMainLevels)[number-1],events=sequence.map(n=>({kind:'take',id:`m${number}-${n}`}));
   const board=events.reduce((s,e)=>storageStep(level,s,e),emptyStorageBoard(capacity));
   assert.equal(!!createStorageSolver(level).solve(board.removed,capacity),solvable);
   let shuffleRecovery=null;
@@ -144,7 +148,7 @@ for(const [number,capacity,sequence,solvable] of [
     assert.ok(storageClear(shuffled.shuffledLevel,cleared));
     shuffleRecovery=[{kind:'shuffle'},...path.map(id=>({kind:'take',id}))];
   }
-  probes.push({level:number,capacity,events,solvable,occupied:board.tray.length,shuffleRecovery});
+  probes.push({level:number,deck:historical?'before-opening':'current',capacity,events,solvable,occupied:board.tray.length,shuffleRecovery});
 }
 await writeFile(`${out}/probes.json`,JSON.stringify(probes,null,2));
 const truncated=results.filter(r=>r.capacities.some(c=>!c.withAssists.complete)).map(r=>r.level);
@@ -155,12 +159,12 @@ const rows=results.map(r=>{
   return `| ${r.level} | ${pair(c=>c.minTakeSteps)} | ${pair(c=>c.unassisted.reachableStates)} | ${pair(c=>c.unassisted.deadlockStates)} | ${pair(c=>(c.withAssists.complete?'':'≥')+c.withAssists.reachableStates)} | ${pair(c=>(c.withAssists.complete?'':'≥')+c.withAssists.deadlockStates)} | ${pair(c=>(c.withAssists.complete?'':'≥')+c.withAssists.shuffleSpentDeadlockStates)} | ${pair(c=>c.withAssists.allHaveFreeRecovery===null?'未知':c.withAssists.allHaveFreeRecovery?'是':'否')} |`;
 });
 await writeFile(`${out}/summary.md`, `---
-title: 二十关可解性与恢复审计
+title: 主线 ${results.length} 关可解性与恢复审计
 template: doc
 theme: paper
 lang: zh
 ---
-二十关七格与八格起点均可解，颜色数量均为三的倍数。辅助图共发现 ${totalStates} 个状态。无免费原地恢复路径的反例组合为 ${counterexamples.join('、')||'无'}。
+本次 ${results.length} 关的七格与八格起点均可解，颜色数量均为三的倍数。辅助图共发现 ${totalStates} 个状态。无免费原地恢复路径的反例组合为 ${counterexamples.join('、')||'无'}。
 
 ## A 逐关指标
 
@@ -176,13 +180,13 @@ ${rows.join('\n')}
 
 死局指剩余棋盘无法仅靠取卷清空，产品进入死局页后禁止继续取卷。撤回链止于最近打包或打乱检查点。恢复检查逐次撤回，在每个节点核验直接解、可用扩格和剩余打乱。死局页允许的这三类动作已覆盖，重来不计恢复。忽略误触与计分，它们不改变合法后继。
 
-初始最少取卷等于纸带条数，每卷必须取一次。基础反例以 BFS 找到最短到达序列，辅助 DFS 见证不保证最短。audit.json 保存源码 SHA-256、逐关完整度、计数和可回放见证。firstSpent 保存打乱用尽后的死局及恢复步骤，counterexample 为 null 表示本次未发现反例。probes.json 保存第 18 关两种 7/8、第 8 关满架打乱首卷与清空路径。
+每条纸带都要收起一次，每对回形针双卷算一次点击。基础反例以 BFS 找到最短到达序列，辅助 DFS 见证不保证最短。audit.json 保存源码 SHA-256、逐关完整度、计数和可回放见证。firstSpent 保存打乱用尽后的死局及恢复步骤，counterexample 为 null 表示本次未发现反例。probes.json 保存旧版第 18 关截图的两种 7/8 盘面，以及当前第 8 关满架打乱的清空路径。
 
 重跑命令为 AUDIT_OUT=artifacts/paper-v1/mainline/audit-20261110b AUDIT_STATE_LIMIT=${limit} node --max-old-space-size=6144 scripts/audit-mainline.mjs（PowerShell 用 $env: 设置环境变量）。AUDIT_TIME_LIMIT_MS 默认 450000，每个起始容量的单图最多 7.5 分钟。此次沿用 A1 状态键，未引入新的状态合并或对称约简。
 
 ## C A2 输入，按严重度排列
 
-${truncated.length?`- P1 证据缺口。第 ${truncated.join('、')} 关辅助组合截断，所有可达状态均有恢复路径的承诺尚未获得完整证明。`:'- 完整枚举。二十关两种起始容量的基础图和辅助图均完整，免费恢复结论逐项见表。'}
+${truncated.length?`- P1 证据缺口。第 ${truncated.join('、')} 关辅助组合截断，所有可达状态均有恢复路径的承诺尚未获得完整证明。`:'- 所有关卡的辅助图均完整，免费恢复结论逐项见表。'}
 - P2 恢复体验。一次打乱后仍有死局，逐关数量见表。已处理的此类状态都能免费恢复，复现与恢复路线见 firstSpent。打乱提供一条解，后续选择仍会影响可解性。
 - P2 验收边界。倒计时、保存失败、退出冷恢复与真实触控不纳入本状态图。已有定向测试和微信桩分别记录，真人和微信真机待验。
 

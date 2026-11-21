@@ -48,9 +48,10 @@ export function createTrayMotion(){
     packCue:pack.length?{combo:before.combo+1,rescue:lastSlotRescue(before)}:undefined,
     slotIndex:before.fullMatch?before.tray.indexOf(pack[0]):before.tray.length,landed:false,tied:false,delivered:false});
   },
-  reach(now:number,packNumber?:number){
-   const arriving=transfers.find(f=>f.pack.length&&(packNumber===undefined||packNumber===f.packedAfter)&&now>=f.end-REACH&&now<f.end);
-   return arriving?ease(1-(arriving.end-now)/REACH):0;
+  reach(now:number,packNumber?:number,anticipate=false){
+   const arriving=transfers.find(f=>f.pack.length&&(packNumber===undefined||packNumber===f.packedAfter)&&now>=(anticipate?f.packStart:f.end-REACH)&&now<f.end);
+   if(!arriving)return 0;
+   return anticipate?Math.max(.1,ease((now-arriving.packStart)/REACH)):ease(1-(arriving.end-now)/REACH);
   },
   cues(now:number){
    let land=false,tie:PackCue|undefined;
@@ -65,7 +66,7 @@ export function createTrayMotion(){
    for(const f of ready)f.delivered=true;
    return ready.map(f=>({color:f.color,packed:f.packedAfter,at:f.end}));
   },
-  draw(c:CanvasContext,art:ArtAssets,level:Level,state:StorageBoard,rack:Rect,catchPoint:{x:number;y:number},now:number,reduced=false,matchColor?:number,firstMatch=false,rest=restingBundleSize(art)){
+  draw(c:CanvasContext,art:ArtAssets,level:Level,state:StorageBoard,rack:Rect,catchPoint:{x:number;y:number},now:number,reduced=false,matchColor?:number,firstMatch=false,rest=restingBundleSize(art),specialDelivery?:{pack:number;x:number;y:number;w:number;h:number}){
    storageRack(c,art,rack,[],state.capacity);
    const cell=(rack.w-12)/8,slot=(i:number)=>({x:rack.x+6+i*cell+1,y:rack.y+7,w:cell-3,h:rack.h-15});
    const color=(id:string)=>level.ribbons.find(p=>p.id===id)!.color;
@@ -139,9 +140,11 @@ export function createTrayMotion(){
      for(const [i,id] of f.pack.entries()){const a=slots[i],b=cells[i];roll(id,{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,w:a.w+(b.w-a.w)*t,h:a.h+(b.h-a.h)*t});}
     }else{
      const tie=ease((packed-GATHER)/TIE),t=smooth(clamp((now-f.settled)/PASS));
-     const x=cx+(catchPoint.x-cx)*t,y=cy+(catchPoint.y-cy)*t-22*Math.sin(Math.PI*t);
+     const special=f.packedAfter===specialDelivery?.pack?specialDelivery:undefined;
+     const target=special??catchPoint,size=special??rest;
+     const x=cx+(target.x-cx)*t,y=cy+(target.y-cy)*t-22*Math.sin(Math.PI*t);
      const arc=Math.sin(t*Math.PI);
-     const w=62+(rest.w-62)*t+arc*4,h=44+(rest.h-44)*t+arc*3;
+     const w=62+(size.w-62)*t+arc*4,h=44+(size.h-44)*t+arc*3;
      c.save();c.translate(x,y);c.rotate(-.11*arc);paperBundle(c,art,f.color,{x:-w/2,y:-h/2,w,h},tie);c.restore();
     }
    }

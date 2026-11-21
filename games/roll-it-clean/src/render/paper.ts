@@ -71,6 +71,20 @@ export function paperRoom(c:CanvasContext,r:Rect,art:ArtAssets,scene:number,crea
  c.save();const light=c.createLinearGradient(0,0,360,r.h);light.addColorStop(0,'#fffbee08');light.addColorStop(.5,'#fff9e700');light.addColorStop(1,'#c9ac7920');c.fillStyle=light;c.fillRect(r.x,r.y,r.w,r.h);c.restore();
 }
 export function paperButton(c:CanvasContext,r:Rect,primary=false,art?:ArtAssets,disabled=false){
+ const skin=primary?art?.images.uiBtnPrimary:art?.images.uiBtnSecondary;
+ if(skin){
+  // 横向拉伸纸芯，保留切角、手工压边与纸层厚度。
+  const sourceEdge=Math.min(skin.height*.46,skin.width/3);
+  const edge=Math.min(sourceEdge*r.h/skin.height,r.w/3);
+  const middle=skin.width-2*sourceEdge;
+  c.save();
+  if(disabled)c.globalAlpha*=.56;
+  c.drawImage(skin,0,0,sourceEdge,skin.height,r.x,r.y,edge,r.h);
+  c.drawImage(skin,sourceEdge,0,middle,skin.height,r.x+edge,r.y,r.w-2*edge,r.h);
+  c.drawImage(skin,skin.width-sourceEdge,0,sourceEdge,skin.height,r.x+r.w-edge,r.y,edge,r.h);
+  c.restore();
+  return;
+ }
  const {x,y,w,h}=r,cut=primary?Math.min(11,h*.21):Math.min(6,h*.14);
  c.save();
  if(!disabled){paperCutPath(c,{x,y:y+2,w,h},cut);c.fillStyle=primary?'#0e2f22':'#d2b78e';c.fill();}

@@ -28,7 +28,7 @@ describe('纸艺音效',()=>{
   });
  });
 
- it.each(['peel','flip','tension','rescue'] as const)('%s 输出有起落且不过载的短音',kind=>{
+ it.each(['peel','flip','chime','tension','rescue'] as const)('%s 输出有起落且不过载的短音',kind=>{
   const samples=paperCue(kind,0);
   expect(Math.abs(samples[0])).toBe(0);
   expect(Math.abs(samples.at(-1)!)).toBe(0);
@@ -36,6 +36,16 @@ describe('纸艺音效',()=>{
   const peak=Math.max(...samples.map(value=>Math.abs(value)));
   expect(peak).toBeGreaterThan(.012);
   expect(peak).toBeLessThan(.5);
+ });
+ it('摸猫、问猫和通关的声音各有不同长度，首尾静音',()=>{
+  const clips=(['pet','hint','clear'] as const).map(kind=>paperCue(kind,0));
+  expect(clips.map(clip=>clip.length/rate)).toEqual([.27,.24,.44]);
+  for(const clip of clips){
+   expect(Math.abs(clip[0])).toBe(0);
+   expect(Math.abs(clip.at(-1)!)).toBe(0);
+   expect(Math.max(...clip)).toBeGreaterThan(.035);
+   expect(Math.max(...clip.map(Math.abs))).toBeLessThan(.25);
+  }
  });
 
  it('手势前与静音时不发声，高连击复用最后一阶',()=>{

@@ -19,7 +19,12 @@ const catchKeys:Record<CatId,ArtKey>={
  tabby:'tabbyPaperCatch',british:'britishPaperCatch',siamese:'siamesePaperCatch',
  american:'americanPaperCatch',ragdoll:'ragdollPaperCatch',
 };
-const recoilEnd=90,holdStart=220,poseEnd=420;
+// The second and third thresholds are shared by the hand pose and parcel anchor.
+const catchTiming:Record<CatId,readonly [contact:number,settle:number]>={
+ orange:[90,220],calico:[115,230],black:[65,175],tabby:[65,160],
+ british:[135,280],siamese:[85,245],american:[100,205],ragdoll:[125,265],
+};
+export const paperCatchPoseEnd=420;
 
 export function paperCatchAsset(art:ArtAssets,cat:CatId){
  return art.images[catchKeys[cat]];
@@ -37,6 +42,7 @@ export function paperCatContact(r:Rect,cat:PaperCatchCat){
 
 export function paperCatGrip(r:Rect,age:number,cat:PaperCatchCat){
  const anchors=grips[cat];
+ const [recoilEnd,holdStart]=catchTiming[cat];
  if(cat!=='orange'){
   const anchor=anchors[age<recoilEnd?0:age<holdStart?1:2],scale=box(r,cat).size/cell;
   return {x:(anchor[0]-anchors[0][0])*scale,y:(anchor[1]-anchors[0][1])*scale,angle:0};
@@ -50,7 +56,8 @@ export function paperCatGrip(r:Rect,age:number,cat:PaperCatchCat){
 }
 
 export function drawPaperCatCatch(c:CanvasContext,image:ArtImage,r:Rect,reach:number,age:number,cat:PaperCatchCat,keepHold=false){
- const frame=reach>0?0:age<0||age>=poseEnd&&!keepHold?-1:age<recoilEnd?1:age<holdStart?2:3;
+ const [recoilEnd,holdStart]=catchTiming[cat];
+ const frame=reach>0?0:age<0||age>=paperCatchPoseEnd&&!keepHold?-1:age<recoilEnd?1:age<holdStart?2:3;
  if(frame<0)return false;
  const {x,y,size}=box(r,cat);
  c.drawImage(image,frame%2*cell,Math.floor(frame/2)*cell,cell,cell,x,y,size,size);

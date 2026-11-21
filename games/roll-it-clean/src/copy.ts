@@ -25,12 +25,13 @@ export const catCatchCopy={
 export const clearCopy={
  journey:'看看收了多少',stacked:'又收好一摞',clearedCount:(n:number)=>`已收好 ${n} 关`,
  previousPage:'上一段关卡',nextPage:'下一段关卡',levelRange:(first:number,last:number)=>`第 ${first}–${last} 关`,
+ nextNumber:(n:number)=>`继续第 ${n} 关`,
  nextLayer:'下关 · 交叉叠纸',
- stamp:'收好了',time:'用时',catGift:'花花来陪你了',catNote:'这次换我陪你。',
+ stamp:'收好了',craftStamp:'手作新添',time:'用时',catGift:'花花来陪你了',catNote:'这次换我陪你。',
  calicoProgress:(count:number,goal:number)=>`花花 ${count} / ${goal}`,
  catArrived:(name:string)=>`${name}来啦`,
  tickets:(n:number)=>`招募券 × ${n}`,recruit:'去招募',
- place:'点击摆进小屋',placed:'已摆进小屋',
+ place:'摆进小屋',placed:'已摆进小屋',
  distance:(n:number)=>`再过 ${n} 关带回家`,
  ticketGoal:'领招募券，邀请墨墨',join:(name:string)=>`带${name}一起卷`,joinHome:(name:string)=>`带${name}回家`,
  hintUsed:'这关已经帮过忙啦',ready:'点纸条，也可以点卷头。',comboLost:'连击断了',
@@ -44,7 +45,26 @@ export const productCopy={start:'开始游戏',continue:'继续游戏',settings:
 export const difficultyCopy={remaining:(n:number)=>`还能卷错 ${n} 次`,ruleTitle:'别急着卷',rule:'卷错三次，就要重新开始。',ruleDetail:'同一条连点只算一次。',understood:'知道了',failed:'歇一下，再试试',failedDetail:'误卷机会用完了，纸带还在原处',freeContinue:'继续卷',freeDetail:'这次免费继续，恢复 2 次机会',emergencyDetail:'今天免费继续，恢复 2 次机会',retryContinue:'重试续玩',recoverDetail:'续玩已确认，点一下恢复',continueSaveFailed:'暂时没能保存，请再试一次',restart:'免费重来',select:'返回选关',stars:(n:number)=>`${n} 星`};
 export const wholeCopy={fixture:(n:number)=>`${n===2?'两':'三'}幕样例`,stage:(n:number,total:number)=>`第 ${n} / ${total} 幕`,nextStage:(n:number,total:number)=>`接着卷 · ${n} / ${total} 幕`};
 export const sampleCopy={t1:'先卷走一条',t2:'换个方向也看得懂',o1:'分开看，连着卷',o2:'看见一个入口带来的变化',o3:'在分区间换一种看法',m1:'看清一片，再接下一片',m2:'每次换盘都有新重点',m3:'跨区判断还能连起来',c1:'交叉看准，出口看全',c2:'把会的判断接成一段',r1:'自己挑一片，顺手清干净',r2:'换一片，还能顺着卷',label:(id:string)=>`${id} · 教学`,stage:(id:string,n:number,total:number)=>`${id} ${n}/${total}`,tutorial:'点卷边，把它卷走'};
-export const blockedCopy={covered:'还被压着',exit:'出口被挡住了',both:'还被压着，出口也有挡路条'};
+export const blockedCopy={covered:'还被压着',exit:'出口被挡住了',both:'还被压着，出口也有挡路条',clip:'夹住的另一卷还出不来',clipSpace:'架上放不下这两卷'};
+export const firstCraftCopy={
+ received:'这包纸，我拿去做杯垫。',
+ steps:['纸料齐了','压好了两层纸','剪出了猫爪轮廓','只差贴上爪垫'] as const,
+ placed:'我们做的第一件手作。',
+};
+export const vaseCraftCopy={
+ prompt:'窗台上还缺一枝绿。',
+ steps:['留一片绿纸','剪出两片叶','接成一枝','卷好瓶胚','等纸枝插进去'] as const,
+ placed:'窗台有一枝绿了。',
+ visit:'去窗台看花瓶 ›',
+};
+export const windowGuestCopy={
+ peek:'窗外好像有只猫。',
+ watching:'她还在看我们卷纸。',
+ caught:'最后一包，她接住了。',
+};
+export const roomPaperCopy=['拨纸鹤','拨色纸','拨纸旗','拨折纸叶','拨纸灯穗','拨纸星'] as const;
+
+export const clipLesson={ready:'点其中一卷，两卷一起收。',locked:'先挪开压纸，让夹子两头都露出来。'};
 
 export const collectionCopy = {
  atlas:'猫咪图鉴',recruitment:'招募',owned:'已拥有',unowned:'已开放 · 未拥有',locked:'未开放',
@@ -97,6 +117,13 @@ export const sceneCopy={
  grant:(n:number)=>`主线第 ${n} 关首通赠送`,slot:(n:number,name:string)=>`槽 ${n} · ${name}`,
  scene:(name:string,open:boolean)=>open?name:`${name} · 锁`,saved:'布置已保存',saveFailed:'暂时没能保存，请重试',
  future:'后续房间预览',futureDecor:'这个房间的纪念品随后续关卡开放',remove:'收起',
+ tapVase:'碰碰小陶花瓶',vaseLeaf:'叶子飘下来啦',
+ tapCoaster:'拨拨猫爪杯垫',coasterPrint:'咦，藏着个爪印。',visitCoaster:(cat:string)=>`和${cat}玩杯垫 ›`,
+ tapLamp:'点亮蘑菇台灯',lampLit:'暖暖的亮起来了',
+ tapYarn:'拨拨毛线篮',yarnRolled:'毛线球滚出来啦',
+ tapChime:'碰碰小风铃',chimeRang:'叮铃铃，起风啦',
+ tapChair:'拍拍格纹软椅',chairSoft:'这张软椅真舒服',
+ tapTent:'点亮星光帐篷',tentLit:'今晚住小帐篷吧',
 };
 
 export const refreshCopy={
@@ -108,7 +135,8 @@ export const refreshCopy={
 };
 
 export const mainPlayCopy={
- firstPackDone:'收好第 1 包！',calicoFirstPack:'花花接住第一包了',
+ orangeStraighten:'歪了一点，我扶好。',tabbyAlign:'再推一下，齐了！',
+ firstPackDone:'小橘接住第 1 包了',firstCatchReady:'这包我来接。',calicoFirstPack:'花花接住第一包了',
  kraftCovered:'卷开上面的纸，看看是什么颜色。',
  exit:'退出',
  pauseTitle:'休息一下',paused:'倒计时已暂停',clearTime:(s:string)=>`过关用时  ${s}`,fastestTime:'最快用时',

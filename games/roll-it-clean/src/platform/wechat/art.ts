@@ -1,5 +1,5 @@
 import { createArtAssets,loadArt } from '../clay';
-import { firstPaperArt,paperFiles } from '../paper';
+import { firstPaperArt,paperFiles,paperPackageFor } from '../paper';
 import type { ArtImage } from '../../render/types';
 declare const wx:any;
 const packageTasks=new Map<string,Promise<void>>();
@@ -14,15 +14,15 @@ export function readyPaperMusic(){
 }
 export function loadWechatArt(){
  const art=createArtAssets();
- const firstFiles=new Set([...firstPaperArt].map(key=>paperFiles[key]));
  let allowMore!:()=>void;
  const waitForFirst=new Promise<void>(resolve=>{allowMore=resolve;});
  const more=waitForFirst.then(()=>readyPaperPackage('paper-more'));
  delayedPackage=more;
  void loadArt(art,async file=>{
-  const name=firstFiles.has(file)?'paper':'paper-more';
+  const name=paperPackageFor(file);
   // 音乐即使已通过手势解锁，也和图片共用首屏阶段后的分包请求。
   if(name==='paper-more')allowMore();
+  if(name==='paper-rooms')await more.catch(()=>{});
   await (name==='paper-more'?more:readyPaperPackage(name));
   return new Promise<ArtImage>((resolve,reject)=>{
    const img=wx.createImage();img.onload=()=>resolve(img);img.onerror=reject;img.src=`${name}/${file}`;

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {kraftCovers,tryRemove,validateLevel} from '../src/core/game';
 import {createStorageSolver,emptyStorageBoard,replayStorage,storageClear,storageStep} from '../src/core/storage-game';
 import {kraftLevel} from '../src/diagnostics/kraft-level';
-import {baseTrayMainLevels,previousTrayMainLevels,trayMainLevels} from '../src/content/tray-main';
+import {baseTrayMainLevels,beforeOpeningTrayMainLevels,previousTrayMainLevels,trayMainLevels} from '../src/content/tray-main';
 import {mainTimeLimitMs,parseMainTray} from '../src/core/main-tray';
 
 describe('盲盒牛皮卷',()=>{
@@ -70,10 +70,11 @@ describe('主线第 5 关的牛皮卷',()=>{
   const run={level:5,challengeId:'challenge-1',elapsedMs:12800,initialCapacity:7 as const,events:opening.map(take)};
   const old={...parseMainTray(undefined,baseTrayMainLevels),current:run,bestTimes:{4:6088}};
   const saved=parseMainTray(old,trayMainLevels,previousTrayMainLevels,baseTrayMainLevels);
-  expect(saved.current).toEqual(run);
+  expect(saved.current).toEqual({...run,beforeOpening:true});
   expect(saved.content).not.toBe(old.content);
   expect(saved.bestTimes).toEqual(old.bestTimes);
-  expect(replayStorage(level,run.events)).toEqual(replayStorage(baseTrayMainLevels[4],run.events));
+  expect(beforeOpeningTrayMainLevels[4].ribbons.map(r=>r.color)).toEqual(baseTrayMainLevels[4].ribbons.map(r=>r.color));
+  expect(replayStorage(beforeOpeningTrayMainLevels[4],run.events)).toEqual(replayStorage(baseTrayMainLevels[4],run.events));
   expect(mainTimeLimitMs(5,saved.current?.previousPalette)).toBe(75000);
  });
 });
