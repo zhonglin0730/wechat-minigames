@@ -1,6 +1,6 @@
 import { levels as defaultLevels } from '../core/levels';
 import {paperMainLevels} from '../content/paper-main';
-import {trayMainLevels,before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,previousTrayMainLevels,baseTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../content/tray-main';
+import {trayMainLevels,before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,previousTrayMainLevels,baseTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../content/tray-main';
 import {beforeClipLevel,parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown,type MainTrayData,type MainTrayRun} from '../core/main-tray';
 import {emptyStorageBoard,replayStorage,storageStep,storageFull,storageClear,storageAvailable,storageTakeSteps,storageTakeFits,storageShuffle,createStorageSolver,type StorageEvent,type StorageBoard} from '../core/storage-game';
 import {createTrayMotion,lastSlotRescue,restingBundleSize} from './tray-motion';
@@ -247,7 +247,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function selectTrayPalette(run?:MainTrayData['current']){
   const next=run?.previousPalette?previousTrayMainLevels:run?.beforeOpening?beforeOpeningTrayMainLevels:
    run?.before81?before81TrayMainLevels:run?.beforeVase?beforeVaseTrayMainLevels:run?.beforeWindow?beforeWindowTrayMainLevels:
-   run?.beforeDifficulty?beforeDifficultyTrayMainLevels:levels;
+   run?.beforeDifficulty?beforeDifficultyTrayMainLevels:run?.beforeHardening?beforeHardeningTrayMainLevels:levels;
   if(next===trayGameLevels)return;
   trayGameLevels=next;game=createActiveGame();game.resize(layout.board.w,layout.board.h,layout.unit);
  }
@@ -1373,8 +1373,9 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   ctx.fillStyle='#fff2db';ctx.beginPath();ctx.ellipse(x+(on?41:13),y+13,9,9,0,0,Math.PI*2);ctx.fill();
  }
  function trayTimeLimit(n:number){
-  if(activeFeatured&&isFeaturedTrayQuestion(activeFeatured))return mainTimeLimitMs(featuredTrayLevel(activeFeatured).id);
-  return mainTimeLimitMs(n,trayGameLevels===previousTrayMainLevels,trayGameLevels!==trayMainLevels);
+  if(activeFeatured&&isFeaturedTrayQuestion(activeFeatured))return mainTimeLimitMs(featuredTrayLevel(activeFeatured).id,false,false,true);
+  const beforeHardening=trayGameLevels===beforeHardeningTrayMainLevels;
+  return mainTimeLimitMs(n,trayGameLevels===previousTrayMainLevels,trayGameLevels!==trayMainLevels&&!beforeHardening,beforeHardening);
  }
  function remainingTime(){return trayActive()?Math.max(0,trayTimeLimit(game.state().level)-runElapsed):0;}
  function advanceClock(now:number){

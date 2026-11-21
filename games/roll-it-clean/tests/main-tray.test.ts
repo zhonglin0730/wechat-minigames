@@ -1,6 +1,6 @@
 import {describe,it,expect,vi} from 'vitest';
 import {createProduct} from '../src/render/product';
-import {beforeDifficultyTrayMainLevels,beforeOpeningTrayMainLevels,trayMainLevels,previousTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../src/content/tray-main';
+import {beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeOpeningTrayMainLevels,trayMainLevels,previousTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../src/content/tray-main';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {beforeClipLevel,parseMainTray,formatRunTime,mainTimeLimitMs,formatCountdown} from '../src/core/main-tray';
 import {emptyRecruitmentData} from '../src/core/recruitment';
@@ -79,6 +79,20 @@ describe('统一主线收纳',()=>{
   expect(cold.app.state()).toMatchObject({ribbons:old.ribbons,removed:[id]});
   cold.app.pause();cold.app.activate('restart');
   expect(cold.app.state()).toMatchObject({ribbons:fresh.ribbons,removed:[],remainingMs:mainTimeLimitMs(level)});
+ });
+ it('难度加倍前留下的挑战沿用旧配色和时限，重开才切换',()=>{
+  const level=23,old=beforeHardeningTrayMainLevels[level-1],fresh=trayMainLevels[level-1];
+  const id=createStorageSolver(old).solve()![0],elapsedMs=4200,base=level18();
+  const t=boot({...base,currentLevel:level,unlockedLevel:level,continueData:{...base.continueData,challengeSequence:1},mainTray:{
+   ...parseMainTray(undefined,beforeHardeningTrayMainLevels),
+   current:{level,challengeId:'challenge-1',initialCapacity:7,events:[{kind:'take',id}],elapsedMs},
+  }});
+  t.app.activate('start');
+  expect(t.app.state()).toMatchObject({removed:[id],ribbons:old.ribbons,remainingMs:mainTimeLimitMs(level,false,false,true)-elapsedMs});
+  t.app.pause();const cold=boot(t.durable());cold.app.activate('start');
+  expect(cold.app.state()).toMatchObject({removed:[id],ribbons:old.ribbons});
+  cold.app.pause();cold.app.activate('restart');
+  expect(cold.app.state()).toMatchObject({removed:[],ribbons:fresh.ribbons,remainingMs:mainTimeLimitMs(level)});
  });
  it.each([
   {n:40,deck:firstFortyTrayMainLevels},{n:60,deck:firstSixtyTrayMainLevels},{n:80,deck:firstEightyTrayMainLevelsWithEarlyKraft},
@@ -356,9 +370,9 @@ describe('统一主线收纳',()=>{
   }
  });
  it.each([
-  {range:'第 1–60 关',deck:trayMainLevels.slice(0,60),expected:{deadlocks:1986,full:1455,minSteps:4,maxSteps:18}},
-  {range:'第 61–80 关',deck:trayMainLevels.slice(60,80),expected:{deadlocks:1787,full:1215,minSteps:4,maxSteps:16}},
-  {range:'第 81–100 关',deck:trayMainLevels.slice(80),expected:{deadlocks:3426,full:1986,minSteps:4,maxSteps:17}},
+  {range:'第 1–60 关',deck:trayMainLevels.slice(0,60),expected:{deadlocks:3874,full:1814,minSteps:4,maxSteps:18}},
+  {range:'第 61–80 关',deck:trayMainLevels.slice(60,80),expected:{deadlocks:3001,full:1738,minSteps:4,maxSteps:19}},
+  {range:'第 81–100 关',deck:trayMainLevels.slice(80),expected:{deadlocks:4578,full:2203,minSteps:4,maxSteps:20}},
  ])('$range 七格与八格的首个死局打乱后都能在余卷步数内清关',({deck,expected})=>{
   const metrics={deadlocks:0,full:0,minSteps:Infinity,maxSteps:0};
   for(const level of deck)for(const capacity of [7,8] as const){
@@ -526,7 +540,7 @@ describe('统一主线收纳',()=>{
   expect(motion.deliveries(2000)).toEqual([]);expect(motion.busy(2000)).toBe(false);
   expect(motion.cues(1600)).toEqual({land:true,tie:{combo:3,rescue:false}});expect(motion.cues(2000)).toEqual({land:false,tie:undefined});
  });
- it.each([[5,38,4],[8,32,2]])('第 %i 关的可达盘面与死局数锁定', (n,reachable,deadlocks)=>{
+ it.each([[5,38,1],[8,31,4]])('第 %i 关的可达盘面与死局数锁定', (n,reachable,deadlocks)=>{
   const level=trayMainLevels[n-1],solver=createStorageSolver(level),seen=new Set<string>();let dead=0;
   function visit(s:StorageBoard){
    const key=s.removed.slice().sort().join(',');if(seen.has(key))return;seen.add(key);
@@ -537,12 +551,12 @@ describe('统一主线收纳',()=>{
   visit(emptyStorageBoard());expect(seen.size).toBe(reachable);expect(dead).toBe(deadlocks);expect(solver.solve()).toHaveLength(15);
  });
  it('新手提示出现于对应叠压、出口和配对局面，普通提示次数仍可用',()=>{
-  for(const [n,steps,line] of [[2,0,playWords.lessonLayer],[3,4,playWords.lessonMatch],[4,2,playWords.lessonExit],[7,4,playWords.lessonMatch],[8,6,playWords.lessonMatch]] as const){
+  for(const [n,steps,line] of [[2,0,playWords.lessonLayer],[3,4,playWords.lessonMatch],[4,2,playWords.lessonExit],[7,5,playWords.lessonMatch],[8,6,playWords.lessonMatch]] as const){
    const t=boot({...level18(),currentLevel:n,unlockedLevel:n});t.app.activate('start');
    const level=trayMainLevels[n-1];for(const id of createStorageSolver(level).solve()!.slice(0,steps))t.tap(id);
    t.tick(0);
    if(n===2){expect(t.texts).not.toContain(line);t.tick(2400);}
-   expect(t.texts).toContain(line);expect(t.app.state().hint.used).toBe(false);
+   expect(t.texts,`第 ${n} 关取 ${steps} 卷后`).toContain(line);expect(t.app.state().hint.used).toBe(false);
   }
  });
  it('第 2 关主动卷出第一条后不会再补首步提示',()=>{
@@ -673,8 +687,9 @@ describe('倒计时与全页比例回归',()=>{
   const t=boot();t.app.activate('start');t.tap(t.app.state().available[0]);t.tick(2800);t.app.activate('undo');t.tick(60000);expect(t.app.state().remainingMs).toBe(42200);t.app.activate('assist-confirm');expect(t.app.state().remainingMs).toBe(42200);
   t.app.activate('expand');t.app.activate('assist-confirm');t.app.pause();t.tick(99999);t.app.activate('restart');expect(t.app.state()).toMatchObject({remainingMs:45000,mainTray:{capacity:7}});
  });
- it('二十关时限均覆盖必要动画，时间为有限的45至120秒',()=>{
-  for(const l of trayMainLevels){const limit=mainTimeLimitMs(l.id);expect(limit).toBeGreaterThanOrEqual(45000);expect(limit).toBeLessThanOrEqual(120000);expect(limit).toBeGreaterThan(l.ribbons.length*1100);}
+ it('百关时限仍至少 45 秒，第 21 关起至多使用旧版的 68% 时间',()=>{
+  for(const l of trayMainLevels){const limit=mainTimeLimitMs(l.id);expect(limit).toBeGreaterThanOrEqual(45000);expect(limit).toBeLessThanOrEqual(90000);expect(limit).toBeGreaterThan(l.ribbons.length*1100);}
+  for(const l of trayMainLevels.slice(20))expect(mainTimeLimitMs(l.id)).toBeLessThanOrEqual(mainTimeLimitMs(l.id,false,false,true)*.68);
  });
  it.each([[320,568],[390,844],[348,600],[460,900]])('%i×%i：图鉴、纪念、招募、概率、兑换、日券和到时页控件不相交且均在安全区', (w,h)=>{
   const p={...parseProgress(undefined,{},'off',20),unlockedLevel:20,currentLevel:12,tutorialDone:true},r=emptyRecruitmentData(CAT_COLLECTION_V2);Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});

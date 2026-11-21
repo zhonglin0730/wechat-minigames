@@ -2,11 +2,11 @@ import { levels as defaultLevels } from '../core/levels';
 import { mergeBest, totalScore } from '../core/records';
 import { createScore } from '../core/score';
 import { createEffects,drawPaperEffects } from './effects';
-import { frame, paperPoint, paperPolygon, pathPolygon } from '../core/geometry';
+import { frame, paperPoint, paperPolygon, pathPolygon, polygonIntersection, type Point } from '../core/geometry';
 import type { Level } from '../core/game';
-import { available, blockers, clipPartner, obstruction, ribbonObstruction, bounds, kraftCovers, overlaps, tryRemove, type Ribbon } from '../core/game';
+import { available, blockers, clipPartner, ribbonObstruction, bounds, kraftCovers, overlaps, tryRemove, type Ribbon } from '../core/game';
 import { createHitMap, contains, rollEndPolygons, ROLL_RADIUS, ROLL_DEPTH_RATIO, PAPER_THICKNESS, TOUCH_TARGET_PX, type EndTarget } from './hit';
-import { BLOCKED_MERGE_MS, createMistakes } from '../core/mistakes';
+import { createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
 import { ribbonColors,paperMaterial } from './paper';
 import {paperMark} from './storage-art';
@@ -26,7 +26,9 @@ let scoring=createScore();const effects=createEffects();
 const colors=ribbonColors;
 const tones=colors.map(color=>{const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));const mix=(amount:number)=>'#'+rgb.map(v=>Math.round(amount<0?v*(1+amount):v+(255-v)*amount).toString(16).padStart(2,'0')).join('');return {shade:mix(-.25),light:mix(.17)};});
 let index=0,removed=new Set<string>(),rolls=new Map<string,number>(),shake={id:'',time:-9999},highlights=new Map<string,number>(),winAt=Infinity;
-let pathHint: {r:Ribbon;time:number}|undefined,blockedFeedback:{reason:keyof typeof blockedCopy;time:number}|undefined;
+const blockedGuideMs=1600;
+let pathHint:{r:Ribbon;time:number;exit:Point;contacts:{id:string;point:Point;distance:number}[]}|undefined;
+let blockedFeedback:{reason:keyof typeof blockedCopy;time:number}|undefined;
 let blockedTag: {r:Ribbon;reason:keyof typeof blockedCopy;time:number}|undefined;
 let ordered:Ribbon[]=[],contacts=new Map<string,Ribbon[]>();
 const covers=new Map<string,Ribbon[]>(),reveals=new Map<string,number>();
@@ -49,7 +51,9 @@ function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,remo
   const cause=ribbonObstruction(levels[index],r.id,removed);
   const reason=partner&&!cause.covered.length&&!cause.path.length?'clip':cause.covered.length?(cause.path.length?'both':'covered'):'exit';
   if(host.onMove?.(r.id,false,reason)===false)return false;
-  scoring.break();effects.break(now);shake={id:r.id,time:now};pathHint=cause.path.length?{r,time:now}:undefined;
+  scoring.break();effects.break(now);shake={id:r.id,time:now};
+  const other=reason==='clip'?levels[index].ribbons.find(piece=>piece.id===partner):undefined;
+  pathHint=exitWarning(other??r,other?ribbonObstruction(levels[index],other.id,removed).path:cause.path,now);
   blockedFeedback={reason,time:now};if(host.paperTap)blockedTag={r,reason,time:now};
   highlights.clear();for(const id of result.blockedBy)highlights.set(id,now);
   host.sound.play('blocked');host.update();return true;
@@ -72,7 +76,7 @@ function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,remo
  }
  if(peeled)host.sound.play('peel');
  if(blockedTag&&taken.includes(blockedTag.r.id))blockedTag=undefined;
- if(pathHint&&(taken.includes(pathHint.r.id)||now-pathHint.time>=BLOCKED_MERGE_MS||!obstruction(levels[index],pathHint.r.id,removed).path.length))pathHint=undefined;
+ if(pathHint&&(taken.includes(pathHint.r.id)||now-pathHint.time>=blockedGuideMs||pathHint.contacts.every(contact=>removed.has(contact.id))))pathHint=undefined;
  host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){stageCleared=true;if(host.staged){if(index===levels.length-1){mistakes.complete();winAt=rollsFinishAt();}host.staged.onStageComplete(index);}else{mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=rollsFinishAt();}host.update();}return true;}
 // 使用基础路径而非较新的 roundRect，保持小游戏 Canvas 兼容。
 function roundedRect(x:number,y:number,w:number,h:number,r:number){
@@ -132,8 +136,36 @@ function ribbon(r:Ribbon,now:number,pressed=false){const pose=rolls.has(r.id)?ro
   kraftPeel(ctx,host.art,{x:-radius,y:0,w:r.length+radius,h:r.width},t);
  }
  ctx.restore();
- const hi=r.id===continueHint||r.id===hintTarget?now-BLOCKED_MERGE_MS/2:highlights.get(r.id);if(hi!==undefined&&now-hi<BLOCKED_MERGE_MS){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=Math.sin((now-hi)/BLOCKED_MERGE_MS*Math.PI);ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
+ const hinted=r.id===continueHint||r.id===hintTarget,marked=highlights.get(r.id);
+ const opacity=hinted?1:marked===undefined?0:warningOpacity(now-marked);
+ if(opacity>0){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=opacity;ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
 function headPoint(r:Ribbon){return paperPoint(r,r.from==='start'?3:r.length-3,r.width/2);}
+function warningOpacity(age:number){return Math.max(0,Math.min(1,(blockedGuideMs-age)/360));}
+function exitWarning(r:Ribbon,blockers:Ribbon[],time:number){
+ if(!blockers.length)return;
+ const exit=paperPoint(r,r.from==='start'?r.length:0,r.width/2),path=pathPolygon(r);
+ const contacts=blockers.flatMap(b=>{
+  const patch=polygonIntersection(paperPolygon(b),path);
+  if(!patch.length)return [];
+  const point=patch.reduce((p,q)=>({x:p.x+q.x/patch.length,y:p.y+q.y/patch.length}),{x:0,y:0});
+  return [{id:b.id,point,distance:Math.hypot(point.x-exit.x,point.y-exit.y)}];
+ }).sort((a,b)=>a.distance-b.distance);
+ return contacts.length?{r,time,exit,contacts}:undefined;
+}
+function drawExitWarning(now:number){
+ if(!pathHint)return;
+ const alpha=warningOpacity(now-pathHint.time),contact=pathHint.contacts.find(item=>!removed.has(item.id));
+ if(!alpha||!contact)return;
+ const {exit}=pathHint,{point}=contact,unit=1/layout.boardScale;
+ ctx.save();ctx.globalAlpha=alpha;
+ ctx.beginPath();ctx.moveTo(exit.x,exit.y);ctx.lineTo(point.x,point.y);
+ ctx.setLineDash([5*unit,4*unit]);ctx.strokeStyle='#fff3d2';ctx.lineWidth=4.5*unit;ctx.stroke();
+ ctx.strokeStyle='#a3563b';ctx.lineWidth=2*unit;ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.ellipse(point.x,point.y,6*unit,6*unit,0,0,Math.PI*2);
+ ctx.lineWidth=3.5*unit;ctx.strokeStyle='#fff3d2';ctx.stroke();
+ ctx.lineWidth=1.6*unit;ctx.strokeStyle='#a3563b';ctx.stroke();
+ ctx.restore();
+}
 // The two eyelets sit on the paper surfaces; the bent wire bridges them beside the roll heads.
 let clasp:{level:Level;first:Ribbon;second:Ribbon;a:{x:number;y:number};b:{x:number;y:number}}|undefined;
 function drawClip(now:number){
@@ -185,7 +217,7 @@ function contactShadow(r:Ribbon){
  ctx.save();ctx.beginPath();for(const b of lower)paperPath(b);ctx.clip();ctx.beginPath();paperPath(r);
  ctx.strokeStyle='#49312416';ctx.lineWidth=12;ctx.stroke();ctx.strokeStyle='#49312438';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#39291f80';ctx.lineWidth=2;ctx.stroke();ctx.restore();
 }
-function visibleBlockedTag(now:number){return blockedTag&&now-blockedTag.time<1600?blockedTag:undefined;}
+function visibleBlockedTag(now:number){return blockedTag&&now-blockedTag.time<blockedGuideMs?blockedTag:undefined;}
 function drawBlockedTag(now:number){
  const tag=visibleBlockedTag(now);if(!tag)return;
  const {r,reason}=tag;
@@ -206,13 +238,13 @@ function drawBlockedTag(now:number){
 }
 function draw(now:number,showBlockedTag:boolean,guide?:BoardGuide,showEffects=true){
  ctx.save();ctx.translate(layout.boardX,layout.boardY);ctx.scale(layout.boardScale,layout.boardScale);
- const warning=pathHint&&now-pathHint.time<BLOCKED_MERGE_MS?pathHint:undefined;
- const path=warning?.r??(guide?.path?ordered.find(r=>r.id===guide.path):undefined);
- if(path){const points=pathPolygon(path);ctx.save();ctx.globalAlpha=warning?.5*(1-(now-warning.time)/BLOCKED_MERGE_MS):.58;ctx.strokeStyle=warning?'#65543c':'#a86c2c';ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}
+ const path=guide?.path&&ordered.find(r=>r.id===guide.path);
+ if(path){const points=pathPolygon(path);ctx.save();ctx.globalAlpha=.58;ctx.strokeStyle='#a86c2c';ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}
  // removed立即退出在场层；收卷残影单独放底层，下一条当帧露出且可操作。
  for(const r of ordered)if(rolls.has(r.id))ribbon(r,now);
  for(const r of ordered)if(!removed.has(r.id)){contactShadow(r);ribbon(r,now,guide?.pressed===r.id);}
  drawClip(now);
+ if(showBlockedTag)drawExitWarning(now);
  if(showEffects){effects.advance(now);drawPaperEffects(ctx,effects.state(),now,host.reducedMotion);}
  if(showBlockedTag){guideRings(now,guide);if(!guide?.ring&&!guide?.kraft)hand(now,blockedTag&&now-blockedTag.time<900?undefined:guide?.head);}
  ctx.restore();

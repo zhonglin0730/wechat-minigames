@@ -1,9 +1,9 @@
 import type {Level} from './game';
-import {before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,trayMainLevels} from '../content/tray-main';
+import {before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,trayMainLevels} from '../content/tray-main';
 import {TRAY_MAIN_EXTENSION_SECONDS} from '../content/tray-main-extension';
 import {replayStorage,storageClear,type Capacity,type StorageEvent} from './storage-game';
 import {strategyIdentity} from './strategy-session';
-export interface MainTrayRun {level:number;challengeId:string;initialCapacity:Capacity;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;}
+export interface MainTrayRun {level:number;challengeId:string;initialCapacity:Capacity;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;}
 export interface MainTrayData {version:1;content:string;current:MainTrayRun|null;expandedLevels:number[];bestTimes:Record<number,number>;}
 const identity=(levels:Level[])=>strategyIdentity(levels.map(l=>({id:l.id,stages:[l]})));
 const oldClipBoards=new WeakMap<Level,Level>();
@@ -25,7 +25,8 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
  const vaseMigration=levels===trayMainLevels&&d?.content!==content&&d?.content===identity(beforeVaseTrayMainLevels);
  const windowMigration=levels===trayMainLevels&&d?.content!==content&&d?.content===identity(beforeWindowTrayMainLevels);
  const difficultyMigration=levels===trayMainLevels&&d?.content!==content&&d?.content===identity(beforeDifficultyTrayMainLevels);
- const otherVersion=d?.content!==content&&!migrating&&!openingMigration&&!old81Run&&!vaseMigration&&!windowMigration&&!difficultyMigration;
+ const hardeningMigration=levels===trayMainLevels&&d?.content!==content&&d?.content===identity(beforeHardeningTrayMainLevels);
+ const otherVersion=d?.content!==content&&!migrating&&!openingMigration&&!old81Run&&!vaseMigration&&!windowMigration&&!difficultyMigration&&!hardeningMigration;
  const historicalWithoutClip=otherVersion&&(compatible.some(deck=>d?.content===identity(deck))||
    !!oldOpeningDeck&&d?.content===identity(oldOpeningDeck.map(beforeClipLevel)));
  const beforeClipDeck=historicalWithoutClip||otherVersion&&levels.some(l=>l.clip)&&d?.content===identity(levels.map(beforeClipLevel));
@@ -53,8 +54,12 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
   // A historical run keeps its former clock as well as its original geometry and colors.
   if((difficultyMigration||windowMigration||vaseMigration||old81Run)&&!earlierBoard&&!current.beforeWindow)
    current={...current,beforeDifficulty:true};
+  const olderClock=earlierBoard||current.beforeWindow||current.beforeDifficulty;
+  if(r.beforeHardening!==undefined&&(r.beforeHardening!==true||olderClock||!oldOpeningDeck))throw Error('invalid-tray-hardening');
+  if(hardeningMigration&&!olderClock)current={...current,beforeHardening:true};
   const active=(current.previousPalette?previous!:current.beforeOpening?oldOpeningDeck!:current.before81?before81TrayMainLevels:
-   current.beforeVase?beforeVaseTrayMainLevels:current.beforeWindow?beforeWindowTrayMainLevels:current.beforeDifficulty?beforeDifficultyTrayMainLevels:levels)[n];
+   current.beforeVase?beforeVaseTrayMainLevels:current.beforeWindow?beforeWindowTrayMainLevels:current.beforeDifficulty?beforeDifficultyTrayMainLevels:
+   current.beforeHardening?beforeHardeningTrayMainLevels:levels)[n];
   const l=active&&current.beforeClip?beforeClipLevel(active):active;
   if(!l||!Number.isInteger(r.level)||!/^challenge-\d+$/.test(r.challengeId)||![7,8].includes(r.initialCapacity)||!Number.isFinite(r.elapsedMs)||r.elapsedMs<0||!Array.isArray(r.events)||r.events.length>20000||r.hint!==undefined&&!l.ribbons.some(p=>p.id===r.hint))throw Error('invalid-tray-run');
   for(const e of r.events)if(!e||!['take','blocked','undo','expand','shuffle'].includes(e.kind)||('id' in e&&typeof e.id!=='string'))throw Error('invalid-tray-event');
@@ -66,11 +71,14 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
 export function formatRunTime(ms:number){const seconds=Math.floor(ms/1000);return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
 // 每关独立时限，存档仍保存已用时间；退出和辅助不能刷新倒计时。
 const timeLimits=[45,50,55,65,75,75,80,90,90,90,95,100,100,105,110,115,115,120,120,120,...TRAY_MAIN_EXTENSION_SECONDS];
-export function mainTimeLimitMs(level:number,previousPalette=false,legacyBoard=false){
+export function mainTimeLimitMs(level:number,previousPalette=false,legacyBoard=false,beforeHardening=false){
  if(previousPalette||legacyBoard||level<9)return (previousPalette&&level===5?70:previousPalette&&level===8?85:timeLimits[level-1])*1000;
- const board=trayMainLevels[level-1];
+ const board=(beforeHardening?beforeHardeningTrayMainLevels:trayMainLevels)[level-1];
  const moves=board.ribbons.length-Number(!!board.clip);
  const secondsPerMove=5-(level-9)*.006;
- return Math.round(moves*secondsPerMove)*1000;
+ if(beforeHardening)return Math.round(moves*secondsPerMove)*1000;
+ const timeFactor=1-Math.min(.51,.14+(level-9)*.031);
+ // The shortest mid/late board is 15 moves; three seconds per move keeps the 45-second floor.
+ return Math.floor(moves*Math.max(3,secondsPerMove*timeFactor)*1000);
 }
 export const formatCountdown=(ms:number)=>formatRunTime(Math.ceil(Math.max(0,ms)/1000)*1000);

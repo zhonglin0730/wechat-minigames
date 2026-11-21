@@ -1,7 +1,7 @@
-import {trayMainLevels} from './tray-main';
+import {beforeHardeningTrayMainLevels} from './tray-main';
 import type {FeaturedTrayQuestion} from '../core/daily';
 
-/** 精选沿用主线盘面，纸卷 ID 与主线一致，成绩与挑战记录由题日隔离。 */
+/** 当日选中的题和历史挑战沿用已发布的七格盘，避免在途取卷记录随主线重排失效。 */
 export function featuredTrayLevel(question:FeaturedTrayQuestion){
- return trayMainLevels[Number(question.questionId.slice(5))-1];
+ return beforeHardeningTrayMainLevels[Number(question.questionId.slice(5))-1];
 }

@@ -1,5 +1,6 @@
 import {expect,it,vi} from 'vitest';
 import {createProduct} from '../src/render/product';
+import {createGame} from '../src/render/game';
 import {createEffects,drawPaperEffects} from '../src/render/effects';
 import {paperFont} from '../src/render/typography';
 import {paperMainLevels} from '../src/content/paper-main';
@@ -23,6 +24,25 @@ function setup(reducedMotion=false){
  const tap=(id:string)=>{const s=app.state(),p=visibleEndPoint(s.ribbons,new Set(s.removed),id),q=boardPoint(p.x,p.y,s.layout);app.pointerDown(1,q.x,q.y);app.pointerUp(1,q.x,q.y);tick(400);};
  return {app,tick,tap,ctx,texts,fonts,save,durable:()=>durable,allow:(value:boolean)=>allowed=value};
 }
+it('远处出口挡纸在动画后仍有连线，移开后立刻清除',()=>{
+ const {ctx}=setup(true);
+ let now=0;
+ const ribbon={id:'roll',x:36,y:240,length:92,width:24,axis:'h',from:'start',z:1,color:0} as const;
+ const gate={...ribbon,id:'gate',x:260,length:60,z:0};
+ const game=createGame(ctx,{paperTap:true,reducedMotion:true,now:()=>now,update(){},sound:{enabled:false,unlock(){},play(){}}},[{id:1,ribbons:[ribbon,gate]}]);
+ game.resize(352,510);
+ const tap=(x:number,y:number)=>{const l=game.state().layout;return game.input(l.boardX+x*l.boardScale,l.boardY+y*l.boardScale);};
+ expect(tap(54,252)).toBe(true);
+ expect(game.state().feedback).toMatchObject({path:'roll',highlighted:['gate']});
+ now=1100;vi.mocked(ctx.moveTo).mockClear();vi.mocked(ctx.lineTo).mockClear();
+ game.draw(now,true);
+ expect(ctx.moveTo).toHaveBeenCalledWith(128,252);
+ expect(ctx.lineTo).toHaveBeenCalledWith(290,252);
+ now=1600;vi.mocked(ctx.lineTo).mockClear();game.draw(now,true);
+ expect(ctx.lineTo).not.toHaveBeenCalledWith(290,252);
+ now=1800;expect(tap(275,252)).toBe(true);
+ expect(game.state().feedback.path).toBeUndefined();
+});
 it('首页矮窗口：标题不碰导航，操作和底部状态完整处于安全区',()=>{
  const t=setup();for(const [w,h] of [[320,568],[390,600],[460,600],[390,844],[460,900]]){
   t.app.resize(w,h,8,8);t.tick();const l=productLayout(w,h,8,8);

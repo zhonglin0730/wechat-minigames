@@ -5,18 +5,18 @@ import {dirname} from 'node:path';
 const source=await build({stdin:{contents:`
  export {auditMainlineDifficulty} from './scripts/mainline-difficulty';
  export {mainTimeLimitMs} from './src/core/main-tray';
- export {trayMainLevels,beforeDifficultyTrayMainLevels} from './src/content/tray-main';
+ export {trayMainLevels,beforeHardeningTrayMainLevels} from './src/content/tray-main';
 `,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const game=await import('data:text/javascript;base64,'+Buffer.from(source.outputFiles[0].contents).toString('base64'));
 
-function audit(level,legacy){
+function audit(level,beforeHardening){
  const {chance,matching,lookahead,...metrics}=game.auditMainlineDifficulty(level);
- const seconds=game.mainTimeLimitMs(level.id,false,legacy)/1000;
+ const seconds=game.mainTimeLimitMs(level.id,false,false,beforeHardening)/1000;
  return {...metrics,seconds,secondsPerMove:Math.round(seconds/metrics.moves*1000)/1000,
   random:chance/100,matching:matching/100,lookahead:lookahead/100};
 }
-const path=process.argv[2]??'artifacts/paper-v1/curve-audit/difficulty.json';
-const rows=game.trayMainLevels.map((level,i)=>({level:level.id,before:audit(game.beforeDifficultyTrayMainLevels[i],true),after:audit(level,false)}));
+const path=process.argv[2]??'artifacts/paper-v1/hardening-audit/difficulty.json';
+const rows=game.trayMainLevels.map((level,i)=>({level:level.id,before:audit(game.beforeHardeningTrayMainLevels[i],true),after:audit(level,false)}));
 await mkdir(dirname(path),{recursive:true});
 await writeFile(path,JSON.stringify(rows,null,2));
 for(let i=0;i<rows.length;i+=10){
