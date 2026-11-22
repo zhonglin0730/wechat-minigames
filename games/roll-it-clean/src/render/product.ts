@@ -37,7 +37,8 @@ import { catPersonalityCopy,paperCopy } from '../copy';
 import { productLayout,trayPlayLayout,trayHomeLayout,resultLayout,clearLayout,pauseLayout,settingsLayout,assistLayout,bookLayout,recruitmentLayout,noticeLayout, type Rect } from './layout';
 import type { ArtAssets, CanvasContext, GameAudio, MusicPlayback, MusicTrack } from './types';
 import {paperMount,paperPaw,paperTicket,paperCraftStamp,paperInvitation,paperHourglass,paperSprig,paperSpeech,paperSlip,paperModalCard,paperNavIcon,paperTitle,type PaperNavIcon} from './paper-ui';
-import {paperBundle,paperPrize,printedBundle} from './storage-art';
+import {paperBundle,paperPrize} from './storage-art';
+import {keepsakeCraft} from '../content/paper-keepsakes';
 import {paperKeepsake,hasKeepsakeArt,createRoomLight,drawRoomKeepsakes,drawRoomPropEffect,roomInteractions,roomPropCooldown,roomPropDuration} from './room-life';
 import {drawRoomBackdrop,drawRoomThumb,roomBackdropImage} from './room-backdrop';
 import {drawCoasterWork,drawVaseWork} from './first-craft';
@@ -81,7 +82,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  let lastMusicTrack:MusicTrack='lazy';
  let matSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,matMaterial=host.art.images.materials,roomImage=host.art.images.environments,roomDetails=host.art.images.roomDetails,roomScene=1;
  let dioramaImage=roomBackdropImage(host.art,1),dioramaMode='';
- let packedSurface:ReturnType<NonNullable<ProductHost['createSurface']>>|undefined,packedImage=host.art.images.packedPaper;
+
  const companionPerformance=createCatPerformance();let performanceSession='',catTime=0,firstOrangeRun=false,firstCalicoRun=false,queuedPet=false;
  function syncCatPerformance(){
   const session=`${challengeId??'home'}:${companionCat}`;
@@ -511,8 +512,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const goal=goals.find(g=>g.level>highest);
   const coasterWork=goal?.kind==='decor'&&goal.scene===1&&goal.index===0&&highest>0?highest:0;
   const vaseWork=highest>=5&&highest<WINDOW_VASE.mainLevel?highest:0;
+  const remaining=goal?goal.level-highest:0;
+  const lateWork=goal?.kind==='decor'&&goal.scene>1&&remaining>=1&&remaining<=4?
+   {step:5-remaining,scene:goal.scene,slot:goal.index,...keepsakeCraft(goal.scene,goal.index)}:undefined;
   const windowCraft:'coaster'|'vase'|undefined=decor?.id==='decor_c1_1'?'coaster':decor?.id===WINDOW_VASE.id?'vase':undefined;
-  return {cat,decor,tickets,goal,coasterWork,vaseWork,windowCraft,remaining:goal?goal.level-highest:0,placed:!!decor&&sceneDisplay.enabledDecorIds.includes(decor.id)};
+  return {cat,decor,tickets,goal,coasterWork,vaseWork,windowCraft,lateWork,remaining,placed:!!decor&&sceneDisplay.enabledDecorIds.includes(decor.id)};
  }
  function rewardPlaceLabel(reward:ReturnType<typeof clearRewards>){
   if(!reward.placed)return clearCopy.place;
@@ -887,19 +891,6 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    ctx.fillStyle='#f5f2e944';ctx.fillRect(0,0,360,layout.height);
   }
  }
- function clearBundle(r:Rect){
-  const height=r.w*213/283;
-  if(printedBundle(ctx,host.art,lastBundleColor??0,{x:r.x,y:r.y+r.h-height,w:r.w,h:height}))return;
-  const image=host.art.images.packedPaper;
-  if(!image||!host.createSurface){paperBundle(ctx,host.art,lastBundleColor??2,r);return;}
-  if(!packedSurface||packedImage!==image){
-   packedImage=image;packedSurface=host.createSurface(image.width,image.height);const c=packedSurface.ctx;
-   c.drawImage(image,0,0,image.width,image.height);c.globalCompositeOperation='destination-in';
-   for(const [dx,dy] of [[image.width,0],[0,image.height]]){const fade=c.createLinearGradient(0,0,dx,dy);fade.addColorStop(0,'#0000');fade.addColorStop(.08,'#000');fade.addColorStop(.92,'#000');fade.addColorStop(1,'#0000');c.fillStyle=fade;c.fillRect(0,0,image.width,image.height);}
-   c.globalCompositeOperation='source-over';
-  }
-  const h=r.w*image.height/image.width;ctx.drawImage(packedSurface.image,r.x,r.y+r.h-h,r.w,h);
- }
  function drawHeader(...dividers:number[]){
   const {x,y,w}=layout.header;
   paperSlip(ctx,host.art,{x,y:y+3,w,h:44});
@@ -1110,6 +1101,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    paperBundle(ctx,host.art,parcel.color,{x:point.x+grip.x-12,y:point.y+grip.y-9,w:24,h:18});
   }
  }
+ function drawLastBundle(level:number,x:number,foot:number,w:number){
+  const color=deliveredBundles.at(-1)?.color??packedColors(activeTrayLevel(level),trayBoard.removed).at(-1);
+  const h=w*213/283;
+  if(color!==undefined)paperBundle(ctx,host.art,color,{x,y:foot-h,w,h});
+ }
  function drawEnding(scene:number){
   const r=resultLayout(layout.height,layout.top,layout.bottom),heroY=r.panel.y+86,foot=r.statsY-22;
   const cat={x:74,y:heroY,w:164,h:foot-heroY};
@@ -1117,13 +1113,20 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   text(clearCopy.clearedCount(Object.keys(progress.bests).length),180,r.noteY+10,14,paperPalette.muted);
   ctx.fillStyle='#ae91652a';ctx.beginPath();ctx.ellipse(178,foot+1,114,10,0,0,Math.PI*2);ctx.fill();
   roomDecor(cat,scene,true);catPortrait(companionCat,cat);
-  clearBundle({x:212,y:foot-64,w:73,h:64});
+  drawLastBundle(game.state().level,212,foot,73);
   paperSlip(ctx,host.art,{x:64,y:r.statsY,w:232,h:61});
   text(copy.totalLabel,85,r.statsY+35,14,paperPalette.muted,'left');
   text(String(totalScore(progress.bests)),274,r.statsY+41,32,paperPalette.ink,'right');
  }
  function coasterStage(reward:ReturnType<typeof clearRewards>){return saved?(reward.windowCraft==='coaster'?5:reward.coasterWork):0;}
  function coasterCatRect(r:ReturnType<typeof clearLayout>):Rect{return {...r.cat,x:38,w:177};}
+ function craftProgress(x:number,y:number,step:number){
+  for(let i=0;i<5;i++){
+   ctx.fillStyle=i<step?paperPalette.teal:'#d9c8a8';
+   paperCutPath(ctx,{x:x+i*16,y,w:12,h:5},1);ctx.fill();
+  }
+  text(firstCraftCopy.step(step),x+86,y+6,10,paperPalette.muted,'left');
+ }
  function drawClear(){
   const r=clearLayout(layout.height,layout.top,layout.bottom),s=gameView(),reward=clearRewards(),card=r.reward;
   const stage=coasterStage(reward),cat=stage?coasterCatRect(r):r.cat;
@@ -1148,7 +1151,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    ctx.save();ctx.fillStyle='#a38c6320';ctx.beginPath();ctx.ellipse(181,foot-2,91,8,0,0,Math.PI*2);ctx.fill();ctx.restore();
    roomDecor(cat,sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1);
   }
-  if(!reward.windowCraft&&!reward.coasterWork&&!reward.vaseWork)clearBundle({x:218,y:foot-bundleWidth*.75,w:bundleWidth,h:bundleWidth*.75});
+  if(!reward.windowCraft&&!reward.coasterWork&&!reward.vaseWork)drawLastBundle(s.level,218,foot,bundleWidth);
   ctx.save();const reveal=host.reducedMotion?1:1-(1-Math.max(0,Math.min(1,(catTime-clearedAt)/440)))**3;
   ctx.translate(joined?0:(1-reveal)*16,joined?(1-reveal)*12:0);ctx.globalAlpha=.5+.5*reveal;
   interactiveCat(cat,0,joined?.id);ctx.restore();
@@ -1177,10 +1180,12 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   const split=!!(reward.decor||reward.vaseWork)&&reward.tickets>0;
   const cards=rewardRects(card,split);
-  function rewardCard(box:Rect,kind:'decor'|'ticket'|'cat'|'goal',name:string,note:string){
+  function rewardCard(box:Rect,kind:'decor'|'ticket'|'cat'|'goal'|'work',name:string,note:string){
    if(kind==='goal'){ctx.save();ctx.fillStyle='#dec9a133';round(box,12);ctx.fill();ctx.restore();}
+   else if(kind==='work')paperSlip(ctx,host.art,box,'light');
    else paperButton(ctx,box,false,host.art);
    const icon=split?{x:box.x+7,y:box.y+14,w:32,h:32}:{x:box.x+9,y:box.y+7,w:54,h:52};
+   const step=kind==='work'?reward.lateWork!.step:kind==='decor'&&reward.decor!.chapterId>1?5:0;
    if(kind==='decor'){
     const d=reward.decor!,blend=reward.windowCraft==='vase'&&!host.reducedMotion?Math.min(1,Math.max(0,(catTime-clearedAt-140)/280)):1;
     if(blend<1){
@@ -1192,24 +1197,42 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     if(!keepsake(d.chapterId,d.slotIndex-1,icon))paperPaw(ctx,icon.x+icon.w/2,icon.y+icon.h/2,24,paperPalette.ochre);
     ctx.restore();
    }
+   else if(kind==='work'){
+    const {scene,slot}=reward.lateWork!;
+    const source=host.art.images[`keepsakesC${scene as 2|3|4|5|6}`];
+    paperSlip(ctx,host.art,icon,'recessed');
+    const composition={x:icon.x+4,y:icon.y+3,w:icon.w-8,h:icon.h-6};
+    ctx.save();ctx.globalAlpha=.57+step*.065;
+    if(!drawSilhouette('work-'+scene+'-'+slot,source,composition,(c,r)=>paperKeepsake(c,host.art,scene,slot,r)))
+     paperPaw(ctx,icon.x+icon.w/2,icon.y+icon.h/2,20,paperPalette.ochre);
+    ctx.restore();
+   }
    else if(kind==='cat')paperPaw(ctx,icon.x+28,icon.y+27,36,paperPalette.ochre);
    else if(kind==='goal'&&reward.vaseWork)drawVaseWork(ctx,icon,reward.vaseWork);
    else if(kind==='goal'&&reward.goal?.kind==='decor'){ctx.save();ctx.globalAlpha=.65;if(!keepsake(reward.goal.scene,reward.goal.index,icon))paperPaw(ctx,icon.x+icon.w/2,icon.y+icon.h/2,24,paperPalette.ochre);ctx.restore();}
    else paperTicket(ctx,host.art,{...icon,y:icon.y+7,w:split?34:64,h:split?22:38});
    const labelX=box.x+(split?45:82);
-   text(name,labelX,box.y+(split&&kind==='decor'?30:27),split?13:16,paperPalette.ink,'left');
-   text(note,labelX,box.y+48,split?11:12,kind==='goal'||(kind==='decor'&&reward.placed)?paperPalette.muted:paperPalette.teal,'left');
+   text(name,labelX,box.y+(step?23:split&&kind==='decor'?30:27),split?13:16,paperPalette.ink,'left');
+   text(note,labelX,box.y+(step?39:48),split?11:12,kind==='goal'||kind==='work'||(kind==='decor'&&reward.placed)?paperPalette.muted:paperPalette.teal,'left');
+   if(step)craftProgress(split?box.x+10:labelX,box.y+51,step);
    if(kind==='decor'){
     const width=split?56:65;
-    paperCraftStamp(ctx,host.art,{x:box.x+box.w-width-8,y:box.y+1,w:width,h:width*.3},clearCopy.craftStamp);
+    const stampY=box.y+(split&&step?-7:1);
+    paperCraftStamp(ctx,host.art,{x:box.x+box.w-width-8,y:stampY,w:width,h:width*.3},clearCopy.craftStamp);
    }
   }
   if(!saved)rewardCard(card,'goal',playWords.saveError,words.retrySave);
-  else if(reward.decor)rewardCard(cards.decor,'decor',reward.decor.name,sceneNotice===sceneWords.saveFailed?sceneNotice:rewardPlaceLabel(reward));
+  else if(reward.decor){
+   const decor=reward.decor,late=decor.chapterId>1,action=rewardPlaceLabel(reward);
+   const craft=late?keepsakeCraft(decor.chapterId,decor.slotIndex-1):undefined;
+   const note=craft&&!reward.placed&&!split?`${craft.method} · ${action}`:action;
+   rewardCard(cards.decor,'decor',craft?.name??decor.name,sceneNotice===sceneWords.saveFailed?sceneNotice:note);
+  }
   else if(reward.vaseWork)rewardCard(cards.decor,'goal',WINDOW_VASE.name,vaseCraftCopy.steps[reward.vaseWork-5]);
   if(saved&&reward.tickets)rewardCard(cards.ticket,'ticket',clearCopy.tickets(reward.tickets),clearCopy.recruit+' ›');
   if(saved&&!reward.decor&&!reward.vaseWork&&!reward.tickets){
    if(reward.cat)rewardCard(card,'cat',clearCopy.catArrived(catRules.cats.find(c=>c.id===reward.cat)!.name),clearCopy.catNote);
+   else if(reward.lateWork)rewardCard(card,'work',reward.lateWork.name,reward.lateWork.method);
    else if(reward.goal)rewardCard(card,'goal',reward.goal.name,clearCopy.distance(reward.remaining));
    else {paperPaw(ctx,180,card.y+15,20,'#ad9a75');text(catPersonalityCopy[companionCat].win[0],180,card.y+49,14,paperPalette.muted);}
   }
@@ -1218,6 +1241,24 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   text(improved?playWords.fastestTime:clearCopy.time,276,r.statsY,12,improved?paperPalette.teal:paperPalette.muted);
   text(formatRunTime(runElapsed),276,r.statsY+29,23);
   text(copy.total(s.total),180,r.timeY,13,paperPalette.muted);
+ }
+ const silhouettes=new Map<string,{source:unknown;image:unknown}>();
+ function drawSilhouette(key:string,source:unknown,r:Rect,paint:(c:CanvasContext,box:Rect)=>void){
+  if(!host.createSurface||!source)return false;
+  let cached=silhouettes.get(key);
+  if(!cached||cached.source!==source){
+   const size=36,surface=host.createSurface(size,size),c=surface.ctx,box={x:2,y:2,w:size-4,h:size-4};
+   paint(c,box);
+   c.globalCompositeOperation='source-in';
+   const tint=c.createLinearGradient(0,0,0,size);
+   tint.addColorStop(0,'#9d7147');tint.addColorStop(.15,'#b0885e');tint.addColorStop(1,'#d7b887');
+   c.fillStyle=tint;c.fillRect(0,0,size,size);
+   c.globalCompositeOperation='source-over';
+   cached={source,image:surface.image};silhouettes.set(key,cached);
+  }
+  ctx.save();ctx.shadowColor='#fff7de';ctx.shadowOffsetY=1;ctx.shadowBlur=1;
+  ctx.drawImage(cached.image,r.x,r.y,r.w,r.h);ctx.restore();
+  return true;
  }
  function drawCollection(){
   const v=collectionView()!,y=layout.header.y,b=book();
@@ -1842,7 +1883,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     paperSlip(ctx,host.art,{x:c.x,y:c.y+3,w:c.w,h:c.h-6},active?'active-soft':'recessed');
     text(active?`✓  ${c.label}`:c.label,c.x+c.w/2,c.y+c.h/2+5,14,active?paperPalette.teal:paperPalette.muted,'center',active);ctx.restore();continue;
    }
-   if(!quiet&&!c.id.startsWith('scene-preview-'))paperButton(ctx,c,!!c.primary&&!c.disabled,host.art,!!c.disabled);
+   if(clearLink)paperSlip(ctx,host.art,{x:c.x+2,y:c.y+4,w:c.w-4,h:c.h-8},'light');
+   else if(!quiet&&!c.id.startsWith('scene-preview-'))paperButton(ctx,c,!!c.primary&&!c.disabled,host.art,!!c.disabled);
    if(c.id==='next'&&screen==='win'&&trayActive()&&game.state().level<=5&&!host.reducedMotion){
     const t=(catTime-clearedAt-1100)/550;
     if(t>=0&&t<1){
@@ -1853,7 +1895,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
      ctx.fillStyle=shine;ctx.fillRect(c.x,c.y,c.w,c.h);ctx.restore();
     }
    }
-   text(c.label,c.x+c.w/2,c.id.startsWith('scene-preview-')?c.y+c.h-7:c.y+c.h/2+(c.primary?6:5),c.fontSize??(clearLink?14:c.primary?19:16),c.disabled?paperPalette.muted:c.primary?'#fffaf0':clearLink?paperPalette.muted:paperPalette.ink);ctx.restore();
+   text(c.label,c.x+c.w/2,c.id.startsWith('scene-preview-')?c.y+c.h-7:c.y+c.h/2+(c.primary?6:5),c.fontSize??(clearLink?14:c.primary?19:16),c.disabled?paperPalette.muted:c.primary?'#fffaf0':paperPalette.ink);ctx.restore();
   }
   ctx.restore();
  }

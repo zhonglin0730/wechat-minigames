@@ -221,6 +221,24 @@ describe('统一主线收纳',()=>{
   expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe(clearCopy.nextNumber(2));
   t.tick(0);expect(t.texts).toContain(firstCraftCopy.steps[0]);
  });
+ it('后续手作随最高首通展示工序，完成时盖章，结算复用最后一包的色格',()=>{
+  const recruitment=emptyRecruitmentData(CAT_COLLECTION_V2);
+  recruitment.collection.highestMainLevelCleared=23;
+  const p={...parseProgress(undefined,{},'off',100),currentLevel:24,unlockedLevel:24,tutorialDone:true,recruitmentData:recruitment};
+  const bundles={width:1698,height:213},stamp={width:240,height:72};
+  const t=boot(p,false,{packedBundles:bundles,uiStampCraft:stamp});
+  const rendered:number[]=[];
+  t.ctx.drawImage=(image,...args)=>{if(image===bundles)rendered.push(args[0]/283);};
+  t.app.activate('start');t.clear();rendered.length=0;t.tick(0);
+  const first=t.app.state();
+  expect(t.texts).toEqual(expect.arrayContaining(['卡纸笔筒','围合厚卡纸','4 / 5']));
+  expect(t.texts).not.toContain(clearCopy.craftStamp);
+  expect(rendered).toEqual([first.ribbons.find(r=>r.id===first.removed.at(-1))!.color]);
+  t.app.activate('next');t.clear();t.tick(0);
+  expect(t.texts).toEqual(expect.arrayContaining(['卡纸笔筒','5 / 5',clearCopy.craftStamp]));
+  t.app.activate('next');t.clear();t.tick(0);
+  expect(t.texts).toEqual(expect.arrayContaining(['纸卷托盘','折四边，压底','1 / 5']));
+ });
  it('第 9 关末格提示对应可通关的同色三卷，退出续玩仍能打包',()=>{
   const t=boot({...level18(),currentLevel:9,unlockedLevel:9});t.app.activate('start');
   for(const n of [9,11,14,13,3,15])t.tap(`m9-${n}`);
