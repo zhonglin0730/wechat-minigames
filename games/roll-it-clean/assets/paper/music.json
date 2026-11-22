@@ -8,5 +8,20 @@
     "file": "bgm-afternoon-paper-room.mp3",
     "bytes": 512186,
     "sha256": "a517ac0421c9497962fe159ccadcbb1bcd5cf91bd66fa5c1fe42938a7371f2f9"
+  },
+  "living": {
+    "file": "bgm-ch3-living-room.mp3",
+    "bytes": 480260,
+    "sha256": "c11c64917ec79d031151060979c6e83545dcf9fb56dd592ad9e63a5ac4ee835b"
+  },
+  "balcony": {
+    "file": "bgm-ch4-plant-balcony.mp3",
+    "bytes": 479008,
+    "sha256": "e4e04f5637c43d03ce3117d755d139724d087647ba2dbce1e23ab005f4def110"
+  },
+  "tea": {
+    "file": "bgm-ch5-tea-room.mp3",
+    "bytes": 422042,
+    "sha256": "9bae6cd31afb0af4d58f0819d06465cd8058ed93289085760d786e4a1f139054"
   }
 }

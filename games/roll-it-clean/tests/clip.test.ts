@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {trayMainLevels} from '../src/content/tray-main';
-import {auditOrders,blockers,ribbonObstruction,solve,tryRemove,validateLevel} from '../src/core/game';
+import {auditOrders,blockers,clipFor,clipPairs,ribbonObstruction,solve,tryRemove,validateLevel} from '../src/core/game';
 import {beforeClipLevel,parseMainTray} from '../src/core/main-tray';
 import {createStorageSolver,emptyStorageBoard,replayStorage,storageTakeFits,storageTakeSteps,storageStep} from '../src/core/storage-game';
 
@@ -8,18 +8,35 @@ const trials=trayMainLevels.filter(l=>l.clip);
 const [tutorial,blockedTrial,rescueTrial]=trials;
 const take=(id:string)=>({kind:'take' as const,id});
 
-it('仅三关配对，几何求解和七、八格收纳均以整对为一步',()=>{
- expect(trials.map(l=>l.id)).toEqual([31,54,81]);
- for(const l of trials){
+it('回形针按章节增加，几何求解和七、八格收纳均以整对为一步',()=>{
+ const boards=trayMainLevels.filter(l=>clipPairs(l).length);
+ expect(boards.map(l=>[l.id,clipPairs(l).length])).toEqual([
+  [23,1],[31,1],[42,2],[54,1],[56,2],[81,1],[84,2],[95,2],[100,2],
+ ]);
+ for(const l of boards){
   expect(auditOrders(l).safe).toBe(true);
-  expect(solve(l)).toHaveLength(l.ribbons.length-1);
+  const moves=l.ribbons.length-clipPairs(l).length;
+  expect(solve(l)).toHaveLength(moves);
   for(const size of [7,8] as const){
    const route=createStorageSolver(l).solve([],size)!;
-   expect(route).toHaveLength(l.ribbons.length-1);
+   expect(route).toHaveLength(moves);
    expect(replayStorage(l,route.map(take),size).removed).toHaveLength(l.ribbons.length);
   }
  }
  expect(validateLevel({...tutorial,clip:['unknown',tutorial.clip![0]]})).not.toEqual([]);
+ expect(validateLevel({...tutorial,clips:[tutorial.clip!]})).not.toEqual([]);
+});
+
+it('双夹关只收当前一组，另一组与它的出口不会随点按消失',()=>{
+ const level=trayMainLevels[41],route=createStorageSolver(level).solve()!;
+ const step=route.findIndex(id=>clipFor(level,id)!);
+ const before=replayStorage(level,route.slice(0,step).map(take));
+ const first=clipFor(level,route[step])!,other=clipPairs(level).find(pair=>pair!==first)!;
+ const next=storageStep(level,before,take(route[step]));
+ expect(next.removed.slice(before.removed.length)).toEqual(expect.arrayContaining([...first]));
+ expect(next.removed.slice(before.removed.length)).toHaveLength(2);
+ expect(other.every(id=>!next.removed.includes(id))).toBe(true);
+ expect(createStorageSolver(level).solve(next.removed)).not.toBeNull();
 });
 
 it('开场双卷可点任一端，无打包时一次撤回两卷',()=>{

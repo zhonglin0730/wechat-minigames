@@ -1,8 +1,15 @@
 import { polygonBounds, paperPolygon, pathPolygon, polygonsOverlap } from './geometry';
 export type Ribbon = { id: string; x: number; y: number; length: number; width: number; axis: 'h' | 'v'; from: 'start' | 'end'; color: number; z: number; angle?: number; kraft?: true };
-export type Level = { id: number; ribbons: Ribbon[]; clip?: readonly [string,string] };
+export type ClipPair = readonly [string,string];
+export type Level = { id: number; ribbons: Ribbon[]; clip?: ClipPair; clips?: readonly ClipPair[] };
+export function clipPairs(level:Level):readonly ClipPair[] {
+ return level.clip?[level.clip,...(level.clips??[])]:level.clips??[];
+}
+export function clipFor(level:Level,id:string) {
+ return level.clip?.includes(id)?level.clip:level.clips?.find(pair=>pair.includes(id));
+}
 export function clipPartner(level:Level,id:string) {
- const pair=level.clip;
+ const pair=clipFor(level,id);
  if(pair?.[0]===id)return pair[1];
  if(pair?.[1]===id)return pair[0];
 }
@@ -47,10 +54,13 @@ export function validateLevel(level: Level): string[] {
  }
  for(const a of level.ribbons)for(const b of level.ribbons)
   if(a.id<b.id&&a.z===b.z&&overlaps(a,b))errors.push(`重叠层级不明确: ${a.id}/${b.id}`);
- if(level.clip){
-  const [a,b]=level.clip;
-  if(level.clip.length!==2||!ids.has(a)||!ids.has(b)||a===b)errors.push('回形针需要两条不同的纸带');
+ const clipped=new Set<string>();
+ for(const pair of clipPairs(level)){
+  const [a,b]=pair;
+  if(pair.length!==2||!ids.has(a)||!ids.has(b)||a===b)errors.push('回形针需要两条不同的纸带');
+  else if(clipped.has(a)||clipped.has(b))errors.push('同一条纸带只能连一枚回形针');
   else if(blockers(level,a,new Set()).some(r=>r.id===a||r.id===b))errors.push('回形针两端互相阻挡');
+  clipped.add(a);clipped.add(b);
  }
  return errors;
 }

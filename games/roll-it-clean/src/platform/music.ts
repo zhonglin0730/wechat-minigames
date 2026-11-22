@@ -2,10 +2,13 @@ import manifest from '../../assets/paper/music.json';
 import type {MusicPlayback,MusicTrack} from '../render/types';
 export type {MusicPlayback,MusicTrack} from '../render/types';
 
-export const musicFiles={
+export const musicFiles:Readonly<Record<MusicTrack,string>>={
  lazy:manifest.lazy.file,
  afternoon:manifest.afternoon.file,
-} as const;
+ living:manifest.living.file,
+ balcony:manifest.balcony.file,
+ tea:manifest.tea.file,
+};
 export interface MusicOutput {
  play(track:MusicTrack,volume:number):void|Promise<void>;
  pause():void;

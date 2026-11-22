@@ -34,3 +34,14 @@ export function hardenOpeningLevel(level:Level):Level {
  }
  return {...level,ribbons:ribbons.map((r,i)=>({...r,color:Number(opening.colors[i])}))};
 }
+
+export function retuneSixthLevel(level:Level):Level {
+ if(level.id!==6)return level;
+ const baffles:Ribbon[]=[
+  {id:'m6-13',axis:'h',x:81,y:193,length:204,from:'end',z:0,width:22,color:0},
+  {id:'m6-14',axis:'h',x:51,y:393,length:215,from:'start',z:13,width:23,color:0},
+  {id:'m6-15',axis:'v',x:181,y:120,length:370,from:'end',z:-1,width:23,color:0},
+ ];
+ const colors='432110020424133';
+ return {...level,ribbons:[...level.ribbons,...baffles].map((r,i)=>({...r,color:Number(colors[i])}))};
+}

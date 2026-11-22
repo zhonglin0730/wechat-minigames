@@ -67,7 +67,7 @@ export const windowGuestCopy={
 };
 export const roomPaperCopy=['拨纸鹤','拨色纸','拨纸旗','拨折纸叶','拨纸灯穗','拨纸星'] as const;
 
-export const clipLesson={ready:'点其中一卷，两卷一起收。',locked:'先挪开压纸，让夹子两头都露出来。'};
+export const clipLesson={ready:'点其中一卷，两卷一起收。',locked:'先挪开压纸，让夹子两头都露出来。',separate:'每枚夹子连两卷，架上记得留够格。'};
 
 export const collectionCopy = {
  atlas:'猫咪图鉴',recruitment:'招募',owned:'已拥有',unowned:'已开放 · 未拥有',locked:'未开放',
@@ -114,6 +114,7 @@ export const dailyCopy={
 };
 
 export const sceneCopy={
+ movedIn:(name:string)=>`搬进${name}啦`,
  memorial:'我的小屋',use:'使用这个场景',using:'已设为当前小屋',locked:'场景未开放',empty:'空槽',owned:'已拥有',unowned:'未获得',
  enable:'摆上',disable:'收起',displayed:'已摆上',stored:'已收起',placeholder:'开发占位',appearance:'猫与装饰只换外观，不影响玩法',
  background:'场景背景 · 开发占位',unlock:(n:number)=>`主线第 ${n} 关通关后免费开放`,
@@ -155,7 +156,7 @@ export const mainPlayCopy={
  noHint:'先撤回一卷试试。',saveError:'没存上，再点一次。',
  pack:(n:number)=>`收好 ${n} 包`,total:'总分',
  firstRoll:'点一条纸，卷进架子。',secondRoll:'再卷一条同色的。',thirdRoll:'还差一卷，就能打包。',
- lessonLayer:'先卷压在上面的那条。',lessonExit:'先卷走挡在出口的一条。',lessonExitClear:'卷走这条，出口就通了。',lessonMatch:'架上这两卷，等一卷同色。',
+ lessonLayer:'先卷压在上面的那条。',lessonExit:'先卷走挡在出口的一条。',lessonExitClear:'卷走这条，出口就通了。',lessonMatch:'架上这两卷，等一卷同色。',lessonTwoColors:'先卷这条，给同色的第三卷开路。',
 };
 
 export const pageCopy={

@@ -17,16 +17,16 @@ const musicAssets=readMusicAssets();
 const {outputFiles:[paperConfig]}=await build({entryPoints:['src/platform/paper.ts'],bundle:true,format:'esm',write:false});
 const {paperFiles,paperPackageFor}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
 if(assets.length!==Object.keys(paperFiles).length||assets.some(({name,file})=>paperFiles[name]!==file))throw Error('纸艺资源清单和加载表不一致');
-const subpackages=['paper','paper-more','paper-rooms'].map(name=>({name,root:name+'/'}));
+const subpackages=['paper','paper-more','paper-rooms','paper-audio'].map(name=>({name,root:name+'/'}));
 for(const {root} of subpackages){
  await rm(`${directory}/${root}`,{recursive:true,force:true});
  await mkdir(`${directory}/${root}`,{recursive:true});
- await writeFile(`${directory}/${root}game.js`,'// 纸艺美术分包，仅资源。\n');
+ await writeFile(`${directory}/${root}game.js`,root==='paper-audio/'?'// 纸艺音乐分包，仅资源。\n':'// 纸艺美术分包，仅资源。\n');
 }
 for(const {file} of assets){
  await cp(`public/assets/paper/${file}`,`${directory}/${paperPackageFor(file)}/${file}`);
 }
-for(const {file,data} of musicAssets)await writeFile(`${directory}/paper-more/${file}`,data);
+for(const {file,data} of musicAssets)await writeFile(`${directory}/paper-audio/${file}`,data);
 await build({entryPoints:['src/platform/wechat/index.ts'],outfile:`${directory}/game.js`,bundle:true,format:'iife',platform:'neutral',target:'es2020',minify:true});
 await writeFile(`${directory}/game.json`,JSON.stringify({deviceOrientation:'portrait',subpackages},null,2));
 await writeFile(`${directory}/project.config.json`,JSON.stringify({appid:'touristappid',projectname:'roll-it-clean',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true}},null,2));

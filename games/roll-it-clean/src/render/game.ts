@@ -4,7 +4,7 @@ import { createScore } from '../core/score';
 import { createEffects,drawPaperEffects } from './effects';
 import { frame, paperPoint, paperPolygon, pathPolygon, polygonIntersection, type Point } from '../core/geometry';
 import type { Level } from '../core/game';
-import { available, blockers, clipPartner, ribbonObstruction, bounds, kraftCovers, overlaps, tryRemove, type Ribbon } from '../core/game';
+import { available, blockers, clipPartner, clipPairs, ribbonObstruction, bounds, kraftCovers, overlaps, tryRemove, type ClipPair, type Ribbon } from '../core/game';
 import { createHitMap, contains, rollEndPolygons, ROLL_RADIUS, ROLL_DEPTH_RATIO, PAPER_THICKNESS, TOUCH_TARGET_PX, type EndTarget } from './hit';
 import { createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
@@ -86,7 +86,7 @@ function roundedRect(x:number,y:number,w:number,h:number,r:number){
  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
 }
 function ribbon(r:Ribbon,now:number,pressed=false){const pose=rolls.has(r.id)?rollPose(r.length,now-rolls.get(r.id)!,host.paperTap):undefined;if(pose&&pose.t>=1){rolls.delete(r.id);afterimages.delete(r.id);return;}const move=pose?.move??0,radius=pose?.radius??(pressed?ROLL_RADIUS*.91:ROLL_RADIUS),length=r.length-move;
- const f=frame(r);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(r.from==='end'){ctx.translate(r.length,r.width);ctx.rotate(Math.PI);}const dt=now-shake.time;if(!host.reducedMotion&&dt<350&&(r.id===shake.id||levels[index].clip?.includes(r.id)&&levels[index].clip?.includes(shake.id)))ctx.translate(Math.sin(dt*.075)*3*(1-dt/350),0);
+ const f=frame(r);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(r.from==='end'){ctx.translate(r.length,r.width);ctx.rotate(Math.PI);}const dt=now-shake.time;if(!host.reducedMotion&&dt<350&&(r.id===shake.id||clipPartner(levels[index],r.id)===shake.id))ctx.translate(Math.sin(dt*.075)*3*(1-dt/350),0);
  if(pose&&pose.t>.76){ctx.translate(pose.exitX,pose.exitY);ctx.globalAlpha=pose.alpha;}
  const cx=move+3;
  function paint(concealed:boolean){
@@ -167,16 +167,16 @@ function drawExitWarning(now:number){
  ctx.restore();
 }
 // The two eyelets sit on the paper surfaces; the bent wire bridges them beside the roll heads.
-let clasp:{level:Level;first:Ribbon;second:Ribbon;a:{x:number;y:number};b:{x:number;y:number}}|undefined;
-function drawClip(now:number){
- const level=levels[index],pair=level.clip;if(!pair||removed.has(pair[0]))return;
- if(clasp?.level!==level){
-  const first=ordered.find(r=>r.id===pair[0])!,second=ordered.find(r=>r.id===pair[1])!;
+const claspPositions=new WeakMap<ClipPair,readonly [ReturnType<typeof paperPoint>,ReturnType<typeof paperPoint>]>();
+function drawClip(now:number,pair:ClipPair){
+ if(removed.has(pair[0]))return;
+ let pos=claspPositions.get(pair);
+ if(!pos){
   const eye=(r:Ribbon)=>paperPoint(r,r.from==='start'?17:r.length-17,r.width*.52);
-  const a=eye(first),b=eye(second);
-  clasp={level,first,second,a,b};
+  pos=[eye(ordered.find(r=>r.id===pair[0])!),eye(ordered.find(r=>r.id===pair[1])!)];
+  claspPositions.set(pair,pos);
  }
- const {a,b}=clasp,dx=b.x-a.x,dy=b.y-a.y,span=Math.hypot(dx,dy);
+ const [a,b]=pos,dx=b.x-a.x,dy=b.y-a.y,span=Math.hypot(dx,dy);
  const dt=now-shake.time,jolt=!host.reducedMotion&&dt>=0&&dt<350&&pair.includes(shake.id)?Math.sin(dt*.075)*3*(1-dt/350):0;
  const locked=stateGeometry().blockers.some(entry=>entry.id===pair[0]&&entry.by.length);
  ctx.save();ctx.translate((a.x+b.x)/2+jolt,(a.y+b.y)/2);ctx.rotate(span>1?Math.atan2(dy,dx):-.65);
@@ -243,7 +243,7 @@ function draw(now:number,showBlockedTag:boolean,guide?:BoardGuide,showEffects=tr
  // removed立即退出在场层；收卷残影单独放底层，下一条当帧露出且可操作。
  for(const r of ordered)if(rolls.has(r.id))ribbon(r,now);
  for(const r of ordered)if(!removed.has(r.id)){contactShadow(r);ribbon(r,now,guide?.pressed===r.id);}
- drawClip(now);
+ for(const pair of clipPairs(levels[index]))drawClip(now,pair);
  if(showBlockedTag)drawExitWarning(now);
  if(showEffects){effects.advance(now);drawPaperEffects(ctx,effects.state(),now,host.reducedMotion);}
  if(showBlockedTag){guideRings(now,guide);if(!guide?.ring&&!guide?.kraft)hand(now,blockedTag&&now-blockedTag.time<900?undefined:guide?.head);}

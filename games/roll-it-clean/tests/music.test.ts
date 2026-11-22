@@ -84,14 +84,21 @@ describe('纸艺背景音乐',()=>{
  it('微信提前触摸不抢跑分包，等待期间切后台不会误播，恢复不重载',async()=>{
   const packages=new Map<string,()=>void>();
   const images:Array<{onload?:()=>void}>=[];
-  const audio={src:'',autoplay:true,loop:false,volume:1,play:vi.fn(),pause:vi.fn()};
+  const playedAt:number[]=[],sources:string[]=[];
+  const audio={
+   get src(){return sources.at(-1)??'';},
+   set src(value:string){sources.push(value);this.currentTime=0;},
+   autoplay:true,loop:false,volume:1,currentTime:0,
+   play:vi.fn(()=>playedAt.push(audio.currentTime)),pause:vi.fn(),
+   seek:vi.fn((seconds:number)=>{audio.currentTime=seconds;}),
+  };
   const wx={createInnerAudioContext:vi.fn(()=>audio),
    createImage:vi.fn(()=>{const image={};images.push(image);return image;}),
    loadSubpackage:vi.fn(({name,success}:{name:string;success:()=>void})=>{packages.set(name,success);})};
   vi.stubGlobal('wx',wx);
   const player=createWechatMusic();
   loadWechatArt();
-  player.update('afternoon',true,false);
+  player.update('living',true,false);
   expect(wx.createInnerAudioContext).not.toHaveBeenCalled();
   player.unlock();
   expect([...packages.keys()]).toEqual(['paper']);
@@ -100,17 +107,36 @@ describe('纸艺背景音乐',()=>{
   for(const image of images.slice(0,9))image.onload!();
   expect([...packages.keys()]).toEqual(['paper']);
   images[9].onload!();
-  await vi.waitFor(()=>expect([...packages.keys()]).toEqual(['paper','paper-more']));
+  await vi.waitFor(()=>expect([...packages.keys()].sort()).toEqual(['paper','paper-audio','paper-more']));
   player.setVisible(false);
+  packages.get('paper-audio')!();
+  await vi.waitFor(()=>expect(audio.play).not.toHaveBeenCalled());
   packages.get('paper-more')!();
-  await vi.waitFor(()=>expect(images.length).toBeGreaterThan(10));
+  await vi.waitFor(()=>expect(packages.has('paper-rooms')).toBe(true));
+  packages.get('paper-rooms')!();
   expect(audio.play).not.toHaveBeenCalled();
-  player.setVisible(true);await Promise.resolve();
-  expect(audio).toMatchObject({src:`paper-more/${musicFiles.afternoon}`,loop:true,autoplay:false});
+  player.setVisible(true);
+  await vi.waitFor(()=>expect(audio.play).toHaveBeenCalledTimes(1));
+  expect(audio).toMatchObject({src:`paper-audio/${musicFiles.living}`,loop:true,autoplay:false});
   expect(audio.volume).toBeCloseTo(.28*10**(-3/20));
   expect(audio.play).toHaveBeenCalledTimes(1);
-  player.setVisible(false);player.setVisible(true);await Promise.resolve();
-  expect(audio.play).toHaveBeenCalledTimes(2);
-  expect(wx.loadSubpackage).toHaveBeenCalledTimes(2);
+  audio.currentTime=14.25;
+  player.setVisible(false);player.setVisible(true);
+  expect(playedAt).toEqual([0,14.25]);
+  expect(audio.seek).not.toHaveBeenCalled();
+
+  // Some lifecycle interruptions reset the native playhead while hidden.
+  audio.currentTime=22.5;
+  player.setVisible(false);
+  audio.currentTime=0;
+  player.setVisible(true);
+  expect(audio.seek).toHaveBeenCalledExactlyOnceWith(22.5);
+  expect(playedAt).toEqual([0,14.25,22.5]);
+  player.update('balcony',true,false);
+  player.update('tea',true,false);
+  expect(sources).toEqual([musicFiles.living,musicFiles.balcony,musicFiles.tea].map(file=>`paper-audio/${file}`));
+  expect(playedAt).toEqual([0,14.25,22.5,0,0]);
+  expect(wx.createInnerAudioContext).toHaveBeenCalledTimes(1);
+  expect(wx.loadSubpackage.mock.calls.map(([request])=>request.name).sort()).toEqual(['paper','paper-audio','paper-more','paper-rooms']);
  });
 });

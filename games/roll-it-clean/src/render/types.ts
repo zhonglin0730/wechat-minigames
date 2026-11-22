@@ -26,7 +26,7 @@ export type ArtKey=CompanionArtKey|RoomKeepsakeArtKey|RoomBackdropArtKey|'uiBtnP
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
 export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'chime'|'tension'|'rescue'|'pet'|'hint'|'clear',combo?:number):void;}
-export type MusicTrack='lazy'|'afternoon';
+export type MusicTrack='lazy'|'afternoon'|'living'|'balcony'|'tea';
 export interface MusicPlayback {
  enabled:boolean;
  unlock():void;

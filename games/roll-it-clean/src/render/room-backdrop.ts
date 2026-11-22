@@ -6,6 +6,27 @@ const roomBackdropKeys:Readonly<Record<number,RoomBackdropArtKey>>={
  4:'roomBackdrop4',5:'roomBackdrop5',6:'roomBackdrop6',
 };
 
+const roomTones=[
+ {wash:'#f4d29428',ink:'#365846',accent:'#b59d61',border:'#d2bd8c'},
+ {wash:'#d393582a',ink:'#80563a',accent:'#b98350',border:'#d3ad83'},
+ {wash:'#df998d2d',ink:'#805255',accent:'#bc8275',border:'#d3a394'},
+ {wash:'#8db0872e',ink:'#3f644c',accent:'#76936c',border:'#b0be92'},
+ {wash:'#efae522e',ink:'#79512f',accent:'#bf8b47',border:'#deb371'},
+] as const;
+export const roomTone=(scene:number)=>roomTones[scene-1]??roomTones[0];
+
+export function drawRoomTint(ctx:CanvasContext,scene:number,r:Rect){
+ const tone=roomTones[scene-1];
+ if(!tone)return;
+ const wash=ctx.createLinearGradient(0,r.y,0,r.y+r.h);
+ wash.addColorStop(0,tone.wash);
+ wash.addColorStop(.24,'#fff0');
+ wash.addColorStop(.76,'#fff0');
+ wash.addColorStop(1,tone.wash);
+ ctx.fillStyle=wash;
+ ctx.fillRect(r.x,r.y,r.w,r.h);
+}
+
 export function roomBackdropImage(art:ArtAssets,scene:number){
  return art.images[roomBackdropKeys[scene]];
 }

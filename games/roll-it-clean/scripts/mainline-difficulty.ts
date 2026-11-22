@@ -1,4 +1,4 @@
-import type {Level} from '../src/core/game';
+import {clipFor,type Level} from '../src/core/game';
 import {createStorageSolver,emptyStorageBoard,storageAvailable,storageClear,storageTakeFits,storageTakeSteps,type StorageBoard} from '../src/core/storage-game';
 
 interface Outcome {
@@ -22,7 +22,7 @@ export function auditMainlineDifficulty(level:Level,onChoice?:(board:StorageBoar
   return storageAvailable(level,board.removed).filter(r=>storageTakeFits(level,board,r.id));
  }
  function rank(board:StorageBoard,id:string){
-  const ids=level.clip?.includes(id)?level.clip:[id];
+  const ids=clipFor(level,id)??[id];
   return Math.max(...ids.map(target=>board.tray.filter(rolled=>byId.get(rolled)===byId.get(target)).length));
  }
  function nextRank(board:StorageBoard){
