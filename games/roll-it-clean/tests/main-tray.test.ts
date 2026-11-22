@@ -733,6 +733,28 @@ describe('统一主线收纳',()=>{
   expect(t.app.state().permanent!.firstClears).toHaveLength(20);
   expect(Object.keys(parseMainTray(t.durable().mainTray,trayMainLevels).bestTimes)).toHaveLength(20);
  });
+ it('七格纪录从实际走法结算，冷启动后仍能重玩原关',()=>{
+  const t=boot({...parseProgress(undefined,undefined,'off',trayMainLevels.length),currentLevel:6,unlockedLevel:6});
+  t.app.activate('start');t.clear();
+  const best=parseMainTray(t.durable().mainTray,trayMainLevels).bestSevenSlots?.[6];
+  expect(best).toBeGreaterThanOrEqual(3);expect(best).toBeLessThanOrEqual(7);
+  expect(t.app.state().controls.find(c=>c.id==='replay')?.label).toBe('再卷一遍');
+  t.app.activate('replay');expect(t.app.state().level).toBe(6);
+  const resumed=boot(t.durable());resumed.app.activate('start');resumed.clear();
+  expect(parseMainTray(resumed.durable().mainTray,trayMainLevels).bestSevenSlots?.[6]).toBe(best);
+ });
+ it('第六关用过扩格仍可正常通关，但没有七格纪录',()=>{
+  const t=boot({...parseProgress(undefined,undefined,'off',trayMainLevels.length),currentLevel:6,unlockedLevel:6});
+  t.app.activate('start');t.app.activate('expand');t.app.activate('assist-confirm');
+  expect(t.app.state().mainTray?.capacity).toBe(8);t.clear();
+  expect(t.app.state().screen).toBe('win');
+  expect(parseMainTray(t.durable().mainTray,trayMainLevels).bestSevenSlots?.[6]).toBeUndefined();
+  t.app.activate('replay');t.tick();expect(t.texts).toContain('目标 · 最多 7 格');
+  const resumed=boot(t.durable());resumed.app.activate('start');resumed.tick();
+  expect(resumed.texts).toContain('目标 · 最多 7 格');
+  resumed.app.activate('expand');resumed.app.activate('assist-confirm');resumed.tick();
+  expect(resumed.texts).not.toContain('目标 · 最多 7 格');
+ });
  it.each([11,13,20])('第 %i 关的纸包全部交给当前陪伴猫',level=>{
   const t=boot({...parseProgress(undefined,undefined,'off',trayMainLevels.length),currentLevel:level,unlockedLevel:level});
   t.app.activate('start');

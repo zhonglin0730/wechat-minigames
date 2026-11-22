@@ -6,10 +6,19 @@ import {LOCAL_ACCOUNT_ID} from './permanent-rewards';
 export const DAILY_TICKET_RULE={tickets:1,requiredDistinct:2,maxClaimsPerDay:1,unlocksAfterMainLevel:8} as const;
 export const FEATURED_LIST_VERSION='featured-fixture-list-v1';
 interface LegacyFeaturedQuestion {questionDate:string;listVersion:typeof FEATURED_LIST_VERSION;questionId:'placeholder-main-1';}
-export const FEATURED_TRAY_LIST_VERSION='featured-tray-list-v2';
-export const FEATURED_TRAY_LEVEL_NUMBERS=[9,15,6,16,7,12,14,10,17,11] as const;
-type FeaturedTrayLevelNumber=(typeof FEATURED_TRAY_LEVEL_NUMBERS)[number];
-export interface FeaturedTrayQuestion {questionDate:string;listVersion:typeof FEATURED_TRAY_LIST_VERSION;questionId:`main-${FeaturedTrayLevelNumber}`;}
+const PREVIOUS_FEATURED_TRAY_VERSION='featured-tray-list-v2';
+const previousFeaturedTrayLevels=[9,15,6,16,7,12,14,10,17,11] as const;
+export const FEATURED_TRAY_LIST_VERSION='featured-tray-list-v3';
+// 每七盘由较短题开场，穿插遮挡与留格，末盘回到较松的节奏。
+const featuredTrayLevels=[
+ 9,22,13,31,17,40,11,
+ 10,27,16,36,19,48,14,
+ 12,29,18,42,23,54,15,
+ 7,33,20,45,26,60,8,
+] as const;
+type FeaturedTrayVersion=typeof PREVIOUS_FEATURED_TRAY_VERSION|typeof FEATURED_TRAY_LIST_VERSION;
+type FeaturedTrayLevelNumber=(typeof featuredTrayLevels|typeof previousFeaturedTrayLevels)[number];
+export interface FeaturedTrayQuestion {questionDate:string;listVersion:FeaturedTrayVersion;questionId:`main-${FeaturedTrayLevelNumber}`;}
 export type FeaturedQuestion=LegacyFeaturedQuestion|FeaturedTrayQuestion;
 export interface FeaturedTrayRun {events:StorageEvent[];elapsedMs:number;hint?:string;}
 export interface CompletionEvent {
@@ -33,15 +42,21 @@ export function featuredQuestion(day:string):LegacyFeaturedQuestion {
  if(!isDay(day))throw Error('invalid-featured-day');
  return {questionDate:day,listVersion:FEATURED_LIST_VERSION,questionId:'placeholder-main-1'};
 }
-export function featuredTrayQuestion(day:string):FeaturedTrayQuestion {
+export function featuredTrayQuestion(day:string,listVersion:FeaturedTrayVersion=FEATURED_TRAY_LIST_VERSION):FeaturedTrayQuestion {
  if(!isDay(day))throw Error('invalid-featured-day');
  const index=Math.floor(Date.parse(`${day}T00:00:00Z`)/86400000);
- const count=FEATURED_TRAY_LEVEL_NUMBERS.length;
- const level=FEATURED_TRAY_LEVEL_NUMBERS[(index%count+count)%count];
- return {questionDate:day,listVersion:FEATURED_TRAY_LIST_VERSION,questionId:`main-${level}`};
+ const deck=listVersion===PREVIOUS_FEATURED_TRAY_VERSION?previousFeaturedTrayLevels:featuredTrayLevels;
+ const level=deck[(index%deck.length+deck.length)%deck.length];
+ return {questionDate:day,listVersion,questionId:`main-${level}`};
+}
+export function scheduledFeaturedTrayQuestion(data:DailyData,day:string):FeaturedTrayQuestion {
+ const active=data.active?.question;
+ if(active?.questionDate===day&&isFeaturedTrayQuestion(active))return active;
+ const previous=featuredTrayQuestion(day,PREVIOUS_FEATURED_TRAY_VERSION);
+ return data.featuredRecords[featuredRecordKey(previous)]!==undefined?previous:featuredTrayQuestion(day);
 }
 export function isFeaturedTrayQuestion(question:FeaturedQuestion):question is FeaturedTrayQuestion {
- return question.listVersion===FEATURED_TRAY_LIST_VERSION;
+ return question.listVersion!==FEATURED_LIST_VERSION;
 }
 export function featuredRecordKey(q:FeaturedQuestion){return JSON.stringify([q.questionDate,q.listVersion,q.questionId]);}
 export function dailyTicketKey(accountId:string,day:string){return JSON.stringify([accountId,day,'daily_two_distinct_ticket']);}
@@ -67,7 +82,8 @@ function validEvent(value:unknown):value is CompletionEvent {
 function validQuestion(value:unknown):value is FeaturedQuestion {
  if(!object(value)||!isDay(value.questionDate))return false;
  if(value.listVersion===FEATURED_LIST_VERSION)return value.questionId==='placeholder-main-1';
- return value.listVersion===FEATURED_TRAY_LIST_VERSION&&value.questionId===featuredTrayQuestion(value.questionDate).questionId;
+ return (value.listVersion===PREVIOUS_FEATURED_TRAY_VERSION||value.listVersion===FEATURED_TRAY_LIST_VERSION)
+  &&value.questionId===featuredTrayQuestion(value.questionDate,value.listVersion).questionId;
 }
 function validFeaturedActive(value:unknown){
  if(!object(value)||!validQuestion(value.question)||!challenge(value.challengeId))return false;

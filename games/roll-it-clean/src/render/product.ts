@@ -1,3 +1,4 @@
+import sevenSlotTargets from '../content/seven-slot-targets.json';
 import { levels as defaultLevels } from '../core/levels';
 import {paperMainLevels} from '../content/paper-main';
 import {trayMainLevels,before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeSixthRetuneTrayMainLevels,beforeCurveRetuneTrayMainLevels,beforeChapterTrayMainLevels,previousTrayMainLevels,baseTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../content/tray-main';
@@ -12,7 +13,7 @@ import { createWholeRun,parseWholeProgress,STAGE_TRANSITION_MS,type WholeProgres
 import { recordAddress,wholeRuleLevel,mainIdentity,sampleIdentity,canonicalContentIdentity,type WholeLevel } from '../core/content';
 import { featuredPlaceholder } from '../core/content-catalog';
 import {featuredTrayLevel} from '../content/featured-tray';
-import {emptyDailyData,parseDailyData,featuredQuestion,featuredTrayQuestion,isFeaturedTrayQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,featuredDays,DAILY_TICKET_RULE,
+import {emptyDailyData,parseDailyData,featuredQuestion,scheduledFeaturedTrayQuestion,isFeaturedTrayQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,featuredDays,DAILY_TICKET_RULE,
  type DailyData,type FeaturedQuestion,type ServerAccept,type ServerAcceptance} from '../core/daily';
 import { createRecruitmentLedger,emptyRecruitmentData,type RecruitmentData,type DrawReply } from '../core/recruitment';
 import {DECORATIONS,preparePermanentData,queueMainClear,settlePermanentRewards,legacyMainId,type PermanentData} from '../core/permanent-rewards';
@@ -216,6 +217,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function finishMain(bests:Progress['bests']){
   const level=game.state().level,firstComplete=progress.bests[level]===undefined;
   previousClearTime=trayActive()?trayData.bestTimes[level]:undefined;
+  const run=trayData.current;
+  if(trayActive()&&level>=6&&run&&run.initialCapacity===7&&activeTrayLevel(level)===levels[level-1]&&trayBoard.peakSlots&&run.events.every(e=>e.kind==='take'||e.kind==='blocked')){
+   const previous=trayData.bestSevenSlots?.[level]??7;
+   trayData={...trayData,bestSevenSlots:{...trayData.bestSevenSlots,[level]:Math.min(previous,trayBoard.peakSlots)}};
+  }
   if(trayActive())trayData={...trayData,current:null,expandedLevels:trayData.expandedLevels.filter(n=>n!==level),bestTimes:{...trayData.bestTimes,[level]:Math.min(trayData.bestTimes[level]??Infinity,runElapsed)}};
   progress={...progress,bests,currentLevel:Math.min(level+1,levels.length),unlockedLevel:Math.max(progress.unlockedLevel,Math.min(level+1,levels.length))};
   firstClearCalicoProgress=firstComplete&&level<calicoLevel&&!ownedCats().includes('calico')?Object.keys(bests).filter(n=>Number(n)<calicoLevel).length:0;
@@ -362,7 +368,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const run=trayRun();if(!run)return false;
   let next;try{next=steps?.at(-1)?.board??storageStep(baseTrayLevel(run.level),trayBoard,event);}catch{return false;}
   const before=trayData,beforeDaily=daily,board=trayBoard,previousLongline=longline;
-  setTrayRun({...run,events:[...run.events,event],elapsedMs:runElapsed},event);trayBoard=next;
+  setTrayRun({...run,...(['undo','expand','shuffle'].includes(event.kind)?{slotTarget:undefined}:{}),events:[...run.events,event],elapsedMs:runElapsed},event);trayBoard=next;
   let prior=board;
   for(const after of steps?.map(step=>step.board)??[next]){
    if(after.packed>prior.packed)longline=recordLonglineAction(longline,lastSlotRescue(prior)?'last-slot-save':'pack');
@@ -465,7 +471,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return false;
   gestures.cancelAll();width=w;height=h;layout=productLayout(w,h,top,bottom);if(trayActive())layout.board=trayPlayLayout(layout.height,layout.top,layout.bottom).board;matSurface=undefined;game.resize(layout.board.w,layout.board.h,layout.unit);return true;
  }
- function todaysFeatured(day=host.serverDay()){return trayMode?featuredTrayQuestion(day):featuredQuestion(day);}
+ function todaysFeatured(day=host.serverDay()){return trayMode?scheduledFeaturedTrayQuestion(daily,day):featuredQuestion(day);}
  function resumableFeatured(){
   const active=daily.active;
   if(!active)return;
@@ -501,7 +507,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   activeFeatured=undefined;featuredPreview=undefined;challengeId=undefined;trayBoard=emptyStorageBoard();trayMotion.clear();assist=undefined;
   game=createActiveGame();resize(width,height,layout.top*layout.unit,layout.bottom*layout.unit);screen='home';
  }
- function start(n:number){firstOrangeRun=n===1&&companionCat==='orange'&&progress.bests[1]===undefined;runRewardsBefore=rewardFacts();lastBundleColor=undefined;bundleAt=-Infinity;brokenComboAt=-Infinity;if(activeFeatured){startFeatured(true);return;}if(wholeRun){if(writeBlocked){screen='storage-notice';return;}challengeId=ledger.newChallenge();wholeRun.start(challengeId);game.start(0);tutorial=mode!.definition.rulesPolicy==='tutorial-protected'&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};game.setTutorial(tutorial);screen='playing';restored=false;gameTime=0;transitionAt=Infinity;lastFrame=host.now();persist();return;}if(n<1||n>progress.unlockedLevel||n>levels.length)return;progress={...progress,currentLevel:n};tutorial=n===1&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};const rule=!trayActive()&&n>=4&&!progress.mistakeRuleSeen;
+ function start(n:number,slotTarget?:number){firstOrangeRun=n===1&&companionCat==='orange'&&progress.bests[1]===undefined;runRewardsBefore=rewardFacts();lastBundleColor=undefined;bundleAt=-Infinity;brokenComboAt=-Infinity;if(activeFeatured){startFeatured(true);return;}if(wholeRun){if(writeBlocked){screen='storage-notice';return;}challengeId=ledger.newChallenge();wholeRun.start(challengeId);game.start(0);tutorial=mode!.definition.rulesPolicy==='tutorial-protected'&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};game.setTutorial(tutorial);screen='playing';restored=false;gameTime=0;transitionAt=Infinity;lastFrame=host.now();persist();return;}if(n<1||n>progress.unlockedLevel||n>levels.length)return;progress={...progress,currentLevel:n};tutorial=n===1&&!progress.tutorialDone;if(tutorial)progress={...progress,tutorialDone:true};const rule=!trayActive()&&n>=4&&!progress.mistakeRuleSeen;
   if(trayActive()){
    if(writeBlocked){screen='storage-notice';return;}
    chapterToastAt=-Infinity;
@@ -511,7 +517,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    firstCalicoRun=n===calicoLevel+1&&companionCat==='calico'&&progress.bests[n]===undefined;
    const rebuildBoard=!!trayBoard.shuffledLevel||legacyClipRun!==undefined;legacyClipRun=undefined;
    trayBoard=emptyStorageBoard();deliveredBundles=[];bundleNumber=0;selectTrayPalette();challengeId=ledger.newChallenge();runElapsed=0;gameTime=0;firstGuideAfter=0;shuffledAt=-Infinity;
-   trayData={...trayData,expandedLevels:trayData.expandedLevels.filter(level=>level!==n),current:{level:n,challengeId,initialCapacity:7,events:[],elapsedMs:0}};
+   trayData={...trayData,expandedLevels:trayData.expandedLevels.filter(level=>level!==n),current:{level:n,challengeId,initialCapacity:7,...(slotTarget?{slotTarget}:{}),events:[],elapsedMs:0}};
    if(rebuildBoard){game=createActiveGame();game.resize(layout.board.w,layout.board.h,layout.unit);}
    assist=undefined;trayMotion.clear();trayNotice='';game.start(n-1);game.setTutorial(tutorial);screen='playing';restored=false;lastFrame=host.now();
    chapterArrival=arrival;persist();return;
@@ -791,7 +797,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    const resultControls:Control[]=[
     placeWindow?button('reward-place',rewardPlaceLabel(reward),64,r.primaryY,232,50,true):button('next',clearNextLabel(),64,r.primaryY,232,50,true),
     button('home',words.home,36,r.secondaryY,88,38),button('levels',words.select,136,r.secondaryY,88,38),
-    placeWindow?button('next',clearNextLabel(),232,r.secondaryY,94,38):button('replay',copy.replay,236,r.secondaryY,88,38),
+    placeWindow?button('next',clearNextLabel(),232,r.secondaryY,94,38):button('replay',sevenReplayLabel(),236,r.secondaryY,88,38),
     petControl(stage?coasterCatRect(r):r.cat,joinedMainCat()?.id),
    ];
    if(saved&&reward.decor&&stage!==5&&!placeWindow){
@@ -937,7 +943,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    return;
   }
   if(id==='home'||id==='exit'){if(challengeId)saveExit('home');else screen='home';return;}
-  if(id==='restart'||id==='replay'){start(game.state().level);return;}
+  if(id==='restart'||id==='replay'){
+   const n=game.state().level;
+   const target=id==='restart'?trayData.current?.slotTarget:replaySlotTarget(n);
+   start(n,target);return;
+  }
   if(id==='next'){if(trayActive()&&!saved&&!persist())return;const joined=joinedMainCat();if(joined&&companionCat!==joined.id&&!selectCompanion(joined.id))return;roomFromWin=undefined;if(game.state().level===levels.length)screen='end';else start(game.state().level+1);}
  }
  function targetAt(x:number,y:number){
@@ -1213,6 +1223,17 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   text(firstCraftCopy.step(step),x+86,y+6,10,paperPalette.muted,'left');
  }
+ function replaySlotTarget(level:number){
+  if(activeFeatured||level<6||levels!==trayMainLevels)return;
+  const best=trayData.bestSevenSlots?.[level];
+  if(best===undefined)return 7;
+  if(best>sevenSlotTargets[level-1])return best-1;
+ }
+ function sevenReplayLabel(){
+  const goal=replaySlotTarget(game.state().level);
+  if(goal===7)return clearCopy.replaySeven;
+  return goal?clearCopy.trySlots(goal):copy.replay;
+ }
  function drawClear(){
   const r=clearLayout(layout.height,layout.top,layout.bottom),s=gameView(),reward=clearRewards(),card=r.reward;
   const stage=coasterStage(reward),cat=stage?coasterCatRect(r):r.cat;
@@ -1328,7 +1349,9 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   text(copy.bestComboLabel,180,r.statsY,12,paperPalette.muted);text(`×${s.maxCombo}`,180,r.statsY+29,23);
   text(improved?playWords.fastestTime:clearCopy.time,276,r.statsY,12,improved?paperPalette.teal:paperPalette.muted);
   text(formatRunTime(runElapsed),276,r.statsY+29,23);
-  text(copy.total(s.total),180,r.timeY,13,paperPalette.muted);
+  const best=trayData.bestSevenSlots?.[s.level];
+  const record=s.level>=6&&saved?(best?(levels===trayMainLevels&&best===sevenSlotTargets[s.level-1]?clearCopy.optimalSlots(best):clearCopy.bestSeven(best)):clearCopy.trySeven):'';
+  text(record?copy.total(s.total)+' · '+record:copy.total(s.total),180,r.timeY,13,paperPalette.muted);
  }
  const silhouettes=new Map<string,{source:unknown;image:unknown}>();
  function drawSilhouette(key:string,source:unknown,r:Rect,paint:(c:CanvasContext,box:Rect)=>void){
@@ -1707,6 +1730,14 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     ctx.strokeStyle='#b9aa8c77';ctx.beginPath();ctx.moveTo(r.rack.x+(shelfKeep?39:0),r.rack.y-15);ctx.lineTo(143,r.rack.y-15);ctx.moveTo(217,r.rack.y-15);ctx.lineTo(266,r.rack.y-15);ctx.stroke();
     paperSlip(ctx,host.art,{x:146,y:r.rack.y-29,w:68,h:25},'light');
     text(full?playWords.full:playWords.tray(occupied,trayBoard.capacity),180,r.rack.y-11,16,full||lastSlot?paperPalette.red:paperPalette.ink,'center',true);
+    const target=activeFeatured?undefined:trayData.current?.slotTarget;
+    if(target){
+     const peak=trayBoard.peakSlots??0;
+     const label=peak>target?clearCopy.overSlots(peak):clearCopy.aimSlots(target);
+     const x=shelfKeep?r.rack.x+39:24;
+     paperSlip(ctx,host.art,{x,y:r.rack.y-26,w:99,h:21},'light');
+     text(label,x+49,r.rack.y-11,11,peak>target?paperPalette.muted:paperPalette.teal);
+    }
     if(display.packed>0||!firstClear){
      const received=firstDelivery&&bundleNumber===1&&catchAge<600;
      const tag={x:received?228:268,y:r.rack.y-26,w:received?114:74,h:21};

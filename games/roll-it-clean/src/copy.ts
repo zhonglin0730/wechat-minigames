@@ -23,11 +23,12 @@ export const catCatchCopy={
  orange:['我抱住啦。','这包先放我这儿。'],calico:['接稳了，下一包。','摆整齐，看我的。'],black:['收到了，我看着。','这包藏好了。'],tabby:['接住！还有吗？','再来一包！'],british:['唔……给我吧。','放这儿，压不着尾巴。'],siamese:['我接到了！你看！','下一包是什么颜色？'],american:['放稳了。','这一包也收好了。'],ragdoll:['抱着软软的。','我替你守着。'],
 };
 export const clearCopy={
+ aimSlots:(n:number)=>`目标 · 最多 ${n} 格`,overSlots:(n:number)=>`本局已用 ${n} 格`,
+ trySlots:(n:number)=>`试试 ${n} 格`,optimalSlots:(n:number)=>`最省走法 · ${n} 格`,replaySeven:'再试七格',bestSeven:(n:number)=>`七格纪录 · 最多占 ${n} 格`,trySeven:'试试七格收完，全程不用道具',
  journey:'看看收了多少',stacked:'又收好一摞',clearedCount:(n:number)=>`已收好 ${n} 关`,
  previousPage:'上一段关卡',nextPage:'下一段关卡',levelRange:(first:number,last:number)=>`第 ${first}–${last} 关`,
  nextNumber:(n:number)=>`继续第 ${n} 关`,
- nextLayer:'下关 · 交叉叠纸',
- stamp:'收好了',craftStamp:'手作新添',time:'用时',catGift:'花花来陪你了',catNote:'这次换我陪你。',
+ stamp:'收好了',craftStamp:'手作新添',time:'用时',catNote:'这次换我陪你。',
  calicoProgress:(count:number,goal:number)=>`花花 ${count} / ${goal}`,
  catArrived:(name:string)=>`${name}来啦`,
  tickets:(n:number)=>`招募券 × ${n}`,recruit:'去招募',
@@ -37,7 +38,7 @@ export const clearCopy={
  hintUsed:'这关已经帮过忙啦',ready:'点纸条，也可以点卷头。',comboLost:'连击断了',
 };
 export const paperCopy={loadingCat:'猫咪还在路上',pet:(name:string)=>`摸摸${name}`,ask:(name:string)=>`问${name}`,
- calicoArrived:'花花来啦',calicoWelcome:'花花想和你一起玩。',bringCalico:'和花花一起卷',
+ bringCalico:'和花花一起卷',
  levelPath:(name:string)=>`${name}陪你沿纸路开卷`,milestoneNote:'有标记的关卡藏着奖励'};
 export const copy = { scoreLabel:'本关分',comboLabel:'连击',totalLabel:'总分',bestComboLabel:'最高连击',newRecordLabel:'新纪录', points:(n:number)=>`${n} 分`, bestCombo:(n:number)=>`最高连击 ×${n}`, float:(score:number)=>`+${score}`, combo:(n:number)=>`连击 ×${n}`, levelBest:(level:number,best:number)=>`第 ${level} 关 · 最高 ${best}`, total:(n:number)=>`总分 ${n}`, record:(n:number)=>`新纪录 +${n}`, score:(score:number,combo:number,total:number)=>`本关 ${score} · 连击 ${combo} · 总分 ${total}`, result:(score:number,max:number,total:number,delta:number)=>`${score} 分 · 最高连击 ${max} · 总分 ${total}${delta?` · 新纪录 +${delta}`:``}`,  title:'卷个干净', restart:'重来', next:'下一关', replay:'再卷一遍', clear:'干净了', allClear:'都卷完了', soundOn:'声音开', soundOff:'声音关', choose:'选择关卡', level:(n:number)=>`第 ${n} 关`, progress:(n:number,total:number)=>`${n} / ${total}`, chain:(n:number)=>`松开 ${n} 条` };
 export const productCopy={start:'开始游戏',continue:'继续游戏',settings:'设置',hint:'提示',hintUsed:'已用',pause:'暂停',resume:'继续卷',home:'返回首页',saveExit:'保存退出',retrySave:'重试保存',saveFailed:'还没保存好',saveRetryDetail:'本局仍在，点一下重试',storageUnsupported:'存档暂时无法恢复',storagePreserved:'原记录已保留，请更新或重试',pendingContinue:'续玩结果待确认，原请求已保留',back:'返回',skip:'跳过教学',tutorial:'点一下最上面那条，把它卷走',locked:'未解锁',completed:'已通关',best:(n:number)=>`最佳 ${n} 分`,finish:'完成',thanks:'谢谢你，把这里卷干净了',end:(n:number)=>`${n} 关，全都干净了`,endAction:'通关成绩',homeAction:'回到首页',select:'选关',remaining:(n:number,total:number)=>`${n} / ${total}`,levelAccess:(n:number,best:number|undefined,locked:boolean)=>`${copy.level(n)}，${locked?'未解锁':best!==undefined?`已通关，最佳 ${best} 分`:'可挑战'}`};

@@ -4,8 +4,8 @@ import {TRAY_MAIN_EXTENSION_SECONDS} from '../content/tray-main-extension';
 import {chapterBreathingMs} from '../content/paper-chapters';
 import {replayStorage,storageClear,type Capacity,type StorageEvent} from './storage-game';
 import {strategyIdentity} from './strategy-session';
-export interface MainTrayRun {level:number;challengeId:string;initialCapacity:Capacity;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;beforeSixthRetune?:true;beforeCurveRetune?:true;beforeChapter?:true;}
-export interface MainTrayData {version:1;content:string;current:MainTrayRun|null;expandedLevels:number[];bestTimes:Record<number,number>;}
+export interface MainTrayRun {level:number;challengeId:string;initialCapacity:Capacity;slotTarget?:number;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;beforeSixthRetune?:true;beforeCurveRetune?:true;beforeChapter?:true;}
+export interface MainTrayData {version:1;content:string;current:MainTrayRun|null;expandedLevels:number[];bestTimes:Record<number,number>;bestSevenSlots?:Record<number,number>;}
 const identity=(levels:Level[])=>strategyIdentity(levels.map(l=>({id:l.id,stages:[l]})));
 const oldClipBoards=new WeakMap<Level,Level>();
 export function beforeClipLevel(level:Level):Level {
@@ -36,8 +36,10 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
  const beforeClipDeck=historicalWithoutClip||otherVersion&&levels.some(l=>clipPairs(l).length)&&d?.content===identity(levels.map(beforeClipLevel));
  if(!d||d.version!==1||otherVersion&&!beforeClipDeck||!Array.isArray(d.expandedLevels)||new Set(d.expandedLevels).size!==d.expandedLevels.length||d.expandedLevels.some(n=>!Number.isInteger(n)||n<1||n>levels.length)||!d.bestTimes||typeof d.bestTimes!=='object'||Array.isArray(d.bestTimes))throw Error('invalid-main-tray');
  for(const [n,t] of Object.entries(d.bestTimes))if(!levels.some(l=>l.id===Number(n))||!Number.isFinite(t)||t<0)throw Error('invalid-best-time');
+ if(d.bestSevenSlots!==undefined&&(!d.bestSevenSlots||typeof d.bestSevenSlots!=='object'||Array.isArray(d.bestSevenSlots)||Object.entries(d.bestSevenSlots).some(([key,n])=>!levels.some(l=>String(l.id)===key)||!Number.isInteger(n)||n<3||n>7)))throw Error('invalid-best-seven-slots');
  let current=d.current;
  if(current!==null){const r=current,n=r.level-1,changed=!!previous?.[n]&&previous[n]!==levels[n];
+  if(r.slotTarget!==undefined&&(!Number.isInteger(r.slotTarget)||r.slotTarget<3||r.slotTarget>7))throw Error('invalid-slot-target');
   const openingChanged=!!oldOpeningDeck?.[n]&&oldOpeningDeck[n]!==levels[n];
   if(r.beforeOpening!==undefined&&(r.beforeOpening!==true||!openingChanged||r.previousPalette))throw Error('invalid-tray-opening');
   if(r.previousPalette!==undefined&&(r.previousPalette!==true||!changed))throw Error('invalid-tray-palette');
@@ -86,7 +88,7 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
   if((current.beforeSixthRetune||current.beforeCurveRetune||current.beforeChapter)&&r.initialCapacity===7&&r.events.every(e=>e.kind==='blocked'))
    current={level:r.level,challengeId:r.challengeId,initialCapacity:7,events:[],elapsedMs:0};
  }
- return JSON.parse(JSON.stringify({...d,content,current}));
+ return JSON.parse(JSON.stringify({...d,content,current,bestSevenSlots:d.content===content?d.bestSevenSlots:undefined}));
 }
 export function formatRunTime(ms:number){const seconds=Math.floor(ms/1000);return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
 // 每关独立时限，存档仍保存已用时间；退出和辅助不能刷新倒计时。

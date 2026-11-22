@@ -2,15 +2,15 @@ import {describe,expect,it} from 'vitest';
 import {featuredTrayLevel} from '../src/content/featured-tray';
 import {canonicalContentIdentity} from '../src/core/content';
 import {
- emptyDailyData,featuredQuestion,featuredRecordKey,featuredTrayQuestion,isFeaturedTrayQuestion,parseDailyData,
+ emptyDailyData,featuredQuestion,featuredRecordKey,featuredTrayQuestion,isFeaturedTrayQuestion,parseDailyData,scheduledFeaturedTrayQuestion,
 } from '../src/core/daily';
 import {validateLevel} from '../src/core/game';
 import {createStorageSolver,replayStorage,storageClear} from '../src/core/storage-game';
 
 describe('每日精选七格题库',()=>{
- it('同日同盘，连续十天各不相同，七格、八格都能按真实选卷顺序清空',()=>{
+ it('同日同盘，连续二十八天各不相同，七格、八格都能按真实选卷顺序清空',()=>{
   const boards=new Set<string>();
-  for(let date=1;date<=10;date++){
+  for(let date=1;date<=28;date++){
    const day=`2026-11-${String(date).padStart(2,'0')}`;
    const question=featuredTrayQuestion(day);
    expect(featuredTrayQuestion(day)).toEqual(question);
@@ -27,7 +27,7 @@ describe('每日精选七格题库',()=>{
     expect(storageClear(level,board)).toBe(true);
    }
   }
-  expect(boards.size).toBe(10);
+  expect(boards.size).toBe(28);
   expect(featuredTrayQuestion('2026-11-10').questionId).not.toBe(featuredTrayQuestion('2026-11-11').questionId);
   expect(featuredTrayQuestion('2026-11-30').questionId).not.toBe(featuredTrayQuestion('2026-12-01').questionId);
   expect(()=>featuredTrayQuestion('2026-02-29')).toThrow('invalid-featured-day');
@@ -51,4 +51,16 @@ describe('每日精选七格题库',()=>{
    {...active,tray:{...active.tray,elapsedMs:-1}},
   ])expect(()=>parseDailyData({...data,active:invalid})).toThrow('invalid-daily-data');
  });
+ it('当天已开局或已过关的十盘版仍保留原盘，次日换用二十八盘版',()=>{
+  const day='2026-11-21',tomorrow='2026-11-22';
+  const previous=featuredTrayQuestion(day,'featured-tray-list-v2');
+  const [id]=createStorageSolver(featuredTrayLevel(previous)).solve()!;
+  const active={question:previous,challengeId:'challenge-1',snapshot:null,tray:{events:[{kind:'take',id}],elapsedMs:1250}};
+  const saved=parseDailyData({...emptyDailyData(),active});
+  expect(scheduledFeaturedTrayQuestion(saved,day)).toEqual(previous);
+  const finished=parseDailyData({...saved,active:null,featuredRecords:{[featuredRecordKey(previous)]:2400}});
+  expect(scheduledFeaturedTrayQuestion(finished,day)).toEqual(previous);
+  expect(scheduledFeaturedTrayQuestion(finished,tomorrow)).toEqual(featuredTrayQuestion(tomorrow));
+ });
+
 });
