@@ -15,6 +15,7 @@ import {SCENES} from '../src/core/scene-display';
 import {paperPoint} from '../src/core/geometry';
 import {visibleEndPoint,createHitMap} from '../src/render/hit';
 import {blockedCopy,clearCopy,firstCraftCopy,sceneCopy,mainPlayCopy as playWords} from '../src/copy';
+import {windowPaperSteps} from '../src/render/first-craft';
 import {clearLayout,pauseLayout,fitBoard} from '../src/render/layout';
 import {createTrayMotion} from '../src/render/tray-motion';
 import {ribbonColors} from '../src/render/paper';
@@ -697,6 +698,14 @@ describe('统一主线收纳',()=>{
    expect(state.collection!.draw_tickets).toBe(level<8?0:level===20?2:1);
    if(level<=5)expect(t.texts).toContain(firstCraftCopy.step(level));
    if(level>5&&level<20)expect(t.texts).toContain(`第 ${level} 关 · 花花 ${level} / 20`);
+   if(level>=11&&level<=14)expect(t.texts).toContain(windowPaperSteps[0][level-11]);
+   if(level>=16&&level<=19)expect(t.texts).toContain(windowPaperSteps[1][level-16]);
+   if(level===15){
+    expect(state.controls.find(c=>c.id==='reward-place')?.primary).toBe(true);
+    t.app.activate('reward-place');
+    expect(t.app.state()).toMatchObject({screen:'memorial',sceneDisplay:{enabledDecorIds:['decor_c1_3']}});
+    expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe('继续第 16 关');
+   }
    if(level===20){
     expect(state.controls.find(c=>c.id==='next')?.label).toBe('和花花一起卷');
     expect(state.displayedCats).toEqual(['calico']);
@@ -706,6 +715,9 @@ describe('统一主线收纳',()=>{
     t.allow(false);t.app.activate('next');
     expect(t.app.state()).toMatchObject({screen:'win',level:20,companionCat:'orange'});
     t.allow(true);
+    t.app.activate('reward-place');
+    expect(t.app.state()).toMatchObject({screen:'memorial',sceneDisplay:{enabledDecorIds:['decor_c1_3','decor_c1_4']}});
+    expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe('和花花一起卷');
    }
    t.app.activate('next');
   }
@@ -720,6 +732,21 @@ describe('统一主线收纳',()=>{
   expect(resumed.app.state().controls.some(c=>c.id==='level-20'&&!c.disabled)).toBe(true);
   expect(t.app.state().permanent!.firstClears).toHaveLength(20);
   expect(Object.keys(parseMainTray(t.durable().mainTray,trayMainLevels).bestTimes)).toHaveLength(20);
+ });
+ it.each([11,13,20])('第 %i 关的纸包全部交给当前陪伴猫',level=>{
+  const t=boot({...parseProgress(undefined,undefined,'off',trayMainLevels.length),currentLevel:level,unlockedLevel:level});
+  t.app.activate('start');
+  const board=trayMainLevels[level-1],route=createStorageSolver(board).solve()!;
+  let packed=0;
+  for(const id of route){
+   if(t.app.state().removed.includes(id))continue;
+   t.tap(id);t.tick(16);
+   const current=t.app.state();
+   if(current.mainTray!.packed===packed)continue;
+   packed=current.mainTray!.packed;
+   expect(current.catPerformance).toMatchObject({cat:'orange',moment:'catch'});
+  }
+  expect(packed).toBe(board.ribbons.length/3);
  });
  it('花花在第 21 关亲手接住第一个纸包，后续盘面仍可点',()=>{
   const prepared=boot({...parseProgress(undefined,undefined,'off',trayMainLevels.length),currentLevel:20,unlockedLevel:20});
@@ -752,6 +779,7 @@ describe('统一主线收纳',()=>{
     expect(t.app.state().sceneDisplay!.enabledDecorIds).not.toContain('decor_c1_1');
     t.allow(true);t.app.activate('reward-place');
     expect(t.app.state()).toMatchObject({screen:'memorial',sceneDisplay:{previewSceneId:1,enabledDecorIds:['decor_c1_1']}});
+    expect(t.app.state().controls.find(c=>c.id==='next')).toMatchObject({label:'继续第 6 关',primary:true});
     t.app.activate('cats');expect(t.app.state().screen).toBe('win');
     const grants=t.app.state().permanent!.grants.length;t.app.activate('replay');t.clear();
     expect(t.app.state().permanent!.grants).toHaveLength(grants);

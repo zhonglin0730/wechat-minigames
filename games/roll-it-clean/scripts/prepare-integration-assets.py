@@ -31,9 +31,6 @@ sheet=Image.new('RGBA',(1024,576),(0,0,0,0))
 for i,rect in enumerate(room_rects):
     sheet.paste(image.crop(rect).convert('RGBA'),((i%4)*256,(i//4)*288))
 save(sheet,'room-details.webp',source,room_rects)
-source='concepts-cats/paper/strategy-v3-expansion/01-eighth-slot-sequence.png'
-rect=(1197,745,1480,958)
-save(Image.open(root/source).crop(rect),'packed-paper.webp',source,rect)
 source='concepts-cats/paper/ui-redesign-v1/02-memorial.png'
 image=Image.open(root/source).convert('RGB')
 sheet=Image.new('RGB',(640,160))
@@ -50,7 +47,7 @@ rect=(1265,160,1646,596)
 save(image.crop(rect),'invitation.webp',source,rect)
 (root/'artifacts/paper-v1/integration').mkdir(parents=True,exist_ok=True)
 (root/'artifacts/paper-v1/integration/asset-reuse.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),'utf-8')
-names={'orange-idle.webp':'orangeIdle','orange-pet.webp':'orangePet','orange-win.webp':'orangeWin','environments.webp':'environments','room-details.webp':'roomDetails','packed-paper.webp':'packedPaper','keepsakes.webp':'keepsakes','invitation.webp':'invitation'}
+names={'orange-idle.webp':'orangeIdle','orange-pet.webp':'orangePet','orange-win.webp':'orangeWin','environments.webp':'environments','room-details.webp':'roomDetails','keepsakes.webp':'keepsakes','invitation.webp':'invitation'}
 runtime=root/'assets/paper/manifest.json'
 assets=json.loads(runtime.read_text('utf-8'))
 assets['version']=3

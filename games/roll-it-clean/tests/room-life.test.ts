@@ -4,6 +4,7 @@ import {paperRoomTile} from '../src/render/paper';
 import {createProduct} from '../src/render/product';
 import {parseProgress} from '../src/core/progress';
 import {trayMainLevels} from '../src/content/tray-main';
+import {windowLedgeY} from '../src/render/room-backdrop';
 import type {CanvasContext} from '../src/render/types';
 function context(){
  const noop=()=>{},c={createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
@@ -29,24 +30,29 @@ it('暂停与辅助页冻结光影，恢复才继续；不改游戏时间与规�
 });
 it('四件纪念物先裁轮廓再绘制，未就绪和未来物件不冒用礼盒',()=>{
  const c=context(),art={images:{keepsakes:{width:640,height:160}},failed:[],status:'ready' as const};
- for(let i=0;i<4;i++){vi.mocked(c.clip).mockClear();paperKeepsake(c,art,1,i,{x:0,y:0,w:72,h:72});expect(c.clip).toHaveBeenCalledOnce();expect(vi.mocked(c.drawImage).mock.lastCall?.slice(1,5)).toEqual([160*i,0,160,160]);}
+ for(let i=0;i<4;i++){vi.mocked(c.clip).mockClear();paperKeepsake(c,art,1,i,{x:0,y:0,w:72,h:72});expect(c.clip).toHaveBeenCalledTimes(1);expect(vi.mocked(c.drawImage).mock.lastCall?.slice(1,5)).toEqual([160*i,0,160,160]);}
  expect(paperKeepsake(c,art,1,4,{x:0,y:0,w:50,h:50})).toBe(false);
  const chairAtlas={width:640,height:160};
  vi.mocked(c.clip).mockClear();
  expect(paperKeepsake(c,{...art,images:{keepsakesC5:chairAtlas}},5,3,{x:0,y:0,w:50,h:50})).toBe(true);
  expect(c.clip).not.toHaveBeenCalled();
  expect(vi.mocked(c.drawImage).mock.lastCall?.slice(0,5)).toEqual([chairAtlas,480,0,160,160]);
+ expect(paperKeepsake(c,{...art,images:{keepsakesC5:chairAtlas}},5,0,{x:0,y:0,w:50,h:50})).toBe(true);
+ expect(vi.mocked(c.drawImage).mock.lastCall?.slice(0,5)).toEqual([chairAtlas,0,0,160,160]);
+ expect(c.stroke).not.toHaveBeenCalled();
  expect(paperKeepsake(c,art,5,3,{x:0,y:0,w:50,h:50})).toBe(false);
 });
-it('花瓶贴窗台，其余摆件落在猫咪两侧，不侵入卷纸操作区',()=>{
+it('局内花瓶留在窗台，桌面摆件让出纸包区域',()=>{
  const c=context(),art={images:{keepsakes:{width:640,height:160}},failed:[],status:'ready' as const};
  const cat={x:27,y:638,w:102,h:98};
  drawRoomKeepsakes(c,art,['decor_c1_1','decor_c1_2','decor_c1_3','decor_c1_4'],1,cat,'play',780);
- const positions=vi.mocked(c.translate).mock.calls.filter((_,i)=>i%2===0);
- expect(positions).toEqual([[1,241],[5,737],[103,729],[107,740]]);
- expect(vi.mocked(c.drawImage).mock.calls.map(call=>call[1])).toEqual([160,480,320,0]);
+ const positions=vi.mocked(c.translate).mock.calls.filter(([x,y])=>x>0&&y>180);
+ expect(positions).toEqual([[76,windowLedgeY(780,true)]]);
+ expect(vi.mocked(c.drawImage).mock.calls.map(call=>call[1])).toEqual([160]);
  vi.mocked(c.drawImage).mockClear();
  drawRoomKeepsakes(c,art,[],1,cat,'play',780);expect(c.drawImage).not.toHaveBeenCalled();
+ drawRoomKeepsakes(c,{...art,images:{keepsakesC3:{width:640,height:160}}},['decor_c3_1'],3,cat,'play',780);
+ expect(c.drawImage).not.toHaveBeenCalled();
 });
 it('切到尚未摆好手作的新房，已摆的手作仍出现在小屋和关内架边',()=>{
  const c=context(),windowArt={width:640,height:160},deskArt={width:640,height:160};
@@ -73,8 +79,8 @@ it('阳台和茶室只取图集猫尾和猫耳上方的环境',()=>{
 it('星光帐篷使用第四格，星光定位在帐篷两侧，减少动态时保持静止',()=>{
  const atlas={width:640,height:160},art={status:'ready' as const,failed:[],images:{keepsakesC6:atlas}};
  const cat={x:91,y:143,w:178,h:160};
- expect(roomInteractions(art,['decor_c6_3'],6,cat)).toEqual([]);
- const [tent]=roomInteractions(art,['decor_c6_4'],6,cat);
+ expect(roomInteractions(art,['decor_c6_3'],6,cat,780)).toEqual([]);
+ const [tent]=roomInteractions(art,['decor_c6_4'],6,cat,780);
  expect(tent.prop.x+tent.prop.w).toBeLessThan(cat.x);
  expect(tent.rect.x).toBeLessThan(tent.prop.x);
  const c=context();

@@ -1,4 +1,4 @@
-import { localPoint, paperPoint, paperPolygon, polygonArea, polygonBounds, polygonsOverlap, type Point } from '../core/geometry';
+import { localPoint, paperPoint, polygonArea, polygonBounds, polygonsOverlap, type Point } from '../core/geometry';
 import type { Ribbon } from '../core/game';
 
 export const TOUCH_TARGET_PX=44;

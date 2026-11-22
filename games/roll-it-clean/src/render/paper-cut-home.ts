@@ -2,7 +2,8 @@ import type {ArtAssets,CanvasContext} from './types';
 import type {Rect} from './layout';
 import {paperMaterial,paperTexture} from './paper';
 import type {CatId} from '../core/cat-collection';
-import {drawHomeCompanion,homeCompanionGesture,homeCompanionTouchTop} from './home-companions';
+import {drawHomeCompanion,homeCompanionGesture} from './home-companions';
+import {rackDivider} from './storage-art';
 
 
 function polygon(c:CanvasContext,points:number[][]){
@@ -22,8 +23,7 @@ function heroLower(r:Rect){
 export function homeCatTouchRect(r:Rect,cat:CatId='orange'):Rect{
  const lower=heroLower(r),scale=lower.h/lowerSource;
  if(cat==='orange')return {x:r.x,y:lower.y+18*scale,w:132,h:355*scale};
- const top=Math.max(lowerStart,homeCompanionTouchTop(cat));
- return {x:r.x,y:lower.y+(top-lowerStart)*scale,w:131,h:(885-top)*scale};
+ return {x:r.x+6,y:lower.y,w:137,h:(885-lowerStart)*scale};
 }
 function smoothstep(t:number){const v=Math.min(1,Math.max(0,t));return v*v*(3-2*v);}
 export function homeOrangeGesture(age:number,reduced=false){
@@ -51,7 +51,7 @@ function drawOrangeBlink(c:CanvasContext,blink:number){
   c.restore();
  }
 }
-export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:Rect,drawCat:(r:Rect)=>void,cat:CatId='orange',blink=0,pose=homeCompanionGesture(cat,-1)){
+export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:Rect,drawCat:(r:Rect)=>void,cat:CatId='orange',blink=0,pose=homeCompanionGesture(-1)){
  const {y,h}=r,tip=y+h*.72;
  const orange=cat==='orange';
  const composition=orange?art.images.homeHero:art.images.homeHeroBackdrop;
@@ -62,16 +62,14 @@ export function drawPaperCutHome(c:CanvasContext,art:ArtAssets,r:Rect,portrait:R
   const atlas=art.images.homeCompanions;
   if(cat!=='orange'){
    c.save();c.translate(r.x,lower.y);c.scale(r.w/heroWidth,lower.h/lowerSource);c.translate(0,-lowerStart);
-   if(atlas)drawHomeCompanion(c,atlas,cat,pose,'head');
+   if(atlas)drawHomeCompanion(c,atlas,cat,pose);
    else drawCat({x:0,y:534,w:304,h:344});
    c.restore();
   }
   c.drawImage(composition,0,lowerStart,composition.width,lowerSource,r.x,lower.y,r.w,lower.h);
-  if(orange?blink>0:!!atlas){
+  if(orange&&blink>0){
    c.save();c.translate(r.x,lower.y);c.scale(r.w/heroWidth,lower.h/lowerSource);c.translate(0,-lowerStart);
-   if(cat==='orange')drawOrangeBlink(c,blink);
-   else if(atlas)drawHomeCompanion(c,atlas,cat,pose,'paw');
-   c.restore();
+   drawOrangeBlink(c,blink);c.restore();
   }
   return;
  }
@@ -113,6 +111,10 @@ export function homeRack(c:CanvasContext,art:ArtAssets,r:Rect,time=0,reduced=fal
  const rackImage=art.images.homePaperRack;
  if(rackImage){
   c.drawImage(rackImage,r.x-4,r.y-3,r.w+8,r.h+6);
+  const sx=(r.w+8)/804,sy=(r.h+6)/165;
+  const eighth={x:r.x-4+697*sx,y:r.y-3+17*sy,w:90*sx,h:132*sy};
+  c.drawImage(rackImage,600,17,90,132,eighth.x,eighth.y,eighth.w,eighth.h);
+  rackDivider(c,art,eighth);
  }else drawRackFallback(c,art,r);
  if(reduced||time<440)return;
  const phase=Math.min(1,(time-440)/670);
@@ -155,9 +157,7 @@ function drawRackFallback(c:CanvasContext,art:ArtAssets,r:Rect){
   const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#bc9869');g.addColorStop(1,'#f5e8ca');c.fillStyle=g;c.fillRect(x,y,w,h);
   c.fillStyle='#fff1d7';c.fillRect(x+w,y,3,h);
   if(i<2)frontRoll(c,art,{x:x+2,y:y+2,w:w-4,h:h-4});
-  if(i===7){
-   c.fillStyle='#9ca979';c.fillRect(x,y,w,h);c.save();c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.quadraticCurveTo(x+w-2,y+17,x+w/2,y+19);c.quadraticCurveTo(x+2,y+17,x,y);c.closePath();c.shadowColor='#34442a77';c.shadowBlur=2;c.shadowOffsetY=2;c.fillStyle='#c4ce9b';c.fill();c.restore();
-  }
+  if(i===7)rackDivider(c,art,{x,y,w,h});
  }c.restore();
 }
 function frontRoll(c:CanvasContext,art:ArtAssets,{x,y,w,h}:Rect){

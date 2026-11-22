@@ -1,17 +1,44 @@
 import type {CanvasContext,ArtAssets} from './types';
 import type {Rect} from './layout';
-import {paperMaterial,ribbonColors,paperPalette} from './paper';
-import {paperFont} from './typography';
+import {paperCutPath,paperMaterial,ribbonColors} from './paper';
+import {kraftGrain} from './kraft';
 /** 颜色之外保留不同压纹，窄卷端仍可辨认。 */
 export function paperMark(c:CanvasContext,color:number,x:number,y:number,size:number){
- c.save();c.translate(x,y);c.strokeStyle=color===4?'#61523f':'#fff5dce6';c.lineWidth=Math.max(1,size*.15);c.beginPath();
+ c.save();c.translate(x,y);c.beginPath();
  if(color===0)c.ellipse(0,0,size*.75,size*.75,0,0,Math.PI*2);
  else if(color===1){c.moveTo(-size*.65,-size*.65);c.lineTo(size*.65,-size*.65);c.lineTo(size*.65,size*.65);c.lineTo(-size*.65,size*.65);c.closePath();}
  else if(color===2){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;c.moveTo(Math.cos(a)*size*.35+size*.36,Math.sin(a)*size*.35);c.ellipse(Math.cos(a)*size*.35,Math.sin(a)*size*.35,size*.36,size*.36,0,0,Math.PI*2);}}
  else if(color===4){c.moveTo(0,-size*.8);c.lineTo(size*.8,size*.65);c.lineTo(-size*.8,size*.65);c.closePath();}
  else if(color===5){c.moveTo(-size*.75,size*.75);c.quadraticCurveTo(-size,-size*.8,size*.8,-size*.8);c.quadraticCurveTo(size*.8,size*.8,-size*.75,size*.75);c.moveTo(-size*.75,size*.75);c.lineTo(size*.65,-size*.65);}
  else {c.moveTo(0,-size);c.quadraticCurveTo(size*.1,-size*.1,size,0);c.quadraticCurveTo(size*.1,size*.1,0,size);c.quadraticCurveTo(-size*.1,size*.1,-size,0);c.quadraticCurveTo(-size*.1,-size*.1,0,-size);}
- c.stroke();c.restore();
+ paperEmboss(c,color,Math.max(1,size*.15));c.restore();
+}
+// Paired strokes give the mark a shadowed cut and a warmer reflected lip.
+export function paperEmboss(c:CanvasContext,color:number,width:number){
+ c.strokeStyle=color===4?'#765e47':'#48331e9e';c.lineWidth=width+1;c.stroke();
+ c.strokeStyle=color===4?'#b59a72':'#f5dfb3';c.lineWidth=width;c.stroke();
+}
+
+export function rackDivider(c:CanvasContext,art:ArtAssets,{x,y,w,h}:Rect){
+ c.save();
+ const inset=Math.min(2,w*.05),panel={x:x+inset,y:y+inset,w:w-inset*2,h:h-inset*2};
+ paperCutPath(c,panel,Math.min(4,w*.1));
+ const tint=c.createLinearGradient(x,y,x,y+h);
+ tint.addColorStop(0,'#e6c89b');tint.addColorStop(.46,'#cfab7c');tint.addColorStop(1,'#be9665');
+ c.fillStyle=tint;c.fill();c.clip();
+ c.save();c.globalAlpha*=.23;kraftGrain(c,art,panel);c.restore();
+ c.strokeStyle='#8b673f9c';c.lineWidth=1.6;c.stroke();
+ c.fillStyle='#f5e1bc';c.fillRect(panel.x+2,panel.y+1,panel.w-4,.9);
+ c.fillStyle='#8d643c78';c.beginPath();c.ellipse(x+w/2,panel.y+5,Math.min(7,w*.2),2,0,0,Math.PI*2);c.fill();
+ const cx=x+w/2,cy=y+h*.55,size=Math.min(12,w*.34);
+ for(const [offset,ink] of [[1,'#f6dfb5'],[0,'#81603e']] as const){
+  const mid=cy+offset;
+  c.beginPath();c.moveTo(cx-size*.48,mid);c.lineTo(cx-size*.03,mid);
+  c.moveTo(cx-size*.25,mid-size*.24);c.lineTo(cx-size*.25,mid+size*.24);
+  c.moveTo(cx+size*.12,mid-size*.19);c.lineTo(cx+size*.34,mid-size*.37);c.lineTo(cx+size*.34,mid+size*.37);
+  c.strokeStyle=ink;c.lineWidth=1;c.stroke();
+ }
+ c.restore();
 }
 export function smallPaperRoll(c:CanvasContext,art:ArtAssets,color:number,r:Rect){
  c.save();const cx=r.x+r.w*.34,cy=r.y+r.h*.55,rx=r.w*.31,ry=r.h*.36;
@@ -35,22 +62,7 @@ export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[]
   const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#a98b6680');g.addColorStop(.35,'#dac5a3');g.addColorStop(1,'#eddfc2');c.fillStyle=g;c.fillRect(x,y,w,h);
   c.fillStyle='#fff5df';c.fillRect(x+w,y,2,h);c.fillRect(x,y+h-1,w,1);
   if(i<colors.length)smallPaperRoll(c,art,colors[i],{x:x+1,y,w:w-1,h});
-  if(i===7&&capacity===7){
-   // 第八格与首页架图中的浅橄榄绿折纸信封盖保持一致（对齐等宽八格 x=697..787）。
-   const rackImg=art.images.homePaperRack;
-   if(rackImg){
-    const sx=rackImg.width*697/804,sy=rackImg.height*17/165,sw=rackImg.width*90/804,sh=rackImg.height*132/165;
-    c.drawImage(rackImg,sx,sy,sw,sh,x,y,w,h);
-   }else{
-    c.fillStyle='#9ca979';c.fillRect(x,y,w,h);
-    c.save();c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);
-    c.quadraticCurveTo(x+w-2,y+h*.34,x+w/2,y+h*.38);
-    c.quadraticCurveTo(x+2,y+h*.34,x,y);c.closePath();
-    c.shadowColor='#34442a77';c.shadowBlur=2;c.shadowOffsetY=2;c.fillStyle='#c4ce9b';c.fill();
-    c.shadowColor='transparent';c.beginPath();c.ellipse(x+w/2,y+h*.37,w*.15,w*.12,0,0,Math.PI*2);c.fill();
-    c.restore();
-   }
-  }
+  if(i===7&&capacity===7)rackDivider(c,art,{x,y,w,h});
  }
  c.fillStyle='#f7ead1';c.fillRect(r.x,r.y+r.h-4,r.w,3);c.fillStyle='#c6ab80';c.fillRect(r.x+1,r.y+r.h-1,r.w-2,1);
  c.restore();
@@ -117,22 +129,6 @@ export function paperBundle(c:CanvasContext,art:ArtAssets,color:number,r:Rect,ti
  if(printBlend>0){
   c.restore();c.save();c.globalAlpha*=printBlend;printedBundle(c,art,color,r);c.restore();
  }
-}
-
-/** 从已认可的三卷扎包图取轮廓，封面与首页不用素材的矩形底。 */
-export function paperPrize(c:CanvasContext,art:ArtAssets,r:Rect){
- if(printedBundle(c,art,0,r))return;
- const image=art.images.packedPaper;
- if(!image){paperBundle(c,art,0,r);return;}
- c.save();c.translate(r.x,r.y);c.scale(r.w/283,r.h/213);
- c.beginPath();c.moveTo(12,147);c.bezierCurveTo(17,125,29,110,52,107);
- c.bezierCurveTo(48,85,59,58,82,47);c.lineTo(115,37);
- c.bezierCurveTo(84,9,114,1,150,21);c.bezierCurveTo(177,0,223,5,204,35);
- c.bezierCurveTo(230,38,245,72,233,94);c.bezierCurveTo(254,96,270,121,270,145);
- c.bezierCurveTo(272,182,235,190,186,200);c.bezierCurveTo(149,209,117,216,88,199);
- c.bezierCurveTo(41,204,4,179,12,147);c.closePath();
- c.shadowColor='#50391c3d';c.shadowBlur=4;c.shadowOffsetY=2;c.fillStyle='#a55437';c.fill();c.shadowColor='transparent';c.clip();
- c.drawImage(image,0,0,283,213);c.restore();
 }
 
 /** 纸艺封面和首页共用的松卷静物。使用与实盘相同的纸纹和卷口压纹。 */

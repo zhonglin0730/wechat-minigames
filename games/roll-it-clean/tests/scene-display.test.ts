@@ -49,6 +49,22 @@ describe('P2-E 六场景与24固定槽合同',()=>{
   expect(t.app.state().controls.some(c=>c.id==='room-coaster')).toBe(false);
   expect(t.texts).not.toContain(sceneCopy.coasterPrint);
  });
+ it('猫窝缺图保持待机；图集就绪后可摸头、连点、联动并在打盹后唤醒',()=>{
+  const t=boot(seed(),true);
+  t.memorial();
+  expect(t.app.state().controls.some(c=>c.id.startsWith('room-cat-'))).toBe(false);
+  t.art.images.keepsakes={width:640,height:160};
+  t.art.images['roomCat-orange']={width:960,height:240};
+  t.app.activate('decor-decor_c1_2');
+  t.save.mockClear();
+  t.app.activate('room-cat-0');t.tick(30);expect(t.texts).toContain('耳根最舒服啦。');
+  t.app.activate('room-cat-0');t.tick(30);
+  t.app.activate('room-cat-0');t.tick(30);expect(t.texts).toContain('让我伸个懒腰。');
+  t.tick(8000);expect(t.texts).not.toContain('让我伸个懒腰。');
+  t.app.activate('room-cat-1');t.tick(30);expect(t.texts).toContain('好痒，肚皮给你摸。');
+  t.app.activate('room-vase');t.tick(450);expect(t.texts).toContain('纸叶飘下来啦');
+  expect(t.save).not.toHaveBeenCalled();
+ });
  it('窗台花瓶只在摆出后可点，冷却期间不会重启动画或写存档',()=>{
   const t=boot();t.art.images.keepsakes={width:640,height:160};t.memorial();
   expect(t.app.state().controls.some(c=>c.id==='room-vase')).toBe(false);

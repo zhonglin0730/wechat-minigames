@@ -1,3 +1,4 @@
+import type {CatId} from '../core/cat-collection';
 // 共享绘制只依赖用到的 Canvas 2D 结构，不引用 DOM 或微信类型。
 export interface CanvasGradient { addColorStop(offset:number,color:string):void; }
 export interface CanvasContext {
@@ -19,10 +20,11 @@ export interface CanvasContext {
  createLinearGradient(x1:number,y1:number,x2:number,y2:number):CanvasGradient;
  drawImage(image:any,...coordinates:number[]):void;
 }
-type CompanionArtKey='homeCalicoPeekV2'|'homeCompanions'|'calicoPaperCatchV2'|'blackPaperCatch'|'tabbyPaperCatch'|'britishPaperCatch'|'siamesePaperCatch'|'americanPaperCatch'|'ragdollPaperCatch';
+type CompanionArtKey='homeCompanions'|'calicoPaperCatchV2'|'blackPaperCatch'|'tabbyPaperCatch'|'britishPaperCatch'|'siamesePaperCatch'|'americanPaperCatch'|'ragdollPaperCatch';
 export type RoomKeepsakeArtKey=`keepsakesC${2|3|4|5|6}`;
 export type RoomBackdropArtKey=`roomBackdrop${1|2|3|4|5|6}`;
-export type ArtKey=CompanionArtKey|RoomKeepsakeArtKey|RoomBackdropArtKey|'uiBtnPrimary'|'uiBtnSecondary'|'uiTicketKraft'|'uiStampCraft'|'homeHeroBackdrop'|'packedBundles'|'homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'invitation'|'kraftPaper'|'kraftPeel';
+export type RoomCatActionKey=`roomCat-${CatId}`;
+export type ArtKey=RoomCatActionKey|CompanionArtKey|RoomKeepsakeArtKey|RoomBackdropArtKey|'uiBtnPrimary'|'uiBtnSecondary'|'uiTicketKraft'|'uiStampCraft'|'homeHeroBackdrop'|'packedBundles'|'homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'keepsakes'|'invitation'|'kraftPaper'|'kraftPeel';
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
 export interface GameAudio {enabled:boolean;volume?:number;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'chime'|'tension'|'rescue'|'pet'|'hint'|'clear',combo?:number):void;}

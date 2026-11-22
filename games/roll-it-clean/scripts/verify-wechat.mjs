@@ -159,7 +159,10 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   assert(packageRequests.length===requestsBefore&&JSON.stringify(packageRequests)===JSON.stringify(allPackages),'微信回前台重复请求分包');
   musicLifecycle={positions,loads:[...packageRequests],extraRequests:packageRequests.length-requestsBefore};
  }
- action('选择关卡');assert(texts.includes('未解锁'),'锁关未显示');touch(263,center+170);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
+ action('选择关卡');assert(texts.includes('选择关卡'),'选关页未显示');
+ const lockedLevel=positions.find(p=>p.text==='02'||p.text==='2');
+ assert(lockedLevel,'锁关卡片未显示');
+ touch(lockedLevel.x,lockedLevel.y-7);assert(texts.includes('选择关卡'),'锁关可进入');touch(50,layout.header.y+24);
  const tapHomeStart=()=>{const start=trayHomeLayout(layout.height,layout.top,layout.bottom).start;touch(start.x+start.w/2,start.y+start.h/2);};
  tapHomeStart();
  assert(texts.includes('第 1 关'),'开始/继续进度错误');assert(saved().tutorialDone,'教学未保存');

@@ -9,8 +9,8 @@ import {available,blockers,solve,validateLevel} from '../src/core/game';
 import {parseProgress,type Progress} from '../src/core/progress';
 import {createHitMap,visibleEndPoint} from '../src/render/hit';
 import {fitBoard,productLayout,boardPoint} from '../src/render/layout';
-import {catInteractionCopy} from '../src/copy';
-import {homeCompanionGesture} from '../src/render/home-companions';
+import {blockedCopy,catInteractionCopy} from '../src/copy';
+import {homeCompanionFrame,homeCompanionGesture} from '../src/render/home-companions';
 import type {CanvasContext} from '../src/render/types';
 function setup(reducedMotion=false){
  let now=0,allowed=true,durable:Progress|undefined;const noop=()=>{},texts:string[]=[],fonts:string[]=[];
@@ -25,7 +25,7 @@ function setup(reducedMotion=false){
  return {app,tick,tap,ctx,texts,fonts,save,durable:()=>durable,allow:(value:boolean)=>allowed=value};
 }
 it('远处出口挡纸在动画后仍有连线，移开后立刻清除',()=>{
- const {ctx}=setup(true);
+ const {ctx,texts}=setup(true);
  let now=0;
  const ribbon={id:'roll',x:36,y:240,length:92,width:24,axis:'h',from:'start',z:1,color:0} as const;
  const gate={...ribbon,id:'gate',x:260,length:60,z:0};
@@ -38,10 +38,15 @@ it('远处出口挡纸在动画后仍有连线，移开后立刻清除',()=>{
  game.draw(now,true);
  expect(ctx.moveTo).toHaveBeenCalledWith(128,252);
  expect(ctx.lineTo).toHaveBeenCalledWith(290,252);
+ expect(ctx.moveTo).toHaveBeenCalledWith(290,252);
+ expect(texts).toContain(blockedCopy.exit);
  now=1600;vi.mocked(ctx.lineTo).mockClear();game.draw(now,true);
  expect(ctx.lineTo).not.toHaveBeenCalledWith(290,252);
- now=1800;expect(tap(275,252)).toBe(true);
+ now=1800;game.start(0);expect(tap(54,252)).toBe(true);
+ now=2250;expect(tap(275,252)).toBe(true);
  expect(game.state().feedback.path).toBeUndefined();
+ texts.length=0;game.draw(now,true);
+ expect(texts).not.toContain(blockedCopy.exit);
 });
 it('首页矮窗口：标题不碰导航，操作和底部状态完整处于安全区',()=>{
  const t=setup();for(const [w,h] of [[320,568],[390,600],[460,600],[390,844],[460,900]]){
@@ -53,25 +58,17 @@ it('首页矮窗口：标题不碰导航，操作和底部状态完整处于安�
  }
  expect(new Set(t.fonts.map(f=>f.slice(f.indexOf('px')+3)))).toEqual(new Set([paperFont(16).split('px ')[1]]));
 });
-it('首页探头动作有各自的部位和节奏，在减少动态与放手后回到原姿态',()=>{
- const at=homeCompanionGesture;
- expect(at('calico',380).pawY).toBe(-14);
- expect(at('black',165).ear).toBe(1);
- expect(at('tabby',105).pawY).toBeLessThan(-12);
- expect(at('tabby',345).pawY).toBeLessThan(-12);
- expect(at('siamese',310).tongue).toBe(1);
- expect(at('american',195).headY).toBe(19);
- expect(at('ragdoll',355).headY).toBe(27);
- const idle=at('orange',100);
- expect(at('british',395).headY).toBe(22);
- expect(at('calico',380).pressure).toBe(0);
- expect(at('calico',535).pressure).toBeCloseTo(.82);
- expect(at('tabby',250).pressure).toBe(1);
- expect(at('tabby',385).pressure).toBe(0);
- expect(at('tabby',545).pressure).toBe(1);
- expect(at('siamese',370).tongue).toBe(1);
- expect(at('siamese',310,true)).toEqual(idle);
- expect(at('black',1200)).toEqual(idle);
+it('首页七猫按交付顺序取独立待机和点按帧，减少动态仍可变脸',()=>{
+ for(const [row,cat] of (['calico','black','tabby','british','siamese','american','ragdoll'] as const).entries()){
+  const idle={x:0,y:row*320,w:320,h:320};
+  expect(homeCompanionFrame(cat)).toEqual(idle);
+  expect(homeCompanionFrame(cat,true)).toEqual({...idle,x:320});
+ }
+ expect(homeCompanionGesture(-1)).toEqual({tapped:false,lift:0});
+ expect(homeCompanionGesture(90)).toEqual({tapped:true,lift:.038});
+ expect(homeCompanionGesture(90,true)).toEqual({tapped:true,lift:0});
+ expect(homeCompanionGesture(1149).tapped).toBe(true);
+ expect(homeCompanionGesture(1150)).toEqual({tapped:false,lift:0});
 });
 it('触摸猫咪只改变表现，提示通过原有一次提示合同',()=>{
  const t=setup(),saved=t.save.mock.calls.length;t.app.activate('pet-cat');t.tick(100);

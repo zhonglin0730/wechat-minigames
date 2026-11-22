@@ -52,13 +52,22 @@ describe('纸艺音效',()=>{
  });
  it('摸猫、问猫和通关的声音各有不同长度，首尾静音',()=>{
   const clips=(['pet','hint','clear'] as const).map(kind=>paperCue(kind,0));
-  expect(clips.map(clip=>clip.length/rate)).toEqual([.27,.24,.44]);
+  expect(clips.map(clip=>clip.length/rate)).toEqual([.32,.24,.44]);
   for(const clip of clips){
    expect(Math.abs(clip[0])).toBe(0);
    expect(Math.abs(clip.at(-1)!)).toBe(0);
    expect(Math.max(...clip)).toBeGreaterThan(.035);
    expect(Math.max(...clip.map(Math.abs))).toBeLessThan(.25);
   }
+ });
+
+ it('每卷的声音短促且打包音有更明显的尾音',()=>{
+  const roll=paperCue('roll',0),tie=paperCue('tie',0);
+  const peak=(clip:Float32Array)=>Math.max(...clip.map(Math.abs));
+  expect(roll.length/rate).toBeLessThan(.18);
+  const tail=Math.round(.12*rate);
+  expect(peak(tie.slice(tail))).toBeGreaterThan(.03);
+  expect(peak(roll.slice(tail))).toBeLessThan(.012);
  });
 
  it('手势前与静音时不发声，高连击复用最后一阶',()=>{

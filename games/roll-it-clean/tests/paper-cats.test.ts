@@ -18,13 +18,15 @@ it('首页点小橘先眯眼，再晃动已落位的纸卷，最后回到原位'
 });
 it('首页前两卷用印刷架图时，第三卷飞入和落位都取同一张原图',()=>{
  const drawImage=vi.fn(),noop=()=>{};
- const ctx={drawImage,save:noop,restore:noop,translate:noop,scale:noop,beginPath:noop,moveTo:noop,bezierCurveTo:noop,closePath:noop,clip:noop} as unknown as CanvasContext;
+ const ctx={drawImage,save:noop,restore:noop,translate:noop,scale:noop,beginPath:noop,moveTo:noop,lineTo:noop,bezierCurveTo:noop,closePath:noop,clip:noop,fill:noop,fillRect:noop,stroke:noop,ellipse:noop,createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  const rackImage={width:804,height:165};
  const art={images:{homePaperRack:rackImage},failed:[],status:'ready' as const};
  const rack={x:14,y:14,w:332,h:68};
  homeRack(ctx,art,rack,0);
- expect(drawImage).toHaveBeenCalledTimes(1);
+ expect(drawImage).toHaveBeenCalledTimes(2);
+ expect(drawImage.mock.calls[1]?.slice(0,5)).toEqual([rackImage,600,17,90,132]);
  for(const time of [700,1200]){
+  drawImage.mockClear();
   homeRack(ctx,art,rack,time);
   expect(drawImage).toHaveBeenLastCalledWith(rackImage,115,17,90,132,0,0,90,132);
  }

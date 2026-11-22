@@ -2,8 +2,8 @@ import type { GameAudio } from '../render/types';
 
 type Cue = Parameters<GameAudio['play']>[0];
 const seconds: Record<Cue, number> = {
- roll:.145, blocked:.095, landing:.095, tie:.22, chain:.19, milestone:.32,
- peel:.145, flip:.19, chime:.39, tension:.16, rescue:.36, pet:.27, hint:.24, clear:.44,
+ roll:.145, blocked:.095, landing:.095, tie:.27, chain:.19, milestone:.32,
+ peel:.145, flip:.19, chime:.39, tension:.16, rescue:.36, pet:.32, hint:.24, clear:.44,
 };
 const rate = 24000;
 const tau = 2 * Math.PI;
@@ -13,14 +13,14 @@ const pentatonic = [523.251, 587.330, 659.255, 783.991, 880, 1046.502];
 /** Short, mono sounds with soft attacks and material-specific decay. */
 export function paperCue(kind: Cue, variation: number): Float32Array {
  const samples = new Float32Array(Math.round(seconds[kind] * rate));
- let seed = 713 + variation * 67, slow = 0, fast = 0;
+ let seed = 713 + variation * 67, slow = 0, fast = 0, voicePhase = 0;
  let rollPhase = 0, landPhase = 0;
- const release = kind === 'roll' || kind === 'landing' ? .014 : .015;
  const note = pentatonic[variation] ?? pentatonic[0];
+ const release = kind === 'roll' || kind === 'landing' ? .014 : .015;
  const tap = (t: number, hz: number, decay: number) => {
   if (t < 0) return 0;
   return Math.min(t / .003, 1) * Math.exp(-t / decay) *
-   (Math.sin(tau * hz * t) + .24 * Math.sin(tau * hz * 2.41 * t));
+   (Math.sin(tau * hz * t) + .16 * Math.sin(tau * hz * 2 * t) * Math.exp(-t / .028));
  };
  for (let i = 0; i < samples.length; i++) {
   const t = i / rate;
@@ -35,12 +35,9 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
     const hz = note * (.78 + .28 * (1 - Math.exp(-t / .016)));
     rollPhase += tau * hz / rate;
     const body = Math.sin(rollPhase) + .22 * Math.sin(2 * rollPhase) * Math.exp(-t / .024);
-    const tail = t - .024, accent = tau * note * 1.5 * tail;
-    const paperTap = tail < 0 ? 0 : Math.min(tail / .003, 1) * Math.exp(-tail / .022) *
-     (Math.sin(accent) + .16 * Math.sin(2 * accent) * Math.exp(-tail / .028));
     sound = .135 * body * Math.min(t / .004, 1) * Math.exp(-t / .042) +
      (.045 * fibers + .016 * slow) * Math.min(t / .006, 1) * Math.exp(-t / .028) +
-     .032 * paperTap;
+     .032 * tap(t - .024, note * 1.5, .022);
     break;
    }
    case 'landing': {
@@ -52,20 +49,21 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
     break;
    }
    case 'blocked':
-    sound = .037 * tap(t, 116, .024) + .10 * slow * Math.exp(-t / .022);
+    sound = .053 * tap(t, 185, .021) + .084 * slow * Math.exp(-t / .015);
     break;
    case 'tie': {
     const pull = t - .045;
-    sound = .06 * slow * Math.exp(-t / .06) +
-     (pull > 0 ? .24 * fibers * Math.exp(-pull / .029) : 0) + .057 * tap(t - .073, note, .043);
+    sound = .075 * slow * Math.exp(-t / .052) + .079 * tap(t - .012, note * .5, .034) +
+     (pull > 0 ? .13 * fibers * Math.min(pull / .005, 1) * Math.exp(-pull / .022) : 0) +
+     .094 * tap(t - .071, note, .046) + .047 * tap(t - .152, note * 1.5, .041);
     break;
    }
    case 'chain':
     sound = .042 * tap(t, note * .5, .041) + .037 * tap(t - .054, note, .049);
     break;
    case 'milestone':
-    sound = .036 * tap(t, note * .5, .062) + .040 * tap(t - .058, note * .75, .065) +
-     .035 * tap(t - .118, note, .072);
+    sound = .040 * tap(t, note * .5, .052) + .044 * tap(t - .055, note * .75, .055) +
+     .039 * tap(t - .122, note, .065);
     break;
    case 'peel': {
     // A quick fiber crackle means the cover has lifted. The soft, short tail
@@ -89,16 +87,23 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
      .043 * tap(t - .077, pentatonic[3], .079);
     break;
    case 'pet': {
-    const trill=.68+.32*Math.cos(tau*21*t);
-    const purr=Math.sin(tau*(222*t+135*t*t))+.24*Math.sin(tau*(444*t+270*t*t));
-    sound=.096*purr*trill*Math.min(t/.028,1)*Math.exp(-t/.105)+.024*tap(t-.086,392,.051);
+    // A kitten's short closed-mouth chirrup. Pitch rises quickly, hangs for
+    // a beat, then curls down as the mouth closes and the breath falls away.
+    const rise=1-Math.exp(-t/.036),fall=Math.max(0,(t-.080)/.24);
+    const pitch=305+225*rise-242*fall+.10*slow*305;
+    voicePhase+=tau*pitch/rate;
+    const voice=Math.sin(voicePhase)+.36*Math.sin(2*voicePhase)+.15*Math.sin(3*voicePhase);
+    const breath=Math.min(t/.021,1)*Math.exp(-t/.103);
+    const trill=.79+.21*Math.cos(tau*(19*t-16*t*t));
+    sound=(.135*voice*trill+.033*slow+.014*fibers)*breath;
     break;
    }
    case 'hint':
-    sound=.070*tap(t,440,.046)+.062*tap(t-.064,659,.068);
+    sound=.056*tap(t,392,.041)+.060*tap(t-.060,587.33,.064);
     break;
    case 'clear':
-    sound=.066*tap(t,392,.080)+.065*tap(t-.084,523,.084)+.061*tap(t-.174,659,.104);
+    sound=.067*tap(t,392,.076)+.072*tap(t-.070,523.251,.080)+
+     .069*tap(t-.155,659.255,.090)+.046*tap(t-.228,783.991,.084);
     break;
   }
   samples[i] = sound * Math.min(t / .002, 1, (samples.length - i - 1) / (rate * release));

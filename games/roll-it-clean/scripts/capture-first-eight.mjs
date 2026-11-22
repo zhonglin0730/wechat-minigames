@@ -8,11 +8,11 @@ const out=process.env.PAPER_FIRST_EIGHT_OUT||'artifacts/paper-v1/mainline/first-
 const url=process.env.PAPER_URL||pathToFileURL(resolve(out,'play.html')).href;
 await mkdir(out,{recursive:true});
 const {assets}=JSON.parse(await readFile('assets/paper/manifest.json','utf8'));
-const art=Object.fromEntries(await Promise.all(assets.filter(a=>['cats','materials','roomDetails','packedPaper'].includes(a.name)).map(async ({name,file})=>[name,`data:image/webp;base64,${(await readFile(`public/assets/paper/${file}`)).toString('base64')}`])));
+const art=Object.fromEntries(await Promise.all(assets.filter(a=>['cats','materials','roomDetails','packedBundles'].includes(a.name)).map(async ({name,file})=>[name,`data:image/webp;base64,${(await readFile(`public/assets/paper/${file}`)).toString('base64')}`])));
 const source=await build({stdin:{contents:`
  import {paperRoom,paperCat,paperPalette} from './src/render/paper';
  import {paperTitle} from './src/render/paper-ui';
- import {paperShowpiece,paperPrize} from './src/render/storage-art';
+ import {paperShowpiece,paperBundle} from './src/render/storage-art';
  import {paperFont} from './src/render/typography';
  import {copy,mainPlayCopy} from './src/copy';
  window.drawCover=async function(data){
@@ -33,7 +33,7 @@ const source=await build({stdin:{contents:`
   ctx.fillStyle='#9975487c';ctx.fillRect(35,151,119,1);
   paperCat(ctx,art,'orange',{x:179,y:69,w:157,h:183});
   paperShowpiece(ctx,art,{x:30,y:160,w:161,h:104});
-  paperPrize(ctx,art,{x:163,y:208,w:76,h:56});
+  paperBundle(ctx,art,0,{x:163,y:208,w:76,h:56});
  };
  `,resolveDir:process.cwd()},bundle:true,format:'iife',write:false});
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});

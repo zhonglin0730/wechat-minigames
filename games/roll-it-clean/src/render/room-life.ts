@@ -3,6 +3,7 @@ import type {Rect} from './layout';
 import {sceneCopy} from '../copy';
 import {DECORATIONS} from '../core/permanent-rewards';
 import {paperPaw} from './paper-ui';
+import {windowLedgeY} from './room-backdrop';
 
 const lateAssets:Partial<Record<number,RoomKeepsakeArtKey>>={2:'keepsakesC2',3:'keepsakesC3',4:'keepsakesC4',5:'keepsakesC5',6:'keepsakesC6'};
 function keepsakeImage(art:ArtAssets,scene:number){
@@ -13,13 +14,13 @@ export function hasKeepsakeArt(art:ArtAssets,scene:number){return !!keepsakeImag
 
 export function paperKeepsake(c:CanvasContext,art:ArtAssets,scene:number,index:number,r:Rect){
  const image=keepsakeImage(art,scene);if(!image||index<0||index>3)return false;
+ const size=Math.min(r.w,r.h),s=size/160,x=r.x+(r.w-size)/2,y=r.y+(r.h-size)/2;
  if(scene!==1){
-  const size=Math.min(r.w,r.h);
-  c.drawImage(image,index*160,0,160,160,r.x+(r.w-size)/2,r.y+(r.h-size)/2,size,size);
+  c.drawImage(image,index*160,0,160,160,x,y,size,size);
   return true;
  }
- // 首章图集带底色，沿现有轮廓裁切；后期图集直接使用透明通道。
- const s=Math.min(r.w,r.h)/160;c.save();c.translate(r.x+(r.w-160*s)/2,r.y+(r.h-160*s)/2);c.scale(s,s);c.beginPath();
+ // 首章图集带底色，沿轮廓裁切底色及纸边。
+ c.save();c.translate(x,y);c.scale(s,s);c.beginPath();
  if(index===0){
   c.moveTo(20,73);c.bezierCurveTo(16,57,37,54,45,52);c.bezierCurveTo(43,34,70,33,79,44);c.bezierCurveTo(91,28,115,39,113,56);c.bezierCurveTo(142,55,147,78,126,91);c.bezierCurveTo(125,119,108,126,81,120);c.bezierCurveTo(54,130,31,112,33,95);c.bezierCurveTo(22,89,19,83,20,73);
  }else if(index===1){
@@ -33,22 +34,25 @@ export function paperKeepsake(c:CanvasContext,art:ArtAssets,scene:number,index:n
  }else{
   c.moveTo(14,103);c.bezierCurveTo(25,63,51,35,77,40);c.bezierCurveTo(110,41,147,51,147,79);c.lineTo(135,102);c.lineTo(108,113);c.lineTo(104,125);c.lineTo(88,130);c.lineTo(26,126);c.lineTo(12,119);c.closePath();
  }
- c.clip();c.drawImage(image,index*160,0,160,160,0,0,160,160);c.restore();return true;
+ c.clip();c.drawImage(image,index*160,0,160,160,0,0,160,160);
+ c.restore();return true;
 }
 
 const keepsakeBase=[.75,.9,.86,.81];
-const vaseLedge=245;
-const roomVaseTarget:Rect={x:0,y:vaseLedge-60,w:64,h:70};
 export const roomPropCooldown=1800;
 export const roomPropDuration=1550;
 type RoomView='play'|'home'|'display'|'memorial';
+function vasePlacement(height:number,view:RoomView):Rect{
+ const w=view==='play'?42:46;
+ return {x:view==='play'?76:68,y:windowLedgeY(height,view==='play')-w*keepsakeBase[1],w,h:w};
+}
 type Placement=readonly [x:number,floorOffset:number,size:number,hung?:true];
 const roomPlacements:Partial<Record<number,readonly Placement[]>>={
  2:[[287,0,55],[19,2,67],[263,-35,70],[18,-34,70]],
- 3:[[18,2,65],[287,2,56],[260,-34,77],[18,-39,78]],
+ 3:[[10,2,65],[287,2,56],[267,-34,77],[10,-39,78]],
  4:[[20,0,68],[23,0,58,true],[280,2,69],[249,-35,91]],
- 5:[[293,0,54],[238,4,61],[280,-35,61],[10,0,104]],
- 6:[[291,0,61],[291,-35,60],[244,1,69],[8,0,87]],
+ 5:[[293,0,54],[251,4,61],[280,-35,61],[2,0,104]],
+ 6:[[295,0,61],[291,-35,60],[256,1,61],[8,0,87]],
 };
 const interactions:Partial<Record<number,{slot:number;label:string;line:string}>>={
  1:{slot:1,label:sceneCopy.tapVase,line:sceneCopy.vaseLeaf},
@@ -59,19 +63,19 @@ const interactions:Partial<Record<number,{slot:number;label:string;line:string}>
  6:{slot:3,label:sceneCopy.tapTent,line:sceneCopy.tentLit},
 };
 const effectTime:Record<number,readonly [number,number]>={2:[60,1400],3:[80,1080],4:[80,1100],5:[80,1200],6:[60,1420]};
-function placedRect([x,offset,size,hung]:Placement,slot:number,cat:Rect,view:RoomView):Rect{
+function placedRect([x,offset,size,hung]:Placement,cat:Rect,view:Exclude<RoomView,'play'>):Rect{
  const floor=cat.y+cat.h;
- const scale=view==='play'?.48:view==='display'?.73:Math.max(.68,Math.min(1,cat.h/195));
+ const scale=view==='display'?.73:Math.max(.68,Math.min(1,cat.h/195));
  const w=size*scale;
- const left=view==='play'?(x<180?4+(slot%2)*13:132-w-(slot%2)*9):x+(x>180?size-w:0);
- const y=hung?(view==='play'?cat.y-2:cat.y+(view==='memorial'?14:12)):floor+(view==='play'?(offset<0?-24-offset*.16:5):offset*scale)-w*.912;
+ const left=x+(x>180?size-w:0);
+ const y=hung?cat.y+(view==='memorial'?14:12):floor+offset*scale-w*.912;
  return {x:left,y,w,h:w};
 }
-function primaryRoomProp(art:ArtAssets,ids:readonly string[],scene:number,cat:Rect){
+function primaryRoomProp(art:ArtAssets,ids:readonly string[],scene:number,cat:Rect,height:number){
  const info=interactions[scene];
  if(!info||!hasKeepsakeArt(art,scene)||!ids.includes(`decor_c${scene}_${info.slot+1}`))return;
- const prop=scene===1?roomVaseTarget:placedRect(roomPlacements[scene]![info.slot],info.slot,cat,'memorial');
- const rect=scene===1?prop:{x:Math.max(3,prop.x-3),y:prop.y-2,w:prop.w+6,h:prop.h+4};
+ const prop=scene===1?vasePlacement(height,'memorial'):placedRect(roomPlacements[scene]![info.slot],cat,'memorial');
+ const rect={x:Math.max(3,prop.x-3),y:prop.y-2,w:prop.w+6,h:prop.h+4};
  return {...info,prop,rect,id:scene===1?'room-vase':'room-prop',sound:scene===4?'chime' as const:'flip' as const};
 }
 
@@ -80,8 +84,8 @@ function coasterPlacement(cat:Rect){
  const w=Math.max(48,Math.min(70,size*.38)),floor=cat.y+cat.h+11;
  return {x:cat.x+cat.w/2+size*.32-w*.26+10,y:floor-w*.75*.72,w,h:w*.72};
 }
-export function roomInteractions(art:ArtAssets,ids:readonly string[],scene:number,cat:Rect){
- const main=primaryRoomProp(art,ids,scene,cat);
+export function roomInteractions(art:ArtAssets,ids:readonly string[],scene:number,cat:Rect,height:number){
+ const main=primaryRoomProp(art,ids,scene,cat,height);
  const list=main?[main]:[];
  if(scene===1&&art.images.keepsakes&&ids.includes('decor_c1_1')){
   const prop=coasterPlacement(cat);
@@ -90,18 +94,18 @@ export function roomInteractions(art:ArtAssets,ids:readonly string[],scene:numbe
  return list;
 }
 
-function drawRoomVaseLeaf(c:CanvasContext,age:number,reduced:boolean){
+function drawRoomVaseLeaf(c:CanvasContext,p:Rect,age:number,reduced:boolean){
  if(age<80||age>=1550)return;
  const t=Math.min(1,(age-80)/880);
  c.save();c.globalAlpha=t<.1?t*10:Math.min(1,(1550-age)/350);
- c.translate(reduced?37:34+60*t+10*Math.sin(t*2*Math.PI),reduced?221:204+114*t);
+ c.translate(p.x+p.w*.55+(reduced?6:58*t+10*Math.sin(t*2*Math.PI)),p.y+p.h*.28+(reduced?16:114*t));
  c.rotate(reduced?-.22:.3+Math.sin(t*Math.PI*3)*.72);
  c.fillStyle='#728456';c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(0,-8,9,0);c.quadraticCurveTo(0,7,-8,0);c.fill();
  c.strokeStyle='#b3be83';c.lineWidth=.8;c.beginPath();c.moveTo(-6,0);c.lineTo(6,0);c.stroke();c.restore();
 }
 
 export function drawRoomPropEffect(c:CanvasContext,scene:number,p:Rect,age:number,reduced:boolean){
- if(scene===1){drawRoomVaseLeaf(c,age,reduced);return;}
+ if(scene===1){drawRoomVaseLeaf(c,p,age,reduced);return;}
  const [start,end]=effectTime[scene];
  if(age<(reduced?0:start)||age>=(reduced?1200:end))return;
  const fade=reduced?1:Math.min(1,(age-start)/95,(end-age)/235);
@@ -121,7 +125,8 @@ export function drawRoomPropEffect(c:CanvasContext,scene:number,p:Rect,age:numbe
   const travel=reduced?0:56*(1-(1-t)**3);
   c.translate(p.x+p.w*.78+travel,foot-7);c.rotate(reduced?0:travel/8);
   c.fillStyle='#bc603e';c.beginPath();c.ellipse(0,0,8,7.4,0,0,Math.PI*2);c.fill();
-  c.lineWidth=.8;c.strokeStyle='#f4c49a';c.beginPath();c.moveTo(-6,-2);c.quadraticCurveTo(2,-7,5,4);c.moveTo(-4,-5);c.quadraticCurveTo(5,-2,0,6);c.stroke();
+  c.lineWidth=1;c.strokeStyle='#f4c49a';c.beginPath();c.moveTo(-6,1);c.bezierCurveTo(-7,-7,7,-8,7,0);
+  c.bezierCurveTo(7,6,-4,6,-4,0);c.quadraticCurveTo(-3,-4,2,-2);c.quadraticCurveTo(5,2,0,2);c.stroke();
  }else if(scene===4){
   c.fillStyle='#6c8157';c.strokeStyle='#6c8157';c.lineWidth=1.35;
   for(const [dx,dy] of [[12,9],[26,22]]){
@@ -130,10 +135,10 @@ export function drawRoomPropEffect(c:CanvasContext,scene:number,p:Rect,age:numbe
    c.beginPath();c.moveTo(a+3,b);c.lineTo(a+3,b-10);c.quadraticCurveTo(a+5,b-7,a+8,b-7);c.stroke();
   }
  }else if(scene===5){
-  c.strokeStyle='#ba8d55';c.lineWidth=1.25;
+  c.fillStyle='#e2b58b';c.strokeStyle='#aa7153';c.lineWidth=.8;
   for(const dx of [-9,11]){
-   const a=x+dx+t*9,b=p.y+p.h*.24-t*17;
-   c.beginPath();c.moveTo(a,b);c.bezierCurveTo(a-10,b-9,a+10,b-12,a+3,b-23);c.stroke();
+   const a=x+dx+t*9,b=p.y+p.h*.3-t*17;
+   c.beginPath();c.moveTo(a,b);c.lineTo(a-4,b-6);c.lineTo(a+2,b-10);c.lineTo(a+6,b-4);c.closePath();c.fill();c.stroke();
   }
  }else if(scene===6){
   const y=p.y+p.h*.69;
@@ -188,7 +193,7 @@ export function drawRoomKeepsakes(c:CanvasContext,art:ArtAssets,ids:readonly str
   const ordered=scene===4?[1,3,0,2]:[2,3,0,1];
   for(const slot of ordered){
    if(!ids.includes(`decor_c${scene}_${slot+1}`))continue;
-   const placement=placements[slot],r=placedRect(placement,slot,cat,view),hung=placement[3];
+   const placement=placements[slot],r=placedRect(placement,cat,view),hung=placement[3];
    const x=r.x+r.w*.5,base=r.y+r.h*.912,pivot=hung?r.y+r.h*.12:base;
    if(hung){
     c.strokeStyle='#ae956b';c.lineWidth=1;
@@ -215,18 +220,11 @@ export function drawRoomKeepsakes(c:CanvasContext,art:ArtAssets,ids:readonly str
   paperKeepsake(c,art,1,index,{x:0,y:-w*keepsakeBase[index],w,h:w});c.restore();
  }
  if(enabled(1)){
-  const ledgeY=vaseLedge;
-  // 从窗框内侧伸出的木托，沿着场景里原有窗台的走向收窄。
-  c.fillStyle='#84664724';c.beginPath();c.moveTo(0,ledgeY+3);c.lineTo(57,ledgeY-3);c.lineTo(53,ledgeY+7);c.lineTo(0,ledgeY+11);c.closePath();c.fill();
-  c.fillStyle='#ba9b68';c.beginPath();c.moveTo(0,ledgeY+1);c.lineTo(57,ledgeY-5);c.lineTo(57,ledgeY-1);c.lineTo(0,ledgeY+6);c.closePath();c.fill();
-  c.fillStyle='#e5cda0';c.beginPath();c.moveTo(0,ledgeY-6);c.lineTo(49,ledgeY-10);c.lineTo(57,ledgeY-5);c.lineTo(0,ledgeY+1);c.closePath();c.fill();
-  object(1,1,ledgeY-4,view==='play'?42:53);
+  const vase=vasePlacement(height,view);
+  object(1,vase.x,windowLedgeY(height,view==='play'),vase.w);
  }
- if(view==='play'){
-  object(3,5,floor+1,49,.78);
-  object(2,103,floor-7,40,.94);
-  object(0,107,floor+4,34,.66);
- }else if(view==='home'){
+ if(view==='play')return;
+ if(view==='home'){
   object(3,18,floor+1,70,.72);
   object(2,280,floor-6,61);
   object(0,300,floor+3,43,.66);

@@ -38,7 +38,7 @@ export const clearCopy={
 };
 export const paperCopy={loadingCat:'猫咪还在路上',pet:(name:string)=>`摸摸${name}`,ask:(name:string)=>`问${name}`,
  calicoArrived:'花花来啦',calicoWelcome:'花花想和你一起玩。',bringCalico:'和花花一起卷',
- levelPath:(name:string)=>`${name}陪你沿纸路开卷`,milestoneNote:'红标节点有猫猫礼遇'};
+ levelPath:(name:string)=>`${name}陪你沿纸路开卷`,milestoneNote:'有标记的关卡藏着奖励'};
 export const copy = { scoreLabel:'本关分',comboLabel:'连击',totalLabel:'总分',bestComboLabel:'最高连击',newRecordLabel:'新纪录', points:(n:number)=>`${n} 分`, bestCombo:(n:number)=>`最高连击 ×${n}`, float:(score:number)=>`+${score}`, combo:(n:number)=>`连击 ×${n}`, levelBest:(level:number,best:number)=>`第 ${level} 关 · 最高 ${best}`, total:(n:number)=>`总分 ${n}`, record:(n:number)=>`新纪录 +${n}`, score:(score:number,combo:number,total:number)=>`本关 ${score} · 连击 ${combo} · 总分 ${total}`, result:(score:number,max:number,total:number,delta:number)=>`${score} 分 · 最高连击 ${max} · 总分 ${total}${delta?` · 新纪录 +${delta}`:``}`,  title:'卷个干净', restart:'重来', next:'下一关', replay:'再卷一遍', clear:'干净了', allClear:'都卷完了', soundOn:'声音开', soundOff:'声音关', choose:'选择关卡', level:(n:number)=>`第 ${n} 关`, progress:(n:number,total:number)=>`${n} / ${total}`, chain:(n:number)=>`松开 ${n} 条` };
 export const productCopy={start:'开始游戏',continue:'继续游戏',settings:'设置',hint:'提示',hintUsed:'已用',pause:'暂停',resume:'继续卷',home:'返回首页',saveExit:'保存退出',retrySave:'重试保存',saveFailed:'还没保存好',saveRetryDetail:'本局仍在，点一下重试',storageUnsupported:'存档暂时无法恢复',storagePreserved:'原记录已保留，请更新或重试',pendingContinue:'续玩结果待确认，原请求已保留',back:'返回',skip:'跳过教学',tutorial:'点一下最上面那条，把它卷走',locked:'未解锁',completed:'已通关',best:(n:number)=>`最佳 ${n} 分`,finish:'完成',thanks:'谢谢你，把这里卷干净了',end:(n:number)=>`${n} 关，全都干净了`,endAction:'通关成绩',homeAction:'回到首页',select:'选关',remaining:(n:number,total:number)=>`${n} / ${total}`,levelAccess:(n:number,best:number|undefined,locked:boolean)=>`${copy.level(n)}，${locked?'未解锁':best!==undefined?`已通关，最佳 ${best} 分`:'可挑战'}`};
 
@@ -55,15 +55,10 @@ export const firstCraftCopy={
  placed:'第一件摆件，是我们卷的。',
 };
 export const vaseCraftCopy={
- prompt:'窗台上还缺一枝绿。',
- steps:['留一片绿纸','剪出两片叶','接成一枝','卷好瓶胚','等纸枝插进去'] as const,
- placed:'窗台有一枝绿了。',
- visit:'去窗台看花瓶 ›',
-};
-export const windowGuestCopy={
- peek:'窗外好像有只猫。',
- watching:'她还在看我们卷纸。',
- caught:'最后一包，她接住了。',
+ prompt:'这包纸，留着做窗台上的花器。',
+ steps:['留一片绿纸','剪出两片叶','把纸叶接成一枝','一圈圈卷好纸筒','就差插上纸枝'] as const,
+ placed:'纸枝插好了。',
+ visit:'去窗台看纸花器 ›',
 };
 export const roomPaperCopy=['拨纸鹤','拨色纸','拨纸旗','拨折纸叶','拨纸灯穗','拨纸星'] as const;
 
@@ -121,12 +116,12 @@ export const sceneCopy={
  grant:(n:number)=>`主线第 ${n} 关首通赠送`,slot:(n:number,name:string)=>`槽 ${n} · ${name}`,
  scene:(name:string,open:boolean)=>open?name:`${name} · 锁`,saved:'布置已保存',saveFailed:'暂时没能保存，请重试',
  roomCrafts:'本房手作',futureDecor:'这个房间的纪念品随后续关卡开放',remove:'收起',
- tapVase:'碰碰小陶花瓶',vaseLeaf:'叶子飘下来啦',
+ tapVase:'碰碰卷纸花器',vaseLeaf:'纸叶飘下来啦',
  tapCoaster:'拨拨猫爪杯垫',coasterPrint:'咦，藏着个爪印。',visitCoaster:(cat:string)=>`和${cat}玩杯垫 ›`,
- tapLamp:'点亮蘑菇台灯',lampLit:'暖暖的亮起来了',
- tapYarn:'拨拨毛线篮',yarnRolled:'毛线球滚出来啦',
- tapChime:'碰碰小风铃',chimeRang:'叮铃铃，起风啦',
- tapChair:'拍拍格纹软椅',chairSoft:'这张软椅真舒服',
+ tapLamp:'点亮折纸蘑菇灯',lampLit:'暖暖的亮起来了',
+ tapYarn:'拨拨纸绳小篮',yarnRolled:'纸线球滚出来啦',
+ tapChime:'碰碰纸片风铃',chimeRang:'叮铃铃，起风啦',
+ tapChair:'拍拍格纹纸椅',chairSoft:'纸椅轻轻弹了一下',
  tapTent:'点亮星光帐篷',tentLit:'今晚住小帐篷吧',
 };
 
@@ -140,7 +135,7 @@ export const refreshCopy={
 
 export const mainPlayCopy={
  orangeStraighten:'歪了一点，我扶好。',tabbyAlign:'再推一下，齐了！',
- firstPackDone:'小橘接住第 1 包了',firstCatchReady:'这包我来接。',calicoFirstPack:'花花接住第一包了',
+ firstPackDone:'小橘接住第 1 包了',firstCatchReady:'这包我来接。',calicoReady:'花花：纸包交给我。',calicoFirstPack:'花花接住第一包了',
  kraftCovered:'卷开上面的纸，看看是什么颜色。',
  exit:'退出',
  pauseTitle:'休息一下',paused:'倒计时已暂停',clearTime:(s:string)=>`过关用时  ${s}`,fastestTime:'最快用时',
@@ -165,4 +160,18 @@ export const pageCopy={
  collectionCount:(n:number)=>`已经认识 ${n} / 8 只`,soundSwitch:'纸艺音效',musicSwitch:'背景音乐',volumePercent:(n:number)=>`${n}%`,volumeDecrease:(label:string,n:number)=>`降低${label}音量，当前 ${n}%`,volumeIncrease:(label:string,n:number)=>`提高${label}音量，当前 ${n}%`,
  featuredPreview:'每日一局 · 轻松练手，不影响主线进度',featuredDate:(s:string)=>s.replaceAll('-',' / '),
  levelsCleared:(n:number,total:number)=>`已通关 ${n} / ${total}`,
+};
+
+export const roomCatCopy={
+ labels:(name:string)=>[`摸摸${name}的头`,`碰碰${name}的肚子`,`拍拍${name}的爪子`] as const,
+ lines:{
+  orange:['耳根最舒服啦。','好痒，肚皮给你摸。','让我伸个懒腰。'],
+  calico:['我能跳这么高！','软乎乎的，踩两下。','看我扑过来！'],
+  black:['哼，就看你一眼。','别戳，毛都竖起来了。','看，我坐得多端正。'],
+  tabby:['手上藏了什么？','看我的兔子蹬腿！','站高点，有鸟吗？'],
+  british:['舒服得摊成一张饼了。','这样坐最省劲。','抬一下爪，也算打招呼。'],
+  siamese:['喵嗷，我给你唱一段。','这条腿要舔仔细。','拜托，赏块鱼干吧。'],
+  american:['等等，尾巴别跑！','抱着尾巴才好睡。','两只爪都举起来啦！'],
+  ragdoll:['尾巴围着，暖暖的。','让我侧躺一会儿。','眨一下，只有你看见。'],
+ } as const,
 };

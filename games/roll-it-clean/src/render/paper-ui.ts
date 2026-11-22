@@ -160,14 +160,3 @@ export function paperInvitation(c:CanvasContext,art:ArtAssets,r:Rect){
  c.strokeStyle='#c9d5ba';c.lineWidth=.8;c.beginPath();c.moveTo(x,y+h);c.lineTo(x+w*.43,y+h*.68);c.moveTo(x+w,y+h);c.lineTo(x+w*.57,y+h*.68);c.stroke();
  c.fillStyle='#d4764d';c.beginPath();c.ellipse(x+w*.5,y+h*.77,h*.12,h*.12,0,0,Math.PI*2);c.fill();paperPaw(c,x+w*.5,y+h*.775,h*.15,'#ffe5b8');c.restore();
 }
-export function paperHourglass(c:CanvasContext,r:Rect,ratio:number){
- const x=r.x+r.w*.25,y=r.y+5,w=r.w*.5,h=r.h-10;c.save();c.strokeStyle='#b5a586';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x,y+h*.4,x+w,y+h*.6,x+w,y+h);c.moveTo(x+w,y);c.bezierCurveTo(x+w,y+h*.4,x,y+h*.6,x,y+h);c.stroke();
- c.fillStyle='#cfa256';c.beginPath();c.moveTo(x+5,y+9);c.lineTo(x+w-5,y+9);c.lineTo(x+w/2,y+h*.48*Math.max(.15,ratio));c.closePath();c.fill();c.beginPath();c.moveTo(x+5,y+h-6);c.lineTo(x+w-5,y+h-6);c.lineTo(x+w/2,y+h*.65);c.closePath();c.fill();
- c.fillStyle=paperPalette.teal;c.fillRect(x-7,y-3,w+14,7);c.fillRect(x-7,y+h-3,w+14,7);c.restore();
-}
-export function paperParcel(c:CanvasContext,art:ArtAssets,r:Rect){
- const box={x:r.x+r.w*.12,y:r.y+r.h*.2,w:r.w*.76,h:r.h*.7};
- paperPanel(c,box);c.save();c.globalAlpha=.75;paperMaterial(c,art,1,box);c.globalAlpha=1;
- c.fillStyle='#6b8772';c.fillRect(box.x+box.w*.43,box.y,box.w*.15,box.h);c.fillRect(box.x,box.y+box.h*.35,box.w,box.h*.14);
- const x=box.x+box.w*.5,y=box.y+box.h*.42;c.strokeStyle='#e6dab7';c.lineWidth=1.8;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-17,y-18,x-22,y+2,x,y);c.bezierCurveTo(x+17,y-18,x+22,y+2,x,y);c.stroke();c.restore();
-}

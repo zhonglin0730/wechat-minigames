@@ -17,12 +17,12 @@
     },
     {
       "name": "homeCompanions",
-      "file": "home-companions.webp",
-      "width": 1408,
-      "height": 768,
-      "source": "concepts-cats/paper/home-companions-v3/home-companions.webp",
-      "bytes": 185146,
-      "sha256": "00c70f4a900f5285ded7744e4bee9989edad08f4678806ed3ebdebf79f2e9bec"
+      "file": "home-companions-v4.webp",
+      "width": 640,
+      "height": 2240,
+      "source": "concepts-cats/paper/home-companions-v4/home-companions-v4.webp",
+      "bytes": 246532,
+      "sha256": "37fe720c81c9c3a976621cf23e55a8f0d548a471894d2b4c20e61ed013615368"
     },
     {
       "name": "packedBundles",
@@ -311,21 +311,6 @@
       "sha256": "27e1120add4e4b28e34e1dd22b077203a996c257492a99d2ae51d5d9773b25f1"
     },
     {
-      "name": "packedPaper",
-      "file": "packed-paper.webp",
-      "source": "concepts-cats/paper/strategy-v3-expansion/01-eighth-slot-sequence.png",
-      "crop": [
-        1197,
-        745,
-        1480,
-        958
-      ],
-      "width": 283,
-      "height": 213,
-      "bytes": 12374,
-      "sha256": "4413a0e8880ab6fae34570ebef6ada5f6d4df6a2ae66e0f4d54ab366776b087d"
-    },
-    {
       "name": "keepsakes",
       "file": "keepsakes.webp",
       "source": "concepts-cats/paper/ui-redesign-v1/02-memorial.png",
@@ -428,15 +413,6 @@
       "height": 96,
       "bytes": 11326,
       "sha256": "74e348ab173c68f6fe0444122e6658cf65947b8ca3d861cfd871ab705c21634c"
-    },
-    {
-      "name": "homeCalicoPeekV2",
-      "file": "home-calico-peek-v2.webp",
-      "source": "concepts-cats/paper/batch2-six-cats/home-calico-peek-v2.webp",
-      "width": 324,
-      "height": 362,
-      "bytes": 25274,
-      "sha256": "d604e8bf4388705cc68cb5cf57dca9f21d89165ff5aeac9eba354e1f31d1e0ea"
     },
     {
       "name": "calicoPaperCatchV2",
@@ -599,6 +575,78 @@
       "height": 960,
       "bytes": 65054,
       "sha256": "6344aa2294816a23e59c73a1f2e959f7b14771d333489fd041921df6040fbd14"
+    },
+    {
+      "name": "roomCat-orange",
+      "file": "room-cat-orange-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-orange-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 42228,
+      "sha256": "2de2eb101c15f4e24d03cf409e6f9e75f5b67a2b159074e47d806d5a8bee3567"
+    },
+    {
+      "name": "roomCat-calico",
+      "file": "room-cat-calico-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-calico-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 36496,
+      "sha256": "1b40f9f863591f5ce792d39d7b5ba93add31a1508ac43e80422fcda30eb9a76a"
+    },
+    {
+      "name": "roomCat-black",
+      "file": "room-cat-black-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-black-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 23972,
+      "sha256": "e7ed019a49acd574986a4ae0ccdc0574f01930aa59a7d790d2e6ef78e95a144c"
+    },
+    {
+      "name": "roomCat-tabby",
+      "file": "room-cat-tabby-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-tabby-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 39150,
+      "sha256": "fbc306e11a2e5ae6ce84cdb429cbfe89ee7397d3714fbb3839b8b245ac9a8d9a"
+    },
+    {
+      "name": "roomCat-british",
+      "file": "room-cat-british-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-british-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 28440,
+      "sha256": "ee6d9a029b8512685b6aff5b840fc1ae509ee39f7c1619af310e085da20e5fa6"
+    },
+    {
+      "name": "roomCat-siamese",
+      "file": "room-cat-siamese-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-siamese-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 30346,
+      "sha256": "22b3371cd507507f3f048ed4d22c477fd5b173a86beea49e95b95919843266eb"
+    },
+    {
+      "name": "roomCat-american",
+      "file": "room-cat-american-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-american-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 40506,
+      "sha256": "38243ba93684be0ba4e2ff7f0fd30b1ebd06fb775d0e5befd336aae57acb5df0"
+    },
+    {
+      "name": "roomCat-ragdoll",
+      "file": "room-cat-ragdoll-actions.webp",
+      "source": "concepts-cats/paper/room-cat-actions-v1/room-cat-ragdoll-actions.webp",
+      "width": 960,
+      "height": 240,
+      "bytes": 32440,
+      "sha256": "5915697844d1e0807975c1bedcb6f94b7c78cd371d3d1a30ffcafb01f85bd669"
     }
   ]
 }

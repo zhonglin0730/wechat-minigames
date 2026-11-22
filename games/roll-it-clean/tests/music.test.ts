@@ -3,6 +3,7 @@ import {createMusicPlayback,musicFiles} from '../src/platform/music';
 import {createWebMusic} from '../src/platform/web/music';
 import {createWechatMusic} from '../src/platform/wechat/music';
 import {loadWechatArt} from '../src/platform/wechat/art';
+import {firstPaperArt} from '../src/platform/paper';
 
 describe('纸艺背景音乐',()=>{
  const setup=()=>{
@@ -156,10 +157,10 @@ describe('纸艺背景音乐',()=>{
   player.unlock();
   expect([...packages.keys()]).toEqual(['paper']);
   packages.get('paper')!();
-  await vi.waitFor(()=>expect(images).toHaveLength(10));
-  for(const image of images.slice(0,9))image.onload!();
+  await vi.waitFor(()=>expect(images).toHaveLength(firstPaperArt.size));
+  for(const image of images.slice(0,-1))image.onload!();
   expect([...packages.keys()]).toEqual(['paper']);
-  images[9].onload!();
+  images.at(-1)!.onload!();
   await vi.waitFor(()=>expect([...packages.keys()].sort()).toEqual(['paper','paper-audio','paper-more']));
   player.setVisible(false);
   packages.get('paper-audio')!();

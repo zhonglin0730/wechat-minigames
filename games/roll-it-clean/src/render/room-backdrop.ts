@@ -5,7 +5,6 @@ const roomBackdropKeys:Readonly<Record<number,RoomBackdropArtKey>>={
  1:'roomBackdrop1',2:'roomBackdrop2',3:'roomBackdrop3',
  4:'roomBackdrop4',5:'roomBackdrop5',6:'roomBackdrop6',
 };
-
 const roomTones=[
  {wash:'#f4d29428',ink:'#365846',accent:'#b59d61',border:'#d2bd8c'},
  {wash:'#d393582a',ink:'#80563a',accent:'#b98350',border:'#d3ad83'},
@@ -31,12 +30,17 @@ export function roomBackdropImage(art:ArtAssets,scene:number){
  return art.images[roomBackdropKeys[scene]];
 }
 
+// The usable lip of the sill is at 177px in the 960px room painting.
+export function windowLedgeY(height:number,playing:boolean){
+ return height*(playing?.34:.26)*177/(960*.26);
+}
+
 /** Keep room details visible behind the play area and put the tabletop under the memorial cat. */
-export function drawRoomBackdrop(ctx:CanvasContext,image:ArtImage,r:Rect,playing=false,floorY?:number){
+export function drawRoomBackdrop(ctx:CanvasContext,image:ArtImage,r:Rect,playing=false,floorY?:number,tableStart=.76){
  const top=r.h*(playing?.34:.26);
  const middle=floorY===undefined?r.h*(playing?.65:.68):Math.max(top+1,floorY-r.y-r.h*.07);
  const floor=floorY===undefined?r.h*(playing?.73:.76):Math.max(middle+1,floorY-r.y);
- const from=[0,.26,.68,.76,1];
+ const from=[0,.26,.68,tableStart,1];
  const to=[0,top,middle,floor,r.h];
  for(let i=0;i<4;i++){
   const sy=Math.round(image.height*from[i]),end=Math.round(image.height*from[i+1]);
