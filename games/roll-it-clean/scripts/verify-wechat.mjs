@@ -21,9 +21,11 @@ const allPackages=[...artPackages,'paper-audio'];
 for(const name of allPackages)if(!config.subpackages.some(p=>p.name===name&&p.root===name+'/'))throw Error('缺少 '+name+' 分包声明');
 const manifest=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const trackManifest=JSON.parse(readFileSync('assets/paper/music.json','utf8'));
+const shareCard=JSON.parse(readFileSync('assets/wechat/share.json','utf8'));
 const chapterTracks=['lazy','afternoon','living','balcony','tea'].map(key=>`paper-audio/${trackManifest[key].file}`);
 const chapterRooms=['阳光窗台','手作书桌','软垫客厅','绿植阳台','暖灯茶室'];
 const assert=(value,message)=>{if(!value)throw Error(message);};
+assert(readFileSync(`${buildDirectory}/${shareCard.imageUrl}`).equals(readFileSync(`assets/wechat/${shareCard.imageUrl}`)),'微信主包分享卡不一致');
 async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  let played=0,drawn=0,loaded=0,failed=0,frames=0,wordmarkDrawn=false,scheduled,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[],subpackages=new Map();
  const requestedArt=new Set(),decodedArt=new Set();
@@ -34,7 +36,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
  ctx.fillText=(text,x,y)=>{texts.push(text);positions.push({text,x,y});};
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
- const wx={loadSubpackage:options=>{
+ let shared,shareMenu;
+ const wx={onShareAppMessage:callback=>{shared=callback;},showShareMenu:options=>{shareMenu=options;},loadSubpackage:options=>{
   packageRequests.push(options.name);subpackages.set(options.name,options);
   if(options.name==='paper-audio')queueMicrotask(options.success);
  },createImage:()=>{
@@ -56,6 +59,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;const trayLayout=trayPlayLayout(layout.height,layout.top,layout.bottom);layout.board=trayLayout.board;
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
+ assert(typeof shared==='function'&&shareMenu?.menus?.includes('shareAppMessage'),'微信转发菜单未开通');
+ assert(JSON.stringify(shared())===JSON.stringify(shareCard),'微信转发内容没有使用分享卡');
  function tick(dt=16){now+=dt;wordmarkDrawn=false;texts=[];positions=[];const f=scheduled;scheduled=undefined;f(now);}
  const touch=(x,y)=>{const p={identifier:1,clientX:x*u,clientY:y*u};handlers.start({touches:[p],changedTouches:[p]});for(let i=0;i<10;i++)handlers.end({touches:[],changedTouches:[p]});tick();};
  const action=label=>{const point=positions.findLast(p=>p.text===label);assert(point,`微信未画出${label}`);touch(point.x,point.y-6);};
@@ -125,7 +130,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  action('背景音乐');action('纸艺音效');assert(saved().soundEnabled===!startsMuted&&saved().musicEnabled===!startsMuted,'音频设置无法恢复');action('返回');
  if(audioEnabled&&!startsMuted){
   await flush();
-  assert(musicEvents.some(e=>e.event==='play'&&e.track.endsWith('bgm-lazy-cat-house.mp3')&&e.loop),'微信首页背景音乐未循环播放');
+  assert(musicEvents.some(e=>e.event==='play'&&e.track===chapterTracks[0]&&e.loop),'微信首页背景音乐未循环播放');
   const track=musicOutput.src,sourceAssignments=musicSources.length,requestsBefore=packageRequests.length;
   const positions=[12.5,21.25];
   for(const at of positions){

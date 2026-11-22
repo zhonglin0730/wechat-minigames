@@ -14,6 +14,8 @@ await mkdir(directory,{recursive:true});
 await rm(`${directory}/clay`,{recursive:true,force:true});
 const {assets}=JSON.parse(await readFile('assets/paper/manifest.json','utf8'));
 const musicAssets=readMusicAssets();
+const shareCard=JSON.parse(await readFile('assets/wechat/share.json','utf8'));
+await cp(`assets/wechat/${shareCard.imageUrl}`,`${directory}/${shareCard.imageUrl}`);
 const {outputFiles:[paperConfig]}=await build({entryPoints:['src/platform/paper.ts'],bundle:true,format:'esm',write:false});
 const {paperFiles,paperPackageFor}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
 if(assets.length!==Object.keys(paperFiles).length||assets.some(({name,file})=>paperFiles[name]!==file))throw Error('纸艺资源清单和加载表不一致');

@@ -6,9 +6,14 @@ import {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from '../../content/tray
 import { WechatAudio } from './audio';
 import {createWechatMusic} from './music';
 import { loadWechatArt } from './art';
+import shareCard from '../../../assets/wechat/share.json';
 import type { CanvasContext } from '../../render/types';
 declare const wx:any;
 declare function requestAnimationFrame(callback:(time:number)=>void):number;
+if (wx.onShareAppMessage) {
+ wx.onShareAppMessage(() => shareCard);
+ wx.showShareMenu?.({menus:['shareAppMessage']});
+}
 const canvas=wx.createCanvas(),ctx=canvas.getContext('2d');
 const storage=createRecordStorage('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX);
 let online=false;const serverDay=()=>localServerDay(Date.now()),music=createWechatMusic();
