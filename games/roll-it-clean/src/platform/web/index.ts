@@ -28,7 +28,8 @@ let wholeProgress=emptyWholeProgress();
 if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
 const serverDay=()=>localServerDay(Date.now());
 const music=createWebMusic();
-music.setVisible(!document.hidden);
+let pageVisible=!document.hidden;
+music.setVisible(pageVisible);
 const app=createExperience(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),music,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
 window.addEventListener('online',()=>app.syncDaily());
 let signature='';
@@ -53,8 +54,16 @@ function resize(){const r=canvas.getBoundingClientRect(),style=getComputedStyle(
  currentDpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*currentDpr);canvas.height=Math.round(r.height*currentDpr);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);signature='';update();}
 new ResizeObserver(resize).observe(canvas);
 window.addEventListener('resize',resize);
-window.addEventListener('pageshow',()=>{music.setVisible(!document.hidden);resize();});
-window.addEventListener('pagehide',()=>music.setVisible(false));
+function setPageVisible(visible:boolean){
+ if(visible!==pageVisible){
+  pageVisible=visible;
+  music.setVisible(visible);
+  if(!visible){app.pause();update();}
+ }
+ if(visible)resize();
+}
+window.addEventListener('pageshow',()=>setPageVisible(!document.hidden));
+window.addEventListener('pagehide',()=>setPageVisible(false));
 function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 root.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;e.preventDefault();const p=point(e);root.setPointerCapture(e.pointerId);app.pointerDown(e.pointerId,p.x,p.y);update();
@@ -68,7 +77,7 @@ root.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
  if(e.isTrusted&&e.detail===0&&!(e as PointerEvent).pointerType){const button=(e.target as HTMLElement).closest('button');if(button){app.activate(button.id);music.unlock();update();}}
 });
-document.addEventListener('visibilitychange',()=>{music.setVisible(!document.hidden);if(document.hidden){app.pause();update();}else resize();});
+document.addEventListener('visibilitychange',()=>setPageVisible(!document.hidden));
 document.title=copy.title;
 function frame(now:number){requestAnimationFrame(frame);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);app.draw(now);update();}
 resize();requestAnimationFrame(frame);

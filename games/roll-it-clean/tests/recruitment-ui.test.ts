@@ -67,7 +67,7 @@ describe('P2-B 两套概率与图鉴视图', () => {
     expect(t.texts).toContain(copy.unlock(20)); expect(t.texts).toContain('小橘');
     expect(t.texts.some(text => text.includes('%'))).toBe(false);
     expect(t.app.state().controls.filter(c => c.id.startsWith('companion-')).map(c => c.id)).toEqual(['companion-orange']); expect(t.images).toHaveLength(4);expect(t.texts).not.toContain(copy.placeholder);
-    t.app.activate('cats-next');t.tick();expect(t.images).toHaveLength(3);expect(t.texts).toContain(copy.unlock(200));expect(t.texts).toContain(longlineCopy.hidden);expect(t.app.state().controls.some(c=>c.id.startsWith('companion-'))).toBe(false);
+    t.app.activate('cats-next');t.tick();expect(t.images).toHaveLength(3);expect(t.texts).toContain('后续章节 · 第 200 关');expect(t.texts).not.toContain(copy.unlock(200));expect(t.texts).toContain(longlineCopy.hidden);expect(t.app.state().controls.some(c=>c.id.startsWith('companion-'))).toBe(false);
     t.app.activate('cats-prev');t.tick();expect(t.app.state().controls.some(c=>c.id==='companion-orange')).toBe(true);
   });
   it('两套概率分别展示，无券禁用并说明来源，视频禁用且标明本地开发边界', () => {

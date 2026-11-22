@@ -37,7 +37,7 @@ export const clearCopy={
  ticketGoal:'领招募券，邀请墨墨',join:(name:string)=>`带${name}一起卷`,joinHome:(name:string)=>`带${name}回家`,
  hintUsed:'这关已经帮过忙啦',ready:'点纸条，也可以点卷头。',comboLost:'连击断了',
 };
-export const paperCopy={loadingCat:'猫咪还在路上',pet:(name:string)=>`摸摸${name}`,ask:(name:string)=>`问${name}`,
+export const paperCopy={nextCraft:(name:string,level:number)=>`${name} · 第 ${level} 关做成`,loadingCat:'猫咪还在路上',pet:(name:string)=>`摸摸${name}`,ask:(name:string)=>`问${name}`,
  bringCalico:'和花花一起卷',
  levelPath:(name:string)=>`${name}陪你沿纸路开卷`,milestoneNote:'有标记的关卡藏着奖励'};
 export const copy = { scoreLabel:'本关分',comboLabel:'连击',totalLabel:'总分',bestComboLabel:'最高连击',newRecordLabel:'新纪录', points:(n:number)=>`${n} 分`, bestCombo:(n:number)=>`最高连击 ×${n}`, float:(score:number)=>`+${score}`, combo:(n:number)=>`连击 ×${n}`, levelBest:(level:number,best:number)=>`第 ${level} 关 · 最高 ${best}`, total:(n:number)=>`总分 ${n}`, record:(n:number)=>`新纪录 +${n}`, score:(score:number,combo:number,total:number)=>`本关 ${score} · 连击 ${combo} · 总分 ${total}`, result:(score:number,max:number,total:number,delta:number)=>`${score} 分 · 最高连击 ${max} · 总分 ${total}${delta?` · 新纪录 +${delta}`:``}`,  title:'卷个干净', restart:'重来', next:'下一关', replay:'再卷一遍', clear:'干净了', allClear:'都卷完了', soundOn:'声音开', soundOff:'声音关', choose:'选择关卡', level:(n:number)=>`第 ${n} 关`, progress:(n:number,total:number)=>`${n} / ${total}`, chain:(n:number)=>`松开 ${n} 条` };
@@ -127,6 +127,7 @@ export const sceneCopy={
 };
 
 export const refreshCopy={
+ futureChapter:'后续章节开放',futureMilestone:(level:number)=>`后续章节 · 第 ${level} 关`,
  atlasCount:(n:number)=>`已结识 ${n} / 8 位朋友`,previous:'上一页',next:'下一页',page:(n:number)=>`${n} / 2`,recruit:'招募新朋友',selected:'陪伴中',select:'选为陪伴',
  ticket:'招募券 × 1',dailyCount:(n:number)=>`${n} / 2`,distinct:'卷完两种不同内容',
  stamp:'已到账',goRecruit:'去招募',pending:'进度已存，发券待确认',waiting:'招募结束后发券',

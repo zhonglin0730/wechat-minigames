@@ -46,7 +46,8 @@ it('开场双卷可点任一端，无打包时一次撤回两卷',()=>{
   expect(next.removed).toHaveLength(2);
   expect(next.tray[0]).toBe(id);
   expect(next).toEqual(replayStorage(tutorial,[take(id)]));
-  expect(storageStep(tutorial,next,{kind:'undo'})).toEqual(initial);
+  // 撤回还原盘面；两卷确实入过架，历史最高占格仍为 2。
+  expect(storageStep(tutorial,next,{kind:'undo'})).toEqual({...initial,peakSlots:2});
  }
 });
 
