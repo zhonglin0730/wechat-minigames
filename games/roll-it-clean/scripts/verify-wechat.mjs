@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import { build } from 'esbuild';
 import ts from 'typescript';
 const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeCatTouchRect} from './src/render/paper-cut-home';export {paperFallbacks} from './src/platform/paper';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,clipPartner,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,homeCatTouchRect,paperFallbacks}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,clipPartner,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,settingsLayout,homeCatTouchRect,paperFallbacks}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
 const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
 const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
@@ -125,6 +125,20 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  // 胶囊下方才允许点按按钮。
  touch(307,layout.header.y+24);assert(texts.includes('设置'),'设置入口无法点按');
  assert(texts.includes('纸艺音效')&&texts.includes('背景音乐'),'缺少双音频开关');
+ const audioSettings=settingsLayout(layout.height,layout.top,layout.bottom);
+ const touchControl=control=>touch(control.x+control.w/2,control.y+control.h/2);
+ assert(texts.filter(label=>label==='100%').length===2,'旧存档未保留默认音量');
+ touchControl(audioSettings.music.lower);
+ touchControl(audioSettings.music.lower);
+ assert(saved().musicVolume===80&&texts.includes('80%')&&texts.includes('100%'),'背景音乐音量没有独立保存');
+ if(audioEnabled&&!startsMuted){await flush();assert(Math.abs(musicOutput.volume-.224)<.002,'微信音乐音量未即时生效');}
+ touchControl(audioSettings.sound.lower);
+ assert(saved().musicVolume===80&&saved().soundVolume===90&&texts.includes('90%'),'纸艺音效音量没有独立保存');
+ touchControl(audioSettings.music.higher);
+ touchControl(audioSettings.music.higher);
+ touchControl(audioSettings.sound.higher);
+ assert(saved().musicVolume===100&&saved().soundVolume===100,'音量未恢复到 100%');
+
  action('纸艺音效');assert(saved().soundEnabled===startsMuted&&saved().musicEnabled===!startsMuted,'音效切换影响音乐');
  action('背景音乐');assert(saved().musicEnabled===startsMuted&&saved().soundEnabled===startsMuted,'音乐开关影响音效');
  action('背景音乐');action('纸艺音效');assert(saved().soundEnabled===!startsMuted&&saved().musicEnabled===!startsMuted,'音频设置无法恢复');action('返回');
@@ -184,7 +198,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
    assert(texts.includes(`搬进${chapterRooms[scene-1]}啦`),`第 ${n+1} 关没有画出换房纸签：${JSON.stringify(texts)}`);
    if(audioEnabled&&!startsMuted){
     await flush();tick(1700);
-    assert(musicOutput?.src===chapterTracks[scene-1]&&Math.abs(musicOutput.volume-.28*10**(-3/20))<.008,
+    assert(musicOutput?.src===chapterTracks[scene-1]&&Math.abs(musicOutput.volume-.28*10**(-9/20))<.008,
      `第 ${scene} 章未切换并压低音乐：${musicOutput?.src} @ ${musicOutput?.volume}`);
    }
    chapterTransitions.push({level:n+1,scene});

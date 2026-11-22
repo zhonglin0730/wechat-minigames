@@ -1,27 +1,27 @@
 {
   "lazy": {
     "file": "bgm-ch1-window-lyria.mp3",
-    "bytes": 480260,
-    "sha256": "6fe3f6ce7ac1a4ec353c042d0ab099cc7febb20a90eb25c7549920eda7494841"
+    "bytes": 476396,
+    "sha256": "184a6b4f4873248b9744e8b5ec2ae82c810bbb0e0bb2f93e2cce64ac161f6892"
   },
   "afternoon": {
     "file": "bgm-ch2-desk-lyria.mp3",
-    "bytes": 480260,
-    "sha256": "ff0bf77323d8296ba4cde81469d437e1f1429dbc2ba60c98f49332efce89c6ee"
+    "bytes": 476396,
+    "sha256": "930b21e38b17eeeb04431c8e3b9a9b9e390cdf1e5b79efabc43893d9d06a5f8f"
   },
   "living": {
     "file": "bgm-ch3-living-lyria.mp3",
-    "bytes": 480260,
-    "sha256": "8692086d53d7665a65eeac7323f164a75f5ecf7f755bd26cdaaa333439ea7a0e"
+    "bytes": 476396,
+    "sha256": "93ae9f5a0671499cbeea333dc8ad6e0355c3c288a9c44f454e1eec2329335fc0"
   },
   "balcony": {
     "file": "bgm-ch4-balcony-lyria.mp3",
-    "bytes": 480260,
-    "sha256": "e6d1ed2d334539b61fc77364acafaddd239e2d5d92376b20074fab2a5f29e4b4"
+    "bytes": 476396,
+    "sha256": "20a95f8a0bed42cea592dc9153e8e888237df31a73211294dc001d268505f330"
   },
   "tea": {
     "file": "bgm-ch5-tea-lyria.mp3",
-    "bytes": 432371,
-    "sha256": "12cccfff248dfca663736473f64a351e853e6cc643d6ff2b384cf187df18e654"
+    "bytes": 428300,
+    "sha256": "f6c1bcc8010c3009ee824ab185de80aa9e8c9693e758210fe83e3b5466afc1bd"
   }
 }

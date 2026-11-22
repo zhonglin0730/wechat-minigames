@@ -41,12 +41,27 @@ it('四件纪念物先裁轮廓再绘制，未就绪和未来物件不冒用礼�
 it('花瓶贴窗台，其余摆件落在猫咪两侧，不侵入卷纸操作区',()=>{
  const c=context(),art={images:{keepsakes:{width:640,height:160}},failed:[],status:'ready' as const};
  const cat={x:27,y:638,w:102,h:98};
- drawRoomKeepsakes(c,art,['decor_c1_1','decor_c1_2','decor_c1_3','decor_c1_4'],1,cat,'play');
+ drawRoomKeepsakes(c,art,['decor_c1_1','decor_c1_2','decor_c1_3','decor_c1_4'],1,cat,'play',780);
  const positions=vi.mocked(c.translate).mock.calls.filter((_,i)=>i%2===0);
  expect(positions).toEqual([[1,241],[5,737],[103,729],[107,740]]);
  expect(vi.mocked(c.drawImage).mock.calls.map(call=>call[1])).toEqual([160,480,320,0]);
  vi.mocked(c.drawImage).mockClear();
- drawRoomKeepsakes(c,art,[],1,cat,'play');expect(c.drawImage).not.toHaveBeenCalled();
+ drawRoomKeepsakes(c,art,[],1,cat,'play',780);expect(c.drawImage).not.toHaveBeenCalled();
+});
+it('切到尚未摆好手作的新房，已摆的手作仍出现在小屋和关内架边',()=>{
+ const c=context(),windowArt={width:640,height:160},deskArt={width:640,height:160};
+ const art={images:{keepsakes:windowArt,keepsakesC2:deskArt},failed:[],status:'ready' as const};
+ const cat={x:95,y:124,w:170,h:146},rack={x:20,y:417,w:320,h:60};
+ const drawn=()=>vi.mocked(c.drawImage).mock.calls.map(([image,sx])=>[image,sx]);
+ const old=['decor_c1_1','decor_c1_2'];
+ drawRoomKeepsakes(c,art,old,2,cat,'memorial',780);
+ expect(drawn()).toEqual([[windowArt,0],[windowArt,160]]);
+ vi.mocked(c.drawImage).mockClear();
+ expect(drawRoomKeepsakes(c,art,old,2,cat,'play',780,Infinity,false,false,rack)).toBe(true);
+ expect(drawn()).toEqual([[windowArt,160]]);
+ vi.mocked(c.drawImage).mockClear();
+ drawRoomKeepsakes(c,art,[...old,'decor_c2_1'],2,cat,'memorial',780);
+ expect(drawn()).toEqual([[deskArt,0]]);
 });
 it('阳台和茶室只取图集猫尾和猫耳上方的环境',()=>{
  const atlas={width:768,height:512},balcony=paperRoomTile(atlas,4),tearoom=paperRoomTile(atlas,5);
@@ -63,7 +78,7 @@ it('星光帐篷使用第四格，星光定位在帐篷两侧，减少动态时�
  expect(tent.prop.x+tent.prop.w).toBeLessThan(cat.x);
  expect(tent.rect.x).toBeLessThan(tent.prop.x);
  const c=context();
- drawRoomKeepsakes(c,art,['decor_c6_4'],6,cat,'memorial');
+ drawRoomKeepsakes(c,art,['decor_c6_4'],6,cat,'memorial',780);
  expect(vi.mocked(c.drawImage).mock.lastCall?.slice(0,5)).toEqual([atlas,480,0,160,160]);
  const draw=(age:number,reduced:boolean)=>{
   vi.mocked(c.stroke).mockClear();vi.mocked(c.moveTo).mockClear();

@@ -1,5 +1,6 @@
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import {createMusicPlayback,musicFiles} from '../src/platform/music';
+import {createWebMusic} from '../src/platform/web/music';
 import {createWechatMusic} from '../src/platform/wechat/music';
 import {loadWechatArt} from '../src/platform/wechat/art';
 
@@ -28,11 +29,11 @@ describe('纸艺背景音乐',()=>{
   expect(output.pause).toHaveBeenCalledTimes(2);
  });
 
- it('局内音量降低 3 dB，结算只触发一次淡退与淡回',()=>{
+ it('局内音量降低 9 dB，结算只触发一次淡退与淡回',()=>{
   const {player,output,advance}=setup();
   player.unlock();
   player.update('lazy',true,false);
-  const playVolume=.28*10**(-3/20);
+  const playVolume=.28*10**(-9/20);
   expect(output.volume).toHaveBeenLastCalledWith(playVolume);
   player.update('lazy',false,true);advance(600);
   player.update('lazy',false,true);
@@ -51,7 +52,21 @@ describe('纸艺背景音乐',()=>{
   player.update('lazy',false,true);
   advance(20);
   player.update('afternoon',true,false);
-  expect(output.play).toHaveBeenLastCalledWith('afternoon',.28*10**(-3/20));
+  expect(output.play).toHaveBeenLastCalledWith('afternoon',.28*10**(-9/20));
+ });
+
+ it('独立音量乘在既有局内音量上，调节与零音量都不重启音乐',()=>{
+  const {player,output}=setup();
+  player.volume=.5;
+  player.update('lazy',true,false);
+  player.unlock();
+  expect(output.play).toHaveBeenLastCalledWith('lazy',.28*10**(-9/20)*.5);
+  player.volume=0;
+  expect(output.volume).toHaveBeenLastCalledWith(0);
+  player.volume=.7;
+  expect(output.volume).toHaveBeenLastCalledWith(.28*10**(-9/20)*.7);
+  expect(output.play).toHaveBeenCalledTimes(1);
+  expect(output.pause).not.toHaveBeenCalled();
  });
 
  it('播放请求被浏览器拒绝时，等待下一次手势重试',async()=>{
@@ -65,20 +80,58 @@ describe('纸艺背景音乐',()=>{
   expect(output.play).toHaveBeenCalledTimes(2);
  });
 
- it('循环边缘有短音量渐变，媒体时钟不可用时保持正常音量',()=>{
-  const clock={currentTime:0,duration:NaN};
-  const volume=vi.fn();
-  const player=createMusicPlayback({play:vi.fn(),pause:vi.fn(),volume,clock:()=>clock},()=>0);
+ it('Web 按缓冲区无缝循环，切后台停在原位置并解码一次',async()=>{
+  const gain={gain:{value:0},connect:vi.fn()};
+  const sources:Array<{loop:boolean;start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>}>= [];
+  const context={
+   state:'running',currentTime:0,destination:{},createGain:()=>gain,
+   decodeAudioData:vi.fn(async()=>({duration:40})),
+   createBufferSource:()=>{
+    const source={loop:false,start:vi.fn(),stop:vi.fn(),connect:vi.fn(),disconnect:vi.fn()};
+    sources.push(source);
+    return source;
+   },
+  };
+  const fetchMusic=vi.fn(async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)}));
+  vi.stubGlobal('AudioContext',function(){return context;});
+  vi.stubGlobal('fetch',fetchMusic);
+  vi.stubGlobal('location',{href:'https://example.test/'});
+  const player=createWebMusic();
   player.unlock();
-  player.update('lazy',false,false);
-  expect(volume).not.toHaveBeenCalled();
-  clock.duration=39;
-  clock.currentTime=38.975;player.update('lazy',false,false);
-  expect(volume.mock.lastCall?.[0]).toBeCloseTo(.14);
-  clock.currentTime=0;player.update('lazy',false,false);
-  expect(volume).toHaveBeenLastCalledWith(0);
-  clock.currentTime=.05;player.update('lazy',false,false);
-  expect(volume).toHaveBeenLastCalledWith(.28);
+  await vi.waitFor(()=>expect(sources).toHaveLength(1));
+  expect(sources[0].loop).toBe(true);
+  expect(sources[0].start).toHaveBeenCalledWith(0,0);
+  context.currentTime=43.25;
+  player.setVisible(false);
+  expect(sources[0].stop).toHaveBeenCalledTimes(1);
+  context.currentTime=52;
+  player.setVisible(true);
+  await vi.waitFor(()=>expect(sources).toHaveLength(2));
+  expect(sources[1].start).toHaveBeenCalledWith(52,3.25);
+  expect(context.decodeAudioData).toHaveBeenCalledTimes(1);
+  expect(fetchMusic).toHaveBeenCalledTimes(1);
+ });
+
+ it('Web 没有 Web Audio 时用同一个媒体实例原位续播',async()=>{
+  const playedAt:number[]=[];
+  const media={
+   src:'',loop:false,volume:1,currentTime:0,
+   play:vi.fn(async()=>{playedAt.push(media.currentTime);}),pause:vi.fn(),
+  };
+  vi.stubGlobal('AudioContext',undefined);
+  vi.stubGlobal('Audio',function(){return media;});
+  vi.stubGlobal('location',{href:'https://example.test/'});
+  const player=createWebMusic();
+  player.unlock();
+  const firstSource=media.src;
+  expect(firstSource).toContain(musicFiles.lazy);
+  expect(media.loop).toBe(true);
+  media.currentTime=9.25;
+  player.setVisible(false);
+  player.setVisible(true);
+  expect(media.pause).toHaveBeenCalledTimes(1);
+  expect(media.src).toBe(firstSource);
+  expect(playedAt).toEqual([0,9.25]);
  });
 
  it('微信提前触摸不抢跑分包，等待期间切后台不会误播，恢复不重载',async()=>{
@@ -118,7 +171,7 @@ describe('纸艺背景音乐',()=>{
   player.setVisible(true);
   await vi.waitFor(()=>expect(audio.play).toHaveBeenCalledTimes(1));
   expect(audio).toMatchObject({src:`paper-audio/${musicFiles.living}`,loop:true,autoplay:false});
-  expect(audio.volume).toBeCloseTo(.28*10**(-3/20));
+  expect(audio.volume).toBeCloseTo(.28*10**(-9/20));
   expect(audio.play).toHaveBeenCalledTimes(1);
   audio.currentTime=14.25;
   player.setVisible(false);player.setVisible(true);

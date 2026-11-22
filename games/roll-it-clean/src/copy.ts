@@ -47,12 +47,12 @@ export const wholeCopy={fixture:(n:number)=>`${n===2?'两':'三'}幕样例`,stag
 export const sampleCopy={t1:'先卷走一条',t2:'换个方向也看得懂',o1:'分开看，连着卷',o2:'看见一个入口带来的变化',o3:'在分区间换一种看法',m1:'看清一片，再接下一片',m2:'每次换盘都有新重点',m3:'跨区判断还能连起来',c1:'交叉看准，出口看全',c2:'把会的判断接成一段',r1:'自己挑一片，顺手清干净',r2:'换一片，还能顺着卷',label:(id:string)=>`${id} · 教学`,stage:(id:string,n:number,total:number)=>`${id} ${n}/${total}`,tutorial:'点卷边，把它卷走'};
 export const blockedCopy={covered:'还被压着',exit:'出口被挡住了',both:'还被压着，出口也有挡路条',clip:'夹住的另一卷还出不来',clipSpace:'架上放不下这两卷'};
 export const firstCraftCopy={
- received:'这包纸，我拿去做杯垫。',
+ received:'这包彩纸，给小屋做杯垫。',
  steps:['纸料齐了','压好了两层纸','剪出了猫爪轮廓','只差贴上爪垫'] as const,
  finished:'猫爪杯垫做好了',
  step:(n:number)=>`${n} / 5`,
  stats:(score:number,combo:number,time:string,total:number)=>`${score} 分  ·  连击 ×${combo}  ·  ${time}  ·  总分 ${total}`,
- placed:'我们做的第一件手作。',
+ placed:'第一件摆件，是我们卷的。',
 };
 export const vaseCraftCopy={
  prompt:'窗台上还缺一枝绿。',
@@ -120,7 +120,7 @@ export const sceneCopy={
  background:'场景背景 · 开发占位',unlock:(n:number)=>`主线第 ${n} 关通关后免费开放`,
  grant:(n:number)=>`主线第 ${n} 关首通赠送`,slot:(n:number,name:string)=>`槽 ${n} · ${name}`,
  scene:(name:string,open:boolean)=>open?name:`${name} · 锁`,saved:'布置已保存',saveFailed:'暂时没能保存，请重试',
- future:'后续房间预览',futureDecor:'这个房间的纪念品随后续关卡开放',remove:'收起',
+ roomCrafts:'本房手作',futureDecor:'这个房间的纪念品随后续关卡开放',remove:'收起',
  tapVase:'碰碰小陶花瓶',vaseLeaf:'叶子飘下来啦',
  tapCoaster:'拨拨猫爪杯垫',coasterPrint:'咦，藏着个爪印。',visitCoaster:(cat:string)=>`和${cat}玩杯垫 ›`,
  tapLamp:'点亮蘑菇台灯',lampLit:'暖暖的亮起来了',
@@ -149,9 +149,8 @@ export const mainPlayCopy={
  undoDetail:'退回刚卷的那条纸。',undoLimit:'打好包的不能拆。',expandDetail:'这一局多用一个格子。',
  adPreview:'体验版免看广告，直接可用',confirmUndo:'撤回',confirmExpand:'打开格子',cancel:'再想想',
  shuffle:'打乱',shuffled:'已打乱',shuffleTitle:'换个摆法？',shuffleDetail:'架上照旧，只换桌上的卷。',shuffleLimit:'每局一次。',confirmShuffle:'免费打乱',shuffleDone:'换好了，接着卷。',shuffleFull:'先卷同色的第三卷，腾出位置。',
- tray:(n:number,c:number)=>`${n} / ${c}`,full:'放满了',deadlock:'这局走不通了',stoppedAt:(s:string)=>`已停表 · 还剩 ${s}`,
- deadlockFull:'架子满了，得先腾出位置。',deadlockPair:'剩一格，卷不到能凑三的同色纸。',
- deadlockPlan:'还能卷，但当前摆法已经收不完了。',
+ tray:(n:number,c:number)=>`${n} / ${c}`,full:'放满了',deadlock:'放不下了',stoppedAt:(s:string)=>`已停表 · 还剩 ${s}`,
+ deadlockFull:'架子满了，得先腾出位置。',deadlockPair:'剩一格，放不下夹在一起的两卷。',
  lastSlot:'只剩一格，先找已有两卷的颜色。',landing:'纸卷入架中',gathering:'正在捆这三卷',
  noHint:'先撤回一卷试试。',saveError:'没存上，再点一次。',
  pack:(n:number)=>`收好 ${n} 包`,total:'总分',
@@ -163,7 +162,7 @@ export const pageCopy={
  invite:'猫咪来做客',inviteNote:'一封邀请，等一位新朋友。',probabilities:'招募概率',probabilityTitle:'谁会来做客',
  ticketWallet:'招募券',markWallet:'猫爪印',
  exchange:'猫爪印换朋友',emptyExchange:'先去认识更多猫咪吧',
- collectionCount:(n:number)=>`已经认识 ${n} / 8 只`,soundSwitch:'纸艺音效',soundNote:'卷纸、打包和轻震动',musicSwitch:'背景音乐',musicNote:'随房间和关卡切换',
+ collectionCount:(n:number)=>`已经认识 ${n} / 8 只`,soundSwitch:'纸艺音效',musicSwitch:'背景音乐',volumePercent:(n:number)=>`${n}%`,volumeDecrease:(label:string,n:number)=>`降低${label}音量，当前 ${n}%`,volumeIncrease:(label:string,n:number)=>`提高${label}音量，当前 ${n}%`,
  featuredPreview:'每日一局 · 轻松练手，不影响主线进度',featuredDate:(s:string)=>s.replaceAll('-',' / '),
  levelsCleared:(n:number,total:number)=>`已通关 ${n} / ${total}`,
 };

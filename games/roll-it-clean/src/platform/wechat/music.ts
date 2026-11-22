@@ -44,6 +44,5 @@ export function createWechatMusic(){
    audio?.pause();
   },
   volume(value){volume=value;if(audio)audio.volume=value;},
-  clock:()=>audio,
  },()=>Date.now());
 }

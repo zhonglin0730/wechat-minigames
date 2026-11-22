@@ -109,6 +109,16 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
 export class PaperAudioPlayer implements GameAudio {
  enabled = true;
  private context?: AudioContext;
+ private mixer?: GainNode;
+ private level = 1;
+
+ get volume(){return this.level;}
+ set volume(value:number){
+  if(value===this.level)return;
+  this.level=value;
+  if(this.mixer)this.mixer.gain.value=value;
+  else this.buffers.clear();
+ }
  private buffers = new Map<string, AudioBuffer>();
  private landingTake = 0;
 
@@ -133,28 +143,34 @@ export class PaperAudioPlayer implements GameAudio {
  private release(context: AudioContext) {
   if (this.context !== context) return;
   this.context = undefined;
+  this.mixer = undefined;
   this.buffers.clear();
   try {context.close?.()?.catch?.(() => {});} catch {/* Partial native implementations can fail on close. */}
  }
 
  play(kind: Cue, combo = 1) {
   const context = this.context;
-  if (!this.enabled || !context) return;
+  if (!this.enabled || !context || this.level===0) return;
   const melodic = kind === 'roll' || kind === 'tie' || kind === 'chain' || kind === 'milestone';
   const variation = melodic ? Math.min(Math.max(Math.floor(combo || 1) - 1, 0), pentatonic.length - 1) :
    kind === 'landing' ? this.landingTake++ % 4 : 0;
   const key = `${kind}:${variation}`;
   try {
+   if(!this.mixer&&context.createGain){
+    this.mixer=context.createGain();
+    this.mixer.gain.value=this.level;
+    this.mixer.connect(context.destination);
+   }
    let buffer = this.buffers.get(key);
    if (!buffer) {
     const samples = paperCue(kind, variation);
     buffer = context.createBuffer(1, samples.length, rate);
-    buffer.getChannelData(0).set(samples);
+    buffer.getChannelData(0).set(this.mixer||this.level===1?samples:samples.map(sample=>sample*this.level));
     this.buffers.set(key, buffer);
    }
    const source = context.createBufferSource();
    source.buffer = buffer;
-   source.connect(context.destination);
+   source.connect(this.mixer??context.destination);
    source.start();
   } catch {
    this.release(context);

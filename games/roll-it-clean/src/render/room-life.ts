@@ -1,6 +1,7 @@
 import type {ArtAssets,CanvasContext,RoomKeepsakeArtKey} from './types';
 import type {Rect} from './layout';
 import {sceneCopy} from '../copy';
+import {DECORATIONS} from '../core/permanent-rewards';
 import {paperPaw} from './paper-ui';
 
 const lateAssets:Partial<Record<number,RoomKeepsakeArtKey>>={2:'keepsakesC2',3:'keepsakesC3',4:'keepsakesC4',5:'keepsakesC5',6:'keepsakesC6'};
@@ -151,18 +152,39 @@ export function drawRoomPropEffect(c:CanvasContext,scene:number,p:Rect,age:numbe
 }
 
 /** 窗台承托花瓶，桌面承托软毯、靠枕和杯垫。猫咪独立绘制。 */
-export function drawRoomKeepsakes(c:CanvasContext,art:ArtAssets,ids:readonly string[],scene:number,cat:Rect,view:RoomView,age=Infinity,reduced=false,coaster=false){
+export function drawRoomKeepsakes(c:CanvasContext,art:ArtAssets,ids:readonly string[],scene:number,cat:Rect,view:RoomView,height:number,age=Infinity,reduced=false,coaster=false,rack?:Rect){
  const floor=cat.y+cat.h;
  function contact(x:number,y:number,w:number,h:number){
   c.fillStyle='#81603f21';c.beginPath();c.ellipse(x+w*.13,y+1,w,h,0,0,Math.PI*2);c.fill();
   c.fillStyle='#71523928';c.beginPath();c.ellipse(x,y,w*.74,h*.49,0,0,Math.PI*2);c.fill();
  }
- if(view==='play')contact(cat.x+cat.w*.5,floor,cat.w*.29,4);
+ function visibleKeepsakes(){
+  return DECORATIONS.filter(item=>ids.includes(item.id)&&hasKeepsakeArt(art,item.chapterId));
+ }
+ function showKeepsake(item:(typeof DECORATIONS)[number],x:number,baseline:number,size:number){
+  const foot=item.chapterId===1?keepsakeBase[item.slotIndex-1]:.912;
+  contact(x+size*.5,baseline,size*.28,size*.05);
+  paperKeepsake(c,art,item.chapterId,item.slotIndex-1,{x,y:baseline-size*foot,w:size,h:size});
+ }
+ if(view==='play'){
+  contact(cat.x+cat.w*.5,floor,cat.w*.29,4);
+  const windowVase=scene===1&&!!art.images.keepsakes&&ids.includes('decor_c1_2');
+  if(rack&&!windowVase){
+   const keepsakes=visibleKeepsakes();
+   const item=keepsakes.filter(item=>item.chapterId===scene).at(-1)??keepsakes.at(-1);
+   if(item){showKeepsake(item,rack.x+5,rack.y-3,29);return true;}
+  }
+ }
  const active=!reduced&&age>=0&&age<roomPropDuration;
  const sway=(duration:number,degrees:number)=>active&&age<duration?Math.sin(age/duration*Math.PI*2)*(1-age/duration)*degrees*Math.PI/180:0;
  if(scene!==1){
   const placements=roomPlacements[scene];
-  if(!placements||!hasKeepsakeArt(art,scene))return;
+  if(view==='play'||!placements)return;
+  const keepsakes=visibleKeepsakes();
+  if(!keepsakes.some(item=>item.chapterId===scene)){
+   keepsakes.slice(-2).forEach((item,i)=>showKeepsake(item,i===0?24:279,floor,55));
+   return;
+  }
   const ordered=scene===4?[1,3,0,2]:[2,3,0,1];
   for(const slot of ordered){
    if(!ids.includes(`decor_c${scene}_${slot+1}`))continue;

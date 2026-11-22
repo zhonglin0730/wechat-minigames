@@ -98,7 +98,20 @@ describe('P2-E 六场景与24固定槽合同',()=>{
   const t=boot(seed(highest,[]));expect(t.save).not.toHaveBeenCalled();t.memorial();
   expect(t.app.state().sceneDisplay!.scenes.map(s=>s.open)).toEqual(SCENES.map(s=>highest>=s.opensAfter));
   const original=t.app.state().collection!;
-  for(const s of SCENES){visitScene(t.app,s.id);t.app.activate('scene-use');expect(t.app.state().sceneDisplay!.activeSceneId).toBe(s.opensAfter<=highest?s.id:Math.floor(highest/20)+1);}
+  for(const s of SCENES){
+   if(s.opensAfter>highest){
+    const before=t.app.state().sceneDisplay!.previewSceneId;
+    t.app.activate(`scene-preview-${s.id}`);
+    expect(t.app.state().sceneDisplay!.previewSceneId).toBe(before);
+   }else{
+    visitScene(t.app,s.id);t.app.activate('scene-use');
+    expect(t.app.state().sceneDisplay!.activeSceneId).toBe(s.id);
+   }
+  }
+  t.app.activate('scene-next');
+  expect(t.app.state().sceneDisplay!.previewSceneId).toBe(1);
+  t.app.activate('scene-prev');
+  expect(t.app.state().sceneDisplay!.previewSceneId).toBe(Math.min(SCENES.length,Math.floor(highest/20)+1));
   expect(t.app.state().collection!.draw_tickets).toBe(original.draw_tickets);expect(t.app.state().collection!.duplicateMarks).toBe(original.duplicateMarks);
  });
  it.each(DECORATIONS)('$id只在对应固定槽展示，重复开关不改所有权、发奖键与幂等',d=>{
@@ -120,7 +133,7 @@ describe('P2-E 六场景与24固定槽合同',()=>{
  });
  it('未开放章保留已拥有装饰和保存的选择，只禁止使用与装备',()=>{
   const raw=seed(80);raw.sceneDisplayData={version:1,selectedSceneId:6,enabledDecorIds:['decor_c6_4']};const t=boot(raw);t.memorial();
-  expect(t.app.state().sceneDisplay).toMatchObject({selectedSceneId:6,activeSceneId:1,enabledDecorIds:['decor_c6_4']});
+  expect(t.app.state().sceneDisplay).toMatchObject({selectedSceneId:6,activeSceneId:1,previewSceneId:1,enabledDecorIds:['decor_c6_4']});
   const s=t.app.state().sceneDisplay!.scenes[5];expect(s.open).toBe(false);expect(s.slots[3]).toMatchObject({owned:true,enabled:true});
   const before=t.durable();t.app.activate('scene-use');t.app.activate('decor-decor_c6_4');expect(t.durable()).toEqual(before);expect(t.save).not.toHaveBeenCalled();
   t.app.activate('cats');t.app.activate('collection-home');t.app.activate('settings');t.app.activate('sound');expect(t.durable().sceneDisplayData).toEqual(raw.sceneDisplayData);

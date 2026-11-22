@@ -25,10 +25,11 @@ export type RoomBackdropArtKey=`roomBackdrop${1|2|3|4|5|6}`;
 export type ArtKey=CompanionArtKey|RoomKeepsakeArtKey|RoomBackdropArtKey|'uiBtnPrimary'|'uiBtnSecondary'|'uiTicketKraft'|'uiStampCraft'|'homeHeroBackdrop'|'packedBundles'|'homeHero'|'homeStartPrint'|'homeContinuePrint'|'catsPaperCut'|'homeOrangePeek'|'homePaperRack'|'homeWordmark'|'homeRoll'|'orangeApproved'|'felt'|'background'|'orange'|'ragdoll'|'siamese'|'black'|'celebration'|'title'|'banner'|'score'|'button'|'combo'|'pill'|'cats'|'materials'|'orangeIdle'|'orangePet'|'orangeWin'|'orangeCatch'|'orangePaperCatch'|'calicoCatch'|'blackCatch'|'tabbyCatch'|'britishCatch'|'siameseCatch'|'americanCatch'|'ragdollCatch'|'environments'|'roomDetails'|'packedPaper'|'keepsakes'|'invitation'|'kraftPaper'|'kraftPeel';
 export interface ArtImage {width:number;height:number;}
 export interface ArtAssets {images:Partial<Record<ArtKey,ArtImage>>;failed:ArtKey[];status:'loading'|'ready'|'partial'|'failed';}
-export interface GameAudio {enabled:boolean;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'chime'|'tension'|'rescue'|'pet'|'hint'|'clear',combo?:number):void;}
+export interface GameAudio {enabled:boolean;volume?:number;unlock():void;play(kind:'roll'|'blocked'|'chain'|'milestone'|'landing'|'tie'|'peel'|'flip'|'chime'|'tension'|'rescue'|'pet'|'hint'|'clear',combo?:number):void;}
 export type MusicTrack='lazy'|'afternoon'|'living'|'balcony'|'tea';
 export interface MusicPlayback {
  enabled:boolean;
+ volume?:number;
  unlock():void;
  update(track:MusicTrack,inPlay:boolean,duck:boolean):void;
  setVisible(visible:boolean):void;

@@ -382,12 +382,18 @@ describe('统一主线收纳',()=>{
   t.tap('m18-3');expect(t.app.state()).toMatchObject({screen:'playing',mainTray:{packed:2}});
   t.clear();expect(t.app.state().screen).toBe('win');
  });
- it('旧档第 18 关真正无解的 7/8 立即停表，动画收尾，保存后仍可撤回',()=>{
+ it('旧档第 18 关即使已无解，7/8 仍能卷，满架后才停表并可撤回',()=>{
   const t=boot(screenshotRun18(),true);t.app.activate('start');t.app.activate('expand');t.app.activate('assist-confirm');
   for(const n of [15,18,16,17,7,13,12,3,6]){t.tap(`m18-${n}`);t.tick(1500);expect(t.app.state().screen).toBe('playing');}
-  t.tap('m18-9');const stuck=t.app.state();
-  expect(stuck).toMatchObject({screen:'deadlock',timerRunning:false,mainTray:{capacity:8,packed:1,full:false,motion:{busy:true}}});
-  expect(stuck.mainTray!.tray).toHaveLength(7);
+  t.tap('m18-9');
+  const withSpace=t.app.state();
+  expect(withSpace).toMatchObject({screen:'playing',timerRunning:true,mainTray:{capacity:8,packed:1,full:false}});
+  expect(withSpace.mainTray!.tray).toHaveLength(7);
+  t.tick(1500);
+  expect(t.texts).not.toContain(playWords.deadlock);
+  t.tap(withSpace.available[0]);
+  const stuck=t.app.state();
+  expect(stuck).toMatchObject({screen:'deadlock',timerRunning:false,mainTray:{capacity:8,packed:1,full:true,motion:{busy:true}}});
   expect(stuck.controls.map(c=>c.id)).toEqual(['undo','shuffle','restart','home']);
   t.tick(3000);expect(t.app.state().remainingMs).toBe(stuck.remainingMs);
   expect(t.app.state().mainTray!.motion.busy).toBe(false);
@@ -398,6 +404,7 @@ describe('统一主线收纳',()=>{
   cold.app.activate('undo');cold.allow(false);cold.app.activate('assist-confirm');expect(new Set(cold.app.state().removed)).toEqual(new Set(stuck.removed));
   cold.allow(true);cold.app.activate('assist-confirm');
   expect(cold.app.state()).toMatchObject({screen:'playing',timerRunning:true,remainingMs:stuck.remainingMs,mainTray:{packed:1}});
+  cold.app.activate('shuffle');cold.app.activate('assist-confirm');
   cold.clear();expect(cold.app.state().screen).toBe('win');
  });
  it('七格无解而八格有解时，失败卡提供扩格且原地续玩',()=>{
@@ -501,7 +508,7 @@ describe('统一主线收纳',()=>{
   expect(raw.content).toBe('storage-7-dual-undo-unpacked-v1:e2701e0a');
   raw.current={level:8,challengeId:'challenge-1',initialCapacity:7,events:[4,1,2,8,11,9].map(n=>({kind:'take',id:`m8-${n}`})),elapsedMs:25000};
   const t=boot({...progress,continueData:{...progress.continueData,challengeSequence:1},mainTray:raw});
-  t.app.activate('start');expect(t.app.state()).toMatchObject({screen:'deadlock',elapsedMs:25000,mainTray:{capacity:7,full:false}});
+  t.app.activate('start');expect(t.app.state()).toMatchObject({screen:'playing',timerRunning:true,elapsedMs:25000,mainTray:{capacity:7,full:false}});
   expect(t.app.state().ribbons.map(r=>r.color)).toEqual(previousTrayMainLevels[7].ribbons.map(r=>r.color));
   t.app.activate('expand');t.app.activate('assist-confirm');expect(t.app.state().screen).toBe('playing');
   const cold=boot(t.durable());cold.app.activate('start');expect(cold.app.state().ribbons).toEqual(previousTrayMainLevels[7].ribbons);
