@@ -19,13 +19,26 @@ function energy(samples:Float32Array,hz:number,from:number,to:number){
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();});
 
 describe('纸艺音效',()=>{
- it.each(['roll','tie'] as const)('%s 的六个阶梯分别落在 C5、D5、E5、G5、A5、C6',kind=>{
-  const [from,to]=kind==='roll'?[.026,.085]:[.082,.159];
-  notes.forEach((note,i)=>{
+ it.each(['roll','tie'] as const)('%s 的六阶音高沿 C5、D5、E5、G5、A5、C6 递升',kind=>{
+  const [from,to]=kind==='roll'?[.043,.095]:[.082,.159];
+  const targets=kind==='roll'?notes.map(note=>note*1.06):notes;
+  notes.forEach((_,i)=>{
    const samples=paperCue(kind,i);
-   const levels=notes.map(hz=>energy(samples,hz,Math.round(from*rate),Math.round(to*rate)));
-   expect(levels.indexOf(Math.max(...levels))).toBe(notes.indexOf(note));
+   const levels=targets.map(hz=>energy(samples,hz,Math.round(from*rate),Math.round(to*rate)));
+   expect(levels.indexOf(Math.max(...levels))).toBe(i);
   });
+ });
+
+ it.each([['roll',.145,6],['landing',.095,4]] as const)('%s 各变体时长准确，首尾静音且保留余量', (kind,duration,variants)=>{
+  for(let i=0;i<variants;i++){
+   const samples=paperCue(kind,i);
+   expect(samples).toHaveLength(Math.round(rate*duration));
+   expect(Math.abs(samples[0])).toBe(0);
+   expect(Math.abs(samples.at(-1)!)).toBe(0);
+   const peak=Math.max(...samples.map(Math.abs));
+   expect(peak).toBeGreaterThan(.05);
+   expect(peak).toBeLessThan(.2);
+  }
  });
 
  it.each(['peel','flip','chime','tension','rescue'] as const)('%s 输出有起落且不过载的短音',kind=>{

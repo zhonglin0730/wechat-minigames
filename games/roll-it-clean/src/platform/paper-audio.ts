@@ -2,7 +2,7 @@ import type { GameAudio } from '../render/types';
 
 type Cue = Parameters<GameAudio['play']>[0];
 const seconds: Record<Cue, number> = {
- roll:.23, blocked:.095, landing:.105, tie:.22, chain:.19, milestone:.32,
+ roll:.145, blocked:.095, landing:.095, tie:.22, chain:.19, milestone:.32,
  peel:.145, flip:.19, chime:.39, tension:.16, rescue:.36, pet:.27, hint:.24, clear:.44,
 };
 const rate = 24000;
@@ -14,6 +14,8 @@ const pentatonic = [523.251, 587.330, 659.255, 783.991, 880, 1046.502];
 export function paperCue(kind: Cue, variation: number): Float32Array {
  const samples = new Float32Array(Math.round(seconds[kind] * rate));
  let seed = 713 + variation * 67, slow = 0, fast = 0;
+ let rollPhase = 0, landPhase = 0;
+ const release = kind === 'roll' || kind === 'landing' ? .014 : .015;
  const note = pentatonic[variation] ?? pentatonic[0];
  const tap = (t: number, hz: number, decay: number) => {
   if (t < 0) return 0;
@@ -27,16 +29,28 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
   slow += .13 * (noise - slow);
   fast += .48 * (noise - fast);
   const fibers = fast - slow;
-  const fold = .72 + .28 * Math.sin(tau * (26 + variation * 2) * t);
   let sound = 0;
   switch (kind) {
-   case 'roll':
-    sound = fibers * .16 * fold * Math.min(t / .012, 1) * Math.exp(-t / .073) +
-     .043 * tap(t - .018, note, .033);
+   case 'roll': {
+    const hz = note * (.78 + .28 * (1 - Math.exp(-t / .016)));
+    rollPhase += tau * hz / rate;
+    const body = Math.sin(rollPhase) + .22 * Math.sin(2 * rollPhase) * Math.exp(-t / .024);
+    const tail = t - .024, accent = tau * note * 1.5 * tail;
+    const paperTap = tail < 0 ? 0 : Math.min(tail / .003, 1) * Math.exp(-tail / .022) *
+     (Math.sin(accent) + .16 * Math.sin(2 * accent) * Math.exp(-tail / .028));
+    sound = .135 * body * Math.min(t / .004, 1) * Math.exp(-t / .042) +
+     (.045 * fibers + .016 * slow) * Math.min(t / .006, 1) * Math.exp(-t / .028) +
+     .032 * paperTap;
     break;
-   case 'landing':
-    sound = .078 * tap(t, 220, .024) + .083 * slow * Math.exp(-t / .019);
+   }
+   case 'landing': {
+    const base = 440 + variation * 24;
+    const hz = base * (.86 + .22 * (1 - Math.exp(-t / .012)));
+    landPhase += tau * hz / rate;
+    sound = .095 * Math.sin(landPhase) * Math.min(t / .003, 1) * Math.exp(-t / .024) +
+     .028 * slow * Math.exp(-t / .012);
     break;
+   }
    case 'blocked':
     sound = .037 * tap(t, 116, .024) + .10 * slow * Math.exp(-t / .022);
     break;
@@ -87,7 +101,7 @@ export function paperCue(kind: Cue, variation: number): Float32Array {
     sound=.066*tap(t,392,.080)+.065*tap(t-.084,523,.084)+.061*tap(t-.174,659,.104);
     break;
   }
-  samples[i] = sound * Math.min(t / .002, 1, (samples.length - i - 1) / (rate * .015));
+  samples[i] = sound * Math.min(t / .002, 1, (samples.length - i - 1) / (rate * release));
  }
  return samples;
 }

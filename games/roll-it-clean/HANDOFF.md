@@ -1,5 +1,24 @@
 # 交接
 
+## 点击卷纸与落槽音效可爱化升级（方案 A · 用户定案）
+
+- 自动交接状态：待 Gemini 复验
+- **用户反馈与定案（2026-11-22）**：原版 `roll`（点击卷纸）刷纸白噪声偏重且第二声落在沉闷的 `315 Hz`，`landing`（落槽）偏闷 `290 Hz`，不够可爱。Gemini 在 `concepts-cats/paper/cute-roll-sfx/audition.html` 提供原版 + A/B/C 三套波形实听对比，**钟麟已亲耳定案选用「方案 A · Q弹小纸啵」**（零新增音频文件、纯 `src/platform/paper-audio.ts` 合成参数升级，包体 `0 B` 增量）。
+- **精确合成参数（请 Codex 直接替换 `src/platform/paper-audio.ts` 中 `roll` 与 `landing` 的波形公式，复用现有 `rate = 24000`、`pentatonic` 五声音阶与 `2ms / 14ms` 软起尾包络）**：
+  - `roll`（时长可由 `0.16s` 收紧至 `0.145s`，新增局部变量 `rollPhase = 0`）：
+    - 频率做短促圆润上扬弯音：`hz = note * (0.78 + 0.28 * (1 - Math.exp(-t / 0.016)))`，`rollPhase += tau * hz / rate`；
+    - Q 弹音体：`body = Math.sin(rollPhase) + 0.22 * Math.sin(2 * rollPhase) * Math.exp(-t / 0.024)`；
+    - 组合公式：`sound = 0.135 * body * Math.min(t / 0.004, 1) * Math.exp(-t / 0.042) + (0.045 * fibers + 0.016 * slow) * Math.min(t / 0.006, 1) * Math.exp(-t / 0.028) + 0.032 * tap(t - 0.024, note * 1.5, 0.022)`。
+  - `landing`（时长 `0.095s`，新增局部变量 `landPhase = 0`）：
+    - 清脆可爱的木格落槽小「哒♪」：`base = 440 + variation * 24`，`hz = base * (0.86 + 0.22 * (1 - Math.exp(-t / 0.012)))`，`landPhase += tau * hz / rate`；
+    - 组合公式：`sound = 0.095 * Math.sin(landPhase) * Math.min(t / 0.003, 1) * Math.exp(-t / 0.024) + 0.028 * slow * Math.exp(-t / 0.012)`。
+- 请 Codex 接入后跑通音效与相关测试（确认无削波、五声音阶 1–6 级连卷递升正常、微信构建包体零分包增量），并更新试听验证结果。
+
+- Codex 按交接公式接入。点击卷纸为 145 ms，落槽为 95 ms，均复用 24 kHz 采样和 2 ms 软起、14 ms 收尾。连卷保留六阶音高，落槽保留四个音高变体。
+- Chrome 390×844 实点新档第 1 关，改前和改后均收到 3 次卷纸、3 次落槽和打包、通关音。试听为同一关实际触发的 Web Audio 音效，未混入背景音乐。[改前试听](artifacts/paper-v1/roll-pop-a/before.wav) · [方案 A 试听](artifacts/paper-v1/roll-pop-a/after.wav)。新版录音峰值 0.145（满幅为 1），触屏事件到音源开始为 1.8–5.8 ms（仅浏览器内测量）。复跑脚本和数据在同目录的 `verify.mjs`、`checks.json`。
+- 微信主包 387,137 B（同一工作区改前对照 +235 B），三个资源分包增量均为 0 B。微信真机待听。
+- TypeScript 与音效、主线的 191 项定向测试通过。另跑背景音乐测试时，微信切回前台用例预期加载分包 2 次，实测 3 次。改前独立构建目录可复现同一失败，留待背景音乐单独修正。
+
 ## 三期结算与手作推进细节收口单（3 项 · 0 B 新增贴图）
 
 - 自动交接状态：已验收
