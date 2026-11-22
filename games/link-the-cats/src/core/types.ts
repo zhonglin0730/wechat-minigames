@@ -1,0 +1,82 @@
+export type CatId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type ToolKind = 'bomb' | 'cat-clear';
+export interface Point { row: number; col: number }
+export interface TilePlacement { x: number; y: number; z: number }
+export interface Board {
+  cols: number; rows: number; cells: (CatId | null)[];
+  /** One hidden stack per cell, ordered bottom to top; the next tile is pop(). */
+  hidden?: CatId[][];
+  /** Fixed tile IDs, bottom layer first. Coordinates are cell-sized top-left positions. */
+  layout?: TilePlacement[];
+}
+export interface LinkPath { points: Point[]; turns: number; length: number }
+export interface LegalPair { a: number; b: number; path: LinkPath }
+export interface StageGoal {
+  kind: 'reveal' | 'collect' | 'dismantle';
+  tiles: number[];
+  /** Tile IDs in the original goal, used to resume runs saved before revision 1. */
+  previousTiles?: number[];
+}
+export interface StageDefinition {
+  id: string; board: Board; witness: [number, number][];
+  label?: string;
+  /** A cat kind that appears exactly twice in this stage. */
+  bellCat?: CatId;
+  goal?: StageGoal;
+}
+export interface LevelDefinition {
+  id: string; number: number; label: string; chapter: number;
+  timeLimitMs: number | null; stages: StageDefinition[];
+  tutorial?: 'straight' | 'bend' | 'outside';
+}
+export type Phase = 'playing' | 'paused' | 'transition' | 'reshuffling' | 'timeout' | 'won';
+export interface RunState {
+  version: 1; levelId: string; runId: string; stageIndex: number; board: Board;
+  phase: Phase; pausedFrom?: 'playing' | 'transition' | 'reshuffling';
+  remainingMs: number | null; elapsedMs: number; score: number; combo: number;
+  lastMatchAt: number | null; hintsUsed: boolean[]; continued: boolean;
+  shuffleCount: number; selected: number | null; matchCount: number;
+  transitionRemainingMs: number; revision: number;
+  /** Largest number of tiles unlocked by a single move in this run. */
+  bestReveal?: number;
+  /** Achieved targets, one bit per position in the current stage goal. */
+  goalMask?: number;
+  goalRevision?: 1;
+  /** The shared board-tool charge has been spent in this run. */
+  toolUsed?: true;
+  /** Opened through Today's Review after completing the main campaign. */
+  dailyReview?: true;
+  /** The platform chooses the matching historical flat level for this run. */
+  legacyFlat?: true;
+  /** The platform supplies the historical same-cell stack level for this run. */
+  legacyPile?: true;
+  /** The platform supplies the historical level 12 without a bell pair. */
+  legacyBell?: true;
+  /** The platform supplies the historical level 8. */
+  legacyRhythm?: true;
+  /** Resume using the offset catalog shipped before the difficulty rollout. */
+  legacyOffset?: true;
+  /** Resume using the balanced multi-stage catalog shipped before the single-board pilots. */
+  legacyBalanced?: true;
+}
+export interface ActionResult {
+  kind: 'selected' | 'deselected' | 'blocked' | 'matched' | 'hint' | 'tool' | 'ignored';
+  a?: number; b?: number; cat?: CatId; path?: LinkPath; shuffled?: boolean;
+  revealed?: number[];
+  removed?: number[];
+  bellFound?: boolean;
+  goalAdvanced?: true;
+}
+export interface LinkGame {
+  readonly state: RunState;
+  select(index: number): ActionResult;
+  toolTargets(tool: ToolKind, index: number): number[];
+  useTool(tool: ToolKind, index: number): ActionResult;
+  advance(deltaMs: number): void;
+  hint(): ActionResult;
+  pause(): void;
+  resume(): void;
+  continueOnce(): boolean;
+  snapshot(): RunState;
+}
+

@@ -1,0 +1,54 @@
+{
+  "kind": "wechat-api-stub",
+  "realDeviceVerified": false,
+  "soundVerified": false,
+  "liveAdVerified": false,
+  "liveCloudVerified": false,
+  "passed": true,
+  "checks": [
+    {
+      "name": "bundle loads assets and duplicate touch-end is ignored",
+      "passed": true
+    },
+    {
+      "name": "background freezes timer and preserves original run",
+      "passed": true
+    },
+    {
+      "name": "future save is preserved",
+      "passed": true
+    },
+    {
+      "name": "art subpackage failure can retry",
+      "passed": true
+    },
+    {
+      "name": "视频完播、主动关闭、无填充、未知结果、重复回调和并发请求",
+      "passed": true
+    },
+    {
+      "name": "两台设备同时首次备份仅一次成功，其他账号无法读取",
+      "passed": true
+    },
+    {
+      "name": "账号级日额、展示间隔、滚动十分钟、跨日与可释放的未展示名额",
+      "passed": true
+    },
+    {
+      "name": "空机恢复、离线保存、分歧保留、确认恢复、未来版本保护",
+      "passed": true
+    },
+    {
+      "name": "微信音效合成、复用、播放与切后台停止",
+      "passed": true
+    },
+    {
+      "name": "开发体验配置与广告依赖校验",
+      "passed": true
+    },
+    {
+      "name": "配置云环境的真实构建入口可恢复空设备并在切后台备份",
+      "passed": true
+    }
+  ]
+}

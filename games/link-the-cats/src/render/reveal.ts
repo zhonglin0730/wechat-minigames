@@ -1,0 +1,54 @@
+import { cut, star } from './paint.ts';
+import type { StageGoal } from '../core/types.ts';
+import type { Rect } from './types.ts';
+
+export const revealDuration = 740;
+
+export function paperEdge(ctx:CanvasRenderingContext2D, rect:Rect, opacity:number, covered=false) {
+  ctx.save();
+  ctx.globalAlpha=opacity;
+  ctx.strokeStyle=covered?'#f3ce8b':'#ffebaf';
+  ctx.lineWidth=covered?1.5:2.4;
+  if(covered)ctx.setLineDash([3,2]);
+  cut(ctx,{x:rect.x+2,y:rect.y+2,w:rect.w-4,h:rect.h-4},4);
+  ctx.stroke();ctx.restore();
+}
+
+export function bombTileEdge(ctx:CanvasRenderingContext2D,rect:Rect) {
+  ctx.save();
+  cut(ctx,{x:rect.x+2,y:rect.y+2,w:rect.w-4,h:rect.h-4},4);
+  ctx.fillStyle='#ffd77a32';ctx.fill();
+  ctx.strokeStyle='#684517';ctx.lineWidth=3.5;ctx.stroke();
+  ctx.strokeStyle='#f5c654e6';ctx.lineWidth=2;ctx.stroke();
+  ctx.restore();
+}
+
+export function bellSeal(ctx:CanvasRenderingContext2D,x:number,y:number) {
+  ctx.save();ctx.translate(x,y);
+  cut(ctx,{x:0,y:0,w:15,h:15},3);
+  ctx.fillStyle='#573c28';ctx.fill();
+  ctx.strokeStyle='#ffebaf';ctx.lineWidth=1.35;ctx.stroke();
+  ctx.fillStyle='#f9ce73';
+  ctx.beginPath();ctx.moveTo(3,10);ctx.lineTo(4,7);
+  ctx.quadraticCurveTo(4,3,7.5,3);ctx.quadraticCurveTo(11,3,11,7);
+  ctx.lineTo(12,10);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(7.5,11.5,1.05,0,2*Math.PI);ctx.fill();
+  ctx.restore();
+}
+
+export function goalSeal(ctx:CanvasRenderingContext2D,x:number,y:number,kind:StageGoal['kind'],covered:boolean) {
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha=covered ? .92 : 1;
+  cut(ctx,{x:0,y:0,w:15,h:15},3);
+  ctx.fillStyle=kind==='reveal'?'#794751':kind==='collect'?'#294f4e':'#3c435c';ctx.fill();
+  ctx.strokeStyle='#ffebaf';ctx.lineWidth=1.35;ctx.stroke();
+  ctx.fillStyle='#ffeab7';
+  if(kind==='reveal'){
+    ctx.beginPath();ctx.arc(7.5,7.5,4.8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#794751';
+    for(const a of [5.5,8.5])for(const b of [5.5,8.5])ctx.fillRect(a,b,1,1);
+  }else if(kind==='collect'){
+    cut(ctx,{x:4,y:3,w:7,h:9},1);ctx.fill();ctx.fillStyle='#294f4e';
+    ctx.fillRect(5.5,6,4,1);ctx.fillRect(5.5,8.5,3,1);
+  }else star(ctx,7.5,7.5,5,true);
+  ctx.restore();
+}

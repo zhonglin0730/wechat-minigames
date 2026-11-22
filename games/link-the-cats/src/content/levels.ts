@@ -1,0 +1,44 @@
+import type { LevelDefinition, StageGoal } from '../core/types.ts';
+import { sampleLevels, legacyBalancedCampaignLevels } from './level-history.ts';
+import { singleBoardCampaignData } from './single-board-campaign-data.ts';
+import { decodeSingleBoard } from './single-board-shapes.ts';
+import { singleBoardPilots } from './single-board-pilots.ts';
+import { playtestShapeRefinements } from './playtest-shape-refinements.ts';
+import { campaignPacingAdjustments } from './campaign-pacing-adjustments.ts';
+import { campaignVarietyAdjustments } from './campaign-variety-adjustments.ts';
+export { sampleLevels, flatCampaignLevels, legacyPileCampaignLevels, legacyBellLevel, legacyRhythmLevel, legacyOffsetCampaignLevels, legacyBalancedCampaignLevels } from './level-history.ts';
+
+function secondsPerPair(level:number){
+  const at4=132/16,at8=190/24,at12=230/30;
+  if(level<=8)return at4+(at8-at4)*(level-4)/4;
+  if(level<=12)return at8+(at12-at8)*(level-8)/4;
+  return at12-(level-12)*.025;
+}
+
+export const beforeShapeRefinementLevels:LevelDefinition[]=legacyBalancedCampaignLevels.map(level=>{
+  const {number}=level;
+  const stage=singleBoardPilots[number]??decodeSingleBoard(number,singleBoardCampaignData[number]);
+  const timeLimitMs=level.tutorial?null:Math.round(secondsPerPair(number)*stage.witness.length*1000);
+  return {...level,timeLimitMs,stages:[stage]};
+});
+export const beforeCampaignBalancingLevels=beforeShapeRefinementLevels.map(level=>{
+  const refinement=playtestShapeRefinements[level.number];
+  return refinement===undefined?level:{...level,stages:[decodeSingleBoard(level.number,refinement)]};
+});
+const goals:Partial<Record<number, StageGoal>>={
+  35:{kind:'reveal',tiles:[11,22,25]},
+  50:{kind:'collect',tiles:[38,11],previousTiles:[11,14]},
+  67:{kind:'dismantle',tiles:[75,77,74,68,46,48],previousTiles:[59,63,75,77,79]},
+};
+export const campaignLevels=beforeCampaignBalancingLevels.map(level=>{
+  const adjustment=campaignPacingAdjustments[level.number]??campaignVarietyAdjustments[level.number];
+  const goal=goals[level.number];
+  if(!goal&&adjustment===undefined)return level;
+  const stage=adjustment===undefined?level.stages[0]:decodeSingleBoard(level.number,adjustment);
+  return {...level,stages:[goal?{...stage,goal}:stage]};
+});
+const levelsById = new Map([...sampleLevels, ...campaignLevels].map(level => [level.id, level]));
+export function getLevel(id: string): LevelDefinition | undefined {
+  return levelsById.get(id);
+}
+

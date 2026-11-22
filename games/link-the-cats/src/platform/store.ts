@@ -1,0 +1,211 @@
+import { newGrowth, type Growth } from '../core/growth.ts';
+import { beforeCampaignBalancingLevels, beforeShapeRefinementLevels, campaignLevels, flatCampaignLevels, legacyBellLevel, legacyRhythmLevel, legacyPileCampaignLevels, legacyOffsetCampaignLevels, legacyBalancedCampaignLevels, sampleLevels, getLevel } from '../content/levels.ts';
+import { isExposed, tileCount } from '../core/board.ts';
+import { createGame, hasBoardTools } from '../core/game.ts';
+import type { CatId, LevelDefinition, RunState } from '../core/types.ts';
+import { legacyPilotCampaignLevels } from '../content/legacy-pilot-campaign.ts';
+export const SAVE_KEY = 'link-the-cats:prototype:v1';
+export const RULES_VERSION = 'link-rules-1';
+function signature(levels: typeof sampleLevels) {
+const catalog = JSON.stringify(levels.map(l => [l.id, l.timeLimitMs, l.stages.map(s => s.board)]));
+let hash = 2166136261;
+for (let i = 0; i < catalog.length; i++) hash = Math.imul(hash ^ catalog.charCodeAt(i), 16777619) >>> 0;
+return hash.toString(16);
+}
+const prototypeSignature=signature(sampleLevels);
+export const CONTENT_SIGNATURE=signature(campaignLevels);
+const previousOffsetSignature = '2f1825e';
+const previousBalancedSignature = 'abf2e4ae';
+const previousPilotSignature = 'd34a565d';
+const previousSingleBoardSignature = 'a7655296';
+const previousReviewSignature = 'd0d4ee98';
+const historyMarkers = ['legacyFlat','legacyPile','legacyBell','legacyRhythm','legacyOffset','legacyBalanced'] as const;
+export interface LevelRecord { score: number; stars: number; clears: number; lastRunId: string }
+export interface Progress {
+  version: 4; growth: Growth; rulesVersion: string; contentSignature: string; sequence: number;
+  records: Record<string, LevelRecord>; owned: CatId[]; companion: CatId;
+  firstContinueUsed: boolean; emergencyDay: string | null; sound: boolean; reducedMotion: boolean;
+  lastSampleId: string; active?: RunState;
+}
+export interface StoragePort { read(): string | null; write(value: string): void }
+export type LoadResult = { ok: true; progress: Progress } | { ok: false; reason: 'read' | 'version' | 'invalid' };
+export function freshProgress(): Progress {
+  return { version: 4, growth:newGrowth(), rulesVersion: RULES_VERSION, contentSignature: CONTENT_SIGNATURE, sequence: 0,
+    records: {}, owned: [0], companion: 0, firstContinueUsed: false, emergencyDay: null,
+    sound: true, reducedMotion: false, lastSampleId: sampleLevels[0].id };
+}
+function integer(value: unknown): value is number { return Number.isSafeInteger(value) && (value as number) >= 0; }
+function finite(value: unknown): value is number { return typeof value === 'number' && Number.isFinite(value) && value >= 0; }
+function cat(value: unknown): value is CatId { return integer(value) && value < 8; }
+function object(value: unknown): value is Record<string, any> { return !!value && typeof value === 'object' && !Array.isArray(value); }
+function assert(condition: unknown): asserts condition { if (!condition) throw Error('invalid'); }
+export function levelForRun(run: Pick<RunState,'levelId'|'legacyFlat'|'legacyPile'|'legacyBell'|'legacyRhythm'|'legacyOffset'|'legacyBalanced'>) {
+  if(run.legacyFlat)return flatCampaignLevels.find(level=>level.id===run.levelId);
+  if(run.legacyPile)return legacyPileCampaignLevels.find(level=>level.id===run.levelId);
+  if(run.legacyBell)return legacyBellLevel;
+  if(run.legacyRhythm)return legacyRhythmLevel;
+  if(run.legacyOffset)return legacyOffsetCampaignLevels.find(level=>level.id===run.levelId);
+  if(run.legacyBalanced)return legacyBalancedCampaignLevels.find(level=>level.id===run.levelId);
+  return getLevel(run.levelId);
+}
+export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunState {
+  assert(object(value));
+  const s = value;
+  assert(typeof s.levelId==='string' && (s.legacyFlat===undefined || s.legacyFlat===true));
+  assert(s.dailyReview===undefined || s.dailyReview===true);
+  assert((s.legacyPile===undefined || s.legacyPile===true) && !(s.legacyFlat && s.legacyPile));
+  assert(s.legacyBell===undefined || (s.legacyBell===true && s.levelId==='12' && !s.legacyFlat && !s.legacyPile));
+  assert(s.legacyRhythm===undefined || (s.legacyRhythm===true && s.levelId==='8' && !s.legacyFlat && !s.legacyPile && !s.legacyBell));
+  assert(s.legacyOffset===undefined || (s.legacyOffset===true && !s.legacyFlat && !s.legacyPile && !s.legacyBell && !s.legacyRhythm));
+  assert(s.legacyBalanced===undefined || (s.legacyBalanced===true && !s.legacyFlat && !s.legacyPile && !s.legacyBell && !s.legacyRhythm && !s.legacyOffset));
+  const level = savedLevel ?? levelForRun({levelId:s.levelId,legacyFlat:s.legacyFlat,legacyPile:s.legacyPile,legacyBell:s.legacyBell,legacyRhythm:s.legacyRhythm,legacyOffset:s.legacyOffset,legacyBalanced:s.legacyBalanced});
+  assert(level?.id === s.levelId && s.version === 1 && typeof s.runId === 'string' && /^ltc-\d+$/.test(s.runId));
+  assert(integer(s.stageIndex) && s.stageIndex < level.stages.length);
+  const {board:initial,goal}=level.stages[s.stageIndex];
+  assert(s.goalRevision===undefined || (s.goalRevision===1 && goal?.previousTiles));
+  const goalTiles=s.goalRevision===undefined ? goal?.previousTiles??goal?.tiles : goal?.tiles;
+  assert(s.goalMask===undefined || (goalTiles && integer(s.goalMask) && s.goalMask<2**goalTiles.length));
+  assert(object(s.board) && s.board.cols === initial.cols && s.board.rows === initial.rows);
+  assert(Array.isArray(s.board.cells) && s.board.cells.length === initial.cells.length);
+  if(initial.layout){
+    const saved=s.board.layout;
+    assert(Array.isArray(saved) && saved.length===initial.layout.length && initial.layout.every((p,i)=>
+      object(saved[i]) && p.x===saved[i].x && p.y===saved[i].y && p.z===saved[i].z));
+    s.board.layout=initial.layout;
+  }else assert(s.board.layout===undefined);
+  const counts = Array(8).fill(0), max = Array(8).fill(0);
+  initial.cells.forEach(c => { if (c !== null) max[c]++; });
+  initial.hidden?.forEach(stack=>stack.forEach(c=>max[c]++));
+  const depthLimit=Math.max(0,...(initial.hidden??[]).map(stack=>stack.length));
+  if(s.board.hidden!==undefined){
+    assert(depthLimit>0 && Array.isArray(s.board.hidden) && s.board.hidden.length===initial.cells.length);
+    s.board.hidden.forEach((stack:unknown,i:number)=>{
+      assert(Array.isArray(stack) && stack.length<=depthLimit && stack.every(cat));
+      assert(!stack.length || s.board.cells[i]!==null);
+      for(const c of stack)counts[c]++;
+    });
+  }
+  s.board.cells.forEach((c: unknown, i: number) => {
+    assert(c === null || (cat(c) && initial.cells[i] !== null));
+    if (c !== null) counts[c as number]++;
+  });
+  assert(counts.every((n, i) => n % 2 === 0 && n <= max[i]));
+  assert(['playing', 'paused', 'transition', 'reshuffling', 'timeout', 'won'].includes(s.phase));
+  assert(s.pausedFrom === undefined || ['playing', 'transition', 'reshuffling'].includes(s.pausedFrom));
+  assert(s.phase !== 'paused' || s.pausedFrom !== undefined);
+  assert(typeof s.continued === 'boolean');
+  assert(level.timeLimitMs === null ? s.remainingMs === null :
+    finite(s.remainingMs) && s.remainingMs <= level.timeLimitMs + (s.continued ? 120000 : 0));
+  for (const key of ['elapsedMs', 'transitionRemainingMs']) assert(finite(s[key]));
+  for (const key of ['score', 'combo', 'shuffleCount', 'matchCount', 'revision']) assert(integer(s[key]));
+  assert(s.toolUsed===undefined || (s.toolUsed===true && s.matchCount>0 && hasBoardTools(level)));
+  assert(s.bestReveal===undefined || (integer(s.bestReveal) && s.bestReveal<=Math.max(...level.stages.map(stage=>tileCount(stage.board))) && (s.bestReveal===0||s.matchCount>0)));
+  const previousPairs=level.stages.slice(0,s.stageIndex).reduce((n,stage)=>n+stage.witness.length,0);
+  assert(s.matchCount===previousPairs+(tileCount(initial)-counts.reduce((a,b)=>a+b,0))/2);
+  assert(s.lastMatchAt === null || (finite(s.lastMatchAt) && s.lastMatchAt <= s.elapsedMs));
+  assert(Array.isArray(s.hintsUsed) && s.hintsUsed.length === level.stages.length && s.hintsUsed.every((v: unknown) => typeof v === 'boolean'));
+  assert(s.selected === null || (integer(s.selected) && s.selected < s.board.cells.length && isExposed(s.board as RunState['board'],s.selected)));
+  const empty = counts.every(n => n === 0);
+  assert(s.phase !== 'won' || (empty && s.stageIndex === level.stages.length - 1));
+  assert(s.phase !== 'timeout' || (s.remainingMs === 0 && !empty));
+  assert(s.phase !== 'transition' || (empty && s.stageIndex < level.stages.length - 1));
+  return s as unknown as RunState;
+}
+function sameSingleBoard(old:LevelDefinition, current:LevelDefinition) {
+  return old.stages.length===1 && current.stages.length===1 && old.timeLimitMs===current.timeLimitMs &&
+    old.stages[0].bellCat===current.stages[0].bellCat &&
+    JSON.stringify(old.stages[0].board)===JSON.stringify(current.stages[0].board);
+}
+export function loadProgress(storage: StoragePort): LoadResult {
+  let raw: string | null;
+  try { raw = storage.read(); } catch { return { ok: false, reason: 'read' }; }
+  if (raw === null || raw === '') return { ok: true, progress: freshProgress() };
+  try {
+    const p = JSON.parse(raw);
+    assert(object(p));
+    const legacy=p.version===1 && p.contentSignature===prototypeSignature;
+    const flatSave=p.version===2 && p.contentSignature==='61929fb8';
+    const pileSave=p.version===3 && p.contentSignature==='5d832188';
+    const offsetSave=p.version===4 && p.contentSignature==='4ef4d8b3';
+    const bellSave=p.version===4 && p.contentSignature==='99ddeb73';
+    const previousOffsetSave=p.version===4 && p.contentSignature===previousOffsetSignature && p.contentSignature!==CONTENT_SIGNATURE;
+    const previousBalancedSave=p.version===4 && p.contentSignature===previousBalancedSignature && p.contentSignature!==CONTENT_SIGNATURE;
+    const previousPilotSave=p.version===4 && p.contentSignature===previousPilotSignature && p.contentSignature!==CONTENT_SIGNATURE;
+    const previousSingleBoardSave=p.version===4 && p.contentSignature===previousSingleBoardSignature && p.contentSignature!==CONTENT_SIGNATURE;
+    const previousReviewSave=p.version===4 && p.contentSignature===previousReviewSignature && p.contentSignature!==CONTENT_SIGNATURE;
+    const previousCatalog=previousReviewSave?beforeCampaignBalancingLevels:
+      previousSingleBoardSave?beforeShapeRefinementLevels:previousPilotSave?legacyPilotCampaignLevels:undefined;
+    const migrating=legacy || flatSave || pileSave || offsetSave || bellSave || previousOffsetSave || previousBalancedSave || previousCatalog!==undefined;
+    if ((!migrating && (p.version!==4 || p.contentSignature!==CONTENT_SIGNATURE)) || p.rulesVersion!==RULES_VERSION) {
+      return { ok: false, reason: 'version' };
+    }
+    assert(integer(p.sequence) && object(p.records) && Array.isArray(p.owned) && p.owned.every(cat));
+    assert(new Set(p.owned).size === p.owned.length && p.owned.includes(0) && cat(p.companion) && p.owned.includes(p.companion));
+    assert(typeof p.firstContinueUsed === 'boolean' && (p.emergencyDay === null || /^\d{4}-\d{2}-\d{2}$/.test(p.emergencyDay)));
+    assert(typeof p.sound === 'boolean' && typeof p.reducedMotion === 'boolean' && getLevel(p.lastSampleId));
+    for (const [id, record] of Object.entries(p.records)) {
+      assert(getLevel(id) && object(record) && integer(record.score) && integer(record.stars) && record.stars >= 1 && record.stars <= 3 && integer(record.clears) && record.clears > 0 && /^ltc-\d+$/.test(record.lastRunId));
+    }
+    if (p.active !== undefined) {
+      const historical=legacyPileCampaignLevels.find(level=>level.id===p.active.levelId);
+      if((legacy||flatSave) && historical){
+        p.active.legacyFlat=true;
+      }else if(pileSave && historical && !p.active.legacyFlat){
+        p.active.legacyPile=true;
+      }else if(offsetSave && p.active.levelId==='12' && !p.active.legacyFlat && !p.active.legacyPile){
+        p.active.legacyBell=true;
+      }else if((offsetSave||bellSave) && p.active.levelId==='8' && !p.active.legacyFlat && !p.active.legacyPile){
+        p.active.legacyRhythm=true;
+      }else if((offsetSave||bellSave||previousOffsetSave) && historical &&
+        !p.active.legacyFlat && !p.active.legacyPile && !p.active.legacyBell && !p.active.legacyRhythm){
+        p.active.legacyOffset=true;
+      }else if(previousBalancedSave && historical && !p.active.legacyFlat && !p.active.legacyPile &&
+        !p.active.legacyBell && !p.active.legacyRhythm && !p.active.legacyOffset && p.active.legacyBalanced===undefined){
+        p.active.legacyBalanced=true;
+      }
+      const archived=historyMarkers.some(marker=>p.active[marker]!==undefined);
+      const priorLevel=archived?undefined:previousCatalog?.find(level=>level.id===p.active.levelId);
+      const active=validateRun(p.active,priorLevel);
+      assert(Number(active.runId.slice(4))<=p.sequence);
+      p.active=active;
+      const current=getLevel(active.levelId)!;
+      if((priorLevel||archived) && /^[1-9]\d*$/.test(current.id)){
+        const old=priorLevel??levelForRun(active)!;
+        if(sameSingleBoard(old,current)){
+          for(const marker of historyMarkers)delete active[marker];
+        }else if(active.phase==='won'){
+          // The result and reward were saved in the same commit. Start follows the retained progress.
+          delete p.active;
+        }else{
+          p.sequence++;
+          assert(integer(p.sequence));
+          const replacement=createGame(current,'ltc-'+p.sequence).snapshot();
+          if(active.dailyReview)replacement.dailyReview=true;
+          p.active=replacement;
+          p.lastSampleId=current.id;
+        }
+      }
+    }
+    if(legacy) {
+      let cleared=0;
+      while(cleared<72 && p.records[String(cleared+1)]) cleared++;
+      p.growth=newGrowth(cleared);
+      p.lastSampleId=p.active?.levelId??String(Math.min(72,cleared+1));
+    }
+    if(migrating){p.version=4;p.contentSignature=CONTENT_SIGNATURE;}
+    const g=p.growth;
+    assert(object(g) && ['cleared','tickets','paws','repeats','continueViews','recruitViews'].every(key=>integer(g[key])));
+    assert(g.cleared<=72 && g.repeats<=2 && g.continueViews<=3 && g.recruitViews<=2);
+    assert(g.day==='' || /^\d{4}-\d{2}-\d{2}$/.test(g.day));
+    assert(Array.isArray(g.dailyLevels) && g.dailyLevels.length<=2 && new Set(g.dailyLevels).size===g.dailyLevels.length);
+    assert(g.dailyLevels.every((n:unknown)=>integer(n) && n>=1 && n<=72) && g.dailyGranted===(g.dailyLevels.length===2));
+    assert(Array.isArray(g.shown) && g.shown.length<=2 && g.shown.every(finite));
+    assert(g.cancelledRun===null || (typeof g.cancelledRun==='string' && /^ltc-\d+$/.test(g.cancelledRun)));
+    return { ok: true, progress: p as Progress };
+  } catch { return { ok: false, reason: 'invalid' }; }
+}
+export function saveProgress(storage: StoragePort, progress: Progress): boolean {
+  try { storage.write(JSON.stringify(progress)); return true; } catch { return false; }
+}
+export function localDay(time: number): string { return new Date(time + 8 * 3600000).toISOString().slice(0, 10); }
+

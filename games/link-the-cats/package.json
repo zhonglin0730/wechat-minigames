@@ -1,0 +1,23 @@
+{
+  "name": "link-the-cats",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs web",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check:types": "tsc --noEmit",
+    "check:levels": "node --experimental-strip-types scripts/check-levels.ts",
+    "test:browser": "node scripts/verify-browser.mjs",
+    "build:wechat": "node scripts/build.mjs wechat",
+    "test:wechat": "node scripts/verify-wechat.mjs",
+    "check:isolation": "node scripts/check-isolation.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "@playwright/test": "1.56.0"
+  }
+}
+

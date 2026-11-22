@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "game": "link-the-cats",
+  "assets": [
+    {
+      "key": "materials",
+      "file": "materials.webp",
+      "width": 1024,
+      "height": 512,
+      "hasAlpha": false,
+      "bytes": 83692,
+      "sha256": "b0f9fe9f6c28f1431fbd0ee013c944de761db8f616e5519d67d476f645e9f92e",
+      "source": "../roll-it-clean/public/assets/paper/materials.webp",
+      "usage": "independent local copy; existing production art"
+    },
+    {
+      "key": "heads",
+      "file": "cat-heads-paper-cut.webp",
+      "width": 512,
+      "height": 256,
+      "hasAlpha": true,
+      "bytes": 37386,
+      "sha256": "8dae765e15c19d159615bf010ea698239da47bd51be205eae6dd4623344eead7",
+      "source": "concepts/production-v1/LTC-001/cat-heads-paper-cut-v2.webp",
+      "originalArt": "public/assets/paper/cats-paper-cut.webp",
+      "originalArtSha256": "ce7a34132378b68f2c592ddba5207132ac673b5d22194d02f2aeb4eacb9785b2",
+      "usage": "棋子、首页猫牌与寻访头像，沿原画头部剪纸边缘精修，四列两行"
+    },
+    {
+      "key": "roomProps",
+      "file": "ch1-room-props-atlas.webp",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": true,
+      "bytes": 66412,
+      "sha256": "b7a5ca66de4700dabe04fb029efbad07806750dcc471f31e58775132807ffbd6",
+      "source": "concepts/production-v1/LTC-002/ch1-room-props-atlas.webp",
+      "usage": "第一章窗帘、花盆、风铃、藤编睡篮内座与前沿"
+    },
+    {
+      "key": "laterRoomProps",
+      "file": "ch2-6-room-props-atlas.webp",
+      "width": 800,
+      "height": 640,
+      "hasAlpha": true,
+      "bytes": 110724,
+      "sha256": "31b035e14585b832dd9780fbed10f697ea9ef6c0ce5d558bc7f3426fc869455b",
+      "source": "concepts/production-v1/LTC-004/ch2-6-room-props-atlas.webp",
+      "usage": "第 2 至 6 章猫屋 20 件摆件，四列五行"
+    },
+    {
+      "key": "courtyard",
+      "file": "a1-courtyard.webp",
+      "width": 768,
+      "height": 1152,
+      "hasAlpha": false,
+      "bytes": 120062,
+      "sha256": "ad3fb0289092c8f18a3e78dd5840601d37556a9cca95af3bb4525568d1f7cf0c",
+      "source": "OpenAI ImageGen / artifacts/style-options/A1-film-courtyard.png",
+      "usage": "A1 cover background without UI or sprites"
+    },
+    {
+      "key": "windowRoom",
+      "file": "a1-window-room.webp",
+      "width": 768,
+      "height": 1152,
+      "hasAlpha": false,
+      "bytes": 68678,
+      "sha256": "58f588f5d9ff85a5cc6679aa2ca71edd1808e808ebad87bbe7a40024fb4e60bf",
+      "source": "OpenAI ImageGen / artifacts/style-options/A1-film-courtyard.png",
+      "usage": "A1 room background without UI or props"
+    },
+    {
+      "key": "courtyardOrange",
+      "file": "a1-orange-front.webp",
+      "width": 646,
+      "height": 646,
+      "hasAlpha": true,
+      "bytes": 131552,
+      "sha256": "89a7dc985581d4c2ac8b032cc323435ab0de961da48e38ae73105898181491c0",
+      "source": "OpenAI ImageGen / artifacts/style-options/A1-film-courtyard.png",
+      "usage": "A1 cover foreground for the orange tabby"
+    },
+    {
+      "key": "windowOrange",
+      "file": "a1-orange-side.webp",
+      "width": 490,
+      "height": 490,
+      "hasAlpha": true,
+      "bytes": 52602,
+      "sha256": "ea89bc8924ea15ac6e5add1ead89c6c4b4b0f037cac95a5076da3941a0df29ea",
+      "source": "OpenAI ImageGen / artifacts/style-options/A1-film-courtyard.png",
+      "usage": "A1 side pose for the orange tabby in room and result"
+    },
+    {
+      "key": "courtyardWordmark",
+      "file": "a1-wordmark.webp",
+      "width": 700,
+      "height": 267,
+      "hasAlpha": true,
+      "bytes": 85900,
+      "sha256": "7d95cc2e243390867c1845d5b4f193617569301b264f1554d694ab7e72496b54",
+      "source": "OpenAI ImageGen / artifacts/style-options/A1-film-courtyard.png",
+      "usage": "A1 hand-painted wordmark"
+    },
+    {
+      "key": "courtyardStart",
+      "file": "a1-start-lettering.webp",
+      "width": 440,
+      "height": 114,
+      "hasAlpha": true,
+      "bytes": 31760,
+      "sha256": "a5c9cf823a9b06a486f632014603c83c87f5215d0acdd595479875d97989c2d7",
+      "source": "OpenAI ImageGen / artifacts/style-options/A1-film-courtyard.png",
+      "usage": "A1 handwritten start label"
+    },
+    {
+      "key": "courtyardCats",
+      "file": "a1-home-cats.webp",
+      "width": 1680,
+      "height": 840,
+      "hasAlpha": true,
+      "bytes": 334082,
+      "sha256": "5f894d2a9c8f600356b03b9761f8bfb8179bf3dd4e7e7b315c348673c792392c",
+      "source": "OpenAI ImageGen / concepts/paper-v1/02-cat-characters.png + artifacts/style-options/A1-film-courtyard.png",
+      "usage": "CatId 1 至 7 的 A1 全身立绘，首页、猫屋、图鉴、关内、结算与弹窗共用"
+    }
+  ]
+}

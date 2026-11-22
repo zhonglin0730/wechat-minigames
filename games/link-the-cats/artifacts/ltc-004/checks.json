@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:5191",
+  "rooms": [
+    {
+      "chapter": 6,
+      "viewport": [
+        320,
+        568
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 5,
+      "viewport": [
+        320,
+        568
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 4,
+      "viewport": [
+        320,
+        568
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 3,
+      "viewport": [
+        320,
+        568
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 2,
+      "viewport": [
+        320,
+        568
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 6,
+      "viewport": [
+        390,
+        844
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 5,
+      "viewport": [
+        390,
+        844
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 4,
+      "viewport": [
+        390,
+        844
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 3,
+      "viewport": [
+        390,
+        844
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 2,
+      "viewport": [
+        390,
+        844
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 6,
+      "viewport": [
+        1440,
+        900
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 5,
+      "viewport": [
+        1440,
+        900
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 4,
+      "viewport": [
+        1440,
+        900
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 3,
+      "viewport": [
+        1440,
+        900
+      ],
+      "props": 4
+    },
+    {
+      "chapter": 2,
+      "viewport": [
+        1440,
+        900
+      ],
+      "props": 4
+    }
+  ],
+  "boards": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "hint": true,
+      "bombTargets": 8
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hint": true,
+      "bombTargets": 8
+    }
+  ],
+  "errors": []
+}
