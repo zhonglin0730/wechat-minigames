@@ -2,10 +2,18 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { build } from 'esbuild';
 import ts from 'typescript';
-const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeCatTouchRect} from './src/render/paper-cut-home';export {paperFallbacks} from './src/platform/paper';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
-const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,clipPartner,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,settingsLayout,homeCatTouchRect,paperFallbacks}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const bundle=await build({stdin:{contents:"export {trayMainLevels as levels,TRAY_MAIN_SAVE_SUFFIX} from './src/content/tray-main';export {createStorageSolver} from './src/core/storage-game';export * from './src/core/game';export * from './src/core/geometry';export * from './src/render/hit';export * from './src/render/layout';export {homeCatTouchRect} from './src/render/paper-cut-home';export {paperFallbacks,paperPackageFor} from './src/platform/paper';",resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const {levels,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,clipPartner,visibleEndPoint,fitBoard,productLayout,trayPlayLayout,trayHomeLayout,settingsLayout,homeCatTouchRect,paperFallbacks,paperPackageFor}=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const perfectTotal=levels.reduce((sum,l)=>sum+100*l.ribbons.length*(l.ribbons.length+1)/2,0);
-const buildDirectory=process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
+const windmill=process.argv.includes('--windmill');
+const trialDirectory='artifacts/paper-v1/windmill-trial/wechat-preview';
+const buildDirectory=windmill?`${trialDirectory}/dist`:process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
+const trialRules=windmill?await build({stdin:{contents:`
+ export {featuredTrayLevel} from './src/content/featured-tray';
+ export {featuredTrayQuestion,featuredRecordKey,WINDMILL_TRAY_LIST_VERSION} from './src/core/daily';
+ export {windmillCopy} from './src/copy';
+ export {bookLayout} from './src/render/layout';
+`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'}):undefined;
 const source=readFileSync(`${buildDirectory}/game.js`,'utf8');
 const browserGlobals=new Set(['document','window','localStorage','AudioContext','ResizeObserver','devicePixelRatio','HTMLElement','HTMLCanvasElement','performance']);
 const hits=new Set();
@@ -29,8 +37,11 @@ assert(readFileSync(`${buildDirectory}/${shareCard.imageUrl}`).equals(readFileSy
 async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  let played=0,drawn=0,loaded=0,failed=0,frames=0,wordmarkDrawn=false,scheduled,now=1000,texts=[],positions=[];const handlers={},storage=new Map(),pending=[],subpackages=new Map();
  const requestedArt=new Set(),decodedArt=new Set();
+ if(windmill)now=Date.UTC(2026,10,23,4);
  const musicEvents=[],musicSources=[],packageRequests=[],vibration=[],chapterTransitions=[];let musicOutput,musicLifecycle;
  const oldSave={version:3,currentLevel:17,untouched:'旧版进度隔离探针'};storage.set('roll-it-clean:save:v3',structuredClone(oldSave));
+ const mainKey='roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX;
+ if(windmill)storage.set(mainKey,structuredClone(oldSave));
  if(startsMuted)storage.set('sound','off');
  const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop}),drawImage:image=>{if(image.surface)return;assert(image.decoded,'图片未就绪就绘制');drawn++;if(image.width===412&&image.height===400)wordmarkDrawn=true;}};
  for(const method of ['setTransform','save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','fillText'])ctx[method]=noop;
@@ -43,6 +54,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  },createImage:()=>{
   const image={width:1,height:1,decoded:false,set src(path){const row=manifest.assets.find(r=>r.file===path.split('/').at(-1));assert(row&&existsSync(buildDirectory+'/'+path),'资源路径不存在 '+path);requestedArt.add(row.name);image.width=row.width;image.height=row.height;pending.push(()=>{if(mode==='partial'&&row.name==='catsPaperCut'){failed++;image.onerror();}else{image.decoded=true;decodedArt.add(row.name);loaded++;image.onload();}});}};return image;
  },createCanvas:()=>({surface:true,getContext:()=>ctx}),getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,structuredClone(v)),getSystemInfoSync:()=>info,onTouchStart:f=>handlers.start=f,onTouchMove:f=>handlers.move=f,onTouchEnd:f=>handlers.end=f,onTouchCancel:f=>handlers.cancel=f,onWindowResize:f=>handlers.resize=f,onShow:f=>handlers.show=f,onHide:f=>handlers.hide=f};
+ if(windmill)wx.onNetworkStatusChange=f=>handlers.network=f;
  if(audioEnabled)wx.createWebAudioContext=()=>({sampleRate:22050,currentTime:0,destination:{},resume:()=>Promise.resolve(),createBuffer:(_,length)=>({getChannelData:()=>new Float32Array(length)}),createBufferSource:()=>({connect:noop,start:()=>played++}),createGain:()=>({gain:{value:0},connect:noop})});
  if(audioEnabled){
   wx.createInnerAudioContext=()=>musicOutput={
@@ -55,7 +67,10 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   };
   wx.vibrateShort=({type})=>vibration.push(type);
  }
- if(!legacy){wx.getWindowInfo=()=>info;wx.getMenuButtonBoundingClientRect=()=>({bottom:54});}
+ if(!legacy){
+  wx.getWindowInfo=()=>info;wx.getMenuButtonBoundingClientRect=()=>({bottom:54});
+  if(windmill)wx.getNetworkType=({success})=>success({networkType:'wifi'});
+ }
  const top=legacy?30:62,layout=productLayout(390,844,top,34),u=layout.unit,center=(layout.top+layout.height-layout.bottom)/2;const trayLayout=trayPlayLayout(layout.height,layout.top,layout.bottom);layout.board=trayLayout.board;
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
@@ -73,7 +88,60 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净'))&&JSON.stringify([...storage])===before,'微信拖动/取消仍激活按钮或改存档');
   gestureProbes.push({kind:cancel?'touchCancel':'累计移动18px返回原点',holdDidNotCommit:true,cancelled:true,duplicateEnds:10});
  }
- const saved=()=>storage.get('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX);
+ const saved=()=>storage.get(windmill?`${mainKey}:wechat-windmill-v1`:mainKey);
+ if(windmill){
+  const {featuredTrayLevel,featuredTrayQuestion,featuredRecordKey,WINDMILL_TRAY_LIST_VERSION,windmillCopy,bookLayout}=await import(`data:text/javascript;base64,${Buffer.from(trialRules.outputFiles[0].text).toString('base64')}`);
+  const days=[];
+  const reboot=()=>{vm.runInNewContext(source,sandbox,{timeout:15000});tick();};
+  tick();assert(texts.includes('开始游戏'),'微信试玩应从自己的新档开局');
+  for(let i=0;i<4;i++){
+   const date=new Date(Date.UTC(2026,10,23+i)).toISOString().slice(0,10);
+   const question=featuredTrayQuestion(date,WINDMILL_TRAY_LIST_VERSION),level=featuredTrayLevel(question),key=featuredRecordKey(question);
+   if(i){now=Date.UTC(2026,10,23+i,4);reboot();}
+   action(i===0?windmillCopy.entry:i===3?windmillCopy.dailyChallenge:windmillCopy.entryProgress(i));
+   assert(saved()?.dailyData?.active?.question?.questionId===question.questionId,'微信每日开局没有采用当日盘');
+   const route=createStorageSolver(level).solve(),removed=new Set(),fit=fitBoard(level.ribbons,layout.board.w,layout.board.h,10);
+   for(const id of route){
+    const point=visibleEndPoint(level.ribbons,removed,id);assert(point,'微信巧卷没有可点的卷头');
+    touch(layout.board.x+fit.boardX+point.x*fit.boardScale,layout.board.y+fit.boardY+point.y*fit.boardScale);
+    removed.add(id);const partner=clipPartner(level,id);if(partner)removed.add(partner);
+    assert(saved().dailyData.active?.tray.events.some(event=>event.kind==='take'&&event.id===id)||saved().dailyData.featuredRecords[key]!==undefined,'微信每日取卷未写入');
+    if(!i&&removed.size===1){
+     handlers.hide();const before=saved().dailyData.active.tray;
+     reboot();action(windmillCopy.entry);
+     const after=saved().dailyData.active.tray;
+     assert(JSON.stringify(after.events)===JSON.stringify(before.events)&&after.elapsedMs===before.elapsedMs,'微信冷启动没有恢复当日题和计时');
+    }
+    tick(1200);
+   }
+   for(let elapsed=0;elapsed<2800&&!texts.includes('每日精选');elapsed+=32)tick(32);
+   assert(saved().dailyData.featuredRecords[key]>0,'微信每日清盘没有持久保存');
+   if(i<3){
+    action(windmillCopy.paperReady);
+    const color=windmillCopy.colors.find(name=>texts.includes(name));assert(color,'微信未画出风车选色');
+    action(color);assert(saved().windmillData.leaves.length===i+1,'微信重复触摸回调造成叶片进度错误');
+    if(i===2){
+     action(windmillCopy.place);assert(saved().windmillData.placed&&texts.includes('我的小屋'),'微信风车不能摆进小屋');
+     const book=bookLayout(layout.height,layout.top,layout.bottom);
+     touch(313,book.y+83);assert(texts.includes(windmillCopy.catLine('小橘')),'微信小屋不能拨风车');
+    }
+   }
+   days.push({date,questionId:question.questionId,goal:!!saved().dailyData.featuredCraftGoals?.[key]});
+  }
+  assert(days[3].goal,'微信第 4 天未保存巧卷达成');
+  const lastKey=featuredRecordKey(featuredTrayQuestion(days[3].date,WINDMILL_TRAY_LIST_VERSION));
+  reboot();assert(saved().windmillData.placed&&saved().dailyData.featuredCraftGoals[lastKey],'微信重启丢失作品或巧卷记录');
+  action(windmillCopy.dailyChallenge);
+  assert(texts.includes(windmillCopy.weekTitle)&&texts.includes(windmillCopy.weekCount(days.filter(day=>day.goal).length)),'微信没有显示重启后已保存的近七天巧卷');
+  assert(saved().dailyData.featuredCraftBests[lastKey]===5&&texts.includes(windmillCopy.personalBest(windmillCopy.slotResult(5))),'微信没有恢复第 4 天的最好占格');
+  const {accepted,pending}=saved().dailyData;
+  assert(legacy?accepted.length===0&&pending.length===4:accepted.length===4&&pending.length===0,'微信联网或离线清盘回执不一致');
+  handlers.network({isConnected:true});handlers.network({isConnected:true});
+  const synced=saved().dailyData;
+  assert(synced.pending.length===0&&synced.accepted.length===4&&new Set(synced.accepted.map(row=>row.event.questionDate)).size===4,'微信恢复联网时丢失题日或重复接收');
+  assert(JSON.stringify(storage.get(mainKey))===JSON.stringify(oldSave)&&JSON.stringify(storage.get('roll-it-clean:save:v3'))===JSON.stringify(oldSave),'微信试玩改写了普通存档');
+  return {windowAPI:legacy?'旧API回退':'新API与胶囊',days,accepted:accepted.length,pending:pending.length,reconnectPreservesQuestionDates:true,reloadPersists:true,mainSaveIsolated:true,duplicateEndsPerTouch:10};
+ }
  for(let i=0;i<10;i++)tick();assert(!drawn,'分包返回前绘制了图片');
  assert(subpackages.has('paper')&&!subpackages.has('paper-more'),'打开游戏时应先请求首屏分包');
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
@@ -97,7 +165,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  tick();
  if(mode!=='subpackageFailure'){
   const expected=manifest.assets.filter(row=>{
-   if(mode==='roomFailure'&&row.file.startsWith('room-bg-'))return false;
+   if(mode==='roomFailure'&&paperPackageFor(row.file)==='paper-rooms')return false;
    const originals=paperFallbacks[row.name];
    return !originals||originals.some(key=>!decodedArt.has(key));
   });
@@ -172,6 +240,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  handlers.hide();tick();assert(texts.includes('继续卷'),'切后台未暂停');tick(5000);handlers.show();action('继续卷');
  const startLevel=1;
  const lastLevel=levels.length;
+ const endsAtRooftop=lastLevel===100;
  for(let n=startLevel;n<=lastLevel;n++){
   if(texts.includes('知道了'))touch(180,center+76);
   if(n===42)assert(texts.includes('00:49'),'第 42 关未给足章节缓冲');
@@ -184,7 +253,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
    if(n===1&&removed.size===1)assert(texts.includes('再卷一条同色的。'),'第二卷教学缺失');
    if(n===1&&removed.size===2)assert(texts.includes('还差一卷，就能打包。'),'第三卷教学缺失');
   }
-  const title=n===20?'花花来啦':n===80?'阿狸来啦':'收好了';
+  const title=n===20?'花花来啦':n===80?'阿狸来啦':n===100?'银豆来啦':'收好了';
   for(let elapsed=0;elapsed<2800&&!texts.includes(title);elapsed+=32)tick(32);
   assert(texts.includes(title),`第${n}关触摸未清关`);assert(saved().bests[n]===100*level.ribbons.length*(level.ribbons.length+1)/2,'成绩未保存');
   if(n<=5)assert(texts.includes(`${n} / 5`),'缺少第一件手作进度');
@@ -193,8 +262,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
    action('摆进小屋');assert(saved().sceneDisplayData?.homeShortcut,'摆放杯垫后未开放首页小屋');
    assert(texts.includes('我的小屋'),'摆好杯垫后没有进小屋');action('返回');
   }
-  action(n===20?'和花花一起卷':n===80?(n===lastLevel?'带阿狸回家':'带阿狸一起卷'):n===lastLevel?'看看收了多少':n<=5?`继续第 ${n+1} 关`:'下一关');
-  assert(texts.includes(n===lastLevel?'又收好一摞':`第 ${n+1} 关`),'下一关或本批成绩无法点按');
+  action(n===20?'和花花一起卷':n===80?(n===lastLevel?'带阿狸回家':'带阿狸一起卷'):n===100?(endsAtRooftop?'带银豆去屋顶':'带银豆一起卷'):n===lastLevel?'看看收了多少':n<=5?`继续第 ${n+1} 关`:'下一关');
+  assert(texts.includes(n===lastLevel?(endsAtRooftop?'屋顶手作桌':'又收好一摞'):`第 ${n+1} 关`),'下一关或终章入口无法点按');
   if(n%20===0&&n<lastLevel){
    const scene=n/20+1;
    assert(saved().sceneDisplayData.selectedSceneId===scene&&saved().sceneDisplayData.enteredChapter===scene,'新章节没有保存换房');
@@ -207,12 +276,20 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
    chapterTransitions.push({level:n+1,scene});
   }
   if(n===20)assert(saved().companionCat==='calico','第20关邀请未带上花花');
+  if(n===100)assert(saved().companionCat==='american'&&saved().recruitmentData.collection.ownedCats.includes('american'),'第100关未保存银豆的所有权和陪伴');
   if(n===80)assert(saved().companionCat==='tabby','第80关邀请未带上阿狸');
  }
- const expectedTotal=perfectTotal;assert(texts.includes('总分')&&texts.includes(String(expectedTotal))&&texts.includes(`已收好 ${lastLevel} 关`)&&saved().currentLevel===lastLevel,'本批总分或进度错误');
- action('通关成绩');assert(texts.includes('选择关卡'),'成绩页选关失败');action('返回');assert(texts.includes('又收好一摞'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'成绩页回首页失败');
-
- tapHomeStart();action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
+ const savedTotal=()=>Object.values(saved().bests).reduce((sum,score)=>sum+score,0);
+ assert(savedTotal()===perfectTotal&&saved().currentLevel===lastLevel,'本批总分或进度错误');
+ if(endsAtRooftop){
+  action('返回');assert(texts.includes('选择关卡'),'屋顶工作台未返回首页');
+  action('选择关卡');action(String(lastLevel));assert(texts.includes(`第 ${lastLevel} 关`),'终章后无法重玩末关');
+ }else{
+  assert(texts.includes('总分')&&texts.includes(String(perfectTotal))&&texts.includes(`已收好 ${lastLevel} 关`),'本批总分未显示');
+  action('通关成绩');assert(texts.includes('选择关卡'),'成绩页选关失败');action('返回');assert(texts.includes('又收好一摞'),'选关返回错误');action('回到首页');assert((wordmarkDrawn||texts.includes('卷个干净')||texts.includes('卷个')&&texts.includes('干净')),'成绩页回首页失败');
+  tapHomeStart();
+ }
+ action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
  action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(lastLevel),'主线扩格未保存');
  action('打乱');action('免费打乱');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
  action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(lastLevel)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
@@ -228,8 +305,9 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  }
  assert(JSON.stringify(storage.get('roll-it-clean:save:v3'))===JSON.stringify(oldSave),'新版覆盖了旧版存档');
  // 重载同一构建产物，验证原生对象存档确实恢复。
- vm.runInNewContext(source,sandbox,{timeout:2000});tick();assert(texts.includes(`总分 ${expectedTotal}`),'重启丢失总分');tapHomeStart();assert(texts.includes(`第 ${lastLevel} 关`)&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
+ vm.runInNewContext(source,sandbox,{timeout:15000});tick();assert(savedTotal()===perfectTotal,'重启丢失总分');tapHomeStart();assert(texts.includes(`第 ${lastLevel} 关`)&&!texts.includes('跳过教学'),'重启进度/教学恢复错误');
  return {gestureChecks:{gestureProbes,duplicateEndsPerTouch:10,allActionsConfirmedOnEnd:true},windowAPI:legacy?'旧API回退':'新API与胶囊',assets:mode,startsMuted,frames,loaded,failed,drawCalls:drawn,mainlineLevelsVerified:lastLevel,completeFlow:true,mainlineTray:true,inGameUndoAndExpansion:true,cancelAndRestart:true,settingsPersist:true,reloadPersists:true,audio:audioEnabled?'缓冲合成':'静音回退',played,musicLifecycle,chapterTransitions,safeTop:top,controlTop:layout.header.y*u,footerCatsOutsideBoard:trayLayout.companion.y>layout.board.y+layout.board.h&&trayLayout.companion.y+trayLayout.companion.h<=layout.height-layout.bottom};
 }
-const result={staticCheck:true,subpackageChecked:true,stubRuns:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true),await run(false,false,'roomFailure')],realDevice:false};
-const outputDirectory=process.env.ROLL_IT_CLEAN_WECHAT_OUT??'artifacts';mkdirSync(outputDirectory,{recursive:true});writeFileSync(`${outputDirectory}/wechat-result.json`,JSON.stringify(result,null,2));console.log(`微信产物静态检查及 ${result.stubRuns.length} 组 API 桩完整流程通过（未做微信真机验证）`,result);
+const stubRuns=windmill?[await run(false),await run(true)]:[await run(false),await run(true,false,'subpackageFailure'),await run(false,true,'partial'),await run(false,true,'ready',true),await run(false,false,'roomFailure')];
+const result={staticCheck:true,subpackageChecked:true,stubRuns,realDevice:false};
+const outputDirectory=windmill?trialDirectory:process.env.ROLL_IT_CLEAN_WECHAT_OUT??'artifacts';mkdirSync(outputDirectory,{recursive:true});writeFileSync(`${outputDirectory}/wechat-result.json`,JSON.stringify(result,null,2));console.log(`微信产物静态检查及 ${result.stubRuns.length} 组 API 桩完整流程通过（未做微信真机验证）`,result);

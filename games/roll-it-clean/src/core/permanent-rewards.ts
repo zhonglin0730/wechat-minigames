@@ -1,7 +1,7 @@
 import type {Progress} from './progress';
 import {TEACHING_MIGRATION_ID} from './continue-ledger';
 import {legacyIdentity} from './content';
-import {CAT_COLLECTION_PLAYTEST_V1_1,CAT_COLLECTION_V2,LEGACY_FIRST_RECRUITMENT_LEVEL,PERMANENT_FIRST_RECRUITMENT_GRANT} from './cat-collection';
+import {CAT_COLLECTION_PLAYTEST_V1_1,CAT_COLLECTION_V2,LEGACY_FIRST_RECRUITMENT_LEVEL,PERMANENT_FIRST_RECRUITMENT_GRANT,SILVER_CAT_MAIN_LEVEL} from './cat-collection';
 import type {RecruitmentData} from './recruitment';
 
 export const LOCAL_ACCOUNT_ID = 'local-development-account';
@@ -51,6 +51,14 @@ const firstTicketLevel = (version:PermanentData['rulesVersion']) =>
   version===PERMANENT_RULES_VERSION?PERMANENT_FIRST_RECRUITMENT_GRANT.onMainFirstClear:LEGACY_FIRST_RECRUITMENT_LEVEL;
 const versionFor=(recruitment:RecruitmentFacts)=>
   recruitment.rulesVersion===CAT_COLLECTION_V2.version?PERMANENT_RULES_VERSION:LEGACY_PERMANENT_RULES_VERSION;
+const isSilverCatMilestone = (version: PermanentData['rulesVersion'], mainLevel: number) =>
+  version === PERMANENT_RULES_VERSION && mainLevel === SILVER_CAT_MAIN_LEVEL;
+
+export function silverCatBackfillClear(data: PermanentData) {
+  if (data.rulesVersion !== PERMANENT_RULES_VERSION || data.grants.some(g => g.key === catKey('american'))) return;
+  return data.firstClears.find(clear => isSilverCatMilestone(data.rulesVersion, clear.mainLevel)
+    && !data.pendingClearKeys.includes(clear.key));
+}
 
 export function queueMainClear(data: PermanentData, record: MainRecord, source: CompletionSource): PermanentData {
   const key = mainFirstClearKey(record.permanentId), prior = data.firstClears.find(row => row.key === key);
@@ -90,13 +98,14 @@ export function preparePermanentData(progress: Progress, recruitment: Recruitmen
 }
 
 export function settlePermanentRewards(data: PermanentData, recruitment: RecruitmentData) {
-  if (!data.pendingClearKeys.length || Object.values(recruitment.draws).some(draw => draw.phase === 'prepared')) return {permanent: data, recruitment};
+  const silverClear = silverCatBackfillClear(data);
+  if ((!data.pendingClearKeys.length && !silverClear) || Object.values(recruitment.draws).some(draw => draw.phase === 'prepared')) return {permanent: data, recruitment};
   const next = clone(data), result = clone(recruitment), keys = new Set(next.grants.map(g => g.key));
   function grant(receipt: PermanentGrant, apply: () => void) {
     if (keys.has(receipt.key)) return;
     apply(); keys.add(receipt.key); next.grants.push(receipt);
   }
-  for (const clear of next.firstClears.filter(c => next.pendingClearKeys.includes(c.key))) {
+  for (const clear of next.firstClears.filter(c => c.key === silverClear?.key || next.pendingClearKeys.includes(c.key))) {
     result.collection.highestMainLevelCleared = Math.max(result.collection.highestMainLevelCleared, clear.mainLevel);
     const receipt = {clearKey: clear.key, source: 'completion' as const};
     for(const cat of directCats(next.rulesVersion))if(cat.unlockMainLevel===clear.mainLevel)
@@ -136,7 +145,8 @@ export function parsePermanentData(value: unknown, recruitment: RecruitmentFacts
     const decor = DECORATIONS.find(d => d.id === g.itemId);
     const cat = directCats(version).find(cat=>cat.id===g.itemId);
     const valid = g.kind === 'initial-cat' ? g.key === catKey('orange') && g.itemId === 'orange' && g.clearKey === null && g.source === 'initial'
-      : g.kind === 'direct-cat' ? cat && g.key === catKey(cat.id) && recruitment.collection.ownedCats.includes(cat.id) && (imported || c?.mainLevel === cat.unlockMainLevel)
+      : g.kind === 'direct-cat' ? cat && g.key === catKey(cat.id) && recruitment.collection.ownedCats.includes(cat.id)
+        && (imported || c?.mainLevel === cat.unlockMainLevel || cat.id === 'american' && c?.mainLevel === 200)
       : g.kind === 'first-ticket' ? g.key === firstTicketKey() && g.itemId === 'draw_ticket' && recruitment.firstRecruitmentTicketGranted && (imported || c?.mainLevel === firstTicketLevel(version))
       : g.kind === 'chapter-ticket' ? c && CHAPTER_TICKET_LEVELS.some(n => n === c.mainLevel) && g.itemId === 'draw_ticket' && g.key === chapterTicketKey(c.mainLevel / 20)
       : g.kind === 'decor' ? decor && c?.mainLevel === decor.mainLevel && g.key === decorGrantKey(decor.id) : false;
@@ -146,7 +156,9 @@ export function parsePermanentData(value: unknown, recruitment: RecruitmentFacts
   const keys = new Set(grants.map(g => g.key));
   for (const c of clears.filter(c => !pendingClearKeys.includes(c.key))) {
     const decor = DECORATIONS.find(d => d.mainLevel === c.mainLevel);
-    if (directCats(version).some(cat=>c.mainLevel===cat.unlockMainLevel&&!keys.has(catKey(cat.id)))
+    // 旧档的第 100 关没有银豆回执，下次结算时凭已有的首通记录补发。
+    if (directCats(version).some(cat=>c.mainLevel===cat.unlockMainLevel&&!keys.has(catKey(cat.id))
+      && !(cat.id === 'american' && isSilverCatMilestone(version, c.mainLevel)))
       || c.mainLevel === firstTicketLevel(version) && !keys.has(firstTicketKey())
       || CHAPTER_TICKET_LEVELS.some(n => n === c.mainLevel) && !keys.has(chapterTicketKey(c.mainLevel / 20))
       || decor && !keys.has(decorGrantKey(decor.id))) throw Error('missing-permanent-receipt');

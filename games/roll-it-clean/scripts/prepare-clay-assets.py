@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/clay/source'
-OUTPUT = ROOT / 'public/assets/clay'
+OUTPUT = ROOT / 'assets/clay/rendered'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 rows = []
 

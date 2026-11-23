@@ -87,18 +87,48 @@ describe('P2-D永久奖励数量、来源与业务唯一键',()=>{
     const cold=contract(t.durable());for(let i=0;i<100;i++)cold.complete(8);
     expect(cold.durable().recruitment.collection.freeTickets).toBe(0);expect(cold.durable().permanent).toEqual(before.permanent);
   });
-  it('300条首通记录保留装饰和章券；20/80/200直赠每只猫一次',()=>{
+  it('300条首通记录保留装饰和章券；20/80/100直赠每只猫一次',()=>{
     const t=contract();for(let n=1;n<=300;n++){
       t.complete(n);
       if(n===19)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange']);
       if(n===79)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange','calico']);
-      if(n===199)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange','calico','tabby']);
+      if(n===99)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange','calico','tabby']);
+      if(n===100)expect(t.durable().recruitment.collection.ownedCats).toEqual(['orange','calico','tabby','american']);
     }
     const p=t.durable();expect(p.permanent.firstClears).toHaveLength(300);expect(count(p.permanent,'decor')).toBe(24);expect(count(p.permanent,'chapter-ticket')).toBe(6);
     expect(p.recruitment.collection).toMatchObject({freeTickets:7,ownedCats:['orange','calico','tabby','american'],duplicateMarks:0,consecutiveDuplicates:0});
     expect(parsePermanentData(p.permanent,p.recruitment)).toEqual(p.permanent);
     const cold=contract(p);for(let i=0;i<10;i++)for(let n=1;n<=300;n++)cold.complete(n);
     expect(cold.durable()).toEqual(p);
+  });
+  it('旧百关档冷启动补发银豆，拒写后能重试，券和摆件不重发',()=>{
+    const t=contract();t.complete(99);t.complete(100);
+    const {permanent,recruitment}=t.durable();
+    const old=parseProgress(undefined,{},'off',20);
+    old.permanentData={...permanent,grants:permanent.grants.filter(g=>g.itemId!=='american')};
+    old.recruitmentData={...recruitment,collection:{...recruitment.collection,ownedCats:['orange']}};
+    const expected={...permanent,grants:[...permanent.grants.filter(g=>g.itemId!=='american'),permanent.grants.find(g=>g.itemId==='american')!]};
+    const restored=boot(old,definition(100),99);
+    expect(restored.save).toHaveBeenCalledTimes(1);
+    expect(restored.durable().permanentData).toEqual(expected);
+    expect(restored.durable().recruitmentData).toEqual(recruitment);
+    expect(boot(restored.durable(),definition(100),99).save).not.toHaveBeenCalled();
+
+    const retry=contract({permanent:parsePermanentData(old.permanentData,parseRecruitmentData(old.recruitmentData,CAT_COLLECTION_V2)),
+      recruitment:parseRecruitmentData(old.recruitmentData,CAT_COLLECTION_V2)});
+    retry.allow(false);expect(retry.ledger.flush()).toBe(false);
+    expect(retry.durable().recruitment).toEqual(old.recruitmentData);
+    retry.allow(true);expect(retry.ledger.flush()).toBe(true);
+    expect(retry.durable()).toEqual({permanent:expected,recruitment});
+    retry.ledger.flush();expect(retry.durable()).toEqual({permanent:expected,recruitment});
+  });
+  it('旧版已记录第200关赠送银豆时，保留原回执，无需再次发放',()=>{
+    const t=contract();t.complete(100);t.complete(200);
+    const {permanent,recruitment}=t.durable();
+    const grant=permanent.grants.find(g=>g.itemId==='american')!;
+    grant.clearKey=mainFirstClearKey(legacyMainId(200));
+    const parsed=parsePermanentData(permanent,recruitment);
+    expect(settlePermanentRewards(parsed,recruitment)).toEqual({permanent,recruitment});
   });
   it('永久ID不含设备、入口、挑战/重试和内容版本；版本成绩仍分开',()=>{
     const t=contract();t.complete(20,'stable-main-id');t.complete(20,'stable-main-id');

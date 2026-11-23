@@ -1,5 +1,5 @@
 import {describe,it,expect,vi} from 'vitest';
-import {createProduct} from '../src/render/product';
+import {createProduct,type ProductHost} from '../src/render/product';
 import {beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeSixthRetuneTrayMainLevels,beforeCurveRetuneTrayMainLevels,beforeChapterTrayMainLevels,beforeOpeningTrayMainLevels,trayMainLevels,previousTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../src/content/tray-main';
 import {chapterBreathingMs} from '../src/content/paper-chapters';
 import {parseProgress,type Progress} from '../src/core/progress';
@@ -7,32 +7,131 @@ import {beforeClipLevel,parseMainTray,formatRunTime,mainTimeLimitMs,formatCountd
 import {emptyRecruitmentData} from '../src/core/recruitment';
 import {CAT_COLLECTION_V2} from '../src/core/cat-collection';
 import {featuredTrayLevel} from '../src/content/featured-tray';
-import {featuredTrayQuestion} from '../src/core/daily';
+import {featuredRecordKey,featuredTrayQuestion,parseDailyData,WINDMILL_TRAY_LIST_VERSION} from '../src/core/daily';
 import {loadMainProgress} from '../src/platform/main-progress';
 import {createStorageSolver,storageStep,replayStorage,emptyStorageBoard,storageClear,storageFull,storageAvailable,storageTakeFits,type StorageBoard} from '../src/core/storage-game';
 import {clipPairs,kraftCovers,validateLevel} from '../src/core/game';
 import {SCENES} from '../src/core/scene-display';
 import {paperPoint} from '../src/core/geometry';
 import {visibleEndPoint,createHitMap} from '../src/render/hit';
-import {blockedCopy,clearCopy,firstCraftCopy,sceneCopy,mainPlayCopy as playWords} from '../src/copy';
+import {blockedCopy,clearCopy,collectionCopy,firstCraftCopy,sceneCopy,mainPlayCopy as playWords} from '../src/copy';
 import {windowPaperSteps} from '../src/render/first-craft';
 import {clearLayout,pauseLayout,fitBoard} from '../src/render/layout';
 import {createTrayMotion} from '../src/render/tray-motion';
 import {ribbonColors} from '../src/render/paper';
 import {paperFont} from '../src/render/typography';
 import type {ArtAssets,CanvasContext} from '../src/render/types';
-function boot(progress=parseProgress(undefined,undefined,'off',trayMainLevels.length),motion=false,images:ArtAssets['images']={},day=()=> '2026-11-07'){let now=0,allow=true,durable:Progress|undefined;const texts:string[]=[];
+function boot(progress=parseProgress(undefined,undefined,'off',trayMainLevels.length),motion=false,images:ArtAssets['images']={},day=()=> '2026-11-07',windmillTrial?:ProductHost['windmillTrial']){let now=0,allow=true,durable:Progress|undefined;const texts:string[]=[];
  const noop=()=>{},ctx={createLinearGradient:()=>({addColorStop:noop})} as unknown as CanvasContext;
  for(const key of ['save','restore','translate','rotate','scale','fillRect','strokeRect','clearRect','clip','beginPath','closePath','fill','stroke','ellipse','moveTo','lineTo','quadraticCurveTo','bezierCurveTo','setLineDash','drawImage','fillText'] as const)(ctx[key] as unknown)=noop;
  ctx.fillText=(text:string)=>texts.push(text);
  const paperFaces:string[]=[];
  ctx.fillRect=(x,y,w,h)=>{if(x===0&&y===0&&ribbonColors.includes(String(ctx.fillStyle)))paperFaces.push(`${ctx.fillStyle}:${w}:${h}`);};
- const app=createProduct(ctx,{progress,art:{images,status:Object.keys(images).length?'ready':'failed',failed:[]},now:()=>now,random:()=>0,serverDay:day,sound:{enabled:false,unlock:noop,play:noop},reducedMotion:!motion,save(p){if(!allow)return false;durable=structuredClone(p);return true;}},trayMainLevels);
+ const app=createProduct(ctx,{progress,art:{images,status:Object.keys(images).length?'ready':'failed',failed:[]},now:()=>now,random:()=>0,serverDay:day,windmillTrial,sound:{enabled:false,unlock:noop,play:noop},reducedMotion:!motion,save(p){if(!allow)return false;durable=structuredClone(p);return true;}},trayMainLevels);
  const tick=(dt=500)=>{now+=dt;texts.length=0;paperFaces.length=0;app.draw(now);};
  const tap=(id:string)=>{const s=app.state(),p=visibleEndPoint(s.ribbons,new Set(s.removed),id);expect(p).toBeTruthy();const x=s.layout.boardX+p.x*s.layout.boardScale,y=s.layout.boardY+p.y*s.layout.boardScale;app.pointerDown(1,x,y);app.pointerUp(1,x,y);};
  const clear=()=>{const s=app.state();for(const id of createStorageSolver({id:s.level,ribbons:s.ribbons}).solve(s.removed,s.mainTray!.capacity,s.mainTray!.fullMatch)!){tap(id);tick(1200);}tick(1200);};
  return {app,tick,tap,clear,texts,paperFaces,ctx,jump:(dt:number)=>{now+=dt;},durable:()=>durable!,allow:(v:boolean)=>allow=v};
 }
+it('正式百关版图鉴显示银豆可首通获得，结算可带银豆去屋顶',()=>{
+ const progress={...parseProgress(undefined,{},'off',100),currentLevel:100,unlockedLevel:100,tutorialDone:true};
+ const t=boot(progress);
+ t.app.activate('cats');t.app.activate('cats-next');t.tick();
+ expect(t.texts).toContain(collectionCopy.unlock(100));
+ t.app.activate('collection-home');t.app.activate('start');
+ expect(t.app.state().level).toBe(100);
+ for(const id of createStorageSolver(trayMainLevels[99]).solve()!){t.tap(id);t.tick(1200);}
+ t.tick(1200);
+ expect(t.app.state().collection!.cats.find(c=>c.id==='american')?.status).toBe('owned');
+ expect(t.app.state().controls.find(c=>c.id==='roof-table')?.label).toBe('带银豆去屋顶');
+ t.app.activate('roof-table');
+ expect(t.durable().companionCat).toBe('american');
+ const cold=boot(t.durable());
+ expect(cold.app.state().companionCat).toBe('american');
+});
+describe('每日风车试玩',()=>{
+ it('每日满架且撤回一步仍无解时，优先显示能接着玩的操作',()=>{
+  const t=boot(undefined,false,{},()=> '2026-11-23','craft');
+  t.app.activate('windmill-open');
+  for(const n of [7,9,4,14,15,1,11,3,10,13]){t.tap(`m17-${n}`);t.tick(500);}
+  expect(t.app.state().screen).toBe('deadlock');
+  expect(t.app.state().controls.find(control=>control.primary)?.id).toBe('expand');
+  expect(t.app.state().controls.some(control=>control.id==='undo')).toBe(true);
+  t.app.activate('expand');t.app.activate('assist-confirm');t.clear();
+  expect(t.app.state().screen).toBe('win');
+  expect(t.app.state().controls.some(control=>control.id==='windmill-finish')).toBe(true);
+ });
+ it('同一盘重玩保留最佳无辅助走法，较差或有辅助的清盘不覆盖',()=>{
+  const day='2026-11-25',key=featuredRecordKey(featuredTrayQuestion(day,WINDMILL_TRAY_LIST_VERSION));
+  const open=(progress?:Progress)=>boot(progress,false,{},()=>day,'craft');
+  let t=open();
+  const run=(order:number[])=>{
+   for(const n of [4,1,2,8,11,9,15,7,...order,14,13,3,10,5]){t.tap(`m8-${n}`);t.tick(500);}
+   t.tick(1600);expect(t.app.state().screen).toBe('win');
+  };
+  const best=()=>parseDailyData(t.durable().dailyData).featuredCraftBests?.[key];
+  t.app.activate('windmill-open');run([12,6]);
+  expect(best()).toBe(10);expect(t.texts).toContain('离目标差 1 卷');
+  t.app.activate('windmill-finish');
+  t.app.activate(t.app.state().controls.find(c=>c.id.startsWith('windmill-color-'))!.id);
+  t=open(parseProgress(t.durable(),undefined,'off',100));
+  t.app.activate('windmill-open');t.app.activate('windmill-start');
+  t.app.activate('expand');t.app.activate('assist-confirm');run([6,12]);expect(best()).toBe(10);
+  t.app.activate('replay');run([6,12]);
+  expect(best()).toBe(9);expect(t.texts).toContain('刷新今日最好');
+  t.app.activate('replay');run([12,6]);expect(best()).toBe(9);
+  t=open(parseProgress(t.durable(),undefined,'off',100));
+  t.app.activate('windmill-open');expect(t.app.state().screen).toBe('windmill');
+ });
+ it('仅通关给纸，跨日各贴一片，拒写可重试，漏日和刷新保留原盘或作品',()=>{
+  let day='2026-11-23';
+  const open=(progress?:Progress)=>boot(progress,false,{},()=>day,'craft');
+  let t=open();
+  t.app.activate('start');
+  const mainRoll=t.app.state().available[0];t.tap(mainRoll);t.tick();t.app.pause();t.app.activate('home');
+  const main=t.durable().mainTray;
+  t.app.activate('windmill-open');
+  t.tick(0);expect(t.texts).toContain('先凑同色，三卷成一包。');
+  const dailyRoll=t.app.state().available[0];t.tap(dailyRoll);t.tick();t.app.pause();t.app.activate('home');
+  t=open(parseProgress(t.durable(),undefined,'off',100));t.app.activate('windmill-open');
+  expect(t.app.state().removed).toEqual([dailyRoll]);
+  expect(t.app.state().controls.some(c=>c.id.startsWith('windmill-color-'))).toBe(false);
+  t.clear();expect(t.app.state().screen).toBe('win');t.app.activate('windmill-finish');
+  const color=t.app.state().controls.find(c=>c.id.startsWith('windmill-color-'))!.id;
+  t.allow(false);t.app.activate(color);t.tick(0);expect(t.texts).toContain('刚才没保存下来，再试一次。');
+  expect(t.durable().windmillData).toBeUndefined();
+  t=open(parseProgress(t.durable(),undefined,'off',100));t.app.activate('windmill-open');t.app.activate(color);t.app.activate(color);
+  expect(t.durable().windmillData).toEqual({version:1,leaves:[{day,color:Number(color.at(-1))}],placed:false});
+  t.app.activate('windmill-start');t.clear();expect(t.app.state().controls.some(c=>c.id==='windmill-finish')).toBe(false);
+  t.app.activate('daily-home');
+  for(day of ['2026-11-25','2026-11-26']){
+   t.app.activate('windmill-open');t.clear();t.app.activate('windmill-finish');
+   t.app.activate(t.app.state().controls.find(c=>c.id.startsWith('windmill-color-'))!.id);
+   t.app.activate('windmill-home');
+  }
+  t.app.activate('windmill-open');t.allow(false);t.app.activate('windmill-place');expect(t.app.state().screen).toBe('windmill');
+  t.allow(true);t.app.activate('windmill-place');expect(t.app.state().screen).toBe('memorial');
+  expect(t.durable().windmillData).toMatchObject({placed:true,leaves:[{day:'2026-11-23'},{day:'2026-11-25'},{day:'2026-11-26'}]});
+  expect(t.durable().mainTray).toEqual(main);
+  t=open(parseProgress(t.durable(),undefined,'off',100));t.app.activate('memorial');
+  expect(t.app.state().controls.some(c=>c.id==='room-windmill')).toBe(true);
+  t.app.activate('room-windmill');t.tick(0);expect(t.texts).toContain('小橘伸爪，轻轻碰了碰。');
+  t.app.activate('cats');day='2026-11-27';
+  expect(t.app.state().controls.find(c=>c.id==='windmill-open')?.label).toBe('今日巧卷');
+  t.app.activate('windmill-open');expect(t.app.state().screen).toBe('playing');
+ });
+ it('对照组同日同盘且无风车入口，普通版仍使用常规精选',()=>{
+  const day=()=> '2026-11-23',craft=boot(undefined,false,{},day,'craft'),control=boot(undefined,false,{},day,'control'),regular=boot(undefined,false,{},day);
+  craft.app.activate('windmill-open');
+  for(const t of [control,regular]){
+   expect(t.app.state().controls.some(c=>c.id==='windmill-open')).toBe(false);
+   t.app.activate('daily-ticket');t.app.activate('featured');t.app.activate('featured-start');
+  }
+  expect(craft.app.state().ribbons).toEqual(control.app.state().ribbons);
+  expect(craft.app.state().timeLimitMs).toBe(control.app.state().timeLimitMs);
+  expect(regular.app.state().daily?.question.listVersion).toBe('featured-tray-list-v3');
+ });
+});
 describe('统一主线收纳',()=>{
  it('旧百关档在进行中的第 31 关继续单收，重来后进入回形针规则',()=>{
   const old=trayMainLevels.map(beforeClipLevel),basis=parseMainTray(undefined,old);

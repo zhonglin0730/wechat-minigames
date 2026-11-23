@@ -9,15 +9,17 @@ import { loadWechatArt } from './art';
 import shareCard from '../../../assets/wechat/share.json';
 import type { CanvasContext } from '../../render/types';
 declare const wx:any;
+declare const __WECHAT_WINDMILL_TRIAL__:boolean;
 declare function requestAnimationFrame(callback:(time:number)=>void):number;
 if (wx.onShareAppMessage) {
  wx.onShareAppMessage(() => shareCard);
  wx.showShareMenu?.({menus:['shareAppMessage']});
 }
 const canvas=wx.createCanvas(),ctx=canvas.getContext('2d');
-const storage=createRecordStorage('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX);
+const windmillTrial=typeof __WECHAT_WINDMILL_TRIAL__!=='undefined'&&__WECHAT_WINDMILL_TRIAL__?'craft':undefined;
+const storage=createRecordStorage('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX+(windmillTrial?':wechat-windmill-v1':''));
 let online=false;const serverDay=()=>localServerDay(Date.now()),music=createWechatMusic();
-const app=createExperience(ctx as CanvasContext,{art:loadWechatArt(),progress:loadProgress(storage,{read:()=>undefined,write(){}},()=>wx.getStorageSync('sound'),levels.length),save:p=>saveProgress(storage,p),now:()=>Date.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>online),random:()=>Math.random(),sound:new WechatAudio(),music,createSurface(w,h){const image=wx.createCanvas();image.width=Math.ceil(w);image.height=Math.ceil(h);return {image,ctx:image.getContext('2d')};}},levels);
+const app=createExperience(ctx as CanvasContext,{art:loadWechatArt(),progress:loadProgress(storage,{read:()=>undefined,write(){}},()=>wx.getStorageSync('sound'),levels.length),save:p=>saveProgress(storage,p),now:()=>Date.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>online),random:()=>Math.random(),sound:new WechatAudio(),music,windmillTrial,createSurface(w,h){const image=wx.createCanvas();image.width=Math.ceil(w);image.height=Math.ceil(h);return {image,ctx:image.getContext('2d')};}},levels);
 wx.getNetworkType?.({success:(info:{networkType:string})=>{online=info.networkType!=='none';if(online)app.syncDaily();}});
 wx.onNetworkStatusChange?.((info:{isConnected:boolean})=>{online=info.isConnected;if(online)app.syncDaily();});
 let currentDpr=1;

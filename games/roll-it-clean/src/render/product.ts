@@ -1,3 +1,8 @@
+import {rooftopBoard,rooftopCraft,rooftopCrafts,type RooftopCraftId} from '../content/rooftop-crafts';
+import {parseRooftopData,type RooftopRun} from '../core/rooftop-crafts';
+import {rooftopCopy as roofWords,windmillCopy as windmillWords} from '../copy';
+import {nextWindmillPaper,parseWindmillData,WINDMILL_LEAVES,dailyCraftGoal,dailyCraftMeasure,completesDailyCraftGoal,windmillWeek,type WindmillData} from '../core/windmill';
+import {drawWindmill} from './windmill';
 import sevenSlotTargets from '../content/seven-slot-targets.json';
 import { levels as defaultLevels } from '../core/levels';
 import {paperMainLevels} from '../content/paper-main';
@@ -13,10 +18,10 @@ import { createWholeRun,parseWholeProgress,STAGE_TRANSITION_MS,type WholeProgres
 import { recordAddress,wholeRuleLevel,mainIdentity,sampleIdentity,canonicalContentIdentity,type WholeLevel } from '../core/content';
 import { featuredPlaceholder } from '../core/content-catalog';
 import {featuredTrayLevel} from '../content/featured-tray';
-import {emptyDailyData,parseDailyData,featuredQuestion,scheduledFeaturedTrayQuestion,isFeaturedTrayQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,featuredDays,DAILY_TICKET_RULE,
+import {emptyDailyData,parseDailyData,featuredQuestion,scheduledWindmillQuestion,scheduledFeaturedTrayQuestion,isFeaturedTrayQuestion,featuredRecordKey,queueCompletion,acceptCompletion,distinctCompleted,dailyTicketKey,settleDailyTickets,featuredDays,DAILY_TICKET_RULE,
  type DailyData,type FeaturedQuestion,type ServerAccept,type ServerAcceptance} from '../core/daily';
 import { createRecruitmentLedger,emptyRecruitmentData,type RecruitmentData,type DrawReply } from '../core/recruitment';
-import {DECORATIONS,preparePermanentData,queueMainClear,settlePermanentRewards,legacyMainId,type PermanentData} from '../core/permanent-rewards';
+import {DECORATIONS,preparePermanentData,queueMainClear,settlePermanentRewards,silverCatBackfillClear,legacyMainId,type PermanentData} from '../core/permanent-rewards';
 import {SCENES,enterChapter,parseSceneDisplay,ownedDecorIds,sceneIsOpen,selectScene,toggleDecor,type SceneDisplayData} from '../core/scene-display';
 import {paperChapterAt,paperChapterSize} from '../content/paper-chapters';
 import { CAT_COLLECTION_V2 as catRules,PERMANENT_FIRST_RECRUITMENT_GRANT,disclosedPercentages,parseCompanionCat,type CatId } from '../core/cat-collection';
@@ -49,14 +54,15 @@ import {createRoomPaperLife,roomPaperTouch} from './room-paper-life';
 const WINDOW_VASE=DECORATIONS.find(decor=>decor.id==='decor_c1_2')!;
 const windowVaseCraft=keepsakeCraft(1,1);
 const chapterMusic:readonly MusicTrack[]=['lazy','afternoon','living','balcony','tea'];
-export type Screen='timeout'|'deadlock'|'recruitment-probability'|'home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition'|'cats'|'recruitment'|'recruitment-result'|'recruitment-pending'|'exchange'|'exchange-confirm'|'exchange-result'|'featured'|'daily-ticket'|'memorial';
+export type Screen='timeout'|'deadlock'|'recruitment-probability'|'home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition'|'cats'|'recruitment'|'recruitment-result'|'recruitment-pending'|'exchange'|'exchange-confirm'|'exchange-result'|'featured'|'daily-ticket'|'memorial'|'workbench'|'windmill';
 export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;fontSize?:number;pressed?:boolean;}
-export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;music?:MusicPlayback;reducedMotion?:boolean;createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
+export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;music?:MusicPlayback;reducedMotion?:boolean;windmillTrial?:'craft'|'control';createSurface?(width:number,height:number):{image:unknown;ctx:CanvasContext};}
 export interface WholeMode {definition:WholeLevel;index:number;count:number;progress:WholeProgress;definitions?:WholeLevel[];}
 export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels,mode?:WholeMode){
  const sampleMode=mode?.definition.progressSlot===sampleIdentity.progressSlot;
  const mainMode=mode?mode.definition.progressSlot===mainIdentity.progressSlot:levels===defaultLevels||levels===paperMainLevels||levels===trayMainLevels;
  const trayMode=levels===trayMainLevels&&!mode;
+ const windmillEnabled=trayMode&&host.windmillTrial==='craft';
  const featuredTray=()=>!!activeFeatured&&isFeaturedTrayQuestion(activeFeatured);
  const trayActive=()=>trayMode||featuredTray();
  let trayData:MainTrayData=parseMainTray(undefined,levels),trayIssue:SnapshotIssue|undefined;
@@ -68,6 +74,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  let trayBoard=emptyStorageBoard(),runElapsed=0,assist:{kind:'undo'|'expand'|'shuffle';challengeId:string;events:number}|undefined,trayNotice='';
  let shuffleCache:{board:StorageBoard;canShuffle:boolean}|undefined,shuffledAt=-Infinity;
  let deadlockExpansion=false;
+ let deadlockUndoRestoresRoute=false;
  const trayMotion=createTrayMotion(),traySolvers=new WeakMap<Level,ReturnType<typeof createStorageSolver>>();
  type Lesson={guide:BoardGuide;line?:string;match?:number;sealed?:string};
  let firstGuideAfter=0;
@@ -79,7 +86,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  const levelPageSize=paperChapterSize;
  let catPage=0,levelPage=0;
  let progress=host.progress,screen:Screen='home',settingsReturn:Screen='home',levelReturn:Screen='home';
+ let rooftop=parseRooftopData(progress.rooftopData,progress.continueData.challengeSequence);
+ let roofPlaying:RooftopRun|undefined,roofResultAt=-Infinity;
  const currentLevel=progress.currentLevel;
+ function roofOpen(){return trayMode&&highestMainLevel()>=100;}
+ function roomOwned(){return [...(permanent?ownedDecorIds(permanent):[]),...rooftopCrafts.filter(craft=>rooftop.parts[craft.id]===3).map(craft=>craft.decorId)];}
  if(trayMode&&!trayIssue&&!trayData.current&&priorDecks.some(deck=>deck.length===currentLevel)&&progress.bests[currentLevel]!==undefined&&progress.unlockedLevel>currentLevel)
   progress={...progress,currentLevel:currentLevel+1};
  let featuredReturn:'home'|'daily-ticket'='home';
@@ -138,6 +149,21 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    replayStorage(level,daily.active.tray.events);
   }
  }catch{dailyIssue='unsupported-save';}}
+ let windmill=parseWindmillData(undefined,{}),windmillForSave:WindmillData|undefined,windmillIssue:SnapshotIssue|undefined;
+ let windmillNotice='',windmillSpinAt=-Infinity;
+ let weekCache:{data:DailyData;day:string;days:ReturnType<typeof windmillWeek>}|undefined;
+ let featuredGoalResult:'won'|'missed'|'assisted'|undefined;
+ let featuredGoalImproved=false;
+ const featuredGoal=()=>windmillEnabled&&activeFeatured?dailyCraftGoal(activeFeatured):undefined;
+ let committedFeaturedRecords=daily.featuredRecords;
+ let paperCache:{records:DailyData['featuredRecords'];craft:WindmillData;paper:ReturnType<typeof nextWindmillPaper>}|undefined;
+ if(windmillEnabled)try{windmill=parseWindmillData(progress.windmillData,committedFeaturedRecords);}catch{windmillIssue='unsupported-save';}
+ function windmillPaper(){
+  if(!paperCache||paperCache.records!==committedFeaturedRecords||paperCache.craft!==windmill){
+   paperCache={records:committedFeaturedRecords,craft:windmill,paper:nextWindmillPaper(windmill,committedFeaturedRecords)};
+  }
+  return paperCache.paper;
+ }
  let companionCat:CatId='orange',companionForSave:CatId|undefined,collectionNotice='',probabilityMode:'normal'|'pity'='normal',drawReply:DrawReply|undefined,exchangeCat:CatId|undefined,exchangeRequestId:string|undefined,requestSerial=0;
  if(mainMode){try{recruitment=createRecruitmentLedger(progress.recruitmentData===undefined?emptyRecruitmentData(catRules):progress.recruitmentData,{
   random(){if(!host.random)throw Error('missing-recruitment-random');return host.random();},
@@ -149,10 +175,10 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   save(data){try{return commitProgress(continueForSave??ledger.state().data,data);}finally{dailyForSave=undefined;permanentForSave=undefined;}},
  },catRules);companionCat=parseCompanionCat(progress.companionCat,recruitment.state().data.collection.ownedCats);
  permanent=preparePermanentData(progress,recruitment.state().data,definitions.map(d=>({permanentId:d.definition.id,mainLevel:d.levelId,recordKey:d.recordKey})));}catch{recruitmentIssue='unsupported-save';}}
- if(mainMode&&!recruitmentIssue){try{sceneDisplay=parseSceneDisplay(progress.sceneDisplayData,ownedDecorIds(permanent!));previewSceneId=sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1;}catch{sceneIssue='unsupported-save';}}
+ if(mainMode&&!recruitmentIssue){try{sceneDisplay=parseSceneDisplay(progress.sceneDisplayData,roomOwned());previewSceneId=sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1;}catch{sceneIssue='unsupported-save';}}
  const recruitmentVideo=recruitment?createRecruitmentVideo(recruitment,disabledRecruitmentVideo):undefined;
- const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||trayIssue||wholeIssue||recruitmentIssue||dailyIssue||sceneIssue||longlineIssue||loaded.issue);
- let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??trayIssue??wholeIssue??recruitmentIssue??dailyIssue??sceneIssue??longlineIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
+ const loaded=inspectChallengeStore(progress.challengeState,levels,progress.continueData,definitions,wholeProgress),writeBlocked=!!(progress.loadIssue||trayIssue||wholeIssue||recruitmentIssue||dailyIssue||sceneIssue||longlineIssue||windmillIssue||loaded.issue);
+ let store=loaded.store,snapshotIssue:SnapshotIssue|undefined=progress.loadIssue??trayIssue??wholeIssue??recruitmentIssue??dailyIssue??sceneIssue??longlineIssue??windmillIssue??loaded.issue,restored=false,exitTo:'home'|'levels'='home',exitReturn:Screen='pause';
  const versions=new Map(levels.map(l=>[l.id,contentVersion(l)]));
  const dailyIdentities=dailyMainLevels.map(level=>canonicalContentIdentity([{stageId:'stage-1',level}]));
  const previews=new Map<Level,ReturnType<typeof createGame>>();
@@ -170,12 +196,16 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  }
  applyAudioSettings();
  function trayRun():MainTrayRun|undefined{
+  if(roofPlaying)return rooftop.run?{...rooftop.run,level:1,initialCapacity:7}:undefined;
   if(!featuredTray())return trayData.current??undefined;
   const active=daily.active;
   if(active?.tray)return {level:1,initialCapacity:7,challengeId:active.challengeId,...active.tray};
  }
  function setTrayRun(run:MainTrayRun,event?:StorageEvent){
-  if(featuredTray()){
+  if(roofPlaying){
+   const {events,elapsedMs,hint}=run;
+   rooftop={...rooftop,run:{...roofPlaying,events,elapsedMs,hint}};
+  }else if(featuredTray()){
    const {events,elapsedMs,hint}=run;
    daily={...daily,active:{...daily.active!,tray:{events,elapsedMs,hint}}};
   }else trayData={...trayData,current:run,expandedLevels:event?.kind==='expand'?[...trayData.expandedLevels,run.level]:trayData.expandedLevels};
@@ -233,6 +263,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   return solver;
  }
  function baseTrayLevel(n:number){
+  if(roofPlaying)return rooftopBoard(roofPlaying.craft,roofPlaying.step);
   if(activeFeatured&&isFeaturedTrayQuestion(activeFeatured))return featuredTrayLevel(activeFeatured);
   const level=trayGameLevels[n-1];return legacyClipRun===n?beforeClipLevel(level):level;
  }
@@ -282,10 +313,15 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    screen='playing';return;
   }
   deadlockExpansion=trayBoard.capacity===7&&trayRoute(8)!==null;
+  deadlockUndoRestoresRoute=false;
+  if(windmillEnabled&&activeFeatured&&trayBoard.undo){
+   const prior=storageStep(level,trayBoard,{kind:'undo'});
+   deadlockUndoRestoresRoute=traySolver(level).solve(prior.removed,prior.capacity,!!prior.fullMatch)!==null;
+  }
   gestures.cancelAll();screen='deadlock';
  }
  function trayLesson():Lesson|undefined{
-  const run=trayData.current;if(activeFeatured||!run||progress.bests[run.level]!==undefined)return;
+  const run=trayData.current;if(roofPlaying||activeFeatured||!run||progress.bests[run.level]!==undefined)return;
   const level=activeTrayLevel(run.level),clips=clipPairs(level);
   if(clips.length&&!trayBoard.removed.length&&gameTime<6000){
    const ready=game.state().available.includes(clips[0][0]);
@@ -367,14 +403,14 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function trayEvent(event:StorageEvent,steps?:ReturnType<typeof storageTakeSteps>){
   const run=trayRun();if(!run)return false;
   let next;try{next=steps?.at(-1)?.board??storageStep(baseTrayLevel(run.level),trayBoard,event);}catch{return false;}
-  const before=trayData,beforeDaily=daily,board=trayBoard,previousLongline=longline;
+  const before=trayData,beforeDaily=daily,beforeRoof=rooftop,board=trayBoard,previousLongline=longline;
   setTrayRun({...run,...(['undo','expand','shuffle'].includes(event.kind)?{slotTarget:undefined}:{}),events:[...run.events,event],elapsedMs:runElapsed},event);trayBoard=next;
   let prior=board;
   for(const after of steps?.map(step=>step.board)??[next]){
    if(after.packed>prior.packed)longline=recordLonglineAction(longline,lastSlotRescue(prior)?'last-slot-save':'pack');
    prior=after;
   }
-  if(!persist()){trayData=before;daily=beforeDaily;trayBoard=board;longline=previousLongline;trayNotice=playWords.saveError;return false;}
+  if(!persist()){trayData=before;daily=beforeDaily;rooftop=beforeRoof;trayBoard=board;longline=previousLongline;trayNotice=playWords.saveError;return false;}
   if(event.kind==='take'){
    firstGuideAfter=gameTime+1800;
    if(next.tray.length===next.capacity-1&&board.tray.length<next.capacity-1)host.sound.play('tension');
@@ -394,7 +430,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function receiveStaticPacks(level:Level,previous:number){
   for(const color of packedColors(level,trayBoard.removed).slice(previous))acceptBundle(color,catTime);
  }
- function restoreTrayBoard(){const r=trayRun()!;const b=trayBoard;const level=activeTrayLevel(r.level);if(!game.usesBoard(r.level-1,level)){game=createActiveGame();game.resize(layout.board.w,layout.board.h,layout.unit);}game.start(r.level-1,{remaining:level.ribbons.filter(p=>!b.removed.includes(p.id)).map(p=>p.id),opportunities:null,totalErrors:b.errors,continue:{used:false},hint:{used:!!r.hint,target:r.hint},score:b.score,combo:b.combo,maxCombo:b.maxCombo});tutorial=!activeFeatured&&r.level===1&&progress.bests[1]===undefined&&!b.removed.length;game.setTutorial(tutorial);trayMotion.clear();
+ function restoreTrayBoard(){const r=trayRun()!;const b=trayBoard;const level=activeTrayLevel(r.level);if(!game.usesBoard(r.level-1,level)){game=createActiveGame();game.resize(layout.board.w,layout.board.h,layout.unit);}game.start(r.level-1,{remaining:level.ribbons.filter(p=>!b.removed.includes(p.id)).map(p=>p.id),opportunities:null,totalErrors:b.errors,continue:{used:false},hint:{used:!!r.hint,target:r.hint},score:b.score,combo:b.combo,maxCombo:b.maxCombo});tutorial=!roofPlaying&&!activeFeatured&&r.level===1&&progress.bests[1]===undefined&&!b.removed.length;game.setTutorial(tutorial);trayMotion.clear();
   deliveredBundles=packedColors(level,b.removed).map(color=>({color,at:-Infinity,hold:0}));
   bundleNumber=deliveredBundles.length;lastBundleColor=deliveredBundles.at(-1)?.color;bundleAt=-Infinity;
  }
@@ -420,12 +456,24 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const s=game.state(),m=s.mistakes;
   if(wholeRun.completeStage(challengeId!,index,{score:s.score,combo:s.combo,maxCombo:s.maxCombo,errors:m.errors,opportunities:m.remaining,continueUsed:m.continueUsed})&&wholeRun.state().phase==='transition'){gestures.cancelAll();screen='stage-transition';transitionAt=gameTime+STAGE_TRANSITION_MS;}
  } }:undefined,onComplete:bests=>{
+  if(roofPlaying)return finishRoofPart();
   if(activeFeatured)return finishFeatured(featuredTray()?trayBoard.score:bests[1]);
   return finishMain(bests);
- }},activeFeatured?isFeaturedTrayQuestion(activeFeatured)?[activeTrayLevel(1)]:featuredPlaceholder.stages.map(s=>s.level):trayGameLevels.map((level,i)=>trayActive()&&trayData.current?.level===i+1?activeTrayLevel(i+1):level));}
+ }},roofPlaying?[activeTrayLevel(1)]:activeFeatured?isFeaturedTrayQuestion(activeFeatured)?[activeTrayLevel(1)]:featuredPlaceholder.stages.map(s=>s.level):trayGameLevels.map((level,i)=>trayActive()&&trayData.current?.level===i+1?activeTrayLevel(i+1):level));}
  function finishFeatured(score:number){
   const key=featuredRecordKey(activeFeatured!);
-  daily={...daily,featuredRecords:{...daily.featuredRecords,[key]:Math.max(daily.featuredRecords[key]??0,score)},active:null};
+  const goal=featuredGoal(),events=daily.active?.tray?.events;
+  let bests=daily.featuredCraftBests;
+  if(goal&&events){
+   featuredGoalResult=completesDailyCraftGoal(goal,trayBoard,events)?'won':events.some(event=>event.kind!=='take'&&event.kind!=='blocked')?'assisted':'missed';
+   const measure=dailyCraftMeasure(goal,trayBoard),before=bests?.[key];
+   if(featuredGoalResult!=='assisted'&&measure!==undefined&&measure<(before??Infinity)){
+    bests={...bests,[key]:measure};
+    featuredGoalImproved=before!==undefined;
+   }
+  }
+  const goals=featuredGoalResult==='won'?{...daily.featuredCraftGoals,[key]:true as const}:daily.featuredCraftGoals;
+  daily={...daily,...(goals?{featuredCraftGoals:goals}:{}),...(bests?{featuredCraftBests:bests}:{}),featuredRecords:{...daily.featuredRecords,[key]:Math.max(daily.featuredRecords[key]??0,score)},active:null};
   enqueueCompletion();const result=persist();if(result)syncDaily();return result;
  }
  let game=createActiveGame();
@@ -451,12 +499,12 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(activeFeatured&&!featuredTray()&&nextDaily.active)nextDaily={...nextDaily,active:{...nextDaily.active,snapshot:liveSnapshot(continueData)}};
   const arrival=activeFeatured?undefined:chapterArrival;
   const nextScene=sceneForSave??arrival??sceneDisplay;
-  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(trayMode?{mainTray:trayData}:{}),...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave,sceneDisplayData:nextScene,longlineCats:longline}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
+  const challengeState=projectStore(continueData),next={...progress,challengeState,continueData,...(trayMode?{mainTray:trayData,...(rooftop.selected?{rooftopData:rooftop}:{})}:{}),...(windmillForSave?{windmillData:windmillForSave}:{}),...(wholeRun?{wholeProgress:wholeRun.state().progress}:{}),...(recruitmentData?{recruitmentData,companionCat:selected,dailyData:nextDaily,permanentData:permanentForSave,sceneDisplayData:nextScene,longlineCats:longline}:{}),freeContinueUsed:progress.freeContinueUsed||continueData.tutorial.claimed,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}};
   try{saved=host.save(next);}catch{saved=false;}snapshotIssue=saved?undefined:'write-failed';
   if(saved){
    if(arrival&&nextScene===arrival&&nextScene.selectedSceneId!==sceneDisplay.selectedSceneId)chapterToastAt=gameTime;
    if(arrival)chapterArrival=undefined;
-   progress=next;store=challengeState;companionCat=selected;daily=nextDaily;sceneDisplay=nextScene;if(permanentForSave)permanent=permanentForSave;
+   progress=next;store=challengeState;companionCat=selected;daily=nextDaily;committedFeaturedRecords=nextDaily.featuredRecords;sceneDisplay=nextScene;if(permanentForSave)permanent=permanentForSave;
   }
   return saved;
  }
@@ -471,7 +519,18 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return false;
   gestures.cancelAll();width=w;height=h;layout=productLayout(w,h,top,bottom);if(trayActive())layout.board=trayPlayLayout(layout.height,layout.top,layout.bottom).board;matSurface=undefined;game.resize(layout.board.w,layout.board.h,layout.unit);return true;
  }
- function todaysFeatured(day=host.serverDay()){return trayMode?scheduledFeaturedTrayQuestion(daily,day):featuredQuestion(day);}
+ function todaysFeatured(day=host.serverDay()){
+  if(!trayMode)return featuredQuestion(day);
+  return host.windmillTrial?scheduledWindmillQuestion(daily,day):scheduledFeaturedTrayQuestion(daily,day);
+ }
+ function windmillTodayDone(){return committedFeaturedRecords[featuredRecordKey(todaysFeatured())]!==undefined;}
+ function saveWindmill(candidate:WindmillData){
+  windmillForSave=candidate;
+  try{
+   if(!persist()){windmillNotice=windmillWords.saveError;return false;}
+   windmill=candidate;windmillNotice='';return true;
+  }finally{windmillForSave=undefined;}
+ }
  function resumableFeatured(){
   const active=daily.active;
   if(!active)return;
@@ -481,6 +540,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function openFeatured(){if(writeBlocked){screen='storage-notice';return;}featuredReturn=screen==='daily-ticket'?'daily-ticket':'home';featuredPreview=resumableFeatured()?.question??todaysFeatured();screen='featured';}
  function startFeatured(retry=false){
   if(writeBlocked)return;
+  featuredGoalResult=undefined;
+  featuredGoalImproved=false;
   const resume=retry?undefined:resumableFeatured(),id=resume?.challengeId??ledger.newChallenge();
   activeFeatured=resume?.question??todaysFeatured();featuredPreview=activeFeatured;
   firstOrangeRun=firstCalicoRun=false;runRewardsBefore=undefined;previousClearTime=undefined;
@@ -502,6 +563,43 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(resume?.snapshot){restore(resume.snapshot);return;}
   challengeId=id;daily={...daily,active:{question:activeFeatured,challengeId,snapshot:null}};
   game.start(0);screen='playing';restored=false;lastFrame=host.now();persist();
+ }
+ function finishRoofPart(){
+  const run=roofPlaying!;
+  if(!rooftop.run||rooftop.run.challengeId!==run.challengeId)return saved;
+  const before=rooftop;
+  rooftop={...rooftop,parts:{...rooftop.parts,[run.craft]:run.step+1},run:undefined};
+  if(!persist()){rooftop=before;return false;}
+  roofResultAt=catTime;
+  return true;
+ }
+ function startRoofPart(craft:RooftopCraftId,retry=false){
+  if(writeBlocked||!roofOpen()||rooftop.parts[craft]>=3)return;
+  const resume=!retry&&rooftop.run?.craft===craft?rooftop.run:undefined;
+  const run=resume??{craft,step:rooftop.parts[craft],challengeId:ledger.newChallenge(),events:[],elapsedMs:0};
+  const before=rooftop;
+  rooftop={...rooftop,selected:craft,run};roofPlaying=run;
+  challengeId=run.challengeId;runElapsed=run.elapsedMs;gameTime=0;firstGuideAfter=0;roofResultAt=-Infinity;
+  firstOrangeRun=firstCalicoRun=false;runRewardsBefore=undefined;previousClearTime=undefined;queuedPet=false;
+  shuffledAt=brokenComboAt=-Infinity;assist=undefined;trayNotice='';
+  const level=baseTrayLevel(1);
+  trayBoard=replayStorage(level,run.events);
+  restoreTrayBoard();screen='playing';lastFrame=host.now();restored=!!resume;
+  if(!persist()){rooftop=before;leaveRoof('workbench');return;}
+  if(storageClear(level,trayBoard)){finishRoofPart();screen='win';}
+  else if(runElapsed>=trayTimeLimit(1))screen='timeout';
+  else checkTrayOutcome();
+ }
+ function leaveRoof(destination:'home'|'workbench'|'memorial'){
+  roofPlaying=undefined;challengeId=undefined;trayBoard=emptyStorageBoard();trayMotion.clear();assist=undefined;
+  game=createActiveGame();resize(width,height,layout.top*layout.unit,layout.bottom*layout.unit);
+  if(destination==='memorial'){previewSceneId=6;roomFromWin=undefined;roomFromHome=true;roomCatActions.reset(ambientTime);}
+  screen=destination;
+ }
+ function placeRooftop(craft:RooftopCraftId){
+  const id=rooftopCraft(craft).decorId;
+  if(!sceneDisplay.enabledDecorIds.includes(id)&&!saveScene(toggleDecor(sceneDisplay,id,roomOwned(),highestMainLevel())))return;
+  leaveRoof('memorial');
  }
  function leaveFeatured(){
   activeFeatured=undefined;featuredPreview=undefined;challengeId=undefined;trayBoard=emptyStorageBoard();trayMotion.clear();assist=undefined;
@@ -535,7 +633,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   game.setTutorial(false);screen=s.status==='transition'?'stage-transition':s.status==='completed'?'win':s.status==='playing'?'playing':'failure';transitionAt=screen==='stage-transition'?STAGE_TRANSITION_MS:Infinity;restored=true;lastFrame=host.now();return true;
  }
  function openLevel(n:number){if(trayActive()){if(writeBlocked){screen='storage-notice';return;}if(trayData.current?.level===n)restoreTray();else start(n);return;}if(wholeRun){if(store.current?.whole?.recordKey===wholeRun.state().address.key)restore(store.current);else start(1);return;}if(writeBlocked){screen='storage-notice';return;}if(store.current?.levelId===levels[n-1]?.id)restore(store.current);else start(n);}
- function saveExit(destination:'home'|'levels'){exitTo=destination;const from=screen==='save-error'?exitReturn:screen;persist();if(!saved){exitReturn=from;screen='save-error';return;}if(activeFeatured){leaveFeatured();return;}if(destination==='levels')levelReturn=from;screen=destination;}
+ function saveExit(destination:'home'|'levels'){exitTo=destination;const from=screen==='save-error'?exitReturn:screen;persist();if(!saved){exitReturn=from;screen='save-error';return;}if(roofPlaying){leaveRoof('workbench');return;}if(activeFeatured){leaveFeatured();return;}if(destination==='levels')levelReturn=from;screen=destination;}
  function fail(){
   gestures.cancelAll();
   screen='failure';ledger.fail(challengeId!);
@@ -615,7 +713,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function openRoomIds(){const highest=highestMainLevel();return SCENES.filter(scene=>highest>=scene.opensAfter).map(scene=>scene.id);}
  function sceneView(){
   if(!mainMode||!permanent)return;
-  const owned=ownedDecorIds(permanent),highest=highestMainLevel();
+  const owned=roomOwned(),highest=highestMainLevel();
   return {...sceneDisplay,enabledDecorIds:[...sceneDisplay.enabledDecorIds],
    activeSceneId:activeRoomId(),previewSceneId,
    scenes:SCENES.map(scene=>({...scene,open:sceneIsOpen(scene.id,highest),
@@ -664,6 +762,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const cat={x:(360-w)/2,y:hero.y+8+fullHeight-h-(broad?4:0),w,h};
   return {hero,cat,stageCat,sceneY:hero.y+hero.h+10,itemY:hero.y+hero.h+118};
  }
+ function roomWindmill(){return {x:287,y:memorialLayout().hero.y+9,w:53,h:56};}
  function dailyLayout(claimed:boolean){
   const b=book(),h=claimed?187:238,y=b.y+Math.max(0,(b.h-h-132)/2);
   return {card:{x:29,y,w:302,h},actionY:y+h+22};
@@ -672,8 +771,32 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const y=layout.header.y;
   const button=(id:string,label:string,x:number,y:number,w:number,h=48,primary=false):Control=>({id,label,x,y,w,h,primary});
   const topButton=(id:string,label:string,x:number,w:number):Control=>button(id,label,x,y,w,layout.header.h);
-  const result=(screen==='win'&&trayActive()&&!activeFeatured?clearLayout:resultLayout)(layout.height,layout.top,layout.bottom),n=notice(),b=book(),r=recruitLayout();
+  const result=(screen==='win'&&trayActive()&&!activeFeatured&&!roofPlaying?clearLayout:resultLayout)(layout.height,layout.top,layout.bottom),n=notice(),b=book(),r=recruitLayout();
   if(assist){const a=assistLayout(layout.height,layout.top,layout.bottom);return [button('assist-confirm',assist.kind==='undo'?playWords.confirmUndo:assist.kind==='shuffle'?playWords.confirmShuffle:playWords.confirmExpand,66,a.resumeY,228,50,true),button('assist-cancel',playWords.cancel,66,a.optionsY,228,44)];}
+  if(screen==='workbench'){
+   const bottom=layout.height-layout.bottom;
+   return [topButton('roof-home',words.back,12,72),
+    ...rooftopCrafts.map((craft,i)=>{
+     const step=rooftop.parts[craft.id],resume=rooftop.run?.craft===craft.id;
+     const blocked=!!rooftop.run&&!resume&&step<3;
+     const label=step===3?roofWords.place:resume?roofWords.resume:roofWords.make(craft.parts[step].name);
+     return {...button('roof-craft-'+craft.id,label,28+i*156,bottom-106,148,46,!blocked&&step<3),disabled:blocked,fontSize:14};
+    }),button('roof-room',roofWords.visit,69,bottom-52,222,42)];
+  }
+  if(screen==='win'&&roofPlaying){
+   const complete=rooftop.parts[roofPlaying.craft]===3;
+   return [button('roof-finish',!saved?words.retrySave:complete?roofWords.place:roofWords.next,64,result.primaryY,232,50,true),
+    button('roof-table',roofWords.table,64,result.secondaryY,232,42)];
+  }
+  if(screen==='windmill'){
+   const paper=windmillPaper(),finished=windmill.leaves.length===WINDMILL_LEAVES;
+   const back=topButton('windmill-home',words.back,12,72);
+   if(paper)return [back,...paper.colors.map((color,i)=>button(`windmill-color-${color}`,windmillWords.colors[color],36+i%3*98,result.primaryY-35+Math.floor(i/3)*54,92,50))];
+   if(finished)return [back,button(windmill.placed?'windmill-room':'windmill-place',windmill.placed?windmillWords.visit:windmillWords.place,64,result.primaryY,232,50,true),
+    ...(windmill.placed?[button('windmill-start',windmillTodayDone()?windmillWords.again:dailyWords.featured,64,result.secondaryY,232,44)]:[])];
+   if(windmillTodayDone())return [button('windmill-home',words.home,64,result.primaryY,232,50,true),button('windmill-start',windmillWords.again,64,result.secondaryY,232,44)];
+   return [back,button('windmill-start',resumableFeatured()?words.continue:windmillWords.next,64,result.primaryY,232,50,true)];
+  }
   const collectionEntries=mainMode?[topButton('cats',catsCopy.atlas,12,124),topButton('recruitment',catsCopy.recruitment,136,108)]:[];
   const dailyEntries=mainMode?[button('featured',dailyWords.featured,18,layout.home.dailyY,158,44),button('daily-ticket',dailyWords.ticket,184,layout.home.dailyY,158,44)]:[];
   if(screen==='featured')return [topButton('daily-home',words.back,12,72),button('featured-start',dailyView()!.canResume?words.continue:dailyView()!.completed?copy.replay:words.start,64,b.end-126,232,52,true),...(dailyView()!.canResume?[button('featured-retry',diff.restart,64,b.end-64,232,44)]:[])];
@@ -686,13 +809,19 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    const h=trayHomeLayout(layout.height,layout.top,layout.bottom);
    const art=host.art.images;
    const pet=(companionCat==='orange'?art.homeHero:art.homeHeroBackdrop)?homeCatTouchRect(h.hero,companionCat):{...h.portrait,x:0,w:h.portrait.x+h.portrait.w};
-   const links=sceneDisplay.homeShortcut?
-    [button('levels',copy.choose,15,h.linksY,99,44),button('memorial',sceneWords.memorial,119,h.linksY,104,44),button('daily-ticket',dailyWords.hub,228,h.linksY,117,44)]:
-    [button('levels',copy.choose,21,h.linksY,150,44),button('daily-ticket',dailyWords.hub,189,h.linksY,150,44)];
-   return [{...h.start,id:'start',label:trayData.current||Object.keys(progress.bests).length?words.continue:words.start,primary:true},
+   const dailyId=windmillEnabled?'windmill-open':'daily-ticket';
+   const dailyLabel=windmillEnabled?(windmill.placed?windmillWords.dailyChallenge:windmill.leaves.length?windmillWords.entryProgress(windmill.leaves.length):windmillWords.entry):dailyWords.hub;
+   const links=sceneDisplay.homeShortcut||windmill.placed?
+    [button('levels',copy.choose,15,h.linksY,99,44),button('memorial',sceneWords.memorial,119,h.linksY,104,44),button(dailyId,dailyLabel,228,h.linksY,117,44)]:
+    [button('levels',copy.choose,21,h.linksY,150,44),button(dailyId,dailyLabel,189,h.linksY,150,44)];
+   return [{...h.start,id:'start',label:trayData.current?words.continue:roofOpen()?roofWords.table:Object.keys(progress.bests).length?words.continue:words.start,primary:true},
     ...links,topButton('settings',words.settings,254,94),...collectionEntries,{...pet,id:'pet-cat',label:paperCopy.pet(catName())}];
   }
-  if(activeFeatured&&screen==='win')return [button('replay',copy.replay,64,result.primaryY,232,52,true),button('daily-ticket',dailyWords.ticket,64,result.secondaryY,232,42),topButton('daily-home',words.home,12,112)];
+  if(activeFeatured&&screen==='win'){
+   const craft=windmillEnabled&&(!saved||windmillPaper());
+   return [button(craft?'windmill-finish':'replay',craft?(saved?windmillWords.paperReady:words.retrySave):copy.replay,64,result.primaryY,232,52,true),
+    button('daily-ticket',dailyWords.ticket,64,result.secondaryY,232,42),topButton('daily-home',words.home,12,112)];
+  }
   if(wholeRun&&screen==='home')return [{...layout.home.start,id:'start',label:store.current?.whole?.recordKey===wholeRun.state().address.key?words.continue:words.start,primary:true},topButton('settings',words.settings,254,94),...collectionEntries,...dailyEntries,{...layout.home.portrait,id:'pet-cat',label:paperCopy.pet(catName())}];
   if(wholeRun&&screen==='win')return [button('replay',copy.replay,64,result.primaryY,232,52,true),button('home',words.home,64,result.secondaryY,232,42)];
   if(screen==='stage-transition')return [topButton('pause',words.pause,278,70)];
@@ -725,10 +854,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     {...button('scene-prev',fresh.prevScene,18,y+52,50,44),disabled:!canBrowse},
     {...button('scene-next',fresh.nextScene,292,y+52,50,44),disabled:!canBrowse},
     ...props.map(prop=>({...prop.rect,id:prop.id,label:prop.label})),...catTouches,
+    ...(windmill.placed&&scene.id===1?[{...roomWindmill(),id:'room-windmill',label:windmillWords.spin}]:[]),
     ...(roomBackdropImage(host.art,scene.id)?[{...roomPaperTouch(scene.id,layout.height),id:'room-paper',label:roomPaperCopy[scene.id-1]}]:[]),
     ...v.scenes.slice(first,first+3).map((s,i)=>({...button(`scene-preview-${s.id}`,s.name,18+i*110,m.sceneY,104,68),fontSize:12,disabled:!s.open})),
     ...scene.slots.flatMap((slot,i)=>slot.owned?[{...button(`decor-${slot.id}`,slot.enabled?sceneWords.remove:fresh.place,18+i*82,m.itemY,78,100),fontSize:12}]:[]),
-    roomAction];
+    ...(scene.id===6&&roofOpen()?[{...roomAction,x:18,w:157,fontSize:14},button('roof-table',roofWords.table,185,actionY,157,44,true)]:[roomAction])];
   }
   if(screen==='recruitment'){
    const v=collectionView()!;
@@ -747,9 +877,13 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(screen==='recruitment-result'||screen==='exchange-result'){const id=screen==='exchange-result'?exchangeCat:drawReply?.request?.reward==='new-cat'?drawReply.request.catId:undefined;return [button(id?'join-cat':'recruitment',id?(fromFinalClear()?clearCopy.joinHome:clearCopy.join)(catRules.cats.find(c=>c.id===id)!.name):catsCopy.backRecruit,64,result.primaryY,232,52,true),button('cats',catsCopy.atlas,64,result.secondaryY,232,42)];}
   if(screen==='save-error')return [button('retry-save',words.retrySave,64,n.primaryY,232,52,true),button('cancel-save',words.back,64,n.secondaryY,232,44)];
   if(screen==='storage-notice')return [button('notice-home',words.back,64,n.secondaryY,232,44)];
+  if(screen==='end'&&roofOpen())return [button('roof-table',roofWords.go,64,result.primaryY,232,52,true),button('home',words.homeAction,64,result.secondaryY,232,42)];
   if(screen==='timeout')return [button('restart',playWords.retry,64,n.primaryY,232,52,true),button('home',words.home,64,n.secondaryY,232,44)];
   if(screen==='deadlock'){
-   const {y}=deadlockPanel(),actions=[...(trayBoard.undo?[['undo',playWords.undo]]:[]),...(deadlockExpansion?[['expand',playWords.expand]]:[]),...(canShuffle()?[['shuffle',playWords.shuffle]]:[]),['restart',copy.restart]],primary=actions.shift()!;
+   const {y}=deadlockPanel(),undo=trayBoard.undo?[['undo',playWords.undo]]:[];
+   const rescues=[...(deadlockExpansion?[['expand',playWords.expand]]:[]),...(canShuffle()?[['shuffle',playWords.shuffle]]:[])];
+   const preferRescue=windmillEnabled&&!!activeFeatured&&!deadlockUndoRestoresRoute;
+   const actions=[...(preferRescue?[...rescues,...undo]:[...undo,...rescues]),['restart',copy.restart]],primary=actions.shift()!;
    actions.push(['home',words.home]);
    const w=(266-7*(actions.length-1))/actions.length;
    return [button(primary[0],primary[1],47,y+90,266,50,true),...actions.map(([id,label],i)=>({...button(id,label,47+i*(w+7),y+148,w,50),fontSize:actions.length>3?12:14}))];
@@ -793,12 +927,12 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(screen==='win'&&trayActive()){
    const r=clearLayout(layout.height,layout.top,layout.bottom),reward=clearRewards(),cards=rewardRects(r.reward,!!(reward.decor||reward.vaseWork)&&reward.tickets>0);
-   const stage=coasterStage(reward),placeWindow=!!reward.windowCraft&&!reward.placed&&!joinedMainCat();
+   const joined=joinedMainCat(),stage=coasterStage(reward),placeWindow=!!reward.windowCraft&&!reward.placed&&!joined;
    const resultControls:Control[]=[
-    placeWindow?button('reward-place',rewardPlaceLabel(reward),64,r.primaryY,232,50,true):button('next',clearNextLabel(),64,r.primaryY,232,50,true),
+    game.state().level===100&&roofOpen()?button('roof-table',joined?roofWords.goWith(joined.name):roofWords.go,64,r.primaryY,232,50,true):placeWindow?button('reward-place',rewardPlaceLabel(reward),64,r.primaryY,232,50,true):button('next',clearNextLabel(),64,r.primaryY,232,50,true),
     button('home',words.home,36,r.secondaryY,88,38),button('levels',words.select,136,r.secondaryY,88,38),
     placeWindow?button('next',clearNextLabel(),232,r.secondaryY,94,38):button('replay',sevenReplayLabel(),236,r.secondaryY,88,38),
-    petControl(stage?coasterCatRect(r):r.cat,joinedMainCat()?.id),
+    petControl(stage?coasterCatRect(r):r.cat,joined?.id),
    ];
    if(saved&&reward.decor&&stage!==5&&!placeWindow){
     resultControls.push({...cards.decor,id:'reward-place',label:rewardPlaceLabel(reward),disabled:reward.placed&&!reward.windowCraft});
@@ -814,13 +948,59 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!controls().some(c=>c.id===id&&!c.disabled))return;
   gestures.cancelAll();
   host.sound.unlock();
+  if(id==='windmill-open'){
+   if(writeBlocked){screen='storage-notice';return;}
+   windmillNotice='';
+   if(windmillPaper()||windmillTodayDone()||windmill.leaves.length===WINDMILL_LEAVES&&!windmill.placed)screen='windmill';
+   else startFeatured();
+   return;
+  }
+  if(id==='windmill-finish'){
+   if(!saved&&!finishFeatured(trayBoard.score))return;
+   leaveFeatured();windmillNotice='';screen='windmill';return;
+  }
+  if(id==='windmill-home'){screen='home';return;}
+  if(id==='windmill-start'){startFeatured();return;}
+  if(id.startsWith('windmill-color-')){
+   const paper=windmillPaper()!,color=Number(id.slice('windmill-color-'.length));
+   if(saveWindmill({...windmill,leaves:[...windmill.leaves,{day:paper.day,color}]}))host.sound.play('tie');
+   return;
+  }
+  if(id==='windmill-place'||id==='windmill-room'){
+   if(!windmill.placed&&!saveWindmill({...windmill,placed:true}))return;
+   roomFromWin=undefined;roomFromHome=true;previewSceneId=1;sceneNotice='';roomPropId='';roomCatActions.reset(ambientTime);
+   screen='memorial';host.sound.play('chime');return;
+  }
+  if(id==='room-windmill'){
+   windmillSpinAt=ambientTime;roomPropId='';roomCatActions.prop(2,ambientTime);host.sound.play('flip');return;
+  }
+  if(id==='roof-table'){
+   if(!saved&&(roofPlaying?!finishRoofPart():!persist()))return;
+   const joined=joinedMainCat();if(joined&&companionCat!==joined.id&&!selectCompanion(joined.id))return;
+   leaveRoof('workbench');return;
+  }
+  if(id==='roof-home'){leaveRoof('home');return;}
+  if(id==='roof-room'){leaveRoof('memorial');return;}
+  if(id==='roof-finish'&&roofPlaying){
+   if(!saved&&!finishRoofPart())return;
+   const craft=roofPlaying.craft;
+   if(rooftop.parts[craft]===3)placeRooftop(craft);
+   else startRoofPart(craft);
+   return;
+  }
+  if(id.startsWith('roof-craft-')){
+   const craft=id.slice(11) as RooftopCraftId;
+   if(rooftop.parts[craft]===3)placeRooftop(craft);
+   else startRoofPart(craft);
+   return;
+  }
   if(id.startsWith('room-cat-')){
    roomPropId='';
    roomCatActions.tap(Number(id.at(-1)) as RoomCatTouch,ambientTime);
    host.sound.play('pet');return;
   }
   if(id==='room-paper'){roomCatActions.reset(ambientTime);roomPaperLife.touch(previewSceneId,ambientTime);host.sound.play('flip');return;}
-  if(id==='room-vase'||id==='room-prop'||id==='room-coaster'){playRoomProp(id);return;}
+  if(id==='room-vase'||id==='room-prop'||id==='room-roof-lamp'||id==='room-coaster'){playRoomProp(id);return;}
   if(screen==='memorial'){
    roomPropId='';roomCatActions.reset(ambientTime);
    if(id==='cats'&&roomFromWin){roomFromWin=undefined;screen='win';host.sound.play('flip');return;}
@@ -887,7 +1067,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(id.startsWith('scene-preview-')){previewSceneId=Number(id.slice(14));sceneNotice='';return;}
   if(id==='scene-use'){saveScene(selectScene(sceneDisplay,previewSceneId,highestMainLevel()));return;}
   if(id.startsWith('decor-')){
-   if(saveScene(toggleDecor(sceneDisplay,id.slice(6),ownedDecorIds(permanent!),highestMainLevel()))&&id==='decor-decor_c1_1')playRoomProp('room-coaster');
+   if(saveScene(toggleDecor(sceneDisplay,id.slice(6),roomOwned(),highestMainLevel()))&&id==='decor-decor_c1_1')playRoomProp('room-coaster');
    return;
   }
   if(id==='featured'){openFeatured();return;}
@@ -914,7 +1094,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(id==='free-continue'){resumeFailure();return;}
   if(id==='hint'){useHint();return;}
   if(id==='understood'){screen='playing';lastFrame=host.now();return;}
-  if(id==='start'){openLevel(trayActive()&&trayData.current?trayData.current.level:store.current?levels.findIndex(l=>l.id===store.current!.levelId)+1:progress.currentLevel);return;}
+  if(id==='start'){if(roofOpen()&&!trayData.current){leaveRoof('workbench');return;}openLevel(trayActive()&&trayData.current?trayData.current.level:store.current?levels.findIndex(l=>l.id===store.current!.levelId)+1:progress.currentLevel);return;}
   if(id.startsWith('level-')){openLevel(Number(id.slice(6)));return;}
   if(id==='pause'){pause();return;}
   if(id==='settings'){settingsReturn=screen;screen='settings';return;}
@@ -944,6 +1124,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(id==='home'||id==='exit'){if(challengeId)saveExit('home');else screen='home';return;}
   if(id==='restart'||id==='replay'){
+   if(roofPlaying){startRoofPart(roofPlaying.craft,true);return;}
    const n=game.state().level;
    const target=id==='restart'?trayData.current?.slotTarget:replaySlotTarget(n);
    start(n,target);return;
@@ -970,7 +1151,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
  function round(r:Rect,radius=20,c:CanvasContext=ctx){const {x,y,w,h}=r;c.beginPath();c.moveTo(x+radius,y);c.lineTo(x+w-radius,y);c.quadraticCurveTo(x+w,y,x+w,y+radius);c.lineTo(x+w,y+h-radius);c.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);c.lineTo(x+radius,y+h);c.quadraticCurveTo(x,y+h,x,y+h-radius);c.lineTo(x,y+radius);c.quadraticCurveTo(x,y,x+radius,y);c.closePath();}
  function backdrop(){
   if(!host.createSurface){ctx.fillStyle=paperPalette.background;ctx.fillRect(0,0,360,layout.height);return;}
-  const activeScene=screen==='home'&&trayMode?-1:screen==='memorial'?previewSceneId:sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1;
+  const activeScene=screen==='home'&&trayMode?-1:screen==='workbench'||roofPlaying?6:screen==='memorial'?previewSceneId:sceneIsOpen(sceneDisplay.selectedSceneId,highestMainLevel())?sceneDisplay.selectedSceneId:1;
   const diorama=roomBackdropImage(host.art,activeScene);
   const mode=screen==='memorial'?'display':['playing','pause','deadlock','failure','timeout'].includes(screen)?'board':'standard';
   if(!matSurface||matMaterial!==host.art.images.materials||roomImage!==host.art.images.environments||roomDetails!==host.art.images.roomDetails||roomScene!==activeScene||diorama!==dioramaImage||diorama&&mode!==dioramaMode){
@@ -1061,6 +1242,13 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const action=roomCatActions.view(companionCat,ambientTime);
   const hasAction=!!action&&!!roomCatAtlas(host.art,companionCat);
   roomDecor(stageCat,scene.id,true,age,coaster);
+  const windmillAge=ambientTime-windmillSpinAt;
+  if(windmill.placed&&scene.id===1){
+   const r=roomWindmill(),turn=Math.min(1,Math.max(0,windmillAge/1400));
+   const x=r.x+r.w/2,y=r.y+25;
+   paperSlip(ctx,host.art,{x:x-24,y:y+29,w:48,h:9},'recessed');
+   drawWindmill(ctx,x,y,51,windmill.leaves.map(leaf=>leaf.color),host.reducedMotion?0:Math.PI*6*(1-(1-turn)**3));
+  }
   ctx.save();
   const turnStart=coaster?0:scene.id===3?200:220,turnEnd=coaster?410:scene.id===5?1200:1150;
   if(!hasAction&&moving&&age>=turnStart&&age<turnEnd){
@@ -1074,6 +1262,11 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(!action||!drawRoomCatFrame(ctx,host.art,companionCat,cat,action.frame,action.age,!!host.reducedMotion))catPortrait(companionCat,cat);
   ctx.restore();
+  if(windmill.placed&&scene.id===1&&windmillAge>=0&&windmillAge<1700){
+   const y=roomWindmill().y+66;
+   paperSlip(ctx,host.art,{x:211,y,w:125,h:24},'light');
+   text(windmillWords.catLine(catName()),273.5,y+16,10);
+  }
   if(hasAction&&action.touched&&action.frame!==3){
    const label=roomCatCopy.lines[companionCat][action.frame];
    const tag={x:108,y:stageCat.y+(stageCat.h>180?18:-15),w:144,h:25};
@@ -1202,6 +1395,85 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const color=deliveredBundles.at(-1)?.color??packedColors(activeTrayLevel(level),trayBoard.removed).at(-1);
   const h=w*213/283;
   if(color!==undefined)paperBundle(ctx,host.art,color,{x,y:foot-h,w,h});
+ }
+ function rooftopPiece(slot:number,box:Rect,step:number){
+  if(step===3&&paperKeepsake(ctx,host.art,6,slot,box))return;
+  if(step===0){
+   ctx.save();ctx.globalAlpha=.31;
+   const hasPattern=paperKeepsake(ctx,host.art,6,slot,box);ctx.restore();
+   if(hasPattern)return;
+  }
+  const size=Math.min(box.w,box.h),unit=size/100;
+  ctx.save();ctx.translate(box.x+(box.w-size)/2,box.y+(box.h-size)/2);ctx.scale(unit,unit);
+  const tent=slot===3;
+  const piece=(points:readonly (readonly [number,number])[],color:string)=>{
+   ctx.beginPath();ctx.moveTo(...points[0]);
+   for(const point of points.slice(1))ctx.lineTo(...point);
+   ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#836b4d80';ctx.lineWidth=.7;ctx.stroke();
+  };
+  if(step===0)ctx.globalAlpha=.26;
+  if(tent){
+   piece([[10,89],[50,15],[90,89]],'#d5c5a2');
+   piece([[18,89],[48,24],[55,27],[39,89]],'#31545c');
+   piece([[65,89],[56,29],[81,89]],'#496570');
+   if(step>=2)piece([[35,89],[50,50],[67,89]],'#fff0cc');
+   if(step>=3)piece([[50,45],[52,51],[58,52],[53,55],[54,61],[50,58],[45,61],[46,55],[42,52],[48,51]],'#d3a755');
+  }else{
+   piece([[24,80],[74,80],[78,88],[69,94],[30,94],[22,89]],'#97897a');
+   if(step>=2){
+    ctx.fillStyle='#f3deac';ctx.strokeStyle='#b89a71';
+    ctx.beginPath();ctx.ellipse(51,49,31,31,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    piece([[20,78],[20,64],[34,57],[52,68],[62,62],[81,71],[78,82],[25,82]],'#fbf1da');
+   }
+   if(step>=3)piece([[66,23],[68,30],[75,32],[68,34],[66,41],[64,34],[57,32],[64,30]],'#d4a650');
+  }
+  ctx.restore();
+ }
+ function drawRooftop(){
+  const r=resultLayout(layout.height,layout.top,layout.bottom);
+  if(roofPlaying){
+   const craft=rooftopCraft(roofPlaying.craft),step=rooftop.parts[craft.id],part=craft.parts[roofPlaying.step];
+   paperMount(ctx,host.art,r.panel);
+   title(saved?roofWords.made(part.name):words.saveFailed,180,r.titleY,29);
+   text(craft.name,180,r.noteY,15,paperPalette.muted);
+   const size=Math.min(148,r.cat.h*.82),box={x:191,y:r.cat.y+(r.cat.h-size)/2,w:size,h:size};
+   catPortrait(companionCat,{...r.cat,x:31,w:151});
+   const age=catTime-roofResultAt;
+   if(age>=0&&age<650&&!host.reducedMotion){
+    const reveal=Math.max(0,(age-230)/420);
+    rooftopPiece(craft.slot,box,Math.max(0,step-1));
+    ctx.save();ctx.globalAlpha=reveal;rooftopPiece(craft.slot,box,step);ctx.restore();
+   }else rooftopPiece(craft.slot,box,step);
+   if(age>=0&&age<650&&!host.reducedMotion){
+    const t=Math.min(1,age/650);
+    ctx.save();ctx.globalAlpha=1-t;
+    const w=54*(1-.3*t);
+    paperBundle(ctx,host.art,part.color,{x:119+t*82,y:box.y+box.h*(.79-t*.33),w,h:w*213/283});
+    ctx.restore();
+   }
+   text(roofWords.progress(step),180,r.statsY+26,15,paperPalette.teal);
+   if(step<3)text(roofWords.left(craft.parts.slice(step).map(rest=>rest.name)),180,r.statsY+45,12,paperPalette.muted);
+   return;
+  }
+  heading(roofWords.table);
+  const bottom=layout.height-layout.bottom,cardY=Math.max(layout.header.y+95,bottom*.27);
+  rooftopCrafts.forEach((craft,i)=>{
+   const step=rooftop.parts[craft.id],x=21+i*159,w=152,h=Math.min(260,bottom-119-cardY);
+   paperMount(ctx,host.art,{x,y:cardY,w,h});
+   const size=Math.min(125,h*.51);
+   rooftopPiece(craft.slot,{x:x+(w-size)/2,y:cardY+8,w:size,h:size},step);
+   const center=x+w/2,labelY=cardY+size+25;
+   text(craft.name,center,labelY,17,paperPalette.ink);
+   text(roofWords.progress(step),center,labelY+25,12,paperPalette.teal);
+   if(step<3){
+    const part=craft.parts[step];
+    text(part.plan,center,labelY+48,10,paperPalette.muted);
+    paperBundle(ctx,host.art,part.color,{x:center-13,y:labelY+57,w:26,h:19.6});
+   }
+  });
+  const catY=cardY+Math.min(260,bottom-119-cardY)+5;
+  const catSize=Math.min(113,bottom-111-catY);
+  if(catSize>=55)catPortrait(companionCat,{x:180-catSize/2,y:catY,w:catSize,h:catSize});
  }
  function drawEnding(scene:number){
   const r=resultLayout(layout.height,layout.top,layout.bottom),heroY=r.panel.y+86,foot=r.statsY-22;
@@ -1508,6 +1780,42 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   for(let i=0;i<2;i++){ctx.fillStyle=i<v.count?paperPalette.teal:'#e2d2b5';round({x:50+i*133,y:y+202,w:127,h:8},4);ctx.fill();}
   if(v.pending)text(fresh.pending,50,y+225,11,paperPalette.red,'left');
  }
+ function drawWindmillTable(){
+  const r=resultLayout(layout.height,layout.top,layout.bottom),paper=windmillPaper(),count=windmill.leaves.length;
+  paperMount(ctx,host.art,r.panel,paperPalette.ochre);
+  text(windmillWords.title,180,r.titleY,26,paperPalette.ink,'center',true);
+  text(windmillWords.count(count),180,r.noteY,13,paperPalette.teal);
+  const artH=Math.max(78,r.primaryY-r.noteY-(windmill.placed?170:106)),center=r.noteY+22+artH*.49;
+  const size=Math.min(156,artH*.96),tabletop=center+size*.59;
+  paperSlip(ctx,host.art,{x:56,y:tabletop,w:247,h:16},'recessed');
+  catPortrait('orange',{x:55,y:tabletop-artH*.84+4,w:Math.min(126,artH*.85),h:artH*.84});
+  drawWindmill(ctx,225,center,size,windmill.leaves.map(leaf=>leaf.color));
+  if(windmill.placed){
+   const question=todaysFeatured(),goal=dailyCraftGoal(question),best=daily.featuredCraftBests?.[featuredRecordKey(question)];
+   if(goal&&best!==undefined){
+    const actual=goal.kind==='slots'?windmillWords.slotResult(best):goal.kind==='firstPack'?windmillWords.firstPackResult(best):windmillWords.secondPackResult(best);
+    text(windmillWords.personalBest(actual),180,r.primaryY-101,13,paperPalette.teal);
+   }
+   drawWindmillWeek(r.primaryY-89);return;
+  }
+  const caption=paper?windmillWords.pick:count===WINDMILL_LEAVES?windmillWords.ready:count?windmillWords.left(count):windmillWords.first;
+  text(windmillNotice||caption,180,r.primaryY-(paper?50:21),14,windmillNotice?paperPalette.red:paperPalette.ink);
+ }
+ function drawWindmillWeek(y:number){
+  const day=host.serverDay();
+  if(!weekCache||weekCache.day!==day||weekCache.data!==daily)weekCache={day,data:daily,days:windmillWeek(daily,day)};
+  const {days}=weekCache;
+  text(windmillWords.weekTitle,41,y+11,13,paperPalette.ink,'left');
+  text(windmillWords.weekCount(days.filter(item=>item.achieved).length),319,y+11,12,paperPalette.teal,'right');
+  days.forEach((item,index)=>{
+   const x=40+index*40,today=item.day===day;
+   paperSlip(ctx,host.art,{x,y:y+20,w:38,h:44},item.achieved?'active-soft':today?'light':'recessed');
+   const date=today?windmillWords.weekToday:String(Number(item.day.slice(-2)));
+   text(date,x+19,y+35,12,paperPalette.ink);
+   const mark=item.achieved?windmillWords.weekAchieved:item.cleared?windmillWords.weekClear:'·';
+   text(mark,x+19,y+54,11,item.achieved?paperPalette.teal:paperPalette.muted);
+  });
+ }
  function drawPause(){
   const r=pauseLayout(layout.height,layout.top,layout.bottom),y=r.panel.y;
   paperModalCard(ctx,host.art,r.panel);
@@ -1536,8 +1844,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
  }
  function drawSoundSwitch(c:Control){
-  text(c.label,c.x+12,c.y+28,16,paperPalette.ink,'left');
-  const on=c.pressed,x=c.x+c.w-68,y=c.y+9,slot={x,y,w:55,h:26};
+  text(c.label,c.x+12,c.y+c.h/2+6,16,paperPalette.ink,'left');
+  const on=c.pressed,x=c.x+c.w-68,y=c.y+(c.h-26)/2,slot={x,y,w:55,h:26};
   ctx.save();round(slot,12);ctx.fillStyle='#bc9468';ctx.fill();ctx.clip();
   ctx.globalAlpha=.36;paperMaterial(ctx,host.art,6,slot);ctx.restore();
   round(slot,12);ctx.lineWidth=1.2;ctx.strokeStyle='#805a39';ctx.stroke();
@@ -1549,6 +1857,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   ctx.beginPath();ctx.ellipse(knob,mid-.8,7.7,7.7,0,0,Math.PI*2);ctx.strokeStyle='#fffae5aa';ctx.stroke();ctx.restore();
  }
  function trayTimeLimit(n:number){
+  if(roofPlaying)return mainTimeLimitMs(baseTrayLevel(1).id);
   if(activeFeatured&&isFeaturedTrayQuestion(activeFeatured))return mainTimeLimitMs(featuredTrayLevel(activeFeatured).id,false,false,true);
   const beforeHardening=trayGameLevels===beforeHardeningTrayMainLevels;
   const beforeCurveRetune=trayGameLevels===beforeCurveRetuneTrayMainLevels;
@@ -1594,8 +1903,12 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(Object.keys(progress.bests).length){
    const next=DECORATIONS.find(item=>item.mainLevel>highest&&item.mainLevel<=levels.length);
-   const label=next?paperCopy.nextCraft(keepsakeCraft(next.chapterId,next.slotIndex-1).name,next.mainLevel):copy.total(totalScore(progress.bests));
-   const width=next?162:92;
+   const selected=rooftop.selected?rooftopCraft(rooftop.selected):undefined;
+   const remaining=selected?.parts.slice(rooftop.parts[selected.id]).map(part=>part.name);
+   const roofLabel=remaining?.length?`${selected!.name} · ${roofWords.left(remaining)}`:
+    rooftopCrafts.every(craft=>rooftop.parts[craft.id]===3)?roofWords.done:roofWords.table;
+   const label=roofOpen()?roofLabel:next?paperCopy.nextCraft(keepsakeCraft(next.chapterId,next.slotIndex-1).name,next.mainLevel):copy.total(totalScore(progress.bests));
+   const width=roofOpen()?232:next?162:92;
    paperSlip(ctx,host.art,{x:180-width/2,y:h.statusY-19,w:width,h:20},'recessed');
    text(label,180,h.statusY-5,11,paperPalette.muted);
   }
@@ -1605,7 +1918,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    text(pet.line,tag.x+tag.w/2,tag.y+18,11,paperPalette.ink);
   }
   ctx.fillStyle='#16452f44';ctx.fillRect(132,layout.header.y+16,1,16);ctx.fillRect(251,layout.header.y+16,1,16);
-  for(const divider of sceneDisplay.homeShortcut?[115,225]:[180])ctx.fillRect(divider,h.linksY+16,1,14);
+  for(const divider of sceneDisplay.homeShortcut||windmill.placed?[115,225]:[180])ctx.fillRect(divider,h.linksY+16,1,14);
  }
  function draw(now:number){
   advanceClock(now);
@@ -1617,7 +1930,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   const activeScene=mainMode?(sceneIsOpen(sceneDisplay.selectedSceneId,highest)?sceneDisplay.selectedSceneId:1):undefined;
   if(host.music){
    const inPlay=['playing','pause','rule','stage-transition','deadlock','failure','timeout'].includes(screen);
-   const room=inPlay&&trayMode?paperChapterAt(game.state().level):screen==='memorial'?previewSceneId:activeScene??1;
+   const room=roofPlaying||screen==='workbench'?6:inPlay&&trayMode?paperChapterAt(game.state().level):screen==='memorial'?previewSceneId:activeScene??1;
    const track=activeFeatured||screen==='featured'?'afternoon':screen==='home'?'lazy':chapterMusic[Math.min(chapterMusic.length,room)-1];
    const duck=screen==='win'||screen==='end'||screen==='exchange-result'||screen==='recruitment-result'&&drawReply?.request?.reward==='new-cat';
    host.music.update(duck?lastMusicTrack:track,inPlay,duck);
@@ -1738,13 +2051,16 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     ctx.strokeStyle='#b9aa8c77';ctx.beginPath();ctx.moveTo(r.rack.x+(shelfKeep?39:0),r.rack.y-15);ctx.lineTo(143,r.rack.y-15);ctx.moveTo(217,r.rack.y-15);ctx.lineTo(266,r.rack.y-15);ctx.stroke();
     paperSlip(ctx,host.art,{x:146,y:r.rack.y-29,w:68,h:25},'light');
     text(full?playWords.full:playWords.tray(occupied,trayBoard.capacity),180,r.rack.y-11,16,full||lastSlot?paperPalette.red:paperPalette.ink,'center',true);
-    const target=activeFeatured?undefined:trayData.current?.slotTarget;
-    if(target){
+    const target=activeFeatured||roofPlaying?undefined:trayData.current?.slotTarget,goal=featuredGoal();
+    if(target||goal){
      const peak=trayBoard.peakSlots??0;
-     const label=peak>target?clearCopy.overSlots(peak):clearCopy.aimSlots(target);
+     const label=goal?(goal.kind==='slots'?windmillWords.slotGoal(goal.limit):goal.kind==='firstPack'?windmillWords.firstPackGoal(goal.limit):windmillWords.secondPackGoal(goal.limit)):
+      peak>target!?clearCopy.overSlots(peak):clearCopy.aimSlots(target!);
      const x=shelfKeep?r.rack.x+39:24;
      paperSlip(ctx,host.art,{x,y:r.rack.y-26,w:99,h:21},'light');
-     text(label,x+49,r.rack.y-11,11,peak>target?paperPalette.muted:paperPalette.teal);
+     const measure=goal&&dailyCraftMeasure(goal,trayBoard);
+     const missed=goal?(measure===undefined?trayBoard.removed.length>=goal.limit:measure>goal.limit):peak>target!;
+     text(label,x+49,r.rack.y-11,11,missed?paperPalette.muted:paperPalette.teal);
     }
     if(display.packed>0||!firstClear){
      const received=firstDelivery&&bundleNumber===1&&catchAge<600;
@@ -1760,7 +2076,8 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     const vaseReceived=s.level===6&&highestMainLevel()===5&&bundleNumber===1&&catchAge<1200;
     const defaultLine=lastSlot?playWords.lastSlot:(vaseReceived?vaseCraftCopy.prompt:firstPack?firstStep:stackingLine||reaction.line)||clearCopy.ready;
     const openingLine=playing&&firstCalicoRun&&gameTime<4200&&!trayBoard.packed?playWords.calicoReady:undefined;
-    const lessonLine=lastSlot?(lesson?.line===playWords.lessonMatch?lesson.line:playWords.lastSlot):openingLine||lesson?.line;
+    const windmillOpening=playing&&windmillEnabled&&activeFeatured&&!windmill.leaves.length&&!trayBoard.packed?windmillWords.firstPackRule:undefined;
+    const lessonLine=lastSlot?(lesson?.line===playWords.lessonMatch?lesson.line:playWords.lastSlot):openingLine||lesson?.line||windmillOpening;
     const line=trayNotice||playerAsked||lessonLine||(shuffleAge<1400?playWords.shuffleDone:defaultLine);
     if(!craftFocus){
      paperSpeech(ctx,host.art,r.speech);
@@ -1903,21 +2220,31 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
     text(paperCopy.milestoneNote,230,fy+50,10,paperPalette.muted);
    }
   }
-  if(screen==='win'&&trayActive()&&!activeFeatured)drawClear();
+  if(screen==='win'&&trayActive()&&!activeFeatured&&!roofPlaying)drawClear();
+  if(screen==='workbench'||screen==='win'&&roofPlaying)drawRooftop();
   if(screen==='end'&&trayActive())drawEnding(activeScene??1);
   if((!trayActive()||activeFeatured&&screen==='win')&&(screen==='end'||screen==='win')){
    const ending=screen==='end',s=gameView(),r=resultLayout(layout.height,layout.top,layout.bottom);
    paperMount(ctx,host.art,r.panel);ctx.fillStyle=paperPalette.teal;ctx.fillRect(r.panel.x+24,r.panel.y,272,3);
    const joined=joinedMainCat();
-   title(joined?clearCopy.catArrived(joined.name):ending?copy.allClear:activeFeatured?dailyWords.featured:copy.clear,180,r.titleY,30);
-   text(joined?clearCopy.catNote:catPersonalityCopy[companionCat].win[0],180,r.noteY,13,paperPalette.muted);
+   const target=featuredGoal(),actual=target&&dailyCraftMeasure(target,trayBoard);
+   const compact=!!target&&r.titleY-27<layout.header.y+44;
+   title(joined?clearCopy.catArrived(joined.name):ending?copy.allClear:activeFeatured?dailyWords.featured:copy.clear,180,r.titleY+(compact?8:0),compact?24:30);
+   const feedback=featuredGoalImproved&&saved?windmillWords.goalNewBest:
+    target&&actual!==undefined&&featuredGoalResult==='missed'?windmillWords.goalShortfall(actual-target.limit,target.kind==='slots'?windmillWords.slotsUnit:windmillWords.rollsUnit):undefined;
+   text(joined?clearCopy.catNote:feedback??catPersonalityCopy[companionCat].win[0],180,r.noteY+(compact?7:0),13,feedback?paperPalette.teal:paperPalette.muted);
    catPortrait(joined?.id??companionCat,r.cat);
    if(ending){text(words.end(levels.length),180,r.statsY,22);text(copy.total(totalScore(progress.bests)),180,r.statsY+34,20);}
    else {
     stat(copy.scoreLabel,String(s.score),84,r.statsY);stat(copy.bestComboLabel,`×${s.maxCombo}`,180,r.statsY);
     if(featuredTray()){
      stat(clearCopy.time,formatRunTime(runElapsed),276,r.statsY);
-     text(longlineCopy.featured(Math.min(featuredDays(daily),14)),180,r.timeY,13,paperPalette.teal);
+     const goal=featuredGoal(),measure=goal&&dailyCraftMeasure(goal,trayBoard);
+     if(goal&&measure!==undefined&&featuredGoalResult){
+      const outcome=featuredGoalResult==='assisted'?windmillWords.goalAssist:featuredGoalResult==='won'?windmillWords.goalDone:windmillWords.goalMiss;
+      const actual=goal.kind==='slots'?windmillWords.slotResult(measure):goal.kind==='firstPack'?windmillWords.firstPackResult(measure):windmillWords.secondPackResult(measure);
+      text(`${outcome} · ${actual}`,180,r.timeY,13,paperPalette.teal);
+     }else text(longlineCopy.featured(Math.min(featuredDays(daily),14)),180,r.timeY,13,paperPalette.teal);
     }
     else {stat(copy.totalLabel,String(s.total),276,r.statsY);text(playWords.clearTime(formatRunTime(runElapsed)),180,r.timeY,15);}
    }
@@ -1979,12 +2306,24 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   if(['cats','recruitment','recruitment-probability','recruitment-result','recruitment-pending','exchange','exchange-confirm','exchange-result'].includes(screen))drawCollection();
   if(screen==='featured'||screen==='daily-ticket')drawDaily();
+  if(screen==='windmill')drawWindmillTable();
   if(screen==='memorial')drawMemorial();
   for(const c of controls()){
-   if(c.id.startsWith('level-')||c.id.startsWith('reward-')&&!c.primary||c.id.startsWith('decor-')||c.id==='room-vase'||c.id==='room-prop'||c.id==='room-coaster'||c.id==='room-paper'||c.id.startsWith('room-cat-')||c.id==='pet-cat'||c.id==='hint'&&trayActive()&&screen==='playing')continue;
+   if(c.id.startsWith('level-')||c.id.startsWith('reward-')&&!c.primary||c.id.startsWith('decor-')||c.id==='room-vase'||c.id==='room-prop'||c.id==='room-roof-lamp'||c.id==='room-coaster'||c.id==='room-paper'||c.id==='room-windmill'||c.id.startsWith('room-cat-')||c.id==='pet-cat'||c.id==='hint'&&trayActive()&&screen==='playing')continue;
+   if(c.id.startsWith('windmill-color-')){
+    const color=Number(c.id.slice('windmill-color-'.length));
+    paperSlip(ctx,host.art,c,'light');paperBundle(ctx,host.art,color,{x:c.x+8,y:c.y+12,w:24,h:22});
+    text(c.label,c.x+57,c.y+28,14);continue;
+   }
    if(screen==='home'&&trayMode){
-    if(c.primary&&homeStartPaper(ctx,host.art,c,c.label===words.start))continue;
-    text(c.label,c.x+c.w/2,c.y+c.h/2+(c.primary?13:6),c.primary?42:c.y===layout.header.y?18:15,c.primary?'#fff0cf':'#163e2c');
+    if(c.id==='windmill-open'){
+     paperSlip(ctx,host.art,{x:c.x+4,y:c.y+4,w:c.w-8,h:c.h-8},'recessed');
+     drawWindmill(ctx,c.x+c.w/2-41,c.y+c.h/2-2,20,windmill.leaves.map(leaf=>leaf.color));
+     text(c.label,c.x+c.w/2+10,c.y+c.h/2+5,14,paperPalette.teal);continue;
+    }
+    if(c.primary&&c.label!==roofWords.table&&homeStartPaper(ctx,host.art,c,c.label===words.start))continue;
+    if(c.primary&&c.label===roofWords.table){paperSlip(ctx,host.art,c,'selected');}
+    text(c.label,c.x+c.w/2,c.y+c.h/2+(c.primary?13:6),c.primary?c.label===roofWords.table?25:42:c.y===layout.header.y?18:15,c.primary?'#fff0cf':'#163e2c');
     continue;
    }
    if(c.y===layout.header.y){drawHeaderControl(c);continue;}
@@ -2059,13 +2398,15 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   }
   ctx.restore();
  }
- function runIsFirstLesson(){return trayData.current?.level===1&&!activeFeatured&&progress.bests[1]===undefined;}
+ function runIsFirstLesson(){return trayData.current?.level===1&&!roofPlaying&&!activeFeatured&&progress.bests[1]===undefined;}
  function gameView(){const raw=game.state(),s=trayActive()?{...raw,available:trayBoard.fullMatch||clipPairs(activeTrayLevel(raw.level)).length?raw.available.filter(fitsFullRack):raw.available,score:trayBoard.score,combo:trayBoard.combo,maxCombo:trayBoard.maxCombo}:raw,w=!activeFeatured?wholeRun?.state():undefined;return {...s,...(w?{total:w.total,delta:w.delta,newRecord:w.delta>0}:{})};}
- function levelLabel(){if(activeFeatured)return dailyWords.inGame(activeFeatured.questionDate);if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
- function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,permanentData:storedPermanent,sceneDisplayData:storedScene,legacyUnmappedFields,...publicProgress}=progress;return {...s,elapsedMs:runElapsed,remainingMs:trayActive()?remainingTime():undefined,timeLimitMs:trayActive()?trayTimeLimit(s.level):undefined,timerRunning:screen==='playing'&&!assist&&!s.mistakes.completed,mainTray:trayActive()?{capacity:trayBoard.capacity,tray:trayBoard.tray,packed:trayBoard.packed,full:storageFull(trayBoard),canUndo:!!trayBoard.undo,shuffled:!!trayBoard.shuffledLevel,fullMatch:!!trayBoard.fullMatch,assist:assist?.kind,notice:trayNotice,motion:trayMotion.state(gameTime),bestTime:trayData.bestTimes[s.level]}:undefined,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),permanent:permanent?JSON.parse(JSON.stringify({firstClears:permanent.firstClears,grants:permanent.grants})):undefined,collection:collectionView(),companionCat,daily:dailyView(),sceneDisplay:sceneView(),
+ function levelLabel(){if(roofPlaying)return rooftopCraft(roofPlaying.craft).parts[roofPlaying.step].name;if(activeFeatured)return dailyWords.inGame(activeFeatured.questionDate);if(mode?.definition.rulesPolicy==='tutorial-protected')return sampleCopy.label(mode.definition.id);const n=game.state().level+(wholeRun?.state().phase==='transition'?1:0);return wholeRun?(sampleMode?sampleCopy.stage(mode!.definition.id,n,wholeRun.state().stageCount):wholeCopy.stage(n,wholeRun.state().stageCount)):copy.level(n);}
+ function state(){const s=gameView(),b=layout.board,data=ledger.state().data,{recruitmentData,companionCat:storedCompanion,dailyData:storedDaily,permanentData:storedPermanent,sceneDisplayData:storedScene,legacyUnmappedFields,...publicProgress}=progress;return {...s,elapsedMs:runElapsed,remainingMs:trayActive()?remainingTime():undefined,timeLimitMs:trayActive()?trayTimeLimit(s.level):undefined,timerRunning:screen==='playing'&&!assist&&!s.mistakes.completed,mainTray:trayActive()?{capacity:trayBoard.capacity,tray:trayBoard.tray,packed:trayBoard.packed,full:storageFull(trayBoard),canUndo:!!trayBoard.undo,shuffled:!!trayBoard.shuffledLevel,fullMatch:!!trayBoard.fullMatch,assist:assist?.kind,notice:trayNotice,motion:trayMotion.state(gameTime),bestTime:trayData.bestTimes[s.level]}:undefined,whole:!activeFeatured?wholeRun?.state():undefined,recruitment:recruitment?.state(),permanent:permanent?JSON.parse(JSON.stringify({firstClears:permanent.firstClears,grants:permanent.grants})):undefined,collection:collectionView(),companionCat,daily:dailyView(),sceneDisplay:sceneView(),rooftop:{parts:{...rooftop.parts},inPlay:roofPlaying?.craft},
   displayedCats:['home','playing','pause','timeout','failure','deadlock','rule','stage-transition','win','end'].includes(screen)?[joinedMainCat()?.id??companionCat]:[],longlineCats:{...longline,placedDecorCount:placedDecorCount(),calicoProgress:firstClearCalicoProgress},catPerformance:companionPerformance.view(catTime,host.reducedMotion,screen==='win'),
   recruitmentResult:drawReply?{...drawReply,...(drawReply.request?{request:{...drawReply.request}}:{})}:undefined,levelLabel:levelLabel(),challengeId,snapshot:liveSnapshot(data),snapshotDiagnostic:{issue:snapshotIssue,writeBlocked,restored},gestures:gestures.state(),screen,tutorial,failure:{reason:failureReason,freeContinueAvailable:continueOffer()==='tutorial',continueSource:continueOffer(),resolution:challengeId?data.failures[challengeId]:undefined},progress:{...publicProgress,continueData:data,bests:{...progress.bests},failureStreaks:{...progress.failureStreaks}},storageSaved:saved&&(wholeRun?.state().saved??true),soundEnabled:progress.soundEnabled,viewport:{width,canvasHeight:height,...layout},layout:{boardX:(b.x+s.layout.boardX)*layout.unit,boardY:(b.y+s.layout.boardY)*layout.unit,boardScale:s.layout.boardScale*layout.unit},controls:controls()};}
  function useHint(){if(screen!=='playing'||!game.useHint()){if(trayActive())trayNotice=playWords.noHint;return false;}const run=trayRun();if(trayActive()&&run)setTrayRun({...run,hint:game.state().hint.target});syncCatPerformance();companionPerformance.react(companionCat,'hint',catTime);host.sound.play('hint');persist();return true;}
  function resumePending(requestId:string){const s=store.pending[ledger.state().data.requests[requestId]?.challengeId];if(!s||s.pendingReward?.requestId!==requestId||writeBlocked)return false;if(activeFeatured){if(!persist())return false;leaveFeatured();}if(!restore(s))return false;persist();return saved;}
- resize(width,height);syncDaily();return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,requestContinue,resolveContinue,useHint,resumePending,recruitment,selectCompanion,syncDaily};
+ resize(width,height);
+ if(!writeBlocked&&permanent&&silverCatBackfillClear(permanent))recruitment?.flush();
+ syncDaily();return {state,resize,pointerDown:gestures.down,pointerMove:gestures.move,pointerUp:gestures.up,pointerCancel:gestures.cancel,cancelGestures:gestures.cancelAll,activate,draw,pause,requestContinue,resolveContinue,useHint,resumePending,recruitment,selectCompanion,syncDaily};
 }

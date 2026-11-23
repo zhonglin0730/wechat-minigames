@@ -6,7 +6,7 @@ export type StorageEvent={kind:'take';id:string}|{kind:'blocked';id:string}|{kin
 interface UndoStep {id:string;count:number;score:number;combo:number;maxCombo:number;errors:number;previous?:UndoStep;}
 export interface StorageBoard {
  removed:string[];tray:string[];packed:number;score:number;combo:number;maxCombo:number;errors:number;capacity:Capacity;
- peakSlots?:number;undo?:UndoStep;
+ peakSlots?:number;firstPackAt?:number;secondPackAt?:number;undo?:UndoStep;
  shuffledLevel?:Level; fullMatch?:true;
 }
 export const emptyStorageBoard=(capacity:Capacity=7):StorageBoard=>({removed:[],tray:[],packed:0,score:0,combo:0,maxCombo:0,errors:0,capacity});
@@ -80,7 +80,9 @@ export function storageTakeSteps(level:Level,s:StorageBoard,id:string){
   const combo=board.combo+1,packed=board.packed+Number(pack);
   const undo=index===order.length-1&&packed===s.packed
    ?{id,count:order.length,score:s.score,combo:s.combo,maxCombo:s.maxCombo,errors:s.errors,previous:s.undo}:undefined;
-  board={...board,peakSlots:Math.max(board.peakSlots??0,Math.min(board.capacity,board.tray.length+1)),removed:[...board.removed,key],tray,packed,score:board.score+combo*100,combo:tray.length>=s.capacity?0:combo,
+  const firstPackAt=board.firstPackAt??(pack?board.removed.length+1:undefined);
+  const secondPackAt=pack&&board.packed===1?board.removed.length+1:board.secondPackAt;
+  board={...board,peakSlots:Math.max(board.peakSlots??0,Math.min(board.capacity,board.tray.length+1)),...(firstPackAt===undefined?{}:{firstPackAt}),...(secondPackAt===undefined?{}:{secondPackAt}),removed:[...board.removed,key],tray,packed,score:board.score+combo*100,combo:tray.length>=s.capacity?0:combo,
    maxCombo:Math.max(board.maxCombo,combo),fullMatch:undefined,undo};
   return {id:key,board};
  });

@@ -98,6 +98,20 @@ export const longlineCopy={
  decor:(count:number)=>`小屋摆件 ${Math.min(count,3)} / 3`,
  rescueOrPet:(rescue:number,pets:number)=>`救回 ${rescue} / 5 或摸猫 ${pets} / 50`,
 };
+export const windmillCopy={
+ title:'和小橘做风车',entry:'今日风车',entryProgress:(n:number)=>`今日风车 ${n}/3`,visit:'看看风车',pick:'挑一色，贴上去',first:'今天卷来的纸，做第一片叶子。',
+ count:(n:number)=>`已贴 ${n} / 3 片`,left:(n:number)=>`还差 ${3-n} 片，下次来接着贴。`,
+ next:'卷一局，做下一片',again:'再卷今天这盘',paperReady:'贴风车叶片',ready:'三片都贴好了。',
+ place:'摆进小屋',spin:'拨一下风车',catLine:(cat:string)=>`${cat}伸爪，轻轻碰了碰。`,
+ saveError:'刚才没保存下来，再试一次。',colors:['朱橘','金黄','深绿','靛青','米白','灰绿'],
+ firstPackRule:'先凑同色，三卷成一包。',
+ dailyChallenge:'今日巧卷',firstPackGoal:(n:number)=>`${n} 卷内打首包`,slotGoal:(n:number)=>`最多占 ${n} 格`,
+ secondPackGoal:(n:number)=>`${n} 卷内打两包`,secondPackResult:(n:number)=>`第 ${n} 卷打完两包`,
+ firstPackResult:(n:number)=>`第 ${n} 卷打首包`,slotResult:(n:number)=>`最多占了 ${n} 格`,
+ goalDone:'巧卷达成',goalMiss:'本局未达成巧卷',goalAssist:'用了辅助 · 清盘照常计分',
+ weekTitle:'近七天巧卷',weekCount:(n:number)=>`达成 ${n} 天`,weekToday:'今',weekClear:'清盘',weekAchieved:'达成',
+ personalBest:(result:string)=>`今日最好 · ${result}`,goalShortfall:(n:number,unit:string)=>`离目标差 ${n} ${unit}`,goalNewBest:'刷新今日最好',slotsUnit:'格',rollsUnit:'卷',
+};
 export const dailyCopy={
  hub:'每日',featured:'每日精选',ticket:'每日招募券',sync:'联网确认',completed:'已完成 · 可以重来',notCompleted:'尚未完成',
  placeholder:'开发占位题',notLibrary:'非正式精选题库 · 只读引用主线第 1 关',onePerDay:'每天换一题，今天随时可来卷',noExtra:'精选不推进主线，没有额外奖励',
@@ -176,4 +190,10 @@ export const roomCatCopy={
   american:['等等，尾巴别跑！','抱着尾巴才好睡。','两只爪都举起来啦！'],
   ragdoll:['尾巴围着，暖暖的。','让我侧躺一会儿。','眨一下，只有你看见。'],
  } as const,
+};
+export const rooftopCopy={
+ table:'屋顶手作桌',go:'去屋顶做手作',goWith:(name:string)=>`带${name}去屋顶`,
+ make:(part:string)=>`做${part}`,resume:'接着卷',place:'摆进小屋',visit:'去屋顶看看',next:'继续做下一部分',
+ progress:(count:number)=>`已做好 ${count} / 3`,made:(part:string)=>`${part}做好了`,
+ left:(parts:readonly string[])=>`还差${parts.join('和')}`,done:'两件手作都做好了',
 };

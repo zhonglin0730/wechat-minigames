@@ -19,6 +19,7 @@ export interface CatCollectionRules {
 export const LEGACY_FIRST_RECRUITMENT_LEVEL = 3;
 export const LEGACY_PERMANENT_FIRST_RECRUITMENT_GRANT = {onMainFirstClear: LEGACY_FIRST_RECRUITMENT_LEVEL, tickets: 1, maxPerAccount: 1} as const;
 export const PERMANENT_FIRST_RECRUITMENT_GRANT = {onMainFirstClear: 8, tickets: 1, maxPerAccount: 1} as const;
+export const SILVER_CAT_MAIN_LEVEL = 100;
 
 /** revision.json 的 v1.1 样测基线；调整参数须升版并重新验证，不是永久产品常量。 */
 export const CAT_COLLECTION_PLAYTEST_V1_1: CatCollectionRules = {
@@ -47,7 +48,7 @@ export const CAT_COLLECTION_V2: CatCollectionRules = {
     {id: 'tabby', name: '阿狸', acquisition: 'first_clear_direct_grant', unlockMainLevel: 80, poolWeight: 0},
     {id: 'british', name: '团团', acquisition: 'achievement_unlocked_recruitment_pool', unlockMainLevel: 8, poolWeight: 15},
     {id: 'siamese', name: '点点', acquisition: 'daily_task_grant', unlockMainLevel: 0, poolWeight: 0},
-    {id: 'american', name: '银豆', acquisition: 'first_clear_direct_grant', unlockMainLevel: 200, poolWeight: 0},
+    {id: 'american', name: '银豆', acquisition: 'first_clear_direct_grant', unlockMainLevel: SILVER_CAT_MAIN_LEVEL, poolWeight: 0},
     {id: 'ragdoll', name: '糯糯', acquisition: 'hidden_easter_egg', unlockMainLevel: 0, poolWeight: 0},
   ],
   duplicateThreshold: 2,

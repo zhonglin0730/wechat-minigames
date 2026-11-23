@@ -49,14 +49,14 @@ export function pauseLayout(height:number,top:number,bottom:number){
  return {panel:{x:25,y,w:310,h},cat:{x:51,y:y+65,w:98,h:89},resumeY:y+170,optionsY:y+231};
 }
 export function settingsLayout(height:number,top:number,bottom:number){
- const h=336,y=top+(height-top-bottom-h)/2;
+ const h=354,y=top+(height-top-bottom-h)/2;
  const row=(rowY:number)=>({
-  card:{x:57,y:rowY,w:246,h:94},
-  toggle:{x:61,y:rowY,w:238,h:44},
-  lower:{x:63,y:rowY+44,w:50,h:50},
-  higher:{x:247,y:rowY+44,w:50,h:50},
+  card:{x:57,y:rowY,w:246,h:100},
+  toggle:{x:61,y:rowY,w:238,h:50},
+  lower:{x:63,y:rowY+50,w:50,h:50},
+  higher:{x:247,y:rowY+50,w:50,h:50},
  });
- return {panel:{x:40,y,w:280,h},music:row(y+68),sound:row(y+171),back:{x:59,y:y+278,w:242,h:46}};
+ return {panel:{x:40,y,w:280,h},music:row(y+68),sound:row(y+177),back:{x:59,y:y+290,w:242,h:50}};
 }
 export function assistLayout(height:number,top:number,bottom:number){
  const h=Math.min(448,height-top-bottom-24),y=top+(height-top-bottom-h)/2;

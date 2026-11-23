@@ -9,6 +9,16 @@ interface LegacyFeaturedQuestion {questionDate:string;listVersion:typeof FEATURE
 const PREVIOUS_FEATURED_TRAY_VERSION='featured-tray-list-v2';
 const previousFeaturedTrayLevels=[9,15,6,16,7,12,14,10,17,11] as const;
 export const FEATURED_TRAY_LIST_VERSION='featured-tray-list-v3';
+export const PREVIOUS_WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v1';
+export const FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v2';
+export const WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v3';
+const previousWindmillTrayLevels=[7,9,12,11,17,16,8] as const;
+const windmillTrayLevels=[
+ 10,22,13,29,17,16,8,
+ 7,27,31,19,14,48,11,
+ 12,36,18,40,23,54,15,
+ 9,33,20,45,26,60,42,
+] as const;
 // 每七盘由较短题开场，穿插遮挡与留格，末盘回到较松的节奏。
 const featuredTrayLevels=[
  9,22,13,31,17,40,11,
@@ -16,7 +26,7 @@ const featuredTrayLevels=[
  12,29,18,42,23,54,15,
  7,33,20,45,26,60,8,
 ] as const;
-type FeaturedTrayVersion=typeof PREVIOUS_FEATURED_TRAY_VERSION|typeof FEATURED_TRAY_LIST_VERSION;
+type FeaturedTrayVersion=typeof PREVIOUS_FEATURED_TRAY_VERSION|typeof FEATURED_TRAY_LIST_VERSION|typeof WINDMILL_TRAY_LIST_VERSION|typeof FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION|typeof PREVIOUS_WINDMILL_TRAY_LIST_VERSION;
 type FeaturedTrayLevelNumber=(typeof featuredTrayLevels|typeof previousFeaturedTrayLevels)[number];
 export interface FeaturedTrayQuestion {questionDate:string;listVersion:FeaturedTrayVersion;questionId:`main-${FeaturedTrayLevelNumber}`;}
 export type FeaturedQuestion=LegacyFeaturedQuestion|FeaturedTrayQuestion;
@@ -31,12 +41,21 @@ export interface AcceptedCompletion {event:CompletionEvent;completionDay:string;
 export interface DailyData {
  version:1;accountId:'local-development-account';pending:CompletionEvent[];accepted:AcceptedCompletion[];ticketGrants:string[];
  featuredRecords:Record<string,number>;active:{question:FeaturedQuestion;challengeId:string;snapshot:ChallengeSnapshot|null;tray?:FeaturedTrayRun}|null;
+ featuredCraftGoals?:Record<string,true>;
+ featuredCraftBests?:Record<string,number>;
 }
 export function emptyDailyData():DailyData {return {version:1,accountId:LOCAL_ACCOUNT_ID,pending:[],accepted:[],ticketGrants:[],featuredRecords:{},active:null};}
+function monthLengths(year:number){return [31,year%4===0&&(year%100!==0||year%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];}
 export function isDay(value:unknown):value is string {
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
- const [y,m,d]=value.split('-').map(Number),days=[31,y%4===0&&(y%100!==0||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
- return y>0&&m>=1&&m<=12&&d>=1&&d<=days[m-1];
+ const [y,m,d]=value.split('-').map(Number);
+ return y>0&&m>=1&&m<=12&&d>=1&&d<=monthLengths(y)[m-1];
+}
+export function previousDay(day:string){
+ const [year,month,date]=day.split('-').map(Number);
+ if(date>1)return `${day.slice(0,8)}${String(date-1).padStart(2,'0')}`;
+ if(month===1)return year>1?`${String(year-1).padStart(4,'0')}-12-31`:undefined;
+ return `${day.slice(0,4)}-${String(month-1).padStart(2,'0')}-${monthLengths(year)[month-2]}`;
 }
 export function featuredQuestion(day:string):LegacyFeaturedQuestion {
  if(!isDay(day))throw Error('invalid-featured-day');
@@ -44,10 +63,34 @@ export function featuredQuestion(day:string):LegacyFeaturedQuestion {
 }
 export function featuredTrayQuestion(day:string,listVersion:FeaturedTrayVersion=FEATURED_TRAY_LIST_VERSION):FeaturedTrayQuestion {
  if(!isDay(day))throw Error('invalid-featured-day');
- const index=Math.floor(Date.parse(`${day}T00:00:00Z`)/86400000);
- const deck=listVersion===PREVIOUS_FEATURED_TRAY_VERSION?previousFeaturedTrayLevels:featuredTrayLevels;
+ const [year,month,date]=day.split('-').map(Number),pastYears=year-1;
+ // 719162 is the number of days from 0001-01-01 to 1970-01-01.
+ const index=pastYears*365+Math.floor(pastYears/4)-Math.floor(pastYears/100)+Math.floor(pastYears/400)
+  +monthLengths(year).slice(0,month-1).reduce((sum,days)=>sum+days,0)+date-1-719162;
+ const decks={
+  [WINDMILL_TRAY_LIST_VERSION]:windmillTrayLevels,
+  [FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION]:windmillTrayLevels,
+  [PREVIOUS_WINDMILL_TRAY_LIST_VERSION]:previousWindmillTrayLevels,
+  [PREVIOUS_FEATURED_TRAY_VERSION]:previousFeaturedTrayLevels,
+  [FEATURED_TRAY_LIST_VERSION]:featuredTrayLevels,
+ };
+ const deck=decks[listVersion];
  const level=deck[(index%deck.length+deck.length)%deck.length];
  return {questionDate:day,listVersion,questionId:`main-${level}`};
+}
+export function isWindmillVersion(version:unknown){
+ return version===WINDMILL_TRAY_LIST_VERSION||version===FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION||version===PREVIOUS_WINDMILL_TRAY_LIST_VERSION;
+}
+export function completedWindmillQuestion(records:DailyData['featuredRecords'],day:string){
+ for(const version of [PREVIOUS_WINDMILL_TRAY_LIST_VERSION,FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION,WINDMILL_TRAY_LIST_VERSION] as const){
+  const question=featuredTrayQuestion(day,version);
+  if(records[featuredRecordKey(question)]!==undefined)return question;
+ }
+}
+export function scheduledWindmillQuestion(data:DailyData,day:string){
+ const active=data.active?.question;
+ if(active?.questionDate===day&&isFeaturedTrayQuestion(active)&&isWindmillVersion(active.listVersion))return active;
+ return completedWindmillQuestion(data.featuredRecords,day)??featuredTrayQuestion(day,WINDMILL_TRAY_LIST_VERSION);
 }
 export function scheduledFeaturedTrayQuestion(data:DailyData,day:string):FeaturedTrayQuestion {
  const active=data.active?.question;
@@ -82,7 +125,7 @@ function validEvent(value:unknown):value is CompletionEvent {
 function validQuestion(value:unknown):value is FeaturedQuestion {
  if(!object(value)||!isDay(value.questionDate))return false;
  if(value.listVersion===FEATURED_LIST_VERSION)return value.questionId==='placeholder-main-1';
- return (value.listVersion===PREVIOUS_FEATURED_TRAY_VERSION||value.listVersion===FEATURED_TRAY_LIST_VERSION)
+ return (value.listVersion===PREVIOUS_FEATURED_TRAY_VERSION||value.listVersion===FEATURED_TRAY_LIST_VERSION||isWindmillVersion(value.listVersion))
   &&value.questionId===featuredTrayQuestion(value.questionDate,value.listVersion).questionId;
 }
 function validFeaturedActive(value:unknown){
@@ -106,6 +149,10 @@ export function parseDailyData(value:unknown):DailyData {
   ||!Object.entries(value.featuredRecords).every(([key,n])=>{try{const q=JSON.parse(key);return Array.isArray(q)&&validQuestion({questionDate:q[0],listVersion:q[1],questionId:q[2]})&&q.length===3&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n%100===0;}catch{return false;}})
   ||value.active!==null&&!validFeaturedActive(value.active))throw Error('invalid-daily-data');
  const data=clone(value) as unknown as DailyData,ids=[...data.pending.map(e=>e.eventId),...data.accepted.map(r=>r.event.eventId)];
+ if(data.featuredCraftGoals!==undefined&&(!object(data.featuredCraftGoals)||Object.entries(data.featuredCraftGoals).some(([key,won])=>
+  won!==true||!Object.hasOwn(data.featuredRecords,key)||!isWindmillVersion(JSON.parse(key)[1]))))throw Error('invalid-featured-craft-goals');
+ if(data.featuredCraftBests!==undefined&&(!object(data.featuredCraftBests)||Object.entries(data.featuredCraftBests).some(([key,measure])=>
+  !Number.isSafeInteger(measure)||measure<3||!Object.hasOwn(data.featuredRecords,key)||!isWindmillVersion(JSON.parse(key)[1]))))throw Error('invalid-featured-craft-bests');
  if(new Set(ids).size!==ids.length||new Set(data.ticketGrants).size!==data.ticketGrants.length
   ||data.ticketGrants.some(key=>!data.accepted.some(row=>row.taskUnlocked&&key===dailyTicketKey(data.accountId,row.completionDay)&&distinctCompleted(data,row.completionDay)>=DAILY_TICKET_RULE.requiredDistinct)))throw Error('invalid-daily-receipts');
  return data;

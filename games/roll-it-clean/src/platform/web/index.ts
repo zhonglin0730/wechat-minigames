@@ -12,28 +12,50 @@ import {createWebMusic} from './music';
 import { loadWebArt } from './art';
 import type { WholeLevel } from '../../core/content';
 import { emptyWholeProgress,parseWholeProgress } from '../../core/whole-run';
+import type {WindmillData} from '../../core/windmill';
+declare const __WINDMILL_PREVIEW__:boolean;
+declare const __WINDMILL_DEMO__:boolean;
 function launch(whole?:WholeLevel,wholeIndex=0,definitions?:WholeLevel[]){
 const art=loadWebArt(),canvas=document.querySelector<HTMLCanvasElement>('#game')!,ctx=canvas.getContext('2d',{alpha:false})!;
 const overlay=document.getElementById('controls')!,status=document.getElementById('status')!;
 const root=document.getElementById('app')!;
-const edition=new URLSearchParams(location.search).get('levels');
+const params=new URLSearchParams(location.search),edition=params.get('levels');
 const levels=whole?whole.stages.map(s=>s.level):edition==='baseline'?baselineLevels:edition==='legacy'?legacyLevels:edition==='paper-v2'?paperMainLevels:defaultLevels;
 const suffix=levels===baselineLevels?':baseline':levels===defaultLevels?TRAY_MAIN_SAVE_SUFFIX:levels===paperMainLevels?PAPER_MAIN_SAVE_SUFFIX:'';
-const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix);
+const demoBuild=typeof __WINDMILL_DEMO__!=='undefined'&&__WINDMILL_DEMO__;
+const windmill=demoBuild?'demo':params.get('windmill')??(typeof __WINDMILL_PREVIEW__!=='undefined'&&__WINDMILL_PREVIEW__?'1':null);
+const windmillTrial=!whole&&levels===defaultLevels?(windmill==='1'||windmill==='demo'?'craft':windmill==='control'?'control':undefined):undefined;
+const trialSuffix=windmillTrial?`:windmill-${windmill==='demo'?'demo':windmillTrial}-v1`:'';
+const demoIndex=['1','2','3','4'].indexOf(params.get('day')??'1');
+const demoDay=windmillTrial&&windmill==='demo'?(['2026-11-23','2026-11-24','2026-11-25','2026-11-26'][demoIndex]??'2026-11-23'):undefined;
+const storage=createRecordStorage(whole?`${whole.progressSlot}:session:p1-06`:'roll-it-clean:save:v3'+suffix+trialSuffix);
 const separateSave=!!whole||levels===defaultLevels;
 const legacy=separateSave?{read:()=>undefined,write(){}}:createRecordStorage('roll-it-clean:records:v1'+suffix);
 const progress=loadProgress(storage,legacy,()=>whole?undefined:localStorage.getItem('sound'),levels.length,separateSave?undefined:createRecordStorage('roll-it-clean:save:v2'+suffix));
 const wholeStorage=whole?createRecordStorage(whole.progressSlot):undefined;
 let wholeProgress=emptyWholeProgress();
 if(wholeStorage&&progress.wholeProgress===undefined){try{wholeProgress=parseWholeProgress(wholeStorage.read());}catch(error){progress.loadIssue=error instanceof Error&&error.message==='unsupported-whole-progress'?'unsupported-save':'read-failed';}}
-const serverDay=()=>localServerDay(Date.now());
+const serverDay=()=>demoDay??localServerDay(Date.now());
 const music=createWebMusic();
 let pageVisible=!document.hidden;
 music.setVisible(pageVisible);
-const app=createExperience(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),music,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
+const app=createExperience(ctx,{art,progress,save:p=>saveProgress(storage,p),now:()=>performance.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>navigator.onLine),random:()=>Math.random(),sound:new PaperAudio(),music,windmillTrial,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,createSurface(w,h){const image=document.createElement('canvas'),dpr=Math.min(devicePixelRatio,2);image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);const c=image.getContext('2d')!;c.setTransform(dpr,0,0,dpr,0,0);return {image,ctx:c};}},levels,whole?{definition:whole,index:wholeIndex,count:definitions?.length??2,progress:wholeProgress,definitions}:undefined);
 window.addEventListener('online',()=>app.syncDaily());
 let signature='';
+const demoLinks=demoBuild?Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-demo-day]')):[];
+let demoDaysAvailable=0;
 function update(){const s=app.state();const controls=JSON.stringify(s.controls);
+ if(demoLinks.length){
+  const craft=s.progress.windmillData as WindmillData|undefined;
+  const available=craft?.placed?4:Math.min(3,(craft?.leaves?.length??0)+1);
+  if(available!==demoDaysAvailable){
+   demoDaysAvailable=available;
+   for(const [i,link] of demoLinks.entries()){
+    if(i<available){link.href=`?day=${i+1}`;link.removeAttribute('aria-disabled');}
+    else{link.removeAttribute('href');link.setAttribute('aria-disabled','true');}
+   }
+  }
+ }
  if(signature!==controls){
   const focusId=s.screen==='settings'&&overlay.contains(document.activeElement)?document.activeElement?.id:undefined;
   signature=controls;overlay.replaceChildren(...s.controls.map(c=>{

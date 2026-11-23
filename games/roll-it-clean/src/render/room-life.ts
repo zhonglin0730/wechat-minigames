@@ -52,7 +52,7 @@ const roomPlacements:Partial<Record<number,readonly Placement[]>>={
  3:[[10,2,65],[287,2,56],[267,-34,77],[10,-39,78]],
  4:[[20,0,68],[23,0,58,true],[280,2,69],[249,-35,91]],
  5:[[293,0,54],[251,4,61],[280,-35,61],[2,0,104]],
- 6:[[295,0,61],[291,-35,60],[256,1,61],[8,0,87]],
+ 6:[[295,0,61],[291,0,60],[256,1,61],[8,0,87]],
 };
 const interactions:Partial<Record<number,{slot:number;label:string;line:string}>>={
  1:{slot:1,label:sceneCopy.tapVase,line:sceneCopy.vaseLeaf},
@@ -87,6 +87,11 @@ function coasterPlacement(cat:Rect){
 export function roomInteractions(art:ArtAssets,ids:readonly string[],scene:number,cat:Rect,height:number){
  const main=primaryRoomProp(art,ids,scene,cat,height);
  const list=main?[main]:[];
+ if(scene===6&&hasKeepsakeArt(art,6)&&ids.includes('decor_c6_2')){
+  const prop=placedRect(roomPlacements[6]![1],cat,'memorial');
+  const rect={x:prop.x-3,y:prop.y-3,w:prop.w+6,h:Math.max(44,prop.h+6)};
+  list.push({id:'room-roof-lamp',slot:1,prop,rect,label:sceneCopy.tapLamp,line:sceneCopy.lampLit,sound:'chime'});
+ }
  if(scene===1&&art.images.keepsakes&&ids.includes('decor_c1_1')){
   const prop=coasterPlacement(cat);
   list.push({id:'room-coaster',slot:0,prop,rect:{x:prop.x-3,y:prop.y-5,w:prop.w+6,h:Math.max(48,prop.h+10)},label:sceneCopy.tapCoaster,line:sceneCopy.coasterPrint,sound:'flip'});
