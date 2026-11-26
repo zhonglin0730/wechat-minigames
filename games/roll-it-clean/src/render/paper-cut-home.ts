@@ -3,7 +3,6 @@ import type {Rect} from './layout';
 import {paperMaterial,paperTexture} from './paper';
 import type {CatId} from '../core/cat-collection';
 import {drawHomeCompanion,homeCompanionGesture} from './home-companions';
-import {rackDivider} from './storage-art';
 
 
 function polygon(c:CanvasContext,points:number[][]){
@@ -111,10 +110,6 @@ export function homeRack(c:CanvasContext,art:ArtAssets,r:Rect,time=0,reduced=fal
  const rackImage=art.images.homePaperRack;
  if(rackImage){
   c.drawImage(rackImage,r.x-4,r.y-3,r.w+8,r.h+6);
-  const sx=(r.w+8)/804,sy=(r.h+6)/165;
-  const eighth={x:r.x-4+697*sx,y:r.y-3+17*sy,w:90*sx,h:132*sy};
-  c.drawImage(rackImage,600,17,90,132,eighth.x,eighth.y,eighth.w,eighth.h);
-  rackDivider(c,art,eighth);
  }else drawRackFallback(c,art,r);
  if(reduced||time<440)return;
  const phase=Math.min(1,(time-440)/670);
@@ -157,7 +152,9 @@ function drawRackFallback(c:CanvasContext,art:ArtAssets,r:Rect){
   const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#bc9869');g.addColorStop(1,'#f5e8ca');c.fillStyle=g;c.fillRect(x,y,w,h);
   c.fillStyle='#fff1d7';c.fillRect(x+w,y,3,h);
   if(i<2)frontRoll(c,art,{x:x+2,y:y+2,w:w-4,h:h-4});
-  if(i===7)rackDivider(c,art,{x,y,w,h});
+  if(i===7){
+   c.fillStyle='#9ca979';c.fillRect(x,y,w,h);c.save();c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.quadraticCurveTo(x+w-2,y+17,x+w/2,y+19);c.quadraticCurveTo(x+2,y+17,x,y);c.closePath();c.shadowColor='#34442a77';c.shadowBlur=2;c.shadowOffsetY=2;c.fillStyle='#c4ce9b';c.fill();c.restore();
+  }
  }c.restore();
 }
 function frontRoll(c:CanvasContext,art:ArtAssets,{x,y,w,h}:Rect){

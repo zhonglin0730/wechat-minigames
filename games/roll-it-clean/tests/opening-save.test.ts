@@ -1,3 +1,4 @@
+import {campaignRounds} from '../src/content/campaign-rounds';
 import {describe,expect,it} from 'vitest';
 import {before81TrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeOpeningTrayMainLevels as oldDeck,trayMainLevels as newDeck} from '../src/content/tray-main';
 import {beforeClipLevel,parseMainTray} from '../src/core/main-tray';
@@ -28,7 +29,7 @@ describe('调整开局难度后续玩旧盘',()=>{
   expect(first.saved().mainTray).toMatchObject({current:{beforeWindow:true}});
   const cold=open(first.saved());
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({screen:'playing',ribbons:newDeck[level-1].ribbons,removed:[]});
+  expect(cold.app.state()).toMatchObject({screen:'playing',ribbons:campaignRounds(level)[0].ribbons,mainTray:{roundIndex:0},removed:[]});
  });
  it.each([{old:beforeVaseTrayMainLevels},{old:before81TrayMainLevels}])('花瓶段改盘后，继续使用当前挑战已记录的纸卷',({old})=>{
   const level=6,id=createStorageSolver(old[level-1]).solve()![0];
@@ -41,7 +42,7 @@ describe('调整开局难度后续玩旧盘',()=>{
   expect(first.saved().mainTray).toMatchObject({current:{beforeVase:true}});
   const cold=open(first.saved());
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({screen:'playing',ribbons:newDeck[level-1].ribbons,removed:[]});
+  expect(cold.app.state()).toMatchObject({screen:'playing',ribbons:campaignRounds(level)[0].ribbons,mainTray:{roundIndex:0},removed:[]});
  });
  it('上一次试玩中的第 81 关可接着玩，重开进入新盘',()=>{
   const old=before81TrayMainLevels[80],id=createStorageSolver(old).solve()![0];
@@ -55,7 +56,7 @@ describe('调整开局难度后续玩旧盘',()=>{
   const cold=open(first.saved());
   expect(cold.app.state().ribbons).toEqual(old.ribbons);
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({screen:'playing',elapsedMs:0,ribbons:newDeck[80].ribbons,removed:[]});
+  expect(cold.app.state()).toMatchObject({screen:'playing',elapsedMs:0,ribbons:campaignRounds(81)[0].ribbons,mainTray:{roundIndex:0},removed:[]});
  });
  it.each([2,3,4,5,6,7,9,18,21,54,100])('第 %i 关旧存档保留卷位、槽位和剩余用时，重玩后启用新盘',level=>{
   const old=oldDeck[level-1],id=createStorageSolver(old).solve()![0];
@@ -70,8 +71,11 @@ describe('调整开局难度后续玩旧盘',()=>{
   const cold=open(first.saved());
   expect(cold.app.state()).toMatchObject({screen:'playing',elapsedMs:2100,ribbons:old.ribbons,removed:[id]});
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({screen:'playing',elapsedMs:0,ribbons:newDeck[level-1].ribbons,removed:[]});
-  expect(parseMainTray(cold.saved().mainTray,newDeck).current?.beforeOpening).toBeUndefined();
+  expect(cold.app.state()).toMatchObject({screen:'playing',elapsedMs:0,ribbons:campaignRounds(level)[0].ribbons,mainTray:{roundIndex:0},removed:[]});
+  const updated=parseMainTray(cold.saved().mainTray,newDeck);
+  expect(updated.current?.beforeOpening).toBeUndefined();
+  expect(updated.bestTimes).toEqual({});
+  expect(updated.multiRoundRecords).toBe(true);
  });
  it('上一版含夹与无夹的第 31 关按各自原规则恢复',()=>{
   const id=oldDeck[30].clip![0];

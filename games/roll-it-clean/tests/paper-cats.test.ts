@@ -23,8 +23,8 @@ it('首页前两卷用印刷架图时，第三卷飞入和落位都取同一张�
  const art={images:{homePaperRack:rackImage},failed:[],status:'ready' as const};
  const rack={x:14,y:14,w:332,h:68};
  homeRack(ctx,art,rack,0);
- expect(drawImage).toHaveBeenCalledTimes(2);
- expect(drawImage.mock.calls[1]?.slice(0,5)).toEqual([rackImage,600,17,90,132]);
+ expect(drawImage).toHaveBeenCalledTimes(1);
+ expect(drawImage).toHaveBeenCalledWith(rackImage,10,11,340,74);
  for(const time of [700,1200]){
   drawImage.mockClear();
   homeRack(ctx,art,rack,time);

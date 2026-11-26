@@ -22,9 +22,10 @@ export function trayPlayLayout(height:number,top:number,bottom:number){
  const speech={x:148,y:companionY+6,w:192,h:62};
  return {board,rack,companion,speech,actions,compact};
 }
-export function trayHomeLayout(height:number,top:number,bottom:number){
- const compact=height-top-bottom<650;
- const startY=height-bottom-(compact?111:132);
+export function trayHomeLayout(height:number,top:number,bottom:number,reserveFooter=0){
+ const b=bottom+reserveFooter;
+ const compact=height-top-b<650;
+ const startY=height-b-(compact?111:132);
  const rackY=startY-(compact?83:101);
  const heroTop=top+24,heroH=rackY-heroTop+3;
  const wordmarkW=compact?Math.min(112,Math.max(98,heroH*.35)):171;
@@ -32,7 +33,7 @@ export function trayHomeLayout(height:number,top:number,bottom:number){
   hero:{x:0,y:heroTop,w:360,h:heroH},
   portrait:{x:-16,y:heroTop+heroH*(compact?.40:.34),w:188,h:heroH*.38},
   rack:{x:14,y:rackY,w:332,h:compact?56:68},
-  start:{x:18,y:startY,w:324,h:compact?65:75},linksY:height-bottom-45,statusY:startY-8};
+  start:{x:18,y:startY,w:324,h:compact?65:75},linksY:height-b-45,statusY:startY-8};
 }
 export function clearLayout(height:number,top:number,bottom:number){
  const h=Math.min(620,height-top-bottom-24),y=top+(height-top-bottom-h)/2,compact=h<500;

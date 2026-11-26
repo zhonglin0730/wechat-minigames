@@ -1,7 +1,7 @@
 import { polygonBounds, paperPolygon, pathPolygon, polygonsOverlap } from './geometry';
 export type Ribbon = { id: string; x: number; y: number; length: number; width: number; axis: 'h' | 'v'; from: 'start' | 'end'; color: number; z: number; angle?: number; kraft?: true };
 export type ClipPair = readonly [string,string];
-export type Level = { id: number; ribbons: Ribbon[]; clip?: ClipPair; clips?: readonly ClipPair[] };
+export type Level = { id: number; ribbons: Ribbon[]; liftAfterRoll?: true; clip?: ClipPair; clips?: readonly ClipPair[] };
 export function clipPairs(level:Level):readonly ClipPair[] {
  return level.clip?[level.clip,...(level.clips??[])]:level.clips??[];
 }
@@ -23,8 +23,11 @@ export function exitPath(r: Ribbon) { return polygonBounds(pathPolygon(r)); }
 export function ribbonObstruction(level: Level, id: string, removed: ReadonlySet<string>) {
  const r=level.ribbons.find(r=>r.id===id);
  if(!r || removed.has(id)) return {covered:[] as Ribbon[],path:[] as Ribbon[]};
- const p=pathPolygon(r), remaining=level.ribbons.filter(b=>b.id!==id&&!removed.has(b.id));
- return {covered:remaining.filter(b=>b.z>r.z&&overlaps(r,b)),path:remaining.filter(b=>polygonsOverlap(p,paperPolygon(b)))};
+ const remaining=level.ribbons.filter(b=>b.id!==id&&!removed.has(b.id));
+ const covered=remaining.filter(b=>b.z>r.z&&overlaps(r,b));
+ if(level.liftAfterRoll)return {covered,path:[] as Ribbon[]};
+ const path=pathPolygon(r);
+ return {covered,path:remaining.filter(b=>polygonsOverlap(path,paperPolygon(b)))};
 }
 export function obstruction(level:Level,id:string,removed:ReadonlySet<string>){
  const own=ribbonObstruction(level,id,removed);

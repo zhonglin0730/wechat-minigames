@@ -26,7 +26,7 @@ let bests=host.records??{},delta=0,newRecord=false,storageSaved=true;
 let scoring=createScore();const effects=createEffects();
 const colors=ribbonColors;
 const tones=colors.map(color=>{const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));const mix=(amount:number)=>'#'+rgb.map(v=>Math.round(amount<0?v*(1+amount):v+(255-v)*amount).toString(16).padStart(2,'0')).join('');return {shade:mix(-.25),light:mix(.17)};});
-let index=0,removed=new Set<string>(),rolls=new Map<string,number>(),shake={id:'',time:-9999},highlights=new Map<string,number>(),winAt=Infinity;
+let index=0,removed=new Set<string>(),rolls=new Map<string,number>(),shake={id:'',time:-9999},highlights=new Map<string,number>(),unlockedAt=new Map<string,number>(),winAt=Infinity;
 const blockedGuideMs=1600;
 let pathHint:{r:Ribbon;time:number;exit:Point;contacts:{id:string;point:Point;distance:number}[]}|undefined;
 let blockedFeedback:{reason:keyof typeof blockedCopy;time:number}|undefined;
@@ -42,7 +42,7 @@ let width=360,height=620,layout=fitBoard(levels[0].ribbons,width,height,host.boa
 let tutorial=false;
 function setTutorial(value:boolean){tutorial=value;}
 // 只重建盘面和瞬态；跨幕时沿用同一计分/误卷实例。
-function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();afterimages.clear();hitCache=undefined;highlights.clear();pathHint=undefined;blockedFeedback=undefined;blockedTag=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height,host.boardPadding);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));covers.clear();reveals.clear();for(const r of ordered)if(r.kraft)covers.set(r.id,kraftCovers(levels[n],r));}
+function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();afterimages.clear();hitCache=undefined;highlights.clear();unlockedAt.clear();pathHint=undefined;blockedFeedback=undefined;blockedTag=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height,host.boardPadding);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));covers.clear();reveals.clear();for(const r of ordered)if(r.kraft)covers.set(r.id,kraftCovers(levels[n],r));}
 function start(n:number,snapshot?:GameSnapshot){mistakes=createMistakes(host.ruleLevel??host.staged?.ruleLevel??levels[n].id,snapshot);hintUsed=snapshot?.hint.used??false;delta=0;newRecord=false;scoring=createScore(snapshot);setBoard(n,snapshot?.remaining);continueHint=snapshot?.continue.target;hintTarget=snapshot?.hint.target;if(snapshot?.whole){stageCleared=!snapshot.remaining.length;if(snapshot.whole.phase==='completed'){mistakes.complete();won=true;}}host.update();}
 function advanceStage(){if(!host.staged||!stageCleared||index+1>=levels.length||mistakes.state().failed)return false;setBoard(index+1);mistakes.changed();hintTarget=undefined;host.update();return true;}
 function rollsFinishAt(){return host.reducedMotion?host.now():Math.max(...ordered.filter(r=>rolls.has(r.id)).map(r=>rolls.get(r.id)!+rollDuration(r.length)));}
@@ -66,8 +66,9 @@ function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,remo
  }
  if(host.onMove?.(r.id,true)===false)return false;
  blockedFeedback=undefined;mistakes.changed();continueHint=undefined;hintTarget=undefined;
- const taken=partner?[r.id,partner]:[r.id];for(const id of taken){scoring.success();highlights.delete(id);reveals.delete(id);if(!host.reducedMotion)rolls.set(id,now);}
+ const taken=partner?[r.id,partner]:[r.id];for(const id of taken){scoring.success();highlights.delete(id);unlockedAt.delete(id);reveals.delete(id);if(!host.reducedMotion)rolls.set(id,now);}
  const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;
+ if(!host.reducedMotion)for(const id of result.unlocked)unlockedAt.set(id,now);
  let peeled=false;
  for(const [id,cover] of covers){
   if(removed.has(id)||!cover.some(p=>taken.includes(p.id))||covered(id,removed))continue;
@@ -154,9 +155,18 @@ function ribbon(r:Ribbon,now:number,pressed=false,night?:NightSkyEdge){const pos
   kraftPeel(ctx,host.art,{x:-radius,y:0,w:r.length+radius,h:r.width},t);
  }
  ctx.restore();
- const hinted=r.id===continueHint||r.id===hintTarget,marked=highlights.get(r.id);
+ const hinted=r.id===continueHint||r.id===hintTarget,marked=highlights.get(r.id),unlocked=unlockedAt.get(r.id);
  const opacity=hinted?1:marked===undefined?0:warningOpacity(now-marked);
- if(opacity>0){const points=paperPolygon(r);ctx.save();ctx.globalAlpha=opacity;ctx.strokeStyle='#fff7cf';ctx.shadowColor='#73492c';ctx.shadowBlur=3;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}}
+ const unlockGlow=unlocked!==undefined&&now-unlocked<320?Math.sin(((now-unlocked)/320)*Math.PI)*.45:0;
+ if(opacity>0||unlockGlow>0){
+  const points=paperPolygon(r);ctx.save();
+  ctx.globalAlpha=Math.max(opacity,unlockGlow);
+  ctx.strokeStyle=opacity>0?'#fff7cf':'#fff5cf';
+  ctx.shadowColor=opacity>0?'#73492c':'#e8be6a';
+  ctx.shadowBlur=opacity>0?3:5;
+  ctx.lineWidth=opacity>0?4:2.5;
+  ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();
+ }}
 function headPoint(r:Ribbon){return paperPoint(r,r.from==='start'?3:r.length-3,r.width/2);}
 function warningOpacity(age:number){return Math.max(0,Math.min(1,(blockedGuideMs-age)/360));}
 function exitWarning(r:Ribbon,blockers:Ribbon[],time:number){

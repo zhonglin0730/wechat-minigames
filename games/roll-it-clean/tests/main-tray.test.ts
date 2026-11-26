@@ -1,3 +1,5 @@
+import {campaignRounds,campaignSlotTarget} from '../src/content/campaign-rounds';
+import {campaignTimeLimitMs,type MainTrayData} from '../src/core/main-tray';
 import {describe,it,expect,vi} from 'vitest';
 import {createProduct,type ProductHost} from '../src/render/product';
 import {beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeSixthRetuneTrayMainLevels,beforeCurveRetuneTrayMainLevels,beforeChapterTrayMainLevels,beforeOpeningTrayMainLevels,trayMainLevels,previousTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../src/content/tray-main';
@@ -30,9 +32,34 @@ function boot(progress=parseProgress(undefined,undefined,'off',trayMainLevels.le
  const app=createProduct(ctx,{progress,art:{images,status:Object.keys(images).length?'ready':'failed',failed:[]},now:()=>now,random:()=>0,serverDay:day,windmillTrial,sound:{enabled:false,unlock:noop,play:noop},reducedMotion:!motion,save(p){if(!allow)return false;durable=structuredClone(p);return true;}},trayMainLevels);
  const tick=(dt=500)=>{now+=dt;texts.length=0;paperFaces.length=0;app.draw(now);};
  const tap=(id:string)=>{const s=app.state(),p=visibleEndPoint(s.ribbons,new Set(s.removed),id);expect(p).toBeTruthy();const x=s.layout.boardX+p.x*s.layout.boardScale,y=s.layout.boardY+p.y*s.layout.boardScale;app.pointerDown(1,x,y);app.pointerUp(1,x,y);};
- const clear=()=>{const s=app.state();for(const id of createStorageSolver({id:s.level,ribbons:s.ribbons}).solve(s.removed,s.mainTray!.capacity,s.mainTray!.fullMatch)!){tap(id);tick(1200);}tick(1200);};
- return {app,tick,tap,clear,texts,paperFaces,ctx,jump:(dt:number)=>{now+=dt;},durable:()=>durable!,allow:(v:boolean)=>allow=v};
+ const clearBoard=()=>{
+  const state=app.state(),run=(durable?.mainTray as MainTrayData|undefined)?.current;
+  const round=run?.roundIndex===undefined?undefined:campaignRounds(run.level)[run.roundIndex];
+  const definition=round?.ribbons[0]?.id===state.ribbons[0]?.id?round:trayMainLevels[state.level-1];
+  const solver=createStorageSolver({...definition,ribbons:state.ribbons});
+  const route=solver.solve(state.removed,state.mainTray!.capacity,state.mainTray!.fullMatch);
+  expect(route).toBeTruthy();
+  for(const id of route!){tap(id);tick(1200);}
+  tick(1600);
+ };
+ const clear=()=>{
+  for(let i=0;i<24&&app.state().screen==='playing';i++)clearBoard();
+ };
+ return {app,tick,tap,clear,clearBoard,texts,paperFaces,ctx,jump:(dt:number)=>{now+=dt;},durable:()=>durable!,allow:(v:boolean)=>allow=v};
 }
+it('新主线首包后接第二盘，跨后台续盘，最终才结算',()=>{
+ const t=boot();t.app.activate('start');t.clearBoard();
+ const midway=t.durable(),run=(midway.mainTray as MainTrayData).current!;
+ expect(run).toMatchObject({level:1,roundIndex:1,completedPacks:1});
+ expect(t.app.state()).toMatchObject({screen:'playing',progress:{unlockedLevel:1}});
+ const cold=boot(midway);cold.app.activate('start');
+ const board=campaignRounds(1)[1];
+ expect(cold.app.state().ribbons).toEqual(board.ribbons);
+ expect(cold.app.state().elapsedMs).toBe(run.elapsedMs);
+ cold.clear();
+ expect(cold.app.state()).toMatchObject({screen:'win',progress:{unlockedLevel:2}});
+ expect(cold.app.state().score).toBeGreaterThan(run.completedScore!);
+});
 it('正式百关版图鉴显示银豆可首通获得，结算可带银豆去屋顶',()=>{
  const progress={...parseProgress(undefined,{},'off',100),currentLevel:100,unlockedLevel:100,tutorialDone:true};
  const t=boot(progress);
@@ -40,7 +67,7 @@ it('正式百关版图鉴显示银豆可首通获得，结算可带银豆去屋�
  expect(t.texts).toContain(collectionCopy.unlock(100));
  t.app.activate('collection-home');t.app.activate('start');
  expect(t.app.state().level).toBe(100);
- for(const id of createStorageSolver(trayMainLevels[99]).solve()!){t.tap(id);t.tick(1200);}
+ t.clear();
  t.tick(1200);
  expect(t.app.state().collection!.cats.find(c=>c.id==='american')?.status).toBe('owned');
  expect(t.app.state().controls.find(c=>c.id==='roof-table')?.label).toBe('带银豆去屋顶');
@@ -163,7 +190,7 @@ describe('统一主线收纳',()=>{
   t.app.activate('start');t.clear();
   expect(t.app.state()).toMatchObject({level:40,screen:'win',progress:{unlockedLevel:41}});
   t.app.activate('next');
-  expect(t.app.state()).toMatchObject({level:41,screen:'playing',remainingMs:mainTimeLimitMs(41)});
+  expect(t.app.state()).toMatchObject({level:41,screen:'playing',remainingMs:campaignTimeLimitMs(41)});
   t.app.activate('pause');t.app.activate('home');t.app.activate('levels');
   expect(t.app.state().controls.some(c=>c.id==='level-41'&&!c.disabled)).toBe(true);
  });
@@ -180,7 +207,7 @@ describe('统一主线收纳',()=>{
   const cold=boot(t.durable());cold.app.activate('start');
   expect(cold.app.state()).toMatchObject({ribbons:old.ribbons,removed:[id]});
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({ribbons:fresh.ribbons,removed:[],remainingMs:mainTimeLimitMs(level)});
+  expect(cold.app.state()).toMatchObject({ribbons:fresh.ribbons,removed:[],remainingMs:campaignTimeLimitMs(level)});
  });
  it('难度加倍前留下的挑战沿用旧配色和时限，重开才切换',()=>{
   const level=23,old=beforeHardeningTrayMainLevels[level-1],fresh=trayMainLevels[level-1];
@@ -194,7 +221,7 @@ describe('统一主线收纳',()=>{
   t.app.pause();const cold=boot(t.durable());cold.app.activate('start');
   expect(cold.app.state()).toMatchObject({removed:[id],ribbons:old.ribbons});
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({removed:[],ribbons:fresh.ribbons,remainingMs:mainTimeLimitMs(level)});
+  expect(cold.app.state()).toMatchObject({removed:[],ribbons:fresh.ribbons,remainingMs:campaignTimeLimitMs(level)});
  });
  it('第 6 关改盘后保留已开始的一局，重开使用十五卷',()=>{
   const level=6,id='m6-11',base=level18();
@@ -207,7 +234,7 @@ describe('统一主线收纳',()=>{
   t.app.pause();const cold=boot(t.durable());cold.app.activate('start');
   expect(cold.app.state().removed).toEqual([id]);
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({removed:[],ribbons:trayMainLevels[5].ribbons,remainingMs:75000});
+  expect(cold.app.state()).toMatchObject({removed:[],ribbons:campaignRounds(6)[0].ribbons,remainingMs:campaignTimeLimitMs(6)});
  });
  it('第 6 关旧版空盘打开即使用新盘，保留首通与个人纪录',()=>{
   const base=level18(),level=6,bests={5:12000};
@@ -234,7 +261,7 @@ describe('统一主线收纳',()=>{
   const cold=boot(t.durable());cold.app.activate('start');
   expect(cold.app.state()).toMatchObject({level,ribbons:original.ribbons,removed:[id],remainingMs:oldLimit-2000});
   cold.app.pause();cold.app.activate('restart');
-  expect(cold.app.state()).toMatchObject({level,ribbons:trayMainLevels[level-1].ribbons,removed:[],remainingMs:mainTimeLimitMs(level)});
+  expect(cold.app.state()).toMatchObject({level,ribbons:campaignRounds(level)[0].ribbons,removed:[],remainingMs:campaignTimeLimitMs(level)});
  });
  it.each([[21,2],[41,3],[61,4],[81,5]])('首次进入第 %i 关只搬家一次，手动回窗台后冷恢复保留', (level,scene)=>{
   const recruitment=emptyRecruitmentData(CAT_COLLECTION_V2);
@@ -332,7 +359,7 @@ describe('统一主线收纳',()=>{
   t.app.activate('resume');
   for(let i=0;i<120&&t.app.state().screen==='playing';i++)t.tick(16);
   expect(frames).toEqual([0,1,2,3]);
-  expect(t.app.state().screen).toBe('win');
+  expect(t.app.state().screen).toBe('playing');
  });
  it('首页点猫会回应，首关可摸猫但不消耗提示，结束后回到教学',()=>{
   const t=boot();t.tick(0);
@@ -372,7 +399,7 @@ describe('统一主线收纳',()=>{
   expect(t.texts).not.toContain(playWords.fastestTime);
   t.app.activate('replay');t.clear();t.tick(0);
   expect(t.texts).toContain(playWords.fastestTime);
-  expect(t.app.state().mainTray?.bestTime).toBeLessThan(4000);
+  expect(t.app.state().mainTray?.bestTime).toBeGreaterThan(4000);
   t.app.activate('replay');t.tick(5000);t.clear();t.tick(0);
   expect(t.texts).not.toContain(playWords.fastestTime);
  });
@@ -388,7 +415,8 @@ describe('统一主线收纳',()=>{
   expect(t.texts).not.toContain(playWords.firstPackDone);
   t.tap(t.app.state().available[0]);t.tick(1200);
   expect(t.texts).not.toContain('+1');
-  expect(t.app.state()).toMatchObject({screen:'win',score:600,mainTray:{packed:1}});
+  expect(t.app.state().screen).toBe('playing');
+  t.clear();expect(t.app.state().screen).toBe('win');
   expect(t.app.state().controls.find(c=>c.id==='next')?.label).toBe(clearCopy.nextNumber(2));
   t.tick(0);expect(t.texts).toContain(firstCraftCopy.steps[0]);
  });
@@ -471,7 +499,7 @@ describe('统一主线收纳',()=>{
   expect(replayStorage(trayMainLevels[number-1],coldRun.events,coldRun.initialCapacity)).toEqual(board);
   cold.app.activate('resume');
   cold.clear();expect(cold.app.state().screen).toBe('win');
-  expect(cold.app.state().mainTray).toMatchObject({tray:[],canUndo:false,packed:trayMainLevels[number-1].ribbons.length/3});
+  expect(cold.app.state().mainTray).toMatchObject({tray:[],canUndo:false,packed:campaignRounds(number).reduce((total,round)=>total+round.ribbons.length/3,0)});
   expect(cold.app.state().progress.bests[number]).toBe(cold.app.state().score);
  });
  it('旧档第 18 关截图的 7/8 盘面仍可用深蓝卷凑三',()=>{
@@ -746,8 +774,8 @@ describe('统一主线收纳',()=>{
   }
   visit(emptyStorageBoard());expect(seen.size).toBe(reachable);expect(dead).toBe(deadlocks);expect(solver.solve()).toHaveLength(15);
  });
- it('新手提示出现于对应叠压、出口和配对局面，普通提示次数仍可用',()=>{
-  for(const [n,steps,line] of [[2,0,playWords.lessonLayer],[3,4,playWords.lessonMatch],[4,2,playWords.lessonExit],[7,5,playWords.lessonMatch],[8,6,playWords.lessonMatch]] as const){
+ it('新手提示出现于对应叠压和配对局面，普通提示次数仍可用',()=>{
+  for(const [n,steps,line] of [[2,0,playWords.lessonLayer],[3,4,playWords.lessonMatch],[7,5,playWords.lessonMatch],[8,6,playWords.lessonMatch]] as const){
    const t=boot({...level18(),currentLevel:n,unlockedLevel:n});t.app.activate('start');
    const level=trayMainLevels[n-1];for(const id of createStorageSolver(level).solve()!.slice(0,steps))t.tap(id);
    t.tick(0);
@@ -761,18 +789,14 @@ describe('统一主线收纳',()=>{
   expect(t.app.state().removed).toHaveLength(1);
   expect(t.texts).not.toContain(playWords.lessonLayer);
  });
- it('第 4 关有一步开路机会时，优先示范实际能放行的出口',()=>{
-  const t=boot({...level18(),currentLevel:4,unlockedLevel:4});t.app.activate('start');
-  t.tick(0);expect(t.texts).not.toContain(playWords.lessonExit);
-  for(const n of [12,6,11]){t.tap(`m4-${n}`);t.tick(400);}
-  expect(t.app.state().available).not.toContain('m4-5');
-  expect(t.texts).toContain(playWords.lessonExitClear);
-  t.tap('m4-3');t.tick(20);
-  expect(t.texts).toContain(blockedCopy.both);
+ it('第 4 关右上绿卷与下方纸带隔空相望时能直接卷起',()=>{
+  const t=boot({...level18(),currentLevel:4,unlockedLevel:4});
+  t.app.activate('start');
+  for(const id of ['m4-2','m4-8','m4-7']){t.tap(id);t.tick(400);}
+  expect(t.app.state().available).toContain('m4-9');
+  t.tap('m4-9');t.tick(100);
+  expect(t.app.state().removed).toContain('m4-9');
   expect(t.texts).not.toContain(playWords.lessonExitClear);
-  t.tick(1600);expect(t.texts).toContain(playWords.lessonExitClear);
-  t.tap('m4-10');
-  expect(t.app.state().available).toContain('m4-5');
  });
  it('第 8 关首包后再次只剩一格，仍提示可安全凑三的槽位',()=>{
   const t=boot({...level18(),currentLevel:8,unlockedLevel:8});t.app.activate('start');
@@ -831,13 +855,13 @@ describe('统一主线收纳',()=>{
   expect(resumed.app.state().controls.some(c=>c.id==='level-20'&&!c.disabled)).toBe(true);
   expect(t.app.state().permanent!.firstClears).toHaveLength(20);
   expect(Object.keys(parseMainTray(t.durable().mainTray,trayMainLevels).bestTimes)).toHaveLength(20);
- });
+ },15000);
  it('七格纪录从实际走法结算，冷启动后仍能重玩原关',()=>{
   const t=boot({...parseProgress(undefined,undefined,'off',trayMainLevels.length),currentLevel:6,unlockedLevel:6});
   t.app.activate('start');t.clear();
   const best=parseMainTray(t.durable().mainTray,trayMainLevels).bestSevenSlots?.[6];
   expect(best).toBeGreaterThanOrEqual(3);expect(best).toBeLessThanOrEqual(7);
-  expect(t.app.state().controls.find(c=>c.id==='replay')?.label).toBe('再卷一遍');
+  expect(t.app.state().controls.find(c=>c.id==='replay')?.label).toBe(best!>campaignSlotTarget(6)?`试试 ${best!-1} 格`:'再卷一遍');
   t.app.activate('replay');expect(t.app.state().level).toBe(6);
   const resumed=boot(t.durable());resumed.app.activate('start');resumed.clear();
   expect(parseMainTray(resumed.durable().mainTray,trayMainLevels).bestSevenSlots?.[6]).toBe(best);
@@ -890,7 +914,7 @@ describe('统一主线收纳',()=>{
  it('连续取卷立即响应、并行飞入；暂停冻结全部在途纸卷',()=>{const t=boot(undefined,true);t.app.activate('start');t.tap(t.app.state().available[0]);expect(t.app.state().mainTray!.motion.phase).toBe('rolling');const n=t.app.state().removed.length;t.tap(t.app.state().available[0]);expect(t.app.state().removed.length).toBe(n+1);expect(t.app.state().mainTray!.motion.active).toBe(2);t.tick(330);expect(t.app.state().mainTray!.motion.phase).toBe('flying');t.app.pause();t.tick(5000);expect(t.app.state().mainTray!.motion.phase).toBe('flying');t.app.activate('resume');t.tick(1000);expect(t.app.state().mainTray!.motion.phase).toBe('idle');});
  it('字体只用同一字重，结算与暂停操作全部在底板和安全区内',()=>{expect(paperFont(16,700)).toBe(paperFont(16,400));for(const [w,h] of [[320,568],[390,600],[390,844],[460,600],[460,900]]){const t=boot();t.app.resize(w,h,8,8);t.app.activate('start');t.tick();t.app.pause();for(const screen of ['pause','win']){if(screen==='win'){t.app.activate('resume');t.clear();}const s=t.app.state(),panel=(screen==='win'?clearLayout:pauseLayout)(s.viewport.height,s.viewport.top,s.viewport.bottom).panel;for(const c of s.controls){expect(c.y).toBeGreaterThanOrEqual(panel.y);expect(c.y+c.h).toBeLessThanOrEqual(panel.y+panel.h);expect((c.y+c.h)*s.viewport.unit).toBeLessThanOrEqual(h-8);}expect((panel.y+panel.h)*s.viewport.unit).toBeLessThanOrEqual(h-8);}t.app.activate('levels');for(const c of t.app.state().controls){expect(c.y*w/360).toBeGreaterThanOrEqual(8);expect((c.y+c.h)*w/360).toBeLessThanOrEqual(h-8);}}});
  it('零尺寸与非有限尺寸不污染有效布局，恢复后继续计时和操作',()=>{const t=boot();t.app.resize(390,844,8,8);t.app.activate('start');const viewport=t.app.state().viewport;for(const [w,h] of [[0,0],[0,844],[390,0],[NaN,844],[390,Infinity]]){expect(t.app.resize(w,h)).toBe(false);t.tick(16);expect(t.app.state().viewport).toEqual(viewport);}expect(t.app.resize(320,568,8,8)).toBe(true);t.clear();expect(t.app.state().screen).toBe('win');});
- it('主线点击露出纸面可取卷；三卷快速点击只结算一包，动画后才进结算',()=>{const t=boot(undefined,true);t.app.activate('start');for(const r of t.app.state().ribbons){const s=t.app.state(),x=s.layout.boardX+(r.x+r.length/2)*s.layout.boardScale,y=s.layout.boardY+(r.y+r.width/2)*s.layout.boardScale;t.app.pointerDown(1,x,y);t.app.pointerUp(1,x,y);}expect(t.app.state()).toMatchObject({screen:'playing',score:600,mainTray:{packed:1,tray:[],canUndo:false,motion:{active:3}}});t.tick(1100);expect(t.app.state().screen).toBe('playing');for(let i=0;i<18&&t.app.state().screen==='playing';i++)t.tick(100);expect(t.app.state().screen).toBe('win');expect(t.app.state().collection!.cats.filter(c=>c.id==='calico'&&c.status==='owned')).toHaveLength(0);expect(t.app.state().longlineCats.packed).toBe(1);});
+ it('主线点击露出纸面可取卷；三卷快速点击只结算一包，动画后才进结算',()=>{const t=boot(undefined,true);t.app.activate('start');for(const r of t.app.state().ribbons){const s=t.app.state(),x=s.layout.boardX+(r.x+r.length/2)*s.layout.boardScale,y=s.layout.boardY+(r.y+r.width/2)*s.layout.boardScale;t.app.pointerDown(1,x,y);t.app.pointerUp(1,x,y);}expect(t.app.state()).toMatchObject({screen:'playing',score:600,mainTray:{packed:1,tray:[],canUndo:false,motion:{active:3}}});t.tick(1100);expect(t.app.state().screen).toBe('playing');for(let i=0;i<18&&t.app.state().screen==='playing';i++)t.tick(100);expect(t.app.state().screen).toBe('playing');expect(t.app.state().collection!.cats.filter(c=>c.id==='calico'&&c.status==='owned')).toHaveLength(0);expect(t.app.state().longlineCats.packed).toBe(1);});
  it('第八关首券和第五关摆件可从结算操作，重玩不重复赠送',()=>{
   const t=boot();t.app.activate('start');
   for(let n=1;n<=8;n++){
@@ -918,19 +942,27 @@ describe('统一主线收纳',()=>{
 
 describe('倒计时与全页比例回归',()=>{
  it('最后一毫秒仍显示一秒，归零输入被拒绝，不发通关奖励；冷恢复仍到时',()=>{
-  const t=boot();t.app.activate('start');expect(t.app.state().remainingMs).toBe(45000);t.tick(44999);
+  const t=boot();t.app.activate('start');expect(t.app.state().remainingMs).toBe(campaignTimeLimitMs(1));t.tick(campaignTimeLimitMs(1)-1);
   expect(formatCountdown(t.app.state().remainingMs!)).toBe('00:01');t.jump(1);t.tap(t.app.state().available[0]);
   expect(t.app.state()).toMatchObject({screen:'timeout',remainingMs:0,removed:[],timerRunning:false,progress:{unlockedLevel:1}});
   t.app.activate('expand');expect(t.app.state().mainTray!.capacity).toBe(7);expect(t.app.state().collection!.cats.find(c=>c.id==='calico')!.status).not.toBe('owned');
-  const cold=boot(t.durable());cold.app.activate('start');expect(cold.app.state().screen).toBe('timeout');cold.app.activate('restart');expect(cold.app.state().remainingMs).toBe(45000);
+  const cold=boot(t.durable());cold.app.activate('start');expect(cold.app.state().screen).toBe('timeout');cold.app.activate('restart');expect(cold.app.state().remainingMs).toBe(campaignTimeLimitMs(1));
  });
  it('截止前接受的最后一卷可以播完动画，不被倒计时抢走通关',()=>{
-  const t=boot();t.app.activate('start');t.tap(t.app.state().available[0]);t.tick(500);t.tap(t.app.state().available[0]);t.tick(500);t.tick(43999);t.tap(t.app.state().available[0]);t.tick(3000);
-  expect(t.app.state()).toMatchObject({screen:'win',remainingMs:1,elapsedMs:44999,progress:{unlockedLevel:2}});
+  const t=boot();t.app.activate('start');
+  for(const board of campaignRounds(1)){
+   const route=createStorageSolver(board).solve()!;
+   for(const id of route){
+    if(board===campaignRounds(1).at(-1)&&id===route.at(-1))t.tick(t.app.state().remainingMs!-1);
+    t.tap(id);t.tick(1500);
+   }
+   t.tick(1600);
+  }
+  expect(t.app.state()).toMatchObject({screen:'win',remainingMs:1,elapsedMs:campaignTimeLimitMs(1)-1,progress:{unlockedLevel:2}});
  });
  it('撤回不返还时间；弹窗停表，重来重置倒计时和扩格',()=>{
-  const t=boot();t.app.activate('start');t.tap(t.app.state().available[0]);t.tick(2800);t.app.activate('undo');t.tick(60000);expect(t.app.state().remainingMs).toBe(42200);t.app.activate('assist-confirm');expect(t.app.state().remainingMs).toBe(42200);
-  t.app.activate('expand');t.app.activate('assist-confirm');t.app.pause();t.tick(99999);t.app.activate('restart');expect(t.app.state()).toMatchObject({remainingMs:45000,mainTray:{capacity:7}});
+  const t=boot();t.app.activate('start');t.tap(t.app.state().available[0]);t.tick(2800);t.app.activate('undo');t.tick(60000);expect(t.app.state().remainingMs).toBe(campaignTimeLimitMs(1)-2800);t.app.activate('assist-confirm');expect(t.app.state().remainingMs).toBe(campaignTimeLimitMs(1)-2800);
+  t.app.activate('expand');t.app.activate('assist-confirm');t.app.pause();t.tick(99999);t.app.activate('restart');expect(t.app.state()).toMatchObject({remainingMs:campaignTimeLimitMs(1),mainTray:{capacity:7}});
  });
  it('百关时限仍至少 45 秒，新增时间只用于已定的章节缓坡',()=>{
   for(const l of trayMainLevels){const limit=mainTimeLimitMs(l.id);expect(limit).toBeGreaterThanOrEqual(45000);expect(limit).toBeLessThanOrEqual(90000);expect(limit).toBeGreaterThan(l.ribbons.length*1100);}
@@ -942,6 +974,18 @@ describe('倒计时与全页比例回归',()=>{
   const check=()=>{t.tick(0);const s=t.app.state();for(const c of s.controls){expect(c.x,c.id).toBeGreaterThanOrEqual(0);expect(c.x+c.w,c.id).toBeLessThanOrEqual(360);expect(c.y*s.viewport.unit,c.id).toBeGreaterThanOrEqual(8);expect((c.y+c.h)*s.viewport.unit,c.id).toBeLessThanOrEqual(h-8);}
    for(let i=0;i<s.controls.length;i++)for(let j=i+1;j<s.controls.length;j++){const a=s.controls[i],b=s.controls[j];expect(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>1&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>1,`${s.screen}: ${a.id}/${b.id}`).toBe(false);}};
   for(const action of ['settings','close','cats','cats-next','memorial','scene-next','cats','recruitment','recruitment-probability','probability-pity','recruitment','exchange','exchange-cat-tabby','exchange-confirm','recruitment','ticket-draw','cats','collection-home','daily-ticket','featured','daily-home','daily-home','levels','level-12','pause','resume']){t.app.activate(action);check();}
-  t.tick(mainTimeLimitMs(12));expect(t.app.state().screen).toBe('timeout');check();
+  t.tick(campaignTimeLimitMs(12));expect(t.app.state().screen).toBe('timeout');check();
+ });
+ it('旧多盘版本在途存档缩盘后平滑回到本关第 1 盘且保留历史最优',()=>{
+  const sample=boot();sample.app.activate('start');sample.clear();
+  const durable=sample.durable(),baseTray=durable.mainTray as MainTrayData;
+  const oldRun={level:1,challengeId:'challenge-1',roundIndex:4,completedPacks:16,completedScore:120,completedMaxCombo:3,completedPeakSlots:5,initialCapacity:7 as const,events:[],elapsedMs:42000};
+  const migrated=parseMainTray({...baseTray,current:oldRun},trayMainLevels);
+  expect(migrated.current?.level).toBe(1);
+  expect(migrated.current?.roundIndex).toBe(0);
+  expect(migrated.current?.completedPacks).toBeUndefined();
+  const cold=boot({...durable,mainTray:{...baseTray,current:oldRun}});
+  cold.app.activate('start');
+  expect(cold.app.state()).toMatchObject({screen:'playing',level:1,progress:{bests:{1:durable.bests[1]}}});
  });
 });

@@ -137,7 +137,7 @@ describe('纸艺背景音乐',()=>{
 
  it('微信提前触摸不抢跑分包，等待期间切后台不会误播，恢复不重载',async()=>{
   const packages=new Map<string,()=>void>();
-  const images:Array<{onload?:()=>void}>=[];
+  const images:Array<{width:number;height:number;onload?:()=>void}>=[];
   const playedAt:number[]=[],sources:string[]=[];
   const audio={
    get src(){return sources.at(-1)??'';},
@@ -147,7 +147,7 @@ describe('纸艺背景音乐',()=>{
    seek:vi.fn((seconds:number)=>{audio.currentTime=seconds;}),
   };
   const wx={createInnerAudioContext:vi.fn(()=>audio),
-   createImage:vi.fn(()=>{const image={};images.push(image);return image;}),
+   createImage:vi.fn(()=>{const image={width:1,height:1};images.push(image);return image;}),
    loadSubpackage:vi.fn(({name,success}:{name:string;success:()=>void})=>{packages.set(name,success);})};
   vi.stubGlobal('wx',wx);
   const player=createWechatMusic();

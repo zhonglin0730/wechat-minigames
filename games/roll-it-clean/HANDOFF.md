@@ -1,5 +1,48 @@
 # 交接
 
+## 微信预览首屏美术回退
+
+手机预览中若首页标题、收纳架和主按钮同时变成简化画法，检查 `paper` 分包和首屏 WebP 解码。九件首屏美术都提供主包同尺寸 PNG。分包失败、解码报错或图片尺寸为零时，使用原有裁切坐标绘制对应 PNG。复跑 `npm run build:wechat` 和 `npm run test:wechat -- --cat-fallback`，再用新预览码检查首页、进关与保存退出后的继续按钮。
+
+## 微信云档的双机冲突与进关后续盘
+
+同关同分也可能持有不同的猫、摆件和在途盘。客户端保存最近一次确认的云档及版本，收到冲突后用这份共同存档核对两端的改动。可独立变更的收藏和陈设可以合并，盘面、取卷顺序和关联账本须完整保留。两台设备各自开出不同盘时，保留两份原档，禁止直接拿云端新版本号覆盖。
+
+进关后才到的云档暂存，返回首页后重新读取最新本机进度参与合并。本机保存成功后才能确认云版本。回归入口为 `tests/wechat-cloud.test.ts` 与 `tests/merge-cloud-progress.test.ts`，覆盖独立设备存储、迟到响应、切后台和冷启动续盘。正式云环境仍需配置并做微信真机联调。
+
+提审预检用 `npm run build:wechat` 和 `npm run test:wechat`。本地存档模式切后台也会触发 `flush`，只有存在待上传计时器时才清理。开发者工具导入 `dist-wechat`，使用公众平台中对应小游戏的真实 AppID。
+
+## 2026-11-26 微信提审配置、过审防拒整改与 Logo 设计
+
+- **正式 AppID 写入构建**：[scripts/build-wechat.mjs](file:///d:/workspace/wechat-minigames/games/roll-it-clean/scripts/build-wechat.mjs) 生成 `dist-wechat/project.config.json` 时默认写入正式 AppID `wxa232bbb9f66899a4`（仍支持 `WECHAT_APPID` 环境变量覆盖）。
+- **过审防拒合规**：
+  1. **微信端隐藏未接入的视频招募占位按钮**：[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 新增 `ProductHost.hideUnintegratedVideo?: boolean`，[src/platform/wechat/index.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/platform/wechat/index.ts) 启用该开关——在广告位留空（`adUnitIds.recruitment` 未配置）时隐藏「视频招募 · 筹备中」置灰按钮，避免提审被判功能未完成；待配好真实激励视频广告位后自动恢复显示；Web 与 P2-B 既有契约单测保持兼容。
+  2. **微信端首页补齐健康游戏忠告**：[src/copy.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/copy.ts) 新增标准 2 行「健康游戏忠告」，[src/render/layout.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/layout.ts) 为 `trayHomeLayout` 增加 `reserveFooter` 预留位，[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 与 [src/platform/wechat/index.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/platform/wechat/index.ts) 通过 `showHealthAdvice: true` 仅在微信首页安全区底部排版渲染，不与「选择关卡 | 每日」重叠。
+- **小游戏 Logo**：定稿采用方案 E（彩虹丝带旋风卷：深湖蓝同心波纹底 + 彩虹大纸带卷成饱满大螺旋卷 + 开心大笑小橘，已无白边满幅处理），已导出至 [assets/wechat/logo.png](file:///d:/workspace/wechat-minigames/games/roll-it-clean/assets/wechat/logo.png)（1024×1024，用于微信公众平台后台上传）与 [assets/wechat/logo-144.png](file:///d:/workspace/wechat-minigames/games/roll-it-clean/assets/wechat/logo-144.png)（144×144）；全部 6 款候选 Logo（方案 A–F）均以 1024×1024 PNG 归档保存在 `assets/wechat/logos/`。分享图 [assets/wechat/share-card.jpg](file:///d:/workspace/wechat-minigames/games/roll-it-clean/assets/wechat/share-card.jpg) 已复核可用。
+- **验收**：`npm run check`、定向单测（59/59 通过）、`npm run build`、`npm run build:wechat`、`npm run test:wechat`（5 组微信 API 桩百关流程通过，`realDevice: false`）全部通过。当前微信包体：主包 `479,839` 字节（上限 `4,194,304` 字节，`game.js` `435,190` 字节），总包 `7,684,341` 字节。导入微信开发者工具用 `dist-wechat/` 做 3 分钟真机扫码预览后即可上传提审。
+
+## 2026-11-26 方案 B 严格逐关递增与微信广告 / 云开发修复
+
+- **方案 B 轻快节奏 + 严格逐关零回落**：[campaign-rounds.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/content/campaign-rounds.ts) 重配全百关（第 1 关 2 盘 18 步、前 70 关 2–4 盘、第 71–100 关收官段 4–5 盘，全百关最高仅 98 步远低于旧版 166 步），同步重算 `slotTargets`；[tests/campaign-rounds.test.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/tests/campaign-rounds.test.ts) 已恢复**相邻关严格单调检验**（`moves`、`random`、`matching`、`lookahead` 均 **0 处回落**，彻底消除 5→6 持平与 20→21、80→81 回落）。[main-tray.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/core/main-tray.ts) 保留第 15–100 关单步计时由 `4s` 线性收紧至 `2.5s`。
+- **修复复核指出的 3 处微信接入风险**：
+  1. **完整存档上云**：[src/platform/wechat/index.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/platform/wechat/index.ts) 维护完整持久化存档 `latestDurableProgress`，启动同步 `cloud.pull(latestDurableProgress)` 不再传被剥离收藏字段的 `app.state().progress`。
+  2. **云函数原子乐观锁**：[cloudfunctions/syncSave/index.js](file:///d:/workspace/wechat-minigames/games/roll-it-clean/cloudfunctions/syncSave/index.js) 首次写入改为 `_id = OPENID` 主键唯一约束 `collection.add`，更新改为单条原子条件更新 `where({ _id: OPENID, revision: expected }).update(...)` 并校验 `stats.updated === 1`。
+  3. **整关首次撤回免费**：[src/core/main-tray.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/core/main-tray.ts) 新增 `MainTrayRun.usedUndo?: true`，[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 跨盘保留该标记、重开重置，确保每关仅首次撤回免广告。
+- **验收**：`npm run check`、定向回归（[campaign-rounds.test.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/tests/campaign-rounds.test.ts)、[wechat-ads.test.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/tests/wechat-ads.test.ts) 5/5、[wechat-cloud.test.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/tests/wechat-cloud.test.ts) 5/5、[main-tray.test.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/tests/main-tray.test.ts) 198/198）、`report-mainline-difficulty.mjs`（四项指标回落均为 `0 处`）、`npm run build`、`npm run build:wechat` 与 `npm run test:wechat`（5 组 API 桩百关流程通过，未做微信真机验证）全部通过。当前微信包体：主包 `476,552` 字节（上限 `4,194,304` 字节，`game.js` `431,909` 字节），总包 `7,681,054` 字节。
+
+## 2026-11-25 全盘优化与节奏校准（full-polish-v1）
+
+- **关卡节奏与在途存档迁移**：[campaign-rounds.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/content/campaign-rounds.ts) 由原 6–10 盘马拉松缩盘为 2–4 盘轻快节奏（Lv1 为 `[2]` 共 12 步/100% 首尝通过，Ch1 均值 2.0 盘/31.2 步/84.8%、Ch2 2.35 盘/41.9 步/63.7%、Ch3 3.0 盘/52.4 步/48.9%、Ch4 3.0 盘/54.6 步/34.9%、Ch5 3.3 盘/62.3 步/25.4%，Lv95–100 升为 4 盘，Lv100 共 78 步/20.43%，全关最大步数 81 ≤ 96），并重算全百关 `slotTargets`。[main-tray.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/core/main-tray.ts) 为旧多盘版本的在途存档补充平滑迁移（`roundIndex >= rounds.length` 或 `completedPacks` 失配时退回本关第 1 盘并保留历史最优与损坏检验）。`tests/campaign-rounds.test.ts` 与 `tests/main-tray.test.ts` 已同步更新通过；同步更新 `tests/paper-cats.test.ts:26` 的 `homeRack` 既有残留断言（与撤回暖木隔板后的单次绘制一致），并为 `tests/p2-f.test.mjs:111` 显式加注 15s 超时。
+- **结算缺陷修复与全页面 UI/UX、手感打磨**：[product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 修复第 100 关误触发第 5 关杯垫展示、遮挡银豆的问题（`clearRewards` 优先匹配本关装饰且 `coasterStage` 限制 `level <= 5`），首通新猫结算增加猫格副标；[game.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/game.ts) 与 [tray-motion.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/tray-motion.ts) 增补新解纸条 320ms 奶油微光、3 卷收捆 180ms 金色纸碎脉冲与跨盘浮动提示；[copy.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/copy.ts) 与 `product.ts` 完成全页面交互修复（首页状态条含当前关数、选关页展示章节名及第 8 关券/第 100 关银豆徽标、兑换页末卡居中与纸条底衬、纪念屋「本房手作」/天台「手作 n/3」及底部提示衬底、图鉴神秘卡文案防遮挡、第 8 关前隐藏招募保底、日券未解锁精选提示、暂停与音效开关对比度升级，助解/暂停/超时隐藏架上标签而死局保留）。
+- **冗余清理**：已移除 `artifacts/` 下 `21,765` 个未入库历史临时快照文件（释放 `6,653.07 MB`，含孤立 `cloudflared.exe` 与历史 `node_modules`/源码副本，同时完整保留全部已入库证据与本次 `full-polish-v1`）、空目录 `experiments/`、已宣布停用的 `cocos/` 目录及孤立脚本 `scripts/sync-core.mjs`；[package.json](file:///d:/workspace/wechat-minigames/games/roll-it-clean/package.json) 的 `npm test` 已固定加上 `--dir tests` 防止扫描外部目录；[copy.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/copy.ts) 移除了 24 条无引用残留文案，`game.js` 进一步缩减 `1,713` 字节。
+- **验证与包体**：产物归档于 `artifacts/paper-v1/full-polish-v1/`。`npm run check`、`npx vitest run --dir tests --maxWorkers=2`（61/61 文件，1869/1869 用例通过）、`report-mainline-difficulty.mjs`、`npm run build`、Playwright `verify-pages-browser.mjs`（125 常规页 + `--roof` 30 天台流通过，已人工看图）、`npm run build:wechat` 与 `npm run test:wechat`（静态+分包+5 组 API 桩百关流程通过，未做微信真机验证）全部通过。微信包大小：主包 `469,805` 字节（上限 `4,194,304` 字节），分包 `paper` `1,025,143`、`paper-more` `3,145,569`、`paper-rooms` `699,869`、`paper-audio` `2,333,921` 字节，总包 `7,674,307` 字节（`game.js` `425,162` 字节）。
+
+首页与游玩页的未开第八格使用原版草绿色翻盖纸袋，取自首页收纳架原图。此前视觉收口单的暖木隔板已撤回。
+
+新开的百关主线统一采用抬卷。纸面被上层实际压住才挡卷，卷好直接入架。每关 3 卷同色打包，多盘共用一个倒计时，完成末盘才发关卡奖励。冷恢复按当前盘回放；升级前已经开局的单盘仍按旧规则收尾。
+
+校准新关用 `tests/campaign-rounds.test.ts` 和 `node scripts/report-mainline-difficulty.mjs`。七格逐手重放检查每盘，整关首尝通过率按每盘从空架开始、无辅助连续清盘计算。相邻关同时检查操作数、随机取卷、优先同色和提前看一步。首盘沿用原构图，后续盘复用构图并变换顺序、朝向和配色。不要将连续盘数当成原创构图数，也不要把倒计时或预知解的点击耗时当作真人用时。
+
 全页面浏览器回归使用 `scripts/verify-pages-browser.mjs`，`--roof` 从末关走到两件屋顶手作摆放。用 `PAPER_URL` 指向本次构建，`PAPER_PAGES_OUT` 指定新证据目录。房间箭头只轮转已解锁房间，锁定状态检查房间缩略图。关卡重试的剩余时间按当前关卡时限核对。历史阶段的允许改动清单单独留档，常驻回归直接校验历史原图、设计文档和样板内容。
 
 旧黏土成品与裁切输出放 `assets/clay/rendered/`。Vite 会复制 `public` 中的全部文件，当前 Web 和微信只加载纸艺清单，勿把旧黏土图放回发布目录。

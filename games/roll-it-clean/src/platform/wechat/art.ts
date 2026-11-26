@@ -1,5 +1,5 @@
 import { createArtAssets,loadArt } from '../clay';
-import { firstPaperArt,paperFallbacks,paperFiles,paperPackageFor } from '../paper';
+import { firstPaperArt,paperFallbacks,paperFiles,paperPackageFor,wechatFirstArtFallbacks } from '../paper';
 import type { ArtImage } from '../../render/types';
 declare const wx:any;
 const packageTasks=new Map<string,Promise<void>>();
@@ -12,6 +12,14 @@ function readyPaperPackage(name:string){
 export function readyPaperMusic(){
  return firstArtSettled?firstArtSettled.then(()=>readyPaperPackage('paper-audio')):readyPaperPackage('paper-audio');
 }
+function decodeImage(path:string):Promise<ArtImage>{
+ return new Promise((resolve,reject)=>{
+  const image=wx.createImage();
+  image.onload=()=>image.width>0&&image.height>0?resolve(image):reject(new Error('empty image'));
+  image.onerror=reject;
+  image.src=path;
+ });
+}
 export function loadWechatArt(){
  const art=createArtAssets();
  let allowMore!:()=>void;
@@ -23,10 +31,15 @@ export function loadWechatArt(){
   // 首屏图片解码完毕再放行后续美术与已解锁的独立音乐包。
   if(name==='paper-more')allowMore();
   if(name==='paper-rooms')await more.catch(()=>{});
-  await (name==='paper-more'?more:readyPaperPackage(name));
-  return new Promise<ArtImage>((resolve,reject)=>{
-   const img=wx.createImage();img.onload=()=>resolve(img);img.onerror=reject;img.src=`${name}/${file}`;
-  });
+  try{
+   await (name==='paper-more'?more:readyPaperPackage(name));
+   return await decodeImage(`${name}/${file}`);
+  }catch(error){
+   const fallback=wechatFirstArtFallbacks[file];
+   if(!fallback)throw error;
+   console.warn('首屏美术加载失败，改用主包 PNG',file,error);
+   return decodeImage(fallback);
+  }
  },paperFiles,firstPaperArt,paperFallbacks);
  return art;
 }

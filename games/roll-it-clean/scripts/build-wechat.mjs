@@ -19,7 +19,7 @@ const musicAssets=readMusicAssets();
 const shareCard=JSON.parse(await readFile('assets/wechat/share.json','utf8'));
 await cp(`assets/wechat/${shareCard.imageUrl}`,`${directory}/${shareCard.imageUrl}`);
 const {outputFiles:[paperConfig]}=await build({entryPoints:['src/platform/paper.ts'],bundle:true,format:'esm',write:false});
-const {paperFiles,paperPackageFor}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
+const {paperFiles,paperPackageFor,wechatFirstArtFallbacks}=await import(`data:text/javascript;base64,${Buffer.from(paperConfig.text).toString('base64')}`);
 if(assets.length!==Object.keys(paperFiles).length||assets.some(({name,file})=>paperFiles[name]!==file))throw Error('纸艺资源清单和加载表不一致');
 const subpackages=['paper','paper-more','paper-rooms','paper-audio'].map(name=>({name,root:name+'/'}));
 for(const {root} of subpackages){
@@ -30,10 +30,12 @@ for(const {root} of subpackages){
 for(const {file} of assets){
  await cp(`public/assets/paper/${file}`,`${directory}/${paperPackageFor(file)}/${file}`);
 }
+for(const file of Object.values(wechatFirstArtFallbacks))await cp(`assets/wechat/${file}`,`${directory}/${file}`);
 for(const {file,data} of musicAssets)await writeFile(`${directory}/paper-audio/${file}`,data);
 await build({entryPoints:['src/platform/wechat/index.ts'],outfile:`${directory}/game.js`,bundle:true,format:'iife',platform:'neutral',target:'es2020',minify:true,define:{__WECHAT_WINDMILL_TRIAL__:String(windmill)}});
 await writeFile(`${directory}/game.json`,JSON.stringify({deviceOrientation:'portrait',subpackages},null,2));
-await writeFile(`${directory}/project.config.json`,JSON.stringify({appid:'touristappid',projectname:windmill?'roll-it-clean-windmill':'roll-it-clean',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true}},null,2));
+const appid=process.env.WECHAT_APPID||'wxa232bbb9f66899a4';
+await writeFile(`${directory}/project.config.json`,JSON.stringify({appid,projectname:windmill?'roll-it-clean-windmill':'roll-it-clean',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true}},null,2));
 const sizes=await checkBudget(directory,previous);
 await mkdir(out,{recursive:true});
 await writeFile(`${out}/paper-package.json`,JSON.stringify(sizes,null,2));

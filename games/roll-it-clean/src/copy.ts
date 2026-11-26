@@ -6,17 +6,17 @@ export const catPersonalityCopy={
  tabby:{trait:'矫健狸花 · 闲不住',pose:'翘尾蓄势',greeting:['爪子热好了，开卷！','快快快，我蹲不住啦！'],combo:['追上了！再追一条！','别停别停，正起劲呢！'],blocked:['哎呀，扑早了。','收爪收爪，换条路！'],win:['全拿下！再来一局！','还没跑够呢！']},
  british:{trait:'敦实英短 · 慢半拍',pose:'侧卧托腮',greeting:['唔……这儿躺着正好。','开始吧，我醒着呢。'],combo:['嗯？已经这么多了。','不错……继续。'],blocked:['先放放，急也没用。','换一条……试试。'],win:['卷完了？那我接着躺。','嗯，挺好。我都看见了。']},
  siamese:{trait:'瘦长暹罗 · 话多爱问',pose:'伸颈举爪',greeting:['我举爪！先卷哪一条？','你看这条！还是那条？'],combo:['然后呢然后呢？','你怎么想到的？教教我！'],blocked:['为什么呀？被谁挡住了？','换个方向会不会通？'],win:['再来嘛，我还没聊够！','下关什么样？快带我看！']},
- american:{trait:'结实美短 · 认真靠谱',pose:'双爪坐稳',greeting:['爪子站稳，一条条来。','我守这边，你放心卷。'],combo:['顺序对了，稳稳地来。','这几条收得利索。'],blocked:['先看压叠，再看出口。','别抢，理顺了再动。'],win:['收工，检查过了。','一条不剩，妥当。']},
+ american:{trait:'结实美短 · 认真靠谱',pose:'双爪坐稳',greeting:['爪子站稳，一条条来。','我守这边，你放心卷。'],combo:['顺序对了，稳稳地来。','这几条收得利索。'],blocked:['瞧，另一条纸压在上面。','别抢，理顺了再动。'],win:['收工，检查过了。','一条不剩，妥当。']},
  ragdoll:{trait:'长毛布偶 · 温柔黏人',pose:'伏卧拥纸卷',greeting:['挨着我坐吧。','纸卷借我抱一会儿。'],combo:['嗯，陪你卷真开心。','你一动，我就跟着看。'],blocked:['没关系，我等你。','慢慢想，我哪儿也不去。'],win:['卷完也再陪我一会儿。','辛苦啦，给你靠靠。']},
 };
 export const catInteractionCopy={
  orange:{pet:['呼噜……再摸一下。','肚子软吧？给你靠。'],hint:['我替你瞅过啦，卷这条。','这条能走，爪子跟上。']},
- calico:{pet:['嗯，这下摸得不错。','只许再摸一下哦。'],hint:['看我指的这条，出口通。','这次听我的，从这里卷。']},
+ calico:{pet:['嗯，这下摸得不错。','只许再摸一下哦。'],hint:['看我爪子，这条能卷。','这次听我的，从这里卷。']},
  black:{pet:['嘘……被你发现了。','摸完陪我去探路？'],hint:['发现入口，就是这里。','我探过路了，这条能走。']},
  tabby:{pet:['嘿！抓到我的痒痒啦！','再摸两下，我就出发！'],hint:['就这条，准备出爪！','跟上跟上，路在这边！']},
  british:{pet:['唔……别停。','这一摸，我更困了。'],hint:['我看了……这条。','不急，就卷亮着那条。']},
  siamese:{pet:['你喜欢我的大耳朵吗？','还有这边，也摸摸嘛！'],hint:['这条行！你看见了吗？','我找到了！先试这条？']},
- american:{pet:['收到，爪子给你搭着。','歇好了，咱们接着来。'],hint:['出口已检查，卷这条。','顺序理好了，从这里来。']},
+ american:{pet:['收到，爪子给你搭着。','歇好了，咱们接着来。'],hint:['这条露出来了，卷吧。','顺序理好了，从这里来。']},
  ragdoll:{pet:['再挨近一点嘛。','呼噜……我喜欢你。'],hint:['我们先卷这条，好吗？','别担心，我陪你看过了。']},
 };
 export const catCatchCopy={
@@ -37,11 +37,13 @@ export const clearCopy={
  ticketGoal:'领招募券，邀请墨墨',join:(name:string)=>`带${name}一起卷`,joinHome:(name:string)=>`带${name}回家`,
  hintUsed:'这关已经帮过忙啦',ready:'点纸条，也可以点卷头。',comboLost:'连击断了',
 };
-export const paperCopy={nextCraft:(name:string,level:number)=>`${name} · 第 ${level} 关做成`,loadingCat:'猫咪还在路上',pet:(name:string)=>`摸摸${name}`,ask:(name:string)=>`问${name}`,
+export const paperCopy={homeNextCraft:(name:string,level:number,current:number)=>`第 ${current} 关 · 下件 ${name}（${level} 关）`,
+ homeLevelScore:(current:number,total:number)=>`第 ${current} 关 · 累计 ${total} 分`,
+ loadingCat:'猫咪还在路上',pet:(name:string)=>`摸摸${name}`,ask:(name:string)=>`问${name}`,
  bringCalico:'和花花一起卷',
  levelPath:(name:string)=>`${name}陪你沿纸路开卷`,milestoneNote:'有标记的关卡藏着奖励'};
-export const copy = { scoreLabel:'本关分',comboLabel:'连击',totalLabel:'总分',bestComboLabel:'最高连击',newRecordLabel:'新纪录', points:(n:number)=>`${n} 分`, bestCombo:(n:number)=>`最高连击 ×${n}`, float:(score:number)=>`+${score}`, combo:(n:number)=>`连击 ×${n}`, levelBest:(level:number,best:number)=>`第 ${level} 关 · 最高 ${best}`, total:(n:number)=>`总分 ${n}`, record:(n:number)=>`新纪录 +${n}`, score:(score:number,combo:number,total:number)=>`本关 ${score} · 连击 ${combo} · 总分 ${total}`, result:(score:number,max:number,total:number,delta:number)=>`${score} 分 · 最高连击 ${max} · 总分 ${total}${delta?` · 新纪录 +${delta}`:``}`,  title:'卷个干净', restart:'重来', next:'下一关', replay:'再卷一遍', clear:'干净了', allClear:'都卷完了', soundOn:'声音开', soundOff:'声音关', choose:'选择关卡', level:(n:number)=>`第 ${n} 关`, progress:(n:number,total:number)=>`${n} / ${total}`, chain:(n:number)=>`松开 ${n} 条` };
-export const productCopy={start:'开始游戏',continue:'继续游戏',settings:'设置',hint:'提示',hintUsed:'已用',pause:'暂停',resume:'继续卷',home:'返回首页',saveExit:'保存退出',retrySave:'重试保存',saveFailed:'还没保存好',saveRetryDetail:'本局仍在，点一下重试',storageUnsupported:'存档暂时无法恢复',storagePreserved:'原记录已保留，请更新或重试',pendingContinue:'续玩结果待确认，原请求已保留',back:'返回',skip:'跳过教学',tutorial:'点一下最上面那条，把它卷走',locked:'未解锁',completed:'已通关',best:(n:number)=>`最佳 ${n} 分`,finish:'完成',thanks:'谢谢你，把这里卷干净了',end:(n:number)=>`${n} 关，全都干净了`,endAction:'通关成绩',homeAction:'回到首页',select:'选关',remaining:(n:number,total:number)=>`${n} / ${total}`,levelAccess:(n:number,best:number|undefined,locked:boolean)=>`${copy.level(n)}，${locked?'未解锁':best!==undefined?`已通关，最佳 ${best} 分`:'可挑战'}`};
+export const copy = { round:(level:number,index:number,count:number)=>`第 ${level} 关 · ${index}/${count} 盘`, scoreLabel:'本关分',comboLabel:'连击',totalLabel:'总分',bestComboLabel:'最高连击',newRecordLabel:'新纪录', points:(n:number)=>`${n} 分`, bestCombo:(n:number)=>`最高连击 ×${n}`, float:(score:number)=>`+${score}`, combo:(n:number)=>`连击 ×${n}`, total:(n:number)=>`总分 ${n}`, record:(n:number)=>`新纪录 +${n}`, score:(score:number,combo:number,total:number)=>`本关 ${score} · 连击 ${combo} · 总分 ${total}`, result:(score:number,max:number,total:number,delta:number)=>`${score} 分 · 最高连击 ${max} · 总分 ${total}${delta?` · 新纪录 +${delta}`:``}`,  title:'卷个干净', restart:'重来', next:'下一关', replay:'再卷一遍', clear:'干净了', allClear:'都卷完了', soundOn:'声音开', soundOff:'声音关', choose:'选择关卡', level:(n:number)=>`第 ${n} 关`, progress:(n:number,total:number)=>`${n} / ${total}`, chain:(n:number)=>`松开 ${n} 条` };
+export const productCopy={start:'开始游戏',continue:'继续游戏',settings:'设置',hint:'提示',hintUsed:'已用',pause:'暂停',resume:'继续卷',home:'返回首页',saveExit:'保存退出',retrySave:'重试保存',saveFailed:'还没保存好',saveRetryDetail:'本局仍在，点一下重试',storageUnsupported:'存档暂时无法恢复',storagePreserved:'原记录已保留，请更新或重试',pendingContinue:'续玩结果待确认，原请求已保留',back:'返回',skip:'跳过教学',tutorial:'点一下最上面那条，把它卷走',locked:'未解锁',completed:'已通关',best:(n:number)=>`最佳 ${n} 分`,finish:'完成',end:(n:number)=>`${n} 关，全都干净了`,endAction:'通关成绩',homeAction:'回到首页',select:'选关',remaining:(n:number,total:number)=>`${n} / ${total}`,levelAccess:(n:number,best:number|undefined,locked:boolean)=>`${copy.level(n)}，${locked?'未解锁':best!==undefined?`已通关，最佳 ${best} 分`:'可挑战'}`,healthAdvice:['抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。','适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。'] as const};
 
 export const difficultyCopy={remaining:(n:number)=>`还能卷错 ${n} 次`,ruleTitle:'别急着卷',rule:'卷错三次，就要重新开始。',ruleDetail:'同一条连点只算一次。',understood:'知道了',failed:'歇一下，再试试',failedDetail:'误卷机会用完了，纸带还在原处',freeContinue:'继续卷',freeDetail:'这次免费继续，恢复 2 次机会',emergencyDetail:'今天免费继续，恢复 2 次机会',retryContinue:'重试续玩',recoverDetail:'续玩已确认，点一下恢复',continueSaveFailed:'暂时没能保存，请再试一次',restart:'免费重来',select:'返回选关',stars:(n:number)=>`${n} 星`};
 export const wholeCopy={fixture:(n:number)=>`${n===2?'两':'三'}幕样例`,stage:(n:number,total:number)=>`第 ${n} / ${total} 幕`,nextStage:(n:number,total:number)=>`接着卷 · ${n} / ${total} 幕`};
@@ -70,28 +72,27 @@ export const collectionCopy = {
  initial:'初始拥有',excluded:'不进奖池',
  unlock:(n:number)=>`主线第 ${n} 关首通`,
  recruitmentUnlock:(n:number)=>`第 ${n} 关开放招募`,
- placeholder:'开发占位',companion:(name:string)=>`${name}陪伴中`,select:(name:string)=>`选${name}陪伴`,appearance:'陪伴只换外观，不影响玩法',
+ placeholder:'开发占位',companion:(name:string)=>`${name}陪伴中`,select:(name:string)=>`选${name}陪伴`,
  selected:(name:string)=>`${name}来陪你卷`,tickets:(n:number)=>`招募券 ${n}`,marks:(n:number)=>`重复猫爪印 ${n}`,
  ticketSource:'第 8 关首通或完成日券任务可领券',noTicket:'暂无招募券 · 第 8 关首通或日券任务',
  pity:(n:number)=>n===0?'下一次招募必出新猫':`再抽到 ${n} 次重复，下一次必出新猫`,
  pityRetained:(n:number,limit:number)=>`保底计数保留：连续重复 ${n} / ${limit}`,
- poolLocked:'主线第 8 关首通后开放招募',allOwned:'当前开放的猫已全部拥有',allCollected:'奖池猫已全部收集',
+ poolLocked:'主线第 8 关首通后开放招募',poolLockedReward:'通关第 8 关解锁 3 张招募券并开启奖池',allOwned:'当前开放的猫已全部拥有',allCollected:'奖池猫已全部收集',
  nextGoal:(name:string,n:number)=>`下一只${name}：主线第 ${n} 关首通开放`,
- draw:'用 1 券招募',video:'视频招募',videoPending:'视频招募 · 暂未开放',
- exchange:(n:number)=>`${n} 印选一只新猫`,exchangeTitle:'选择要兑换的猫',exchangeNone:'没有已开放且未拥有的池猫',
- exchangeShort:(n:number)=>`需要 ${n} 枚重复猫爪印`,exchangeConfirm:'确认兑换',exchangeQuestion:(name:string,n:number)=>`用 ${n} 印兑换${name}？`,
+ draw:'用 1 券招募',video:'视频招募',videoPending:'视频招募 · 筹备中',
+ exchange:(n:number)=>`${n} 印选一只新猫`,exchangeConfirm:'确认兑换',exchangeQuestion:(name:string,n:number)=>`用 ${n} 印兑换${name}？`,
  exchangeKept:'兑换不改变保底计数',exchangeDone:'兑换成功',confirm:'确认',cancel:'再选一只',
  normal:'普通概率',pityProbability:'保底概率',normalDetail:'可抽到已开放的猫，含已拥有的',pityDetail:'只从已开放、尚未拥有的猫中抽取',
  probabilityEmpty:'暂无合格候选，本表概率均为 0',normalTotal:'普通概率合计',pityTotal:'保底概率合计',
  probability:(n:number)=>`${n.toFixed(2)}%`,rulesVersion:'规则版本',poolVersion:'poolVersion',
- localRandom:'试玩招募，结果保存在本机',formalRandom:'正式抽取与平台随机奖励 / 概率公示适用要求',formalOwner:'由 D06 核实、P3-D 服务端落实',
+ localRandom:'当前招募记录保存在本机',formalOwner:'由 D06 核实、P3-D 服务端落实',
  newCat:'新猫来啦',duplicate:'抽到已拥有的猫',duplicateReward:(n:number)=>`重复猫爪印 +${n}`,
  pending:'本次招募还没保存好',retry:'重试这次招募',pendingDetail:'原请求已保留，重试不会重新抽取',
  videoUnresolved:'视频结果待 P3-D 确认',saveFailed:'暂时没能保存，请重试',backRecruit:'返回招募',
 };
 
 export const longlineCopy={
- featuredCount:(count:number)=>`已累计 ${count} / 14 天`,
+ featuredCount:(count:number)=>`每日精选 ${count} / 14 天`,
  featured:(count:number)=>`点点 · 已累计 ${count} / 14 天`,
  hidden:'神秘猫咪',
  bundle:(count:number)=>`打包 ${count} / 300`,
@@ -113,12 +114,12 @@ export const windmillCopy={
  personalBest:(result:string)=>`今日最好 · ${result}`,goalShortfall:(n:number,unit:string)=>`离目标差 ${n} ${unit}`,goalNewBest:'刷新今日最好',slotsUnit:'格',rollsUnit:'卷',
 };
 export const dailyCopy={
- hub:'每日',featured:'每日精选',ticket:'每日招募券',sync:'联网确认',completed:'已完成 · 可以重来',notCompleted:'尚未完成',
- placeholder:'开发占位题',notLibrary:'非正式精选题库 · 只读引用主线第 1 关',onePerDay:'每天换一题，今天随时可来卷',noExtra:'精选不推进主线，没有额外奖励',
- confirmFirst:'联网确认后计入当日',local:'本地模拟接纳 · 开发合同',locked:'日券未开放',unlock:'主线第 8 关首通后开放',
- twoDistinct:'完成两种不同内容，每天 1 张招募券',claimed:'日券已领取',sameContent:'同一关换入口不重复计数',duplicate:'重复内容：同一关换入口不重复计数',
+ hub:'每日',featured:'每日精选',ticket:'每日招募券',sync:'联网确认',completed:'已完成 · 可以重来',
+ placeholder:'开发占位题',onePerDay:'每天换一题，今天随时可来卷',
+ local:'本地模拟接纳 · 开发合同',locked:'日券未开放',unlock:'主线第 8 关首通后开放',featuredOpenNow:'今日「每日精选」可先体验',
+ claimed:'日券已领取',duplicate:'重复内容：同一关换入口不重复计数',
  waitingForDraw:'已达标，待本次招募结束后发券',
- questionDate:(day:string)=>`题日 ${day}`,ticketDay:(day:string)=>`日券日 ${day}`,acceptedDay:(day:string)=>`接纳日 ${day} · 计入这一天`,
+ questionDate:(day:string)=>`题日 ${day}`,
  count:(n:number)=>`今日已完成 ${n} / 2 种不同内容`,pending:(n:number)=>`待同步 ${n} 条`,
  inGame:(day:string)=>`精选 ${day.slice(5)}`,homeStatus:(day:string,done:boolean)=>`${day} · 精选${done?'已完成，可重来':'尚未完成'}`,
 };
@@ -126,11 +127,11 @@ export const dailyCopy={
 export const sceneCopy={
  movedIn:(name:string)=>`搬进${name}啦`,
  memorial:'我的小屋',use:'使用这个场景',using:'已设为当前小屋',locked:'场景未开放',empty:'空槽',owned:'已拥有',unowned:'未获得',
- enable:'摆上',disable:'收起',displayed:'已摆上',stored:'已收起',placeholder:'开发占位',appearance:'猫与装饰只换外观，不影响玩法',
+ disable:'收起',stored:'已收起',placeholder:'开发占位',
  background:'场景背景 · 开发占位',unlock:(n:number)=>`主线第 ${n} 关通关后免费开放`,
  grant:(n:number)=>`主线第 ${n} 关首通赠送`,slot:(n:number,name:string)=>`槽 ${n} · ${name}`,
  scene:(name:string,open:boolean)=>open?name:`${name} · 锁`,saved:'布置已保存',saveFailed:'暂时没能保存，请重试',
- roomCrafts:'本房手作',futureDecor:'这个房间的纪念品随后续关卡开放',remove:'收起',
+ roomCrafts:'本房手作',futureDecor:'这个房间的纪念品随后续关卡开放',rooftopLocked:'100 关开启',rooftopStep:(n:number)=>`手作 ${n} / 3`,nightDecor:'星夜陈设',remove:'收起',
  tapVase:'碰碰卷纸花器',vaseLeaf:'纸叶飘下来啦',
  tapCoaster:'拨拨猫爪杯垫',coasterPrint:'咦，藏着个爪印。',visitCoaster:(cat:string)=>`和${cat}玩杯垫 ›`,
  tapLamp:'点亮折纸蘑菇灯',lampLit:'暖暖的亮起来了',
@@ -142,11 +143,11 @@ export const sceneCopy={
 
 export const refreshCopy={
  futureChapter:'后续章节开放',futureMilestone:(level:number)=>`后续章节 · 第 ${level} 关`,
- atlasCount:(n:number)=>`已结识 ${n} / 8 位朋友`,previous:'上一页',next:'下一页',page:(n:number)=>`${n} / 2`,recruit:'招募新朋友',selected:'陪伴中',select:'选为陪伴',
+ previous:'上一页',next:'下一页',page:(n:number)=>`${n} / 2`,recruit:'招募新朋友',selected:'陪伴中',select:'选为陪伴',
  ticket:'招募券 × 1',dailyCount:(n:number)=>`${n} / 2`,distinct:'卷完两种不同内容',
  stamp:'已到账',goRecruit:'去招募',pending:'进度已存，发券待确认',waiting:'招募结束后发券',
- nextLevel:(n:number)=>`接着卷 · 第 ${n} 关`,memorialLead:'今天想摆些什么？',keepsakes:'我的小纪念',decorCount:(n:number)=>`${n} / 4`,
- prevScene:'上个场景',nextScene:'下个场景',chapter:(n:number)=>`${n} / 6`,unlock:(n:number)=>`${n} 关解锁`,placed:'已摆上',place:'摆上',stored:'已收起',useScene:'布置这个场景',artMissing:'图稿加载中',artUnavailable:'图稿暂不可用',
+ nextLevel:(n:number)=>`接着卷 · 第 ${n} 关`,keepsakes:'我的小纪念',decorCount:(n:number)=>`${n} / 4`,
+ prevScene:'上个场景',nextScene:'下个场景',chapter:(n:number)=>`${n} / 6`,unlock:(n:number)=>`${n} 关解锁`,placed:'已摆上',place:'摆上',stored:'已收起',useScene:'布置这个场景',artUnavailable:'图稿暂不可用',
 };
 
 export const mainPlayCopy={
@@ -155,10 +156,11 @@ export const mainPlayCopy={
  kraftCovered:'卷开上面的纸，看看是什么颜色。',
  exit:'退出',
  pauseTitle:'休息一下',paused:'倒计时已暂停',clearTime:(s:string)=>`过关用时  ${s}`,fastestTime:'最快用时',
- remainingTime:(s:string)=>`还剩  ${s}`,timeUp:'时间到啦',timeUpNote:'差一点，再卷一次吧。',timeLimit:(s:string)=>`本关限时 ${s}`,retry:'再试一次',
+ remainingTime:(s:string)=>`还剩  ${s}`,timeUp:'时间到啦',timeUpNote:'差一点，再卷一次吧。',retry:'再试一次',
  undo:'撤回一步',expand:'加一格',expanded:'已扩格',undoTitle:'拿回这一卷？',expandTitle:'再添一个位置',
  undoDetail:'退回刚卷的那条纸。',undoLimit:'打好包的不能拆。',expandDetail:'这一局多用一个格子。',
- adPreview:'体验版免看广告，直接可用',confirmUndo:'撤回',confirmExpand:'打开格子',cancel:'再想想',
+ adPreview:'本局免费可用',adWatch:'看短视频即可使用',adFirstUndoFree:'本局首次撤回免费',adLoading:'正在拉取视频…',adDismissed:'看完视频才会生效哦',adFallbackFree:'暂无广告，本次先免费帮你打开',confirmUndo:'撤回',confirmExpand:'打开格子',cancel:'再想想',
+ nextRoundToast:(done:number,total:number)=>`第 ${done} 盘清完 · 进入第 ${done+1} / ${total} 盘`,
  shuffle:'打乱',shuffled:'已打乱',shuffleTitle:'换个摆法？',shuffleDetail:'架上照旧，只换桌上的卷。',shuffleLimit:'每局一次。',confirmShuffle:'免费打乱',shuffleDone:'换好了，接着卷。',shuffleFull:'先卷同色的第三卷，腾出位置。',
  tray:(n:number,c:number)=>`${n} / ${c}`,full:'放满了',deadlock:'放不下了',stoppedAt:(s:string)=>`已停表 · 还剩 ${s}`,
  deadlockFull:'架子满了，得先腾出位置。',deadlockPair:'剩一格，放不下夹在一起的两卷。',
@@ -170,7 +172,7 @@ export const mainPlayCopy={
 };
 
 export const pageCopy={
- invite:'猫咪来做客',inviteNote:'一封邀请，等一位新朋友。',probabilities:'招募概率',probabilityTitle:'谁会来做客',
+ invite:'猫咪来做客',probabilities:'招募概率',probabilityTitle:'谁会来做客',
  ticketWallet:'招募券',markWallet:'猫爪印',
  exchange:'猫爪印换朋友',emptyExchange:'先去认识更多猫咪吧',
  collectionCount:(n:number)=>`已经认识 ${n} / 8 只`,soundSwitch:'纸艺音效',musicSwitch:'背景音乐',volumePercent:(n:number)=>`${n}%`,volumeDecrease:(label:string,n:number)=>`降低${label}音量，当前 ${n}%`,volumeIncrease:(label:string,n:number)=>`提高${label}音量，当前 ${n}%`,

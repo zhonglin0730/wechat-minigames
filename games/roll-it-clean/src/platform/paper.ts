@@ -41,6 +41,9 @@ export const paperFallbacks:ArtFallbacks={
  homeRoll:['homeHero','homeHeroBackdrop'],
 };
 const firstPaperFiles=new Set([...firstPaperArt].map(key=>paperFiles[key]));
+export const wechatFirstArtFallbacks:Readonly<Record<string,string>>=Object.fromEntries(
+ [...firstPaperFiles].map(file=>[file!,file!.replace(/\.webp$/,'.png')]),
+);
 export function paperPackageFor(file:string){
  if(firstPaperFiles.has(file))return 'paper';
  if(file.startsWith('room-bg-')||file.startsWith('room-cat-'))return 'paper-rooms';

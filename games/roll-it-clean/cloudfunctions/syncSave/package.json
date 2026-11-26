@@ -1,0 +1,9 @@
+{
+  "name": "syncSave",
+  "version": "1.0.0",
+  "description": "《卷个干净》微信云开发存档同步（基于 OpenID 免弹窗绑定与乐观锁防覆盖）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

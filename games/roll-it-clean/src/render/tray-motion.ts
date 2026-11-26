@@ -139,7 +139,18 @@ export function createTrayMotion(){
      const t=smooth(packed/GATHER),cells=paperBundleCells({x:cx-31,y:cy-22,w:62,h:44});
      for(const [i,id] of f.pack.entries()){const a=slots[i],b=cells[i];roll(id,{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,w:a.w+(b.w-a.w)*t,h:a.h+(b.h-a.h)*t});}
     }else{
-     const tie=ease((packed-GATHER)/TIE),t=smooth(clamp((now-f.settled)/PASS));
+     const after=packed-GATHER,tie=ease(after/TIE),t=smooth(clamp((now-f.settled)/PASS));
+     if(after<180&&!reduced){
+      const p=after/180,ringR=12+24*p;
+      c.save();c.globalAlpha=(1-p)*.65;c.strokeStyle='#f6d97e';c.lineWidth=2.5;
+      c.beginPath();c.ellipse(cx,cy,ringR,ringR*.72,0,0,Math.PI*2);c.stroke();
+      c.fillStyle='#fff2bc';
+      for(let d=0;d<6;d++){
+       const a=d*Math.PI/3+p*.55,dist=10+20*p,rad=2.2*(1-p*.5);
+       c.beginPath();c.ellipse(cx+Math.cos(a)*dist,cy+Math.sin(a)*dist*.72,rad,rad,0,0,Math.PI*2);c.fill();
+      }
+      c.restore();
+     }
      const x=cx+(catchPoint.x-cx)*t,y=cy+(catchPoint.y-cy)*t-22*Math.sin(Math.PI*t);
      const arc=Math.sin(t*Math.PI);
      const w=62+(rest.w-62)*t+arc*4,h=44+(rest.h-44)*t+arc*3;

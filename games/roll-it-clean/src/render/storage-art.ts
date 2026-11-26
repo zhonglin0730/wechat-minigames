@@ -1,7 +1,6 @@
 import type {CanvasContext,ArtAssets} from './types';
 import type {Rect} from './layout';
-import {paperCutPath,paperMaterial,ribbonColors} from './paper';
-import {kraftGrain} from './kraft';
+import {paperMaterial,ribbonColors} from './paper';
 /** 颜色之外保留不同压纹，窄卷端仍可辨认。 */
 export function paperMark(c:CanvasContext,color:number,x:number,y:number,size:number){
  c.save();c.translate(x,y);c.beginPath();
@@ -19,27 +18,6 @@ export function paperEmboss(c:CanvasContext,color:number,width:number){
  c.strokeStyle=color===4?'#b59a72':'#f5dfb3';c.lineWidth=width;c.stroke();
 }
 
-export function rackDivider(c:CanvasContext,art:ArtAssets,{x,y,w,h}:Rect){
- c.save();
- const inset=Math.min(2,w*.05),panel={x:x+inset,y:y+inset,w:w-inset*2,h:h-inset*2};
- paperCutPath(c,panel,Math.min(4,w*.1));
- const tint=c.createLinearGradient(x,y,x,y+h);
- tint.addColorStop(0,'#e6c89b');tint.addColorStop(.46,'#cfab7c');tint.addColorStop(1,'#be9665');
- c.fillStyle=tint;c.fill();c.clip();
- c.save();c.globalAlpha*=.23;kraftGrain(c,art,panel);c.restore();
- c.strokeStyle='#8b673f9c';c.lineWidth=1.6;c.stroke();
- c.fillStyle='#f5e1bc';c.fillRect(panel.x+2,panel.y+1,panel.w-4,.9);
- c.fillStyle='#8d643c78';c.beginPath();c.ellipse(x+w/2,panel.y+5,Math.min(7,w*.2),2,0,0,Math.PI*2);c.fill();
- const cx=x+w/2,cy=y+h*.55,size=Math.min(12,w*.34);
- for(const [offset,ink] of [[1,'#f6dfb5'],[0,'#81603e']] as const){
-  const mid=cy+offset;
-  c.beginPath();c.moveTo(cx-size*.48,mid);c.lineTo(cx-size*.03,mid);
-  c.moveTo(cx-size*.25,mid-size*.24);c.lineTo(cx-size*.25,mid+size*.24);
-  c.moveTo(cx+size*.12,mid-size*.19);c.lineTo(cx+size*.34,mid-size*.37);c.lineTo(cx+size*.34,mid+size*.37);
-  c.strokeStyle=ink;c.lineWidth=1;c.stroke();
- }
- c.restore();
-}
 export function smallPaperRoll(c:CanvasContext,art:ArtAssets,color:number,r:Rect){
  c.save();const cx=r.x+r.w*.34,cy=r.y+r.h*.55,rx=r.w*.31,ry=r.h*.36;
  const y=cy-ry,edge=r.x+r.w*.85;
@@ -62,7 +40,22 @@ export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[]
   const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#a98b6680');g.addColorStop(.35,'#dac5a3');g.addColorStop(1,'#eddfc2');c.fillStyle=g;c.fillRect(x,y,w,h);
   c.fillStyle='#fff5df';c.fillRect(x+w,y,2,h);c.fillRect(x,y+h-1,w,1);
   if(i<colors.length)smallPaperRoll(c,art,colors[i],{x:x+1,y,w:w-1,h});
-  if(i===7&&capacity===7)rackDivider(c,art,{x,y,w,h});
+  if(i===7&&capacity===7){
+   // 第八格与首页架图中的浅橄榄绿折纸信封盖保持一致（对齐等宽八格 x=697..787）。
+   const rackImg=art.images.homePaperRack;
+   if(rackImg){
+    const sx=rackImg.width*697/804,sy=rackImg.height*17/165,sw=rackImg.width*90/804,sh=rackImg.height*132/165;
+    c.drawImage(rackImg,sx,sy,sw,sh,x,y,w,h);
+   }else{
+    c.fillStyle='#9ca979';c.fillRect(x,y,w,h);
+    c.save();c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);
+    c.quadraticCurveTo(x+w-2,y+h*.34,x+w/2,y+h*.38);
+    c.quadraticCurveTo(x+2,y+h*.34,x,y);c.closePath();
+    c.shadowColor='#34442a77';c.shadowBlur=2;c.shadowOffsetY=2;c.fillStyle='#c4ce9b';c.fill();
+    c.shadowColor='transparent';c.beginPath();c.ellipse(x+w/2,y+h*.37,w*.15,w*.12,0,0,Math.PI*2);c.fill();
+    c.restore();
+   }
+  }
  }
  c.fillStyle='#f7ead1';c.fillRect(r.x,r.y+r.h-4,r.w,3);c.fillStyle='#c6ab80';c.fillRect(r.x+1,r.y+r.h-1,r.w-2,1);
  c.restore();
