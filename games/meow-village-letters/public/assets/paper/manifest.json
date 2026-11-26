@@ -1,0 +1,136 @@
+{
+  "style": "matte-wool-felt-product-v3",
+  "assets": [
+    {
+      "file": "cat-heads-paper-cut.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 115876,
+      "sha256": "59f19520de0f8dec79094f76e509bc05dd6d03ae181d36dae00d3c92cfe3beca"
+    },
+    {
+      "file": "courtyard-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 112626,
+      "sha256": "bc6a1a91514fdcfced5a87355abd53b8741a9589d9d9ac0d356031e357a48abd"
+    },
+    {
+      "file": "courtyard-props.webp",
+      "size": [
+        900,
+        600
+      ],
+      "mode": "RGBA",
+      "bytes": 54296,
+      "sha256": "2a6360e1e003f321749b096ea3d930ab473823d37a75bfe7161ae188b658f315"
+    },
+    {
+      "file": "craft-icons.webp",
+      "size": [
+        1024,
+        768
+      ],
+      "mode": "RGBA",
+      "bytes": 106370,
+      "sha256": "c237a46549d8b670cc1131c14187092725b45c67f68548ce8be1012696bee33b"
+    },
+    {
+      "file": "materials.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 83692,
+      "sha256": "b0f9fe9f6c28f1431fbd0ee013c944de761db8f616e5519d67d476f645e9f92e"
+    },
+    {
+      "file": "mistsong-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 111014,
+      "sha256": "570ca266463e12153a63dde993cda69fbbd187451bb7b044818aa26d0b9d95c7"
+    },
+    {
+      "file": "riverbend-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 130592,
+      "sha256": "c7c65e0ad33d0ba0b291c9488795b4d1040d81d3e6789baef676fae37a793726"
+    },
+    {
+      "file": "room-cat-black-actions.webp",
+      "size": [
+        1600,
+        400
+      ],
+      "mode": "RGBA",
+      "bytes": 73274,
+      "sha256": "854c364f50c6b8e99fe6378f0eac1c36b007c6f994bab81f17fb64a7e053ee87"
+    },
+    {
+      "file": "room-cat-orange-actions.webp",
+      "size": [
+        1600,
+        400
+      ],
+      "mode": "RGBA",
+      "bytes": 90508,
+      "sha256": "4c7ece8701967d2502154d656f3720c3dec57ab24a68c517d2edce1f0c049891"
+    },
+    {
+      "file": "story-momo-prints.webp",
+      "size": [
+        640,
+        480
+      ],
+      "mode": "RGB",
+      "bytes": 39914,
+      "sha256": "8b60ccfd1249bf97c0881d0f0423aac41a2cd3b31388d7db50b43413db6a09e2"
+    },
+    {
+      "file": "story-otter-visit.webp",
+      "size": [
+        640,
+        480
+      ],
+      "mode": "RGB",
+      "bytes": 29450,
+      "sha256": "547d4ea9e1404047c62e069b5f69fbc07b0f2258649c10c677910efdaf9e5f66"
+    },
+    {
+      "file": "story-xiaoju-soup.webp",
+      "size": [
+        640,
+        480
+      ],
+      "mode": "RGB",
+      "bytes": 45188,
+      "sha256": "f8f53429f3e68248bd4474b8f5690db0b2bf9f187da031d6cbfcf092cb7378c9"
+    },
+    {
+      "file": "world-map-felt.webp",
+      "size": [
+        720,
+        960
+      ],
+      "mode": "RGB",
+      "bytes": 205874,
+      "sha256": "d2d6fbec34f3747543245d4ddb0122e0536dd6dee4ee289e7d0bf38e265e16a2"
+    }
+  ],
+  "totalBytes": 1198674
+}

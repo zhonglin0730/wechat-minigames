@@ -1,0 +1,13 @@
+{
+  "name": "meow-village-letters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:wechat": "node scripts/build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check:isolation": "node scripts/check-isolation.mjs"
+  }
+}
