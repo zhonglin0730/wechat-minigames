@@ -7,7 +7,7 @@ const {levels,campaignRounds,TRAY_MAIN_SAVE_SUFFIX,createStorageSolver,clipPartn
 const roundScore=l=>100*l.ribbons.length*(l.ribbons.length+1)/2;
 const perfectScore=n=>campaignRounds(n).reduce((sum,l)=>sum+roundScore(l),0);
 const perfectTotal=levels.reduce((sum,l)=>sum+perfectScore(l.id),0);
-const openingLabel=n=>`第 ${n} 关 · 1/${campaignRounds(n).length} 盘`;
+const openingLabel=n=>campaignRounds(n).length>1?`第 ${n} 关 · 1/${campaignRounds(n).length} 盘`:`第 ${n} 关`;
 const windmill=process.argv.includes('--windmill');
 const trialDirectory='artifacts/paper-v1/windmill-trial/wechat-preview';
 const buildDirectory=windmill?`${trialDirectory}/dist`:process.env.ROLL_IT_CLEAN_WECHAT_DIST??'dist-wechat';
@@ -324,7 +324,7 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  }
  action('加一格');action('再想想');assert(!saved().mainTray.expandedLevels.length,'取消扩格错误发权');
  action('加一格');action('打开格子');assert(saved().mainTray.expandedLevels.includes(lastLevel),'主线扩格未保存');
- action('打乱');action('免费打乱');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
+ action('打乱');action('重新打乱');assert(saved().mainTray.current.events.at(-1).kind==='shuffle','主线打乱未保存');
  action('暂停');action('重来');assert(saved().mainTray.current.initialCapacity===7&&!saved().mainTray.expandedLevels.includes(lastLevel)&&!saved().mainTray.current.events.length,'重玩未重置扩格和打乱');
  const last=campaignRounds(lastLevel)[0],id=createStorageSolver(last).solve([],7)[0],target=visibleEndPoint(last.ribbons,new Set(),id),fit=fitBoard(last.ribbons,layout.board.w,layout.board.h,10);
  touch(layout.board.x+fit.boardX+target.x*fit.boardScale,layout.board.y+fit.boardY+target.y*fit.boardScale);tick(1200);action('撤回一步');action('撤回');assert(saved().mainTray.current.events.at(-1).kind==='undo','主线撤回未保存');

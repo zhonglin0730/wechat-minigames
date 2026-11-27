@@ -4,19 +4,28 @@ import type {Level} from '../src/core/game';
 
 export function minimumSevenSlots(level:Level){
  const bits=new Map(level.ribbons.map((r,i)=>[r.id,1n<<BigInt(i)]));
+ const byId=new Map(level.ribbons.map(r=>[r.id,r.color]));
+ const budgetLimit=level.ribbons.length>24?25000:Infinity;
  for(let limit=3;limit<=7;limit++){
   const failed=new Set<bigint>();
+  let left=budgetLimit;
   function finish(board:StorageBoard,mask:bigint):boolean{
    if(storageClear(level,board))return true;
-   if(failed.has(mask)||board.tray.length>=limit)return false;
-   for(const {id} of storageAvailable(level,board.removed)){
-    if(!storageTakeFits(level,board,id))continue;
+   if(failed.has(mask)||board.tray.length>=limit||left<=0)return false;
+   left--;
+   const avail=storageAvailable(level,board.removed).filter(r=>storageTakeFits(level,board,r.id));
+   avail.sort((a,b)=>{
+    const ca=board.tray.filter(id=>byId.get(id)===a.color).length;
+    const cb=board.tray.filter(id=>byId.get(id)===b.color).length;
+    return cb-ca;
+   });
+   for(const {id} of avail){
     const steps=storageTakeSteps(level,board,id);
     const next=steps[steps.length-1].board;
     const taken=steps.reduce((m,s)=>m|bits.get(s.id)!,mask);
     if(next.peakSlots!<=limit&&finish(next,taken))return true;
    }
-   failed.add(mask);
+   if(left>0)failed.add(mask);
    return false;
   }
   if(finish(emptyStorageBoard(),0n))return limit;

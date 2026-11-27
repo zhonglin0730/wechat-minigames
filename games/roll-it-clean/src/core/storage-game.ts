@@ -91,37 +91,84 @@ export function replayStorage(level:Level,events:readonly StorageEvent[],capacit
 
 /** 几何阻挡单调；颜色余数由已移除集合确定。记忆完整集合，不能用贪心合法步骤冒充安全提示。 */
 export function createStorageSolver(level:Level){
- const rs=level.ribbons,all=(1<<rs.length)-1,index=new Map(rs.map((r,i)=>[r.id,i]));
- if(rs.length>24)throw Error('storage-sample-too-large');
- const deps=rs.map(r=>blockers(level,r.id,new Set()).reduce((mask,b)=>mask|(1<<index.get(b.id)!),0));
+ const rs=level.ribbons,index=new Map(rs.map((r,i)=>[r.id,i]));
+ if(rs.length>72)throw Error('storage-sample-too-large');
  const partners=rs.map(r=>index.get(clipPartner(level,r.id)??''));
- const takes=partners.map((p,i)=>p===undefined?1<<i:(1<<i)|(1<<p));
+ if(rs.length<=24){
+  const all=(1<<rs.length)-1;
+  const deps=rs.map(r=>blockers(level,r.id,new Set()).reduce((mask,b)=>mask|(1<<index.get(b.id)!),0));
+  const takes=partners.map((p,i)=>p===undefined?1<<i:(1<<i)|(1<<p));
+  const memo=new Map<string,number|null>();
+  function residues(mask:number){const counts=[0,0,0,0,0,0];for(let i=0;i<rs.length;i++)if(mask&(1<<i))counts[rs[i].color]=(counts[rs[i].color]+1)%3;return counts;}
+  function visit(mask:number,capacity:Capacity):boolean{
+   if(mask===all)return residues(mask).every(n=>n===0);
+   const key=`${capacity}:${mask}`;if(memo.has(key))return memo.get(key)!==null;
+   const counts=residues(mask),space=capacity-counts.reduce((a,b)=>a+b,0);
+   if(space<=0){memo.set(key,null);return false;}
+   const choices:number[]=[];
+   for(let i=0;i<rs.length;i++){
+    if((mask&takes[i])!==0||(deps[i]&mask)!==deps[i])continue;
+    const p=partners[i];
+    if(p===undefined||fitsTake(space,counts[rs[i].color],counts[rs[p].color],false))choices.push(i);
+   }
+   choices.sort((a,b)=>Number(counts[rs[b].color]===2)-Number(counts[rs[a].color]===2));
+   for(const i of choices)if(visit(mask|takes[i],capacity)){memo.set(key,i);return true;}
+   memo.set(key,null);return false;
+  }
+  return {solve(removed:readonly string[]=[],capacity:Capacity=7,fullMatch=false):string[]|null{
+   let mask=removed.reduce((m,id)=>m|(1<<index.get(id)!),0);
+   const route:string[]=[];
+   if(fullMatch){
+    const counts=residues(mask);
+    const i=rs.findIndex((r,i)=>counts[r.color]===2&&!(mask&takes[i])&&(deps[i]&mask)===deps[i]&&visit(mask|takes[i],capacity));
+    if(i<0)return null;
+    route.push(rs[i].id);mask|=takes[i];
+   }
+   if(!visit(mask,capacity))return null;
+   while(mask!==all){const i=memo.get(`${capacity}:${mask}`)!;if(i===null||i===undefined)return null;route.push(rs[i].id);mask|=takes[i];}return route;
+  },states:()=>memo.size};
+ }
+ const all=(1n<<BigInt(rs.length))-1n;
+ const bits=rs.map((_,i)=>1n<<BigInt(i));
+ const deps=rs.map(r=>blockers(level,r.id,new Set()).reduce((mask,b)=>mask|bits[index.get(b.id)!],0n));
+ const takes=partners.map((p,i)=>p===undefined?bits[i]:bits[i]|bits[p]);
+ const unlocks=rs.map((_,i)=>deps.reduce((n,d)=>n+Number((d&bits[i])!==0n),0));
  const memo=new Map<string,number|null>();
- function residues(mask:number){const counts=[0,0,0,0,0,0];rs.forEach((r,i)=>{if(mask&(1<<i))counts[r.color]=(counts[r.color]+1)%3;});return counts;}
- function visit(mask:number,capacity:Capacity):boolean{
+ const nodeLimit=80000;
+ function residues(mask:bigint){const counts=[0,0,0,0,0,0];for(let i=0;i<rs.length;i++)if((mask&bits[i])!==0n)counts[rs[i].color]=(counts[rs[i].color]+1)%3;return counts;}
+ function visit(mask:bigint,capacity:Capacity,budget:{left:number}):boolean{
   if(mask===all)return residues(mask).every(n=>n===0);
   const key=`${capacity}:${mask}`;if(memo.has(key))return memo.get(key)!==null;
+  if(budget.left<=0)return false;
+  budget.left--;
   const counts=residues(mask),space=capacity-counts.reduce((a,b)=>a+b,0);
   if(space<=0){memo.set(key,null);return false;}
-  const choices=rs.map((_,i)=>i).filter(i=>{
-   if((mask&takes[i])!==0||(deps[i]&mask)!==deps[i])return false;
+  const choices:number[]=[];
+  for(let i=0;i<rs.length;i++){
+   if((mask&takes[i])!==0n||(deps[i]&mask)!==deps[i])continue;
    const p=partners[i];
-   return p===undefined||fitsTake(space,counts[rs[i].color],counts[rs[p].color],false);
-  });
-  choices.sort((a,b)=>Number(counts[rs[b].color]===2)-Number(counts[rs[a].color]===2));
-  for(const i of choices)if(visit(mask|takes[i],capacity)){memo.set(key,i);return true;}
-  memo.set(key,null);return false;
+   if(p===undefined||fitsTake(space,counts[rs[i].color],counts[rs[p].color],false))choices.push(i);
+  }
+  const score=(i:number)=>{
+   const c=counts[rs[i].color],p=partners[i],pc=p===undefined?0:counts[rs[p].color];
+   return (c===2||pc===2?100:c===1||pc===1?20:0)+unlocks[i];
+  };
+  choices.sort((a,b)=>score(b)-score(a));
+  for(const i of choices)if(visit(mask|takes[i],capacity,budget)){memo.set(key,i);return true;}
+  if(budget.left>0)memo.set(key,null);
+  return false;
  }
  return {solve(removed:readonly string[]=[],capacity:Capacity=7,fullMatch=false):string[]|null{
-  let mask=removed.reduce((m,id)=>m|(1<<index.get(id)!),0);
+  let mask=removed.reduce((m,id)=>m|bits[index.get(id)!],0n);
   const route:string[]=[];
+  const budget={left:nodeLimit};
   if(fullMatch){
    const counts=residues(mask);
-   const i=rs.findIndex((r,i)=>counts[r.color]===2&&!(mask&takes[i])&&(deps[i]&mask)===deps[i]&&visit(mask|takes[i],capacity));
+   const i=rs.findIndex((r,i)=>counts[r.color]===2&&(mask&takes[i])===0n&&(deps[i]&mask)===deps[i]&&visit(mask|takes[i],capacity,budget));
    if(i<0)return null;
    route.push(rs[i].id);mask|=takes[i];
   }
-  if(!visit(mask,capacity))return null;
+  if(!visit(mask,capacity,budget))return null;
   while(mask!==all){const i=memo.get(`${capacity}:${mask}`)!;if(i===null||i===undefined)return null;route.push(rs[i].id);mask|=takes[i];}return route;
  },states:()=>memo.size};
 }

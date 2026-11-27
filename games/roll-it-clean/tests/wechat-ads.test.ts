@@ -117,25 +117,28 @@ describe('微信激励视频广告适配器', () => {
     };
 
     app.activate('start');
-    // 第 1 盘：取 1 卷后撤回 -> 本关首次免费，不弹广告
+    // 本关首次撤回：直接可用，不弹广告
     tap(app.state().available[0]);
     tick(600);
     app.activate('undo');
     app.activate('assist-confirm');
     expect(show).toHaveBeenCalledTimes(0);
 
-    // 清完第 1 盘进入第 2 盘
-    const r0 = campaignRounds(1)[0];
-    for (const id of createStorageSolver(r0).solve()!) { tap(id); tick(1200); }
-    tick(1600);
-    expect(app.state().mainTray?.roundIndex).toBe(1);
-
-    // 第 2 盘：取 1 卷再撤回 -> 跨盘仍计入已用首次免费，必须触发激励视频
+    // 本关第 2 次撤回：必须触发激励视频
     tap(app.state().available[0]);
     tick(600);
     app.activate('undo');
     app.activate('assist-confirm');
     expect(show).toHaveBeenCalledTimes(1);
     expect(show).toHaveBeenCalledWith('undo');
+
+    // 重开关卡后，本关首次撤回再次恢复直接可用
+    app.activate('pause');
+    app.activate('restart');
+    tap(app.state().available[0]);
+    tick(600);
+    app.activate('undo');
+    app.activate('assist-confirm');
+    expect(show).toHaveBeenCalledTimes(1);
   });
 });
