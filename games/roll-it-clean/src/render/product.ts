@@ -8,7 +8,7 @@ import sevenSlotTargets from '../content/seven-slot-targets.json';
 import { levels as defaultLevels } from '../core/levels';
 import {paperMainLevels} from '../content/paper-main';
 import {trayMainLevels,before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeSixthRetuneTrayMainLevels,beforeCurveRetuneTrayMainLevels,beforeChapterTrayMainLevels,previousTrayMainLevels,baseTrayMainLevels,firstFortyTrayMainLevels,firstSixtyTrayMainLevels,firstEightyTrayMainLevels,firstEightyTrayMainLevelsWithEarlyKraft} from '../content/tray-main';
-import {beforeClipLevel,parseMainTray,formatRunTime,campaignTimeLimitMs,mainTimeLimitMs,formatCountdown,type MainTrayData,type MainTrayRun} from '../core/main-tray';
+import {beforeClipLevel,roundsForRun,parseMainTray,formatRunTime,campaignTimeLimitMs,mainTimeLimitMs,formatCountdown,type MainTrayData,type MainTrayRun} from '../core/main-tray';
 import {emptyStorageBoard,replayStorage,storageStep,storageFull,storageClear,storageAvailable,storageTakeSteps,storageTakeFits,storageShuffle,createStorageSolver,type StorageEvent,type StorageBoard} from '../core/storage-game';
 import {createTrayMotion,lastSlotRescue,restingBundleSize} from './tray-motion';
 import {drawBundlePile,packedColors,pileRestBeforeClear,pileSettledAfter,type DeliveredBundle} from './bundle-pile';
@@ -300,7 +300,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(roofPlaying)return rooftopBoard(roofPlaying.craft,roofPlaying.step);
   if(activeFeatured&&isFeaturedTrayQuestion(activeFeatured))return featuredTrayLevel(activeFeatured);
   const run=campaignRun();
-  if(run?.level===n)return campaignRounds(n)[run.roundIndex!];
+  if(run?.level===n)return roundsForRun(run)[run.roundIndex!];
   const level=trayGameLevels[n-1];return legacyClipRun===n?beforeClipLevel(level):level;
  }
  function activeTrayLevel(n:number){return trayBoard.shuffledLevel??baseTrayLevel(n);}
@@ -656,7 +656,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
    clearedCampaign=undefined;clearDelta=0;campaignTotal=totalScore(progress.bests);legacyClipRun=undefined;
    trayBoard=emptyStorageBoard();deliveredBundles=[];bundleNumber=0;selectTrayPalette();challengeId=ledger.newChallenge();runElapsed=0;gameTime=0;firstGuideAfter=0;shuffledAt=-Infinity;
    if(!trayData.multiRoundRecords)trayData={...trayData,multiRoundRecords:true,bestTimes:{},bestSevenSlots:{}};
-   trayData={...trayData,expandedLevels:trayData.expandedLevels.filter(level=>level!==n),current:{level:n,challengeId,roundIndex:0,initialCapacity:7,...(slotTarget?{slotTarget}:{}),events:[],elapsedMs:0}};
+   trayData={...trayData,expandedLevels:trayData.expandedLevels.filter(level=>level!==n),current:{level:n,challengeId,roundIndex:0,campaignPalette:1,initialCapacity:7,...(slotTarget?{slotTarget}:{}),events:[],elapsedMs:0}};
    game=createActiveGame();game.resize(layout.board.w,layout.board.h,layout.unit);
    assist=undefined;trayMotion.clear();trayNotice='';game.start(n-1);game.setTutorial(tutorial);screen='playing';restored=false;lastFrame=host.now();
    chapterArrival=arrival;persist();return;

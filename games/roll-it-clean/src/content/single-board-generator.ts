@@ -241,45 +241,44 @@ function buildGeometry(count: number, template: number, seed: number): StripGeom
   return strips;
 }
 
-export function buildSingleBoard(spec: SingleBoardSpec): Level {
+export function buildSingleBoard(spec: SingleBoardSpec, deal81: 6 | 7 | 8 = 8): Level {
   const { level, count, colors, template, seed, bury, kraft, clips } = spec;
   const rand = mulberry32(spec.colorSeed ?? (seed * 1597334677 ^ (level * 3812015801)));
   const geoms = buildGeometry(count, template, seed);
 
   // 为每条纸带分配严格递增且不冲突的 z 值（下层 z 小，上层 z 大）
-  const baseRibbons: Ribbon[] = geoms.map((g, i) =>
+  const ribbons: Ribbon[] = geoms.map((g, i) =>
     makeRibbon(level, i, g, 0, i + 1, rand() < 0.5 ? 'start' : 'end'),
   );
 
-  // 三元组逐组剥离序（Triple-Batch Peel）：每次从当前可拿纸带中连续剥离 3 条作为一组同色，
-  // 保证 bury=0 时无论 12 卷还是 60 卷、几色，优先同色/提前一步策略都是 100% 稳过；
-  // 再按 bury (0..1) 对部分组施加受控跨度交换，实现全区间连续精准控难！
-  const deps = baseRibbons.map(r =>
-    blockers({ id: level, ribbons: baseRibbons, liftAfterRoll: true }, r.id, new Set()).map(b => b.id),
-  );
-  const depth = new Map<string, number>();
+  if (level === 81) {
+    // 两个夹眼与被压的红卷头各留出一段纸面，附近的卷口朝另一端收起。
+    // 调整保留原有的全部纸面交叠，留格分叉、两对夹子和涂色顺序仍沿用同一盘。
+    ribbons[24].from = 'end';
+    Object.assign(ribbons[40], {x: 129.5, y: 245.6, from: 'start'});
+    ribbons[41].from = 'end';
+    ribbons[42].from = 'end';
+    Object.assign(ribbons[43], {length: 155, from: 'end'});
+    Object.assign(ribbons[44], {x: 194.9, y: 434.8});
+    Object.assign(ribbons[47], {x: 112, y: 219, from: 'end'});
+    Object.assign(ribbons[48], {x: 131, y: 268, from: 'end'});
+    Object.assign(ribbons[49], {x: 155.2, y: 321.6, angle: -51.2, length: 161.9});
+  }
+
+  // 每次从已露出的最高三条中抽一条。ribbons 已按 z 从低到高排列。
+  const layout: Level = { id: level, ribbons, liftAfterRoll: true };
+  const removed = new Set<string>();
+  const deps = ribbons.map(r => blockers(layout, r.id, removed).map(b => b.id));
   const ordered: Ribbon[] = [];
-  const gone = new Set<string>();
-  let wave = 0;
-  while (ordered.length < baseRibbons.length) {
-    // 每次挑一条当前可拿的纸带，连续取 3 条形成天然可顺手凑齐的一组
-    for (let step = 0; step < 3 && ordered.length < baseRibbons.length; step++) {
-      const avail: Ribbon[] = [];
-      for (let i = 0; i < baseRibbons.length; i++) {
-        const r = baseRibbons[i];
-        if (gone.has(r.id)) continue;
-        if (deps[i].every(b => gone.has(b))) avail.push(r);
-      }
-      if (!avail.length) break;
-      // 偏向取 z 值最高（最显眼露在最上面）的纸带，模拟真实玩家优先点最上层
-      avail.sort((a, b) => b.z - a.z);
-      const topPool = avail.slice(0, Math.min(avail.length, 3));
-      const pick = topPool[Math.floor(rand() * topPool.length)];
-      depth.set(pick.id, wave);
-      ordered.push(pick);
-      gone.add(pick.id);
+  while (ordered.length < ribbons.length) {
+    const top: Ribbon[] = [];
+    for (let i = ribbons.length - 1; i >= 0 && top.length < 3; i--) {
+      const ribbon = ribbons[i];
+      if (!removed.has(ribbon.id) && deps[i].every(id => removed.has(id))) top.push(ribbon);
     }
-    wave++;
+    const pick = top[Math.floor(rand() * top.length)];
+    ordered.push(pick);
+    removed.add(pick.id);
   }
 
   const groups = count / 3;
@@ -302,18 +301,16 @@ export function buildSingleBoard(spec: SingleBoardSpec): Level {
     [seq[a], seq[b]] = [seq[b], seq[a]];
   }
 
-  const assigned = new Map<string, number>();
-  ordered.forEach((r, i) => assigned.set(r.id, seq[i]));
-  const ribbons: Ribbon[] = baseRibbons.map(r => ({ ...r, color: assigned.get(r.id)! }));
+  ordered.forEach((ribbon, i) => { ribbon.color = seq[i]; });
 
   // 放置牛皮纸盲盒（选被上层压住的中下层纸带，避免一开局直接明牌无意义）
   if (kraft > 0) {
-    const candidates = ordered.filter(r => (depth.get(r.id) ?? 0) >= 1);
+    const candidates = ordered.slice(3);
     const step = Math.max(1, Math.floor(candidates.length / (kraft + 1)));
     let placed = 0;
     for (let k = 0; k < candidates.length && placed < kraft; k += step) {
-      const target = ribbons.find(r => r.id === candidates[Math.min(candidates.length - 1, k + step - 1)].id);
-      if (target && !target.kraft) {
+      const target = candidates[Math.min(candidates.length - 1, k + step - 1)];
+      if (!target.kraft) {
         target.kraft = true;
         placed++;
       }
@@ -324,18 +321,14 @@ export function buildSingleBoard(spec: SingleBoardSpec): Level {
   const clipList: ClipPair[] = [];
   if (clips > 0) {
     const used = new Set<string>();
-    const tempLevel: Level = { id: level, ribbons, liftAfterRoll: true };
-    const byId = new Map(ribbons.map(r => [r.id, r]));
     for (const sameColorOnly of [true, false]) {
-      for (let i = 0; i < ordered.length && clipList.length < clips; i++) {
-        const a = byId.get(ordered[i].id)!;
-        if (used.has(a.id) || (depth.get(a.id) ?? 0) < 1) continue;
+      for (let i = 3; i < ordered.length && clipList.length < clips; i++) {
+        const a = ordered[i];
+        if (used.has(a.id)) continue;
         for (let j = i + 1; j < Math.min(ordered.length, i + 7); j++) {
-          const b = byId.get(ordered[j].id)!;
+          const b = ordered[j];
           if (used.has(b.id) || (sameColorOnly && a.color !== b.color)) continue;
           if (overlaps(a, b)) continue;
-          if (blockers(tempLevel, a.id, new Set()).some(x => x.id === b.id)) continue;
-          if (blockers(tempLevel, b.id, new Set()).some(x => x.id === a.id)) continue;
           clipList.push([a.id, b.id]);
           used.add(a.id);
           used.add(b.id);
@@ -356,6 +349,22 @@ export function buildSingleBoard(spec: SingleBoardSpec): Level {
       const right = ribbons[(swap >>> 16) % count];
       [left.color, right.color] = [right.color, left.color];
     }
+  }
+
+  if (level === 81 && deal81 !== 6) {
+    // 三卷新色分布在两层纸下。上方绿卷提前入架后，右侧仍留一卷绿纸救场。
+    for (const number of [7, 13, 22]) ribbons[number - 1].color = deal81 === 7 ? 6 : 3;
+    for (const [a, b] of [[45, 36], [37, 43], [8, 20]]) {
+      const first = ribbons[a - 1], second = ribbons[b - 1];
+      [first.color, second.color] = [second.color, first.color];
+    }
+  }
+
+  if (level === 81 && deal81 === 8) {
+    const a = ribbons[12], b = ribbons[18];
+    [a.color, b.color] = [b.color, a.color];
+    // 将三个原本可与靛蓝凑包的卷头拆成独立的莓红组。
+    for (const number of [7, 19, 22]) ribbons[number - 1].color = 6;
   }
 
   return {

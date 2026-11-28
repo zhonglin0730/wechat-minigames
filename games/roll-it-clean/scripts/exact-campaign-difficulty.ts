@@ -1,4 +1,4 @@
-import { blockers, clipPairs, clipPartner, type Level } from '../src/core/game';
+import { blockers, emptyColorCounts, clipPairs, clipPartner, type Level } from '../src/core/game';
 
 type Outcome = { random: number; matching: number; lookahead: number; bestRank: number };
 const clear: Outcome = { random: 1, matching: 1, lookahead: 1, bestRank: 0 };
@@ -67,6 +67,6 @@ export function exactCampaignDifficulty(level: Level) {
     memo.set(mask, result);
     return result;
   }
-  const { random, matching, lookahead } = visit(0n, [0, 0, 0, 0, 0, 0], 7);
+  const { random, matching, lookahead } = visit(0n, emptyColorCounts(), 7);
   return { random, matching, lookahead, moves: ribbons.length - clipPairs(level).length, states: memo.size };
 }

@@ -1,4 +1,4 @@
-import {blockers,clipFor,type Level} from '../src/core/game';
+import {blockers, emptyColorCounts,clipFor,type Level} from '../src/core/game';
 import {createStorageSolver,emptyStorageBoard,storageAvailable,storageClear,storageTakeFits,storageTakeSteps,type StorageBoard} from '../src/core/storage-game';
 
 interface Outcome {
@@ -37,18 +37,18 @@ function simulateLargeBoard(level:Level,route:string[],trials=1200){
   const next=counts.slice();
   const p=partners[i];
   const order=p<0?[i]:(next[colors[i]]!==2&&next[colors[p]]===2?[p,i]:[i,p]);
-  let peak=next[0]+next[1]+next[2]+next[3]+next[4]+next[5],packed=0;
+  let peak=next.reduce((total, n) => total + n, 0),packed=0;
   for(const k of order){
    const c=colors[k];
    next[c]++;
-   const occ=next[0]+next[1]+next[2]+next[3]+next[4]+next[5];
+   const occ=next.reduce((total, n) => total + n, 0);
    if(occ>peak)peak=occ;
    if(next[c]===3){next[c]=0;packed++;}
   }
   return {next,peak,packed};
  }
  function availList(mask:bigint,counts:number[]){
-  const space=7-(counts[0]+counts[1]+counts[2]+counts[3]+counts[4]+counts[5]);
+  const space=7-counts.reduce((total, n) => total + n, 0);
   const out:number[]=[];
   if(space<=0)return out;
   for(let i=0;i<n;i++){
@@ -69,7 +69,7 @@ function simulateLargeBoard(level:Level,route:string[],trials=1200){
   const rand=mulberry32(level.id*104729+seedOffset*7919+n*31);
   let wins=0,deadlocks=0,sixSingles=0,minPeak=Infinity,firstPack=Infinity;
   for(let t=0;t<trials;t++){
-   let mask=0n,counts=[0,0,0,0,0,0],peak=0,fp=Infinity,takenCount=0;
+   let mask=0n,counts=emptyColorCounts(),peak=0,fp=Infinity,takenCount=0;
    while(mask!==all){
     const avail=availList(mask,counts);
     if(!avail.length){

@@ -7,7 +7,7 @@ export const firstPaperArt:ReadonlySet<ArtKey>=new Set([
 export const paperFiles:Partial<Record<ArtKey,string>>={
  homeHeroBackdrop:'home-hero-backdrop.webp',
  homeCompanions:'home-companions-v4.webp',
- packedBundles:'packed-bundles-6.webp',
+ packedBundles:'packed-bundles.webp',
  calicoPaperCatchV2:'calico-paper-catch-v2.webp',blackPaperCatch:'black-paper-catch.webp',tabbyPaperCatch:'tabby-paper-catch.webp',
  britishPaperCatch:'british-paper-catch.webp',siamesePaperCatch:'siamese-paper-catch.webp',americanPaperCatch:'american-paper-catch.webp',ragdollPaperCatch:'ragdoll-paper-catch.webp',
  homeHero:'home-hero-composition.webp',homeStartPrint:'home-start-print.webp',homeContinuePrint:'home-continue-print.webp',

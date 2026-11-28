@@ -74,6 +74,38 @@ function boot(progress=parseProgress(undefined,undefined,'off',trayMainLevels.le
  };
  return {app,tick,tap,clear,clearBoard,takeFirstPack,driveToDeadlock,texts,paperFaces,ctx,jump:(dt:number)=>{now+=dt;},durable:()=>durable!,allow:(v:boolean)=>allow=v};
 }
+it('第81关六色旧局与七色新局分别按开局配色续盘',()=>{
+ const progress={...parseProgress(undefined,{},'off',100),currentLevel:81,unlockedLevel:81,tutorialDone:true};
+ const fresh=boot(progress);fresh.app.activate('start');fresh.tap('sb81-46');fresh.tick();
+ const saved=fresh.durable();
+ for(const deal of [6,7,8] as const){
+  const copy=structuredClone(saved),run=(copy.mainTray as MainTrayData).current!;
+  expect(run.palette81).toBeUndefined();
+  delete run.campaignPalette;
+  if(deal===6)delete run.palette81;else run.palette81=deal;
+  const cold=boot(copy);cold.app.activate('start');
+  const live=cold.app.state();
+  expect(live.removed).toEqual(['sb81-46']);
+  expect(new Set(live.ribbons.map(r=>r.color)).size).toBe(deal===6?6:7);
+  expect(live.ribbons).toEqual(campaignRounds(81,deal)[0].ribbons);
+ }
+});
+it('跨版本续玩保留开局配色和架上纸卷，新开关卡使用百关新版', () => {
+ const progress={...parseProgress(undefined,{},'off',100),currentLevel:23,unlockedLevel:23,tutorialDone:true};
+ const fresh=boot(progress);fresh.app.activate('start');
+ const first=fresh.app.state().available[0];fresh.tap(first);fresh.tick();
+ const saved=fresh.durable();
+ for(const current of [true,false]){
+  const copy=structuredClone(saved),run=(copy.mainTray as MainTrayData).current!;
+  expect(run.campaignPalette).toBe(1);
+  if(!current)delete run.campaignPalette;
+  const cold=boot(copy);cold.app.activate('start');
+  const s=cold.app.state();
+  expect(s.ribbons).toEqual(campaignRounds(23,8,current)[0].ribbons);
+  expect(s.removed).toContain(first);
+  expect(s.mainTray?.tray).toContain(first);
+ }
+});
 it('一关一盘新主线中途跨后台续玩，最终清盘结算',()=>{
  const t=boot();t.app.activate('start');t.takeFirstPack(600);
  const midway=t.durable(),run=(midway.mainTray as MainTrayData).current!;

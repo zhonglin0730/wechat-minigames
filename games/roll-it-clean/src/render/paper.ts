@@ -2,7 +2,7 @@ import type { ArtAssets,CanvasContext } from './types';
 import type { Rect } from './layout';
 import type { CatId } from '../core/cat-collection';
 export const paperPalette={background:'#f5f2e9',ink:'#263e38',muted:'#72796d',line:'#d8d3c5',teal:'#285b52',red:'#b64d34',ochre:'#c79b43'};
-export const ribbonColors=['#d9633d','#c59b46','#28584d','#173844','#e9dfc7','#6c8175'];
+export const ribbonColors=['#d9633d','#c59b46','#28584d','#374e91','#e9dfc7','#aa89bb','#b04469'];
 const atlasOrder:CatId[]=['orange','calico','black','tabby','british','siamese','american','ragdoll'];
 export function paperMaterial(c:CanvasContext,art:ArtAssets|undefined,index:number,r:Rect){
  const image=art?.images.materials;if(!image)return false;
@@ -12,7 +12,19 @@ export function paperMaterial(c:CanvasContext,art:ArtAssets|undefined,index:numb
   for(let x=r.x;x<r.x+r.w;){const ix=((x%tile)+tile)%tile,w=Math.min(tile-ix,r.x+r.w-x);c.drawImage(image,sx+ix/tile*source,sy+iy/tile*source,w/tile*source,h/tile*source,x,y,w,h);x+=w;}
   y+=h;
  }
- if(index===3){c.save();c.fillStyle='#14294077';c.fillRect(r.x,r.y,r.w,r.h);c.restore();}
+ return true;
+}
+// 深色纤维原片的平均 RGB 为 26/80/73；加到染底后保留其真实的亮暗纹路。
+const dyeUndercoats:Readonly<Record<number,string>>={3:'#220e57',5:'#954980',6:'#9b042f'};
+export function ribbonMaterial(c:CanvasContext,art:ArtAssets|undefined,color:number,r:Rect){
+ const undercoat=dyeUndercoats[color];
+ if(!undercoat)return paperMaterial(c,art,color,r);
+ if(!art?.images.materials)return false;
+ c.save();
+ c.fillStyle=undercoat;c.fillRect(r.x,r.y,r.w,r.h);
+ c.globalAlpha*=.8;c.globalCompositeOperation='lighter';
+ paperMaterial(c,art,3,r);
+ c.restore();
  return true;
 }
 export function paperTexture(c:CanvasContext,r:Rect,art?:ArtAssets){

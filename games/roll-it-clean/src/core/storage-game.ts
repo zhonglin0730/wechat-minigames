@@ -1,4 +1,4 @@
-import {blockers,clipPartner,type Level} from './game';
+import {blockers, emptyColorCounts,clipPartner,type Level} from './game';
 import {paperPoint} from './geometry';
 
 export type Capacity=7|8;
@@ -99,7 +99,7 @@ export function createStorageSolver(level:Level){
   const deps=rs.map(r=>blockers(level,r.id,new Set()).reduce((mask,b)=>mask|(1<<index.get(b.id)!),0));
   const takes=partners.map((p,i)=>p===undefined?1<<i:(1<<i)|(1<<p));
   const memo=new Map<string,number|null>();
-  function residues(mask:number){const counts=[0,0,0,0,0,0];for(let i=0;i<rs.length;i++)if(mask&(1<<i))counts[rs[i].color]=(counts[rs[i].color]+1)%3;return counts;}
+  function residues(mask:number){const counts=emptyColorCounts();for(let i=0;i<rs.length;i++)if(mask&(1<<i))counts[rs[i].color]=(counts[rs[i].color]+1)%3;return counts;}
   function visit(mask:number,capacity:Capacity):boolean{
    if(mask===all)return residues(mask).every(n=>n===0);
    const key=`${capacity}:${mask}`;if(memo.has(key))return memo.get(key)!==null;
@@ -135,7 +135,7 @@ export function createStorageSolver(level:Level){
  const unlocks=rs.map((_,i)=>deps.reduce((n,d)=>n+Number((d&bits[i])!==0n),0));
  const memo=new Map<string,number|null>();
  const nodeLimit=80000;
- function residues(mask:bigint){const counts=[0,0,0,0,0,0];for(let i=0;i<rs.length;i++)if((mask&bits[i])!==0n)counts[rs[i].color]=(counts[rs[i].color]+1)%3;return counts;}
+ function residues(mask:bigint){const counts=emptyColorCounts();for(let i=0;i<rs.length;i++)if((mask&bits[i])!==0n)counts[rs[i].color]=(counts[rs[i].color]+1)%3;return counts;}
  function visit(mask:bigint,capacity:Capacity,budget:{left:number}):boolean{
   if(mask===all)return residues(mask).every(n=>n===0);
   const key=`${capacity}:${mask}`;if(memo.has(key))return memo.get(key)!==null;

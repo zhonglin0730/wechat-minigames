@@ -8,7 +8,7 @@ import { available, blockers, clipPartner, clipPairs, ribbonObstruction, bounds,
 import { createHitMap, contains, rollEndPolygons, ROLL_RADIUS, ROLL_DEPTH_RATIO, PAPER_THICKNESS, TOUCH_TARGET_PX, type EndTarget } from './hit';
 import { createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
-import { ribbonColors,paperMaterial } from './paper';
+import { ribbonColors,ribbonMaterial } from './paper';
 import {paperEmboss,paperMark} from './storage-art';
 import { rollDuration, rollPose } from './motion';
 import { blockedCopy } from '../copy';
@@ -113,7 +113,7 @@ function ribbon(r:Ribbon,now:number,pressed=false,night?:NightSkyEdge){const pos
   }
  }
  const color=concealed?kraftColor:colors[r.color],tone=concealed?kraftTone:tones[r.color];
- const material=(rect:{x:number;y:number;w:number;h:number})=>concealed?kraftGrain(ctx,host.art,rect):paperMaterial(ctx,host.art,r.color,rect);
+ const material=(rect:{x:number;y:number;w:number;h:number})=>concealed?kraftGrain(ctx,host.art,rect):ribbonMaterial(ctx,host.art,r.color,rect);
  ctx.shadowColor='#332b2340';ctx.shadowBlur=(pressed?4:7)*layout.boardScale*pixelScale;ctx.shadowOffsetX=3;ctx.shadowOffsetY=pressed?2:5;
  ctx.fillStyle=color;if(length>.1)ctx.fillRect(move,0,length,r.width);ctx.shadowColor='transparent';ctx.shadowBlur=0;
  if(length>.1){
@@ -201,12 +201,13 @@ function drawExitWarning(now:number){
  ctx.restore();
 }
 // The two eyelets sit on the paper surfaces; the bent wire bridges them beside the roll heads.
-const claspPositions=new WeakMap<ClipPair,readonly [ReturnType<typeof paperPoint>,ReturnType<typeof paperPoint>]>();
+type ClaspAnchor = Point & { ribbon: Ribbon };
+const claspPositions=new WeakMap<ClipPair,readonly [ClaspAnchor,ClaspAnchor]>();
 function drawClip(now:number,pair:ClipPair){
  if(removed.has(pair[0]))return;
  let pos=claspPositions.get(pair);
  if(!pos){
-  const eye=(r:Ribbon)=>paperPoint(r,r.from==='start'?17:r.length-17,r.width*.52);
+  const eye=(r:Ribbon)=>({...paperPoint(r,r.from==='start'?17:r.length-17,r.width*.52),ribbon:r});
   pos=[eye(ordered.find(r=>r.id===pair[0])!),eye(ordered.find(r=>r.id===pair[1])!)];
   claspPositions.set(pair,pos);
  }
@@ -219,6 +220,20 @@ function drawClip(now:number,pair:ClipPair){
  ctx.lineTo(-half+4,h);ctx.bezierCurveTo(-half-3,h,-half-3,-1,-half+4,-1);ctx.lineTo(half-7,-1);
  ctx.lineWidth=4.2;ctx.strokeStyle='#56452d';ctx.stroke();
  ctx.lineWidth=2.1;ctx.strokeStyle=locked?'#cab998':'#ffdb88';ctx.stroke();
+ // 第 81 关的长夹跨过多条深色纸。夹脚的铜圈露出所夹纸面的本色与压印。
+ if(levels[index].id===81 && a.ribbon.color!==b.ribbon.color){
+  for(const [anchor,x] of [[a,-span/2],[b,span/2]] as const){
+   if(covered(anchor.ribbon.id,removed))continue;
+   const radius=anchor.ribbon.width*.48;
+   ctx.beginPath();ctx.ellipse(x,0,radius,radius,0,0,Math.PI*2);
+   ctx.fillStyle=colors[anchor.ribbon.color];ctx.fill();
+   ctx.lineWidth=3;ctx.strokeStyle='#624e34';ctx.stroke();
+   ctx.lineWidth=1.45;ctx.strokeStyle='#d8ba84';ctx.stroke();
+   ctx.save();ctx.translate(x,0);ctx.rotate(-Math.atan2(dy,dx));
+   paperMark(ctx,anchor.ribbon.color,0,0,radius*.66);
+   ctx.restore();
+  }
+ }
  ctx.restore();
 }
 function guideRings(now:number,guide?:BoardGuide){

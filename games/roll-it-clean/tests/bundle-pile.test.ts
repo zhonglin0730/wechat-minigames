@@ -27,8 +27,8 @@ it('第三卷入架时记下包的颜色，后续洗牌仅改变未收纸条',()
 });
 
 it('五个同时到达队列中的包保留各自颜色，减少动态直接显示最终两个纸摞',()=>{
- const colors=[4,0,5,1,3],at=1000,hold=300,cat={x:27,y:500,w:90,h:82};
- const draws:number[][]=[],image={width:1698,height:213};
+ const colors=[4,6,5,1,3],at=1000,hold=300,cat={x:27,y:500,w:90,h:82};
+ const draws:number[][]=[],image={width:1981,height:213};
  const ctx={drawImage:(_:unknown,...args:number[])=>draws.push(args)} as unknown as CanvasContext;
  const art:ArtAssets={status:'ready',failed:[],images:{packedBundles:image}};
  for(const reduced of [false,true]){

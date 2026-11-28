@@ -1,6 +1,6 @@
 import type {CanvasContext,ArtAssets} from './types';
 import type {Rect} from './layout';
-import {paperMaterial,ribbonColors} from './paper';
+import {ribbonMaterial,ribbonColors} from './paper';
 /** 颜色之外保留不同压纹，窄卷端仍可辨认。 */
 export function paperMark(c:CanvasContext,color:number,x:number,y:number,size:number){
  c.save();c.translate(x,y);c.beginPath();
@@ -9,6 +9,13 @@ export function paperMark(c:CanvasContext,color:number,x:number,y:number,size:nu
  else if(color===2){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;c.moveTo(Math.cos(a)*size*.35+size*.36,Math.sin(a)*size*.35);c.ellipse(Math.cos(a)*size*.35,Math.sin(a)*size*.35,size*.36,size*.36,0,0,Math.PI*2);}}
  else if(color===4){c.moveTo(0,-size*.8);c.lineTo(size*.8,size*.65);c.lineTo(-size*.8,size*.65);c.closePath();}
  else if(color===5){c.moveTo(-size*.75,size*.75);c.quadraticCurveTo(-size,-size*.8,size*.8,-size*.8);c.quadraticCurveTo(size*.8,size*.8,-size*.75,size*.75);c.moveTo(-size*.75,size*.75);c.lineTo(size*.65,-size*.65);}
+ else if(color===6){
+  c.moveTo(0,size*.86);
+  c.bezierCurveTo(-size*.55,size*.33,-size*1.25,-size*.25,-size*.64,-size*.73);
+  c.quadraticCurveTo(-size*.28,-size,0,-size*.49);
+  c.quadraticCurveTo(size*.28,-size,size*.64,-size*.73);
+  c.bezierCurveTo(size*1.25,-size*.25,size*.55,size*.33,0,size*.86);c.closePath();
+ }
  else {c.moveTo(0,-size);c.quadraticCurveTo(size*.1,-size*.1,size,0);c.quadraticCurveTo(size*.1,size*.1,0,size);c.quadraticCurveTo(-size*.1,size*.1,-size,0);c.quadraticCurveTo(-size*.1,-size*.1,0,-size);}
  paperEmboss(c,color,Math.max(1,size*.15));c.restore();
 }
@@ -23,7 +30,7 @@ export function smallPaperRoll(c:CanvasContext,art:ArtAssets,color:number,r:Rect
  const y=cy-ry,edge=r.x+r.w*.85;
  c.save();c.beginPath();c.moveTo(cx,y);c.lineTo(edge,y);c.bezierCurveTo(edge+r.w*.2,y,edge+r.w*.2,cy+ry,edge,cy+ry);c.lineTo(cx,cy+ry);c.closePath();
  c.shadowColor='#55351f45';c.shadowBlur=4;c.shadowOffsetY=3;c.fillStyle=ribbonColors[color];c.fill();c.shadowColor='transparent';c.clip();
- paperMaterial(c,art,color,{x:cx,y,w:r.w*.66,h:ry*2});
+ ribbonMaterial(c,art,color,{x:cx,y,w:r.w*.66,h:ry*2});
  const shade=c.createLinearGradient(0,y,0,cy+ry);shade.addColorStop(0,'#fff6d66c');shade.addColorStop(.44,'#ffffff05');shade.addColorStop(1,'#2b211c77');c.fillStyle=shade;c.fillRect(cx,y,r.w*.66,ry*2);c.restore();
  c.fillStyle=ribbonColors[color];c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill();c.strokeStyle='#fff5db88';c.lineWidth=.8;c.stroke();
  c.fillStyle='#2c251ac2';c.beginPath();c.ellipse(cx,cy,rx*.34,ry*.34,0,0,Math.PI*2);c.fill();
@@ -133,12 +140,12 @@ export function paperShowpiece(c:CanvasContext,art:ArtAssets,r:Rect){
   c.quadraticCurveTo(length+7,-w*.41,length+3,0);c.quadraticCurveTo(length+1,w*.3,length-4,w*.45);
   c.bezierCurveTo(length*.68,w*.35,length*.38,w*.5,2,w/2);c.closePath();
   c.fillStyle=ribbonColors[color];c.shadowColor='#46342258';c.shadowBlur=10;c.shadowOffsetX=3;c.shadowOffsetY=6;c.fill();
-  c.shadowColor='transparent';c.save();c.clip();paperMaterial(c,art,color,{x:0,y:-w*.68,w:length+8,h:w*1.3});
+  c.shadowColor='transparent';c.save();c.clip();ribbonMaterial(c,art,color,{x:0,y:-w*.68,w:length+8,h:w*1.3});
   const face=c.createLinearGradient(9,0,length,0);face.addColorStop(0,'#39271956');face.addColorStop(.31,'#fff5d818');face.addColorStop(.8,'#fff5d82b');face.addColorStop(1,'#47301d3d');c.fillStyle=face;c.fillRect(0,-w*.7,length+8,w*1.4);c.restore();
   c.strokeStyle='#fff2d85c';c.lineWidth=.7;c.stroke();
   c.beginPath();c.moveTo(-6,-w*.53);c.quadraticCurveTo(4,-w*.8,16,-w*.53);c.lineTo(16,w*.44);
   c.quadraticCurveTo(3,w*.32,-6,w*.46);c.closePath();c.fillStyle=ribbonColors[color];c.fill();
-  c.save();c.clip();paperMaterial(c,art,color,{x:-6,y:-w*.8,w:22,h:w*1.4});
+  c.save();c.clip();ribbonMaterial(c,art,color,{x:-6,y:-w*.8,w:22,h:w*1.4});
   const roll=c.createLinearGradient(-6,0,17,0);roll.addColorStop(0,'#2e2b2068');roll.addColorStop(.46,'#fff5df44');roll.addColorStop(1,'#352a1d34');c.fillStyle=roll;c.fillRect(-6,-w*.8,23,w*1.4);c.restore();
   c.beginPath();c.ellipse(5,w*.44,11,w*.21,0,0,Math.PI*2);c.fillStyle=ribbonColors[color];c.fill();c.strokeStyle='#fff2d8bb';c.stroke();
   c.beginPath();c.ellipse(5,w*.44,9.2,w*.16,0,0,Math.PI*2);c.fillStyle='#302c21b0';c.fill();paperMark(c,color,5,-w*.18,4.2);

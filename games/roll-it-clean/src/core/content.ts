@@ -1,4 +1,4 @@
-import { solve,validateLevel,type Level,type Ribbon } from './game';
+import { PAPER_COLOR_COUNT,solve,validateLevel,type Level,type Ribbon } from './game';
 import { frame } from './geometry';
 import { contentVersion as singleVersion } from './snapshot';
 
@@ -45,7 +45,7 @@ function identityErrors(row:Record<string,unknown>):string[]{
  if(row.progressSlot===legacyIdentity.progressSlot&&(row.contentVersion!==legacyIdentity.contentVersion||row.rulesVersion!==legacyIdentity.rulesVersion))errors.push('新内容不得使用legacy进度档');
  return errors;
 }
-function ribbonShape(r:unknown):r is Ribbon {return object(r)&&text(r.id)&&[r.x,r.y,r.length,r.width,r.z].every(v=>typeof v==='number'&&Number.isFinite(v))&&(r.angle===undefined||typeof r.angle==='number'&&Number.isFinite(r.angle))&&(r.axis==='h'||r.axis==='v')&&(r.from==='start'||r.from==='end')&&typeof r.color==='number'&&Number.isInteger(r.color)&&r.color>=0&&r.color<=5;}
+function ribbonShape(r:unknown):r is Ribbon {return object(r)&&text(r.id)&&[r.x,r.y,r.length,r.width,r.z].every(v=>typeof v==='number'&&Number.isFinite(v))&&(r.angle===undefined||typeof r.angle==='number'&&Number.isFinite(r.angle))&&(r.axis==='h'||r.axis==='v')&&(r.from==='start'||r.from==='end')&&typeof r.color==='number'&&Number.isInteger(r.color)&&r.color>=0&&r.color<PAPER_COLOR_COUNT;}
 /** JSON载入边界一次校验结构、幕内归属、现有几何和求解；不接入运行时切幕。 */
 export function validateWholeLevel(value:unknown):string[] {
  if(!object(value))return ['整关必须是对象'];

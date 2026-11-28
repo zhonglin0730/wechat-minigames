@@ -1,5 +1,5 @@
 import type {CatId} from '../core/cat-collection';
-import type {Level} from '../core/game';
+import {emptyColorCounts,type Level} from '../core/game';
 import type {Rect} from './layout';
 import type {ArtAssets,CanvasContext} from './types';
 import {paperBundle} from './storage-art';
@@ -13,7 +13,7 @@ export const pileSettledAfter=(hold:number)=>hold+carry+tidy;
 // Shuffle changes only the colours of paper still on the board.
 export function packedColors(level:Level,removed:readonly string[]){
  const colors=new Map(level.ribbons.map(r=>[r.id,r.color]));
- const counts=[0,0,0,0,0,0],packed:number[]=[];
+ const counts=emptyColorCounts(),packed:number[]=[];
  for(const id of removed){
   const color=colors.get(id)!;
   if(++counts[color]===3){packed.push(color);counts[color]=0;}

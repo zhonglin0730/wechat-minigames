@@ -12,7 +12,7 @@ export {createStorageSolver} from './src/core/storage-game';
 export {trayMainLevels} from './src/content/tray-main';
 export {paperBundle} from './src/render/storage-art';
 `,resolveDir:process.cwd()},bundle:true,write:false,format:'iife',globalName:'probe'});
-const atlas='data:image/webp;base64,'+(await readFile('public/assets/paper/packed-bundles-6.webp')).toString('base64');
+const atlas='data:image/webp;base64,'+(await readFile('public/assets/paper/packed-bundles.webp')).toString('base64');
 const browser=await chromium.launch({channel:'chrome'});
 try{
  for(const [width,height] of [[390,844],[1440,900]]){
@@ -40,7 +40,7 @@ try{
       if(e.frames.at(-1)!==frame)e.frames.push(frame);
       if(frame===1&&!e.contact)queueMicrotask(()=>{e.contact=this.canvas.toDataURL('image/png');});
      }
-     if(image.width===1698&&image.height===213&&args[2]===283&&!e.bundles.includes(args[0]/283))e.bundles.push(args[0]/283);
+     if(image.width===1981&&image.height===213&&args[2]===283&&!e.bundles.includes(args[0]/283))e.bundles.push(args[0]/283);
     }
     return result;
    };

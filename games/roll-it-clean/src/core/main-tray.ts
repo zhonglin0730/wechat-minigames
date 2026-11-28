@@ -1,11 +1,16 @@
-import {clipPairs,type Level} from './game';
+import {PAPER_COLOR_COUNT,clipPairs,type Level} from './game';
 import {before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeSixthRetuneTrayMainLevels,beforeCurveRetuneTrayMainLevels,beforeChapterTrayMainLevels,trayMainLevels} from '../content/tray-main';
 import {TRAY_MAIN_EXTENSION_SECONDS} from '../content/tray-main-extension';
 import {campaignRounds} from '../content/campaign-rounds';
 import {chapterBreathingMs} from '../content/paper-chapters';
 import {replayStorage,storageClear,type Capacity,type StorageEvent} from './storage-game';
 import {strategyIdentity} from './strategy-session';
-export interface MainTrayRun {roundIndex?:number;completedScore?:number;completedPacks?:number;completedBundleColors?:number[];completedMaxCombo?:number;completedPeakSlots?:number;usedShuffle?:true;usedUndo?:true;usedHint?:true;assisted?:true;level:number;challengeId:string;initialCapacity:Capacity;slotTarget?:number;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;beforeSixthRetune?:true;beforeCurveRetune?:true;beforeChapter?:true;}
+export interface MainTrayRun {campaignPalette?:1;palette81?:7|8;roundIndex?:number;completedScore?:number;completedPacks?:number;completedBundleColors?:number[];completedMaxCombo?:number;completedPeakSlots?:number;usedShuffle?:true;usedUndo?:true;usedHint?:true;assisted?:true;level:number;challengeId:string;initialCapacity:Capacity;slotTarget?:number;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;beforeSixthRetune?:true;beforeCurveRetune?:true;beforeChapter?:true;}
+export function roundsForRun(run: MainTrayRun) {
+  const current = run.campaignPalette === 1;
+  return campaignRounds(run.level, run.palette81 ?? (current ? 8 : 6), current);
+}
+
 export interface MainTrayData {multiRoundRecords?:true;version:1;content:string;current:MainTrayRun|null;expandedLevels:number[];bestTimes:Record<number,number>;bestSevenSlots?:Record<number,number>;}
 const identity=(levels:Level[])=>strategyIdentity(levels.map(l=>({id:l.id,stages:[l]})));
 const oldClipBoards=new WeakMap<Level,Level>();
@@ -81,9 +86,10 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
    current.beforeHardening?beforeHardeningTrayMainLevels:current.beforeSixthRetune?beforeSixthRetuneTrayMainLevels:
    current.beforeCurveRetune?beforeCurveRetuneTrayMainLevels:current.beforeChapter?beforeChapterTrayMainLevels:levels)[n];
   let l=active&&current.beforeClip?beforeClipLevel(active):active;
+  if(r.palette81!==undefined&&((r.palette81!==7&&r.palette81!==8)||r.level!==81||r.roundIndex===undefined))throw Error('invalid-tray-palette-81');
   let migratedRounds=false;
   if(current.roundIndex!==undefined){
-   const rounds=Number.isInteger(r.level)&&r.level>=1&&r.level<=levels.length&&levels===trayMainLevels?campaignRounds(r.level):[];
+   const rounds=Number.isInteger(r.level)&&r.level>=1&&r.level<=levels.length&&levels===trayMainLevels?roundsForRun(r):[];
    const round=current.roundIndex;
    if(!Number.isInteger(round)||round<0||current.beforeClip||olderClock||current.beforeHardening||current.beforeCurveRetune||current.beforeSixthRetune||current.beforeChapter)
     throw Error('invalid-campaign-round');
@@ -94,7 +100,7 @@ export function parseMainTray(raw:unknown,levels:Level[],previous?:Level[],...co
    if(!Number.isSafeInteger(current.completedScore??0)||(current.completedScore??0)<0||!Number.isInteger(current.completedPacks??0)||(current.completedPacks??0)<0)
     throw Error('invalid-campaign-round-totals');
    const colors=current.completedBundleColors;
-   if(colors!==undefined&&(!Array.isArray(colors)||colors.some(c=>!Number.isInteger(c)||c<0||c>5)))
+   if(colors!==undefined&&(!Array.isArray(colors)||colors.some(c=>!Number.isInteger(c)||c<0||c>=PAPER_COLOR_COUNT)))
     throw Error('invalid-campaign-bundle-colors');
    const packs=round<rounds.length?rounds.slice(0,round).reduce((sum,board)=>sum+board.ribbons.length/3,0):-1;
    if(round>=rounds.length||(current.completedPacks??0)!==packs||(colors!==undefined&&colors.length>Math.min(8,packs))){

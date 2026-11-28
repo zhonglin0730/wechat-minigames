@@ -1,4 +1,6 @@
 import { polygonBounds, paperPolygon, pathPolygon, polygonsOverlap } from './geometry';
+export const PAPER_COLOR_COUNT = 7;
+export const emptyColorCounts = () => Array<number>(PAPER_COLOR_COUNT).fill(0);
 export type Ribbon = { id: string; x: number; y: number; length: number; width: number; axis: 'h' | 'v'; from: 'start' | 'end'; color: number; z: number; angle?: number; kraft?: true };
 export type ClipPair = readonly [string,string];
 export type Level = { id: number; ribbons: Ribbon[]; liftAfterRoll?: true; clip?: ClipPair; clips?: readonly ClipPair[] };
