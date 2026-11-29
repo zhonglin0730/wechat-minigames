@@ -2,18 +2,45 @@
 import {
   ALL_PHOTOS,
   BENTO_CATALOG,
+  CAT_BOND_INSTANCES,
   CAT_PROFILES,
   CHARM_CATALOG,
   DECOR_CATALOG,
+  FRIENDS_CATALOG,
   ILLUSTRATIONS,
-  RIVERBEND_PHOTOS,
+  TOWN_PHOTOS_BY_ID,
+  WORLD_TOWNS_MAP,
 } from '../content/catalog.ts';
-import { OTTER_DIALOGUES, PROLOGUE_SCRIPTS } from '../content/letters.ts';
-import { DAILY_MINIGAME_PAPER_CAP, MeowVillageEngine } from '../core/engine.ts';
+import { FRIEND_DIALOGUES, OTTER_DIALOGUES, PROLOGUE_SCRIPTS } from '../content/letters.ts';
 import {
-  MOOD_LABELS,
-  MOOD_ORDER,
-  TOWNS,
+  ITEMS_CATALOG,
+  MAIN_QUEST_STAGES,
+  OPEN_TOWNS_CONFIG,
+  SIDE_QUESTS_CATALOG,
+  TOOLS_CATALOG,
+} from '../content/open-world.ts';
+import {
+  NPC_RESIDENTS_CATALOG,
+  TOWN_NPCS_BY_ID,
+  type NpcId,
+} from '../content/npcs.ts';
+import { LANTERN_CATALOG } from '../content/puzzles.ts';
+import { mealStatus, renderFieldSecrets } from './fieldwork.ts';
+import { islandArt, renderIslandLog, renderIslandShore, renderPier } from './islands.ts';
+import { createOrangeFloat, launchOrangeFloat, nudgeOrange, resetOrangeFloat, stepOrangeFloat, turnOrangeWood } from '../core/orange-float.ts';
+import { orangeFloatPoolRect, renderOrangeFloat } from './orange-float.ts';
+import { createFrogChorus, startFrogChorus, advanceFrogChorus, tapFrogBeat } from '../core/frog-chorus.ts';
+import { renderFrogChorus } from './frog-chorus.ts';
+import { advanceMelonKnock, createMelonKnock, hearMelonGuide, knockMelon, nextMelonBasket, pickMelon, type MelonTone } from '../core/melon-knock.ts';
+import { renderMelonKnock } from './melon-knock.ts';
+import { paintDoorstep, lightDoorstep } from './doorstep.ts';
+import { renderBentoDoorstep, SENDOFF_SECONDS } from './bento-doorstep.ts';
+import { WorldMapCamera } from './world-map-camera.ts';
+import { DAILY_MINIGAME_PAPER_CAP, DECOR_POLISH_COST, MeowVillageEngine } from '../core/engine.ts';
+import { ROAM_TOWNS, updateRoaming } from '../core/roaming.ts';
+import { renderRoamMail, renderRoamPromise, type RoamFavor } from './roaming.ts';
+import {
+  ALL_TOWN_SCENIC_SPECS,
   hitRect,
   sanitizeViewport,
   type Rect,
@@ -21,7 +48,20 @@ import {
   type ValidViewport,
 } from '../core/slice.ts';
 import { cellKey, getOccupiedCells } from '../core/solver.ts';
-import type { BentoId, CatId, CharmId, DestinationTownId, TimeMood } from '../core/types.ts';
+import {
+  toBeijingDayKey,
+  type AdSlot,
+  type BentoId,
+  type CatId,
+  type CharmId,
+  type DestinationTownId,
+  type FriendId,
+  type MinigameTheme,
+  type RealTimePeriod,
+  type TimeMood,
+  type WeatherKind,
+  type WeatherSnapshot,
+} from '../core/types.ts';
 import type { SliceAssets } from '../platform/assets.ts';
 import {
   renderCatRoster,
@@ -32,32 +72,75 @@ import {
   type HomeHostContext,
 } from './screens-home.ts';
 import {
+  renderBackpackModal,
+  renderCookingModal,
+  renderExpeditionModal,
+  renderFishingModal,
+  renderNpcDirectoryModal,
+  renderNpcModal,
+  renderQuestModal,
+  renderStallModal,
+  renderTownShopModal,
+  renderWeatherModal,
+  type WorldHostContext,
+} from './screens-world.ts';
+import {
   CraftUiBrush,
   MOOD_VISUALS,
+  PERIOD_VISUALS,
+  placeScenicMarker,
+  drawWeatherOverlay,
+  getWeatherIcon,
   paintText,
   wrapChineseLines,
   type SurfaceMaker,
 } from './ui-primitives.ts';
 
+import { courtyardObjects, renderCollection } from './neighborhood.ts';
+import { neighbors, visitorReview } from '../core/neighbors.ts';
+
 export type UiScreen =
   | 'title_home'
   | 'cat_roster'
+  | 'bond_quest'
   | 'courtyard'
   | 'world_map'
   | 'town_scenic'
   | 'bag_modal'
+  | 'collection_modal'
+  | 'midpoint_letter'
+  | 'roam_mail'
+  | 'roam_promise'
   | 'letter_modal'
   | 'boat_game'
+  | 'memory_game'
+  | 'observe_game'
   | 'album_modal'
   | 'decor_modal'
   | 'visit_modal'
   | 'settings_modal'
-  | 'village_notes';
+  | 'village_notes'
+  | 'weather_modal'
+  | 'island_pier'
+  | 'island_shore'
+  | 'orange_float'
+  | 'frog_chorus'
+  | 'melon_knock'
+  | 'backpack_modal'
+  | 'cooking_modal'
+  | 'stall_modal'
+  | 'quest_modal'
+  | 'town_shop_modal'
+  | 'fishing_modal'
+  | 'expedition_modal'
+  | 'npc_modal'
+  | 'npc_directory_modal';
 
 export interface UiButton {
   id: string;
   label: string;
   rect: Rect;
+  activateOnPress?: boolean;
   run: () => SoundCue | null;
 }
 
@@ -69,6 +152,17 @@ const COURTYARD_LAMPS: Array<{ id: string; x: number; y: number; r: number }> = 
 ];
 
 export class PilotAppRenderer {
+  private mapWindLetter: string | null = null;
+  private mapCamera = new WorldMapCamera();
+  private pierLogPage: number | null = null;
+  private pierLogReturn: 'island_pier' | 'backpack_modal' = 'island_pier';
+  private islandStoryOpen = false;
+  private orange = createOrangeFloat();
+  private chorus = createFrogChorus();
+  private melons = createMelonKnock(0);
+  private orangeTouch: {x:number; y:number; dx:number; dy:number; movingAt:number | null} | null = null;
+  private islandAdPending = false;
+  private ferryAdsSupported: boolean;
   public screen: UiScreen = 'title_home';
   public engine: MeowVillageEngine;
   public brush: CraftUiBrush;
@@ -79,53 +173,132 @@ export class PilotAppRenderer {
   private toastAge = 0;
   private catBounce = 0;
   private catPoseIndex = 0;
+  private prevCatPoseIndex = 0;
+  private catPoseBlend = 1;
+  private catPetCount = 0;
+  private catIdlePoseTimer = 0;
   private rosterPosePreview = 0;
   private stampAnim = 0;
+  private topInset = 0;
+  private choosingDeparture = false;
   private welcomeDismissedCats = new Set<CatId>();
   private pentatonicStep = 0;
 
+  // 开放世界沙盒界面临时交互状态
+  private backpackPage = 0;
+  private museumOpen = false;
+  private museumPage = 0;
+  private cookTab: 'free' | 'recipes' | 'ration' = 'free';
+  private roamCardId: string | null = null;
+  private roamFavor: RoamFavor = {playing: false, choice: null};
+  private roamTickAt: number | null = null;
+  private cookPotSlots: string[] = [];
+  private cookPage = 0;
+  private stallSelectedSlot = 0;
+  private stallPickPage = 0;
+  private questTab: 'main' | 'side' | 'stories' = 'main';
+  private questPage = 0;
+  private shopTab: 'buy' | 'sell' | 'tea' = 'buy';
+  private displaySlot: 'wall' | 'table' = 'table';
+  private displayPage = 0;
+  private shopPage = 0;
+  private activeNpcId: NpcId = 'npc_otter';
+  private npcModalTab: 'chat' | 'gift' | 'quest' = 'chat';
+  private npcGiftPage = 0;
+  private npcDirPage = 0;
+  private worldModalReturnScreen: UiScreen = 'courtyard';
+
   // 子界面临时交互状态
   private rosterFocusId = 'xiaoju';
+  private activeBondCatId: Exclude<CatId, 'xiaoju'> = 'momo';
   private mapSelectedTownId = 'riverbend';
   private confirmResetPending = false;
   private draftBento: BentoId = 'nori_riceball';
   private draftCharm: CharmId | null = 'umbrella';
-  private draftTown: DestinationTownId = 'riverbend';
+  private soloTown: DestinationTownId | undefined;
+  private riceballPacked = false;
+  private bagTagOpen = false;
+  private riceLift = 0;
+  private departingTime: number | null = null;
   private draftDuration: 2 | 6 | 10 = 2;
+  private letterPage = -1;
   private viewingTripId: string | null = null;
   private albumTab: 'photos' | 'stories' | 'boat_memory' = 'photos';
+  private albumTownId: DestinationTownId = 'riverbend';
   private focusedPhotoId: string | null = null;
+  private decorPage = 0;
+  private visitFriendId: FriendId = 'otter';
   private selectedPieceId: string | null = null;
   private selectedPieceRot: 0 | 1 | 2 | 3 = 0;
   private scenicFocusedSpotId: string | null = null;
   private scenicTownOverride: DestinationTownId | null = null;
   private courtyardLanternBright = true;
+  private weatherReturnScreen: UiScreen = 'title_home';
+  private currentPeriod: RealTimePeriod = 'noon';
+  private lastSyncedWeatherKind: WeatherKind | null = null;
 
   private buttons: UiButton[] = [];
   private advanceClockFn?: (deltaMs: number) => void;
   private resetClockFn?: () => void;
   private persistFn?: () => void;
   private syncAudioFn?: () => void;
+  private onCatchOrange?: () => void;
+  private onFrogVoice?: (voice: 1 | 2 | 3) => void;
+  private onListeningScene?: (open: boolean) => void;
+  private onMelonKnock?: (tone: MelonTone) => void;
+  private refreshWeatherFn?: (
+    onDone?: (res: { ok: boolean; message: string; snapshot: WeatherSnapshot }) => void
+  ) => void;
+  private requestRewardedAdFn?: (
+    slot: AdSlot,
+    opts: { tripId?: string; adEventId?: string } | undefined,
+    onDone: (res: { ok: boolean; message?: string }) => void
+  ) => void;
 
   constructor(
     engine: MeowVillageEngine,
     makeSurface: SurfaceMaker,
     opts?: {
       startScreen?: UiScreen;
+      ferryAdsSupported?: boolean;
+      topInset?: number;
       onAdvanceClock?: (deltaMs: number) => void;
       onResetClock?: () => void;
       onPersist?: () => void;
       onSyncAudio?: () => void;
+      onCatchOrange?: () => void;
+      onFrogVoice?: (voice: 1 | 2 | 3) => void;
+      onListeningScene?: (open: boolean) => void;
+      onMelonKnock?: (tone: MelonTone) => void;
+      onRefreshWeather?: (
+        onDone?: (res: { ok: boolean; message: string; snapshot: WeatherSnapshot }) => void
+      ) => void;
+      onRequestRewardedAd?: (
+        slot: AdSlot,
+        opts: { tripId?: string; adEventId?: string } | undefined,
+        onDone: (res: { ok: boolean; message?: string }) => void
+      ) => void;
     }
   ) {
     this.engine = engine;
     this.brush = new CraftUiBrush(makeSurface);
+    this.topInset = Math.max(0, Math.round(opts?.topInset ?? 0));
     this.advanceClockFn = opts?.onAdvanceClock;
     this.resetClockFn = opts?.onResetClock;
     this.persistFn = opts?.onPersist;
     this.syncAudioFn = opts?.onSyncAudio;
+    this.onCatchOrange = opts?.onCatchOrange;
+    this.onFrogVoice = opts?.onFrogVoice;
+    this.onListeningScene = opts?.onListeningScene;
+    this.onMelonKnock = opts?.onMelonKnock;
+    this.refreshWeatherFn = opts?.onRefreshWeather;
+    this.requestRewardedAdFn = opts?.onRequestRewardedAd;
+    this.ferryAdsSupported = opts?.ferryAdsSupported ?? true;
 
-    if (opts?.startScreen) {
+    if (engine.state.world.islands?.active) {
+      this.scenicTownOverride = 'breezeport';
+      this.screen = 'island_shore';
+    } else if (opts?.startScreen) {
       this.screen = opts.startScreen;
     } else {
       this.screen = 'title_home';
@@ -134,8 +307,40 @@ export class PilotAppRenderer {
     this.syncBagDraft();
   }
 
+  private triggerRewardedAd(slot: AdSlot, opts?: { tripId?: string }, onCompleted?: () => void): void {
+    const isFerryAd = slot === 'island_ticket' || slot === 'island_speedboat';
+    let grantOptions: { tripId?: string; adEventId?: string } | undefined = opts;
+    if (isFerryAd) {
+      if (this.islandAdPending || !this.ferryAdsSupported) return;
+      const ticket = this.engine.prepareIslandAd(slot);
+      if (!ticket) {
+        this.showToast('暂时无法使用这班顺风服务');
+        return;
+      }
+      grantOptions = { ...opts, adEventId: ticket.adEventId };
+      this.save();
+      this.islandAdPending = true;
+    }
+    const finish = (res: { ok: boolean; message?: string }) => {
+      if (isFerryAd) this.islandAdPending = false;
+      this.save();
+      if (res.message) this.showToast(res.message);
+      if (res.ok) onCompleted?.();
+    };
+    if (this.requestRewardedAdFn) {
+      this.requestRewardedAdFn(slot, grantOptions, finish);
+    } else {
+      const res = this.engine.performSimulatedAd(slot, 'completed', grantOptions);
+      finish(res);
+    }
+  }
+
   public setAssets(assets: SliceAssets): void {
     this.brush.setAssets(assets);
+  }
+
+  public setTopInset(px: number): void {
+    this.topInset = Math.max(0, Math.round(px));
   }
 
   public setPressedId(id: string | null): void {
@@ -144,6 +349,126 @@ export class PilotAppRenderer {
 
   public getButtons(): UiButton[] {
     return this.buttons;
+  }
+
+  public openWorldMapPreview(): void {
+    this.screen = 'world_map';
+  }
+
+  public mapPointerDown(id: number, x: number, y: number): boolean {
+    if (this.screen !== 'world_map' || this.mapWindLetter) return false;
+    return this.mapCamera.down(id, { x, y }, this.findButtonAt(x, y)?.id ?? null);
+  }
+
+  public mapPointerMove(id: number, x: number, y: number): boolean {
+    return this.mapCamera.move(id, { x, y });
+  }
+
+  public mapPointerUp(id: number, x: number, y: number, activate: (button: UiButton) => void): boolean {
+    const release = this.mapCamera.up(id, { x, y });
+    if (!release) return false;
+    if (release.tap && this.screen === 'world_map' && !this.mapWindLetter) {
+      const hit = this.findButtonAt(x, y);
+      if (hit?.id === release.tap) activate(hit);
+    }
+    return true;
+  }
+
+  public cancelMapGesture(): void {
+    this.mapCamera.cancel();
+  }
+
+  public mapWheel(x: number, y: number, deltaPixels: number): boolean {
+    if (this.screen !== 'world_map' || this.mapWindLetter || !hitRect(this.mapCamera.area, x, y)) return false;
+    this.mapCamera.zoomAt({ x, y }, this.mapCamera.view.scale * Math.exp(-deltaPixels * .002));
+    return true;
+  }
+
+  public openOrangeFloat(): void {
+    if (this.engine.state.world.islands?.active?.islandId !== 'island_onsen') return;
+    this.orange = createOrangeFloat();
+    this.orangeTouch = null;
+    this.screen = 'orange_float';
+  }
+
+  public openFrogChorus(): void {
+    if (this.engine.state.world.islands?.active?.islandId !== 'island_lotus') return;
+    this.chorus = createFrogChorus();
+    this.screen = 'frog_chorus';
+    this.onListeningScene?.(true);
+  }
+
+  public openMelonKnock(): void {
+    if (this.engine.state.world.islands?.active?.islandId !== 'island_coral') return;
+    this.melons = createMelonKnock(Math.floor(Math.random() * 6));
+    this.screen = 'melon_knock';
+    this.onListeningScene?.(true);
+  }
+
+  private leaveListeningGame(): void {
+    this.onListeningScene?.(false);
+    this.screen = 'island_shore';
+  }
+
+  public frogChorusSnapshot() {
+    if (this.screen !== 'frog_chorus') return null;
+    return {...this.chorus, phraseResults: [...this.chorus.phraseResults]};
+  }
+
+  private playFrogBeat(): void {
+    if (!tapFrogBeat(this.chorus)) return;
+    this.onFrogVoice?.(3);
+    if (this.chorus.phraseResults.length === 3 && this.engine.stampLotusStory()) this.save();
+  }
+
+  public orangeFloatSnapshot() {
+    if (this.screen !== 'orange_float') return null;
+    const {phase,x,y,vx,vy,destination,woods} = this.orange;
+    return {phase,x,y,vx,vy,destination,woods:[...woods],pool:orangeFloatPoolRect(this.lastValidVp.width,this.lastValidVp.height,this.topInset)};
+  }
+
+  public beginOrangeTouch(x: number, y: number): boolean {
+    if (this.screen !== 'orange_float' || this.findButtonAt(x,y) ||
+        (this.orange.phase !== 'ready' && this.orange.phase !== 'drifting' && this.orange.phase !== 'whirlpool')) return false;
+    const pool = orangeFloatPoolRect(this.lastValidVp.width,this.lastValidVp.height,this.topInset);
+    if (!hitRect(pool,x,y)) return false;
+    this.orangeTouch = {x,y,dx:0,dy:0,movingAt:null};
+    return true;
+  }
+
+  public moveOrangeTouch(x: number, y: number, timeMs: number): void {
+    if (!this.orangeTouch) return;
+    const pool = orangeFloatPoolRect(this.lastValidVp.width,this.lastValidVp.height,this.topInset);
+    this.orangeTouch.dx = (x - this.orangeTouch.x) / pool.w;
+    this.orangeTouch.dy = (y - this.orangeTouch.y) / pool.h;
+    if (Math.hypot(x-this.orangeTouch.x,y-this.orangeTouch.y) > 2) this.orangeTouch.movingAt ??= timeMs;
+  }
+
+  public endOrangeTouch(x: number, y: number, timeMs: number): boolean {
+    if (!this.orangeTouch) return false;
+    this.moveOrangeTouch(x,y,timeMs);
+    const touch = this.orangeTouch;
+    this.orangeTouch = null;
+    // 同样一段距离，缓缓推水和快速拨水给予不同的初速。
+    const duration = timeMs - (touch.movingAt ?? timeMs);
+    const strength = Math.min(1.25,Math.max(.60,180 / Math.max(1,duration)));
+    const dx = touch.dx * strength, dy = touch.dy * strength;
+    if (this.orange.phase === 'ready') launchOrangeFloat(this.orange,dx,dy);
+    else if (this.orange.phase === 'drifting' || this.orange.phase === 'whirlpool') {
+      if (Math.hypot(dx,dy) < .008) return false;
+      nudgeOrange(this.orange,dx,dy);
+      if (this.orange.phase === 'whirlpool') return false;
+    }
+    else return false;
+    return true;
+  }
+
+  public cancelOrangeTouch(): void {
+    this.orangeTouch = null;
+  }
+
+  public resumeRoaming(): void {
+    this.roamTickAt = null;
   }
 
   public nextToneStep(): number {
@@ -162,23 +487,149 @@ export class PilotAppRenderer {
     this.persistFn?.();
   }
 
+  private openRoamMail(id: string | null): void {
+    const card = this.engine.state.roaming?.cards.find(card => card.id === id);
+    if (card && !card.read) { card.read = true; this.save(); }
+    this.roamCardId = id;
+    this.screen = 'roam_mail';
+  }
+
+  public collectReturnLetter(): void {
+    const res = this.engine.settleActiveTrip();
+    if (!res.ok || !res.trip) return;
+    this.letterPage = -1;
+    this.viewingTripId = res.trip.tripId;
+    this.screen = 'letter_modal';
+    this.save();
+  }
+
+  public openRiverbendPackingPreview(): void {
+    this.syncBagDraft();
+    this.soloTown = 'riverbend';
+    this.screen = 'bag_modal';
+  }
+
   private syncBagDraft(): void {
+    this.bagTagOpen = false;
+    this.departingTime = null;
+    this.riceLift = 0;
     const b = this.engine.state.lastBag;
     this.draftBento = b.bentoId;
     this.draftCharm = b.charmId;
-    this.draftTown = b.townId;
-    this.draftDuration = b.durationHours;
+    this.soloTown = undefined;
+    this.riceballPacked = false;
+    this.draftDuration = b.durationHours === 6 || b.durationHours === 10 ? b.durationHours : 2;
+  }
+
+  private getPoseForMood(slotIndex: number, mood: TimeMood, period?: RealTimePeriod): number {
+    if (period === 'midnight') {
+      // 凌晨时段主角猫默认偏爱蜷睡/打盹神态
+      const midnightCycle = [3, 3, 0];
+      return midnightCycle[((slotIndex % 3) + 3) % 3];
+    }
+    if (period === 'evening' || mood === 'night') {
+      const nightCycle = [3, 0, 2];
+      return nightCycle[((slotIndex % 3) + 3) % 3];
+    }
+    return ((slotIndex % 3) + 3) % 3;
+  }
+
+  private getPrevPoseInfoForMood(
+    mood: TimeMood,
+    period?: RealTimePeriod
+  ): { poseIndex: number; blend: number } | undefined {
+    if (this.catPoseBlend >= 1) return undefined;
+    return { poseIndex: this.getPoseForMood(this.prevCatPoseIndex, mood, period), blend: this.catPoseBlend };
+  }
+
+  private resetCatGestureState(): void {
+    this.catPetCount = 0;
+    this.catIdlePoseTimer = 0;
+    this.prevCatPoseIndex = this.catPoseIndex;
+    this.catPoseBlend = 1;
+  }
+
+  private stepCatPoseCrossfade(): void {
+    this.prevCatPoseIndex = this.catPoseIndex;
+    this.catPoseIndex = (this.catPoseIndex + 1) % 3;
+    this.catPoseBlend = 0;
+  }
+
+  private triggerSmoothPet(): void {
+    this.catBounce = 1;
+    this.catPetCount += 1;
+    this.catIdlePoseTimer = 0;
+    // 任何界面前 3 次轻抚绝不突兀切换姿势，仅贴地咕噜、浮出爱心；每第 4 次轻抚才触发双离屏叠化转身
+    if (this.catPetCount % 4 === 0) {
+      this.stepCatPoseCrossfade();
+    }
   }
 
   public step(dtSec: number): boolean {
     const dt = Math.max(0, Math.min(0.1, dtSec));
     let active = false;
+    if (this.screen === 'bag_modal') {
+      if (this.riceLift > 0) {
+        this.riceLift = Math.max(0, this.riceLift - dt * 4);
+        active = true;
+      }
+      if (this.departingTime !== null) {
+        this.departingTime += dt;
+        active = true;
+        const still = this.engine.state.settings.reducedMotion || this.engine.state.activeCatId !== 'xiaoju';
+        if (this.departingTime >= (still ? .55 : SENDOFF_SECONDS)) {
+          this.departingTime = null;
+          this.screen = 'courtyard';
+        }
+      }
+    }
+    if (this.screen === 'melon_knock') {
+      advanceMelonKnock(this.melons,dt);
+      active = this.melons.lastSource !== null && this.melons.knockAge < 1;
+    }
+    if (this.screen === 'frog_chorus') {
+      const cue = this.chorus.cueSerial;
+      advanceFrogChorus(this.chorus,dt);
+      if (this.chorus.cueSerial !== cue && this.chorus.lastCall) this.onFrogVoice?.(this.chorus.lastCall);
+      active = this.chorus.phase === 'playing' || this.chorus.phase === 'feedback';
+    }
+    if (this.screen === 'orange_float') {
+      const before = this.orange.phase;
+      stepOrangeFloat(this.orange,dt);
+      if (before !== 'returning' && this.orange.phase === 'returning') {
+        this.onCatchOrange?.();
+        if (this.engine.stampOnsenStory()) this.save();
+      }
+      active = this.orange.phase !== 'ready' && this.orange.phase !== 'caught';
+    }
     if (this.catBounce > 0) {
-      this.catBounce = Math.max(0, this.catBounce - dt * 3.0);
+      this.catBounce = Math.max(0, this.catBounce - dt * 2.1);
       active = true;
+    }
+    if (this.catPoseBlend < 1) {
+      // ~0.88 秒缓慢等功率渐隐叠化，肉眼清晰柔和
+      this.catPoseBlend = Math.min(1, this.catPoseBlend + dt * 1.14);
+      active = true;
+    }
+    if (this.screen === 'title_home' || this.screen === 'courtyard' || this.screen === 'town_scenic') {
+      this.catIdlePoseTimer += dt;
+      if (this.catIdlePoseTimer >= 14) {
+        this.catIdlePoseTimer = 0;
+        this.stepCatPoseCrossfade();
+        active = true;
+      }
     }
     if (this.stampAnim > 0) {
       this.stampAnim = Math.max(0, this.stampAnim - dt * 2.2);
+      active = true;
+    }
+    if (
+      this.screen === 'memory_game' &&
+      this.engine.state.activeMemoryAttempt &&
+      !this.engine.state.activeMemoryAttempt.masked &&
+      !this.engine.state.activeMemoryAttempt.submitted
+    ) {
+      this.engine.tickMemoryReveal(dt * 1000);
       active = true;
     }
     if (this.toastText) {
@@ -208,9 +659,11 @@ export class PilotAppRenderer {
     mood: TimeMood,
     lamps: Array<{ x: number; y: number; r: number }>,
     clockSec: number,
-    reducedMotion: boolean
+    reducedMotion: boolean,
+    period?: RealTimePeriod
   ): { drawX: number; drawY: number; drawW: number; drawH: number } {
-    const cfg = MOOD_VISUALS[mood];
+    const activePeriod = period ?? this.currentPeriod;
+    const cfg = period ? PERIOD_VISUALS[period] : MOOD_VISUALS[mood];
     const iw = img ? img.width : 720;
     const ih = img ? img.height : 1080;
     const breath = reducedMotion ? 0 : Math.sin(clockSec * 0.5) * 0.006;
@@ -241,8 +694,19 @@ export class PilotAppRenderer {
     }
     if (cfg.dawnMistAlpha > 0.01) {
       const mist = c.createLinearGradient(0, 0, 0, h * 0.65);
-      mist.addColorStop(0, `rgba(244, 240, 246, ${(cfg.dawnMistAlpha * 0.85).toFixed(3)})`);
-      mist.addColorStop(1, 'rgba(232, 238, 240, 0)');
+      if (activePeriod === 'dusk') {
+        mist.addColorStop(0, `rgba(248, 168, 118, ${(cfg.dawnMistAlpha * 0.85).toFixed(3)})`);
+        mist.addColorStop(1, 'rgba(242, 186, 138, 0)');
+      } else if (activePeriod === 'early_morning') {
+        mist.addColorStop(0, `rgba(252, 232, 224, ${(cfg.dawnMistAlpha * 0.88).toFixed(3)})`);
+        mist.addColorStop(1, 'rgba(245, 236, 228, 0)');
+      } else if (activePeriod === 'midnight') {
+        mist.addColorStop(0, `rgba(42, 62, 98, ${(cfg.dawnMistAlpha * 0.8).toFixed(3)})`);
+        mist.addColorStop(1, 'rgba(42, 62, 98, 0)');
+      } else {
+        mist.addColorStop(0, `rgba(244, 240, 246, ${(cfg.dawnMistAlpha * 0.85).toFixed(3)})`);
+        mist.addColorStop(1, 'rgba(232, 238, 240, 0)');
+      }
       c.fillStyle = mist;
       c.fillRect(0, 0, w, h * 0.65);
     }
@@ -305,9 +769,11 @@ export class PilotAppRenderer {
     variant: 'primary' | 'secondary' | 'accent_green' | 'ghost',
     mood: TimeMood,
     run: () => SoundCue | null,
-    fontSize = 13
+    fontSize = 13,
+    activateOnPress = false
   ): void {
-    const cfg = MOOD_VISUALS[mood];
+    const cfg = PERIOD_VISUALS[this.currentPeriod] ?? MOOD_VISUALS[mood];
+    const isNightHud = mood === 'night' || this.currentPeriod === 'evening' || this.currentPeriod === 'midnight';
     const pressed = this.pressedId === id;
     if (variant === 'primary') {
       this.brush.drawBadge(c, rect, {
@@ -344,18 +810,20 @@ export class PilotAppRenderer {
       });
       paintText(c, label, rect.x + rect.w / 2, rect.y + rect.h / 2, fontSize, '#3a3830', 'center', 600);
     } else {
+      const useDarkHud = mood === 'night' || (mood !== 'day' && isNightHud);
+      const secCfg = mood === 'day' ? MOOD_VISUALS.day : cfg;
       this.brush.drawBadge(c, rect, {
-        materialIdx: mood === 'night' ? 3 : 6,
-        tint: cfg.hudBaseHex,
-        tintAlpha: cfg.hudAlpha,
-        edgeHex: cfg.hudEdgeHex,
-        stitchHex: cfg.stitchHex,
+        materialIdx: useDarkHud ? 3 : 6,
+        tint: secCfg.hudBaseHex,
+        tintAlpha: secCfg.hudAlpha,
+        edgeHex: secCfg.hudEdgeHex,
+        stitchHex: secCfg.stitchHex,
         radius: Math.min(22, rect.h / 2),
         pressed,
       });
-      paintText(c, label, rect.x + rect.w / 2, rect.y + rect.h / 2, fontSize, cfg.hudInk, 'center', 600);
+      paintText(c, label, rect.x + rect.w / 2, rect.y + rect.h / 2, fontSize, secCfg.hudInk, 'center', 600);
     }
-    this.registerBtn({ id, label, rect, run });
+    this.registerBtn({ id, label, rect, run, activateOnPress });
   }
 
   private createHomeHost(): HomeHostContext {
@@ -372,6 +840,8 @@ export class PilotAppRenderer {
       setMapSelectedTownId: (id) => {
         this.mapSelectedTownId = id;
       },
+      mapWindLetter: this.mapWindLetter,
+      setMapWindLetter: (id) => { this.mapWindLetter = id; },
       setConfirmResetPending: (v) => {
         this.confirmResetPending = v;
       },
@@ -380,23 +850,43 @@ export class PilotAppRenderer {
       },
       getCatPosePreview: () => this.rosterPosePreview,
       getCatBounce: () => this.catBounce,
+      getMainCatPose: (mood, period) => this.getPoseForMood(this.catPoseIndex, mood, period),
+      getMainCatPrevPoseInfo: (mood, period) => this.getPrevPoseInfoForMood(mood, period),
+      getTopInset: () => this.topInset,
       triggerCatBounce: () => {
-        this.catBounce = 1;
+        this.triggerSmoothPet();
       },
-      drawDioramaCover: (c, w, h, img, mood, lamps, clockSec, reducedMotion) =>
-        this.drawDioramaCover(c, w, h, img, mood, lamps, clockSec, reducedMotion),
+      openBondQuest: (cid) => {
+        this.activeBondCatId = cid;
+        this.screen = 'bond_quest';
+      },
+      openRoamArchive: id => this.openRoamMail(id),
+      openScenicTown: (townId) => {
+        this.scenicTownOverride = townId;
+        this.scenicFocusedSpotId = null;
+        this.resetCatGestureState();
+        this.screen = 'town_scenic';
+      },
+      drawDioramaCover: (c, w, h, img, mood, lamps, clockSec, reducedMotion, period) =>
+        this.drawDioramaCover(c, w, h, img, mood, lamps, clockSec, reducedMotion, period),
       drawBtn: (c, id, label, rect, variant, mood, run, fontSize) =>
         this.drawBtn(c, id, label, rect, variant, mood, run, fontSize),
       registerBtn: (btn) => this.registerBtn(btn),
       drawModalSheet: (c, w, h, desiredH, title, closeId, onClose) =>
         this.drawModalSheet(c, w, h, desiredH, title, closeId, onClose),
       openScreen: (next, presetTown) => {
+        if (next === 'weather_modal') {
+          this.weatherReturnScreen = this.screen === 'weather_modal' ? this.weatherReturnScreen : this.screen;
+        }
         if (presetTown) {
           this.syncBagDraft();
-          this.draftTown = presetTown;
+          this.soloTown = presetTown;
         }
         if (next === 'bag_modal' && !presetTown) {
           this.syncBagDraft();
+        }
+        if (next === 'courtyard' || next === 'title_home') {
+          this.resetCatGestureState();
         }
         this.screen = next;
       },
@@ -407,6 +897,149 @@ export class PilotAppRenderer {
         this.resetClockFn?.();
       },
       syncAudioSettings: () => this.syncAudioFn?.(),
+    };
+  }
+
+  private createWorldHost(clockSec: number): WorldHostContext {
+    const trip = this.engine.state.activeTrip;
+    const scenicTownId: DestinationTownId =
+      this.scenicTownOverride ??
+      (trip && trip.townId !== 'courtyard_edge' ? trip.townId : 'riverbend');
+    return {
+      engine: this.engine,
+      brush: this.brush,
+      scenicTownId,
+      backpackPage: this.backpackPage,
+      museumOpen: this.museumOpen,
+      ferryAdsSupported: this.ferryAdsSupported,
+      openIslandLog: () => {
+        this.pierLogReturn = 'backpack_modal';
+        this.pierLogPage = 0;
+        this.screen = 'island_pier';
+      },
+      museumPage: this.museumPage,
+      setMuseumOpen: (open) => { this.museumOpen = open; },
+      setMuseumPage: (page) => { this.museumPage = page; },
+      setBackpackPage: (p) => {
+        this.backpackPage = p;
+      },
+      cookTab: this.cookTab,
+      setCookTab: (t) => {
+        this.cookTab = t;
+      },
+      cookPotSlots: this.cookPotSlots,
+      setCookPotSlots: (slots) => {
+        this.cookPotSlots = slots;
+      },
+      cookPage: this.cookPage,
+      setCookPage: (p) => {
+        this.cookPage = p;
+      },
+      stallSelectedSlot: this.stallSelectedSlot,
+      setStallSelectedSlot: (i) => {
+        this.stallSelectedSlot = i;
+      },
+      stallPickPage: this.stallPickPage,
+      setStallPickPage: (p) => {
+        this.stallPickPage = p;
+      },
+      questTab: this.questTab,
+      setQuestTab: (t) => {
+        this.questTab = t;
+      },
+      questPage: this.questPage,
+      setQuestPage: (p) => {
+        this.questPage = p;
+      },
+      shopTab: this.shopTab,
+      setShopTab: (t) => {
+        this.shopTab = t;
+      },
+      shopPage: this.shopPage,
+      setShopPage: (p) => {
+        this.shopPage = p;
+      },
+      fishingPhase: 0.5 + Math.sin(clockSec * 2.9) * 0.45,
+      activeNpcId: this.activeNpcId,
+      setActiveNpcId: (id) => {
+        this.activeNpcId = id;
+      },
+      npcModalTab: this.npcModalTab,
+      setNpcModalTab: (t) => {
+        this.npcModalTab = t;
+      },
+      npcGiftPage: this.npcGiftPage,
+      setNpcGiftPage: (p) => {
+        this.npcGiftPage = p;
+      },
+      npcDirPage: this.npcDirPage,
+      setNpcDirPage: (p) => {
+        this.npcDirPage = p;
+      },
+      closeToCourtyard: () => {
+        if (this.worldModalReturnScreen !== 'town_scenic') {
+          this.resetCatGestureState();
+        }
+        this.screen = this.worldModalReturnScreen === 'town_scenic' ? 'town_scenic' : 'courtyard';
+      },
+      closeToScenicTown: (townId) => {
+        if (townId) this.scenicTownOverride = townId;
+        this.resetCatGestureState();
+        this.screen = 'town_scenic';
+      },
+      closeWeatherModal: () => {
+        this.screen = this.weatherReturnScreen === 'weather_modal' ? 'courtyard' : this.weatherReturnScreen;
+      },
+      refreshWeather: () => {
+        if (this.refreshWeatherFn) {
+          this.refreshWeatherFn((res) => {
+            this.lastSyncedWeatherKind = res.snapshot.kind;
+            this.syncAudioFn?.();
+            this.showToast(res.message);
+          });
+        } else {
+          const snap = this.engine.getWeatherSnapshot();
+          this.showToast(`当前杭州天气：${snap.conditionLabel} ${Math.round(snap.tempC)}°C`);
+        }
+      },
+      openExpeditionModal: () => {
+        this.screen = 'expedition_modal';
+      },
+      previousRoamPromise: () => {
+        if (this.worldModalReturnScreen !== 'town_scenic') return;
+        const town = NPC_RESIDENTS_CATALOG[this.activeNpcId].townId;
+        if (town !== this.scenicTownOverride || ROAM_TOWNS[town].host !== this.activeNpcId) return;
+        return this.engine.state.roaming?.cards.find(card => card.townId === town && card.claimed)?.id;
+      },
+      revisitRoamPromise: id => {
+        this.roamCardId = id;
+        this.roamFavor = {playing: false, choice: null};
+        this.screen = 'roam_promise';
+      },
+      openNpcModal: (npcId) => {
+        this.activeNpcId = npcId;
+        this.npcModalTab = 'chat';
+        this.npcGiftPage = 0;
+        this.screen = 'npc_modal';
+      },
+      openNpcDirectory: () => {
+        this.npcDirPage = 0;
+        this.screen = 'npc_directory_modal';
+      },
+      openMinigameFromNpc: (theme: MinigameTheme) => {
+        this.openEncounterByTheme(theme, false);
+      },
+      openWorldMap: () => {
+        this.screen = 'world_map';
+      },
+      triggerRewardedAd: (slot, onCompleted) => this.triggerRewardedAd(slot, undefined, onCompleted),
+      drawBtn: (c, id, label, rect, variant, mood, run, fontSize, activateOnPress) =>
+        this.drawBtn(c, id, label, rect, variant, mood, run, fontSize, activateOnPress),
+      registerBtn: (btn) => this.registerBtn(btn),
+      drawModalSheet: (c, w, h, desiredH, title, closeId, onClose) =>
+        this.drawModalSheet(c, w, h, desiredH, title, closeId, onClose),
+      showToast: (msg) => this.showToast(msg),
+      save: () => this.save(),
     };
   }
 
@@ -423,51 +1056,213 @@ export class PilotAppRenderer {
     this.buttons = [];
     c.clearRect(0, 0, w, h);
 
+    // 每帧同步现实 6 时段天色与雨声环境音
+    const period = this.engine.syncMoodToRealTime(nowMs);
+    this.currentPeriod = period;
+    const curWeather = this.engine.getWeatherSnapshot();
+    if (this.roamTickAt === null || Math.abs(nowMs - this.roamTickAt) >= 1_000) {
+      const resumed = this.roamTickAt === null || nowMs - this.roamTickAt >= 60_000;
+      this.roamTickAt = nowMs;
+      if (updateRoaming(this.engine.state, nowMs, curWeather.kind, resumed)) this.save();
+    }
+    if (this.lastSyncedWeatherKind !== curWeather.kind) {
+      this.lastSyncedWeatherKind = curWeather.kind;
+      this.syncAudioFn?.();
+    }
+
     if (this.screen === 'title_home') {
       renderTitleHome(this.createHomeHost(), c, w, h, clockSec);
     } else if (this.screen === 'cat_roster') {
       renderCatRoster(this.createHomeHost(), c, w, h, clockSec);
+    } else if (this.screen === 'bond_quest') {
+      this.renderBondQuestScreen(c, w, h, clockSec);
     } else if (this.screen === 'world_map') {
-      renderWorldMap(this.createHomeHost(), c, w, h, clockSec);
+      renderWorldMap(this.createHomeHost(), c, w, h, clockSec, this.mapCamera);
     } else if (this.screen === 'town_scenic') {
       this.renderScenicTown(c, w, h, clockSec, nowMs);
+    } else if (this.screen === 'melon_knock') {
+      renderMelonKnock(this.createWorldHost(clockSec),c,w,h,this.topInset,this.melons,{
+        back: () => this.leaveListeningGame(),
+        guide: () => {
+          const tone = hearMelonGuide(this.melons);
+          if (tone) this.onMelonKnock?.(tone);
+        },
+        knock: index => {
+          const tone = knockMelon(this.melons,index);
+          if (tone) this.onMelonKnock?.(tone);
+        },
+        pick: () => {
+          if (pickMelon(this.melons) === 'won' && this.engine.stampCoralStory()) this.save();
+        },
+        again: () => { nextMelonBasket(this.melons); },
+      });
+    } else if (this.screen === 'frog_chorus') {
+      const start = () => startFrogChorus(this.chorus);
+      renderFrogChorus(this.createWorldHost(clockSec),c,w,h,this.topInset,this.chorus,
+        () => this.leaveListeningGame(),start,() => this.playFrogBeat(),() => {
+        this.chorus = createFrogChorus();
+        startFrogChorus(this.chorus);
+      });
+    } else if (this.screen === 'orange_float') {
+      const st = this.engine.state;
+      this.drawDioramaCover(c,w,h,this.brush.getAssets().islandOnsenDiorama,st.settings.mood,[],
+        clockSec,st.settings.reducedMotion,period);
+      renderOrangeFloat(this.createWorldHost(clockSec),c,w,h,this.topInset,this.orange,clockSec,{
+        turn: index => { turnOrangeWood(this.orange,index); },
+        launch: () => { launchOrangeFloat(this.orange); },
+        reset: () => { this.cancelOrangeTouch(); resetOrangeFloat(this.orange); },
+        back: () => { this.cancelOrangeTouch(); this.screen = 'island_shore'; },
+      },this.orangeTouch ? {x:this.orangeTouch.dx,y:this.orangeTouch.dy} : null);
+    } else if (this.screen === 'island_pier' || this.screen === 'island_shore') {
+      const settings = this.engine.state.settings;
+      const visit = this.engine.state.world.islands?.active;
+      const shore = this.screen === 'island_shore' && visit;
+      const img = shore ? this.brush.getAssets()[islandArt[shore.islandId].asset] : this.getTownDioramaImg('breezeport');
+      const stage = this.drawDioramaCover(c, w, h, img, settings.mood, [], clockSec, settings.reducedMotion, period);
+      drawWeatherOverlay(c, w, h, curWeather.kind, period, clockSec, settings.reducedMotion);
+      const host = this.createWorldHost(clockSec);
+      const backToPort = () => {
+        this.scenicTownOverride = 'breezeport';
+        this.scenicFocusedSpotId = null;
+        this.islandStoryOpen = false;
+        this.screen = 'town_scenic';
+      };
+      if (shore) {
+        renderIslandShore(host,c,w,h,this.topInset,stage,this.islandStoryOpen,
+          (open) => { this.islandStoryOpen = open; },backToPort,() => {
+            if (shore.islandId === 'island_lotus') this.openFrogChorus();
+            else if (shore.islandId === 'island_coral') this.openMelonKnock();
+            else this.openOrangeFloat();
+          });
+      } else if (this.pierLogPage !== null) {
+        renderIslandLog(host,c,w,h,this.pierLogPage,(page) => { this.pierLogPage = page; },
+          () => { this.pierLogPage = null; this.screen = this.pierLogReturn; });
+      } else {
+        renderPier(host,c,w,h,backToPort,() => { this.islandStoryOpen = false; this.screen = 'island_shore'; },
+          () => { this.pierLogReturn = 'island_pier'; this.pierLogPage = 0; });
+      }
     } else if (this.screen === 'boat_game') {
       this.renderBoatGameScreen(c, w, h, clockSec);
+    } else if (this.screen === 'memory_game') {
+      this.renderMemoryGameScreen(c, w, h, clockSec);
+    } else if (this.screen === 'observe_game') {
+      this.renderObserveGameScreen(c, w, h, clockSec);
+    } else if (this.screen === 'weather_modal') {
+      // 保留来源场景无按钮底图 + 天气粒子层，零穿透覆盖简洁手账气象卡
+      const st = this.engine.state;
+      if (this.weatherReturnScreen === 'title_home') {
+        const coverAssets = this.brush.getAssets();
+        this.drawDioramaCover(
+          c,
+          w,
+          h,
+          coverAssets.titleCoverDiorama ?? coverAssets.worldMap,
+          st.settings.mood,
+          [],
+          clockSec,
+          st.settings.reducedMotion,
+          period
+        );
+        drawWeatherOverlay(c, w, h, curWeather.kind, period, clockSec, st.settings.reducedMotion);
+      } else if (this.weatherReturnScreen === 'town_scenic') {
+        const trip = st.activeTrip;
+        const townId: DestinationTownId =
+          this.scenicTownOverride ??
+          (trip && trip.townId !== 'courtyard_edge' ? trip.townId : 'riverbend');
+        const town = ALL_TOWN_SCENIC_SPECS[townId];
+        const lamps = town.lanterns.map((l) => ({ x: l.pos.x, y: l.pos.y, r: l.radius }));
+        this.drawDioramaCover(
+          c,
+          w,
+          h,
+          this.getTownDioramaImg(townId),
+          st.settings.mood,
+          lamps,
+          clockSec,
+          st.settings.reducedMotion,
+          period
+        );
+        drawWeatherOverlay(c, w, h, curWeather.kind, period, clockSec, st.settings.reducedMotion);
+      } else {
+        this.renderCourtyardBase(c, w, h, clockSec, nowMs, false);
+      }
+      renderWeatherModal(this.createWorldHost(clockSec), c, w, h, nowMs);
     } else {
       // 严禁底层文字或按钮穿透：仅当在 courtyard 本身时才画小院 HUD 与底部按钮
       const isBaseCourtyard = this.screen === 'courtyard';
-      this.renderCourtyardBase(c, w, h, clockSec, nowMs, isBaseCourtyard);
-      if (this.screen === 'bag_modal') this.renderBagModal(c, w, h);
-      else if (this.screen === 'letter_modal') this.renderLetterModal(c, w, h);
+      if (this.screen === 'roam_promise') {
+        const town = this.scenicTownOverride ?? 'riverbend';
+        const lamps = ALL_TOWN_SCENIC_SPECS[town].lanterns.map(l => ({ x: l.pos.x, y: l.pos.y, r: l.radius }));
+        const settings = this.engine.state.settings;
+        this.drawDioramaCover(c,w,h,this.getTownDioramaImg(town),settings.mood,lamps,clockSec,settings.reducedMotion,period);
+        drawWeatherOverlay(c,w,h,curWeather.kind,period,clockSec,settings.reducedMotion);
+      } else if (this.screen !== 'letter_modal' && this.screen !== 'bag_modal') this.renderCourtyardBase(c, w, h, clockSec, nowMs, isBaseCourtyard);
+      if (this.screen === 'collection_modal') renderCollection(this.createWorldHost(clockSec), c, w, h, this.displaySlot, this.displayPage,
+        (page) => { this.displayPage = page; }, () => { this.screen = 'courtyard'; });
+      else if (this.screen === 'bag_modal') this.renderBagModal(c, w, h, clockSec);
+      else if (this.screen === 'midpoint_letter') this.renderMidpointLetter(c, w, h);
+      else if (this.screen === 'roam_mail') {
+        const card = this.engine.state.roaming?.cards.find(card => card.id === this.roamCardId);
+        renderRoamMail(this.createWorldHost(clockSec), c, w, h, card, id => this.openRoamMail(id),
+          () => { this.screen = 'courtyard'; });
+      } else if (this.screen === 'roam_promise') {
+        const card = this.engine.state.roaming?.cards.find(card => card.id === this.roamCardId);
+        if (card) renderRoamPromise(this.createWorldHost(clockSec), c, w, h, card, this.roamFavor,
+          () => { this.screen = 'town_scenic'; }, () => { this.screen = 'npc_modal'; });
+        else this.screen = 'town_scenic';
+      }
+      else if (this.screen === 'letter_modal') this.renderLetterModal(c, w, h, clockSec);
       else if (this.screen === 'album_modal') this.renderAlbumModal(c, w, h);
       else if (this.screen === 'decor_modal') this.renderDecorModal(c, w, h);
       else if (this.screen === 'visit_modal') this.renderVisitModal(c, w, h);
       else if (this.screen === 'settings_modal') renderSettingsModal(this.createHomeHost(), c, w, h);
       else if (this.screen === 'village_notes') renderVillageNotesModal(this.createHomeHost(), c, w, h);
+      else if (this.screen === 'backpack_modal') renderBackpackModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'cooking_modal') renderCookingModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'stall_modal') renderStallModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'quest_modal') renderQuestModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'town_shop_modal') renderTownShopModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'fishing_modal') renderFishingModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'expedition_modal') renderExpeditionModal(this.createWorldHost(clockSec), c, w, h);
+      else if (this.screen === 'npc_modal') renderNpcModal(this.createWorldHost(clockSec), c, w, h, nowMs);
+      else if (this.screen === 'npc_directory_modal') renderNpcDirectoryModal(this.createWorldHost(clockSec), c, w, h);
     }
 
-    // 全局轻反馈 Toast（严格避免跨屏残留）
+    // 全局轻反馈 Toast（自动贴合视口宽度不裁切，严禁跨屏残留）
+    if (this.screen === 'courtyard') {
+      courtyardObjects(this.createWorldHost(clockSec), c, w, h, clockSec, this.buttons.map(b => b.rect), slot => {
+        this.displaySlot = slot;
+        this.displayPage = 0;
+        this.screen = 'collection_modal';
+      });
+    }
     if (this.toastText && (this.toastScreen === this.screen || this.screen === 'courtyard')) {
-      c.font = '500 12.5px "PingFang SC","Microsoft YaHei",sans-serif';
-      const tw = Math.min(w - 28, Math.round(c.measureText(this.toastText).width + 30));
+      c.font = '500 12px "PingFang SC","Microsoft YaHei",sans-serif';
+      const maxTw = w - 24;
+      let displayToast = this.toastText;
+      while (displayToast.length > 6 && c.measureText(displayToast).width + 28 > maxTw) {
+        displayToast = displayToast.slice(0, -2) + '…';
+      }
+      const tw = Math.min(maxTw, Math.round(c.measureText(displayToast).width + 28));
       const toastY =
         this.screen === 'courtyard' || this.screen === 'town_scenic' || this.screen === 'world_map'
-          ? 84
+          ? Math.max(84, this.topInset + 72)
           : this.screen === 'title_home'
-            ? 124
+            ? Math.max(144, this.topInset + 122)
             : h - 114;
       const tr: Rect = { x: Math.round((w - tw) / 2), y: toastY, w: tw, h: 32 };
       this.brush.drawBadge(c, tr, {
         materialIdx: 2,
-        tint: '#1e4235',
+        tint: displayToast.includes('新纪录') ? '#89591c' : '#1e4235',
         tintAlpha: 0.94,
         edgeHex: '#122b22',
         stitchHex: 'rgba(235, 222, 194, 0.45)',
         radius: 16,
       });
-      paintText(c, this.toastText, tr.x + tr.w / 2, tr.y + tr.h / 2, 12.5, '#fbf6eb', 'center', 500);
+      paintText(c, displayToast, tr.x + tr.w / 2, tr.y + tr.h / 2, 12, '#fbf6eb', 'center', 500);
     }
 
+    if (this.engine.takeIslandForecastChange()) this.save();
     return vp;
   }
 
@@ -483,7 +1278,10 @@ export class PilotAppRenderer {
   ): void {
     const st = this.engine.state;
     const mood = st.settings.mood;
-    const cfg = MOOD_VISUALS[mood];
+    const period = this.currentPeriod;
+    const weather = this.engine.getWeatherSnapshot();
+    const cfg = PERIOD_VISUALS[period];
+    const lampLit = period === 'dusk' || period === 'evening' || period === 'midnight' || period === 'early_morning';
     const lamps = [...COURTYARD_LAMPS];
     if (st.equippedDecor.corner === 'decor_moss_lantern') {
       lamps.push({ id: 'cy_moss', x: 0.30, y: 0.61, r: 68 });
@@ -496,7 +1294,8 @@ export class PilotAppRenderer {
       mood,
       lamps,
       clockSec,
-      st.settings.reducedMotion
+      st.settings.reducedMotion,
+      period
     );
 
     // 绘制已摆放在小院里的立体陈设
@@ -505,6 +1304,7 @@ export class PilotAppRenderer {
       const px = stage.drawX + spec.courtyardPos.x * stage.drawW;
       const py = stage.drawY + spec.courtyardPos.y * stage.drawH;
       const flip = spec.id === 'gift_otter_boat' && st.otter.chosenHeading === 'casement';
+      const polished = st.polishedDecorIds.includes(spec.id);
       this.brush.drawCourtyardProp(
         c,
         spec.propAtlasIndex,
@@ -512,237 +1312,214 @@ export class PilotAppRenderer {
         py,
         Math.round(stage.drawW * 0.145),
         flip,
-        spec.id === 'decor_photo_clip' ? st.deskPhotoId : null
+        spec.id === 'decor_photo_clip' ? st.deskPhotoId : null,
+        spec.tintHex,
+        polished
       );
     }
 
     const phase = this.engine.getTripPhase();
     const catId = st.activeCatId ?? 'xiaoju';
 
-    if (phase === 'idle') {
-      const fx = stage.drawX + 0.53 * stage.drawW;
-      const showWelcomeCard = interactive && !st.tutorialDone && !this.welcomeDismissedCats.has(catId);
-      const fy = stage.drawY + (showWelcomeCard ? 0.46 : 0.515) * stage.drawH;
-      const pose = mood === 'night' ? 3 : this.catPoseIndex;
-      const hit = this.brush.drawRelitCat(
+    // 小院留守已结缘猫咪同框陪伴（最多展示 2 只侧翼小憩，营造小院越来越热闹的成就感）
+    const walk = st.roaming?.active;
+    const companions = st.recruitedCatIds.filter((id) => id !== catId && !(walk && id === 'xiaoju')).slice(0, 2);
+    const companionAnchors = [
+      { x: 0.24, y: 0.56, pose: 1 },
+      { x: 0.80, y: 0.55, pose: 2 },
+    ];
+    companions.forEach((compId, idx) => {
+      const anch = companionAnchors[idx];
+      if (!anch) return;
+      if (idx === 0 && (companions.length > 1 || phase === 'idle') && Math.floor(clockSec / 7) % 3 === 1) {
+        const visitor = NPC_RESIDENTS_CATALOG[st.world.visitingCourtyardNpcId as NpcId];
+        paintText(c, visitor ? `听说${visitor.name}今天来喝茶…` : '悄悄给你留个座。', stage.drawX + anch.x * stage.drawW,
+          stage.drawY + anch.y * stage.drawH - stage.drawW * 0.12, 10, '#fff7df', 'center', 600, true);
+      }
+      this.brush.drawRelitCat(
         c,
-        catId,
-        pose,
-        fx,
-        fy,
-        Math.round(stage.drawW * 0.18),
-        this.catBounce,
-        clockSec,
+        compId,
+        mood === 'night' ? 3 : anch.pose,
+        stage.drawX + anch.x * stage.drawW,
+        stage.drawY + anch.y * stage.drawH,
+        Math.round(stage.drawW * 0.125),
+        0,
+        clockSec + idx * 1.4,
         st.settings.reducedMotion,
         cfg,
-        { dx: 0.15, dy: -0.95, hasLit: mood !== 'day' }
+        { dx: 0.2, dy: -0.9, hasLit: mood !== 'day' }
       );
-      if (interactive) {
+    });
+
+    const firstDeparture = !st.tutorialDone && !st.roaming?.serial && !this.welcomeDismissedCats.has(catId);
+    const showWelcomeCard = interactive && !walk && phase === 'idle' && (this.choosingDeparture || firstDeparture);
+    const fx = stage.drawX + 0.53 * stage.drawW;
+    const fy = stage.drawY + (showWelcomeCard ? 0.46 : 0.515) * stage.drawH;
+    const pose = this.getPoseForMood(this.catPoseIndex, mood, period);
+    const hit = phase === 'traveling' || (walk && catId === 'xiaoju') ? null : this.brush.drawRelitCat(
+      c,
+      catId,
+      pose,
+      fx,
+      fy,
+      Math.round(stage.drawW * 0.18),
+      this.catBounce,
+      clockSec,
+      st.settings.reducedMotion,
+      cfg,
+      { dx: 0.15, dy: -0.95, hasLit: lampLit },
+      false,
+      this.getPrevPoseInfoForMood(mood, period)
+    );
+    drawWeatherOverlay(c, w, h, weather.kind, period, clockSec, st.settings.reducedMotion);
+
+    if (walk && interactive) {
+      const name = ROAM_TOWNS[walk.card.townId].town;
+      const x = catId === 'xiaoju' ? fx : w * 0.26;
+      const paper = { x: Math.max(8, Math.min(w - 144, x - 68)), y: Math.min(h - 184, Math.max(144, fy - 12)), w: 136, h: 46 };
+      this.brush.drawBadge(c, paper, { materialIdx: 6, tint: '#fff4d6', tintAlpha: 0.96, edgeHex: '#b9a27a', radius: 5, cutCorner: true });
+      paintText(c, `我去${name}啦`, paper.x + 68, paper.y + 15, 12, '#65482f', 'center', 700);
+      paintText(c, '——小橘', paper.x + 95, paper.y + 33, 10, '#776041', 'center');
+      this.registerBtn({id: 'roam_paper_note', label: '拾起小橘的去向纸条', rect: paper,
+        run: () => { this.openRoamMail(null); return 'paperTap'; }});
+    }
+
+    if (interactive && hit && phase === 'idle') {
+      this.registerBtn({
+        id: 'pet_home_cat',
+        label: `摸摸在家的${CAT_PROFILES[catId].name}`,
+        rect: hit,
+        run: () => {
+          this.triggerSmoothPet();
+          const msgs = [
+            `${CAT_PROFILES[catId].name}蹭了蹭你的掌心，喉咙里发出轻柔的咕噜声`,
+            `${CAT_PROFILES[catId].name}舒舒服服地眯起眼睛，贴在暖石板上打了个滚`,
+            `${CAT_PROFILES[catId].name}摇了摇尾巴尖，把脑袋往你手边靠了靠`,
+          ];
+          this.showToast(msgs[this.catPetCount % msgs.length]);
+          return 'ripple';
+        },
+      });
+
+      // 小院无功利微互动：廊下铜灯开关
+      const lanternX = Math.max(12, Math.min(w - 58, Math.round(stage.drawX + 0.728 * stage.drawW - 23)));
+      const lanternY = Math.max(82, Math.min(h - 160, Math.round(stage.drawY + 0.212 * stage.drawH - 22)));
+      if (lanternY < hit.y - 48) {
         this.registerBtn({
-          id: 'pet_home_cat',
-          label: `摸摸在家的${CAT_PROFILES[catId].name}`,
-          rect: hit,
+          id: 'courtyard_toggle_lantern',
+          label: '轻触廊下暖灯',
+          rect: { x: lanternX, y: lanternY, w: 46, h: 44 },
           run: () => {
-            this.catBounce = 1;
-            this.catPoseIndex = (this.catPoseIndex + 1) % 3;
-            this.showToast(`${CAT_PROFILES[catId].name}在石毯上舒服地转了个身`);
-            return 'ripple';
+            this.courtyardLanternBright = !this.courtyardLanternBright;
+            this.showToast(this.courtyardLanternBright ? '廊下铜灯微微晃了晃，泛起暖光' : '轻轻吹歇了廊下风灯');
+            return 'lanternChime';
           },
         });
-
-        // 小院无功利微互动：廊下铜灯开关
-        const lanternX = Math.max(12, Math.min(w - 58, Math.round(stage.drawX + 0.728 * stage.drawW - 23)));
-        const lanternY = Math.max(82, Math.min(h - 140, Math.round(stage.drawY + 0.212 * stage.drawH - 22)));
-        if (lanternY < hit.y - 48) {
-          this.registerBtn({
-            id: 'courtyard_toggle_lantern',
-            label: '轻触廊下暖灯',
-            rect: { x: lanternX, y: lanternY, w: 46, h: 44 },
-            run: () => {
-              this.courtyardLanternBright = !this.courtyardLanternBright;
-              this.showToast(this.courtyardLanternBright ? '廊下铜灯微微晃了晃，泛起暖光' : '轻轻吹歇了廊下风灯');
-              return 'lanternChime';
-            },
-          });
-        }
-
-        // 初入小院剧情衔接引导信笺（自然衔接八猫名册里的出门缘由到首趟村口试走）
-        if (showWelcomeCard) {
-          const prol = PROLOGUE_SCRIPTS[catId];
-          const cw = Math.min(w - 24, 344);
-          const introLines = wrapChineseLines(c, prol.welcomeIntro, cw - 28, w < 350 ? 11.5 : 12.5);
-          const lineH = w < 350 ? 17 : 19;
-          const ch = 44 + Math.min(4, introLines.length) * lineH + 54;
-          const cardY = Math.max(Math.round(hit.y + hit.h + 6), h - 72 - ch);
-          const wr: Rect = { x: Math.round((w - cw) / 2), y: cardY, w: cw, h: ch };
-
-          this.brush.drawBadge(c, wr, {
-            materialIdx: 6,
-            tint: '#fbf5e8',
-            tintAlpha: 0.94,
-            edgeHex: '#bfa885',
-            stitchHex: 'rgba(154, 130, 96, 0.45)',
-            radius: 12,
-            cutCorner: true,
-          });
-          this.brush.drawCatHead(c, catId, wr.x + 26, wr.y + 22, 28);
-          paintText(c, prol.welcomeTitle, wr.x + 46, wr.y + 22, 13.5, '#1e4637', 'left', 700);
-          introLines.slice(0, 4).forEach((ln, idx) => {
-            paintText(c, ln, wr.x + 14, wr.y + 48 + idx * lineH, w < 350 ? 11.5 : 12.5, '#2b3f36', 'left', 400);
-          });
-
-          const dismissW = w < 350 ? 86 : 96;
-          const goW = cw - 28 - dismissW - 8;
-          const btnY = wr.y + wr.h - 52;
-          this.drawBtn(
-            c,
-            'welcome_dismiss',
-            '先逛小院',
-            { x: wr.x + 14, y: btnY, w: dismissW, h: 44 },
-            'ghost',
-            mood,
-            () => {
-              this.welcomeDismissedCats.add(catId);
-              return 'paperTap';
-            },
-            12
-          );
-          this.drawBtn(
-            c,
-            'welcome_open_bag',
-            '替它装好饭团 · 去村口',
-            { x: wr.x + 14 + dismissW + 8, y: btnY, w: goW, h: 44 },
-            'primary',
-            mood,
-            () => {
-              this.welcomeDismissedCats.add(catId);
-              this.syncBagDraft();
-              this.screen = 'bag_modal';
-              return 'paperTap';
-            },
-            w < 350 ? 11.5 : 12.5
-          );
-        }
       }
-    } else if (phase === 'traveling' && st.activeTrip) {
-      const remSec = Math.max(1, Math.ceil((st.activeTrip.returnAtMs - nowMs) / 1000));
-      const remLabel =
-        remSec >= 3600
-          ? `约剩 ${(remSec / 3600).toFixed(1)} 小时`
-          : remSec >= 60
-            ? `约剩 ${Math.ceil(remSec / 60)} 分钟`
-            : `约 ${remSec} 秒到家`;
-      const townName =
-        st.activeTrip.townId === 'courtyard_edge'
-          ? '村口'
-          : st.activeTrip.townId === 'riverbend'
-            ? '河湾镇'
-            : '雾松镇';
-      const totalMs = Math.max(1000, st.activeTrip.returnAtMs - st.activeTrip.startAtMs);
-      const progress = Math.max(0.05, Math.min(1, (nowMs - st.activeTrip.startAtMs) / totalMs));
+    }
 
-      const cardW = Math.min(w - 28, 294);
-      const cardRect: Rect = { x: Math.round((w - cardW) / 2), y: Math.round(h * 0.40), w: cardW, h: 122 };
-      this.brush.drawBadge(c, cardRect, {
+    if (phase === 'idle' && interactive && showWelcomeCard) {
+      // 初入小院剧情衔接引导信笺（自然衔接八猫名册里的出门缘由到自由世界）
+      const prol = PROLOGUE_SCRIPTS[catId];
+      const cw = Math.min(w - 24, 344);
+      const greeting: Record<RealTimePeriod, string> = {
+        early_morning: '晨露还挂在门闩上，河湾的第一班船快到了。',
+        noon: '饭点到了，隔着院墙都能闻见葱花汤的香味。',
+        afternoon: '树影爬过石板，渡口还有一班慢船。',
+        dusk: '天边还有一点橘红，船主刚把码头的灯点起来。',
+        evening: '河湾的灯亮了，晚船要靠岸了。',
+        midnight: '院子静悄悄的。小橘醒了一会儿，把饭兜推到你手边。',
+      };
+      const intro = catId === 'xiaoju' ? greeting[period] : prol.welcomeIntro;
+      const introLines = wrapChineseLines(c, intro, cw - 28, w < 350 ? 11.5 : 12.5);
+      const lineH = w < 350 ? 17 : 19;
+      const ch = 44 + Math.min(4, introLines.length) * lineH + 54;
+      const cardY = Math.max(Math.round((hit ? hit.y + hit.h : fy) + 6), h - 72 - ch);
+      const wr: Rect = { x: Math.round((w - cw) / 2), y: cardY, w: cw, h: ch };
+
+      this.brush.drawBadge(c, wr, {
         materialIdx: 6,
         tint: '#fbf5e8',
-        tintAlpha: 0.92,
+        tintAlpha: 0.94,
         edgeHex: '#bfa885',
         stitchHex: 'rgba(154, 130, 96, 0.45)',
         radius: 12,
         cutCorner: true,
       });
+      this.brush.drawCatHead(c, catId, wr.x + 26, wr.y + 22, 28);
+      paintText(c, prol.welcomeTitle, wr.x + 46, wr.y + 22, 13.5, '#1e4637', 'left', 700);
+      introLines.slice(0, 4).forEach((ln, idx) => {
+        paintText(c, ln, wr.x + 14, wr.y + 48 + idx * lineH, w < 350 ? 11.5 : 12.5, '#2b3f36', 'left', 400);
+      });
 
-      paintText(
+      const dismissW = Math.floor((cw - 36) / 2);
+      const goW = cw - 28 - dismissW - 8;
+      const btnY = wr.y + wr.h - 52;
+      this.drawBtn(
         c,
-        `${CAT_PROFILES[st.activeTrip.catId].name}正在去${townName}的路上 · ${remLabel}`,
-        cardRect.x + 14,
-        cardRect.y + 24,
-        12.5,
-        '#204537',
-        'left',
-        600
+        'welcome_solo',
+        '装饭团 · 送它出门',
+        { x: wr.x + 14, y: btnY, w: dismissW, h: 44 },
+        'ghost',
+        mood,
+        () => {
+          this.welcomeDismissedCats.add(catId);
+          this.choosingDeparture = false;
+          this.syncBagDraft();
+          this.screen = 'bag_modal';
+          return 'paperTap';
+        },
+        12
       );
-
-      // 旅途进展缝线进度条
-      const barRect: Rect = { x: cardRect.x + 14, y: cardRect.y + 44, w: cardW - 28, h: 8 };
-      c.save();
-      c.fillStyle = '#e5d8be';
-      c.fillRect(barRect.x, barRect.y, barRect.w, barRect.h);
-      c.fillStyle = '#c84b31';
-      c.fillRect(barRect.x, barRect.y, Math.round(barRect.w * progress), barRect.h);
-      c.restore();
-
-      if (interactive) {
-        const midReached = this.engine.isMidpointReached();
-        const pocketWatchW = 92;
-        const viewBtnW = cardW - 28 - pocketWatchW - 8;
-
-        this.drawBtn(
-          c,
-          'go_scenic_trip',
-          st.activeTrip.townId === 'courtyard_edge'
-            ? midReached
-              ? '读途中短笺'
-              : '看看院外竹栏'
-            : midReached
-              ? '✉ 拆途中短笺 · 看实景'
-              : '去沿途风景看看',
-          { x: cardRect.x + 14, y: cardRect.y + 64, w: viewBtnW, h: 44 },
-          'accent_green',
-          mood,
-          () => {
-            if (st.activeTrip?.townId === 'courtyard_edge') {
-              if (this.engine.isMidpointReached()) {
-                const mid = this.engine.readMidpointNote();
-                this.showToast(mid.note ?? '它正慢悠悠在村口闻饭香呢');
-              } else {
-                this.showToast('再等一会儿，就能收到从村口寄回的途中短笺');
-              }
-            } else {
-              this.scenicTownOverride = null;
-              this.screen = 'town_scenic';
-            }
-            return 'paperTap';
-          },
-          12
-        );
-
-        this.drawBtn(
-          c,
-          'fast_forward_trip',
-          midReached ? '⌚ 迎归家' : '⌚ 拨快钟',
-          { x: cardRect.x + 14 + viewBtnW + 8, y: cardRect.y + 64, w: pocketWatchW, h: 44 },
-          'ghost',
-          mood,
-          () => {
-            if (!this.advanceClockFn || !st.activeTrip) return 'paperTap';
-            const target = midReached ? st.activeTrip.returnAtMs + 500 : st.activeTrip.midpointAtMs + 500;
-            this.advanceClockFn(Math.max(1000, target - nowMs));
+      this.drawBtn(
+        c,
+        'welcome_together',
+        '一起去河湾',
+        { x: wr.x + 14 + dismissW + 8, y: btnY, w: goW, h: 44 },
+        'primary',
+        mood,
+        () => {
+          this.welcomeDismissedCats.add(catId);
+          this.choosingDeparture = false;
+          this.scenicTownOverride = 'riverbend';
+          this.scenicFocusedSpotId = null;
+          this.screen = 'town_scenic';
+          return 'paperTap';
+        },
+        w < 350 ? 11.5 : 12.5
+      );
+    } else if (phase === 'traveling' && interactive && this.engine.isMidpointReached()) {
+      const read = st.activeTrip?.midpointRead;
+      this.drawBtn(c, 'open_midpoint_letter', read ? '再读途中来信' : '信到了 · 拆开看看',
+        { x: (w - 192) / 2, y: Math.round(h * 0.43), w: 192, h: 48 }, 'primary', mood, () => {
+          if (this.engine.readMidpointNote().ok) {
+            this.screen = 'midpoint_letter';
             this.save();
-            this.showToast(midReached ? '院钟轻响，猫已经回到院门信箱旁！' : '时辰过半，信箱里飘落一封途中短笺');
-            return 'lanternChime';
-          },
-          11.5
-        );
-      }
+          }
+          return 'paperTap';
+        });
     } else if (phase === 'returned_pending' && st.activeTrip && interactive) {
       const cardW = Math.min(w - 32, 276);
       const mr: Rect = { x: Math.round((w - cardW) / 2), y: Math.round(h * 0.43), w: cardW, h: 54 };
       this.drawBtn(
         c,
         'claim_returned_mailbox',
-        `✉ ${CAT_PROFILES[st.activeTrip.catId].name}回来了 · 点此拆信领奖`,
+        `去收${CAT_PROFILES[st.activeTrip.catId].name}的信`,
         mr,
         'primary',
         mood,
         () => {
           const res = this.engine.settleActiveTrip();
           if (res.ok && res.trip) {
+            this.letterPage = -1;
             this.viewingTripId = res.trip.tripId;
             this.screen = 'letter_modal';
             this.save();
-            if (res.firstPhotoHint) this.showToast(res.firstPhotoHint);
+            if (res.discoveredBondCatId) {
+              this.showToast(`✦ 打听到【${CAT_PROFILES[res.discoveredBondCatId].name}】的下落啦！`);
+            } else if (res.firstPhotoHint) {
+              this.showToast(res.firstPhotoHint);
+            }
           }
           return 'stampChord';
         },
@@ -753,11 +1530,12 @@ export class PilotAppRenderer {
     // 若不是纯粹小院主舞台（例如弹窗打开中），不再绘制顶栏/底栏，彻底消除底层穿透与贴顶裁切！
     if (!interactive) return;
 
-    // 顶部左侧暖棉纸状态名牌（距顶 12px，距右按钮留足 150px，绝不越界不裁切）
+    // 顶部左侧暖棉纸状态名牌（适配微信胶囊安全区，距右按钮留足 150px，绝不越界不裁切）
     const padX = w < 350 ? 10 : 14;
+    const topY = Math.max(12, this.topInset);
     const rightGroupW = 44 * 3 + 5 * 2;
     const plaqueW = Math.min(w - padX * 2 - rightGroupW - 8, 214);
-    const plaqueRect: Rect = { x: padX, y: 12, w: plaqueW, h: 58 };
+    const plaqueRect: Rect = { x: padX, y: topY, w: plaqueW, h: 58 };
     this.brush.drawBadge(c, plaqueRect, {
       materialIdx: mood === 'night' ? 3 : 6,
       tint: cfg.hudBaseHex,
@@ -768,32 +1546,51 @@ export class PilotAppRenderer {
       cutCorner: true,
     });
 
-    const rbVisits = st.otter.visitedTripIds.length;
+    const commReady = st.dailyCommission.completed && !st.dailyCommission.claimed;
+    const maxSta = this.engine.getMaxStamina();
+    const statusLine =
+      w < 350
+        ? `精${st.world.stamina}/${maxSta} · 钱${st.world.coins} · 纸${st.paperBalance}`
+        : `精力 ${st.world.stamina}/${maxSta} · 钱币 ${st.world.coins} · 彩纸 ${st.paperBalance}`;
     paintText(
       c,
-      `彩纸 ${st.paperBalance} · 河湾 ${rbVisits} 访 · ${CAT_PROFILES[catId].name}`,
+      statusLine,
       plaqueRect.x + 10,
       plaqueRect.y + 19,
-      w < 350 ? 10.5 : 11.5,
+      w < 350 ? 10 : 10.5,
       cfg.hudInk,
       'left',
       700
     );
-    const bm = st.cats[catId].bookmarkText;
-    const maxBmChars = w < 350 ? 12 : 17;
+    const pendingMain = MAIN_QUEST_STAGES.find((m) => !st.world.claimedMainQuests.includes(m.id));
+    const cookingStatus = mealStatus(st.world.fieldwork);
+    const unreadRoam = st.roaming?.cards.find(card => !card.read);
+    const bm = unreadRoam ? '信箱里有小橘的明信片' : phase === 'traveling' ? `${CAT_PROFILES[catId].name}背着饭兜出门了` : commReady
+      ? '今日委托已完成 · 点此领奖✦'
+      : `${CAT_PROFILES[catId].name}(${st.recruitedCatIds.length}/8) · ${pendingMain ? pendingMain.title : '全主线达成'}`;
+    const maxBmChars = w < 350 ? 13 : 16;
     paintText(
       c,
-      bm.length > maxBmChars ? bm.slice(0, maxBmChars - 1) + '…' : bm,
+      cookingStatus || (bm.length > maxBmChars ? bm.slice(0, maxBmChars - 1) + '…' : bm),
       plaqueRect.x + 10,
       plaqueRect.y + 39,
-      w < 350 ? 10 : 10.5,
-      mood === 'night' ? '#dfd3bc' : '#6c6252',
+      cookingStatus.length > 16 ? 8 : w < 350 ? 10 : 10.5,
+      commReady ? '#c84b31' : mood === 'night' ? '#dfd3bc' : '#6c6252',
       'left',
-      500
+      commReady ? 600 : 500
     );
+    this.registerBtn({
+      id: 'courtyard_open_notes',
+      label: unreadRoam ? '打开信箱读小橘的明信片' : '打开旅人手记与今日邮差委托',
+      rect: plaqueRect,
+      run: () => {
+        if (unreadRoam) this.openRoamMail(unreadRoam.id);
+        else this.screen = 'village_notes';
+        return 'paperTap';
+      },
+    });
 
     // 右上角三枚 44×44 圆扣：伙伴（名册）、天色、设置
-    const topY = 12;
     const setRect: Rect = { x: w - padX - 44, y: topY, w: 44, h: 44 };
     const moodRect: Rect = { x: setRect.x - 5 - 44, y: topY, w: 44, h: 44 };
     const catRect: Rect = { x: moodRect.x - 5 - 44, y: topY, w: 44, h: 44 };
@@ -814,23 +1611,32 @@ export class PilotAppRenderer {
       label: '打开喵村八猫名册',
       rect: catRect,
       run: () => {
-        if (this.engine.getTripPhase() !== 'idle') {
-          this.showToast('当前伙伴还在外头或待拆信，归家结算后再换伴吧');
-          return 'woodKnock';
-        }
         this.rosterFocusId = st.activeCatId ?? 'xiaoju';
         this.screen = 'cat_roster';
         return 'paperTap';
       },
     });
 
-    const moodShort = mood === 'day' ? '昼' : mood === 'night' ? '夜' : '晨';
-    this.drawBtn(c, 'cycle_mood', moodShort, moodRect, 'secondary', mood, () => {
-      const next = MOOD_ORDER[(MOOD_ORDER.indexOf(mood) + 1) % MOOD_ORDER.length];
-      this.engine.setMood(next);
-      this.save();
-      this.showToast(`小院天色已转为${MOOD_LABELS[next]}`);
-      return 'lanternChime';
+    this.brush.drawBadge(c, moodRect, {
+      materialIdx: mood === 'night' ? 3 : 6,
+      tint: cfg.hudBaseHex,
+      tintAlpha: cfg.hudAlpha,
+      edgeHex: cfg.hudEdgeHex,
+      stitchHex: cfg.stitchHex,
+      radius: 22,
+      pressed: this.pressedId === 'open_weather_modal',
+    });
+    paintText(c, getWeatherIcon(weather.kind), moodRect.x + 22, moodRect.y + 16, 13, cfg.hudInk, 'center', 600);
+    paintText(c, `${Math.round(weather.tempC)}°`, moodRect.x + 22, moodRect.y + 34, 9.5, cfg.hudInk, 'center', 700);
+    this.registerBtn({
+      id: 'open_weather_modal',
+      label: '打开时间与杭州天气气象卡',
+      rect: moodRect,
+      run: () => {
+        this.weatherReturnScreen = 'courtyard';
+        this.screen = 'weather_modal';
+        return 'paperTap';
+      },
     });
 
     this.drawBtn(c, 'open_settings', '设', setRect, 'secondary', mood, () => {
@@ -839,78 +1645,184 @@ export class PilotAppRenderer {
       return 'paperTap';
     });
 
-    // 首次凑齐 80 彩纸制作首件木夹底座的温柔提示
-    if (st.tutorialDone && st.paperBalance >= 80 && !st.ownedDecorIds.includes('decor_photo_clip')) {
-      const tipW = Math.min(w - 24, 300);
-      this.drawBtn(
-        c,
-        'quick_craft_clip',
-        '✦ 彩纸够 80 了 · 点此做个「木夹底座」夹照片',
-        { x: Math.round((w - tipW) / 2), y: h - 118, w: tipW, h: 44 },
-        'accent_green',
-        mood,
-        () => {
-          const r = this.engine.craftOrToggleDecor('decor_photo_clip');
-          this.save();
-          if (r.message) this.showToast(r.message);
-          return 'stampChord';
-        },
-        12
-      );
-    }
-
-    // 底部 5 枚手作缝线导航按钮（320px 下每枚 56×46px >= 44px，零重叠直达全功能）
+    // 小院快捷功能条（仅在无初入卡片挡路时渲染于底部 5 键上方，绝不遮挡猫咪）
+    const readyBondCat = (Object.keys(CAT_BOND_INSTANCES) as Array<Exclude<CatId, 'xiaoju'>>).find(
+      (cid) => {
+        const s = st.bondQuests[cid]?.status;
+        return s === 'clue_found' || s === 'act1_done' || s === 'act2_cleared';
+      }
+    );
+    const pendingInviteFriend = (Object.keys(FRIENDS_CATALOG) as FriendId[]).find(
+      (fid) => st.friends[fid].familiarUnlocked && !st.friends[fid].firstVisitCompleted
+    );
+    const canInvite = Boolean(pendingInviteFriend);
     const gap = w < 350 ? 5 : 6;
     const navY = h - 14 - 46;
+
+    // 今日来小院茶桌串门的动物街坊徽章（左上石阶旁，无遮挡且有每日伴手礼提示）
+    if (!showWelcomeCard && phase !== 'returned_pending') {
+      const todayKey = toBeijingDayKey(nowMs);
+      const vNpcId = (st.world.visitingCourtyardNpcId || 'npc_otter') as NpcId;
+      const vNpc = NPC_RESIDENTS_CATALOG[vNpcId] ?? NPC_RESIDENTS_CATALOG.npc_otter;
+      const giftUnclaimed = st.world.courtyardVisitorGiftClaimedDayKey !== todayKey;
+      const vRect: Rect = { x: padX, y: topY + 66, w: w < 350 ? 116 : 128, h: 46 };
+      if (vRect.y + vRect.h <= navY - 60) {
+        this.brush.drawBadge(c, vRect, {
+          materialIdx: 6,
+          tint: giftUnclaimed ? '#fff3d6' : '#fbf4e4',
+          tintAlpha: 0.94,
+          edgeHex: giftUnclaimed ? '#c84b31' : '#bda581',
+          stitchHex: 'rgba(154, 130, 96, 0.42)',
+          radius: 14,
+          pressed: this.pressedId === 'courtyard_visitor_npc',
+        });
+        this.brush.drawNpcHead(c, vNpc.id, vRect.x + 22, vRect.y + 23, 30);
+        paintText(
+          c,
+          `${vNpc.name}串门${giftUnclaimed ? '✦' : ''}`,
+          vRect.x + 40,
+          vRect.y + 17,
+          w < 350 ? 10.5 : 11,
+          giftUnclaimed ? '#b84227' : '#1e4637',
+          'left',
+          700
+        );
+        paintText(
+          c,
+          giftUnclaimed ? '有伴手礼' : '十二街坊',
+          vRect.x + 40,
+          vRect.y + 33,
+          9.5,
+          '#6d5d46',
+          'left',
+          500
+        );
+        this.registerBtn({
+          id: 'courtyard_visitor_npc',
+          label: `与串门小院的${vNpc.name}聊天`,
+          rect: vRect,
+          run: () => {
+            const life = neighbors(st);
+            const piece = life.table && life.wall ? (st.dailySerial % 2 ? life.wall : life.table) : life.table ?? life.wall;
+            if (piece) this.engine.getNpcBond(vNpc.id).lastReaction = visitorReview(vNpc.id, piece);
+            this.activeNpcId = vNpc.id;
+            this.npcModalTab = 'chat';
+            this.npcGiftPage = 0;
+            this.worldModalReturnScreen = 'courtyard';
+            this.screen = 'npc_modal';
+            return 'paperTap';
+          },
+        });
+      }
+    }
+
+    if (!showWelcomeCard && phase !== 'returned_pending') {
+      const quickY = navY - 8 - 44;
+      if (readyBondCat) {
+        const tipW = Math.min(w - 24, 300);
+        this.drawBtn(
+          c,
+          'quick_open_bond',
+          `✦ 发现【${CAT_PROFILES[readyBondCat].name}】线索 · 点此开启结缘副本`,
+          { x: Math.round((w - tipW) / 2), y: quickY, w: tipW, h: 44 },
+          'accent_green',
+          mood,
+          () => {
+            this.activeBondCatId = readyBondCat;
+            this.screen = 'bond_quest';
+            return 'stampChord';
+          },
+          12
+        );
+      } else {
+        const qGap = 6;
+        const qW = Math.floor((w - padX * 2 - qGap * 3) / 4);
+        const qFs = w < 350 ? 10.5 : 11.5;
+        const pendingStallCoins = st.world.stallPendingCoins;
+        this.drawBtn(
+          c,
+          'rest_courtyard_tea',
+          '🍵 回精力',
+          { x: padX, y: quickY, w: qW, h: 44 },
+          st.world.stamina < maxSta ? 'accent_green' : 'secondary',
+          mood,
+          () => {
+            const r = this.engine.restInCourtyard();
+            this.save();
+            this.showToast(r.message ?? '喝过小院清茶，精神饱满');
+            return 'lanternChime';
+          },
+          qFs
+        );
+        this.drawBtn(
+          c,
+          'open_album_shortcut',
+          '📷 图鉴',
+          { x: padX + (qW + qGap), y: quickY, w: qW, h: 44 },
+          'secondary',
+          mood,
+          () => {
+            this.focusedPhotoId = null;
+            this.screen = 'album_modal';
+            return 'paperTap';
+          },
+          qFs
+        );
+        this.drawBtn(
+          c,
+          'open_decor_shortcut',
+          '🪑 布置',
+          { x: padX + (qW + qGap) * 2, y: quickY, w: qW, h: 44 },
+          'secondary',
+          mood,
+          () => {
+            this.screen = 'decor_modal';
+            return 'paperTap';
+          },
+          qFs
+        );
+        this.drawBtn(
+          c,
+          'open_visit_shortcut',
+          pendingStallCoins > 0 ? '💰 收摊' : canInvite ? '🦊 来访✦' : '🦊 访客',
+          { x: padX + (qW + qGap) * 3, y: quickY, w: qW, h: 44 },
+          pendingStallCoins > 0 || canInvite ? 'accent_green' : 'secondary',
+          mood,
+          () => {
+            if (pendingStallCoins > 0) {
+              this.screen = 'stall_modal';
+              return 'stampChord';
+            }
+            if (pendingInviteFriend) this.visitFriendId = pendingInviteFriend;
+            this.screen = 'visit_modal';
+            return 'paperTap';
+          },
+          qFs
+        );
+      }
+    }
+
+    // 底部 5 枚开放世界沙盒主导航按钮（320px 下每枚 55×46px >= 44px，零等待即点即玩）
     const btnW = Math.floor((w - padX * 2 - gap * 4) / 5);
     const fs = w < 350 ? 11.5 : 12.5;
 
-    const mainLabel =
-      phase === 'returned_pending' ? '拆信' : phase === 'traveling' ? '旅途' : !st.tutorialDone ? '试走' : '出发';
-
     this.drawBtn(
       c,
-      'nav_depart',
-      mainLabel,
+      'nav_map',
+      phase === 'returned_pending' ? '收信' : showWelcomeCard || phase === 'traveling' ? '逛六镇' : '出门',
       { x: padX, y: navY, w: btnW, h: 46 },
       'primary',
       mood,
       () => {
         if (phase === 'returned_pending') {
-          const res = this.engine.settleActiveTrip();
-          if (res.ok && res.trip) {
-            this.viewingTripId = res.trip.tripId;
-            this.screen = 'letter_modal';
-            this.save();
-          }
+          this.collectReturnLetter();
           return 'stampChord';
         }
-        if (phase === 'traveling') {
-          if (st.activeTrip?.townId === 'courtyard_edge') {
-            const mid = this.engine.readMidpointNote();
-            this.showToast(mid.note ?? '它正在村口慢悠悠转呢');
-          } else {
-            this.scenicTownOverride = null;
-            this.screen = 'town_scenic';
-          }
+        if (phase === 'idle' && !walk && !showWelcomeCard) {
+          this.choosingDeparture = true;
           return 'paperTap';
         }
-        this.syncBagDraft();
-        this.screen = 'bag_modal';
-        return 'paperTap';
-      },
-      fs
-    );
-
-    this.drawBtn(
-      c,
-      'nav_map',
-      '地图',
-      { x: padX + (btnW + gap), y: navY, w: btnW, h: 46 },
-      'secondary',
-      mood,
-      () => {
-        this.mapSelectedTownId = this.draftTown;
+        this.choosingDeparture = false;
         this.screen = 'world_map';
         return 'paperTap';
       },
@@ -919,14 +1831,30 @@ export class PilotAppRenderer {
 
     this.drawBtn(
       c,
-      'nav_album',
-      '图鉴',
+      'nav_backpack',
+      '背包',
+      { x: padX + (btnW + gap), y: navY, w: btnW, h: 46 },
+      'secondary',
+      mood,
+      () => {
+        this.worldModalReturnScreen = 'courtyard';
+        this.screen = 'backpack_modal';
+        return 'paperTap';
+      },
+      fs
+    );
+
+    this.drawBtn(
+      c,
+      'nav_cooking',
+      '灶台',
       { x: padX + (btnW + gap) * 2, y: navY, w: btnW, h: 46 },
       'secondary',
       mood,
       () => {
-        this.focusedPhotoId = null;
-        this.screen = 'album_modal';
+        this.worldModalReturnScreen = 'courtyard';
+        this.cookTab = 'free';
+        this.screen = 'cooking_modal';
         return 'paperTap';
       },
       fs
@@ -934,35 +1862,336 @@ export class PilotAppRenderer {
 
     this.drawBtn(
       c,
-      'nav_decor',
-      '布置',
+      'nav_stall',
+      '食摊',
       { x: padX + (btnW + gap) * 3, y: navY, w: btnW, h: 46 },
       'secondary',
       mood,
       () => {
-        this.screen = 'decor_modal';
+        this.worldModalReturnScreen = 'courtyard';
+        this.screen = 'stall_modal';
         return 'paperTap';
       },
       fs
     );
 
-    const canInvite = st.otter.familiarUnlocked && !st.otter.firstVisitCompleted;
+    const claimableSide = SIDE_QUESTS_CATALOG.some((sq) => {
+      if (st.world.completedSideQuests.includes(sq.id)) return false;
+      return sq.requires.every((req) => (st.world.inventory[req.itemId] ?? 0) >= req.qty);
+    });
     this.drawBtn(
       c,
-      'nav_visit',
-      canInvite ? '来访✦' : '访客',
+      'nav_quest',
+      claimableSide ? '委托✦' : '委托',
       { x: padX + (btnW + gap) * 4, y: navY, w: btnW, h: 46 },
-      canInvite ? 'accent_green' : 'secondary',
+      claimableSide ? 'accent_green' : 'secondary',
       mood,
       () => {
-        this.screen = 'visit_modal';
+        this.worldModalReturnScreen = 'courtyard';
+        this.screen = 'quest_modal';
         return 'paperTap';
       },
       fs
     );
   }
 
-  // ==================== 2. 旅途微缩实景视窗 ====================
+  private getTownDioramaImg(townId: DestinationTownId): HTMLImageElement | undefined {
+    const a = this.brush.getAssets();
+    switch (townId) {
+      case 'riverbend':
+        return a.riverbendDiorama;
+      case 'mistsong':
+        return a.mistsongDiorama;
+      case 'wheatfield':
+        return a.wheatfieldDiorama;
+      case 'bambooshade':
+        return a.bambooshadeDiorama;
+      case 'breezeport':
+        return a.breezeportDiorama;
+      case 'starhill':
+        return a.starhillDiorama;
+    }
+  }
+
+  private openEncounterByTheme(
+    theme: 'riverbend_boat' | 'mistsong_lantern' | 'starhill_star',
+    isReplay: boolean
+  ): void {
+    if (theme === 'riverbend_boat') {
+      this.engine.openOrResumeBoatGame({ isReplay });
+      this.selectedPieceId = null;
+      this.selectedPieceRot = 0;
+      this.screen = 'boat_game';
+    } else if (theme === 'mistsong_lantern') {
+      this.engine.openOrResumeMemoryGame({ isReplay });
+      this.screen = 'memory_game';
+    } else {
+      this.engine.openOrResumeObserveGame({ isReplay });
+      this.screen = 'observe_game';
+    }
+    this.save();
+  }
+
+  // ==================== 1B. 七猫三幕式「结缘副本」专属舞台 ====================
+
+  private renderBondQuestScreen(c: CanvasRenderingContext2D, w: number, h: number, clockSec: number): void {
+    const st = this.engine.state;
+    const cid = this.activeBondCatId;
+    const spec = CAT_BOND_INSTANCES[cid];
+    const bState = st.bondQuests[cid];
+    const profile = CAT_PROFILES[cid];
+    const compact = h < 660;
+
+    this.drawDioramaCover(
+      c,
+      w,
+      h,
+      this.getTownDioramaImg(spec.encounterTownId),
+      st.settings.mood,
+      [],
+      clockSec,
+      true
+    );
+    c.fillStyle = 'rgba(22, 28, 26, 0.64)';
+    c.fillRect(0, 0, w, h);
+
+    const padX = w < 350 ? 10 : 14;
+    const panelTop = Math.max(12, this.topInset);
+    const panel: Rect = { x: padX, y: panelTop, w: w - padX * 2, h: h - panelTop - 12 };
+    this.brush.drawBadge(c, panel, {
+      materialIdx: 6,
+      tint: '#faf3e4',
+      tintAlpha: 0.94,
+      edgeHex: '#bda580',
+      stitchHex: 'rgba(148, 126, 92, 0.45)',
+      radius: 14,
+      cutCorner: true,
+    });
+
+    this.drawBtn(
+      c,
+      'bond_back_roster',
+      '← 回名册',
+      { x: panel.x + 10, y: panel.y + 10, w: 84, h: 44 },
+      'ghost',
+      'day',
+      () => {
+        this.rosterFocusId = cid;
+        this.screen = 'cat_roster';
+        return 'paperTap';
+      },
+      12
+    );
+    paintText(c, spec.questTitle, panel.x + panel.w - 14, panel.y + 26, w < 350 ? 13.5 : 15, '#1e4637', 'right', 700, true);
+    paintText(c, `${profile.name}结缘副本 · 零广告必得新伙伴`, panel.x + panel.w - 14, panel.y + 44, 10.5, '#8c5534', 'right', 500);
+
+    // 三幕步骤条
+    const status = bState.status;
+    const curAct =
+      status === 'recruited'
+        ? 4
+        : status === 'act2_cleared'
+          ? 3
+          : status === 'act1_done'
+            ? 2
+            : 1;
+    const stepLabels = ['① 街头偶遇', '② 帮它解围', '③ 迎回小院'];
+    const stepW = Math.floor((panel.w - 36) / 3);
+    const stepY = panel.y + 62;
+    stepLabels.forEach((lbl, idx) => {
+      const n = idx + 1;
+      const done = curAct > n;
+      const active = curAct === n;
+      const sr: Rect = { x: panel.x + 12 + idx * (stepW + 6), y: stepY, w: stepW, h: 28 };
+      this.brush.drawBadge(c, sr, {
+        materialIdx: active ? 0 : 4,
+        tint: active ? '#c84b31' : done ? '#2a624b' : '#e6dcc8',
+        tintAlpha: 0.92,
+        edgeHex: active ? '#8d2f1b' : done ? '#1a4232' : '#c0ad8d',
+        radius: 8,
+        shadow: false,
+      });
+      paintText(
+        c,
+        done ? `✓ ${lbl.slice(2)}` : lbl,
+        sr.x + sr.w / 2,
+        sr.y + 14,
+        w < 350 ? 10 : 11,
+        active || done ? '#fffaf0' : '#5e5546',
+        'center',
+        active || done ? 700 : 500
+      );
+    });
+
+    // 中间猫咪立绘与情景舞台卡
+    const stageY = stepY + 38;
+    const stageH = compact ? 124 : 186;
+    const stageRect: Rect = { x: panel.x + 12, y: stageY, w: panel.w - 24, h: stageH };
+    this.brush.drawBadge(c, stageRect, {
+      materialIdx: 4,
+      tint: curAct >= 3 ? '#efe7d2' : '#e7dfd0',
+      tintAlpha: 0.92,
+      edgeHex: '#ccb999',
+      radius: 10,
+      shadow: false,
+    });
+    this.brush.drawRelitCat(
+      c,
+      cid,
+      0,
+      stageRect.x + Math.round(stageRect.w * 0.23),
+      stageRect.y + stageRect.h - 10,
+      compact ? 100 : 146,
+      this.catBounce,
+      clockSec,
+      st.settings.reducedMotion,
+      MOOD_VISUALS[st.settings.mood],
+      { dx: 0.2, dy: -0.9, hasLit: false },
+      curAct < 3
+    );
+    paintText(
+      c,
+      curAct === 1 ? `${profile.name}出现啦！` : curAct === 2 ? `帮${profile.name}过这一关` : `${profile.name}的真容`,
+      stageRect.x + Math.round(stageRect.w * 0.46),
+      stageRect.y + 24,
+      compact ? 14 : 16.5,
+      '#1e4637',
+      'left',
+      700
+    );
+    const subTip =
+      curAct === 1
+        ? '先挑一句贴心回应搭上话'
+        : curAct === 2
+          ? '打通绑定解谜即可帮它脱离困境'
+          : curAct === 3
+            ? '分它半颗饭团，迎进旅人小院！'
+            : '已是小院常驻伙伴';
+    const subLines = wrapChineseLines(c, subTip, Math.round(stageRect.w * 0.50), compact ? 11 : 12);
+    subLines.slice(0, 2).forEach((ln, i) => {
+      paintText(c, ln, stageRect.x + Math.round(stageRect.w * 0.46), stageRect.y + 48 + i * 17, compact ? 11 : 12, '#6d5e48', 'left', 500);
+    });
+
+    // 正文故事卡
+    const bodyTop = stageY + stageH + 10;
+    const bottomReserve = curAct === 1 ? 112 : 66;
+    const bodyH = Math.max(96, panel.y + panel.h - bottomReserve - bodyTop);
+    const bodyCard: Rect = { x: panel.x + 12, y: bodyTop, w: panel.w - 24, h: bodyH };
+    this.brush.drawBadge(c, bodyCard, {
+      materialIdx: 6,
+      tint: '#f8f0df',
+      tintAlpha: 0.94,
+      edgeHex: '#c8b28e',
+      stitchHex: 'rgba(154, 130, 96, 0.42)',
+      radius: 10,
+      cutCorner: true,
+      shadow: false,
+    });
+
+    let copyText = spec.act1Scene;
+    if (curAct === 2) {
+      const pickedReply = spec.act1Choices.find((ch) => ch.id === bState.chosenAct1OptionId)?.reply;
+      copyText = `${pickedReply ? pickedReply + '\n' : ''}${spec.act2Intro}`;
+    } else if (curAct === 3) {
+      copyText = `${spec.act3InviteText}\n「${spec.keepsakeCaption}」`;
+    } else if (curAct >= 4) {
+      copyText = `${profile.name}已经安稳住进旅人小院，随时可以陪它去外镇开启专属多章主线！`;
+    }
+
+    const fs = compact ? 11.5 : 13;
+    const lineH = compact ? 17 : 20;
+    const lines = wrapChineseLines(c, copyText, bodyCard.w - 26, fs);
+    lines.slice(0, Math.floor((bodyCard.h - 22) / lineH)).forEach((ln, i) => {
+      paintText(c, ln, bodyCard.x + 13, bodyCard.y + 20 + i * lineH, fs, '#263e35', 'left', 400);
+    });
+
+    // 底部行动按钮（每幕专属交互，绝不插广告）
+    if (curAct === 1) {
+      spec.act1Choices.forEach((choice, idx) => {
+        const yBtn = panel.y + panel.h - 104 + idx * 50;
+        this.drawBtn(
+          c,
+          `bond_act1_choice_${idx}`,
+          choice.label,
+          { x: panel.x + 12, y: yBtn, w: panel.w - 24, h: 44 },
+          idx === 0 ? 'primary' : 'accent_green',
+          'day',
+          () => {
+            const res = this.engine.chooseBondAct1(cid, choice.id);
+            this.catBounce = 1;
+            this.save();
+            if (res.message) this.showToast(res.message);
+            return 'stampChord';
+          },
+          12.5
+        );
+      });
+    } else if (curAct === 2) {
+      const themeName =
+        spec.puzzleTheme === 'riverbend_boat'
+          ? '水獭装船摆放'
+          : spec.puzzleTheme === 'mistsong_lantern'
+            ? '狐狸挂灯记忆'
+            : '小鹿星图对图';
+      this.drawBtn(
+        c,
+        'bond_start_puzzle',
+        `✦ 第 2 幕：进入【${themeName}】帮${profile.name}解围`,
+        { x: panel.x + 12, y: panel.y + panel.h - 58, w: panel.w - 24, h: 46 },
+        'primary',
+        'day',
+        () => {
+          const started = this.engine.startBondPuzzle(cid);
+          if (started.ok && started.theme) {
+            this.selectedPieceId = null;
+            this.selectedPieceRot = 0;
+            this.screen =
+              started.theme === 'riverbend_boat'
+                ? 'boat_game'
+                : started.theme === 'mistsong_lantern'
+                  ? 'memory_game'
+                  : 'observe_game';
+            this.save();
+          }
+          return 'woodKnock';
+        },
+        w < 350 ? 11.5 : 13
+      );
+    } else if (curAct === 3) {
+      this.drawBtn(
+        c,
+        'bond_complete_recruit',
+        `🍙 分半颗饭团 · 迎${profile.name}住进小院 (+25彩纸)`,
+        { x: panel.x + 12, y: panel.y + panel.h - 58, w: panel.w - 24, h: 46 },
+        'primary',
+        'day',
+        () => {
+          const res = this.engine.completeBondQuest(cid);
+          this.save();
+          if (res.message) this.showToast(res.message);
+          this.screen = 'courtyard';
+          return 'stampChord';
+        },
+        w < 350 ? 11.5 : 13
+      );
+    } else {
+      this.drawBtn(
+        c,
+        'bond_go_courtyard',
+        `回旅人小院 · 陪${profile.name}启程主线`,
+        { x: panel.x + 12, y: panel.y + panel.h - 58, w: panel.w - 24, h: 46 },
+        'accent_green',
+        'day',
+        () => {
+          this.engine.selectOrSwitchCat(cid, { requireRecruited: true });
+          this.save();
+          this.screen = 'courtyard';
+          return 'stampChord';
+        },
+        13.5
+      );
+    }
+  }
 
   private renderScenicTown(
     c: CanvasRenderingContext2D,
@@ -973,40 +2202,105 @@ export class PilotAppRenderer {
   ): void {
     const st = this.engine.state;
     const mood = st.settings.mood;
-    const cfg = MOOD_VISUALS[mood];
+    const period = this.currentPeriod;
+    const weather = this.engine.getWeatherSnapshot();
+    const cfg = PERIOD_VISUALS[period];
+    const lampLit = period === 'dusk' || period === 'evening' || period === 'midnight' || period === 'early_morning';
     const trip = st.activeTrip;
     const townId: DestinationTownId =
       this.scenicTownOverride ??
-      (trip && (trip.townId === 'riverbend' || trip.townId === 'mistsong') ? trip.townId : 'riverbend');
-    const town = TOWNS[townId];
-    const img =
-      townId === 'riverbend'
-        ? this.brush.getAssets().riverbendDiorama
-        : this.brush.getAssets().mistsongDiorama;
+      (trip && trip.townId !== 'courtyard_edge' ? trip.townId : 'riverbend');
+    const town = ALL_TOWN_SCENIC_SPECS[townId];
+    const townCfg = OPEN_TOWNS_CONFIG[townId];
+    const img = this.getTownDioramaImg(townId);
 
     const lamps = town.lanterns.map((l) => ({ x: l.pos.x, y: l.pos.y, r: l.radius }));
-    const stage = this.drawDioramaCover(c, w, h, img, mood, lamps, clockSec, st.settings.reducedMotion);
+    const stage = this.drawDioramaCover(c, w, h, img, mood, lamps, clockSec, st.settings.reducedMotion, period);
 
-    const catId = trip?.catId ?? st.activeCatId ?? 'xiaoju';
+    const walk = st.roaming?.active;
+    const meetXiaoju = walk?.card.townId === townId;
+    const preferredCat = st.activeCatId ?? 'xiaoju';
+    const catId = meetXiaoju ? 'xiaoju' : walk && preferredCat === 'xiaoju'
+      ? st.recruitedCatIds.find(id => id !== 'xiaoju') : preferredCat;
     const fx = stage.drawX + town.catAnchor.x * stage.drawW;
-    const fy = stage.drawY + town.catAnchor.y * stage.drawH;
-    this.brush.drawRelitCat(
-      c,
-      catId,
-      mood === 'night' ? 3 : 2,
-      fx,
-      fy,
-      Math.round(stage.drawW * 0.165),
-      this.catBounce,
-      clockSec,
-      st.settings.reducedMotion,
-      cfg,
-      { dx: 0.4, dy: -0.9, hasLit: mood !== 'day' }
-    );
+    const fy = Math.min(stage.drawY + town.catAnchor.y * stage.drawH, h - 232);
+    if (catId && (!trip || meetXiaoju)) {
+      const catHit = this.brush.drawRelitCat(
+        c,
+        catId,
+        this.getPoseForMood(this.catPoseIndex, mood, period),
+        fx,
+        fy,
+        Math.round(stage.drawW * 0.165),
+        this.catBounce,
+        clockSec,
+        st.settings.reducedMotion,
+        cfg,
+        { dx: 0.4, dy: -0.9, hasLit: lampLit },
+        false,
+        this.getPrevPoseInfoForMood(mood, period)
+      );
+      this.registerBtn({
+        id: meetXiaoju ? 'roam_meet_xiaoju' : 'scenic_pet_cat',
+        label: meetXiaoju ? '咦，小橘也在这里' : `抚摸在${town.name}探险的${CAT_PROFILES[catId].name}`,
+        rect: catHit,
+        run: () => {
+          this.triggerSmoothPet();
+          if (meetXiaoju && walk) {
+            walk.met = true;
+            this.showToast(ROAM_TOWNS[townId].meeting);
+            this.save();
+          } else this.showToast(`${CAT_PROFILES[catId].name}蹭了蹭你的指尖，东张西望打量着${town.name}`);
+          return 'ripple';
+        },
+      });
+    }
+    drawWeatherOverlay(c, w, h, weather.kind, period, clockSec, st.settings.reducedMotion);
 
+    const titleY = Math.max(26, this.topInset > 0 ? this.topInset + 6 : 26);
+    const npcPinY = titleY + 34 + 38;
+    const npcPinHeight = 46;
+    const safeTop = npcPinY + npcPinHeight + 4;
+    const landmarkBounds = { x: 4, y: safeTop, w: w - 8, h: h - 216 - safeTop };
     for (const sp of town.spots) {
-      const bx = Math.max(24, Math.min(w - 24, Math.round(stage.drawX + (sp.anchor.x + sp.pillOffset.x * 0.4) * stage.drawW)));
-      const by = Math.max(92, Math.min(h - 165, Math.round(stage.drawY + (sp.anchor.y + sp.pillOffset.y * 0.5) * stage.drawH)));
+      let bx = Math.max(24, Math.min(w - 24, Math.round(stage.drawX + (sp.anchor.x + sp.pillOffset.x * 0.4) * stage.drawW)));
+      let by = Math.max(158, Math.min(h - 240, Math.round(stage.drawY + (sp.anchor.y + sp.pillOffset.y * 0.5) * stage.drawH)));
+      const width = sp.id === 'bp_pier' ? 68 : 44;
+      if (townId === 'breezeport' || townId === 'wheatfield') {
+        const marker = placeScenicMarker(bx, by, width, landmarkBounds, this.buttons.map(b => b.rect));
+        bx = marker.x + width / 2;
+        by = marker.y + marker.h / 2;
+      }
+      if (townId === 'breezeport' && sp.id === 'bp_pier') {
+        const marker = { x: Math.max(4, Math.min(w - 72, bx - 34)), y: by - 22, w: 68, h: 44 };
+        this.brush.drawBadge(c, { ...marker, y: by - 13, h: 26 }, {
+          materialIdx: 4, tint: '#ffefc7', tintAlpha: .95, edgeHex: '#705437', radius: 9,
+        });
+        paintText(c, '潮汐码头', marker.x + 34, by, 11, '#385348', 'center', 700);
+        this.registerBtn({ id: 'scenic_spot_bp_pier', label: '潮汐码头 · 查看今日离岛航班', rect: marker, run: () => {
+          this.pierLogPage = null;
+          this.screen = 'island_pier';
+          return 'woodKnock';
+        }});
+        continue;
+      }
+      if (sp.id === 'boat' && townId === 'riverbend' && !st.otter.firstGiftClaimed) {
+        // 竹篓放在渡船的岸边，留出底部操作区，在矮屏上也能摸到。
+        const cx = Math.max(46, Math.min(w - 46, bx));
+        const cy = by;
+        this.brush.drawNpcHead(c, 'npc_otter', cx - 14, cy - 3, 52);
+        this.brush.drawCraftIcon(c, 5, cx + 15, cy + 10, 42);
+        this.registerBtn({
+          id: 'scenic_spot_boat',
+          label: '抬起阿噗身边的竹篓，帮他装船',
+          rect: { x: cx - 38, y: cy - 26, w: 76, h: 52 },
+          run: () => {
+            this.openEncounterByTheme('riverbend_boat', false);
+            return 'woodKnock';
+          },
+        });
+        continue;
+      }
       const focused = this.scenicFocusedSpotId === sp.id;
       c.save();
       c.fillStyle = focused ? '#c84b31' : 'rgba(255, 250, 238, 0.94)';
@@ -1024,18 +2318,117 @@ export class PilotAppRenderer {
         label: `查看地标${sp.trackLabel}`,
         rect: { x: bx - 22, y: by - 22, w: 44, h: 44 },
         run: () => {
-          this.scenicFocusedSpotId = this.scenicFocusedSpotId === sp.id ? null : sp.id;
+          if (townId === 'breezeport') this.showToast(sp.note);
+          else this.scenicFocusedSpotId = this.scenicFocusedSpotId === sp.id ? null : sp.id;
           return sp.sound;
         },
       });
     }
 
+    const padX = w < 350 ? 10 : 14;
+    const isHot = st.world.marketHotTownId === townId;
+    paintText(c, `${town.name}${isHot ? ' · 今日热市×1.8' : ''}`, padX, titleY, 20, cfg.topInk, 'left', 700, true);
+    paintText(c, mealStatus(st.world.fieldwork) || `${town.subtitles[mood]} · ${townCfg.gatherSpotName}`, padX, titleY + 23, 11.5, cfg.subInk, 'left', 500);
+
+    // 顶部右侧胶囊：精力 / 钱币 / 帆布包，点精力不足可随时看激励茶叶回神
+    const maxSta = this.engine.getMaxStamina();
+    const usedBag = this.engine.getUsedBagSlots();
+    const maxBag = this.engine.getMaxBagSlots();
+    const hudPillW = Math.min(w - padX * 2, 336);
+    const hudPill: Rect = { x: padX, y: titleY + 34, w: hudPillW, h: 30 };
+    this.brush.drawBadge(c, hudPill, {
+      materialIdx: 6,
+      tint: cfg.hudBaseHex,
+      tintAlpha: 0.88,
+      edgeHex: cfg.hudEdgeHex,
+      radius: 15,
+    });
+    paintText(
+      c,
+      `⚡精力 ${st.world.stamina}/${maxSta}   💰${st.world.coins}   🎒${usedBag}/${maxBag}`,
+      hudPill.x + 12,
+      hudPill.y + 15,
+      11.5,
+      cfg.hudInk,
+      'left',
+      600
+    );
+
+    // 本镇两位常驻动物街坊立牌（毛毡头像 + 名字头衔 + 未初聊/可交委托角标，点开即可聊天、套食谱、投喂、领礼）
+    const townNpcs = TOWN_NPCS_BY_ID[townId];
+    const npcPinGap = 8;
+    const npcPinW = Math.floor((w - padX * 2 - npcPinGap) / 2);
+    const todayKey = toBeijingDayKey(nowMs);
+    townNpcs.forEach((npcSpec, idx) => {
+      const nRec = this.engine.getNpcBond(npcSpec.id);
+      const hasReadyQuest = npcSpec.linkedSideQuestIds.some((qid) => {
+        if (st.world.completedSideQuests.includes(qid)) return false;
+        const sq = SIDE_QUESTS_CATALOG.find((s) => s.id === qid);
+        return Boolean(sq && sq.requires.every((r) => this.engine.getItemQty(r.itemId) >= r.qty));
+      });
+      const firstChatAvail = nRec.talkedDayKey !== todayKey;
+      const promise = ROAM_TOWNS[townId].host === npcSpec.id
+        ? st.roaming?.cards.find(card => card.townId === townId && (!card.claimed || card.parcelQty > 0)) : undefined;
+      const highlight = hasReadyQuest || firstChatAvail || !!promise;
+      const pr: Rect = {
+        x: padX + idx * (npcPinW + npcPinGap),
+        y: npcPinY,
+        w: npcPinW,
+        h: npcPinHeight,
+      };
+      this.brush.drawBadge(c, pr, {
+        materialIdx: 6,
+        tint: hasReadyQuest ? '#fff2d2' : '#fbf4e4',
+        tintAlpha: 0.94,
+        edgeHex: hasReadyQuest ? '#c84b31' : cfg.hudEdgeHex,
+        stitchHex: 'rgba(154, 130, 96, 0.4)',
+        radius: 14,
+        pressed: this.pressedId === `town_npc_${npcSpec.id}`,
+      });
+      this.brush.drawNpcHead(c, npcSpec.id, pr.x + 22, pr.y + 23, 30);
+      paintText(
+        c,
+        `${npcSpec.name}${highlight ? '✦' : ''}`,
+        pr.x + 40,
+        pr.y + 16,
+        w < 350 ? 11 : 12,
+        hasReadyQuest ? '#b84227' : '#1e4637',
+        'left',
+        700
+      );
+      paintText(
+        c,
+        promise ? '给你留了礼物' : hasReadyQuest ? '可交委托' : `${npcSpec.title.slice(0, 4)} · ♥${nRec.affinity}`,
+        pr.x + 40,
+        pr.y + 32,
+        w < 350 ? 9.5 : 10,
+        '#6a5d4b',
+        'left',
+        500
+      );
+      this.registerBtn({
+        id: `town_npc_${npcSpec.id}`,
+        label: `拜访${npcSpec.title}${npcSpec.name}`,
+        rect: pr,
+        run: () => {
+          this.activeNpcId = npcSpec.id;
+          this.npcModalTab = hasReadyQuest ? 'quest' : 'chat';
+          this.npcGiftPage = 0;
+          this.worldModalReturnScreen = 'town_scenic';
+          this.roamCardId = promise?.id ?? null;
+          this.roamFavor = {playing: false, choice: null};
+          this.screen = promise ? 'roam_promise' : 'npc_modal';
+          return 'paperTap';
+        },
+      });
+    });
+
     const activeSpot = town.spots.find((s) => s.id === this.scenicFocusedSpotId);
     if (activeSpot) {
-      const cw = Math.min(w - 28, 292);
+      const cw = Math.min(w - 24, 300);
       const lines = wrapChineseLines(c, `${activeSpot.trackLabel}：${activeSpot.note}`, cw - 24, 12.5);
       const ch = 26 + lines.length * 18;
-      const cr: Rect = { x: Math.round((w - cw) / 2), y: 98, w: cw, h: ch };
+      const cr: Rect = { x: Math.round((w - cw) / 2), y: npcPinY + 52, w: cw, h: ch };
       this.brush.drawBadge(c, cr, {
         materialIdx: 6,
         tint: '#fbf5e8',
@@ -1048,102 +2441,239 @@ export class PilotAppRenderer {
       lines.forEach((ln, i) => paintText(c, ln, cr.x + 12, cr.y + 18 + i * 18, 12.5, '#263e38', 'left', 400));
     }
 
-    if (trip && this.engine.isMidpointReached()) {
-      const mid = this.engine.readMidpointNote();
-      const cw = Math.min(w - 24, 320);
-      const lines = wrapChineseLines(c, `途中短笺：${mid.note ?? ''}`, cw - 24, 13);
-      const hasOtter = Boolean(mid.canMeetOtter);
-      const ch = 30 + lines.length * 19 + (hasOtter ? 52 : 0);
-      const cr: Rect = { x: Math.round((w - cw) / 2), y: h - 14 - 46 - 12 - ch, w: cw, h: ch };
-      this.brush.drawBadge(c, cr, {
-        materialIdx: 6,
-        tint: '#fbf5e8',
-        tintAlpha: 0.94,
-        edgeHex: '#bfa885',
-        stitchHex: 'rgba(154, 130, 96, 0.45)',
-        radius: 10,
-        cutCorner: true,
-      });
-      lines.forEach((ln, i) => paintText(c, ln, cr.x + 12, cr.y + 20 + i * 19, 13, '#223e34', 'left', 500));
-      if (hasOtter) {
-        this.drawBtn(
-          c,
-          'meet_otter_play',
-          '水獭招手：陪船主摆摆三件行李',
-          { x: cr.x + 12, y: cr.y + ch - 50, w: cw - 24, h: 44 },
-          'accent_green',
-          mood,
-          () => {
-            this.engine.openOrResumeBoatGame({ isReplay: false });
-            this.selectedPieceId = null;
-            this.selectedPieceRot = 0;
-            this.screen = 'boat_game';
-            this.save();
-            return 'woodKnock';
-          },
-          12.5
-        );
-      }
+    // 自由探索 4 动作交互区（位于底部 5 键上方，零等待即时反馈）
+    const navY = h - 14 - 46;
+    const actionGap = 6;
+    const row2Y = navY - 8 - 44;
+    const row1Y = row2Y - 6 - 44;
+    const halfActionW = Math.floor((w - padX * 2 - actionGap) / 2);
+    const reqTool = TOOLS_CATALOG[townCfg.secretSpot.requiredTool];
+    const hasSecretTool = this.engine.hasTool(townCfg.secretSpot.requiredTool);
+    const hasSideAvailable = SIDE_QUESTS_CATALOG.some(
+      (sq) => sq.townId === townId && !st.world.completedSideQuests.includes(sq.id)
+    );
+
+    // 若体力快见底，高亮一条“回神茶补给”在最上方；否则如果本镇有奇遇/熟人小游戏，显示入口按钮
+    const encounterTheme =
+      townId === 'riverbend'
+        ? 'riverbend_boat'
+        : townId === 'mistsong'
+          ? 'mistsong_lantern'
+          : townId === 'starhill'
+            ? 'starhill_star'
+            : null;
+    if (st.world.stamina < 6 && this.engine.canOfferAd('stamina_tea').available) {
+      this.drawBtn(
+        c,
+        'ad_town_stamina_tea',
+        '🎬 精力告急 · 喝碗特制回神草本茶（满精+40）',
+        { x: padX, y: row1Y - 50, w: w - padX * 2, h: 44 },
+        'primary',
+        mood,
+        () => {
+          this.triggerRewardedAd('stamina_tea');
+          return 'lanternChime';
+        },
+        11.5
+      );
+    } else if (encounterTheme) {
+      const encLabel =
+        encounterTheme === 'riverbend_boat'
+          ? st.otter.firstGiftClaimed ? '陪阿噗再装一船' : '阿噗招手：「帮我抬一下这只竹篓？」'
+          : encounterTheme === 'mistsong_lantern'
+            ? '🏮 帮狐狸看檐下纸灯笼（赚彩纸）'
+            : '🔭 陪小鹿师妹认星象（赚彩纸）';
+      this.drawBtn(
+        c,
+        'meet_otter_play',
+        encLabel,
+        { x: padX, y: row1Y - 50, w: w - padX * 2, h: 44 },
+        'accent_green',
+        mood,
+        () => {
+          this.openEncounterByTheme(encounterTheme, false);
+          return 'woodKnock';
+        },
+        11.5
+      );
     }
 
-    const padX = w < 350 ? 12 : 16;
-    paintText(c, town.name, padX, 28, 22, cfg.topInk, 'left', 700, true);
-    paintText(c, town.subtitles[mood], padX, 52, 11.5, cfg.subInk, 'left', 500);
+    const gatherFirstId = townCfg.gatherPool[0]?.itemId;
+    const gatherFirstName = gatherFirstId ? ITEMS_CATALOG[gatherFirstId]?.name ?? '特产' : '特产';
+    const expCost = this.engine.isCatRecruited('ali') && st.world.aliFreeGatherUsed < 3 ? 2 : 4;
+    this.drawBtn(
+      c,
+      'town_expedition_btn',
+      `🧭 探险寻宝带故事 (-${expCost}⚡)`,
+      { x: padX, y: row1Y, w: halfActionW, h: 44 },
+      'primary',
+      mood,
+      () => {
+        const res = this.engine.goTownExpedition(townId);
+        this.save();
+        if (res.ok) {
+          this.scenicTownOverride = townId;
+          this.screen = 'expedition_modal';
+          return 'stampChord';
+        }
+        if (res.message) this.showToast(res.message);
+        return 'woodKnock';
+      },
+      w < 350 ? 10.5 : 11.5
+    );
 
-    const navY = h - 14 - 46;
+    this.drawBtn(
+      c,
+      'town_fish_btn',
+      `🎣 ${townCfg.fishingSpotName} (-1⚡)`,
+      { x: padX + halfActionW + actionGap, y: row1Y, w: halfActionW, h: 44 },
+      'accent_green',
+      mood,
+      () => {
+        this.scenicTownOverride = townId;
+        this.screen = 'fishing_modal';
+        return 'ripple';
+      },
+      w < 350 ? 10.5 : 11.5
+    );
+
+    const thirdActionW = Math.floor((w - padX * 2 - actionGap * 2) / 3);
+    const gatherShort = gatherFirstId === 'sea_kelp' ? '黑海带' : gatherFirstName;
+    this.drawBtn(
+      c,
+      'town_gather_btn',
+      `🌿 采${gatherShort}`,
+      { x: padX, y: row2Y, w: thirdActionW, h: 44 },
+      'secondary',
+      mood,
+      () => {
+        const res = this.engine.gatherInTown(townId);
+        this.save();
+        if (res.message) this.showToast(res.message);
+        return res.ok ? 'stampChord' : 'woodKnock';
+      },
+      w < 350 ? 10.5 : 11.5
+    );
+
+    const secShort = hasSecretTool
+      ? townCfg.secretSpot.name
+      : '需' + (reqTool.id === 'lantern' ? '防风灯笼' : reqTool.name);
+    this.drawBtn(
+      c,
+      'town_secret_btn',
+      hasSecretTool ? `🔍 ${secShort}` : `🔒 ${secShort}`,
+      { x: padX + thirdActionW + actionGap, y: row2Y, w: thirdActionW, h: 44 },
+      hasSecretTool ? 'secondary' : 'ghost',
+      mood,
+      () => {
+        const res = this.engine.exploreTownSecret(townId);
+        this.save();
+        if (res.message) this.showToast(res.message);
+        return res.ok ? 'stampChord' : 'woodKnock';
+      },
+      w < 350 ? 10.5 : 11.5
+    );
+
+    this.drawBtn(
+      c,
+      'town_shop_btn',
+      isHot ? '🏮 集市×1.8' : '🏮 集市',
+      { x: padX + (thirdActionW + actionGap) * 2, y: row2Y, w: thirdActionW, h: 44 },
+      isHot ? 'accent_green' : 'secondary',
+      mood,
+      () => {
+        this.scenicTownOverride = townId;
+        this.shopTab = 'buy';
+        this.shopPage = 0;
+        this.screen = 'town_shop_modal';
+        return 'paperTap';
+      },
+      w < 350 ? 10.5 : 11.5
+    );
+
+    // 底部 5 枚无缝切换导航（完全取消离线卡钟，直接进世界、换镇、看背包与支线）
+    const navGap = w < 350 ? 5 : 6;
+    const navW = Math.floor((w - padX * 2 - navGap * 4) / 5);
+    const navFs = w < 350 ? 11 : 12;
+
     this.drawBtn(
       c,
       'back_to_courtyard',
-      '← 回小院',
-      { x: padX, y: navY, w: 92, h: 46 },
+      '← 小院',
+      { x: padX, y: navY, w: navW, h: 46 },
       'secondary',
       mood,
       () => {
         this.screen = 'courtyard';
         return 'paperTap';
-      }
+      },
+      navFs
     );
-
-    if (trip && nowMs < trip.returnAtMs && this.advanceClockFn) {
-      const midReached = this.engine.isMidpointReached();
-      this.drawBtn(
-        c,
-        'scenic_ff',
-        midReached ? '⌚ 迎归家' : '⌚ 拨快钟',
-        { x: padX + 98, y: navY, w: 98, h: 46 },
-        'primary',
-        mood,
-        () => {
-          const target = midReached ? trip.returnAtMs + 500 : trip.midpointAtMs + 500;
-          this.advanceClockFn!(Math.max(1000, target - nowMs));
-          this.save();
-          if (midReached) {
-            this.screen = 'courtyard';
-            this.showToast('猫已经回到院门信箱旁啦！');
-          } else {
-            this.showToast('收到一封途中短笺！');
-          }
-          return 'lanternChime';
-        },
-        12.5
-      );
-    }
 
     this.drawBtn(
       c,
-      'scenic_mood',
-      MOOD_LABELS[mood],
-      { x: w - padX - 88, y: navY, w: 88, h: 46 },
+      'scenic_to_map',
+      '换镇',
+      { x: padX + (navW + navGap), y: navY, w: navW, h: 46 },
       'secondary',
       mood,
       () => {
-        const next = MOOD_ORDER[(MOOD_ORDER.indexOf(mood) + 1) % MOOD_ORDER.length];
-        this.engine.setMood(next);
-        this.save();
-        return 'lanternChime';
+        this.mapSelectedTownId = townId;
+        this.screen = 'world_map';
+        return 'paperTap';
       },
-      12.5
+      navFs
     );
+
+    this.drawBtn(
+      c,
+      'scenic_to_bag',
+      '背包',
+      { x: padX + (navW + navGap) * 2, y: navY, w: navW, h: 46 },
+      'secondary',
+      mood,
+      () => {
+        this.worldModalReturnScreen = 'town_scenic';
+        this.screen = 'backpack_modal';
+        return 'paperTap';
+      },
+      navFs
+    );
+
+    this.drawBtn(
+      c,
+      'scenic_to_quest',
+      hasSideAvailable ? '委托✦' : '委托',
+      { x: padX + (navW + navGap) * 3, y: navY, w: navW, h: 46 },
+      hasSideAvailable ? 'accent_green' : 'secondary',
+      mood,
+      () => {
+        this.questPage = 0;
+        this.questTab = 'side';
+        this.worldModalReturnScreen = 'town_scenic';
+        this.screen = 'quest_modal';
+        return 'paperTap';
+      },
+      navFs
+    );
+
+    this.drawBtn(
+      c,
+      'scenic_open_weather',
+      `${getWeatherIcon(weather.kind)}${Math.round(weather.tempC)}°`,
+      { x: padX + (navW + navGap) * 4, y: navY, w: navW, h: 46 },
+      'secondary',
+      mood,
+      () => {
+        this.weatherReturnScreen = 'town_scenic';
+        this.screen = 'weather_modal';
+        return 'paperTap';
+      },
+      navFs
+    );
+    const obstacles = this.buttons.map((button) => button.rect);
+    renderFieldSecrets(this.createWorldHost(clockSec), c, townId, w, safeTop, row1Y - 54,
+      stage, obstacles, clockSec);
   }
 
   // ==================== 通用信纸弹窗外框 ====================
@@ -1161,10 +2691,11 @@ export class PilotAppRenderer {
     c.fillRect(0, 0, w, h);
 
     const padX = w < 350 ? 10 : 16;
+    const minTop = Math.max(12, this.topInset);
     const mw = Math.min(w - padX * 2, 392);
-    const mh = Math.min(h - 24, desiredH);
+    const mh = Math.min(h - minTop - 12, desiredH);
     const mx = Math.round((w - mw) / 2);
-    const my = Math.round((h - mh) / 2);
+    const my = Math.max(minTop, Math.round((h - mh) / 2));
     const r: Rect = { x: mx, y: my, w: mw, h: mh };
 
     this.brush.drawBadge(c, r, {
@@ -1197,71 +2728,56 @@ export class PilotAppRenderer {
     return r;
   }
 
-  // ==================== 3. 实物行囊台与选镇出发模态窗 ====================
+  // ==================== 3. 实物行囊台与六镇出发模态窗 ====================
 
-  private renderBagModal(c: CanvasRenderingContext2D, w: number, h: number): void {
+  private renderBagModal(c: CanvasRenderingContext2D, w: number, h: number, clockSec: number): void {
     const st = this.engine.state;
     const catId = st.activeCatId ?? 'xiaoju';
     const isPrologue = !st.tutorialDone;
-    const box = this.drawModalSheet(
-      c,
-      w,
-      h,
-      isPrologue ? 414 : 522,
-      isPrologue ? `替${CAT_PROFILES[catId].name}装份村口试走行囊` : `替${CAT_PROFILES[catId].name}准备行囊`,
-      'close_bag_modal',
-      () => {
-        this.screen = 'courtyard';
-      }
-    );
-
-    let y = box.y + 56;
-    paintText(c, '1. 免费饭团便当', box.x + 16, y, 12.5, '#595347', 'left', 600);
-    y += 14;
-    const halfW = Math.floor((box.w - 38) / 2);
-    (['nori_riceball', 'sesame_riceball'] as BentoId[]).forEach((bid, i) => {
-      const sel = this.draftBento === bid;
-      const spec = BENTO_CATALOG[bid];
-      const br: Rect = { x: box.x + 16 + i * (halfW + 6), y, w: halfW, h: 52 };
-      this.brush.drawBadge(c, br, {
-        materialIdx: sel ? 2 : 4,
-        tint: sel ? '#1e503e' : '#eadec9',
-        tintAlpha: sel ? 0.88 : 0.86,
-        edgeHex: sel ? '#123326' : '#bda887',
-        stitchHex: sel ? 'rgba(240, 232, 214, 0.45)' : 'rgba(136, 118, 92, 0.38)',
-        radius: 14,
-        pressed: this.pressedId === `bag_bento_${bid}`,
-      });
-      this.brush.drawCraftIcon(c, spec.craftIconIndex, br.x + 26, br.y + br.h / 2, 34);
-      paintText(
-        c,
-        (sel ? '✓ ' : '') + spec.name,
-        br.x + 48,
-        br.y + br.h / 2,
-        w < 350 ? 11.5 : 12.5,
-        sel ? '#fffaf0' : '#323830',
-        'left',
-        sel ? 700 : 600
-      );
-      this.registerBtn({
-        id: `bag_bento_${bid}`,
-        label: `选择${spec.name}`,
-        rect: br,
-        run: () => {
-          this.draftBento = bid;
-          return 'paperTap';
-        },
-      });
+    const compact = h < 620;
+    const brothOffer = !isPrologue && (this.engine.canOfferAd('bag_broth').available || st.ads.nextTripBrothPrepared);
+    const town = WORLD_TOWNS_MAP.find(entry => entry.id === this.soloTown);
+    renderBentoDoorstep(c, this.brush, w, h, {
+      pressedId: this.pressedId,
+      cat: catId, packed: this.riceballPacked ? this.draftBento : null,
+      town: town?.name ?? '让它选去处', time: isPrologue ? '约 90 秒回来' : this.draftDuration + ' 小时后回来',
+      charmIcon: this.draftCharm ? CHARM_CATALOG[this.draftCharm].craftIconIndex : null,
+      period: this.currentPeriod, weather: this.engine.getWeatherSnapshot().kind,
+      lift: this.riceLift, departure: this.departingTime === null ? null : Math.min(1, this.departingTime / SENDOFF_SECONDS),
+      reduced: st.settings.reducedMotion, topInset: this.topInset, clock: clockSec,
+      add: btn => { if (!this.bagTagOpen) this.registerBtn(btn); },
+      choose: food => {
+        if (this.riceballPacked && this.draftBento === food) return;
+        this.draftBento = food;
+        this.riceballPacked = true;
+        this.riceLift = 1;
+      },
+      remove: () => { this.riceballPacked = false; },
+      route: () => { this.bagTagOpen = true; },
+      close: () => { this.syncBagDraft(); this.screen = 'courtyard'; },
+      send: () => {
+        if (!this.riceballPacked || this.departingTime !== null) return null;
+        const r = this.engine.startTrip({solo: true, bentoId: this.draftBento,
+          charmId: this.draftCharm, townId: this.soloTown, durationHours: this.draftDuration});
+        if (!r.ok) { if (r.message) this.showToast(r.message); return 'paperTap'; }
+        this.departingTime = 0;
+        this.riceballPacked = false;
+        this.soloTown = undefined;
+        this.save();
+        return 'stampChord';
+      },
     });
-
-    y += 66;
-    paintText(c, '2. 可重复携带随身小物', box.x + 16, y, 12.5, '#595347', 'left', 600);
-    y += 14;
+    if (!this.bagTagOpen) return;
+    const box = this.drawModalSheet(c, w, h, Math.min(h - 14, isPrologue ? 362 : brothOffer ? 482 : 438),
+      '行李签', 'bag_tag_done', () => { this.bagTagOpen = false; });
+    let y = box.y + 56;
+    paintText(c, '再带一样随身小物', box.x + 16, y, 12, '#595347', 'left', 600);
+    y += compact ? 11 : 14;
     const thirdW = Math.floor((box.w - 44) / 3);
     (['umbrella', 'notebook', 'kite'] as CharmId[]).forEach((cid, i) => {
       const sel = this.draftCharm === cid;
       const spec = CHARM_CATALOG[cid];
-      const cr: Rect = { x: box.x + 16 + i * (thirdW + 6), y, w: thirdW, h: 66 };
+      const cr: Rect = { x: box.x + 16 + i * (thirdW + 6), y, w: thirdW, h: compact ? 48 : 54 };
       this.brush.drawBadge(c, cr, {
         materialIdx: sel ? 2 : 4,
         tint: sel ? '#1e503e' : '#eadec9',
@@ -1271,13 +2787,13 @@ export class PilotAppRenderer {
         radius: 12,
         pressed: this.pressedId === `bag_charm_${cid}`,
       });
-      this.brush.drawCraftIcon(c, spec.craftIconIndex, cr.x + cr.w / 2, cr.y + 23, 34);
+      this.brush.drawCraftIcon(c, spec.craftIconIndex, cr.x + cr.w / 2, cr.y + 17, 26);
       paintText(
         c,
         (sel ? '✓ ' : '') + spec.name,
         cr.x + cr.w / 2,
-        cr.y + 52,
-        11.5,
+        cr.y + (compact ? 38 : 43),
+        11,
         sel ? '#fffaf0' : '#323830',
         'center',
         sel ? 700 : 600
@@ -1293,112 +2809,115 @@ export class PilotAppRenderer {
       });
     });
 
-    if (isPrologue) {
-      y += 82;
-      paintText(
-        c,
-        '首次出门先去村口试走 90 秒，归来赠 20 彩纸与首张留念照',
-        box.x + box.w / 2,
-        y,
-        w < 350 ? 11 : 12,
-        '#6a5d4b',
-        'center',
-        500
-      );
+    y += compact ? 64 : 70;
+    const nextMainline = this.engine.getNextMainlineTarget(catId);
+    paintText(c, this.soloTown ? '捎句话指定去处 · 再点同一镇可让猫选' : '让猫自己选 · 想见谁就点一个镇', box.x + 16, y, 12, '#595347', 'left', 600);
+    y += compact ? 11 : 14;
+    WORLD_TOWNS_MAP.forEach((town, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const sel = this.soloTown === town.id;
+      const isBm = nextMainline?.townId === town.id;
+      const shortName = town.name.replace('镇', '').replace('港', '');
+      const lbl = `${sel ? '✓' : ''}${shortName}${isBm ? '✦' : ''}`;
       this.drawBtn(
         c,
-        'confirm_depart',
-        '背好行囊 · 去村口认认门（90秒）',
-        { x: box.x + 16, y: box.y + box.h - 60, w: box.w - 32, h: 46 },
-        'primary',
-        'day',
-        () => {
-          const r = this.engine.startTrip({ bentoId: this.draftBento, charmId: this.draftCharm });
-          this.screen = 'courtyard';
-          this.save();
-          if (r.message) this.showToast(r.message);
-          return 'stampChord';
-        },
-        14
-      );
-      return;
-    }
-
-    y += 78;
-    const hasMainline = st.cats[catId].chapterStep < 3;
-    paintText(c, '3. 前往目的地（书签标示当前故事）', box.x + 16, y, 12.5, '#595347', 'left', 600);
-    y += 14;
-    const towns: Array<{ id: DestinationTownId; label: string }> = [
-      { id: 'riverbend', label: hasMainline ? '河湾镇［故事书签］' : '河湾镇［日常］' },
-      { id: 'mistsong', label: '雾松镇［漫游］' },
-    ];
-    towns.forEach((tItem, i) => {
-      const sel = this.draftTown === tItem.id;
-      this.drawBtn(
-        c,
-        `bag_town_${tItem.id}`,
-        (sel ? '✓ ' : '') + tItem.label,
-        { x: box.x + 16 + i * (halfW + 6), y, w: halfW, h: 44 },
+        `bag_town_${town.id}`,
+        lbl,
+        { x: box.x + 16 + col * (thirdW + 6), y: y + row * (compact ? 47 : 50), w: thirdW, h: 44 },
         sel ? 'accent_green' : 'ghost',
         'day',
         () => {
-          this.draftTown = tItem.id;
-          return 'paperTap';
-        },
-        w < 350 ? 11 : 12.5
-      );
-    });
-
-    y += 56;
-    paintText(c, '4. 选择行程时长与基础彩纸', box.x + 16, y, 12.5, '#595347', 'left', 600);
-    y += 14;
-    ([
-      [2, '2h · 20纸'],
-      [6, '6h · 60纸'],
-      [10, '10h · 100纸'],
-    ] as const).forEach(([hrs, lbl], i) => {
-      const sel = this.draftDuration === hrs;
-      this.drawBtn(
-        c,
-        `bag_dur_${hrs}`,
-        (sel ? '✓ ' : '') + lbl,
-        { x: box.x + 16 + i * (thirdW + 6), y, w: thirdW, h: 44 },
-        sel ? 'accent_green' : 'ghost',
-        'day',
-        () => {
-          this.draftDuration = hrs;
+          this.soloTown = sel ? undefined : town.id;
           return 'paperTap';
         },
         11.5
       );
     });
 
-    this.drawBtn(
-      c,
-      'confirm_depart',
-      `出发去${this.draftTown === 'riverbend' ? '河湾镇' : '雾松镇'}`,
-      { x: box.x + 16, y: box.y + box.h - 58, w: box.w - 32, h: 46 },
-      'primary',
-      'day',
-      () => {
-        const r = this.engine.startTrip({
-          bentoId: this.draftBento,
-          charmId: this.draftCharm,
-          townId: this.draftTown,
-          durationHours: this.draftDuration,
-        });
-        this.screen = 'courtyard';
-        this.save();
-        if (r.message) this.showToast(r.message);
-        return 'stampChord';
-      },
-      14
-    );
+    y += compact ? 100 : 108;
+    if (isPrologue) {
+      paintText(c, '第一次独行约 90 秒，半路会捎来第一封短笺。', box.x + 16, y + 16, w < 350 ? 11 : 12, '#595347', 'left', 500);
+    } else {
+      paintText(c, '想让它逛多久？', box.x + 16, y, 12, '#595347', 'left', 600);
+      y += compact ? 11 : 14;
+      ([
+        [2, '2h · 20纸'],
+        [6, '6h · 60纸'],
+        [10, '10h · 100纸'],
+      ] as const).forEach(([hrs, lbl], i) => {
+        const sel = this.draftDuration === hrs;
+        this.drawBtn(
+          c,
+          `bag_dur_${hrs}`,
+          (sel ? '✓ ' : '') + lbl,
+          { x: box.x + 16 + i * (thirdW + 6), y, w: thirdW, h: 44 },
+          sel ? 'accent_green' : 'ghost',
+          'day',
+          () => {
+            this.draftDuration = hrs;
+            return 'paperTap';
+          },
+          11.5
+        );
+      });
+
+    }
+
+    if (brothOffer) {
+      const brothY = y + (compact ? 50 : 54);
+      const prepared = st.ads.nextTripBrothPrepared;
+      this.drawBtn(
+        c,
+        'ad_bag_broth',
+        prepared
+          ? '✓ 已备好特制鲜鱼暖汤 · 归来彩纸额外加赠'
+          : '🎬 加带特制鲜鱼暖汤（彩纸+50% · 必遇朋友）',
+        { x: box.x + 16, y: brothY, w: box.w - 32, h: 44 },
+        prepared ? 'accent_green' : 'secondary',
+        'day',
+        () => {
+          if (prepared) {
+            this.showToast('鲜鱼暖汤已经稳稳装进保温罐里啦');
+            return 'paperTap';
+          }
+          this.triggerRewardedAd('bag_broth');
+          return 'stampChord';
+        },
+        w < 350 ? 11 : 12
+      );
+    }
+
   }
 
   // ==================== 4. 归家来信与双选回信模态窗 ====================
 
-  private renderLetterModal(c: CanvasRenderingContext2D, w: number, h: number): void {
+  private renderMidpointLetter(c: CanvasRenderingContext2D, w: number, h: number): void {
+    const trip = this.engine.state.activeTrip;
+    if (!trip) {
+      this.screen = 'courtyard';
+      return;
+    }
+    const name = CAT_PROFILES[trip.catId].name;
+    const box = this.drawModalSheet(c, w, h, 272, `${name}的途中来信`, 'close_midpoint', () => {
+      this.screen = 'courtyard';
+    });
+    const town = WORLD_TOWNS_MAP.find((entry) => entry.id === trip.townId);
+    const lines = wrapChineseLines(c, trip.midpointNote, box.w - 40, 14);
+    lines.forEach((line, index) => paintText(c, line, box.x + 20, box.y + 84 + index * 22, 14, '#324535', 'left'));
+    const from = town?.name ?? '村口';
+    paintText(c, `寄自${from} · ${name}`, box.x + box.w - 20, box.y + box.h - 82, 12, '#756146', 'right');
+    const theme = town && FRIENDS_CATALOG[town.friendId]?.minigameTheme;
+    if (theme && trip.encounterOffered) {
+      this.drawBtn(c, 'accept_midpoint_invite', '过去玩一局', { x: box.x + 16, y: box.y + box.h - 60, w: box.w - 32, h: 44 },
+        'accent_green', 'day', () => {
+          this.openEncounterByTheme(theme, false);
+          return 'woodKnock';
+        });
+    }
+  }
+
+  private renderLetterModal(c: CanvasRenderingContext2D, w: number, h: number, clockSec: number): void {
     const tripId = this.viewingTripId ?? this.engine.state.historyTrips[0]?.tripId;
     const view = tripId ? this.engine.getLetterView(tripId) : null;
     if (!view) {
@@ -1406,110 +2925,180 @@ export class PilotAppRenderer {
       return;
     }
 
-    const box = this.drawModalSheet(c, w, h, Math.min(h - 20, 546), view.title, 'close_letter_modal', () => {
-      this.screen = 'courtyard';
-    });
-
-    const artW = box.w - 32;
-    const artH = Math.min(Math.round(artW * 0.60), Math.round(box.h * 0.32));
-    const artRect: Rect = { x: box.x + 16, y: box.y + 48, w: artW, h: artH };
-    this.brush.drawPhotoOrIllust(c, artRect, view.photoId, view.illustrationId);
-
+    const inset = Math.max(12, this.topInset);
+    const paperW = Math.min(w - 24, 402);
+    const paperH = Math.min(h - inset - 14, 592);
+    const x = (w - paperW) / 2;
+    const y = Math.max(inset, (h - paperH) / 2);
+    const margin = paperW < 310 ? 20 : 26;
+    const left = x + margin;
+    const innerW = paperW - margin * 2;
+    const right = left + innerW;
+    const bottom = y + paperH - 12;
+    const ink = '#362f26';
+    const rust = '#844228';
+    const name = CAT_PROFILES[view.catId].name;
+    const trip = this.engine.state.historyTrips.find(entry => entry.tripId === tripId);
+    const town = WORLD_TOWNS_MAP.find(entry => entry.id === trip?.townId)?.name ?? '村口';
+    const button = (id: string, label: string, rect: Rect, run: UiButton['run'], filled = false) => {
+      if (filled || this.pressedId === id) {
+        c.fillStyle = this.pressedId === id ? '#5c382a' : rust;
+        c.fillRect(rect.x, rect.y + 3, rect.w, rect.h - 6);
+      }
+      const lines = wrapChineseLines(c, label, rect.w - 6, 16);
+      lines.forEach((line, i) => paintText(c, line, rect.x + rect.w / 2,
+        rect.y + rect.h / 2 + (i - (lines.length - 1) / 2) * 20, 16,
+        filled || this.pressedId === id ? '#fff9ea' : rust, 'center', 600));
+      this.registerBtn({ id, label, rect, run });
+    };
+    const assets = this.brush.getAssets();
+    paintDoorstep(c, w, h, assets.feltDoorstep ?? assets.courtyardDiorama);
+    const light = () => lightDoorstep(c, w, h, this.currentPeriod, this.engine.getWeatherSnapshot().kind,
+      clockSec, this.engine.state.settings.reducedMotion);
+    if (this.letterPage < 0) {
+      const ew = Math.min(w * .83, h * .55, 342);
+      const eh = ew * .66;
+      const cx = w * .51, cy = h * .65;
+      this.brush.drawRelitCat(c, view.catId, 0, w * .59, cy - eh * .38,
+        Math.min(w * .52, h * .26), 0, clockSec, this.engine.state.settings.reducedMotion,
+        MOOD_VISUALS.day, {dx: -.5, dy: -.8, hasLit: false});
+      c.save();
+      c.translate(cx, cy + (this.pressedId === 'letter_unseal' ? 2 : 0));
+      c.rotate(-.078);
+      c.fillStyle = 'rgba(54,32,18,.28)';
+      c.fillRect(-ew / 2 + 3, -eh / 2 + 5, ew, eh);
+      if (assets.letterEnvelope) c.drawImage(assets.letterEnvelope, -ew / 2, -eh / 2, ew, eh);
+      else {
+        c.fillStyle = '#e6c597';
+        c.fillRect(-ew / 2, -eh / 2, ew, eh);
+        this.brush.drawPawStamp(c, 0, 0, .85);
+      }
+      paintText(c, '喵村 · 家里收', -ew * .36, -eh * .30, 20, ink, 'left', 600, true);
+      paintText(c, town + '　' + name, ew * .40, eh * .31, 16, ink, 'right', 500, true);
+      c.restore();
+      light();
+      this.registerBtn({id: 'letter_unseal', label: '拆开' + name + '的信',
+        rect: {x: cx - ew * .49, y: cy - eh * .45, w: ew * .98, h: eh * .90},
+        run: () => { this.letterPage = 0; this.stampAnim = 1; return 'paperTap'; }});
+      return;
+    }
+    light();
+    const rule = (at: number) => {
+      c.fillStyle = '#d5c5ae';
+      c.fillRect(left, at, innerW, 1);
+    };
+    const head = y + 10;
+    const title = view.title.split(' · ').at(-1) ?? view.title;
+    const lineH = 29;
+    const bodyLines = wrapChineseLines(c, view.body, innerW - 12, 18);
+    const titleY = head + 70;
+    const photoY = titleY + 30;
+    const photoH = Math.max(0, Math.min(196, Math.round(paperH * .28),
+      bottom - 120 - photoY - Math.min(bodyLines.length, 4) * lineH));
+    const bodyY = photoY + (photoH >= 62 ? photoH + 27 : 4);
+    const pageSize = (start: number, end: number) => Math.max(1, Math.floor((end - start) / lineH));
+    const frontSize = pageSize(bodyY, bottom - 107);
+    const frontPages = Math.ceil(bodyLines.length / frontSize);
     const photoTitle = ALL_PHOTOS[view.photoId]?.title;
-    let ty = artRect.y + artRect.h + 15;
-    if (photoTitle) {
-      const pInfoLines = wrapChineseLines(c, `夹回照片：《${photoTitle}》 · ${view.bentoNote}`, artW, 11);
-      for (const pln of pInfoLines.slice(0, 2)) {
-        paintText(c, pln, box.x + 16, ty, 11, '#796c59', 'left', 500);
-        ty += 16;
+    const notes = [photoTitle && '随信的照片：《' + photoTitle + '》', view.bentoNote, view.extraItemNote, view.charmPostscript]
+      .filter((note): note is string => Boolean(note))
+      .flatMap(note => [...wrapChineseLines(c, note, innerW - 12, 18), '']);
+    const titleLines = wrapChineseLines(c, title, innerW - 9, 21);
+    const backY = head + 112 + (titleLines.length - 1) * 28;
+    const backSize = pageSize(backY, bottom - 113);
+    const backPages = Math.max(1, Math.ceil(Math.max(0, notes.length - 1) / backSize));
+    const last = frontPages + backPages - 1;
+    const page = Math.min(this.letterPage, last);
+    const front = page < frontPages;
+    const rise = this.engine.state.settings.reducedMotion ? 0 : Math.round(this.stampAnim ** 2 * 16);
+    const sheetY = front ? bodyY - 46 + rise : y;
+    c.fillStyle = '#d1b994';
+    c.fillRect(x + 3, sheetY + 4, paperW, bottom + 12 - sheetY);
+    const stock = c.createLinearGradient(x, 0, right, 0);
+    stock.addColorStop(0, '#f5e8cc');
+    stock.addColorStop(.47, '#fff8e8');
+    stock.addColorStop(.51, '#f7edd7');
+    stock.addColorStop(.55, '#fff8e8');
+    stock.addColorStop(1, '#fcf2dd');
+    c.fillStyle = stock;
+    c.fillRect(x, sheetY, paperW, bottom + 12 - sheetY);
+    const closeRect = {x: right - 48, y: head, w: 48, h: 44};
+    if (front) {
+      c.fillStyle = '#f8ecd4';
+      c.fillRect(closeRect.x, head + 6, closeRect.w, 32);
+    } else paintText(c, town + '寄来', left, head + 22, 15, rust, 'left', 600);
+    button('close_letter_modal', '合上', closeRect, () => {
+      this.screen = 'courtyard';
+      return 'paperTap';
+    });
+    const move = (to: number): SoundCue => { this.letterPage = to; return 'paperTap'; };
+    if (front) {
+      if (photoH >= 62) {
+        const pr = {x: left + 10, y: photoY - 40 + rise, w: innerW - 28, h: photoH};
+        c.save();
+        c.translate(pr.x + pr.w / 2, pr.y + pr.h / 2);
+        c.rotate(-0.062);
+        c.fillStyle = '#dbd0bb';
+        c.fillRect(-pr.w / 2 - 3, -pr.h / 2 - 2, pr.w + 8, pr.h + 9);
+        c.fillStyle = '#fffdf5';
+        c.fillRect(-pr.w / 2 - 5, -pr.h / 2 - 5, pr.w + 10, pr.h + 22);
+        this.brush.drawPhotoOrIllust(c, {x: -pr.w / 2, y: -pr.h / 2, w: pr.w, h: pr.h}, view.photoId, view.illustrationId);
+        c.restore();
       }
-      ty += 3;
-    }
-
-    const bodyLines = wrapChineseLines(c, view.body, artW, 13);
-    for (const ln of bodyLines.slice(0, 4)) {
-      paintText(c, ln, box.x + 16, ty, 13, '#223b32', 'left', 400);
-      ty += 19;
-    }
-
-    if (view.extraItemNote) {
-      ty += 2;
-      const exLines = wrapChineseLines(c, view.extraItemNote, artW, 11.5);
-      for (const ln of exLines.slice(0, 2)) {
-        paintText(c, ln, box.x + 16, ty, 11.5, '#8c5334', 'left', 500);
-        ty += 17;
+      paintText(c, '家里：', left, bodyY + rise - 4, 19, ink, 'left', 600, true);
+      const lines = bodyLines.slice(page * frontSize, (page + 1) * frontSize);
+      lines.forEach((line, i) => paintText(c, line, left, bodyY + 26 + rise + i * lineH, 18, ink, 'left', 400));
+      if (page === frontPages - 1) {
+        const signY = bodyY + 28 + rise + lines.length * lineH;
+        paintText(c, name, right - 26, signY, 17, ink, 'right', 600, true);
+        this.brush.drawPawStamp(c, right - 10, signY, .58);
       }
-    } else if (view.charmPostscript) {
-      ty += 2;
-      const psLines = wrapChineseLines(c, `附记：${view.charmPostscript}`, artW, 11.5);
-      for (const ln of psLines.slice(0, 2)) {
-        paintText(c, ln, box.x + 16, ty, 11.5, '#5a6b60', 'left', 400);
-        ty += 17;
-      }
+    } else {
+      titleLines.forEach((line, i) => paintText(c, line, left, titleY + i * 28, 21, ink, 'left', 600, true));
+      const start = (page - frontPages) * backSize;
+      notes.slice(start, start + backSize).forEach((line, i) =>
+        paintText(c, line, left, backY + i * lineH, 18, ink, 'left', 400));
     }
 
-    if (view.selectedReplyId) {
-      this.brush.drawPawStamp(c, box.x + box.w - 42, box.y + box.h - 134, 1 + this.stampAnim * 0.35);
+    if (page < last) {
+      if (page > 0) button('letter_prev', '上一页', {x: left, y: bottom - 45, w: 80, h: 45}, () => move(page - 1));
+      button('letter_next', page === frontPages - 1 ? '翻看信背' : '下一页',
+        {x: right - 104, y: bottom - 45, w: 104, h: 45}, () => move(page + 1));
+      c.fillStyle = '#d6be95';
+      c.beginPath();
+      c.moveTo(x + paperW - 18, bottom + 12);
+      c.lineTo(x + paperW, bottom - 7);
+      c.lineTo(x + paperW - 2, bottom + 10);
+      c.fill();
+      return;
     }
-
-    const botY2 = box.y + box.h - 56;
-    const botY1 = botY2 - 52;
-
+    button('letter_prev', '上一页', {x: right - 126, y: head, w: 74, h: 44}, () => move(page - 1));
+    rule(bottom - 100);
     if (view.replyOptions && !view.selectedReplyId) {
       view.replyOptions.forEach((opt, i) => {
-        this.drawBtn(
-          c,
-          `letter_reply_${i}`,
-          `回信：${opt.label}`,
-          { x: box.x + 16, y: i === 0 ? botY1 : botY2, w: artW, h: 46 },
-          i === 0 ? 'primary' : 'accent_green',
-          'day',
-          () => {
-            const res = this.engine.replyToLetter(view.tripId, opt.id);
-            this.stampAnim = 1;
-            this.save();
-            if (res.message) this.showToast(res.message);
-            return 'stampChord';
-          },
-          13
-        );
+        button('letter_reply_' + i, '回：' + opt.label, {x: left, y: bottom - 96 + i * 49, w: innerW, h: 46}, () => {
+          const res = this.engine.replyToLetter(view.tripId, opt.id);
+          this.stampAnim = 1;
+          this.save();
+          if (res.message) this.showToast(res.message);
+          return 'stampChord';
+        });
       });
     } else {
-      if (view.encounterAvailable) {
-        this.drawBtn(
-          c,
-          'letter_open_boat',
-          '翻开水獭装船邀请（陪船主摆一局）',
-          { x: box.x + 16, y: botY1, w: artW, h: 45 },
-          'accent_green',
-          'day',
-          () => {
-            this.engine.openOrResumeBoatGame({ isReplay: true });
-            this.selectedPieceId = null;
-            this.selectedPieceRot = 0;
-            this.screen = 'boat_game';
-            this.save();
-            return 'woodKnock';
-          },
-          12.5
-        );
+      if (view.encounterAvailable && view.encounterTheme) {
+        const theme = view.encounterTheme;
+        const label = theme === 'riverbend_boat' ? '去帮水獭装船' : theme === 'mistsong_lantern' ? '去和狐狸挂灯' : '去和小鹿观星';
+        button('letter_open_boat', label, {x: left, y: bottom - 96, w: innerW, h: 46}, () => {
+          this.openEncounterByTheme(theme, true);
+          return 'woodKnock';
+        });
       }
-      this.drawBtn(
-        c,
-        'letter_finish_back',
-        '把信夹进旅行册 · 回小院',
-        { x: box.x + 16, y: botY2, w: artW, h: 46 },
-        'primary',
-        'day',
-        () => {
-          this.screen = 'courtyard';
-          return 'paperTap';
-        },
-        13.5
-      );
+      button('letter_finish_back', '收好信，回小院', {x: left, y: bottom - 47, w: innerW, h: 46}, () => {
+        this.screen = 'courtyard';
+        return 'paperTap';
+      }, true);
     }
   }
-
   // ==================== 5. 水獭装船 4×4 实物摆放小游戏 ====================
 
   private renderBoatGameScreen(c: CanvasRenderingContext2D, w: number, h: number, clockSec: number): void {
@@ -1531,11 +3120,13 @@ export class PilotAppRenderer {
     c.fillRect(0, 0, w, h);
 
     const padX = w < 350 ? 10 : 16;
+    const topY = Math.max(12, this.topInset);
+    const topShift = topY - 12;
     this.drawBtn(
       c,
       'boat_leave',
       '← 先上岸',
-      { x: padX, y: 12, w: 88, h: 44 },
+      { x: padX, y: topY, w: 88, h: 44 },
       'secondary',
       'day',
       () => {
@@ -1548,19 +3139,19 @@ export class PilotAppRenderer {
     );
 
     const earned = st.dailyMinigame.winPaperEarned;
-    paintText(c, `水獭装船 · ${puzzle.title}`, w - padX, 24, 14, '#fff8eb', 'right', 700);
+    paintText(c, `水獭装船 · ${puzzle.title}`, w - padX, 24 + topShift, 14, '#fff8eb', 'right', 700);
     paintText(
       c,
       `今日胜利彩纸 ${earned}/${DAILY_MINIGAME_PAPER_CAP} · 木桨${st.otter.firstGiftClaimed ? '已收' : '待领'}`,
       w - padX,
-      44,
+      44 + topShift,
       11.5,
       'rgba(255, 238, 206, 0.92)',
       'right',
       500
     );
 
-    const bubbleRect: Rect = { x: padX, y: 64, w: w - padX * 2, h: 50 };
+    const bubbleRect: Rect = { x: padX, y: 64 + topShift, w: w - padX * 2, h: 50 };
     this.brush.drawBadge(c, bubbleRect, {
       materialIdx: 6,
       tint: '#fbf5e8',
@@ -1570,9 +3161,17 @@ export class PilotAppRenderer {
       radius: 10,
       cutCorner: true,
     });
-    const fbLines = wrapChineseLines(c, att.feedbackText, bubbleRect.w - 20, 12);
+    const givingPaddle = att.submitted && (att.feedbackText === OTTER_DIALOGUES.firstGiftWin ||
+      att.feedbackText === OTTER_DIALOGUES.firstGiftThreeTries);
+    this.brush.drawNpcHead(c, 'npc_otter', bubbleRect.x + 23, bubbleRect.y + 22, 38);
+    if (givingPaddle) {
+      const paddle = DECOR_CATALOG.find((d) => d.id === 'gift_otter_paddle');
+      if (paddle) this.brush.drawCourtyardProp(c, paddle.propAtlasIndex, bubbleRect.x + 39, bubbleRect.y + 30, 30);
+    }
+    const textX = givingPaddle ? 57 : 46;
+    const fbLines = wrapChineseLines(c, att.feedbackText, bubbleRect.w - textX - 10, 12);
     fbLines.slice(0, 2).forEach((ln, i) => {
-      paintText(c, ln, bubbleRect.x + 10, bubbleRect.y + 17 + i * 17, 12, '#233f35', 'left', 500);
+      paintText(c, ln, bubbleRect.x + textX, bubbleRect.y + 17 + i * 17, 12, '#233f35', 'left', 500);
     });
 
     const maxBoard = Math.min(w - padX * 2 - 16, h - 344, 248);
@@ -1595,6 +3194,7 @@ export class PilotAppRenderer {
     );
 
     const targetSet = new Set(puzzle.targetRegion.map(cellKey));
+    const blockedSet = new Set((puzzle.blocked ?? []).map(cellKey));
     const cellOwner = new Map<string, string>();
     for (const pl of att.placements) {
       const spec = puzzle.pieces.find((p) => p.id === pl.pieceId);
@@ -1614,11 +3214,12 @@ export class PilotAppRenderer {
       }
     }
 
-    // 第一遍绘制空船舱经纬草编席与木甲板背景 + 注册热区
+    // 第一遍绘制空船舱经纬草编席、阻挡木梁与木甲板背景 + 注册热区
     for (let r = 0; r < 4; r++) {
       for (let col = 0; col < 4; col++) {
         const k = `${r},${col}`;
-        const isMat = targetSet.has(k);
+        const isBlocked = blockedSet.has(k);
+        const isMat = targetSet.has(k) && !isBlocked;
         const ownerId = cellOwner.get(k);
         const ownerSpec = ownerId ? puzzle.pieces.find((p) => p.id === ownerId) : undefined;
         const cx = bx + col * cellSize;
@@ -1627,6 +3228,17 @@ export class PilotAppRenderer {
 
         if (isMat) {
           this.brush.drawWovenMatCell(c, cellRect);
+        } else if (isBlocked) {
+          c.fillStyle = '#47301e';
+          c.fillRect(cellRect.x, cellRect.y, cellRect.w, cellRect.h);
+          c.strokeStyle = 'rgba(214, 178, 126, 0.35)';
+          c.lineWidth = 1.5;
+          c.beginPath();
+          c.moveTo(cellRect.x + 6, cellRect.y + 6);
+          c.lineTo(cellRect.x + cellRect.w - 6, cellRect.y + cellRect.h - 6);
+          c.moveTo(cellRect.x + cellRect.w - 6, cellRect.y + 6);
+          c.lineTo(cellRect.x + 6, cellRect.y + cellRect.h - 6);
+          c.stroke();
         } else {
           c.fillStyle = 'rgba(72, 51, 34, 0.72)';
           c.fillRect(cellRect.x, cellRect.y, cellRect.w, cellRect.h);
@@ -1727,8 +3339,17 @@ export class PilotAppRenderer {
       }
       // 右上角微缩格数/朝向提示
       const rot = isSel && pSpec.canRotate ? this.selectedPieceRot : 0;
-      const isVert = pSpec.baseShape.length > 1 && (pSpec.baseShape[1].r !== 0) !== (rot % 2 === 1);
-      const shapeTag = pSpec.baseShape.length === 1 ? '1格' : isVert ? '竖2' : '横2';
+      const shapeLen = pSpec.baseShape.length;
+      const shapeTag =
+        shapeLen === 1
+          ? '1格'
+          : shapeLen === 2
+            ? (pSpec.baseShape[1].r !== 0) !== (rot % 2 === 1)
+              ? '竖2'
+              : '横2'
+            : pSpec.baseShape.some((cell) => cell.r > 0) && pSpec.baseShape.some((cell) => cell.c > 0)
+              ? '折3'
+              : '直3';
       paintText(c, shapeTag, sx + slotW - 10, trayY + 14, 9.5, '#7e6d52', 'right', 600);
 
       const shortName = pSpec.name.replace(/（.*）/, '');
@@ -1820,24 +3441,42 @@ export class PilotAppRenderer {
         tfs
       );
 
-      this.drawBtn(
-        c,
-        'boat_hint',
-        '指个位置',
-        { x: padX + (toolW + toolGap) * 3, y: row1Y, w: toolW, h: 44 },
-        'secondary',
-        'day',
-        () => {
-          const hint = this.engine.requestBoatHint();
-          if (hint) {
-            this.selectedPieceId = hint.pieceId;
-            this.selectedPieceRot = hint.rotation;
-          }
-          this.save();
-          return 'lanternChime';
-        },
-        tfs
-      );
+      const offerBoatAssist =
+        this.engine.canOfferAd('puzzle_assist').available && (att.usedHint || Boolean(att.bondCatId));
+      if (offerBoatAssist) {
+        this.drawBtn(
+          c,
+          'ad_puzzle_assist',
+          '🎬 行家锦囊',
+          { x: padX + (toolW + toolGap) * 3, y: row1Y, w: toolW, h: 44 },
+          'accent_green',
+          'day',
+          () => {
+            this.triggerRewardedAd('puzzle_assist');
+            return 'lanternChime';
+          },
+          tfs
+        );
+      } else {
+        this.drawBtn(
+          c,
+          'boat_hint',
+          '指个位置',
+          { x: padX + (toolW + toolGap) * 3, y: row1Y, w: toolW, h: 44 },
+          'secondary',
+          'day',
+          () => {
+            const hint = this.engine.requestBoatHint();
+            if (hint) {
+              this.selectedPieceId = hint.pieceId;
+              this.selectedPieceRot = hint.rotation;
+            }
+            this.save();
+            return 'lanternChime';
+          },
+          tfs
+        );
+      }
 
       this.drawBtn(
         c,
@@ -1866,6 +3505,7 @@ export class PilotAppRenderer {
       );
     } else {
       const halfW = Math.floor((w - padX * 2 - 8) / 2);
+      const bondWin = Boolean(att.won && att.bondCatId && att.bondCatId !== 'xiaoju');
       this.drawBtn(
         c,
         'boat_play_again',
@@ -1887,35 +3527,579 @@ export class PilotAppRenderer {
       this.drawBtn(
         c,
         'boat_done_exit',
-        '收好奖励 · 回小院',
+        bondWin ? `✦ 邀${CAT_PROFILES[att.bondCatId!].name}回小院` : '收好奖励 · 回小院',
         { x: padX + halfW + 8, y: row2Y, w: halfW, h: 46 },
         'primary',
         'day',
         () => {
+          const bCid = bondWin ? (att.bondCatId as Exclude<CatId, 'xiaoju'>) : null;
           this.engine.closeBoatGame();
-          this.screen = 'courtyard';
+          if (bCid) {
+            this.activeBondCatId = bCid;
+            this.screen = 'bond_quest';
+          } else {
+            this.screen = 'courtyard';
+          }
+          this.save();
+          return 'paperTap';
+        },
+        12.5
+      );
+    }
+  }
+
+  // ==================== 5B. 雾松狐狸挂灯 记忆小游戏（24 题） ====================
+
+  private renderMemoryGameScreen(c: CanvasRenderingContext2D, w: number, h: number, clockSec: number): void {
+    const st = this.engine.state;
+    const att = st.activeMemoryAttempt ?? this.engine.openOrResumeMemoryGame({ isReplay: true });
+    const puzzle = this.engine.getMemoryPuzzleById(att.puzzleId);
+    const compact = h < 660;
+
+    this.drawDioramaCover(
+      c,
+      w,
+      h,
+      this.brush.getAssets().mistsongDiorama,
+      'night',
+      [],
+      clockSec,
+      true
+    );
+    c.fillStyle = 'rgba(20, 28, 34, 0.72)';
+    c.fillRect(0, 0, w, h);
+
+    const padX = w < 350 ? 10 : 16;
+    const topY = Math.max(12, this.topInset);
+    const topShift = topY - 12;
+    this.drawBtn(
+      c,
+      'mem_leave',
+      '← 先下山',
+      { x: padX, y: topY, w: 88, h: 44 },
+      'secondary',
+      'day',
+      () => {
+        this.engine.closeMemoryGame();
+        this.screen = 'courtyard';
+        this.save();
+        return 'paperTap';
+      },
+      12.5
+    );
+
+    const earned = st.dailyMinigame.winPaperEarned;
+    paintText(c, `狐狸挂灯 · ${puzzle.title}`, w - padX, 24 + topShift, 14, '#fff8eb', 'right', 700);
+    paintText(
+      c,
+      `今日胜利彩纸 ${earned}/${DAILY_MINIGAME_PAPER_CAP} · 灯穗${st.friends.fox.firstGiftClaimed ? '已收' : '待领'}`,
+      w - padX,
+      44 + topShift,
+      11.5,
+      'rgba(255, 238, 206, 0.92)',
+      'right',
+      500
+    );
+
+    const bubbleRect: Rect = { x: padX, y: 62 + topShift, w: w - padX * 2, h: 48 };
+    this.brush.drawBadge(c, bubbleRect, {
+      materialIdx: 6,
+      tint: '#fbf5e8',
+      tintAlpha: 0.94,
+      edgeHex: '#bfa885',
+      stitchHex: 'rgba(154, 130, 96, 0.45)',
+      radius: 10,
+      cutCorner: true,
+    });
+    const fbLines = wrapChineseLines(c, att.feedbackText, bubbleRect.w - 20, 11.5);
+    fbLines.slice(0, 2).forEach((ln, i) => {
+      paintText(c, ln, bubbleRect.x + 10, bubbleRect.y + 15 + i * 16, 11.5, '#233f35', 'left', 500);
+    });
+    if (!att.masked && !att.submitted) {
+      const pct = Math.max(0, Math.min(1, att.revealedRemainingMs / puzzle.displayMs));
+      c.fillStyle = '#e5d8be';
+      c.fillRect(bubbleRect.x + 10, bubbleRect.y + bubbleRect.h - 6, bubbleRect.w - 20, 4);
+      c.fillStyle = '#c84b31';
+      c.fillRect(bubbleRect.x + 10, bubbleRect.y + bubbleRect.h - 6, Math.round((bubbleRect.w - 20) * pct), 4);
+    }
+
+    // 上方木檐挂钩区
+    const eaveY = 116;
+    const eaveH = compact ? 86 : 108;
+    const eaveRect: Rect = { x: padX, y: eaveY, w: w - padX * 2, h: eaveH };
+    this.brush.drawBadge(c, eaveRect, {
+      materialIdx: 4,
+      tint: '#7d5a3b',
+      tintAlpha: 0.92,
+      edgeHex: '#4f3520',
+      stitchHex: 'rgba(245, 224, 186, 0.35)',
+      radius: 12,
+    });
+    const count = puzzle.positions.length;
+    const hookGap = 8;
+    const hookW = Math.floor((eaveRect.w - 20 - (count - 1) * hookGap) / count);
+    const hookH = eaveH - 16;
+
+    for (let i = 0; i < count; i++) {
+      const hx = eaveRect.x + 10 + i * (hookW + hookGap);
+      const hy = eaveRect.y + 8;
+      const hr: Rect = { x: hx, y: hy, w: hookW, h: hookH };
+      this.brush.drawBadge(c, hr, {
+        materialIdx: 6,
+        tint: !att.masked ? '#fff2d8' : att.slots[i] ? '#f5ebd6' : '#e4d8c0',
+        tintAlpha: 0.94,
+        edgeHex: '#bfa67a',
+        radius: 8,
+        shadow: false,
+      });
+
+      const showLanternId = !att.masked ? puzzle.targetItemIds[i] : att.slots[i];
+      if (showLanternId && LANTERN_CATALOG[showLanternId]) {
+        const spec = LANTERN_CATALOG[showLanternId];
+        this.brush.drawLanternItem(
+          c,
+          spec,
+          hx + hookW / 2,
+          hy + hookH * 0.44,
+          compact ? 50 : 62,
+          !att.masked || att.submitted
+        );
+        paintText(c, spec.name, hx + hookW / 2, hy + hookH - 10, 10, '#2c4237', 'center', 600);
+      } else {
+        paintText(c, `挂钩 ${puzzle.positions[i] + 1}`, hx + hookW / 2, hy + hookH * 0.46, 11, '#857761', 'center', 600);
+        paintText(c, '点此挂灯', hx + hookW / 2, hy + hookH * 0.72, 10, '#a39278', 'center', 400);
+      }
+
+      if (!att.submitted) {
+        this.registerBtn({
+          id: `mem_hook_${i}`,
+          label: `挂钩${i + 1}`,
+          rect: hr,
+          run: () => {
+            if (att.masked && att.slots[i]) {
+              this.engine.clearMemorySlot(i);
+            } else {
+              this.engine.placeMemorySlot(i);
+            }
+            this.save();
+            return 'lanternChime';
+          },
+        });
+      }
+    }
+
+    // 中下 3×2 候选灯笼栏
+    const gridTop = eaveY + eaveH + (compact ? 10 : 18);
+    const optGap = 6;
+    const optW = Math.floor((w - padX * 2 - optGap * 2) / 3);
+    const optH = compact ? 74 : 96;
+    puzzle.options.forEach((optId, idx) => {
+      const spec = LANTERN_CATALOG[optId];
+      if (!spec) return;
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const ox = padX + col * (optW + optGap);
+      const oy = gridTop + row * (optH + optGap);
+      const or: Rect = { x: ox, y: oy, w: optW, h: optH };
+      const sel = att.selectedOptionId === optId;
+
+      this.brush.drawBadge(c, or, {
+        materialIdx: sel ? 0 : 6,
+        tint: sel ? '#fff2de' : '#f4ecdc',
+        tintAlpha: 0.94,
+        edgeHex: sel ? '#c84b31' : '#bda885',
+        stitchHex: sel ? 'rgba(200, 75, 49, 0.55)' : undefined,
+        radius: 10,
+        shadow: false,
+      });
+      this.brush.drawLanternItem(c, spec, ox + optW / 2, oy + optH * 0.42, compact ? 44 : 56, false);
+      paintText(c, spec.name, ox + optW / 2, oy + optH - 11, 10, sel ? '#c84b31' : '#30433a', 'center', sel ? 700 : 500);
+
+      if (!att.submitted) {
+        this.registerBtn({
+          id: `mem_opt_${optId}`,
+          label: `选择${spec.name}`,
+          rect: or,
+          run: () => {
+            this.engine.selectMemoryLantern(optId);
+            this.save();
+            return 'paperTap';
+          },
+        });
+      }
+    });
+
+    const row2Y = h - 12 - 46;
+    const row1Y = row2Y - 50;
+    const halfW = Math.floor((w - padX * 2 - 8) / 2);
+
+    if (!att.submitted) {
+      const offerMemAssist =
+        att.replaysRemaining <= 0 && this.engine.canOfferAd('puzzle_assist').available;
+      if (offerMemAssist) {
+        this.drawBtn(
+          c,
+          'ad_puzzle_assist',
+          '🎬 行家锦囊 · 再亮8秒',
+          { x: padX, y: row1Y, w: halfW, h: 44 },
+          'accent_green',
+          'day',
+          () => {
+            this.triggerRewardedAd('puzzle_assist');
+            return 'lanternChime';
+          },
+          11.5
+        );
+      } else {
+        this.drawBtn(
+          c,
+          'mem_repeek',
+          `↻ 重看示范(剩${att.replaysRemaining})`,
+          { x: padX, y: row1Y, w: halfW, h: 44 },
+          att.replaysRemaining > 0 ? 'secondary' : 'ghost',
+          'day',
+          () => {
+            const r = this.engine.repeekMemoryPuzzle();
+            this.save();
+            if (!r.ok && r.message) this.showToast(r.message);
+            return 'lanternChime';
+          },
+          12
+        );
+      }
+      this.drawBtn(
+        c,
+        'mem_clear',
+        '取下重挂',
+        { x: padX + halfW + 8, y: row1Y, w: halfW, h: 44 },
+        'ghost',
+        'day',
+        () => {
+          for (let i = 0; i < att.slots.length; i++) this.engine.clearMemorySlot(i);
+          this.save();
+          return 'paperTap';
+        },
+        12
+      );
+      this.drawBtn(
+        c,
+        'mem_submit',
+        '挂稳亮灯 · 提交核对',
+        { x: padX, y: row2Y, w: w - padX * 2, h: 46 },
+        'primary',
+        'day',
+        () => {
+          const r = this.engine.submitMemoryAttempt();
+          this.save();
+          if (r.won) {
+            const extra = r.paperEarned > 0 ? ` +${r.paperEarned}彩纸` : '';
+            const gift = r.receivedGift ? ' · 获得「纸灯穗挂饰」' : '';
+            this.showToast(`点亮一模一样！${extra}${gift}`);
+            return 'stampChord';
+          }
+          if (r.receivedGift) {
+            this.showToast('陪狐狸试灯满三回，收到「纸灯穗挂饰」');
+            return 'stampChord';
+          }
+          this.showToast('花纹略有差错，可免费照原样重试');
+          return 'woodKnock';
+        },
+        14
+      );
+    } else {
+      const bondWin = Boolean(att.won && att.bondCatId && att.bondCatId !== 'xiaoju');
+      this.drawBtn(
+        c,
+        'mem_retry',
+        att.won ? '再挂下一排' : '免费原题再试',
+        { x: padX, y: row2Y, w: halfW, h: 46 },
+        'accent_green',
+        'day',
+        () => {
+          if (att.won) this.engine.openOrResumeMemoryGame({ isReplay: true, forceNew: true });
+          else this.engine.retryCurrentMemoryPuzzle();
           this.save();
           return 'paperTap';
         },
         13
       );
+      this.drawBtn(
+        c,
+        'mem_exit',
+        bondWin ? `✦ 邀${CAT_PROFILES[att.bondCatId!].name}回小院` : '收好奖励 · 回小院',
+        { x: padX + halfW + 8, y: row2Y, w: halfW, h: 46 },
+        'primary',
+        'day',
+        () => {
+          const bCid = bondWin ? (att.bondCatId as Exclude<CatId, 'xiaoju'>) : null;
+          this.engine.closeMemoryGame();
+          if (bCid) {
+            this.activeBondCatId = bCid;
+            this.screen = 'bond_quest';
+          } else {
+            this.screen = 'courtyard';
+          }
+          this.save();
+          return 'paperTap';
+        },
+        12.5
+      );
     }
   }
 
-  // ==================== 6. 旅行册（图鉴 / 故事 / 装船回忆） ====================
+  // ==================== 5C. 星坡小鹿观星对图 观察小游戏（24 局） ====================
+
+  private renderObserveGameScreen(c: CanvasRenderingContext2D, w: number, h: number, clockSec: number): void {
+    const st = this.engine.state;
+    const att = st.activeObserveAttempt ?? this.engine.openOrResumeObserveGame({ isReplay: true });
+    const puzzle = this.engine.getObservePuzzleById(att.puzzleId);
+    const round = puzzle.rounds[att.roundIndex];
+    const compact = h < 660;
+
+    this.drawDioramaCover(
+      c,
+      w,
+      h,
+      this.brush.getAssets().starhillDiorama,
+      'night',
+      [],
+      clockSec,
+      true
+    );
+    c.fillStyle = 'rgba(14, 22, 34, 0.76)';
+    c.fillRect(0, 0, w, h);
+
+    const padX = w < 350 ? 10 : 16;
+    const topY = Math.max(12, this.topInset);
+    const topShift = topY - 12;
+    this.drawBtn(
+      c,
+      'obs_leave',
+      '← 先下坡',
+      { x: padX, y: topY, w: 88, h: 44 },
+      'secondary',
+      'day',
+      () => {
+        this.engine.closeObserveGame();
+        this.screen = 'courtyard';
+        this.save();
+        return 'paperTap';
+      },
+      12.5
+    );
+
+    const earned = st.dailyMinigame.winPaperEarned;
+    paintText(c, `观星对图 · ${puzzle.title}`, w - padX, 24 + topShift, 14, '#fff8eb', 'right', 700);
+    paintText(
+      c,
+      `第 ${att.roundIndex + 1}/3 轮 · 今日彩纸 ${earned}/${DAILY_MINIGAME_PAPER_CAP}`,
+      w - padX,
+      44 + topShift,
+      11.5,
+      'rgba(255, 238, 206, 0.92)',
+      'right',
+      500
+    );
+
+    const bubbleRect: Rect = { x: padX, y: 62 + topShift, w: w - padX * 2, h: 42 };
+    this.brush.drawBadge(c, bubbleRect, {
+      materialIdx: 6,
+      tint: '#fbf5e8',
+      tintAlpha: 0.94,
+      edgeHex: '#bfa885',
+      stitchHex: 'rgba(154, 130, 96, 0.45)',
+      radius: 10,
+      cutCorner: true,
+    });
+    const fbLines = wrapChineseLines(c, att.feedbackText, bubbleRect.w - 20, 11.5);
+    fbLines.slice(0, 2).forEach((ln, i) => {
+      paintText(c, ln, bubbleRect.x + 10, bubbleRect.y + 14 + i * 15, 11.5, '#233f35', 'left', 500);
+    });
+
+    // 目标星群星盘展示卡
+    const targetTop = 110;
+    const targetH = compact ? 104 : 148;
+    const targetW = Math.min(w - padX * 2, compact ? 200 : 250);
+    const targetRect: Rect = {
+      x: Math.round((w - targetW) / 2),
+      y: targetTop,
+      w: targetW,
+      h: targetH,
+    };
+    this.brush.drawStarChart(c, round.target, targetRect, true);
+    paintText(
+      c,
+      `对照目标星图（答对 ≥2 轮即胜）`,
+      w / 2,
+      targetTop + targetH + 12,
+      11,
+      '#ffe8b6',
+      'center',
+      600
+    );
+
+    // 下方 3×2 候选星图
+    const gridTop = targetTop + targetH + (compact ? 24 : 28);
+    const optGap = 8;
+    const optW = Math.floor((w - padX * 2 - optGap * 2) / 3);
+    const optH = compact ? 86 : 114;
+
+    round.options.forEach((optGraph, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const ox = padX + col * (optW + optGap);
+      const oy = gridTop + row * (optH + optGap);
+      const or: Rect = { x: ox, y: oy, w: optW, h: optH };
+      const picked = att.chosenOptionIndices[att.roundIndex] === idx;
+      this.brush.drawStarChart(c, optGraph, or, picked);
+
+      if (!att.submitted) {
+        this.registerBtn({
+          id: `obs_opt_${idx}`,
+          label: `选第${idx + 1}幅星图`,
+          rect: or,
+          run: () => {
+            const pickRes = this.engine.chooseObserveOption(idx);
+            if (pickRes.allPicked) {
+              const sub = this.engine.submitObserveAttempt();
+              if (sub.won) {
+                const extra = sub.paperEarned > 0 ? ` +${sub.paperEarned}彩纸` : '';
+                const gift = sub.receivedGift ? ' · 获得「星星贴片」' : '';
+                this.showToast(`三轮答对 ${sub.correctCount} 轮！${extra}${gift}`);
+              } else if (sub.receivedGift) {
+                this.showToast('陪小鹿观星满三回，收到「星星贴片」');
+              } else {
+                this.showToast(`三轮答对 ${sub.correctCount} 轮，未满 2 轮，可免费重看再试`);
+              }
+              this.save();
+              return sub.won ? 'stampChord' : 'woodKnock';
+            }
+            this.save();
+            return 'lanternChime';
+          },
+        });
+      }
+    });
+
+    const botY = h - 14 - 46;
+    const halfW = Math.floor((w - padX * 2 - 8) / 2);
+    if (!att.submitted) {
+      const offerObsAssist = this.engine.canOfferAd('puzzle_assist').available;
+      if (offerObsAssist) {
+        this.drawBtn(
+          c,
+          'obs_restart_round',
+          '从第 1 轮重比',
+          { x: padX, y: botY, w: halfW, h: 46 },
+          'ghost',
+          'day',
+          () => {
+            this.engine.retryCurrentObservePuzzle();
+            this.save();
+            return 'paperTap';
+          },
+          12
+        );
+        this.drawBtn(
+          c,
+          'ad_puzzle_assist',
+          '🎬 行家锦囊(标出星图)',
+          { x: padX + halfW + 8, y: botY, w: halfW, h: 46 },
+          'accent_green',
+          'day',
+          () => {
+            const wasLastRound = att.roundIndex === 2;
+            this.triggerRewardedAd('puzzle_assist', undefined, () => {
+              if (wasLastRound) {
+                const sub = this.engine.submitObserveAttempt();
+                if (sub.won) {
+                  this.showToast(`三轮答对 ${sub.correctCount} 轮！`);
+                }
+              }
+            });
+            return 'lanternChime';
+          },
+          11.5
+        );
+      } else {
+        this.drawBtn(
+          c,
+          'obs_restart_round',
+          '从第 1 轮重新比对',
+          { x: padX, y: botY, w: w - padX * 2, h: 46 },
+          'ghost',
+          'day',
+          () => {
+            this.engine.retryCurrentObservePuzzle();
+            this.save();
+            return 'paperTap';
+          },
+          13
+        );
+      }
+    } else {
+      const bondWin = Boolean(att.won && att.bondCatId && att.bondCatId !== 'xiaoju');
+      this.drawBtn(
+        c,
+        'obs_retry',
+        att.won ? '再对下一夜星图' : '免费原题再试',
+        { x: padX, y: botY, w: halfW, h: 46 },
+        'accent_green',
+        'day',
+        () => {
+          if (att.won) this.engine.openOrResumeObserveGame({ isReplay: true, forceNew: true });
+          else this.engine.retryCurrentObservePuzzle();
+          this.save();
+          return 'paperTap';
+        },
+        13
+      );
+      this.drawBtn(
+        c,
+        'obs_exit',
+        bondWin ? `✦ 邀${CAT_PROFILES[att.bondCatId!].name}回小院` : '收好奖励 · 回小院',
+        { x: padX + halfW + 8, y: botY, w: halfW, h: 46 },
+        'primary',
+        'day',
+        () => {
+          const bCid = bondWin ? (att.bondCatId as Exclude<CatId, 'xiaoju'>) : null;
+          this.engine.closeObserveGame();
+          if (bCid) {
+            this.activeBondCatId = bCid;
+            this.screen = 'bond_quest';
+          } else {
+            this.screen = 'courtyard';
+          }
+          this.save();
+          return 'paperTap';
+        },
+        12.5
+      );
+    }
+  }
+
+  // ==================== 6. 旅行册（六镇48照片 / 故事 / 碰面回忆） ====================
 
   private renderAlbumModal(c: CanvasRenderingContext2D, w: number, h: number): void {
     const st = this.engine.state;
-    const rbOwned = RIVERBEND_PHOTOS.filter((p) => st.ownedPhotoIds.includes(p.id)).length;
-    const box = this.drawModalSheet(c, w, h, 520, `喵村旅行册 · 河湾相册 ${rbOwned}/8`, 'close_album_modal', () => {
-      this.screen = 'courtyard';
-    });
+    const totalOwnedPhotos = st.ownedPhotoIds.filter((id) => id !== 'photo_prologue_gate').length;
+    const box = this.drawModalSheet(
+      c,
+      w,
+      h,
+      524,
+      `喵村旅行册 · 总藏照片 ${totalOwnedPhotos}/48`,
+      'close_album_modal',
+      () => {
+        this.screen = 'courtyard';
+      }
+    );
 
     const tabW = Math.floor((box.w - 40) / 3);
     const tabs: Array<['photos' | 'stories' | 'boat_memory', string]> = [
-      ['photos', `普通图鉴(${rbOwned}/8)`],
+      ['photos', `图鉴(${totalOwnedPhotos}/48)`],
       ['stories', `信件(${st.historyTrips.length})`],
-      ['boat_memory', '装船回忆'],
+      ['boat_memory', '碰面回忆'],
     ];
     tabs.forEach(([tid, lbl], i) => {
       const sel = this.albumTab === tid;
@@ -1923,7 +4107,7 @@ export class PilotAppRenderer {
         c,
         `album_tab_${tid}`,
         lbl,
-        { x: box.x + 14 + i * (tabW + 6), y: box.y + 52, w: tabW, h: 44 },
+        { x: box.x + 14 + i * (tabW + 6), y: box.y + 50, w: tabW, h: 44 },
         sel ? 'accent_green' : 'ghost',
         'day',
         () => {
@@ -1935,7 +4119,7 @@ export class PilotAppRenderer {
       );
     });
 
-    const contentTop = box.y + 106;
+    const contentTop = box.y + 102;
     if (this.albumTab === 'photos') {
       if (this.focusedPhotoId && ALL_PHOTOS[this.focusedPhotoId]) {
         const p = ALL_PHOTOS[this.focusedPhotoId];
@@ -1949,7 +4133,7 @@ export class PilotAppRenderer {
         this.drawBtn(
           c,
           'photo_detail_back',
-          '← 返回八格相册',
+          '← 返回相册',
           { x: box.x + 16, y: box.y + box.h - 58, w: box.w - 32, h: 44 },
           'ghost',
           'day',
@@ -1961,22 +4145,59 @@ export class PilotAppRenderer {
         return;
       }
 
+      // 顶部小镇翻页切换栏（每钮 >= 72×44px）
+      const townPool = TOWN_PHOTOS_BY_ID[this.albumTownId];
+      const townOwned = townPool.filter((p) => st.ownedPhotoIds.includes(p.id)).length;
+      const townLabel = WORLD_TOWNS_MAP.find((t) => t.id === this.albumTownId)?.name ?? '河湾镇';
+      const switchW = 74;
+      this.drawBtn(
+        c,
+        'album_town_prev',
+        '◀ 上一镇',
+        { x: box.x + 16, y: contentTop, w: switchW, h: 44 },
+        'ghost',
+        'day',
+        () => {
+          const curIdx = WORLD_TOWNS_MAP.findIndex((t) => t.id === this.albumTownId);
+          this.albumTownId = WORLD_TOWNS_MAP[(curIdx + WORLD_TOWNS_MAP.length - 1) % WORLD_TOWNS_MAP.length].id;
+          return 'paperTap';
+        },
+        11.5
+      );
+      paintText(c, `${townLabel} (${townOwned}/8)`, box.x + box.w / 2, contentTop + 22, 13.5, '#1e4637', 'center', 700);
+      this.drawBtn(
+        c,
+        'album_town_next',
+        '下一镇 ▶',
+        { x: box.x + box.w - 16 - switchW, y: contentTop, w: switchW, h: 44 },
+        'ghost',
+        'day',
+        () => {
+          const curIdx = WORLD_TOWNS_MAP.findIndex((t) => t.id === this.albumTownId);
+          this.albumTownId = WORLD_TOWNS_MAP[(curIdx + 1) % WORLD_TOWNS_MAP.length].id;
+          return 'paperTap';
+        },
+        11.5
+      );
+
+      const gridTop = contentTop + 52;
       const cols = 2;
       const cellW = Math.floor((box.w - 38) / cols);
-      const cellH = 74;
-      RIVERBEND_PHOTOS.forEach((p, idx) => {
+      const compact = h < 660;
+      const cellH = compact ? 54 : 62;
+      townPool.forEach((p, idx) => {
         const col = idx % cols;
         const row = Math.floor(idx / cols);
         const cx = box.x + 16 + col * (cellW + 6);
-        const cy = contentTop + row * (cellH + 6);
+        const cy = gridTop + row * (cellH + 6);
         const owned = st.ownedPhotoIds.includes(p.id);
         const cr: Rect = { x: cx, y: cy, w: cellW, h: cellH };
 
         if (owned) {
           this.brush.drawPhotoOrIllust(c, cr, p.id, null);
           c.fillStyle = 'rgba(20, 28, 26, 0.56)';
-          c.fillRect(cx, cy + cellH - 22, cellW, 22);
-          paintText(c, p.title, cx + cellW / 2, cy + cellH - 11, 11, '#fffaf0', 'center', 600);
+          c.fillRect(cx, cy + cellH - 20, cellW, 20);
+          paintText(c, p.title, cx + cellW / 2, cy + cellH - 10, 10.5, '#fffaf0', 'center', 600);
           this.registerBtn({
             id: `open_photo_${p.id}`,
             label: `查看照片${p.title}`,
@@ -1997,7 +4218,7 @@ export class PilotAppRenderer {
             cutCorner: true,
             shadow: false,
           });
-          paintText(c, `${p.landmark} · 未拍到`, cx + cellW / 2, cy + cellH / 2, 11, '#8c8374', 'center', 500);
+          paintText(c, `${p.landmark} · 未拍到`, cx + cellW / 2, cy + cellH / 2, 10.5, '#8c8374', 'center', 500);
         }
       });
 
@@ -2006,14 +4227,12 @@ export class PilotAppRenderer {
         this.drawBtn(
           c,
           'ad_extra_photo',
-          '🎬 看一段小剧场 · 多洗一张河湾未收照片',
-          { x: box.x + 16, y: box.y + box.h - 56, w: box.w - 32, h: 44 },
+          '🎬 看一段小剧场 · 多洗一张未收照片',
+          { x: box.x + 16, y: box.y + box.h - 54, w: box.w - 32, h: 44 },
           'accent_green',
           'day',
           () => {
-            const r = this.engine.performSimulatedAd('extra_photo', 'completed');
-            this.save();
-            if (r.message) this.showToast(r.message);
+            this.triggerRewardedAd('extra_photo');
             return 'stampChord';
           },
           12
@@ -2026,15 +4245,16 @@ export class PilotAppRenderer {
       }
       st.historyTrips.slice(0, 6).forEach((t, i) => {
         const lv = this.engine.getLetterView(t.tripId);
-        const ry = contentTop + i * 58;
+        const ry = contentTop + i * 56;
         this.drawBtn(
           c,
           `reopen_letter_${t.tripId}`,
           `${CAT_PROFILES[t.catId].name} · ${lv?.title.slice(0, 15) ?? '归家信'}`,
-          { x: box.x + 16, y: ry, w: box.w - 32, h: 50 },
+          { x: box.x + 16, y: ry, w: box.w - 32, h: 48 },
           'ghost',
           'day',
           () => {
+            this.letterPage = 0;
             this.viewingTripId = t.tripId;
             this.screen = 'letter_modal';
             return 'paperTap';
@@ -2045,45 +4265,54 @@ export class PilotAppRenderer {
     } else {
       paintText(
         c,
-        `已累计陪水獭完整摆船 ${st.otter.completedAttempts} 局 · 初会木桨${st.otter.firstGiftClaimed ? '已收到' : '满3局或首胜送'}`,
+        '从回忆册重温三座小镇的小游戏，不占用真实到访或当日免费额度之外收益',
         box.x + box.w / 2,
-        contentTop + 34,
-        12.5,
-        '#2d463c',
-        'center',
-        600
-      );
-      paintText(
-        c,
-        '从回忆册随时陪船主重温装船，不消耗也不增加旅行到访次数',
-        box.x + box.w / 2,
-        contentTop + 62,
+        contentTop + 26,
         11.5,
-        '#6f695d',
+        '#4c554d',
         'center',
-        400
+        500
       );
-      this.drawBtn(
-        c,
-        'album_play_boat_memory',
-        '翻开回忆 · 陪水獭摆一局小船',
-        { x: box.x + 16, y: contentTop + 104, w: box.w - 32, h: 48 },
-        'primary',
-        'day',
-        () => {
-          this.engine.openOrResumeBoatGame({ isReplay: true, forceNew: true });
-          this.selectedPieceId = null;
-          this.selectedPieceRot = 0;
-          this.screen = 'boat_game';
-          this.save();
-          return 'woodKnock';
+      const memories: Array<{
+        id: string;
+        theme: 'riverbend_boat' | 'mistsong_lantern' | 'starhill_star';
+        label: string;
+      }> = [
+        {
+          id: 'album_play_boat_memory',
+          theme: 'riverbend_boat',
+          label: `河湾 · 水獭装船摆放（已玩 ${st.otter.completedAttempts} 局）`,
         },
-        13.5
-      );
+        {
+          id: 'album_play_memory_lantern',
+          theme: 'mistsong_lantern',
+          label: `雾松 · 狐狸挂灯记忆（已玩 ${st.friends.fox.completedAttempts} 局）`,
+        },
+        {
+          id: 'album_play_observe_star',
+          theme: 'starhill_star',
+          label: `星坡 · 小鹿观星观察（已玩 ${st.friends.deer.completedAttempts} 局）`,
+        },
+      ];
+      memories.forEach((m, i) => {
+        this.drawBtn(
+          c,
+          m.id,
+          m.label,
+          { x: box.x + 16, y: contentTop + 58 + i * 62, w: box.w - 32, h: 48 },
+          i === 0 ? 'primary' : 'accent_green',
+          'day',
+          () => {
+            this.openEncounterByTheme(m.theme, true);
+            return 'woodKnock';
+          },
+          12.5
+        );
+      });
     }
   }
 
-  // ==================== 7. 小院布置与木夹换片页 ====================
+  // ==================== 7. 小院布置分页（24常规 + 12朋友礼 + 结局物） ====================
 
   private renderDecorModal(c: CanvasRenderingContext2D, w: number, h: number): void {
     const st = this.engine.state;
@@ -2099,16 +4328,23 @@ export class PilotAppRenderer {
       }
     );
 
+    const pageSize = 4;
+    const totalPages = Math.max(1, Math.ceil(DECOR_CATALOG.length / pageSize));
+    const safePage = Math.max(0, Math.min(totalPages - 1, this.decorPage));
+    this.decorPage = safePage;
+    const slice = DECOR_CATALOG.slice(safePage * pageSize, safePage * pageSize + pageSize);
+
     let y = box.y + 52;
-    for (const spec of DECOR_CATALOG) {
+    for (const spec of slice) {
       const owned = st.ownedDecorIds.includes(spec.id);
       const equipped = st.equippedDecor[spec.slot] === spec.id;
-      const rowRect: Rect = { x: box.x + 14, y, w: box.w - 28, h: 52 };
+      const polished = st.polishedDecorIds.includes(spec.id);
+      const rowRect: Rect = { x: box.x + 14, y, w: box.w - 28, h: 50 };
       this.brush.drawBadge(c, rowRect, {
         materialIdx: 4,
-        tint: equipped ? '#eaf2e3' : '#f4ecdc',
+        tint: polished ? '#f8eed2' : equipped ? '#eaf2e3' : '#f4ecdc',
         tintAlpha: 0.88,
-        edgeHex: equipped ? '#5b8269' : '#cbb898',
+        edgeHex: polished ? '#d09b42' : equipped ? '#5b8269' : '#cbb898',
         radius: 9,
         shadow: false,
       });
@@ -2117,18 +4353,20 @@ export class PilotAppRenderer {
         c,
         spec.propAtlasIndex,
         rowRect.x + 26,
-        rowRect.y + 28,
-        36,
+        rowRect.y + 27,
+        34,
         false,
-        spec.id === 'decor_photo_clip' ? st.deskPhotoId : null
+        spec.id === 'decor_photo_clip' ? st.deskPhotoId : null,
+        spec.tintHex,
+        polished
       );
 
-      paintText(c, spec.name, rowRect.x + 50, rowRect.y + 17, 13, '#1e4637', 'left', 700);
+      paintText(c, `${spec.name}${polished ? ' ✦精装' : ''}`, rowRect.x + 50, rowRect.y + 16, 12.5, '#1e4637', 'left', 700);
       paintText(
         c,
         spec.caption.slice(0, w < 350 ? 11 : 15) + '…',
         rowRect.x + 50,
-        rowRect.y + 36,
+        rowRect.y + 35,
         10.5,
         '#6d6659',
         'left',
@@ -2147,7 +4385,7 @@ export class PilotAppRenderer {
         c,
         `decor_act_${spec.id}`,
         actionLabel,
-        { x: rowRect.x + rowRect.w - btnW - 8, y: rowRect.y + 4, w: btnW, h: 44 },
+        { x: rowRect.x + rowRect.w - btnW - 8, y: rowRect.y + 3, w: btnW, h: 44 },
         owned ? (equipped ? 'ghost' : 'accent_green') : spec.kind === 'regular' ? 'primary' : 'ghost',
         'day',
         () => {
@@ -2158,16 +4396,71 @@ export class PilotAppRenderer {
         },
         12
       );
-      y += 56;
+      y += 54;
     }
+
+    // 分页导航栏
+    const pageBarY = box.y + 274;
+    const navBtnW = 84;
+    this.drawBtn(
+      c,
+      'decor_prev_page',
+      '◀ 上一页',
+      { x: box.x + 14, y: pageBarY, w: navBtnW, h: 44 },
+      'ghost',
+      'day',
+      () => {
+        this.decorPage = (safePage + totalPages - 1) % totalPages;
+        return 'paperTap';
+      },
+      11.5
+    );
+    paintText(
+      c,
+      `第 ${safePage + 1}/${totalPages} 页 · 精装 ${st.polishedDecorIds.length}/24`,
+      box.x + box.w / 2,
+      pageBarY + 22,
+      11,
+      '#6d5d46',
+      'center',
+      600
+    );
+    this.drawBtn(
+      c,
+      'decor_next_page',
+      '下一页 ▶',
+      { x: box.x + box.w - 14 - navBtnW, y: pageBarY, w: navBtnW, h: 44 },
+      'ghost',
+      'day',
+      () => {
+        this.decorPage = (safePage + 1) % totalPages;
+        return 'paperTap';
+      },
+      11.5
+    );
+
+    // 精装焕新快捷入口（对当前页或已摆上的常规家具进行 60 彩纸精装焕新，延长长线收集）
+    const polishCandidate =
+      slice.find(
+        (d) =>
+          d.kind === 'regular' &&
+          st.ownedDecorIds.includes(d.id) &&
+          !st.polishedDecorIds.includes(d.id)
+      ) ??
+      DECOR_CATALOG.find(
+        (d) =>
+          d.kind === 'regular' &&
+          st.ownedDecorIds.includes(d.id) &&
+          !st.polishedDecorIds.includes(d.id)
+      );
 
     if (st.ownedDecorIds.includes('decor_photo_clip') && st.ownedPhotoIds.length > 0) {
       const curTitle = st.deskPhotoId ? ALL_PHOTOS[st.deskPhotoId]?.title ?? '风景照' : '未夹照片';
       this.drawBtn(
         c,
         'cycle_desk_photo',
-        `木夹相片：《${curTitle}》 · 点此换一张`,
-        { x: box.x + 14, y: box.y + box.h - 104, w: box.w - 28, h: 44 },
+        `木夹相片：《${curTitle}》 · 换一张`,
+        { x: box.x + 14, y: box.y + box.h - 154, w: box.w - 28, h: 44 },
         'ghost',
         'day',
         () => {
@@ -2182,27 +4475,43 @@ export class PilotAppRenderer {
       );
     }
 
+    if (polishCandidate) {
+      this.drawBtn(
+        c,
+        'decor_polish_next',
+        `✦ 精装焕新「${polishCandidate.name}」(${DECOR_POLISH_COST}彩纸)`,
+        { x: box.x + 14, y: box.y + box.h - 104, w: box.w - 28, h: 44 },
+        st.paperBalance >= DECOR_POLISH_COST ? 'secondary' : 'ghost',
+        'day',
+        () => {
+          const r = this.engine.polishDecor(polishCandidate.id);
+          this.save();
+          if (r.message) this.showToast(r.message);
+          return r.ok ? 'stampChord' : 'woodKnock';
+        },
+        w < 350 ? 11 : 12
+      );
+    }
+
     const adCheck = this.engine.canOfferAd('extra_paper');
     if (adCheck.available) {
       this.drawBtn(
         c,
         'ad_extra_paper',
-        '🎬 看一段小剧场 · 领取 30 张温润彩纸',
+        '🎬 看一段小剧场 · 领取 35 张温润彩纸',
         { x: box.x + 14, y: box.y + box.h - 54, w: box.w - 28, h: 44 },
         'accent_green',
         'day',
         () => {
-          const r = this.engine.performSimulatedAd('extra_paper', 'completed');
-          this.save();
-          if (r.message) this.showToast(r.message);
+          this.triggerRewardedAd('extra_paper');
           return 'stampChord';
         },
         12.5
       );
-    } else if (!st.settings.bypassFirstDayAdGuard && st.ownedDecorIds.length < 4) {
+    } else if (!st.settings.bypassFirstDayAdGuard && st.ownedDecorIds.length < 24) {
       paintText(
         c,
-        '首日安静陪伴保护中 · 驿站加赠小剧场将于明日开放（可在设置中调校）',
+        '前 15 分钟安静体验中 · 可选驿站小剧场稍后开放',
         box.x + box.w / 2,
         box.y + box.h - 28,
         10.5,
@@ -2213,17 +4522,22 @@ export class PilotAppRenderer {
     }
   }
 
-  // ==================== 8. 访客册与水獭首次做客场景 ====================
+  // ==================== 8. 六位朋友访客册与做客场景 ====================
 
   private renderVisitModal(c: CanvasRenderingContext2D, w: number, h: number): void {
     const st = this.engine.state;
     const activeVisit = st.activeVisit;
 
     if (activeVisit) {
+      const fid = activeVisit.friendId;
+      const meta = FRIENDS_CATALOG[fid];
+      const dlg = FRIEND_DIALOGUES[fid];
+      const fState = st.friends[fid];
       const hostName = CAT_PROFILES[activeVisit.hostCatId].name;
+      const illustId = `illust_${fid}_visit`;
       const title = activeVisit.isReplay
-        ? `做客回忆（${st.otter.visitDateStr ?? ''} · 接待猫：${hostName}）`
-        : `水獭船主来小院做客 · ${hostName}在家接待`;
+        ? `做客回忆（${fState.visitDateStr ?? ''} · 接待猫：${hostName}）`
+        : `${meta.name}来小院做客 · ${hostName}在家接待`;
       const box = this.drawModalSheet(c, w, h, 508, title, 'close_visit_scene', () => {
         this.engine.closeVisitScene();
         this.screen = 'courtyard';
@@ -2231,18 +4545,17 @@ export class PilotAppRenderer {
       });
 
       const artW = box.w - 32;
-      const artH = Math.round(artW * 0.66);
+      const artH = Math.round(artW * 0.62);
       this.brush.drawPhotoOrIllust(
         c,
         { x: box.x + 16, y: box.y + 52, w: artW, h: artH },
         null,
-        'illust_otter_visit'
+        illustId
       );
 
       let ty = box.y + 52 + artH + 20;
-      const speech = activeVisit.heading
-        ? OTTER_DIALOGUES.visitHeadingReply[activeVisit.heading]
-        : OTTER_DIALOGUES.visitIntro;
+      const chosenOpt = dlg.visitChoices.find((ch) => ch.id === activeVisit.heading);
+      const speech = chosenOpt ? chosenOpt.replyText : dlg.visitIntro;
       const lines = wrapChineseLines(c, speech, artW, 13);
       for (const ln of lines.slice(0, 3)) {
         paintText(c, ln, box.x + 16, ty, 13, '#223b32', 'left', 400);
@@ -2250,9 +4563,10 @@ export class PilotAppRenderer {
       }
 
       if (activeVisit.completed && activeVisit.heading) {
+        const cap = ILLUSTRATIONS[illustId]?.caption ?? '';
         paintText(
           c,
-          `合影题注：「${ILLUSTRATIONS.illust_otter_visit.caption}」`,
+          `合影题注：「${cap}」`,
           box.x + 16,
           ty + 4,
           11.5,
@@ -2263,7 +4577,7 @@ export class PilotAppRenderer {
         this.drawBtn(
           c,
           'finish_visit_scene',
-          '收好小木船与合影 · 送别船主',
+          `收好${meta.familiarGiftName}与合影 · 送别朋友`,
           { x: box.x + 16, y: box.y + box.h - 58, w: artW, h: 46 },
           'primary',
           'day',
@@ -2273,78 +4587,106 @@ export class PilotAppRenderer {
             this.save();
             return 'stampChord';
           },
-          13.5
+          13
         );
       } else {
         const halfW = Math.floor((artW - 8) / 2);
-        this.drawBtn(
-          c,
-          'visit_heading_casement',
-          '船头朝窗',
-          { x: box.x + 16, y: box.y + box.h - 58, w: halfW, h: 46 },
-          'accent_green',
-          'day',
-          () => {
-            const r = this.engine.chooseVisitBoatHeading('casement');
-            this.save();
-            if (r.receivedBoat) this.showToast('收到熟识礼「手作小木船」与来访合影！');
-            return 'stampChord';
-          },
-          13.5
-        );
-        this.drawBtn(
-          c,
-          'visit_heading_door',
-          '船头朝院门',
-          { x: box.x + 24 + halfW, y: box.y + box.h - 58, w: halfW, h: 46 },
-          'primary',
-          'day',
-          () => {
-            const r = this.engine.chooseVisitBoatHeading('door');
-            this.save();
-            if (r.receivedBoat) this.showToast('收到熟识礼「手作小木船」与来访合影！');
-            return 'stampChord';
-          },
-          13.5
-        );
+        dlg.visitChoices.forEach((choice, idx) => {
+          this.drawBtn(
+            c,
+            `visit_heading_${choice.id}`,
+            choice.label,
+            { x: box.x + 16 + idx * (halfW + 8), y: box.y + box.h - 58, w: halfW, h: 46 },
+            idx === 0 ? 'accent_green' : 'primary',
+            'day',
+            () => {
+              const r = this.engine.chooseFriendVisitChoice(choice.id);
+              this.save();
+              if (r.receivedGift) this.showToast(`收到熟识礼「${r.giftName}」与来访合影！`);
+              return 'stampChord';
+            },
+            w < 350 ? 11.5 : 13
+          );
+        });
       }
       return;
     }
 
-    const box = this.drawModalSheet(c, w, h, 420, '喵村访客册 · 河湾水獭船主', 'close_visit_modal', () => {
-      this.screen = 'courtyard';
+    const fid = this.visitFriendId;
+    const meta = FRIENDS_CATALOG[fid];
+    const fState = st.friends[fid];
+    const dlg = FRIEND_DIALOGUES[fid];
+    const box = this.drawModalSheet(
+      c,
+      w,
+      h,
+      Math.min(h - 20, 490),
+      `喵村访客册 · ${meta.name}`,
+      'close_visit_modal',
+      () => {
+        this.screen = 'courtyard';
+      }
+    );
+
+    // 顶部 3×2 六位朋友选择网格（每格 >= 84×44px）
+    const friendList = Object.values(FRIENDS_CATALOG);
+    const fColW = Math.floor((box.w - 44) / 3);
+    friendList.forEach((fm, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const sel = fm.id === fid;
+      const fst = st.friends[fm.id];
+      const badgeMark = fst.familiarUnlocked && !fst.firstVisitCompleted ? '✦' : fst.firstVisitCompleted ? '✓' : '';
+      const shortName = fm.name.slice(0, 2);
+      this.drawBtn(
+        c,
+        `visit_pick_${fm.id}`,
+        `${shortName}·${fm.townName.slice(0, 2)}${badgeMark}`,
+        { x: box.x + 16 + col * (fColW + 6), y: box.y + 52 + row * 50, w: fColW, h: 44 },
+        sel ? 'accent_green' : 'ghost',
+        'day',
+        () => {
+          this.visitFriendId = fm.id;
+          return 'paperTap';
+        },
+        11
+      );
     });
 
-    const visits = st.otter.visitedTripIds.length;
-    const plays = st.otter.completedAttempts;
-    let y = box.y + 66;
-    paintText(c, `真实到访河湾：${visits} / 3 趟`, box.x + 18, y, 13.5, '#1e4637', 'left', 600);
-    y += 24;
-    paintText(c, `完整参与装船：${plays} / 1 局`, box.x + 18, y, 13.5, '#1e4637', 'left', 600);
-    y += 24;
+    const visits = fState.visitedTripIds.length;
+    const plays = fState.completedAttempts;
+    let y = box.y + 166;
+    paintText(c, `真实到访${meta.townName}：${visits} / 3 趟`, box.x + 18, y, 13, '#1e4637', 'left', 600);
+    y += 22;
+    if (meta.minigameTheme) {
+      paintText(c, `参与${meta.minigameLabel.split('（')[0]}：${plays} / 1 局`, box.x + 18, y, 13, '#1e4637', 'left', 600);
+      y += 22;
+    }
     paintText(
       c,
-      `朋友礼物：小木桨［${st.otter.firstGiftClaimed ? '已得' : '未得'}］ · 手作小木船［${st.otter.firstVisitCompleted ? '已得' : '做客送'}］`,
+      `礼物：${meta.firstGiftName}［${fState.firstGiftClaimed ? '已得' : '未得'}］ · ${meta.familiarGiftName}［${fState.firstVisitCompleted ? '已得' : '做客送'}］`,
       box.x + 18,
       y,
-      12,
+      11.5,
       '#685f50',
       'left',
       500
     );
 
-    y += 34;
-    const noteText = st.otter.familiarUnlocked
-      ? OTTER_DIALOGUES.inviteNote
-      : '「常去河湾走走（满3趟真实到访）并陪船主摆过一局行李后，船主就会捎信来喵村做客。」';
-    const nLines = wrapChineseLines(c, noteText, box.w - 36, 13);
-    nLines.forEach((ln, i) => {
-      paintText(c, ln, box.x + 18, y + i * 20, 13, '#33483f', 'left', 400);
+    y += 28;
+    const noteText = fState.familiarUnlocked
+      ? dlg.inviteNote
+      : meta.minigameTheme
+        ? `「常去${meta.townName}走走（满3趟真实到访）并陪他玩过一局后，就会捎信来喵村做客。」`
+        : `「常去${meta.townName}走走（满3趟真实到访），${meta.name}就会带上伴手礼来小院做客。」`;
+    const nLines = wrapChineseLines(c, noteText, box.w - 36, 12.5);
+    nLines.slice(0, 3).forEach((ln, i) => {
+      paintText(c, ln, box.x + 18, y + i * 19, 12.5, '#33483f', 'left', 400);
     });
 
-    const btnY = box.y + box.h - 60;
-    if (st.otter.firstVisitCompleted) {
-      const hostCat = st.otter.hostCatId ? CAT_PROFILES[st.otter.hostCatId].name : '小橘';
+    const btnY = box.y + box.h - 58;
+    if (fState.firstVisitCompleted) {
+      const hostCat = fState.hostCatId ? CAT_PROFILES[fState.hostCatId].name : '小橘';
       this.drawBtn(
         c,
         'replay_otter_visit',
@@ -2353,22 +4695,22 @@ export class PilotAppRenderer {
         'accent_green',
         'day',
         () => {
-          this.engine.startOtterVisit(true);
+          this.engine.startFriendVisit(fid, true);
           return 'paperTap';
         },
         13
       );
-    } else if (st.otter.familiarUnlocked) {
+    } else if (fState.familiarUnlocked) {
       const away = Boolean(st.activeTrip);
       this.drawBtn(
         c,
         'invite_otter_now',
-        away ? '等猫回家结算后再请他来' : '请水獭船主来小院坐坐',
+        away ? '等猫回家结算后再请他来' : `请${meta.name}来小院坐坐`,
         { x: box.x + 16, y: btnY, w: box.w - 32, h: 46 },
         away ? 'ghost' : 'primary',
         'day',
         () => {
-          const r = this.engine.startOtterVisit(false);
+          const r = this.engine.startFriendVisit(fid, false);
           this.save();
           if (!r.ok && r.message) this.showToast(r.message);
           return r.ok ? 'lanternChime' : 'paperTap';

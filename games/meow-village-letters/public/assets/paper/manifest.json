@@ -1,6 +1,26 @@
 {
-  "style": "matte-wool-felt-product-v3",
+  "style": "matte-wool-felt-commercial-v1",
   "assets": [
+    {
+      "file": "bambooshade-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 173352,
+      "sha256": "0f8f9175125022113ae930ed4aeb007422faa57ea6f0f5800a706f514af77158"
+    },
+    {
+      "file": "breezeport-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 187468,
+      "sha256": "856e86e7779a6a553e6a4fdfa8152b766e7208d8f0df6e00c7df40da98521d5a"
+    },
     {
       "file": "cat-heads-paper-cut.webp",
       "size": [
@@ -42,6 +62,36 @@
       "sha256": "c237a46549d8b670cc1131c14187092725b45c67f68548ce8be1012696bee33b"
     },
     {
+      "file": "island-coral.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 78780,
+      "sha256": "6f657a07d3ef342cd47dc17eddba1f45eb7ff183e29ac43c3cc7550e80b63b60"
+    },
+    {
+      "file": "island-lotus.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 102464,
+      "sha256": "a66b3ce0236049615d5340ff2d051c773f1c0c6c386e3006f7ca2a3732a41f24"
+    },
+    {
+      "file": "island-onsen.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 93738,
+      "sha256": "bb2b2cf77557b995f33262a94d0a1a2cd91dbf109dd15c384f40c7ba0f9dd1b5"
+    },
+    {
       "file": "materials.webp",
       "size": [
         1024,
@@ -60,6 +110,16 @@
       "mode": "RGB",
       "bytes": 111014,
       "sha256": "570ca266463e12153a63dde993cda69fbbd187451bb7b044818aa26d0b9d95c7"
+    },
+    {
+      "file": "npc-heads-felt.webp",
+      "size": [
+        1024,
+        768
+      ],
+      "mode": "RGBA",
+      "bytes": 84678,
+      "sha256": "96fcdfe530c96192fce7d2b915f73155014964858adfb04c710a430349654804"
     },
     {
       "file": "riverbend-diorama.webp",
@@ -92,6 +152,26 @@
       "sha256": "4c7ece8701967d2502154d656f3720c3dec57ab24a68c517d2edce1f0c049891"
     },
     {
+      "file": "room-cats-six-companions.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "bytes": 133308,
+      "sha256": "4a0b3102a851a70768c2b966c48bc11b42d34b2582d71df9d6dd626823639a85"
+    },
+    {
+      "file": "starhill-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 135130,
+      "sha256": "0ce72e68eff219b25155924fff921f9e9a601c2c4f8d8fe51938a46f3611cf61"
+    },
+    {
       "file": "story-momo-prints.webp",
       "size": [
         640,
@@ -122,6 +202,36 @@
       "sha256": "f8f53429f3e68248bd4474b8f5690db0b2bf9f187da031d6cbfcf092cb7378c9"
     },
     {
+      "file": "title-cover-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 123196,
+      "sha256": "341fc5e3e3aa12246e0e8be27912673062b4156df06a41ea72ab1f6c2aabe214"
+    },
+    {
+      "file": "wheatfield-diorama.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 221174,
+      "sha256": "cf089a95faef5ac6aff774e40ded4a16e87a3bb80ed9c311b26510e7a78cccf3"
+    },
+    {
+      "file": "world-distant-mist.webp",
+      "size": [
+        900,
+        300
+      ],
+      "mode": "RGBA",
+      "bytes": 50848,
+      "sha256": "75ea5b9d74d421274d1d6992a7fe595dff96dac11d26e1ea6e9c6aac9845c51a"
+    },
+    {
       "file": "world-map-felt.webp",
       "size": [
         720,
@@ -130,7 +240,67 @@
       "mode": "RGB",
       "bytes": 205874,
       "sha256": "d2d6fbec34f3747543245d4ddb0122e0536dd6dee4ee289e7d0bf38e265e16a2"
+    },
+    {
+      "file": "letter-envelope.webp",
+      "size": [
+        720,
+        480
+      ],
+      "mode": "RGBA",
+      "bytes": 71540,
+      "sha256": "bc83732d96687324e796128efb58accdf25b6cedeed632b18d0c3f9a7fcf7577"
+    },
+    {
+      "file": "felt-doorstep.webp",
+      "size": [
+        720,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 119530,
+      "sha256": "6782ef07acbdf8df39f91409d3046d7e8971776e3a8f3081a106c3c3ae4a42f7"
+    },
+    {
+      "file": "wrap-cloth.webp",
+      "size": [
+        288,
+        240
+      ],
+      "mode": "RGBA",
+      "bytes": 10154,
+      "sha256": "e2c8dd487ed10d8ac2f3ec9feff4b03e1fa5807802e8fd3362214f19547598e0"
+    },
+    {
+      "file": "open-courtyard-gate.webp",
+      "size": [
+        640,
+        960
+      ],
+      "mode": "RGB",
+      "bytes": 133838,
+      "sha256": "92612acc8509b7654bb3327c3ec6e41981d12aba584a82fcf7c93fabf198207f"
+    },
+    {
+      "file": "xiaoju-sendoff.webp",
+      "size": [
+        672,
+        784
+      ],
+      "mode": "RGBA",
+      "bytes": 152256,
+      "sha256": "07ab8df453200bb6a709b99f387206ccfeac930dba10730637ff45504a445f8f"
+    },
+    {
+      "file": "xiaoju-raincoat.webp",
+      "size": [
+        672,
+        784
+      ],
+      "mode": "RGBA",
+      "bytes": 175402,
+      "sha256": "91b0df40a2eb41a3e00c1268506fee259931327aabb24fd9ae2c87e077a43433"
     }
   ],
-  "totalBytes": 1198674
+  "totalBytes": 3245530
 }

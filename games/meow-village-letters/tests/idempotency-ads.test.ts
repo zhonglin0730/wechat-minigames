@@ -5,7 +5,7 @@ import { MeowVillageEngine } from '../src/core/engine.ts';
 import { loadSaveState, SAVE_STORAGE_KEY } from '../src/platform/storage.ts';
 import { PilotAppRenderer } from '../src/render/pilot-app.ts';
 
-test('归家结算与模拟激励视频频控、24h保护、目录集齐关闭及待恢复奖励幂等', () => {
+test('归家结算与模拟激励视频频控、15分钟安静保护、目录集齐关闭及待恢复奖励幂等', () => {
   let now = Date.UTC(2026, 4, 10, 1, 0, 0);
   const clock = { nowMs: () => now };
   const engine = new MeowVillageEngine(clock);
@@ -23,12 +23,17 @@ test('归家结算与模拟激励视频频控、24h保护、目录集齐关闭�
   engine.settleActiveTrip();
   assert.equal(engine.state.paperBalance, 100);
 
-  // 1. 新账户首 24 小时保护期默认不开放广告
-  assert.equal(engine.canOfferAd('extra_paper').available, false);
-  assert.equal(engine.canOfferAd('extra_paper').reason, 'first_24h_protection');
+  // 如果时间尚未跨过新手 15 分钟保护期，默认不开放广告（上方已过 2.1h，这里专门验证刚完成教学但未满 15m 的账户）
+  const freshNow = Date.UTC(2026, 4, 10, 1, 0, 0);
+  let freshTime = freshNow;
+  const onboardingEngine = new MeowVillageEngine({ nowMs: () => freshTime });
+  onboardingEngine.startTrip();
+  freshTime += 95_000;
+  onboardingEngine.settleActiveTrip();
+  assert.equal(onboardingEngine.canOfferAd('extra_paper').available, false);
+  assert.equal(onboardingEngine.canOfferAd('extra_paper').reason, 'onboarding_protection');
 
-  // 推进超过 24 小时进入下一自然日
-  now += 25 * 3600 * 1000;
+  // 原测试主引擎已过 2.1h > 15 分钟，已出安静保护期
   assert.equal(engine.canOfferAd('extra_paper').available, true);
 
   // 2. 加载失败不计展示次数
@@ -47,16 +52,16 @@ test('归家结算与模拟激励视频频控、24h保护、目录集齐关闭�
 
   const recoveredCount = engine.recoverPendingAdRewards();
   assert.equal(recoveredCount, 1);
-  assert.equal(engine.state.paperBalance, 130);
+  assert.equal(engine.state.paperBalance, 135);
   assert.equal(engine.recoverPendingAdRewards(), 0);
-  assert.equal(engine.state.paperBalance, 130);
+  assert.equal(engine.state.paperBalance, 135);
 
-  // 4. 120 秒冷却期内拦截另一广告位
+  // 4. 90 秒冷却期内拦截另一广告位
   now += 30_000;
   assert.equal(engine.canOfferAd('extra_photo').available, false);
-  assert.equal(engine.canOfferAd('extra_photo').reason, 'cooldown_120s');
+  assert.equal(engine.canOfferAd('extra_photo').reason, 'cooldown_90s');
 
-  now += 100_000;
+  now += 65_000;
   assert.equal(engine.canOfferAd('extra_photo').available, true);
   const photoAd = engine.performSimulatedAd('extra_photo', 'completed');
   assert.equal(photoAd.ok, true);
@@ -68,7 +73,7 @@ test('归家结算与模拟激励视频频控、24h保护、目录集齐关闭�
       engine.state.ownedPhotoIds.push(p.id);
     }
   }
-  now += 150_000;
+  now += 100_000;
   assert.equal(engine.canOfferAd('extra_photo').available, false);
   assert.equal(engine.canOfferAd('extra_photo').reason, 'photo_pool_completed');
 });

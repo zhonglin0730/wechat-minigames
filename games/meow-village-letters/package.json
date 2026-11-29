@@ -7,6 +7,8 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "build:wechat": "node scripts/build.mjs",
+    "wechat:upload": "node ../../shared/wechat-upload.mjs --project dist-wechat --title 喵村来信 --main-budget 262144 --subpackage-budget 2097152",
+    "verify:wechat-capsule": "node ../../shared/wechat-browser-sim.mjs --serve-dir dist --out artifacts/wechat-capsule-390.png --controls-expr \"window.__MVL_PILOT__?.getButtons?.()||[]\"",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check:isolation": "node scripts/check-isolation.mjs"
   }

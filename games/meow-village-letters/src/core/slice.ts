@@ -683,3 +683,214 @@ export function computeHudLayout(
 export function hitRect(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 }
+
+export interface FullTownScenicSpec {
+  id: 'riverbend' | 'mistsong' | 'wheatfield' | 'bambooshade' | 'breezeport' | 'starhill';
+  name: string;
+  subtitles: Record<TimeMood, string>;
+  catAnchor: Point;
+  lanterns: LanternSpec[];
+  spots: Array<{
+    id: string;
+    trackLabel: string;
+    dotColor: string;
+    anchor: Point;
+    pillOffset: Point;
+    note: string;
+    sound: SoundCue;
+  }>;
+}
+
+export const ALL_TOWN_SCENIC_SPECS: Record<FullTownScenicSpec['id'], FullTownScenicSpec> = {
+  riverbend: {
+    id: 'riverbend',
+    name: TOWNS.riverbend.name,
+    subtitles: TOWNS.riverbend.subtitles,
+    catAnchor: TOWNS.riverbend.catAnchor,
+    lanterns: TOWNS.riverbend.lanterns,
+    spots: TOWNS.riverbend.spots,
+  },
+  mistsong: {
+    id: 'mistsong',
+    name: TOWNS.mistsong.name,
+    subtitles: TOWNS.mistsong.subtitles,
+    catAnchor: TOWNS.mistsong.catAnchor,
+    lanterns: TOWNS.mistsong.lanterns,
+    spots: TOWNS.mistsong.spots,
+  },
+  wheatfield: {
+    id: 'wheatfield',
+    name: '麦穗镇',
+    subtitles: {
+      dawn: '麦浪晨曦 · 14°C · 第一炉面包刚揉好',
+      day: '暖阳晒麦 · 19°C · 面包窑飘出白饼香',
+      night: '磨坊守夜 · 13°C · 风车檐下留一盏炉火',
+    },
+    catAnchor: { x: 0.45, y: 0.56 },
+    lanterns: [
+      { id: 'wf-oven', pos: { x: 0.70, y: 0.36 }, radius: 94, kind: 'hearth' },
+      { id: 'wf-windmill', pos: { x: 0.25, y: 0.16 }, radius: 66, kind: 'casement' },
+      { id: 'wf-mill', pos: { x: 0.71, y: 0.69 }, radius: 74, kind: 'casement' },
+    ],
+    spots: [
+      {
+        id: 'wf_windmill',
+        trackLabel: '老木风车',
+        dotColor: '#b57b42',
+        anchor: { x: 0.24, y: 0.17 },
+        pillOffset: { x: 0.04, y: 0.02 },
+        note: '木叶风翼顺风转得不紧不慢，栏杆旁堆着晒透的金麦束。',
+        sound: 'woodKnock',
+      },
+      {
+        id: 'wf_oven',
+        trackLabel: '兔子面包窑',
+        dotColor: '#d45a32',
+        anchor: { x: 0.66, y: 0.38 },
+        pillOffset: { x: -0.08, y: 0.02 },
+        note: '红砖炉口跳着暖橙火苗，长木桌上刚摆满热烘烘脆皮圆面包。',
+        sound: 'paperTap',
+      },
+      {
+        id: 'wf_watermill',
+        trackLabel: '水轮磨坊',
+        dotColor: '#4c7682',
+        anchor: { x: 0.56, y: 0.70 },
+        pillOffset: { x: -0.05, y: -0.04 },
+        note: '清澈小溪带动橡木水轮哗啦转圈，石拱桥上刚好望见麦粉窗口。',
+        sound: 'ripple',
+      },
+    ],
+  },
+  bambooshade: {
+    id: 'bambooshade',
+    name: '竹影镇',
+    subtitles: {
+      dawn: '竹梢露青 · 12°C · 溪涧晨雾轻飘',
+      day: '林风沙沙 · 17°C · 纸架晾满手工竹纸',
+      night: '茶寮夜煮 · 12°C · 小泥炉温着青竹茶',
+    },
+    catAnchor: { x: 0.40, y: 0.68 },
+    lanterns: [
+      { id: 'bs-tea', pos: { x: 0.21, y: 0.50 }, radius: 88, kind: 'hearth' },
+      { id: 'bs-rack', pos: { x: 0.73, y: 0.34 }, radius: 76, kind: 'lantern' },
+    ],
+    spots: [
+      {
+        id: 'bs_tea',
+        trackLabel: '竹林茶寮',
+        dotColor: '#c8603a',
+        anchor: { x: 0.22, y: 0.49 },
+        pillOffset: { x: 0.05, y: 0.04 },
+        note: '熊猫茶师守着泥炉煨一壶鲜茶，竹棚苇席垂下最适午歇的一方荫凉。',
+        sound: 'paperTap',
+      },
+      {
+        id: 'bs_bridge',
+        trackLabel: '青竹拱桥',
+        dotColor: '#467d57',
+        anchor: { x: 0.63, y: 0.56 },
+        pillOffset: { x: -0.06, y: -0.04 },
+        note: '弯弯青竹扎起的拱桥横过碧绿山涧，桥下鹅卵石水纹亮晶晶的。',
+        sound: 'woodKnock',
+      },
+      {
+        id: 'bs_rack',
+        trackLabel: '木制晒纸架',
+        dotColor: '#a89474',
+        anchor: { x: 0.74, y: 0.33 },
+        pillOffset: { x: -0.06, y: 0.04 },
+        note: '晒满手工棉竹纸的高架被林风吹得轻晃，凑近能闻见鲜竹清味。',
+        sound: 'lanternChime',
+      },
+    ],
+  },
+  breezeport: {
+    id: 'breezeport',
+    name: '晚风港',
+    subtitles: {
+      dawn: '浅滩潮退 · 14°C · 灯塔余光照着栈板',
+      day: '海风温和 · 18°C · 旧货摊亮出小铜铃',
+      night: '海岬领航 · 14°C · 红白灯塔旋转金光',
+    },
+    catAnchor: { x: 0.47, y: 0.68 },
+    lanterns: [
+      { id: 'bp-lighthouse', pos: { x: 0.31, y: 0.14 }, radius: 100, kind: 'lantern' },
+      { id: 'bp-pier', pos: { x: 0.56, y: 0.43 }, radius: 84, kind: 'lantern' },
+      { id: 'bp-stall', pos: { x: 0.72, y: 0.62 }, radius: 78, kind: 'lantern' },
+    ],
+    spots: [
+      {
+        id: 'bp_lighthouse',
+        trackLabel: '红白海角灯塔',
+        dotColor: '#c84b31',
+        anchor: { x: 0.32, y: 0.16 },
+        pillOffset: { x: 0.06, y: 0.04 },
+        note: '海豹守塔人每日擦亮的石砌圆灯塔，站在岩顶能望整条白浪浅滩。',
+        sound: 'lanternChime',
+      },
+      {
+        id: 'bp_pier',
+        trackLabel: '木栈码头',
+        dotColor: '#8d6442',
+        anchor: { x: 0.37, y: 0.53 },
+        pillOffset: { x: 0.04, y: -0.04 },
+        note: '拴着粗麻绳的木桩旁泊着小划船，随温柔浪花啪嗒轻拍。',
+        sound: 'ripple',
+      },
+      {
+        id: 'bp_stall',
+        trackLabel: '浣熊旧货木摊',
+        dotColor: '#cfa042',
+        anchor: { x: 0.74, y: 0.63 },
+        pillOffset: { x: -0.06, y: -0.04 },
+        note: '黄布篷下排着打磨发亮的铜钟、玻璃瓶和装旧物信件的松木匣。',
+        sound: 'woodKnock',
+      },
+    ],
+  },
+  starhill: {
+    id: 'starhill',
+    name: '星坡镇',
+    subtitles: {
+      dawn: '晓雾山径 · 10°C · 观星铜顶刚合上天窗',
+      day: '山风习习 · 16°C · 风车台阶晒着野菊花',
+      night: '观星暮夜 · 11°C · 青铜望远镜指向星座',
+    },
+    catAnchor: { x: 0.46, y: 0.72 },
+    lanterns: [
+      { id: 'sh-obs', pos: { x: 0.73, y: 0.24 }, radius: 92, kind: 'casement' },
+      { id: 'sh-mill', pos: { x: 0.70, y: 0.52 }, radius: 80, kind: 'casement' },
+      { id: 'sh-post', pos: { x: 0.76, y: 0.72 }, radius: 84, kind: 'lantern' },
+    ],
+    spots: [
+      {
+        id: 'sh_obs',
+        trackLabel: '坡顶观星台',
+        dotColor: '#486c7a',
+        anchor: { x: 0.72, y: 0.21 },
+        pillOffset: { x: -0.08, y: 0.04 },
+        note: '鹿观星师守在青铜穹顶与亮黄铜望远镜前，随时帮旅伴认清整夜星群。',
+        sound: 'lanternChime',
+      },
+      {
+        id: 'sh_windmill',
+        trackLabel: '石砌小风车',
+        dotColor: '#a88458',
+        anchor: { x: 0.67, y: 0.48 },
+        pillOffset: { x: -0.08, y: 0.02 },
+        note: '四片亚麻木风翼绕着半山台阶缓缓转动，窗口夜灯一直亮到后半夜。',
+        sound: 'woodKnock',
+      },
+      {
+        id: 'sh_postbox',
+        trackLabel: '山坡老木邮筒',
+        dotColor: '#c84b31',
+        anchor: { x: 0.71, y: 0.76 },
+        pillOffset: { x: -0.08, y: -0.04 },
+        note: '鼯鼠邮差每夜从这个绿红相间的老木邮筒启程，替八猫捎出远方跨夜来信。',
+        sound: 'paperTap',
+      },
+    ],
+  },
+};

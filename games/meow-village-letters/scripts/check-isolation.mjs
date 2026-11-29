@@ -10,6 +10,8 @@ const forbidden = [
   /\bHTMLCanvasElement\b/,
   /\bCanvasRenderingContext2D\b/,
   /\bwx\b/,
+  /\bfetch\s*\(/,
+  /\bXMLHttpRequest\b/,
   /\brequestAnimationFrame\b/,
 ];
 
@@ -23,4 +25,9 @@ for (const file of files) {
   }
 }
 
-console.log(`隔离检查通过：${files.length} 个 core 模块无平台 API 引用`);
+const renderDir = resolve(import.meta.dirname, '../src/render');
+for (const file of (await readdir(renderDir)).filter(f => f.endsWith('.ts'))) {
+  const source = await readFile(resolve(renderDir,file), 'utf8');
+  if (/\.(?:roundRect|ellipse)\s*\(/.test(source)) throw new Error(`画布模块 ${file} 使用了不兼容的路径方法`);
+}
+console.log(`隔离检查通过：${files.length} 个 core 模块无平台 API 引用，画布路径兼容检查通过`);

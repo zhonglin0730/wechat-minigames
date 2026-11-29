@@ -1,5 +1,14 @@
-// 《喵村来信》4×4 摆放题纯 TS 规则与 DFS 全解枚举求解器
-import type { Cell, PlacedPiece, PlacementPuzzle, PuzzlePieceSpec } from './types.ts';
+// 《喵村来信》三大底层规则纯 TS 自动校验器与 4×4 DFS 求解器
+import type {
+  Cell,
+  MemoryPuzzle,
+  ObservationRound,
+  ObservationPuzzle,
+  PlacedPiece,
+  PlacementPuzzle,
+  PuzzlePieceSpec,
+  StarGraphSpec,
+} from './types.ts';
 
 export function cellKey(c: Cell): string {
   return `${c.r},${c.c}`;
@@ -58,6 +67,7 @@ export function isPlacementValid(
   }
 
   const targetSet = new Set(puzzle.targetRegion.map(cellKey));
+  const blockedSet = new Set((puzzle.blocked ?? []).map(cellKey));
   const usedSet = new Set<string>();
   for (const ex of existingPlacements) {
     if (ex.pieceId === placed.pieceId) continue;
@@ -74,7 +84,7 @@ export function isPlacementValid(
       return { ok: false, reason: 'out_of_bounds' };
     }
     const k = cellKey(c);
-    if (!targetSet.has(k)) {
+    if (!targetSet.has(k) || blockedSet.has(k)) {
       return { ok: false, reason: 'off_mat' };
     }
     if (usedSet.has(k)) {
@@ -104,12 +114,12 @@ export interface SolvedPuzzleReport {
 }
 
 function rotationStepsCost(rot: 0 | 1 | 2 | 3): number {
-  // 玩家每次点「转向」顺时针转 90 度（若 1x2 对称块转 1 次即等价竖向）
   return rot;
 }
 
 export function solvePlacementPuzzle(puzzle: PlacementPuzzle): SolvedPuzzleReport {
-  const targetSet = new Set(puzzle.targetRegion.map(cellKey));
+  const blockedSet = new Set((puzzle.blocked ?? []).map(cellKey));
+  const targetSet = new Set(puzzle.targetRegion.map(cellKey).filter((k) => !blockedSet.has(k)));
   const solutionsBySignature = new Map<string, { placements: PlacedPiece[]; moves: number }>();
 
   const current: PlacedPiece[] = [];
@@ -117,7 +127,6 @@ export function solvePlacementPuzzle(puzzle: PlacementPuzzle): SolvedPuzzleRepor
 
   function dfs(idx: number): void {
     if (idx === puzzle.pieces.length) {
-      // 以每件有身份行李最终占格集合生成唯一解签名（忽略摆放先后顺序与对称旋转号）
       const sigParts: string[] = [];
       let totalMoves = 0;
       for (let i = 0; i < puzzle.pieces.length; i++) {
@@ -189,15 +198,10 @@ export function solvePlacementPuzzle(puzzle: PlacementPuzzle): SolvedPuzzleRepor
     solutions: all.map((a) => a.placements),
     solutionCount: all.length,
     minMoves,
-    // 摆放规则允许随时点起已放行李、永久免费撤销与重置，因此不存在不可逆死局
     deadEndCount: 0,
   };
 }
 
-/**
- * 为玩家当前盘面计算一个真实可通向胜利的「船主指路」提示位置：
- * 优先延续玩家目前已摆放兼容的拼片；若玩家当前摆法与所有解冲突，则给出最优解中的第一件未就位拼片。
- */
 export function findHintForAttempt(
   puzzle: PlacementPuzzle,
   currentPlacements: PlacedPiece[]
@@ -211,7 +215,6 @@ export function findHintForAttempt(
     return a === b;
   }
 
-  // 优先找兼容当前全部已放置行李的解
   const compatible = report.solutions.find((sol) =>
     currentPlacements.every((cur) => {
       const spec = puzzle.pieces.find((p) => p.id === cur.pieceId);
@@ -235,20 +238,73 @@ export function findHintForAttempt(
   return chosenSol[0] ?? null;
 }
 
-export function computePuzzleFingerprint(puzzles: PlacementPuzzle[]): string {
-  // 纯 TS FNV-1a 64-bit hex 确定性指纹（零 node:crypto 依赖以保证 core 在浏览器/微信同构运行）
-  const canonical = JSON.stringify(
-    puzzles.map((p) => ({
-      id: p.id,
-      v: p.contentVersion,
-      t: p.targetRegion.map(cellKey).sort(),
-      p: p.pieces.map((pc) => ({
-        id: pc.id,
-        rot: pc.canRotate,
-        s: shapeSignature(pc.baseShape),
-      })),
-    }))
-  );
+// ==================== 记忆题自动校验 ====================
+
+export function validateMemoryPuzzle(puzzle: MemoryPuzzle): { ok: boolean; reason?: string } {
+  if (puzzle.options.length !== 6 || new Set(puzzle.options).size !== 6) {
+    return { ok: false, reason: 'options_must_be_6_unique' };
+  }
+  if (
+    puzzle.targetItemIds.length < 2 ||
+    puzzle.targetItemIds.length > 3 ||
+    puzzle.targetItemIds.length !== puzzle.positions.length
+  ) {
+    return { ok: false, reason: 'target_position_length_mismatch' };
+  }
+  if (new Set(puzzle.targetItemIds).size !== puzzle.targetItemIds.length) {
+    return { ok: false, reason: 'duplicate_targets' };
+  }
+  if (new Set(puzzle.positions).size !== puzzle.positions.length) {
+    return { ok: false, reason: 'duplicate_positions' };
+  }
+  for (const pos of puzzle.positions) {
+    if (pos < 0 || pos > 3) return { ok: false, reason: 'invalid_hook_slot' };
+  }
+  for (const tid of puzzle.targetItemIds) {
+    if (!puzzle.options.includes(tid)) return { ok: false, reason: 'target_not_in_options' };
+  }
+  if (puzzle.displayMs !== 4000 || puzzle.replayBudget !== 1) {
+    return { ok: false, reason: 'spec_timing_or_replay_mismatch' };
+  }
+  return { ok: true };
+}
+
+// ==================== 观察题星群签名与校验 ====================
+
+export function starGraphSignature(graph: StarGraphSpec): string {
+  const nStr = graph.nodes.map((n) => `${n.x.toFixed(2)},${n.y.toFixed(2)}`).join(';');
+  const eStr = graph.edges
+    .map(([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`))
+    .sort()
+    .join(',');
+  return `${nStr}#${eStr}`;
+}
+
+export function validateObservationRound(round: ObservationRound): { ok: boolean; reason?: string } {
+  if (round.options.length !== 6) return { ok: false, reason: 'options_must_be_6' };
+  if (round.correctIndex < 0 || round.correctIndex > 5) return { ok: false, reason: 'bad_correct_index' };
+
+  const targetSig = starGraphSignature(round.target);
+  const optionSigs = round.options.map(starGraphSignature);
+  if (optionSigs[round.correctIndex] !== targetSig) {
+    return { ok: false, reason: 'correct_option_does_not_match_target' };
+  }
+  if (new Set(optionSigs).size !== 6) {
+    return { ok: false, reason: 'duplicate_observation_options' };
+  }
+  return { ok: true };
+}
+
+export function validateObservationPuzzle(puzzle: ObservationPuzzle): { ok: boolean; reason?: string } {
+  if (puzzle.rounds.length !== 3) return { ok: false, reason: 'must_have_3_rounds' };
+  for (let i = 0; i < puzzle.rounds.length; i++) {
+    const res = validateObservationRound(puzzle.rounds[i]);
+    if (!res.ok) return { ok: false, reason: `round_${i}:${res.reason}` };
+  }
+  return { ok: true };
+}
+
+function fnv1aHex(canonical: string): string {
   let h1 = 0x811c9dc5;
   let h2 = 0x811c9dc5;
   for (let i = 0; i < canonical.length; i++) {
@@ -259,4 +315,43 @@ export function computePuzzleFingerprint(puzzles: PlacementPuzzle[]): string {
     h2 = Math.imul(h2, 0x01000193) >>> 0;
   }
   return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+
+export function computePuzzleFingerprint(puzzles: PlacementPuzzle[]): string {
+  const canonical = JSON.stringify(
+    puzzles.map((p) => ({
+      id: p.id,
+      v: p.contentVersion,
+      b: (p.blocked ?? []).map(cellKey).sort(),
+      t: p.targetRegion.map(cellKey).sort(),
+      p: p.pieces.map((pc) => ({
+        id: pc.id,
+        rot: pc.canRotate,
+        s: shapeSignature(pc.baseShape),
+      })),
+    }))
+  );
+  return fnv1aHex(canonical);
+}
+
+export function computeAllPuzzlesFingerprint(
+  placement: PlacementPuzzle[],
+  memory: MemoryPuzzle[],
+  observe: ObservationPuzzle[]
+): string {
+  const canonical = JSON.stringify({
+    p: placement.map((x) => ({
+      id: x.id,
+      b: (x.blocked ?? []).map(cellKey).sort(),
+      t: x.targetRegion.map(cellKey).sort(),
+      pc: x.pieces.map((q) => [q.id, q.canRotate, shapeSignature(q.baseShape)]),
+    })),
+    m: memory.map((x) => [x.id, x.tier, x.positions, x.targetItemIds, x.options]),
+    o: observe.map((x) => [
+      x.id,
+      x.tier,
+      x.rounds.map((r) => [r.correctIndex, starGraphSignature(r.target)]),
+    ]),
+  });
+  return fnv1aHex(canonical);
 }

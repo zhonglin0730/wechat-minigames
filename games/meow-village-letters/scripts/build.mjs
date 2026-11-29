@@ -2,15 +2,31 @@ import { readFile, writeFile, mkdir, readdir, stat, cp, unlink } from 'node:fs/p
 import { resolve, posix } from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
+import { auditWechatPackage } from '../../../shared/wechat-audit.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const assetSrcDir = resolve(root, 'public/assets/paper');
 const distDir = resolve(root, 'dist');
 const wxDir = resolve(root, 'dist-wechat');
+const wxStageDir = resolve(wxDir, 'stage');
 const wxPaperDir = resolve(wxDir, 'paper');
+const wxTownsDir = resolve(wxDir, 'paper-towns');
+const wxDistantDir = resolve(wxDir, 'paper-towns-2');
 
 const MAIN_BUDGET_BYTES = 256 * 1024;
-const PAPER_SUBPACKAGE_BUDGET_BYTES = 2 * 1024 * 1024;
+const SUBPACKAGE_BUDGET_BYTES = 2 * 1024 * 1024;
+
+const TOWN_SUBPACKAGE_FILES = new Set([
+  'riverbend-diorama.webp',
+  'mistsong-diorama.webp',
+  'wheatfield-diorama.webp',
+  'bambooshade-diorama.webp',
+  'breezeport-diorama.webp',
+  'starhill-diorama.webp',
+  'island-coral.webp',
+  'island-lotus.webp',
+  'island-onsen.webp',
+]);
 
 // 1. 校验资源清单存在与完整性
 const manifestRaw = await readFile(resolve(assetSrcDir, 'manifest.json'), 'utf8');
@@ -81,7 +97,7 @@ function transpileToCjs(tsSource) {
         return `const ${cls} = exports.${cls} = class ${cls}`;
       });
 
-    // 剥除 stripTypeScriptTypes 残留空行与整行注释，释放主包文本体积（安全不触及字符串字面量）
+    // 剥除 stripTypeScriptTypes 残留空行与整行注释，压缩脚本体积
     if (/^\s*$/.test(line) || /^\s*\/\/.*/.test(line)) {
       continue;
     }
@@ -143,6 +159,68 @@ ${entries}
 })();\n`;
 }
 
+function makeWechatBootEntry() {
+  return `(function() {
+  globalThis.__MVL_HOST_BOOTLOADER__ = true;
+  if (typeof wx === 'undefined') return;
+  if (typeof wx.onError === 'function') {
+    wx.onError(function(err) {
+      if (globalThis.__MVL_BOOT_OK__ || globalThis.__MVL_BOOT_ERR_SHOWN__) return;
+      globalThis.__MVL_BOOT_ERR_SHOWN__ = true;
+      var msg = (err && err.message) ? err.message : String(err || '未知异常');
+      if (typeof wx.showModal === 'function') {
+        try { wx.showModal({ title: '喵村来信启动诊断', content: String(msg).slice(0, 300), showCancel: false }); } catch (e) {}
+      }
+    });
+  }
+  try {
+    var canvas = globalThis.__MVL_MAIN_CANVAS__ || wx.createCanvas();
+    globalThis.__MVL_MAIN_CANVAS__ = canvas;
+    var ctx = canvas.getContext('2d');
+    var info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
+    var dpr = Math.min(2, Math.max(1, info.pixelRatio || 1));
+    var w = info.windowWidth || 390;
+    var h = info.windowHeight || 844;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#faf3e4';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#1e4637';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 22px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('喵村来信 · 旅人小院', w / 2, h / 2 - 14);
+    ctx.fillStyle = '#786b56';
+    ctx.font = '500 13px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('正在铺开喵村信笺…', w / 2, h / 2 + 18);
+  } catch (e) {}
+  function startStage() {
+    if (typeof globalThis.__MVL_START_STAGE__ === 'function') {
+      globalThis.__MVL_START_STAGE__();
+      return;
+    }
+    try {
+      require('./stage/game.js');
+      if (typeof globalThis.__MVL_START_STAGE__ === 'function') {
+        globalThis.__MVL_START_STAGE__();
+      }
+    } catch (err) {
+      console.error('[wechat-boot]', err);
+    }
+  }
+  if (typeof wx.loadSubpackage === 'function') {
+    wx.loadSubpackage({
+      name: 'stage',
+      success: startStage,
+      fail: startStage,
+    });
+  } else {
+    startStage();
+  }
+})();\n`;
+}
+
 function makeHtml(bundleCode, assetBase) {
   return `<!doctype html>
 <html lang="zh-CN">
@@ -179,9 +257,11 @@ ${bundleCode}
 }
 
 const webBundle = await bundleFrom('src/platform/web');
-const wechatBundle = await bundleFrom('src/platform/wechat');
+const wechatStageBundle = await bundleFrom('src/platform/wechat');
+const wechatBootEntry = makeWechatBootEntry();
 new vm.Script(webBundle);
-new vm.Script(wechatBundle);
+new vm.Script(wechatStageBundle);
+new vm.Script(wechatBootEntry);
 
 // 输出根目录直开 HTML（资源指向 ./public/assets/paper/，同时生成 play.html 与 toy-slice.html 兼容旧预览链接）
 const rootHtml = makeHtml(webBundle, './public/assets/paper/');
@@ -201,25 +281,67 @@ for (const file of assetFiles) {
 }
 await writeFile(resolve(distDir, 'index.html'), makeHtml(webBundle, './assets/paper/'), 'utf8');
 
-// 输出微信小游戏主包 + paper 分包
+// 输出微信极简引导主包 + stage 代码分包 + paper / paper-towns 双美术分包
 await mkdir(wxDir, { recursive: true });
+await mkdir(wxStageDir, { recursive: true });
 await mkdir(wxPaperDir, { recursive: true });
+await mkdir(wxTownsDir, { recursive: true });
+await mkdir(wxDistantDir, { recursive: true });
+
+const corePaperFiles = assetFiles.filter((f) => !TOWN_SUBPACKAGE_FILES.has(f));
+const townPaperFiles = assetFiles.filter((f) => TOWN_SUBPACKAGE_FILES.has(f));
+
 for (const existing of await readdir(wxPaperDir)) {
-  if (existing.endsWith('.webp') && !assetFiles.includes(existing)) {
+  if (existing.endsWith('.webp') && !corePaperFiles.includes(existing)) {
     await unlink(resolve(wxPaperDir, existing));
   }
 }
-for (const file of assetFiles) {
+for (const existing of await readdir(wxTownsDir)) {
+  if (existing.endsWith('.webp') && !townPaperFiles.includes(existing)) {
+    await unlink(resolve(wxTownsDir, existing));
+  }
+}
+for (const file of corePaperFiles) {
   await cp(resolve(assetSrcDir, file), resolve(wxPaperDir, file));
 }
-await writeFile(resolve(wxPaperDir, 'game.js'), '// 喵村来信纸艺场景与角色资源分包\n', 'utf8');
-await writeFile(resolve(wxDir, 'game.js'), wechatBundle, 'utf8');
+for (const file of townPaperFiles) {
+  await cp(resolve(assetSrcDir, file), resolve(wxTownsDir, file));
+}
+
+await writeFile(resolve(wxStageDir, 'game.js'), wechatStageBundle, 'utf8');
+await writeFile(resolve(wxPaperDir, 'game.js'), '// 喵村来信核心庭院与角色纸艺分包\n', 'utf8');
+await writeFile(resolve(wxTownsDir, 'game.js'), '// 喵村来信外镇微缩箱庭纸艺分包\n', 'utf8');
+await writeFile(resolve(wxDistantDir, 'game.js'), '// 第二卷远方美术分包预留\n', 'utf8');
+await writeFile(resolve(wxDir, 'game.js'), wechatBootEntry, 'utf8');
 await writeFile(
   resolve(wxDir, 'game.json'),
   JSON.stringify(
     {
       deviceOrientation: 'portrait',
-      subpackages: [{ name: 'paper', root: 'paper/' }],
+      subpackages: [
+        { name: 'stage', root: 'stage/' },
+        { name: 'paper', root: 'paper/' },
+        { name: 'paper-towns', root: 'paper-towns/' },
+        { name: 'paper-towns-2', root: 'paper-towns-2/' },
+      ],
+    },
+    null,
+    2
+  ),
+  'utf8'
+);
+const appid = process.env.MEOW_VILLAGE_APP_ID || process.env.WECHAT_APPID || 'touristappid';
+await writeFile(
+  resolve(wxDir, 'project.config.json'),
+  JSON.stringify(
+    {
+      description: '喵村来信 · 微信小游戏',
+      appid,
+      projectname: 'meow-village-letters',
+      compileType: 'game',
+      miniprogramRoot: './',
+      setting: { es6: true, minified: true },
+      packOptions: { ignore: [{ type: 'glob', value: '**/*.md' }] },
     },
     null,
     2
@@ -230,22 +352,42 @@ await writeFile(
 async function dirSize(dir) {
   let total = 0;
   for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.name.toLowerCase().endsWith('.md')) continue;
     const p = resolve(dir, entry.name);
     total += entry.isDirectory() ? await dirSize(p) : (await stat(p)).size;
   }
   return total;
 }
 
+const stageBytes = await dirSize(wxStageDir);
 const paperBytes = await dirSize(wxPaperDir);
+const paperTownsBytes = await dirSize(wxTownsDir);
+const distantBytes = await dirSize(wxDistantDir);
 const totalWxBytes = await dirSize(wxDir);
-const mainBytes = totalWxBytes - paperBytes;
+const mainBytes = totalWxBytes - stageBytes - paperBytes - paperTownsBytes - distantBytes;
 
 if (mainBytes > MAIN_BUDGET_BYTES) {
   throw new Error(`微信主包超出预算: ${mainBytes} > ${MAIN_BUDGET_BYTES} 字节`);
 }
-if (paperBytes > PAPER_SUBPACKAGE_BUDGET_BYTES) {
-  throw new Error(`微信 paper 分包超出预算: ${paperBytes} > ${PAPER_SUBPACKAGE_BUDGET_BYTES} 字节`);
+for (const [pkgName, pkgBytes] of [
+  ['stage', stageBytes],
+  ['paper', paperBytes],
+  ['paper-towns', paperTownsBytes],
+  ['paper-towns-2', distantBytes],
+]) {
+  if (pkgBytes > SUBPACKAGE_BUDGET_BYTES) {
+    throw new Error(`微信 ${pkgName} 分包超出预算: ${pkgBytes} > ${SUBPACKAGE_BUDGET_BYTES} 字节`);
+  }
 }
+
+await auditWechatPackage({
+  distDir: wxDir,
+  title: '喵村来信',
+  gameKey: 'meow-village-letters',
+  orientation: 'portrait',
+  mainBudgetBytes: MAIN_BUDGET_BYTES,
+  subpackageBudgetBytes: SUBPACKAGE_BUDGET_BYTES,
+});
 
 console.log(
   JSON.stringify(
@@ -256,9 +398,14 @@ console.log(
       wechatMainBytes: mainBytes,
       mainBudgetBytes: MAIN_BUDGET_BYTES,
       mainUsagePct: Number(((mainBytes / MAIN_BUDGET_BYTES) * 100).toFixed(2)),
+      stageSubpackageBytes: stageBytes,
+      stageUsagePct: Number(((stageBytes / SUBPACKAGE_BUDGET_BYTES) * 100).toFixed(2)),
       paperSubpackageBytes: paperBytes,
-      paperBudgetBytes: PAPER_SUBPACKAGE_BUDGET_BYTES,
-      paperUsagePct: Number(((paperBytes / PAPER_SUBPACKAGE_BUDGET_BYTES) * 100).toFixed(2)),
+      paperUsagePct: Number(((paperBytes / SUBPACKAGE_BUDGET_BYTES) * 100).toFixed(2)),
+      paperTownsSubpackageBytes: paperTownsBytes,
+      distantSubpackageBytes: distantBytes,
+      paperTownsUsagePct: Number(((paperTownsBytes / SUBPACKAGE_BUDGET_BYTES) * 100).toFixed(2)),
+      subpackageBudgetBytes: SUBPACKAGE_BUDGET_BYTES,
     },
     null,
     2

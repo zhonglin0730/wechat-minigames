@@ -29,6 +29,41 @@ function winCurrentBoatGame(engine: MeowVillageEngine) {
   return engine.submitBoatAttempt();
 }
 
+test('饭兜独行：首趟能指定河湾、半路读信、重开后领一次奖励并继续主线', () => {
+  const clock = makeFakeClock();
+  const engine = new MeowVillageEngine(clock);
+  engine.selectOrSwitchCat('xiaoju');
+  const start = engine.startTrip({ solo: true, townId: 'riverbend', bentoId: 'sesame_riceball' });
+  assert.equal(start.ok, true);
+  const trip = engine.state.activeTrip!;
+  assert.equal(trip.townId, 'riverbend');
+  assert.equal(trip.returnAtMs - trip.startAtMs, 90_000);
+  assert.equal(trip.bentoId, 'sesame_riceball');
+  assert.equal(engine.readMidpointNote().ok, false);
+  clock.advanceSeconds(45);
+  assert.equal(engine.readMidpointNote().encounterTheme, 'riverbend_boat');
+  const restored = new MeowVillageEngine(clock, structuredClone(engine.state));
+  clock.advanceSeconds(45);
+  assert.equal(restored.settleActiveTrip().ok, true);
+  assert.equal(restored.getLetterView(trip.tripId)?.encounterTheme, 'riverbend_boat');
+  assert.equal(restored.state.tutorialDone, true);
+  assert.equal(restored.state.paperBalance, 80);
+  assert.equal(restored.settleActiveTrip().ok, false);
+  assert.equal(restored.state.paperBalance, 80);
+  assert.equal(restored.state.friends.otter.visitedTripIds.length, 1);
+  assert.equal(restored.startTrip({ solo: true, townId: 'riverbend' }).ok, true);
+  assert.equal(restored.state.activeTrip?.durationHours, 2);
+});
+
+test('猫自己选去处时，出门回执把目的地留到拆信', () => {
+  const engine = new MeowVillageEngine(makeFakeClock());
+  engine.selectOrSwitchCat('xiaoju');
+  const start = engine.startTrip({ solo: true });
+  assert.equal(start.ok, true);
+  assert.notEqual(engine.state.activeTrip?.townId, 'courtyard_edge');
+  assert.doesNotMatch(start.message!, /河湾|雾松|星坡|竹影|麦穗|晚风/);
+});
+
 test('完整复现 docs/riverbend-readthrough.md 新账户序章与六趟河湾走读闭环', () => {
   const clock = makeFakeClock();
   const engine = new MeowVillageEngine(clock);

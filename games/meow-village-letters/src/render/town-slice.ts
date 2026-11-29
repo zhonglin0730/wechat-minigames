@@ -1,3 +1,4 @@
+import { ovalArc } from './paths.ts';
 import {
   CATS,
   LETTERS,
@@ -539,7 +540,7 @@ export class TownSliceRenderer {
     } else {
       c.fillStyle = CATS[state.catId].furHex;
       c.beginPath();
-      c.ellipse(0, -size * 0.35, size * 0.28, size * 0.24, 0, 0, Math.PI * 2);
+      ovalArc(c, 0, -size * 0.35, size * 0.28, size * 0.24, 0, 0, Math.PI * 2);
       c.fill();
     }
     c.restore();
@@ -625,7 +626,7 @@ export class TownSliceRenderer {
             : `rgba(255, 252, 244, ${wa.toFixed(3)})`;
         c.lineWidth = 1.4;
         c.beginPath();
-        c.ellipse(bx, by, 42 + wave * 12, 16 + wave * 5, -0.18, 0.1, Math.PI * 1.15);
+        ovalArc(c, bx, by, 42 + wave * 12, 16 + wave * 5, -0.18, 0.1, Math.PI * 1.15);
         c.stroke();
       }
 
@@ -640,7 +641,7 @@ export class TownSliceRenderer {
           const rw = 16 - i * 2.2;
           c.fillStyle = `rgba(255, 194, 102, ${(0.22 * glowStrength * (1 - i * 0.18)).toFixed(3)})`;
           c.beginPath();
-          c.ellipse(rx, ry, rw, 2.6, 0, 0, Math.PI * 2);
+          ovalArc(c, rx, ry, rw, 2.6, 0, 0, Math.PI * 2);
           c.fill();
         }
         c.restore();
@@ -661,13 +662,13 @@ export class TownSliceRenderer {
             : `rgba(255, 252, 244, ${alpha.toFixed(3)})`;
         c.lineWidth = 2;
         c.beginPath();
-        c.ellipse(rx, ry, rad, rad * 0.44, -0.15, 0, Math.PI * 2);
+        ovalArc(c, rx, ry, rad, rad * 0.44, -0.15, 0, Math.PI * 2);
         c.stroke();
         if (p > 0.2) {
           c.strokeStyle = `rgba(255, 252, 244, ${(alpha * 0.5).toFixed(3)})`;
           c.lineWidth = 1.1;
           c.beginPath();
-          c.ellipse(rx, ry, rad * 0.58, rad * 0.26, -0.15, 0, Math.PI * 2);
+          ovalArc(c, rx, ry, rad * 0.58, rad * 0.26, -0.15, 0, Math.PI * 2);
           c.stroke();
         }
         c.restore();
@@ -1342,7 +1343,7 @@ export class TownSliceRenderer {
         c.stroke();
         c.fillStyle = 'rgba(200, 75, 49, 0.80)';
         c.beginPath();
-        c.ellipse(0, 3, 6, 4.5, 0, 0, Math.PI * 2);
+        ovalArc(c, 0, 3, 6, 4.5, 0, 0, Math.PI * 2);
         c.arc(-6, -4, 2.2, 0, Math.PI * 2);
         c.arc(0, -6.5, 2.2, 0, Math.PI * 2);
         c.arc(6, -4, 2.2, 0, Math.PI * 2);

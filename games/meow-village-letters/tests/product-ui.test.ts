@@ -68,12 +68,30 @@ test('新账户默认启动于正式封面首页，支持设置BGM静音与归�
     }
   }
 
-  app.screen = 'title_home';
+  for (const [w, h] of [
+    [390, 844],
+    [320, 568],
+  ] as const) {
+    app.screen = 'title_home';
+    app.render(makeMockCtx(), w, h, 0.5, now);
+    const titleBtns = app.getButtons();
+    assert.equal(titleBtns.some((b) => b.id.startsWith('nav_')), false);
+    assert.ok(titleBtns.some((b) => b.id === 'title_enter_game'), `${w}x${h} 首页应有主进入按钮`);
+    assert.ok(titleBtns.some((b) => b.id === 'title_open_weather'), `${w}x${h} 首页应有时间与天气入口`);
+    for (const b of titleBtns) {
+      assert.ok(b.rect.w >= 44 && b.rect.h >= 44, `title_home/${b.id} @ ${w}x${h} 热区过小`);
+      assert.ok(
+        b.rect.x >= 0 && b.rect.y >= 8 && b.rect.x + b.rect.w <= w && b.rect.y + b.rect.h <= h,
+        `title_home/${b.id} @ ${w}x${h} 越界`
+      );
+    }
+  }
+
+  // 在首页直接点「时间与天气」胶囊打开手账气象卡弹窗
   app.render(makeMockCtx(), 390, 844, 0.5, now);
-  assert.equal(
-    app.getButtons().some((b) => b.id.startsWith('nav_')),
-    false
-  );
+  const weatherBtn = app.getButtons().find((b) => b.id === 'title_open_weather')!;
+  weatherBtn.run();
+  assert.equal(app.screen, 'weather_modal');
 
   app.screen = 'world_map';
   app.render(makeMockCtx(), 390, 844, 0.5, now);
@@ -137,9 +155,9 @@ test('八猫名册全员具备详实故事缘由与剧情衔接字段，且双�
   }
 });
 
-test('正式版全源码不包含“试玩快进”“小样后续开放”“【模拟广告】”等半成品测试用语', async () => {
+test('正式版全源码不包含“试玩快进”“小样后续开放”“【模拟广告】”“拨快钟”等半成品或枯燥卡钟用语', async () => {
   const srcRoot = resolve(import.meta.dirname, '../src');
-  const forbidden = ['试玩快进', '小样后续开放', '【模拟广告】'];
+  const forbidden = ['试玩快进', '小样后续开放', '【模拟广告】', '拨快钟'];
 
   async function scanDir(dir: string): Promise<void> {
     const entries = await readdir(dir, { withFileTypes: true });
