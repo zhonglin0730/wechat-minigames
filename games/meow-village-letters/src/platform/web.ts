@@ -1,4 +1,7 @@
+import { newRoamingState, updateRoaming } from '../core/roaming.ts';
+import { newIslandState } from '../core/islands.ts';
 // 《喵村来信》Web 平台适配器、无障碍热区同步与背景乐手势解锁
+import { recordSpecimen } from '../core/fieldwork.ts';
 import { MeowVillageEngine } from '../core/engine.ts';
 import { sanitizeViewport, type ValidViewport } from '../core/slice.ts';
 import type { SaveState, WeatherSnapshot } from '../core/types.ts';
@@ -49,12 +52,19 @@ export function mountWebPilot(
   const params = new URLSearchParams(window.location.search);
   const island = params.get('island');
   const mapPreview = params.get('map') === '1';
-  const letterPreview = params.get('letter') === '1';
+  const yardMode = params.get('yard');
+  const yardPreview = yardMode === 'otter-gate' || yardMode === 'hill-telescope' || yardMode === 'pine-kiln' || yardMode === 'paper-rack' || yardMode === 'harbor-tide' || yardMode === 'river-parcel' || yardMode === 'walk-note' || yardMode === 'postcard' || yardMode === 'island-log' || yardMode === 'pier' || yardMode === 'satchel' || yardMode === 'itinerary' || yardMode === 'journal' || yardMode === 'errands' || yardMode === 'market' || yardMode === 'tea' || yardMode === 'expedition' || yardMode === 'commission' || yardMode === 'settings' || yardMode === 'directory' || yardMode === 'village-press' || yardMode === 'harbor-mat' || yardMode === 'bamboo-kite' || yardMode === 'route-sketch' || yardMode === 'wool-scarf' || yardMode === 'bell-box' || yardMode === 'observatory' || yardMode === 'lantern-shop' || yardMode === 'boat-dock' || yardMode === 'keepsake' || yardMode === 'rubbing' || yardMode === 'bakery' || yardMode === 'guests' || yardMode === 'craft' || yardMode === 'display' || yardMode === 'album' || yardMode === 'museum' || yardMode === 'fish' || yardMode === 'stall' || yardMode === 'home' || yardMode === 'away' || yardMode === 'midpoint' || yardMode === 'return';
+  const kitchenPreview = params.get('kitchen') === '1';
+  const bondPreview = params.get('roster') === 'bond';
+  const rosterPreview = bondPreview || params.get('roster') === '1';
+  const visitorPreview = params.get('visitor') === '1';
+  const companionLetterPreview = yardMode === 'momo-letter';
+  const letterPreview = params.get('letter') === '1' || companionLetterPreview;
   let packingPreview = params.get('packing') === '1';
   const preview = island === 'coral' ? {hour: '8', weather: 'clear'}
     : island === 'lotus' ? {hour: '14', weather: 'rain'}
     : island === 'onsen' ? {hour: '20', weather: 'snow'} : null;
-  const isFreshSession = preview !== null || mapPreview || letterPreview || packingPreview || params.get('fresh') === '1';
+  const isFreshSession = preview !== null || mapPreview || yardPreview || rosterPreview || kitchenPreview || visitorPreview || letterPreview || packingPreview || params.get('fresh') === '1';
   const skipTitle = params.get('skipTitle') === '1';
   const meteorPreview = params.get('meteor') === '1';
   const debugHourRaw = preview?.hour ?? params.get('hour') ?? (meteorPreview ? '21' : null);
@@ -117,18 +127,97 @@ export function mountWebPilot(
     engine.boardIsland();
   }
 
-  if (letterPreview || packingPreview) {
-    engine.selectOrSwitchCat('xiaoju');
+  if (letterPreview || packingPreview || visitorPreview || kitchenPreview || yardPreview || bondPreview) {
+    engine.selectOrSwitchCat(companionLetterPreview?'momo':'xiaoju');
     engine.startTrip();
     clockOffsetMs += 95_000;
     engine.settleActiveTrip();
   }
-  if (letterPreview) {
-    engine.startTrip({townId: 'riverbend', durationHours: 2});
+  if (yardMode === 'away' || yardMode === 'midpoint' || yardMode === 'return') {
+    engine.startTrip({townId:'riverbend',durationHours:2});
+    if (yardMode === 'midpoint') clockOffsetMs += 3_600_000 + 1000;
+    if (yardMode === 'return') clockOffsetMs += 2 * 3_600_000 + 1000;
+  }
+  if (letterPreview || yardMode === 'album') {
+    engine.startTrip({townId: 'riverbend', durationHours: 2, ...(companionLetterPreview?{charmId:'notebook' as const}:{})});
     clockOffsetMs += 2 * 3_600_000 + 1000;
     engine.settleActiveTrip();
   }
-  const initialScreen: UiScreen = letterPreview ? 'letter_modal' : skipTitle ? 'courtyard' : 'title_home';
+  if(yardMode==='bell-box' || yardMode==='wool-scarf'){
+    for(let visit=0;visit<2;visit++){
+      engine.startTrip({townId:yardMode==='bell-box'?'wheatfield':'starhill',charmId:yardMode==='bell-box'?'umbrella':'kite',durationHours:2});
+      clockOffsetMs+=2*3_600_000+1000;engine.settleActiveTrip();
+    }
+  }
+  if(yardMode==='walk-note' || yardMode==='postcard' || yardMode==='river-parcel'){
+    const start = Date.now() + clockOffsetMs;
+    engine.state.roaming = newRoamingState(start);
+    clockOffsetMs += (yardMode==='walk-note'?17:45) * 60000;
+    updateRoaming(engine.state, Date.now() + clockOffsetMs, 'clear');
+  }
+  if(yardMode==='village-press'){
+    engine.startTrip({townId:'mistsong',charmId:'notebook',durationHours:2});
+    clockOffsetMs+=2*3_600_000+1000;engine.settleActiveTrip();
+  }
+  if(yardMode==='harbor-mat'){
+    engine.startTrip({townId:'breezeport',charmId:'umbrella',durationHours:2});
+    clockOffsetMs+=2*3_600_000+1000;engine.settleActiveTrip();
+  }
+  if(yardMode==='bamboo-kite'){
+    engine.startTrip({townId:'bambooshade',charmId:'kite',durationHours:2});
+    clockOffsetMs+=2*3_600_000+1000;engine.settleActiveTrip();
+  }
+  if(yardMode==='route-sketch'){
+    engine.startTrip({townId:'wheatfield',charmId:'notebook',durationHours:2});
+    clockOffsetMs+=2*3_600_000+1000;engine.settleActiveTrip();
+  }
+  if (bondPreview) {
+    engine.startTrip({townId:'riverbend', charmId:'notebook', durationHours:2});
+    clockOffsetMs += 2 * 3_600_000 + 1000;
+    engine.settleActiveTrip();
+  }
+  if(yardMode==='itinerary'){
+    engine.buyShopIngredient('crucian_carp');
+    engine.cookIngredients(['crucian_carp','river_scallion']);
+  }
+  if(yardMode==='journal'){
+    engine.goTownExpedition('riverbend');
+    engine.goTownExpedition('wheatfield');
+  }
+  if(yardMode==='errands') engine.state.world.inventory.otter_watch=1;
+  if(yardMode==='keepsake') engine.getNpcBond('npc_mole').affinity=60;
+  if(yardMode==='rubbing') engine.state.world.inventory.mill_rubbing=1;
+  if(yardMode==='bakery') engine.state.world.inventory={farm_egg:2,wheat_flour:2,wild_chestnut:1};
+  if (yardMode === 'guests' || yardMode === 'otter-gate') engine.state.friends.otter.familiarUnlocked=true;
+  if (visitorPreview) {
+    engine.selectOrSwitchCat('xiaoju');
+    engine.state.friends.otter.familiarUnlocked = true;
+    engine.startFriendVisit('otter');
+  }
+  if (kitchenPreview) {
+    engine.state.world.inventory = {crucian_carp: 2, river_scallion: 2};
+  }
+  if(yardMode==='island-log'){
+    engine.state.world.islands={...newIslandState(),stories:['island_coral','island_lotus','island_onsen'],
+      coralClawStamp:true,lotusChorusStamp:true,onsenPawStamp:true};
+  }
+  if (yardMode === 'satchel') {
+    engine.state.world.inventory={crucian_carp:1,river_scallion:1,farm_egg:1,wheat_flour:1,wild_chestnut:1,otter_watch:1,dish_scallion_fish_soup:1};
+    engine.state.world.stamina=2;
+  }
+  if (yardMode === 'stall') engine.state.world.inventory = {crucian_carp:2, river_scallion:2, dish_scallion_fish_soup:1, farm_egg:1, wheat_flour:2};
+  if (yardMode === 'display') {
+    engine.state.claims.otter_paddle=true;
+    engine.state.world.inventory={crucian_carp:1,river_scallion:1};
+    engine.cookIngredients(['crucian_carp','river_scallion']);
+  }
+  if (yardMode === 'museum') {
+    for (const id of ['crucian_carp','otter_watch']) {
+      engine.state.world.inventory[id]=1;
+      recordSpecimen(engine.state.world.fieldwork,id,42);
+    }
+  }
+  const initialScreen: UiScreen = yardMode === 'pier' ? 'island_pier' : yardMode === 'errands' ? 'quest_modal' : yardMode === 'commission' ? 'village_notes' : yardMode === 'settings' ? 'settings_modal' : yardMode === 'directory' ? 'npc_directory_modal' : yardMode === 'guests' ? 'visit_modal' : yardMode === 'craft' ? 'decor_modal' : yardMode === 'album' ? 'album_modal' : (yardMode === 'museum' || yardMode === 'satchel') ? 'backpack_modal' : yardMode === 'fish' ? 'fishing_modal' : yardMode === 'stall' ? 'stall_modal' : rosterPreview ? 'cat_roster' : kitchenPreview ? 'cooking_modal' : visitorPreview ? 'visit_modal' : letterPreview ? 'letter_modal' : (skipTitle || yardPreview) ? 'courtyard' : 'title_home';
 
   const app = new PilotAppRenderer(
     engine,
@@ -182,6 +271,25 @@ export function mountWebPilot(
   if (loaded.versionWarning) {
     app.showToast(loaded.versionWarning);
   }
+  if(yardMode==='island-log') app.openIslandLogPreview();
+  if(yardMode==='journal' || yardMode==='itinerary') app.openQuestBookPreview(yardMode==='journal' ? 'stories' : 'main');
+  if(yardMode==='tea' || yardMode==='market') app.openMarketPreview(yardMode==='tea' ? 'tea' : 'buy');
+  if(yardMode==='hill-telescope') app.openTownEncounterPreview('starhill');
+  if(yardMode==='pine-kiln') app.openTownEncounterPreview('mistsong');
+  if(yardMode==='paper-rack') app.openTownEncounterPreview('bambooshade');
+  if(yardMode==='harbor-tide') app.openTownEncounterPreview('breezeport');
+  if(yardMode==='boat-dock') app.openTownEncounterPreview('riverbend');
+  if(yardMode==='river-parcel') app.openTownEncounterPreview('riverbend');
+  if(yardMode==='postcard') app.openRoamMail(engine.state.roaming?.cards[0]?.id ?? null);
+  if(yardMode==='village-press') app.openCompanionBondPreview('diandian');
+  if(yardMode==='harbor-mat') app.openCompanionBondPreview('tuantuan');
+  if(yardMode==='bamboo-kite') app.openCompanionBondPreview('ali');
+  if(yardMode==='route-sketch') app.openCompanionBondPreview('huahua');
+  if(yardMode==='bell-box') app.openCompanionBondPreview('yindou');
+  if(yardMode==='wool-scarf') app.openCompanionBondPreview('nuonuo');
+  if(yardMode==='observatory') app.openTownEncounterPreview('starhill');
+  if(yardMode==='lantern-shop') app.openTownEncounterPreview('mistsong');
+  if(yardMode==='keepsake' || yardMode==='rubbing' || yardMode==='bakery' || yardMode==='expedition') app.openWheatfieldPreview();
   if (mapPreview && !preview) app.openWorldMapPreview();
   if (packingPreview) app.openRiverbendPackingPreview();
   if (island === 'onsen' && params.get('play') === 'orange') app.openOrangeFloat();

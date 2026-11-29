@@ -2,6 +2,56 @@
   "style": "matte-wool-felt-commercial-v1",
   "assets": [
     {
+      "file": "museum-field-prints.webp",
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGB",
+      "bytes": 55058,
+      "sha256": "db9686f40cbf428dc4bacac956877dbd259f4ce44a1e7849103d3ed9e9afbd30"
+    },
+    {
+      "file": "museum-fish-prints.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 65934,
+      "sha256": "38c446fcdefe4348897fcee2b9add82b190b31c78c581f1430b074162b84be4c"
+    },
+    {
+      "file": "fishing-bank.webp",
+      "size": [
+        640,
+        960
+      ],
+      "mode": "RGB",
+      "bytes": 51210,
+      "sha256": "135b6c27201e815754333b450fac844bd07f196ab623952dfbcd5e2d6158fe52"
+    },
+    {
+      "file": "stall-trays.webp",
+      "size": [
+        768,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 78210,
+      "sha256": "ba151b1c46b35e3846e7b5baa8bc389fd78e50fd8575c4c4f9921af20870f76e"
+    },
+    {
+      "file": "bento-parcels.webp",
+      "size": [
+        768,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 48868,
+      "sha256": "656ffc81810c4ae775cfc36208187efbc1c4fc25195c4be99d2d324f4860df74"
+    },
+    {
       "file": "bambooshade-diorama.webp",
       "size": [
         720,
@@ -300,7 +350,87 @@
       "mode": "RGBA",
       "bytes": 175402,
       "sha256": "91b0df40a2eb41a3e00c1268506fee259931327aabb24fd9ae2c87e077a43433"
+    },
+    {
+      "file": "visitor-porch.webp",
+      "size": [
+        640,
+        960
+      ],
+      "mode": "RGB",
+      "bytes": 59894,
+      "sha256": "551cf5b8d53268420991c948796a49a5cef3cd96dc45436d5d33c17674b20f17"
+    },
+    {
+      "file": "visitor-rowboat.webp",
+      "size": [
+        272,
+        150
+      ],
+      "mode": "RGBA",
+      "bytes": 8926,
+      "sha256": "e277cf4464fc4c9a33fb3658f38fb01cd937f0765e4e63e88b6543ddac207b28"
+    },
+    {
+      "file": "visitor-handoff.webp",
+      "size": [
+        1536,
+        2304
+      ],
+      "mode": "RGB",
+      "bytes": 317064,
+      "sha256": "07eb807a01bca7d9e0c73c2be7c6e7b349922bd38f2d220555a58741670ed912"
+    },
+    {
+      "file": "kitchen-stove.webp",
+      "size": [
+        640,
+        960
+      ],
+      "mode": "RGB",
+      "bytes": 97232,
+      "sha256": "19e2df8cffad3e2897c703e0b55c19ad1f5340cec3371d57460078c8e0f62a60"
+    },
+    {
+      "file": "kitchen-food.webp",
+      "size": [
+        576,
+        384
+      ],
+      "mode": "RGBA",
+      "bytes": 66400,
+      "sha256": "4e55ea5bc314cacff12921cde617a95168cd01e5fdadd7bce695a5586efc3269"
+    },
+    {
+      "file": "maido-bakery.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 67816,
+      "sha256": "6bdb4a9c181ff9c9a0597fcd1710307a1e65850677f4281944946aacbf6e3ba4"
+    },
+    {
+      "file": "tea-jar.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 33040,
+      "sha256": "f12ea9f027d1ce0f45780082d97fc22104c4ea35d334012a1ee9b20a83111096"
+    },
+    {
+      "file": "otter-at-gate.webp",
+      "size": [
+        168,
+        228
+      ],
+      "mode": "RGBA",
+      "bytes": 8974,
+      "sha256": "9cd2c70944b23150898c1e0914998e1b0bd277c55ce39570246f651fc5a50203"
     }
   ],
-  "totalBytes": 3245530
+  "totalBytes": 4204156
 }

@@ -1,3 +1,10 @@
+import { renderNeighborKeepsake } from './neighbor-keepsake.ts';
+import { renderNeighborErrand } from './neighbor-errand.ts';
+import { renderNeighborChat } from './neighbor-chat.ts';
+import { renderNeighborGift, type ReceivedGift } from './neighbor-gift.ts';
+import { renderSatchel } from './satchel.ts';
+import { renderMainItinerary } from './main-itinerary.ts';
+import { foodCells } from './kitchen-stove.ts';
 // 《喵村来信 · 微缩开放箱庭版》工具帆布包、铁锅烹饪、摆摊跑商、探险见闻、主支线手账、镇集与实时钓鱼界面
 import { CAT_PROFILES, WORLD_TOWNS_MAP } from '../content/catalog.ts';
 import {
@@ -9,17 +16,16 @@ import {
   RECIPES_CATALOG,
   SIDE_QUESTS_CATALOG,
   TOOLS_CATALOG,
-  type ToolId,
 } from '../content/open-world.ts';
-import { ALL_NPC_IDS, NPC_RESIDENTS_CATALOG, type NpcId } from '../content/npcs.ts';
+import { ALL_NPC_IDS, TOWN_NPCS_BY_ID, NPC_RESIDENTS_CATALOG, type NpcId } from '../content/npcs.ts';
 import type { MeowVillageEngine } from '../core/engine.ts';
 import type { Rect, SoundCue } from '../core/slice.ts';
-import { toBeijingDayKey, type AdSlot, type DestinationTownId, type MinigameTheme, type TimeMood } from '../core/types.ts';
+import { type AdSlot, type DestinationTownId, type MinigameTheme, type TimeMood } from '../core/types.ts';
 import { getPeriodMeta } from '../core/weather.ts';
-import { CraftUiBrush, getWeatherIcon, paintText, roundPillPath, wrapChineseLines } from './ui-primitives.ts';
+import { CraftUiBrush, paintText, roundPillPath, wrapChineseLines } from './ui-primitives.ts';
 import { renderRationShelf } from './roaming.ts';
-import { renderMuseum } from './fieldwork.ts';
-import { MEALS, mealKinds } from '../core/fieldwork.ts';
+import { printSpecimen, renderMuseum } from './fieldwork.ts';
+import { specimenMeasure } from '../core/fieldwork.ts';
 
 import { renderTea } from './neighborhood.ts';
 import { meteorForecast } from '../core/neighbors.ts';
@@ -29,10 +35,14 @@ export interface WorldHostContext {
   brush: CraftUiBrush;
   scenicTownId: DestinationTownId;
   backpackPage: number;
+  bagInspect: string | null;
+  inspectBag(id:string|null):void;
   museumOpen: boolean;
   openIslandLog(): void;
   ferryAdsSupported: boolean;
   museumPage: number;
+  museumSpecimen: string | null;
+  selectMuseumSpecimen(id: string | null): void;
   setMuseumOpen(open: boolean): void;
   setMuseumPage(page: number): void;
   setBackpackPage(p: number): void;
@@ -57,16 +67,26 @@ export interface WorldHostContext {
   fishingPhase: number;
   activeNpcId: NpcId;
   setActiveNpcId(id: NpcId): void;
-  npcModalTab: 'chat' | 'gift' | 'quest';
-  setNpcModalTab(t: 'chat' | 'gift' | 'quest'): void;
+  npcModalTab: 'chat' | 'gift' | 'quest' | 'lv2' | 'lv3';
+  setNpcModalTab(t: 'chat' | 'gift' | 'quest' | 'lv2' | 'lv3'): void;
+  keepsakeOpenedAt: number;
+  markKeepsakeOpened(): void;
+  sceneClock: number;
+  receivedGift: ReceivedGift | null;
+  receiveGift(item: string): void;
+  npcQuestPage: number;
+  setNpcQuestPage(p:number): void;
   npcGiftPage: number;
   setNpcGiftPage(p: number): void;
+  townArt(id:DestinationTownId): HTMLImageElement|undefined;
   npcDirPage: number;
   setNpcDirPage(p: number): void;
   closeToCourtyard(): void;
   closeToScenicTown(townId?: DestinationTownId): void;
   closeWeatherModal(): void;
   refreshWeather(): void;
+  expeditionPage:number;
+  setExpeditionPage(page:number):void;
   openExpeditionModal(): void;
   openNpcModal(npcId: NpcId): void;
   previousRoamPromise(): string | undefined;
@@ -104,165 +124,10 @@ export interface WorldHostContext {
 
 export function renderBackpackModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number): void {
   if (host.museumOpen) return renderMuseum(host, c, w, h);
-  const st = host.engine.state;
-  const world = st.world;
-  const used = host.engine.getUsedBagSlots();
-  const maxSlots = host.engine.getMaxBagSlots();
-  const box = host.drawModalSheet(
-    c,
-    w,
-    h,
-    Math.min(h - 14, 540),
-    `帆布背包 (${used}/${maxSlots}) · 🪙 ${world.coins}`,
-    'close_backpack_modal',
-    () => host.closeToCourtyard()
-  );
-
-  let y = box.y + 50;
-  paintText(c, '探索工具腰包（常驻随身不占食材格）', box.x + 14, y, 11.5, '#595347', 'left', 600);
-  y += 12;
-
-  const toolOrder: ToolId[] = ['fishing_rod', 'umbrella', 'lantern', 'kite', 'notebook'];
-  const gap = 5;
-  const tw = Math.floor((box.w - 28 - gap * 4) / 5);
-  toolOrder.forEach((tid, idx) => {
-    const spec = TOOLS_CATALOG[tid];
-    const owned = host.engine.hasTool(tid);
-    const tr: Rect = { x: box.x + 14 + idx * (tw + gap), y, w: tw, h: 48 };
-    host.drawBtn(
-      c,
-      `bag_tool_${tid}`,
-      owned ? `${spec.badgeText}${spec.name.slice(0, 2)}` : `🔒${spec.name.slice(0, 2)}`,
-      tr,
-      owned ? 'accent_green' : 'ghost',
-      'day',
-      () => {
-        if (owned) {
-          const rodTag = tid === 'fishing_rod' && world.rodLevel >= 2 ? '（已升级好钓竿）' : '';
-          host.showToast(`${spec.name}${rodTag}：${spec.desc}`);
-        } else {
-          const tName = WORLD_TOWNS_MAP.find((t) => t.id === spec.soldInTown)?.name ?? '外镇';
-          host.showToast(`未获得【${spec.name}】，去${tName}杂货铺花费 ${spec.priceCoins}🪙 购买`);
-        }
-        return 'paperTap';
-      },
-      w < 350 ? 10 : 11
-    );
-  });
-
-  y += 60;
-  const ownedIds = Object.keys(world.inventory).filter((id) => (world.inventory[id] ?? 0) > 0 && ITEMS_CATALOG[id]);
-  paintText(
-    c,
-    ownedIds.length > 0 ? '背包装载物品（点选料理可直接吃掉回体力）' : '背包里空空的，出门钓条鱼或采些食材吧！',
-    box.x + 14,
-    y,
-    11.5,
-    '#595347',
-    'left',
-    600
-  );
-  y += 14;
-
-  const perPage = 6;
-  const totalPages = Math.max(1, Math.ceil(ownedIds.length / perPage));
-  const safePage = Math.max(0, Math.min(totalPages - 1, host.backpackPage));
-  host.setBackpackPage(safePage);
-  const pageItems = ownedIds.slice(safePage * perPage, safePage * perPage + perPage);
-
-  const cellGap = 6;
-  const colW = Math.floor((box.w - 28 - cellGap) / 2);
-  const rowH = h < 620 ? 52 : 58;
-  pageItems.forEach((itemId, idx) => {
-    const spec = ITEMS_CATALOG[itemId];
-    const qty = world.inventory[itemId] ?? 0;
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const ix = box.x + 14 + col * (colW + cellGap);
-    const iy = y + row * (rowH + 6);
-    const ir: Rect = { x: ix, y: iy, w: colW, h: rowH };
-    const isEdible = spec.staminaRestore > 0;
-    const meal = mealKinds.find((key) => MEALS[key].item === itemId);
-    const tag =
-      itemId === 'dish_mystery_ball'
-        ? '±⚡盲盒 · 12🪙'
-        : spec.category === 'quest'
-          ? '信物'
-          : isEdible
-            ? `+${spec.staminaRestore}⚡ · ${spec.sellPrice}🪙`
-            : `${spec.sellPrice}🪙`;
-
-    host.drawBtn(
-      c,
-      `bag_item_${itemId}`,
-      meal ? `${MEALS[meal].name} · ${spec.name.slice(0, 3)} ×${qty}` : `${spec.name.slice(0, w < 350 ? 5 : 7)} ×${qty}`,
-      ir,
-      spec.category === 'dish' ? 'secondary' : 'ghost',
-      'day',
-      () => {
-        if (spec.category === 'dish') {
-          const res = host.engine.eatFood(itemId);
-          host.save();
-          if (res.message) host.showToast(res.message);
-          return 'stampChord';
-        }
-        host.showToast(`【${spec.name}】(${tag})：${spec.desc}`);
-        return 'paperTap';
-      },
-      w < 350 ? 11 : 12
-    );
-  });
-
-  const navY = box.y + box.h - 104;
-  if (totalPages > 1) {
-    const navW = 84;
-    host.drawBtn(
-      c,
-      'bag_prev_page',
-      '◀ 上页',
-      { x: box.x + 14, y: navY, w: navW, h: 44 },
-      'ghost',
-      'day',
-      () => {
-        host.setBackpackPage((safePage + totalPages - 1) % totalPages);
-        return 'paperTap';
-      },
-      11.5
-    );
-    paintText(c, `第 ${safePage + 1}/${totalPages} 页`, box.x + box.w / 2, navY + 22, 11.5, '#6d5d46', 'center', 600);
-    host.drawBtn(
-      c,
-      'bag_next_page',
-      '下页 ▶',
-      { x: box.x + box.w - 14 - navW, y: navY, w: navW, h: 44 },
-      'ghost',
-      'day',
-      () => {
-        host.setBackpackPage((safePage + 1) % totalPages);
-        return 'paperTap';
-      },
-      11.5
-    );
-  }
-
-  host.drawBtn(
-    c,
-    'bag_go_world',
-    '背起包出门',
-    { x: box.x + box.w / 2 + 3, y: box.y + box.h - 54, w: box.w / 2 - 17, h: 44 },
-    'primary',
-    'day',
-    () => {
-      host.openWorldMap();
-      return 'paperTap';
-    },
-    13
-  );
-  host.drawBtn(c, 'bag_museum_tab', '博物手账', { x: box.x + 14, y: box.y + box.h - 54, w: box.w / 2 - 17, h: 44 },
-    'secondary', 'day', () => { host.setMuseumOpen(true); return 'paperTap'; }, 13);
+  renderSatchel(host,c,w,h);
 }
 
-// ==================== 2. 铁锅自由烹饪 ＆ 18 道食谱图鉴 ====================
+// ==================== 2. 铁锅自由烹饪 ＆ 食谱图鉴 ====================
 
 export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number): void {
   const st = host.engine.state;
@@ -272,11 +137,13 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
     w,
     h,
     Math.min(h - 14, 548),
-    `小院大铁锅 · 已会 ${world.discoveredRecipes.length}/18 道菜`,
+    `小院大铁锅 · 已会 ${world.discoveredRecipes.length}/${RECIPES_CATALOG.length} 道菜`,
     'close_cook_modal',
     () => host.closeToCourtyard()
   );
 
+  const tabY = box.y + 54, tabH = 44;
+  const tabBottom = tabY + tabH;
   const tabW = Math.floor((box.w - 40) / 3);
   (['free', 'recipes', 'ration'] as const).forEach((tab, idx) => {
     const lbl = tab === 'free' ? '铁锅试菜' : tab === 'recipes' ? '我的食谱' : '出门干粮格';
@@ -284,7 +151,7 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
       c,
       `cook_tab_${tab}`,
       lbl,
-      { x: box.x + 14 + idx * (tabW + 6), y: box.y + 54, w: tabW, h: 44 },
+      { x: box.x + 14 + idx * (tabW + 6), y: tabY, w: tabW, h: tabH },
       host.cookTab === tab ? 'accent_green' : 'ghost',
       'day',
       () => {
@@ -303,7 +170,7 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
     host.setCookPage(safePage);
     const slice = RECIPES_CATALOG.slice(safePage * perPage, safePage * perPage + perPage);
 
-    let y = box.y + 102;
+    let y = tabBottom + 12;
     for (const rec of slice) {
       const known = world.discoveredRecipes.includes(rec.id);
       const canMake = rec.ingredients.every((ingId) => {
@@ -319,17 +186,13 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
         radius: 9,
         shadow: false,
       });
-      paintText(c, known ? rec.name : '？？？未知秘方', rowRect.x + 12, rowRect.y + 18, 12.5, '#1e4637', 'left', 700);
-      paintText(
-        c,
-        known ? `配方：${rec.categoryHint}` : `线索：${rec.unlockNote.slice(0, 14)}…`,
-        rowRect.x + 12,
-        rowRect.y + 39,
-        10.5,
-        '#6c6252',
-        'left',
-        400
-      );
+      const hint = known ? `配方：${rec.categoryHint}` : `线索：${rec.unlockNote}`;
+      const hintLines = wrapChineseLines(c, hint, rowRect.w - 100, 11);
+      paintText(c, known ? rec.name : '？？？未知秘方', rowRect.x + 12, rowRect.y + 14, 12.5, '#1e4637', 'left', 700);
+      hintLines.slice(0, 2).forEach((line, i) => {
+        const label = i === 1 && hintLines.length > 2 ? line.slice(0, -1) + '…' : line;
+        paintText(c, label, rowRect.x + 12, rowRect.y + 33 + i * 15, 11, '#6c6252', 'left', 400);
+      });
 
       host.drawBtn(
         c,
@@ -388,18 +251,18 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
 
   // 自由试菜界面
   const slots = host.cookPotSlots;
-  let y = box.y + 104;
+  let y = tabBottom + 26;
   paintText(
     c,
-    world.doubleCookCharge ? '🔥 已架旺火！下锅将直接双份出锅！' : '任选 2～3 样食材下锅，试出新名菜！',
+    world.doubleCookCharge ? '旺火已架好，这锅能煮双份' : '选两三样食材，放进锅里。',
     box.x + 14,
     y,
-    11.5,
+    14,
     world.doubleCookCharge ? '#c84b31' : '#595347',
     'left',
     600
   );
-  y += 14;
+  y += 25;
 
   const slotW = Math.floor((box.w - 28 - 12) / 3);
   for (let i = 0; i < 3; i++) {
@@ -474,7 +337,7 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
       c,
       'cook_taste_mystery_btn',
       `🎲 当场试吃【不知名奇味料理】×${mysteryQty}（随机±体力）`,
-      { x: box.x + 14, y: box.y + 324, w: box.w - 28, h: 44 },
+      { x: box.x + 14, y: y + 3 * 48 + 4, w: box.w - 28, h: 44 },
       'secondary',
       'day',
       () => {
@@ -556,177 +419,124 @@ export function renderCookingModal(host: WorldHostContext, c: CanvasRenderingCon
 
 // ==================== 3. 小院「喵村食摊」与六镇行情指北 ====================
 
-export function renderStallModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number): void {
-  const st = host.engine.state;
-  const world = st.world;
-  const hotTownName = WORLD_TOWNS_MAP.find((t) => t.id === world.marketHotTownId)?.name ?? '星坡镇';
-  const box = host.drawModalSheet(
-    c,
-    w,
-    h,
-    Math.min(h - 14, 548),
-    `院前食摊 · 🪙 ${world.coins} · 待收 ${world.stallPendingCoins}`,
-    'close_stall_modal',
-    () => host.closeToCourtyard()
-  );
-
-  let y = box.y + 52;
-  const maxStallSubChars = w < 350 ? 22 : 27;
-  const rawStallSub = `📈 热市[${hotTownName}] · ${host.engine.isCatRecruited('tuantuan') ? '团团看摊+20%生效中' : '点空摊槽上架料理/鱼'}`;
-  paintText(
-    c,
-    rawStallSub.length > maxStallSubChars ? rawStallSub.slice(0, maxStallSubChars - 1) + '…' : rawStallSub,
-    box.x + 14,
-    y,
-    w < 350 ? 10 : 11,
-    '#c84b31',
-    'left',
-    600
-  );
-  y += 16;
-
-  // 4 个木货摊槽位（2×2）
-  const halfW = Math.floor((box.w - 34) / 2);
-  for (let i = 0; i < 4; i++) {
-    const sl = world.stallSlots[i];
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const isSel = host.stallSelectedSlot === i;
-    const item = sl.itemId ? ITEMS_CATALOG[sl.itemId] : null;
-    const lbl = item ? `📦 ${item.name.slice(0, 6)}` : isSel ? `✓ 选摊位 ${i + 1}` : `空货位 ${i + 1}`;
-    host.drawBtn(
-      c,
-      `stall_slot_${i}`,
-      lbl,
-      { x: box.x + 14 + col * (halfW + 6), y: y + row * 48, w: halfW, h: 44 },
-      item ? 'secondary' : isSel ? 'accent_green' : 'ghost',
-      'day',
-      () => {
-        host.setStallSelectedSlot(i);
-        return 'paperTap';
-      },
-      11.5
-    );
+export function renderStallModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number, inset: number): void {
+  const engine = host.engine;
+  const world = engine.state.world;
+  const assets = host.brush.getAssets();
+  function oval(cx:number,cy:number,rx:number,ry:number) {
+    c.save(); c.translate(cx,cy); c.scale(rx,ry);
+    c.beginPath(); c.arc(0,0,1,0,2*Math.PI); c.fill(); c.restore();
   }
-
-  y += 104;
-  // 一键招呼街坊买光 或 广告铃铛
-  const offerBellAd = host.engine.canOfferAd('stall_bell').available;
-  if (offerBellAd) {
-    host.drawBtn(
-      c,
-      'stall_call_buyers',
-      '📣 吆喝开卖',
-      { x: box.x + 14, y, w: halfW, h: 44 },
-      'primary',
-      'day',
-      () => {
-        const r = host.engine.callStallBuyersNow(1);
-        host.save();
-        if (r.message) host.showToast(r.message);
-        return 'stampChord';
-      },
-      12
-    );
-    host.drawBtn(
-      c,
-      'ad_stall_bell',
-      '🎬 招客铃(1.5倍秒空)',
-      { x: box.x + 20 + halfW, y, w: halfW, h: 44 },
-      'accent_green',
-      'day',
-      () => { host.triggerRewardedAd('stall_bell'); return 'paperTap'; },
-      11
-    );
-  } else {
-    host.drawBtn(
-      c,
-      'stall_call_buyers',
-      world.stallPendingCoins > 0
-        ? `🪙 收拢摊位钱盒 (+${world.stallPendingCoins})`
-        : '📣 招呼街坊来买木货摊料理',
-      { x: box.x + 14, y, w: box.w - 28, h: 44 },
-      'primary',
-      'day',
-      () => {
-        const r = host.engine.callStallBuyersNow(1);
-        host.save();
-        if (r.message) host.showToast(r.message);
-        return r.ok ? 'stampChord' : 'paperTap';
-      },
-      12.5
-    );
-  }
-
-  y += 56;
-  paintText(c, `点选下方货物上架到「摊位 ${host.stallSelectedSlot + 1}」：`, box.x + 14, y, 11.5, '#595347', 'left', 600);
-  y += 14;
-
-  const sellableIds = Object.keys(world.inventory).filter(
-    (id) => (world.inventory[id] ?? 0) > 0 && (ITEMS_CATALOG[id]?.sellPrice ?? 0) > 0
-  );
-  const perPage = 4;
-  const totalPages = Math.max(1, Math.ceil(sellableIds.length / perPage));
-  const safePage = Math.max(0, Math.min(totalPages - 1, host.stallPickPage));
-  host.setStallPickPage(safePage);
-  const slice = sellableIds.slice(safePage * perPage, safePage * perPage + perPage);
-
-  slice.forEach((id, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const spec = ITEMS_CATALOG[id];
-    const qty = world.inventory[id] ?? 0;
-    host.drawBtn(
-      c,
-      `stall_put_${id}`,
-      `${spec.name.slice(0, 5)}(${qty})·~${Math.round(spec.sellPrice * 1.25)}🪙`,
-      { x: box.x + 14 + col * (halfW + 6), y: y + row * 48, w: halfW, h: 44 },
-      'ghost',
-      'day',
-      () => {
-        const r = host.engine.placeOnStall(host.stallSelectedSlot, id);
-        host.save();
-        if (r.message) host.showToast(r.message);
-        return r.ok ? 'woodKnock' : 'paperTap';
-      },
-      w < 350 ? 10 : 11
-    );
+  const top = Math.max(8,inset);
+  const margin = 12;
+  const gap = 8;
+  const half = (w-2*margin-gap)/2;
+  const stockY = h-206;
+  const sellY = stockY-55;
+  const boardH = Math.min(w*.80, sellY-top-62);
+  const boardY = sellY-boardH-7;
+  const hotTown = WORLD_TOWNS_MAP.find(t=>t.id===world.marketHotTownId)?.name ?? '星坡镇';
+  const ctrl = (id:string, label:string, x:number, y:number, width:number, action:()=>SoundCue,
+    style:'primary'|'secondary'|'accent_green'|'ghost'='ghost', font=15) =>
+    host.drawBtn(c,id,label,{x,y,w:width,h:44},style,'day',action,font);
+  ctrl('close_stall_modal','回小院',margin,top,76,()=>{host.closeToCourtyard();return 'paperTap';});
+  const wallet = `钱袋 ${world.coins}`;
+  host.brush.drawBadge(c,{x:w-120,y:top+5,w:108,h:34},{materialIdx:6,tint:'#efe0bf',tintAlpha:.95,edgeHex:'#b49468',radius:6});
+  paintText(c,wallet,w-66,top+22,15,'#4e3c2b','center',600);
+  c.fillStyle='#836345';
+  c.fillRect(0,boardY,w,boardH);
+  if (assets.stallTrays) c.drawImage(assets.stallTrays,0,boardY,w,boardH);
+  world.stallSlots.forEach((slot,i)=>{
+    const cx = w*(i%2===0 ? .285 : .712);
+    const cy = boardY+boardH*(i<2 ? .25 : .72);
+    const diameter = Math.min(w*.32,boardH*.47);
+    if (!assets.stallTrays) {
+      c.fillStyle='#c9a774';
+      oval(cx,cy,diameter*.52,diameter*.44);
+    }
+    const spec = slot.itemId && ITEMS_CATALOG[slot.itemId];
+    const cell = slot.itemId ? foodCells[slot.itemId] : undefined;
+    if (cell !== undefined && assets.kitchenFood) {
+      const side = assets.kitchenFood.width/3;
+      const size = diameter*.83;
+      c.drawImage(assets.kitchenFood,cell%3*side,Math.floor(cell/3)*side,side,side,cx-size/2,cy-size*.62,size,size);
+    }
+    const selected = i===host.stallSelectedSlot;
+    const label = spec ? spec.name : slot.buyerName ? '卖完了' : selected ? '正往这盘摆' : '';
+    if (label) {
+      c.font='600 14px "Microsoft YaHei",sans-serif';
+      const tw = Math.min(w*.45,c.measureText(label).width+16);
+      const yy = spec && cell===undefined ? cy : cy+diameter*.28;
+      c.fillStyle=selected ? '#315841' : '#f5e5c8';
+      c.fillRect(cx-tw/2,yy-11,tw,22);
+      paintText(c,label,cx,yy,14,selected?'#fff9e9':'#453625','center',600);
+    }
+    host.registerBtn({id:'stall_slot_'+i,label:`第${i+1}盘 · ${label||'空盘'}`,
+      rect:{x:i%2*w/2,y:boardY+Math.floor(i/2)*boardH/2,w:w/2,h:boardH/2},
+      run:()=>{host.setStallSelectedSlot(i);host.showToast('');return 'paperTap';}});
   });
-
-  if (sellableIds.length === 0) {
-    paintText(c, '包里暂无待售料理或鱼获，先下锅做菜或去各镇钓鱼吧！', box.x + box.w / 2, y + 36, 11.5, '#7c6d59', 'center', 500);
+  c.fillStyle='#f2e5cd';
+  c.fillRect(0,boardY+boardH,w,h-boardY-boardH);
+  ctrl('stall_call_buyers','招呼街坊',margin,sellY,half,()=>{
+    const count = engine.inviteStallBuyers();
+    if (count) {host.save();host.showToast('');}
+    else host.showToast('先往竹盘上摆点货吧');
+    return count ? 'woodKnock' : 'paperTap';
+  },'accent_green');
+  const pending = world.stallPendingCoins;
+  const boxX = margin+half+gap;
+  c.fillStyle='#705239';
+  c.fillRect(boxX,sellY+2,half,42);
+  c.fillStyle='#b78d59';
+  c.fillRect(boxX+3,sellY+4,half-6,35);
+  c.fillStyle='#533d2c';
+  c.fillRect(boxX+7,sellY+7,half-14,25);
+  if (pending) {
+    for (let i=0;i<3;i++) {
+      const cx = boxX+18+i*4, cy = sellY+23-i*3;
+      c.fillStyle='#ba873a'; oval(cx,cy+1,7,4);
+      c.fillStyle='#f0c56c'; oval(cx,cy,7,3);
+    }
   }
-
-  const botY = box.y + box.h - 52;
-  if (totalPages > 1) {
-    host.drawBtn(
-      c,
-      'stall_pick_next',
-      `下一页货物 (${safePage + 1}/${totalPages}) ▶`,
-      { x: box.x + 14, y: botY, w: box.w - 28, h: 44 },
-      'ghost',
-      'day',
-      () => {
-        host.setStallPickPage((safePage + 1) % totalPages);
-        return 'paperTap';
-      },
-      12
-    );
-  } else {
-    host.drawBtn(
-      c,
-      'stall_to_map',
-      `去【${hotTownName}】跑商卖货赚大钱 ▶`,
-      { x: box.x + 14, y: botY, w: box.w - 28, h: 44 },
-      'accent_green',
-      'day',
-      () => {
-        host.closeToScenicTown(world.marketHotTownId);
-        return 'paperTap';
-      },
-      12.5
-    );
-  }
+  const boxLabel = pending ? `收 ${pending} 币` : '空钱盒';
+  paintText(c,boxLabel,boxX+half*.55,sellY+20,15,'#fff1d4','center',600);
+  host.registerBtn({id:'stall_collect',label:boxLabel,rect:{x:boxX,y:sellY,w:half,h:44},run:()=>{
+    const r = engine.collectStallCoins();
+    if (r.ok) host.save();
+    host.showToast(r.message ?? '钱盒还是空的');
+    return r.ok ? 'stampChord' : 'paperTap';
+  }});
+  const ids = Object.keys(world.inventory).filter(id=>world.inventory[id]>0 && ITEMS_CATALOG[id]?.sellPrice>0);
+  const pages = Math.max(1,Math.ceil(ids.length/4));
+  const page = Math.min(host.stallPickPage,pages-1);
+  host.setStallPickPage(page);
+  paintText(c,`摆进第 ${host.stallSelectedSlot+1} 盘`,margin+4,stockY+12,16,'#423c2e','left',700);
+  if (engine.isCatRecruited('tuantuan')) paintText(c,'团团看摊 +20%',w-margin,stockY+12,13,'#5c513a','right',500);
+  ids.slice(page*4,page*4+4).forEach((id,i)=>{
+    const spec=ITEMS_CATALOG[id];
+    const x=margin+(i%2)*(half+gap), y=stockY+30+Math.floor(i/2)*48;
+    host.brush.drawBadge(c,{x,y,w:half,h:44},{materialIdx:6,tint:'#fff5e1',tintAlpha:.95,edgeHex:'#c1a883',radius:7});
+    paintText(c,spec.name,x+half/2,y+13,14,'#443a2d','center',600);
+    paintText(c,`有 ${world.inventory[id]} · 约 ${Math.round(spec.sellPrice*1.25)} 币`,x+half/2,y+32,13,'#675640','center',500);
+    host.registerBtn({id:'stall_put_'+id,label:spec.name,rect:{x,y,w:half,h:44},run:()=>{
+      const r=engine.placeOnStall(host.stallSelectedSlot,id);
+      if (r.ok) {host.save();host.showToast('');}
+      else if (r.message) host.showToast(r.message);
+      return r.ok ? 'woodKnock' : 'paperTap';
+    }});
+  });
+  if (!ids.length) paintText(c,'包里空了，去镇上补点货吧。',w/2,stockY+70,15,'#655640');
+  const bell = engine.canOfferAd('stall_bell').available;
+  const bottom=h-55, leftW=bell ? half : w-2*margin;
+  if (pages>1) ctrl('stall_pick_next',`换一篮 ${page+1}/${pages}`,margin,bottom,leftW,()=>{
+    host.setStallPickPage((page+1)%pages);return 'paperTap';
+  });
+  else ctrl('stall_to_map',`去${hotTown}赶集`,margin,bottom,leftW,()=>{
+    host.closeToScenicTown(world.marketHotTownId);return 'paperTap';
+  });
+  if (bell) ctrl('ad_stall_bell','看视频 · 招客铃',margin+half+gap,bottom,half,()=>{
+    host.triggerRewardedAd('stall_bell');return 'paperTap';
+  },'secondary',14);
 }
 
 // ==================== 4. 冒险手账（8 阶段主线 + 18 个非主线支线 + 每日委托） ====================
@@ -738,8 +548,9 @@ export function renderQuestModal(host: WorldHostContext, c: CanvasRenderingConte
     c,
     w,
     h,
-    Math.min(h - 14, 548),
-    w < 350 ? '喵村冒险手账' : `冒险手账 · 主${world.claimedMainQuests.length}/8 · 支${world.completedSideQuests.length}/18`,
+    Math.min(h - 14, host.questTab === 'stories' && !world.discoveredStories.length ? 418 : 548),
+    '喵村冒险手账 · ' + (host.questTab === 'side' ? world.completedSideQuests.length+'/18' :
+      host.questTab === 'main' ? world.claimedMainQuests.length+'/8' : world.discoveredStories.length+'/24'),
     'close_quest_modal',
     () => host.closeToCourtyard()
   );
@@ -747,275 +558,145 @@ export function renderQuestModal(host: WorldHostContext, c: CanvasRenderingConte
   const tabGap = 5;
   const thirdW = Math.floor((box.w - 28 - tabGap * 2) / 3);
   (['side', 'main', 'stories'] as const).forEach((tab, idx) => {
-    const lbl =
-      tab === 'side'
-        ? `📜 支线(${world.completedSideQuests.length}/18)`
-        : tab === 'main'
-          ? `🌟 主线(${world.claimedMainQuests.length}/8)`
-          : `📖 见闻(${world.discoveredStories.length}/24)`;
+    const lbl = tab === 'side' ? '街坊托付' : tab === 'main' ? '主线行程' : '旅途见闻';
     host.drawBtn(
       c,
       `quest_tab_${tab}`,
       lbl,
-      { x: box.x + 14 + idx * (thirdW + tabGap), y: box.y + 48, w: thirdW, h: 44 },
+      { x: box.x + 14 + idx * (thirdW + tabGap), y: box.y + 54, w: thirdW, h: 44 },
       host.questTab === tab ? 'accent_green' : 'ghost',
       'day',
       () => {
         host.setQuestTab(tab);
-        host.setQuestPage(0);
+        const next = tab === 'main' ? MAIN_QUEST_STAGES.findIndex(q =>
+          !world.claimedMainQuests.includes(q.id) && host.engine.isMainQuestSatisfied(q.id)) : -1;
+        const firstOpen = tab === 'main' ? MAIN_QUEST_STAGES.findIndex(q => !world.claimedMainQuests.includes(q.id)) : 0;
+        host.setQuestPage(next >= 0 ? next : Math.max(0,firstOpen));
         return 'paperTap';
       },
-      w < 350 ? 10 : 11
+      13
     );
   });
 
   if (host.questTab === 'stories') {
-    const unlockedStories = EXPEDITION_STORIES_CATALOG.filter((s) => world.discoveredStories.includes(s.id));
-    if (unlockedStories.length === 0) {
-      paintText(c, '尚未带回探险故事，去各镇点【🧭 探险】寻找风物与见闻吧！', box.x + box.w / 2, box.y + 220, 12, '#6d5d46', 'center', 500);
-      host.drawBtn(
-        c,
-        'go_expedition_from_quest',
-        '打开世界地图 · 立刻出门探险',
-        { x: box.x + 14, y: box.y + box.h - 54, w: box.w - 28, h: 44 },
-        'primary',
-        'day',
-        () => {
-          host.openWorldMap();
-          return 'paperTap';
-        },
-        12.5
-      );
-      return;
+    const stories = world.discoveredStories.slice().reverse()
+      .map(id => EXPEDITION_STORIES_CATALOG.find(s => s.id === id)).filter(s => s !== undefined);
+    const index = Math.min(stories.length-1, Math.max(0,host.questPage));
+    const story = stories[index];
+    const townId = story?.townId ?? host.scenicTownId;
+    const town = WORLD_TOWNS_MAP.find(t => t.id === townId);
+    const left = box.x+19, inner = box.w-38, footer = box.y+box.h-56;
+    const last = world.lastExpedition;
+    const author = story && (world.storyDiscoverers?.[story.id] ??
+      (last?.isNewStory && last.storyId===story.id ? last.catId : undefined));
+    const name = author ? CAT_PROFILES[author]?.name : undefined;
+    const body = story ? story.body.replace(/\{cat\}/g,name ?? '小猫') : '还没带回见闻。选一个小镇，去探险看看吧。';
+    const bodyLines = wrapChineseLines(c,body,inner-10,16);
+    const picY = box.y+113;
+    const artH = Math.min(154,footer-picY-109-bodyLines.length*24);
+    const photo = host.townArt(townId);
+    c.fillStyle='#cdbda3'; c.fillRect(left+1,picY+2,inner,artH+29);
+    c.fillStyle='#fffbef'; c.fillRect(left,picY,inner,artH+29);
+    if(photo){
+      const pw=inner-10, scale=Math.max(pw/photo.width,artH/photo.height);
+      const sw=pw/scale, sh=artH/scale;
+      c.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)*.5,sw,sh,left+5,picY+5,pw,artH);
     }
-
-    const perPage = 2;
-    const totalPages = Math.ceil(unlockedStories.length / perPage);
-    const safePage = Math.max(0, Math.min(totalPages - 1, host.questPage));
-    host.setQuestPage(safePage);
-    const slice = unlockedStories.slice(safePage * perPage, safePage * perPage + perPage);
-    const catName = CAT_PROFILES[st.activeCatId ?? 'xiaoju'].name;
-
-    let y = box.y + 102;
-    for (const s of slice) {
-      const tName = WORLD_TOWNS_MAP.find((t) => t.id === s.townId)?.name ?? '外镇';
-      const sr: Rect = { x: box.x + 14, y, w: box.w - 28, h: 170 };
-      host.brush.drawBadge(c, sr, {
-        materialIdx: 6,
-        tint: '#fbf5e8',
-        tintAlpha: 0.94,
-        edgeHex: '#c0ad8c',
-        radius: 10,
-        cutCorner: true,
-        shadow: false,
-      });
-      paintText(c, `[${tName} · ${s.moodTag}] ${s.title}`, sr.x + 12, sr.y + 20, w < 350 ? 11.5 : 12.5, '#1e4637', 'left', 700);
-      const bodyLines = wrapChineseLines(c, s.body.replace(/\{cat\}/g, catName), sr.w - 24, 11.5);
-      bodyLines.slice(0, 5).forEach((ln, idx) => {
-        paintText(c, ln, sr.x + 12, sr.y + 44 + idx * 18, 11.5, '#3b4a42', 'left', 400);
-      });
-      paintText(c, `初识奖励：+${s.bonusPaper} 彩纸`, sr.x + 12, sr.y + sr.h - 16, 10.5, '#8b5c34', 'left', 600);
-      y += 178;
+    paintText(c,(town?.name ?? '小镇')+(story?' · '+story.moodTag:''),left+9,picY+artH+17,13,'#6f5942','left',500);
+    let y=picY+artH+54;
+    if(story){
+      paintText(c,story.title,left+4,y,17,'#234b39','left',700);
+      y+=29;
     }
-
-    if (totalPages > 1) {
-      const navY = box.y + box.h - 54;
-      const nw = 84;
-      host.drawBtn(
-        c,
-        'story_prev_page',
-        '◀ 上页',
-        { x: box.x + 14, y: navY, w: nw, h: 44 },
-        'ghost',
-        'day',
-        () => {
-          host.setQuestPage((safePage + totalPages - 1) % totalPages);
-          return 'paperTap';
-        },
-        11.5
-      );
-      paintText(c, `见闻 ${safePage + 1}/${totalPages} 页`, box.x + box.w / 2, navY + 22, 11.5, '#6d5d46', 'center', 600);
-      host.drawBtn(
-        c,
-        'story_next_page',
-        '下页 ▶',
-        { x: box.x + box.w - 14 - nw, y: navY, w: nw, h: 44 },
-        'ghost',
-        'day',
-        () => {
-          host.setQuestPage((safePage + 1) % totalPages);
-          return 'paperTap';
-        },
-        11.5
-      );
+    bodyLines.forEach((line,i)=>paintText(c,line,left+4,y+i*24,16,'#394339','left',400));
+    if (!story) {
+      host.drawBtn(c,'go_expedition_from_quest','打开地图',{x:left,y:footer,w:inner,h:44},'accent_green','day',()=>{
+        host.openWorldMap();return 'paperTap';
+      },15);
+    } else {
+      paintText(c,'初次发现 · '+story.bonusPaper+' 彩纸',left+4,y+bodyLines.length*24+4,13,'#74593c','left',500);
+      if(stories.length>1){
+        host.drawBtn(c,'story_prev_page','上一篇',{x:left,y:footer,w:82,h:44},'ghost','day',()=>{
+          host.setQuestPage((index+stories.length-1)%stories.length);return 'paperTap';
+        },14);
+        host.drawBtn(c,'story_next_page','下一篇',{x:left+inner-82,y:footer,w:82,h:44},'ghost','day',()=>{
+          host.setQuestPage((index+1)%stories.length);return 'paperTap';
+        },14);
+      }
+      paintText(c,(index+1)+' / '+stories.length,box.x+box.w/2,footer+22,14,'#705b42','center',600);
     }
     return;
   }
 
-  if (host.questTab === 'main') {
-    const perPage = 4;
-    const totalPages = Math.ceil(MAIN_QUEST_STAGES.length / perPage);
-    const safePage = Math.max(0, Math.min(totalPages - 1, host.questPage));
-    host.setQuestPage(safePage);
-    const slice = MAIN_QUEST_STAGES.slice(safePage * perPage, safePage * perPage + perPage);
+  if (host.questTab === 'main') return renderMainItinerary(host,c,box);
 
-    let y = box.y + 102;
-    for (const mq of slice) {
-      const claimed = world.claimedMainQuests.includes(mq.id);
-      const ready = host.engine.isMainQuestSatisfied(mq.id);
-      const rr: Rect = { x: box.x + 14, y, w: box.w - 28, h: 82 };
-      host.brush.drawBadge(c, rr, {
-        materialIdx: 4,
-        tint: claimed ? '#e5ecdf' : ready ? '#fff3d9' : '#f4ecdc',
-        tintAlpha: 0.92,
-        edgeHex: ready && !claimed ? '#c84b31' : '#c0ad8c',
-        radius: 9,
-        shadow: false,
-      });
-      paintText(c, `${mq.stageNum}. ${mq.title}`, rr.x + 10, rr.y + 18, 12.5, '#1e4637', 'left', 700);
-      const lines = wrapChineseLines(c, mq.objectiveText, rr.w - 98, 10.5);
-      lines.slice(0, 2).forEach((ln, i) => paintText(c, ln, rr.x + 10, rr.y + 39 + i * 15, 10.5, '#4d5248', 'left', 400));
-      paintText(c, `赏：${mq.rewardCoins}🪙 + ${mq.rewardPaper}纸`, rr.x + 10, rr.y + 70, 10, '#8b5c34', 'left', 600);
-
-      host.drawBtn(
-        c,
-        `mq_act_${mq.id}`,
-        claimed ? '已领赏' : ready ? '领赏' : '未完成',
-        { x: rr.x + rr.w - 82, y: rr.y + 19, w: 72, h: 44 },
-        claimed ? 'ghost' : ready ? 'primary' : 'ghost',
-        'day',
-        () => {
-          const r = host.engine.claimMainQuest(mq.id);
-          host.save();
-          if (r.message) host.showToast(r.message);
-          return r.ok ? 'stampChord' : 'paperTap';
-        },
-        11.5
-      );
-      y += 88;
-    }
-
-    const navY = box.y + box.h - 54;
-    host.drawBtn(
-      c,
-      'quest_page_toggle',
-      `切换主线页 (${safePage + 1}/${totalPages}) ▶`,
-      { x: box.x + 14, y: navY, w: box.w - 28, h: 44 },
-      'ghost',
-      'day',
-      () => {
-        host.setQuestPage((safePage + 1) % totalPages);
-        return 'paperTap';
-      },
-      12
-    );
-    return;
+  // 每镇三张便条固定在同一页，交付后留在原位读回信。
+  const towns = [...WORLD_TOWNS_MAP].sort((a,b) => Number(b.id === host.scenicTownId) - Number(a.id === host.scenicTownId));
+  const allNotes = towns.flatMap(town => SIDE_QUESTS_CATALOG.filter(q => q.townId === town.id));
+  const note = allNotes[host.questPage] ?? allNotes[0];
+  const townIndex = towns.findIndex(town => town.id === note.townId);
+  const town = towns[townIndex];
+  const here = allNotes.filter(q => q.townId === town.id);
+  const shortTitles: Record<string,string> = {
+    sq_rb_watch:'老怀表',sq_rb_soup:'暖肚热汤',sq_rb_shrimp:'夜航备餐',
+    sq_wf_rubbing:'磨坊古碑',sq_wf_cake:'栗香蛋糕',sq_wf_egg_cake:'早班干粮',
+    sq_bs_bridge:'跨溪便桥',sq_bs_tea_pot:'春笋茶锅',sq_bs_trout:'宴请花纹鳟',
+    sq_ms_matsutake:'暗林松茸',sq_ms_steam:'窑工试壶',sq_ms_stew:'山海双鲜',
+    sq_bp_chest:'潮汐铜匣',sq_bp_salt_fish:'灯塔值夜',sq_bp_seafood_pot:'船员庆功',
+    sq_sh_rubbing:'古碑星图',sq_sh_tea:'夜班暖茶',sq_sh_tart:'赏星点心',
+  };
+  const left = box.x + 14, inner = box.w - 28, top = box.y;
+  here.forEach((q,index) => host.drawBtn(c,'sq_note_'+q.id,shortTitles[q.id] ?? q.title,
+    {x:left + index*(thirdW+tabGap),y:top+109,w:thirdW,h:44},q.id===note.id?'primary':'ghost','day',() => {
+      host.setQuestPage(allNotes.indexOf(q)); return 'paperTap';
+    },13));
+  const done = world.completedSideQuests.includes(note.id);
+  const ready = note.requires.every(req => host.engine.getItemQty(req.itemId) >= req.qty);
+  const photo = host.townArt(town.id);
+  if (photo) {
+    const side = Math.min(photo.width,photo.height);
+    c.save(); c.translate(left+35,top+199); c.rotate(-.045);
+    c.fillStyle='#d1c1a6'; c.fillRect(-32,-31,65,67);
+    c.fillStyle='#fff8e8'; c.fillRect(-33,-33,65,67);
+    c.drawImage(photo,(photo.width-side)/2,(photo.height-side)*.5,side,side,-29,-29,57,54);
+    c.restore();
   }
-
-  // 18 个非主线支线列表（未完成排前 + 聚焦当前所在小镇的排在最前）
-  const sortedQuests = [...SIDE_QUESTS_CATALOG].sort((a, b) => {
-    const aDone = world.completedSideQuests.includes(a.id) ? 1 : 0;
-    const bDone = world.completedSideQuests.includes(b.id) ? 1 : 0;
-    if (aDone !== bDone) return aDone - bDone;
-    const aHere = a.townId === host.scenicTownId ? 0 : 1;
-    const bHere = b.townId === host.scenicTownId ? 0 : 1;
-    return aHere - bHere;
-  });
-
-  const perPage = 3;
-  const totalPages = Math.max(1, Math.ceil(sortedQuests.length / perPage));
-  const safePage = Math.max(0, Math.min(totalPages - 1, host.questPage));
-  host.setQuestPage(safePage);
-  const slice = sortedQuests.slice(safePage * perPage, safePage * perPage + perPage);
-
-  let y = box.y + 102;
-  for (const sq of slice) {
-    const done = world.completedSideQuests.includes(sq.id);
-    const hasAll = sq.requires.every((r) => host.engine.getItemQty(r.itemId) >= r.qty);
-    const tName = WORLD_TOWNS_MAP.find((t) => t.id === sq.townId)?.name ?? '外镇';
-    const rr: Rect = { x: box.x + 14, y, w: box.w - 28, h: 112 };
-    host.brush.drawBadge(c, rr, {
-      materialIdx: 4,
-      tint: done ? '#e5ecdf' : hasAll ? '#fff3d9' : '#f4ecdc',
-      tintAlpha: 0.92,
-      edgeHex: hasAll && !done ? '#c84b31' : '#c0ad8c',
-      radius: 10,
-      shadow: false,
-    });
-
-    paintText(c, `[${tName}] ${sq.npcName} · ${sq.title}`, rr.x + 10, rr.y + 18, w < 350 ? 11.5 : 12.5, '#1e4637', 'left', 700);
-    const reqText = sq.requires
-      .map((r) => `${ITEMS_CATALOG[r.itemId]?.name ?? r.itemId}(${host.engine.getItemQty(r.itemId)}/${r.qty})`)
-      .join(' · ');
-    paintText(c, `需求：${reqText}`, rr.x + 10, rr.y + 39, 10.5, hasAll ? '#24664a' : '#7b5538', 'left', 600);
-    const pLines = wrapChineseLines(c, sq.prompt, rr.w - 20, 10.5);
-    pLines.slice(0, 1).forEach((ln) => paintText(c, ln, rr.x + 10, rr.y + 57, 10.5, '#4b5149', 'left', 400));
-    paintText(
-      c,
-      `谢礼：${sq.rewardCoins}🪙 + ${sq.rewardPaper}彩纸${sq.rewardSpecialLabel ? ' + 特礼' : ''}`,
-      rr.x + 10,
-      rr.y + 84,
-      10,
-      '#8b5c34',
-      'left',
-      600
-    );
-
-    host.drawBtn(
-      c,
-      `sq_act_${sq.id}`,
-      done ? '已完成' : hasAll ? '✦ 交任务' : `去${tName.slice(0, 2)}`,
-      { x: rr.x + rr.w - 84, y: rr.y + 62, w: 74, h: 44 },
-      done ? 'ghost' : hasAll ? 'primary' : 'accent_green',
-      'day',
-      () => {
-        if (done) {
-          host.showToast(sq.completeReply);
-          return 'paperTap';
-        }
-        if (hasAll) {
-          const r = host.engine.deliverSideQuest(sq.id);
-          host.save();
-          if (r.message) host.showToast(r.message);
-          return r.ok ? 'stampChord' : 'woodKnock';
-        }
-        host.closeToScenicTown(sq.townId);
-        return 'paperTap';
-      },
-      11.5
-    );
-    y += 118;
+  paintText(c,town.name+' · '+note.npcName,left+77,top+180,13,'#69573f','left',500);
+  wrapChineseLines(c,note.title,inner-80,16).forEach((line,i) =>
+    paintText(c,line,left+77,top+205+i*20,16,'#234a3a','left',700));
+  const body = done ? note.completeReply : note.prompt;
+  const lines = wrapChineseLines(c,body,inner-12,15);
+  lines.forEach((line,i) => paintText(c,line,left+6,top+255+i*23,15,'#3c4135','left',400));
+  let y = top+255+lines.length*23+12;
+  for (const req of note.requires) {
+    const qty = host.engine.getItemQty(req.itemId);
+    paintText(c,ITEMS_CATALOG[req.itemId].name,left+6,y,14,'#254c39','left',650);
+    paintText(c,done?'已送到':qty+' / '+req.qty,left+inner-6,y,14,'#71593c','right',600);
+    y+=21;
   }
-
-  const navY = box.y + box.h - 54;
-  const nw = 84;
-  host.drawBtn(
-    c,
-    'sq_prev_page',
-    '◀ 上页',
-    { x: box.x + 14, y: navY, w: nw, h: 44 },
-    'ghost',
-    'day',
-    () => {
-      host.setQuestPage((safePage + totalPages - 1) % totalPages);
-      return 'paperTap';
-    },
-    11.5
-  );
-  paintText(c, `支线 ${safePage + 1}/${totalPages} 页`, box.x + box.w / 2, navY + 22, 11.5, '#6d5d46', 'center', 600);
-  host.drawBtn(
-    c,
-    'sq_next_page',
-    '下页 ▶',
-    { x: box.x + box.w - 14 - nw, y: navY, w: nw, h: 44 },
-    'ghost',
-    'day',
-    () => {
-      host.setQuestPage((safePage + 1) % totalPages);
-      return 'paperTap';
-    },
-    11.5
-  );
+  paintText(c,'谢礼 · '+note.rewardCoins+' 喵币、'+note.rewardPaper+' 彩纸、船票 1 张',left+6,y+6,12,'#6b513a','left',500);
+  if (note.rewardSpecialLabel) {
+    wrapChineseLines(c,note.rewardSpecialLabel,inner-12,12).forEach((line,i) =>
+      paintText(c,line,left+6,y+25+i*16,12,'#6b513a','left',500));
+  }
+  const navY = top+box.h-54;
+  host.drawBtn(c,'sq_act_'+note.id,done?'看过回信了':ready?'把东西交给'+note.npcName:'去'+town.name,
+    {x:left,y:navY-58,w:inner,h:44},ready && !done?'primary':'accent_green','day',() => {
+      if (done) { host.closeToCourtyard(); return 'paperTap'; }
+      if (!ready) { host.closeToScenicTown(town.id); return 'paperTap'; }
+      const result = host.engine.deliverSideQuest(note.id);
+      host.save();
+      if (!result.ok && result.message) host.showToast(result.message);
+      return result.ok?'stampChord':'woodKnock';
+    },14);
+  function turnTown(offset:number) {
+    const next = towns[(townIndex+offset+towns.length)%towns.length];
+    host.setQuestPage(allNotes.findIndex(q => q.townId===next.id));
+    return 'paperTap' as const;
+  }
+  host.drawBtn(c,'sq_prev_page','上一镇',{x:left,y:navY,w:76,h:44},'ghost','day',() => turnTown(-1),13);
+  paintText(c,town.name+' '+(townIndex+1)+'/'+towns.length,box.x+box.w/2,navY+22,13,'#654e37','center',600);
+  host.drawBtn(c,'sq_next_page','下一镇',{x:left+inner-76,y:navY,w:76,h:44},'ghost','day',() => turnTown(1),13);
 }
 
 // ==================== 5. 镇集杂货铺 ＆ 高价跑商卖出 ====================
@@ -1026,12 +707,18 @@ export function renderTownShopModal(host: WorldHostContext, c: CanvasRenderingCo
   const townId = host.scenicTownId;
   const townName = WORLD_TOWNS_MAP.find((t) => t.id === townId)?.name ?? '外镇';
   const isHot = world.marketHotTownId === townId;
+  const cfg = OPEN_TOWNS_CONFIG[townId];
+  const nextBagTier = BAG_UPGRADE_TIERS.find(t => t.capacity > world.bagCapacity);
+  const sellable = Object.keys(world.inventory).filter(id => world.inventory[id] > 0 && ITEMS_CATALOG[id]?.sellPrice > 0);
+  const sheetHeight = host.shopTab === 'buy'
+    ? 152 + cfg.shopItems.length * 80 + (nextBagTier?.soldInTown === townId ? 56 : 0)
+    : 152 + Math.max(1, Math.min(4, sellable.length)) * 80 + (sellable.length > 4 ? 54 : 0);
   const box = host.drawModalSheet(
     c,
     w,
     h,
-    Math.min(h - 14, 540),
-    `${townName}集市 · 🪙 ${world.coins}${isHot ? ' 🔥今日暴涨' : ''}`,
+    Math.min(h - 14, host.shopTab==='tea'?Math.min(w,420)/2+305:sheetHeight),
+    host.shopTab==='tea' ? townName+'茶市 · '+world.coins+' 喵币' : `${townName}集市`,
     'close_shop_modal',
     () => host.closeToScenicTown(townId)
   );
@@ -1055,16 +742,36 @@ export function renderTownShopModal(host: WorldHostContext, c: CanvasRenderingCo
   });
 
   if (host.shopTab === 'tea') { renderTea(host, c, box); return; }
+  const left = box.x + 14;
+  const goodsY = box.y + 140;
+  paintText(c, '钱袋 · ' + world.coins + ' 喵币', left + 3, box.y + 119, 14, '#244c3c', 'left', 700);
+  paintText(c, host.shopTab === 'sell' && isHot ? '今日高价收货' : '背包 ' + host.engine.getUsedBagSlots() + '/' + host.engine.getMaxBagSlots() + ' 格',
+    box.x + box.w - 17, box.y + 119, 13, '#79543c', 'right', 600);
+
+  function drawTag(y: number, id: string, name: string, detail: string, priceLabel: string,
+    buttonId: string, available: boolean, onTap: Parameters<WorldHostContext['drawBtn']>[6], tool = false) {
+    const row = {x:left, y, w:box.w - 28, h:72};
+    host.brush.drawBadge(c, row, {materialIdx:4, tint:'#f7edd7', tintAlpha:.93, edgeHex:'#c4ad88', radius:8, shadow:false});
+    const thumb = w < 350 ? 42 : 50;
+    const labelX = left + 12 + thumb;
+    const buttonX = left + row.w - 84;
+    if (tool) paintText(c, TOOLS_CATALOG[id as keyof typeof TOOLS_CATALOG].badgeText, left + 6 + thumb/2, y + 36, 23, '#685743', 'center', 600);
+    else printSpecimen(host,c,id,{x:left + 5,y:y + (72-thumb)/2,w:thumb,h:thumb});
+    paintText(c, name, labelX, y + 24, 14, '#244c3c', 'left', 700);
+    const lines = wrapChineseLines(c,detail,buttonX - labelX - 8,12);
+    const detailY = lines.length > 1 ? y + 43 : y + 48;
+    lines.slice(0,2).forEach((line,index) => paintText(c,line,labelX,detailY + index*15,12,'#685542','left',500));
+    host.drawBtn(c,buttonId,priceLabel,{x:buttonX,y:y+14,w:76,h:44},
+      available ? 'accent_green' : 'ghost','day',onTap,13);
+  }
   if (host.shopTab === 'buy') {
-    const cfg = OPEN_TOWNS_CONFIG[townId];
-    const nextBagTier = BAG_UPGRADE_TIERS.find((t) => t.capacity > world.bagCapacity);
-    let y = box.y + 104;
+    let y = goodsY;
 
     if (nextBagTier && nextBagTier.soldInTown === townId) {
       host.drawBtn(
         c,
         'shop_upgrade_bag',
-        `🎒 ${nextBagTier.title} · ${nextBagTier.priceCoins}🪙`,
+        `缝背包至 ${nextBagTier.capacity} 格 · ${nextBagTier.priceCoins} 喵币`,
         { x: box.x + 14, y, w: box.w - 28, h: 46 },
         world.coins >= nextBagTier.priceCoins ? 'primary' : 'ghost',
         'day',
@@ -1083,113 +790,51 @@ export function renderTownShopModal(host: WorldHostContext, c: CanvasRenderingCo
       if (entry.kind === 'tool') {
         const spec = TOOLS_CATALOG[entry.id];
         const owned = host.engine.hasTool(spec.id);
-        const rr: Rect = { x: box.x + 14, y, w: box.w - 28, h: 66 };
-        host.brush.drawBadge(c, rr, {
-          materialIdx: 4,
-          tint: owned ? '#e5ecdf' : '#fff3d9',
-          tintAlpha: 0.92,
-          edgeHex: '#bda57f',
-          radius: 9,
-          shadow: false,
-        });
-        paintText(c, `${spec.badgeText} ${spec.name}`, rr.x + 12, rr.y + 19, 13, '#1e4637', 'left', 700);
-        paintText(c, spec.desc.slice(0, w < 350 ? 15 : 19) + '…', rr.x + 12, rr.y + 42, 10.5, '#59554a', 'left', 400);
-        host.drawBtn(
-          c,
-          `shop_buy_tool_${spec.id}`,
-          owned ? '已有' : `${spec.priceCoins}🪙购`,
-          { x: rr.x + rr.w - 82, y: rr.y + 11, w: 72, h: 44 },
-          owned ? 'ghost' : world.coins >= spec.priceCoins ? 'primary' : 'ghost',
-          'day',
-          () => {
+        const purpose = spec.desc.split(/[，。与]/)[0];
+        drawTag(y,spec.id,spec.name,owned ? '已装进背包' : purpose,owned ? '已有' : spec.priceCoins + ' 喵币',
+          'shop_buy_tool_'+spec.id,!owned && world.coins>=spec.priceCoins,() => {
             const r = host.engine.buyTool(spec.id);
             host.save();
             if (r.message) host.showToast(r.message);
             return r.ok ? 'stampChord' : 'woodKnock';
-          },
-          11.5
-        );
-        y += 74;
+          },true);
       } else {
         const spec = ITEMS_CATALOG[entry.id];
-        const rr: Rect = { x: box.x + 14, y, w: box.w - 28, h: 56 };
-        host.brush.drawBadge(c, rr, {
-          materialIdx: 4,
-          tint: '#f4ecdc',
-          tintAlpha: 0.9,
-          edgeHex: '#cbb898',
-          radius: 9,
-          shadow: false,
-        });
-        paintText(c, `${spec.name}（背包已有 ${host.engine.getItemQty(spec.id)}）`, rr.x + 12, rr.y + 19, 12.5, '#1e4637', 'left', 700);
-        paintText(c, spec.desc.slice(0, w < 350 ? 14 : 18) + '…', rr.x + 12, rr.y + 39, 10.5, '#666052', 'left', 400);
-        host.drawBtn(
-          c,
-          `shop_buy_item_${spec.id}`,
-          `买·${spec.buyPrice}🪙`,
-          { x: rr.x + rr.w - 82, y: rr.y + 6, w: 72, h: 44 },
-          world.coins >= spec.buyPrice ? 'accent_green' : 'ghost',
-          'day',
-          () => {
+        drawTag(y,spec.id,spec.name,'袋里有 '+host.engine.getItemQty(spec.id)+' 件',spec.buyPrice + ' 喵币',
+          'shop_buy_item_'+spec.id,world.coins>=spec.buyPrice && host.engine.getUsedBagSlots()<host.engine.getMaxBagSlots(),() => {
             const r = host.engine.buyShopIngredient(spec.id);
             host.save();
             if (r.message) host.showToast(r.message);
             return r.ok ? 'paperTap' : 'woodKnock';
-          },
-          11.5
-        );
-        y += 62;
+          });
       }
+      y += 80;
     }
     return;
   }
 
   // 跑商高价卖货页
-  const sellable = Object.keys(world.inventory).filter(
-    (id) => (world.inventory[id] ?? 0) > 0 && (ITEMS_CATALOG[id]?.sellPrice ?? 0) > 0
-  );
   const perPage = 4;
   const totalPages = Math.max(1, Math.ceil(sellable.length / perPage));
   const safePage = Math.max(0, Math.min(totalPages - 1, host.shopPage));
   host.setShopPage(safePage);
   const slice = sellable.slice(safePage * perPage, safePage * perPage + perPage);
 
-  let y = box.y + 104;
+  let y = goodsY;
   for (const id of slice) {
-    const spec = ITEMS_CATALOG[id];
-    const qty = world.inventory[id] ?? 0;
     const q = host.engine.getMarketSellPrice(townId, id);
-    const rr: Rect = { x: box.x + 14, y, w: box.w - 28, h: 58 };
-    host.brush.drawBadge(c, rr, {
-      materialIdx: 4,
-      tint: q.isDemand || q.isHotTown ? '#fff1d6' : '#f4ecdc',
-      tintAlpha: 0.92,
-      edgeHex: q.isDemand || q.isHotTown ? '#c84b31' : '#cbb898',
-      radius: 9,
-      shadow: false,
+    const detail = '袋里有 ' + world.inventory[id] + ' 件' + (q.isDemand ? ' · 热销' : '');
+    drawTag(y,id,ITEMS_CATALOG[id].name,detail,'＋'+q.price+' 喵币','shop_sell_'+id,true,() => {
+      const r = host.engine.sellItemToMarket(townId, id, 1);
+      host.save();
+      if (r.message) host.showToast(r.message);
+      return r.ok ? 'stampChord' : 'woodKnock';
     });
-    paintText(c, `${spec.name} ×${qty}${q.isDemand ? ' ✦热销溢价' : ''}`, rr.x + 12, rr.y + 19, 12.5, '#1e4637', 'left', 700);
-    paintText(c, `本镇回收价：${q.price}🪙/个`, rr.x + 12, rr.y + 40, 10.5, '#8c5534', 'left', 600);
-    host.drawBtn(
-      c,
-      `shop_sell_${id}`,
-      `卖1·+${q.price}`,
-      { x: rr.x + rr.w - 86, y: rr.y + 7, w: 76, h: 44 },
-      q.isDemand || q.isHotTown ? 'primary' : 'secondary',
-      'day',
-      () => {
-        const r = host.engine.sellItemToMarket(townId, id, 1);
-        host.save();
-        if (r.message) host.showToast(r.message);
-        return 'stampChord';
-      },
-      11.5
-    );
-    y += 64;
+    y += 80;
   }
 
   if (sellable.length === 0) {
-    paintText(c, '帆布包里还没有可卖出的料理或鱼货！', box.x + box.w / 2, box.y + 210, 12.5, '#7c6d59', 'center', 500);
+    paintText(c, '袋里还没有可卖的货物。', box.x + box.w / 2, box.y + 210, 12.5, '#7c6d59', 'center', 500);
   }
 
   if (totalPages > 1) {
@@ -1211,7 +856,13 @@ export function renderTownShopModal(host: WorldHostContext, c: CanvasRenderingCo
 
 // ==================== 6. 实时抛竿游标时机垂钓（🎣 钓鱼小手感） ====================
 
-export function renderFishingModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number): void {
+export function renderFishingModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number,
+  inset: number, slip: {title:string; detail:string}): void {
+  const town = host.scenicTownId;
+  if (OPEN_TOWNS_CONFIG[town].hasWaterFishing) {
+    renderFishingBank(host,c,w,h,inset,slip);
+    return;
+  }
   const st = host.engine.state;
   const world = st.world;
   const townId = host.scenicTownId;
@@ -1321,590 +972,203 @@ export function renderFishingModal(host: WorldHostContext, c: CanvasRenderingCon
   );
 }
 
+function renderFishingBank(host:WorldHostContext,c:CanvasRenderingContext2D,w:number,h:number,inset:number,
+  slip:{title:string;detail:string}):void {
+  const engine=host.engine, world=engine.state.world, town=host.scenicTownId;
+  const top=Math.max(10,inset), assets=host.brush.getAssets(), bank=assets.fishingBank;
+  c.fillStyle='#335f61'; c.fillRect(0,0,w,h);
+  if (bank) {
+    const scale=Math.max(w/bank.width,h/bank.height), sw=w/scale, sh=h/scale;
+    c.drawImage(bank,(bank.width-sw)/2,(bank.height-sh)/2,sw,sh,0,0,w,h);
+  }
+  const light=engine.getWeatherSnapshot().kind;
+  c.fillStyle=light==='rain' ? 'rgba(26,46,65,.16)' : light==='snow' ? 'rgba(219,230,220,.16)' : 'rgba(0,0,0,0)';
+  c.fillRect(0,0,w,h);
+  host.drawBtn(c,'close_fish_modal','回镇上',{x:12,y:top,w:78,h:44},'ghost','day',()=>{
+    host.closeToScenicTown(town);return 'paperTap';
+  },15);
+  const place=town==='riverbend'?'河湾渡口':town==='bambooshade'?'竹溪石涧':'晚风栈桥';
+  const title=place+' · '+(world.rodLevel>=2?'好钓竿':'青竹竿');
+  paintText(c,title,w-14,top+23,16,'#fff3d6','right',700);
+  const range=(world.rodLevel>=2?.16:.11)+(world.fieldwork.buffs.fishing>0?.09:0);
+  const distance=Math.abs(host.fishingPhase-.5);
+  const bite=distance<=range;
+  const still=engine.state.settings.reducedMotion;
+  const cx=w*.53+(still?0:(host.fishingPhase-.5)*w*.09);
+  const cy=h*.39, dip=1-Math.min(1,distance/.45);
+  const tip=cy-25+(still?(bite?14:0):dip*dip*18);
+  c.save();
+  c.strokeStyle='#5d432c';c.lineWidth=6;c.beginPath();
+  c.moveTo(-3,h*.71);c.quadraticCurveTo(w*.08,h*.62,w*.18,h*.55);c.stroke();
+  c.strokeStyle='#c29d63';c.lineWidth=3;c.stroke();
+  c.lineWidth=1.4; c.strokeStyle='#e0d3ab'; c.beginPath();
+  c.moveTo(w*.18,h*.55);c.quadraticCurveTo(w*.35,h*.56,cx,cy+2);c.stroke();
+  c.restore();
+  for(let i=0;i<(bite?2:1);i++){
+    c.save();c.translate(cx,cy+3);c.scale(1,.30);c.beginPath();
+    c.arc(0,0,20+i*18+(still?0:dip*5),0,2*Math.PI);c.strokeStyle=bite?'#fff1bd':'#a6c0b7';c.lineWidth=bite?3:2;c.stroke();c.restore();
+  }
+  c.save();c.translate(cx,cy);c.rotate(still?0:(host.fishingPhase-.5)*.24);
+  c.fillStyle='#402f26';c.fillRect(-4,tip-cy-4,8,cy-tip+6);
+  c.fillStyle='#e2c688';c.fillRect(-2.5,tip-cy-3,5,cy-tip+4);
+  c.fillStyle='#ba492f';c.fillRect(-2.5,tip-cy-3,5,6);
+  c.save();c.translate(0,-3);c.scale(1,bite?.55:.85);
+  c.fillStyle='#a34a34';c.beginPath();c.arc(0,0,6,0,2*Math.PI);c.fill();
+  c.fillStyle='#dcc19b';c.fillRect(-5,0,10,2);c.restore();
+  c.restore();
+  const hint=world.fishingBuffCharges>0?`金饵还剩 ${world.fishingBuffCharges} 竿`:'双圈时提竿，鱼获成双';
+  paintText(c,hint,w/2,cy-64,16,'#fff3d9','center',600);
+  const statusY=h-127;
+  if(slip.title){
+    const paperW=Math.min(w-36,312), paperH=slip.detail?65:40;
+    const paperY=statusY-24-paperH;
+    host.brush.drawBadge(c,{x:(w-paperW)/2,y:paperY,w:paperW,h:paperH},{materialIdx:6,tint:'#fff1d3',edgeHex:'#ad8a62',radius:5});
+    paintText(c,slip.title,w/2,paperY+20,17,'#443729','center',700);
+    if(slip.detail) paintText(c,slip.detail,w/2,paperY+47,14,'#66513b','center',500);
+  }
+  const status=`体力 ${world.stamina}/${engine.getMaxStamina()}    帆布包 ${engine.getUsedBagSlots()}/${engine.getMaxBagSlots()}`;
+  c.fillStyle='rgba(47,44,35,.80)';c.fillRect(w/2-112,statusY-14,224,28);
+  paintText(c,status,w/2,statusY,14,'#fff4dc','center',600);
+  const pull=()=>{
+    const r=engine.castFishing(town,bite?'perfect':'good');
+    if(r.ok && r.itemId){
+      const qty=r.qty??0, record=world.fieldwork.records[r.itemId];
+      slip.title=`${ITEMS_CATALOG[r.itemId].name} × ${qty}`;
+      const first=record && record.count===qty;
+      slip.detail=r.discoveredBondCatId?'水边遇见了'+CAT_PROFILES[r.discoveredBondCatId].name
+        : record ? (first?'初次记下 · ':'个人纪录 · ')+specimenMeasure(r.itemId,record.best) : '已收进帆布包';
+      if(r.message?.includes('包满仅装下部分')) slip.detail='包里只装得下这一份';
+      host.save();
+    } else {
+      slip.title=r.reason==='bag_full'?'帆布包装满了':'体力用完了';
+      slip.detail=r.reason==='bag_full'?'回院摆摊，给鲜货腾点地方':'回院歇歇，或吃点料理';
+    }
+    return r.ok?'stampChord':'woodKnock';
+  };
+  const bw=Math.min(w-32,244);
+  host.drawBtn(c,'fish_pull_btn','提竿',{x:(w-bw)/2,y:h-101,w:bw,h:47},'accent_green','day',pull,18,true);
+  host.registerBtn({id:'fish_touch_float',label:bite?'双圈 · 提竿':'看漂提竿',
+    rect:{x:w*.25,y:cy-54,w:w*.5,h:100},run:pull,activateOnPress:true});
+  if(engine.canOfferAd('fishing_bait').available){
+    host.drawBtn(c,'ad_fishing_bait','看视频 · 换金饵',{x:w/2-82,y:h-48,w:164,h:44},'ghost','day',()=>{
+      host.triggerRewardedAd('fishing_bait');return 'paperTap';
+    },14);
+  }
+}
+
 // ==================== 7. 外镇探险归来手记（随机寻物 + 带回鲜活故事） ====================
 
 export function renderExpeditionModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number): void {
-  const world = host.engine.state.world;
-  const rep = world.lastExpedition;
-  if (!rep) {
-    const townId = host.scenicTownId;
-    const box = host.drawModalSheet(c, w, h, 320, '外镇探险手记', 'close_exp_modal', () => host.closeToScenicTown(townId));
-    paintText(c, '背起帆布包去外镇走一遭，就能带回宝物和故事！', box.x + box.w / 2, box.y + 130, 12.5, '#4b5248', 'center', 500);
-    host.drawBtn(
-      c,
-      'exp_start_first',
-      '🧭 立刻开始本次探险 (-4⚡)',
-      { x: box.x + 16, y: box.y + box.h - 58, w: box.w - 32, h: 46 },
-      'primary',
-      'day',
-      () => {
-        const res = host.engine.goTownExpedition(townId);
-        host.save();
-        if (res.message) host.showToast(res.message);
-        return res.ok ? 'stampChord' : 'woodKnock';
-      },
-      13
-    );
+  const world=host.engine.state.world, rep=world.lastExpedition;
+  const townId=rep?.townId??host.scenicTownId;
+  const close=()=>host.closeToScenicTown(townId);
+  const cost=host.engine.getExpeditionStaminaCost();
+  const explore=():SoundCue=>{
+    const result=host.engine.goTownExpedition(townId);
+    if(result.ok){host.setExpeditionPage(0);host.save();return 'stampChord';}
+    if(result.message)host.showToast(result.message);
+    return 'woodKnock';
+  };
+  const summaryOffset=rep?.loot.length?Math.max(192,110+Math.ceil(rep.loot.length/2)*69):158;
+  const sheetH=rep?(host.expeditionPage===0?summaryOffset+205:522):260;
+  const box=host.drawModalSheet(c,w,h,sheetH,rep?rep.townName+' · 探险手记':'外镇探险手记','close_exp_modal',close);
+  const left=box.x+16,inner=box.w-32,bottom=box.y+box.h-57;
+  if(!rep){
+    paintText(c,'背上帆布包，到镇里走一趟。',left,box.y+90,16,'#354b37','left',500);
+    host.drawBtn(c,'exp_start_first','出发 · '+cost+' 体力',{x:left,y:bottom,w:inner,h:45},'primary','day',explore,16);
     return;
   }
-
-  const box = host.drawModalSheet(
-    c,
-    w,
-    h,
-    Math.min(h - 14, 520),
-    `${rep.townName}探险 · ${rep.moodTag}`,
-    'close_exp_modal',
-    () => host.closeToScenicTown(rep.townId)
-  );
-
-  paintText(
-    c,
-    `${rep.isNewStory ? '✦ 新见闻 · ' : ''}${rep.title}`,
-    box.x + 16,
-    box.y + 56,
-    w < 350 ? 13 : 14.5,
-    '#1e4637',
-    'left',
-    700
-  );
-
-  // 故事信纸卡
-  const storyCard: Rect = { x: box.x + 14, y: box.y + 76, w: box.w - 28, h: rep.toolBonusLine ? 196 : 154 };
-  host.brush.drawBadge(c, storyCard, {
-    materialIdx: 6,
-    tint: '#f8f0df',
-    tintAlpha: 0.96,
-    edgeHex: '#c6af8b',
-    stitchHex: 'rgba(154, 130, 96, 0.42)',
-    radius: 10,
-    cutCorner: true,
-    shadow: false,
-  });
-
-  const sLines = wrapChineseLines(c, rep.storyText, storyCard.w - 24, w < 350 ? 11.5 : 12.5);
-  sLines.slice(0, 6).forEach((ln, idx) => {
-    paintText(c, ln, storyCard.x + 12, storyCard.y + 20 + idx * 20, w < 350 ? 11.5 : 12.5, '#2b3f36', 'left', 400);
-  });
-  if (rep.toolBonusLine) {
-    const bLines = wrapChineseLines(c, `✨ ${rep.toolBonusLine}`, storyCard.w - 24, 11);
-    bLines.slice(0, 2).forEach((ln, idx) => {
-      paintText(c, ln, storyCard.x + 12, storyCard.y + storyCard.h - 38 + idx * 15, 11, '#c84b31', 'left', 600);
+  const page=host.expeditionPage;
+  const noteWidth=inner-4;
+  const textLines=wrapChineseLines(c,rep.storyText,noteWidth,16);
+  if(rep.toolBonusLine)textLines.push('',...wrapChineseLines(c,rep.toolBonusLine,noteWidth,16));
+  const linesPerPage=Math.max(1,Math.floor((bottom-(box.y+141)-56)/23));
+  const pages=Math.max(1,Math.ceil(textLines.length/linesPerPage));
+  const title=rep.title;
+  if(page===0){
+    paintText(c,CAT_PROFILES[rep.catId].name+'带回来的',left,box.y+73,19,'#284b38','left',700);
+    const col=inner/2;
+    rep.loot.forEach((item,i)=>{
+      const row=Math.floor(i/2),cx=left+i%2*col,cy=box.y+96+row*69;
+      printSpecimen(host,c,item.itemId,{x:cx+3,y:cy,w:col-8,h:40});
+      paintText(c,ITEMS_CATALOG[item.itemId]?.name+' ×'+item.qty,cx+col/2,cy+50,14,'#524231','center',600);
     });
+    if(!rep.loot.length)paintText(c,'帆布包装满了，收获已折成喵币。',left,box.y+119,15,'#665644','left',500);
+    const sumY=box.y+summaryOffset;
+    c.fillStyle='#cab697';c.fillRect(left,sumY-13,inner,1);
+    paintText(c,'喵币 +'+rep.coinsGained+'    彩纸 +'+rep.paperGained,left,sumY+6,16,'#344c39','left',650);
+    paintText(c,'用掉 '+rep.staminaSpent+' 体力，还剩 '+world.stamina+' / '+host.engine.getMaxStamina(),left,sumY+33,14,'#62533f','left',500);
+    paintText(c,(rep.isNewStory?'新见闻':'旧地重游')+' · '+rep.moodTag,left,bottom-89,14,'#856248','left',600);
+    host.drawBtn(c,'exp_read_story',title+'  ›',{x:left,y:bottom-70,w:inner,h:46},'secondary','day',()=>{
+      host.setExpeditionPage(1);return 'paperTap';
+    },15);
+  }else{
+    paintText(c,'见闻 '+world.discoveredStories.length+' / 24  ·  '+rep.moodTag,left,box.y+71,14,'#785f45','left',500);
+    paintText(c,title,left,box.y+104,17,'#284b38','left',700);
+    textLines.slice((page-1)*linesPerPage,page*linesPerPage).forEach((line,i)=>{
+      paintText(c,line,left,box.y+141+i*23,16,'#4f4133','left',500);
+    });
+    host.drawBtn(c,'exp_story_next',page<pages?'继续翻页':'合上见闻',{x:left,y:bottom-55,w:inner,h:44},'ghost','day',()=>{
+      host.setExpeditionPage(page<pages?page+1:0);return 'paperTap';
+    },15);
   }
-
-  // 带回战利品与消耗
-  let ly = storyCard.y + storyCard.h + 18;
-  paintText(
-    c,
-    `本次消耗 -${rep.staminaSpent}⚡（剩余 ${world.stamina}/${host.engine.getMaxStamina()}⚡） · 收录故事 ${world.discoveredStories.length}/24`,
-    box.x + 16,
-    ly,
-    11,
-    '#6a5d4b',
-    'left',
-    600
-  );
-  ly += 20;
-  const lootStr =
-    rep.loot.length > 0
-      ? rep.loot.map((l) => `${ITEMS_CATALOG[l.itemId]?.name ?? l.itemId}×${l.qty}`).join(' · ')
-      : '满包见闻折算成喵币';
-  const lootLines = wrapChineseLines(c, `🎒 找回物品：${lootStr}`, box.w - 32, 12);
-  lootLines.slice(0, 2).forEach((ln, idx) => {
-    paintText(c, ln, box.x + 16, ly + idx * 18, 12, '#1e503e', 'left', 700);
-  });
-  ly += 42;
-  paintText(
-    c,
-    `🪙 顺路收获：+${rep.coinsGained} 喵币 · +${rep.paperGained} 彩纸`,
-    box.x + 16,
-    ly,
-    12,
-    '#8b5c34',
-    'left',
-    700
-  );
-
-  const halfW = Math.floor((box.w - 34) / 2);
-  const botY = box.y + box.h - 56;
-  host.drawBtn(
-    c,
-    'exp_done_btn',
-    '收好进包 · 回小镇',
-    { x: box.x + 14, y: botY, w: halfW, h: 46 },
-    'secondary',
-    'day',
-    () => {
-      host.closeToScenicTown(rep.townId);
-      return 'paperTap';
-    },
-    12
-  );
-  host.drawBtn(
-    c,
-    'exp_again_btn',
-    '🧭 再探一次 (-4⚡)',
-    { x: box.x + 20 + halfW, y: botY, w: halfW, h: 46 },
-    'primary',
-    'day',
-    () => {
-      const res = host.engine.goTownExpedition(rep.townId);
-      host.save();
-      if (res.message) host.showToast(res.message);
-      return res.ok ? 'stampChord' : 'woodKnock';
-    },
-    12.5
-  );
+  const half=(inner-8)/2;
+  host.drawBtn(c,'exp_done_btn','回到镇上',{x:left,y:bottom,w:half,h:45},'accent_green','day',()=>{close();return 'paperTap';},15);
+  host.drawBtn(c,'exp_again_btn','再探 · '+cost+' 体力',{x:left+half+8,y:bottom,w:half,h:45},'secondary','day',explore,15);
 }
 
 // ==================== 8. 十二动物街坊深度交谈录（闲聊秘方 · 投喂好感 · 专属委托 · 串门伴手礼） ====================
 
 export function renderNpcModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number, nowMs: number): void {
-  const st = host.engine.state;
-  const world = st.world;
-  const npc = NPC_RESIDENTS_CATALOG[host.activeNpcId] ?? NPC_RESIDENTS_CATALOG.npc_otter;
-  const rec = host.engine.getNpcBond(npc.id);
-  const tier = host.engine.getNpcTierLabel(rec.affinity);
-  const townName = WORLD_TOWNS_MAP.find((t) => t.id === npc.townId)?.name ?? '外镇';
-  const compact = h < 620 || w < 350;
-
-  const box = host.drawModalSheet(
-    c,
-    w,
-    h,
-    Math.min(h - 14, 548),
-    `${npc.name} · ${npc.title}`,
-    'close_npc_modal',
-    () => host.closeToCourtyard()
-  );
-
-  // 1. 顶部街坊头像名片卡 + 好感槽 + 里程碑领礼键
-  const profRect: Rect = { x: box.x + 14, y: box.y + 46, w: box.w - 28, h: compact ? 68 : 74 };
-  host.brush.drawBadge(c, profRect, {
-    materialIdx: 4,
-    tint: '#f6eedc',
-    tintAlpha: 0.94,
-    edgeHex: '#c4ae8a',
-    radius: 10,
-    shadow: false,
-  });
-
-  const headCx = profRect.x + 34;
-  const headCy = profRect.y + profRect.h / 2;
-  c.save();
-  c.fillStyle = '#fffaf0';
-  c.beginPath();
-  c.arc(headCx, headCy, 27, 0, Math.PI * 2);
-  c.fill();
-  c.strokeStyle = npc.accentHex;
-  c.lineWidth = 1.6;
-  c.stroke();
-  c.restore();
-  host.brush.drawNpcHead(c, npc.id, headCx, headCy, 50);
-
-  const infoX = profRect.x + 68;
-  const milestoneReady = (rec.affinity >= 25 && !rec.claimedLv2) || (rec.affinity >= 60 && !rec.claimedLv3);
-  const rightPad = milestoneReady ? 84 : 12;
-  paintText(
-    c,
-    `[${townName}] ${npc.personalityTag.slice(0, compact ? 11 : 15)}`,
-    infoX,
-    profRect.y + 19,
-    compact ? 10.5 : 11.5,
-    '#204738',
-    'left',
-    700
-  );
-  paintText(
-    c,
-    `♥ 交情：${tier} (${rec.affinity}/60)${rec.affinity >= 60 ? ' · 本镇卖货+12%' : ''}`,
-    infoX,
-    profRect.y + 40,
-    10.5,
-    '#b8492f',
-    'left',
-    600
-  );
-
-  const barW = Math.max(70, profRect.w - 68 - rightPad);
-  const barY = profRect.y + profRect.h - 14;
-  c.save();
-  c.fillStyle = '#e3d6bc';
-  c.fillRect(infoX, barY, barW, 6);
-  c.fillStyle = '#c84b31';
-  c.fillRect(infoX, barY, Math.round(barW * Math.min(1, rec.affinity / 60)), 6);
-  c.restore();
-
-  if (milestoneReady) {
-    host.drawBtn(
-      c,
-      'npc_claim_milestone',
-      '🎁 回礼✦',
-      { x: profRect.x + profRect.w - 78, y: profRect.y + Math.round((profRect.h - 44) / 2), w: 70, h: 44 },
-      'primary',
-      'day',
-      () => {
-        const res = host.engine.claimNpcMilestone(npc.id);
-        host.save();
-        if (res.message) host.showToast(res.message);
-        return res.ok ? 'stampChord' : 'woodKnock';
-      },
-      11
-    );
-  }
-
-  // 2. 街坊实时语音信纸框
-  const bubbleY = profRect.y + profRect.h + 8;
-  const bubbleH = compact ? 74 : 84;
-  const bubbleRect: Rect = { x: box.x + 14, y: bubbleY, w: box.w - 28, h: bubbleH };
-  host.brush.drawBadge(c, bubbleRect, {
-    materialIdx: 6,
-    tint: '#fffaf0',
-    tintAlpha: 0.96,
-    edgeHex: '#c6af8b',
-    stitchHex: 'rgba(154, 130, 96, 0.4)',
-    radius: 10,
-    cutCorner: true,
-    shadow: false,
-  });
-  const liveSpeech = rec.lastReaction ?? npc.moodGreetings[st.settings.mood];
-  const spLines = wrapChineseLines(c, liveSpeech, bubbleRect.w - 24, compact ? 11 : 12);
-  spLines.slice(0, 3).forEach((ln, idx) => {
-    paintText(c, ln, bubbleRect.x + 12, bubbleRect.y + 20 + idx * (compact ? 18 : 20), compact ? 11 : 12, '#283e35', 'left', 500);
-  });
-
-  // 3. 三页签切换：闲聊秘方 / 投喂赠礼 / 专属委托
-  const tabY = bubbleY + bubbleH + 8;
-  const tabGap = 5;
-  const tabW = Math.floor((box.w - 28 - tabGap * 2) / 3);
-  const pendingNpcQuestCount = npc.linkedSideQuestIds.filter((qid) => !world.completedSideQuests.includes(qid)).length;
-  (['chat', 'gift', 'quest'] as const).forEach((tab, idx) => {
-    const lbl =
-      tab === 'chat'
-        ? '💬 闲聊秘方'
-        : tab === 'gift'
-          ? '🎁 投喂赠礼'
-          : `📜 委托(${pendingNpcQuestCount})`;
-    host.drawBtn(
-      c,
-      `npc_tab_${tab}`,
-      lbl,
-      { x: box.x + 14 + idx * (tabW + tabGap), y: tabY, w: tabW, h: 44 },
-      host.npcModalTab === tab ? 'accent_green' : 'ghost',
-      'day',
-      () => {
-        host.setNpcModalTab(tab);
-        host.setNpcGiftPage(0);
-        return 'paperTap';
-      },
-      w < 350 ? 10.5 : 11.5
-    );
-  });
-
-  const bodyTop = tabY + 52;
-  const today = toBeijingDayKey(nowMs);
-
-  if (host.npcModalTab === 'chat') {
-    const bioLines = wrapChineseLines(c, `人物小记：${npc.bio}`, box.w - 32, 11.5);
-    bioLines.slice(0, 3).forEach((ln, idx) => {
-      paintText(c, ln, box.x + 16, bodyTop + 12 + idx * 17, 11.5, '#595043', 'left', 400);
-    });
-
-    const favNames = npc.favoriteItems
-      .slice(0, 2)
-      .map((id) => ITEMS_CATALOG[id]?.name ?? id)
-      .join('、');
-    paintText(c, `★ 偏爱心意：${favNames}`, box.x + 16, bodyTop + 68, 11, '#8b5c34', 'left', 600);
-
-    let actY = bodyTop + 86;
-    const talkedToday = rec.talkedDayKey === today;
-    host.drawBtn(
-      c,
-      'npc_talk_btn',
-      talkedToday ? `💬 再听${npc.name}讲食谱诀窍与秘闻` : `💬 打招呼拉家常（今日首聊 +6好感 +4纸）`,
-      { x: box.x + 14, y: actY, w: box.w - 28, h: 44 },
-      'primary',
-      'day',
-      () => {
-        const res = host.engine.talkToNpc(npc.id);
-        host.save();
-        if (res.bonusPaper && res.message) host.showToast(res.message);
-        return 'paperTap';
-      },
-      w < 350 ? 11 : 12
-    );
-    actY += 50;
-
-    const isVisitorToday =
-      world.visitingCourtyardNpcId === npc.id && world.courtyardVisitorGiftClaimedDayKey !== today;
-    if (isVisitorToday) {
-      host.drawBtn(
-        c,
-        'npc_visitor_gift_btn',
-        `🎁 收下${npc.name}带来的小院串门伴手礼✦`,
-        { x: box.x + 14, y: actY, w: box.w - 28, h: 44 },
-        'accent_green',
-        'day',
-        () => {
-          const res = host.engine.claimCourtyardVisitorGift();
-          host.save();
-          if (res.message) host.showToast(res.message);
-          return res.ok ? 'stampChord' : 'woodKnock';
-        },
-        w < 350 ? 11 : 12
-      );
-    } else if (npc.minigameTheme) {
-      const gameTitle =
-        npc.minigameTheme === 'riverbend_boat'
-          ? '🛶 陪阿噗摆渡船行李（赚彩纸）'
-          : npc.minigameTheme === 'mistsong_lantern'
-            ? '🏮 陪灯影记纸花灯（赚彩纸）'
-            : '🔭 陪星枝核对古星图（赚彩纸）';
-      host.drawBtn(
-        c,
-        'npc_play_game_btn',
-        gameTitle,
-        { x: box.x + 14, y: actY, w: box.w - 28, h: 44 },
-        'secondary',
-        'day',
-        () => {
-          host.openMinigameFromNpc(npc.minigameTheme!);
-          return 'woodKnock';
-        },
-        w < 350 ? 11 : 12
-      );
-    }
-  } else if (host.npcModalTab === 'gift') {
-    const giftableIds = Object.keys(world.inventory).filter(
-      (id) => (world.inventory[id] ?? 0) > 0 && ITEMS_CATALOG[id] && ITEMS_CATALOG[id].category !== 'quest'
-    );
-    const giftedToday = rec.giftedDayKey === today ? rec.giftedCountToday : 0;
-    paintText(
-      c,
-      `今日已赠 ${giftedToday}/3 次（标 ★ 为最爱双倍好感，也可喂奇味盲盒！）`,
-      box.x + 14,
-      bodyTop + 8,
-      10.5,
-      '#6d5d46',
-      'left',
-      600
-    );
-
-    const perPage = 4;
-    const totalPages = Math.max(1, Math.ceil(giftableIds.length / perPage));
-    const safePage = Math.max(0, Math.min(totalPages - 1, host.npcGiftPage));
-    host.setNpcGiftPage(safePage);
-    const slice = giftableIds.slice(safePage * perPage, safePage * perPage + perPage);
-    const colW = Math.floor((box.w - 34) / 2);
-
-    slice.forEach((itemId, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const spec = ITEMS_CATALOG[itemId];
-      const isFav = npc.favoriteItems.includes(itemId);
-      const isMys = itemId === 'dish_mystery_ball';
-      const prefix = isFav ? '★' : isMys ? '🎲' : '';
-      host.drawBtn(
-        c,
-        `npc_gift_${itemId}`,
-        `${prefix}${spec.name.slice(0, w < 350 ? 5 : 6)} ×${world.inventory[itemId]}`,
-        { x: box.x + 14 + col * (colW + 6), y: bodyTop + 22 + row * 48, w: colW, h: 44 },
-        isFav ? 'primary' : 'secondary',
-        'day',
-        () => {
-          const res = host.engine.giftToNpc(npc.id, itemId);
-          host.save();
-          if (res.message) host.showToast(res.message);
-          return res.ok ? 'stampChord' : 'woodKnock';
-        },
-        11
-      );
-    });
-    if (giftableIds.length === 0) {
-      paintText(c, '背包里暂无料理或特产可送，先去钓鱼采集或下锅做菜吧！', box.x + box.w / 2, bodyTop + 68, 11.5, '#7c6d59', 'center', 500);
-    }
-    if (totalPages > 1) {
-      host.drawBtn(
-        c,
-        'npc_gift_next_page',
-        `更多背包礼物 (${safePage + 1}/${totalPages}) ▶`,
-        { x: box.x + 14, y: bodyTop + 120, w: box.w - 28, h: 44 },
-        'ghost',
-        'day',
-        () => {
-          host.setNpcGiftPage((safePage + 1) % totalPages);
-          return 'paperTap';
-        },
-        11
-      );
-    }
-  } else {
-    const quests = SIDE_QUESTS_CATALOG.filter((sq) => npc.linkedSideQuestIds.includes(sq.id));
-    let qy = bodyTop + 2;
-    for (const sq of quests.slice(0, 2)) {
-      const done = world.completedSideQuests.includes(sq.id);
-      const hasAll = sq.requires.every((r) => host.engine.getItemQty(r.itemId) >= r.qty);
-      const qr: Rect = { x: box.x + 14, y: qy, w: box.w - 28, h: 82 };
-      host.brush.drawBadge(c, qr, {
-        materialIdx: 4,
-        tint: done ? '#e5ecdf' : hasAll ? '#fff3d9' : '#f4ecdc',
-        tintAlpha: 0.92,
-        edgeHex: hasAll && !done ? '#c84b31' : '#c0ad8c',
-        radius: 9,
-        shadow: false,
-      });
-      paintText(c, sq.title, qr.x + 10, qr.y + 18, 12, '#1e4637', 'left', 700);
-      const reqStr = sq.requires
-        .map((r) => `${ITEMS_CATALOG[r.itemId]?.name ?? r.itemId}(${host.engine.getItemQty(r.itemId)}/${r.qty})`)
-        .join(' ');
-      paintText(c, `所需：${reqStr}`, qr.x + 10, qr.y + 40, 10.5, hasAll ? '#24664a' : '#7b5538', 'left', 600);
-      paintText(c, `谢礼：+${sq.rewardCoins}🪙 +${sq.rewardPaper}纸 +22好感`, qr.x + 10, qr.y + 62, 10, '#8b5c34', 'left', 600);
-
-      host.drawBtn(
-        c,
-        `npc_sq_${sq.id}`,
-        done ? '已办妥' : hasAll ? '当面交付' : '缺材料',
-        { x: qr.x + qr.w - 82, y: qr.y + 19, w: 72, h: 44 },
-        done ? 'ghost' : hasAll ? 'primary' : 'ghost',
-        'day',
-        () => {
-          if (done) {
-            host.showToast('这桩委托已经圆满交付啦');
-            return 'paperTap';
-          }
-          const res = host.engine.deliverSideQuest(sq.id);
-          host.save();
-          if (res.message) host.showToast(res.message);
-          return res.ok ? 'stampChord' : 'woodKnock';
-        },
-        11
-      );
-      qy += 88;
-    }
-  }
-
-  const oldPromise = host.previousRoamPromise();
-  const footerW = oldPromise ? Math.floor((box.w - 34) / 2) : box.w - 28;
-  if (oldPromise) host.drawBtn(c, 'npc_roam_memory', '聊聊上次赴约',
-    { x: box.x + 20 + footerW, y: box.y + box.h - 52, w: footerW, h: 44 }, 'accent_green', 'day', () => {
-      host.revisitRoamPromise(oldPromise); return 'paperTap';
-    }, 12);
-  host.drawBtn(
-    c,
-    'npc_open_directory_btn',
-    oldPromise ? '十二街坊名录' : '📖 查看六镇十二位动物街坊全名录 ▶',
-    { x: box.x + 14, y: box.y + box.h - 52, w: footerW, h: 44 },
-    'ghost',
-    'day',
-    () => {
-      host.openNpcDirectory();
-      return 'paperTap';
-    },
-    12
-  );
+  if (host.npcModalTab === 'chat') return renderNeighborChat(host,c,w,h,nowMs);
+  if (host.npcModalTab === 'gift') return renderNeighborGift(host,c,w,h,nowMs);
+  if(host.npcModalTab==='lv2' || host.npcModalTab==='lv3') return renderNeighborKeepsake(host,c,w,h,host.npcModalTab);
+  renderNeighborErrand(host,c,w,h);
 }
 
 // ==================== 9. 六镇十二位动物街坊全名录 ====================
 
 export function renderNpcDirectoryModal(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number): void {
   const befriendedCount = ALL_NPC_IDS.filter((id) => host.engine.getNpcBond(id).affinity >= 25).length;
-  const box = host.drawModalSheet(
-    c,
-    w,
-    h,
-    Math.min(h - 14, 548),
-    w < 350 ? `十二街坊名录 (${befriendedCount}/12)` : `六镇十二街坊名录 · 熟络 ${befriendedCount}/12`,
-    'close_npc_dir_modal',
-    () => host.closeToCourtyard()
-  );
-
-  const perPage = 4;
-  const totalPages = Math.ceil(ALL_NPC_IDS.length / perPage);
-  const safePage = Math.max(0, Math.min(totalPages - 1, host.npcDirPage));
-  host.setNpcDirPage(safePage);
-  const slice = ALL_NPC_IDS.slice(safePage * perPage, safePage * perPage + perPage);
-
-  let y = box.y + 52;
-  for (const nid of slice) {
-    const spec = NPC_RESIDENTS_CATALOG[nid];
-    const rec = host.engine.getNpcBond(nid);
-    const tier = host.engine.getNpcTierLabel(rec.affinity);
-    const townName = WORLD_TOWNS_MAP.find((t) => t.id === spec.townId)?.name ?? '外镇';
-    const rowRect: Rect = { x: box.x + 14, y, w: box.w - 28, h: 98 };
-    host.brush.drawBadge(c, rowRect, {
-      materialIdx: 4,
-      tint: rec.affinity >= 60 ? '#f8eed2' : rec.affinity >= 25 ? '#edf3e5' : '#f4ecdc',
-      tintAlpha: 0.92,
-      edgeHex: rec.affinity >= 60 ? '#cf9a41' : '#c0ad8c',
-      radius: 10,
-      shadow: false,
-    });
-
-    const headX = rowRect.x + 30;
-    const headY = rowRect.y + rowRect.h / 2;
-    c.save();
-    c.fillStyle = '#fffaf0';
-    c.beginPath();
-    c.arc(headX, headY, 24, 0, Math.PI * 2);
-    c.fill();
-    c.restore();
-    host.brush.drawNpcHead(c, nid, headX, headY, 44);
-
-    const tx = rowRect.x + 60;
-    paintText(c, `${spec.name} · ${spec.title} [${townName}]`, tx, rowRect.y + 20, w < 350 ? 11.5 : 12.5, '#1e4637', 'left', 700);
-    paintText(c, `交情：${tier} (${rec.affinity}/60)`, tx, rowRect.y + 42, 10.5, '#b8492f', 'left', 600);
-    const favName = ITEMS_CATALOG[spec.favoriteItems[0]]?.name ?? '料理';
-    paintText(c, `喜好：★${favName}`, tx, rowRect.y + 62, 10.5, '#595246', 'left', 500);
-    paintText(c, spec.personalityTag.slice(0, w < 350 ? 12 : 16), tx, rowRect.y + 81, 10, '#786b58', 'left', 400);
-
-    host.drawBtn(
-      c,
-      `npc_dir_visit_${nid}`,
-      '拜访 ▶',
-      { x: rowRect.x + rowRect.w - 76, y: rowRect.y + 27, w: 68, h: 44 },
-      'accent_green',
-      'day',
-      () => {
-        host.closeToScenicTown(spec.townId);
-        host.openNpcModal(nid);
-        return 'paperTap';
-      },
-      11.5
-    );
-
-    y += 106;
+  const box=host.drawModalSheet(c,w,h,555,'街坊名录','close_npc_dir_modal',()=>host.closeToCourtyard());
+  const town=WORLD_TOWNS_MAP[host.npcDirPage]??WORLD_TOWNS_MAP[0];
+  const left=box.x+14, inner=box.w-28, right=left+inner;
+  const tabY=box.y+box.h-104;
+  const image=host.townArt(town.id);
+  const imageTop=box.y+59, imageH=Math.min(82,Math.max(44,box.h-460));
+  if(image){
+    const scale=Math.max(inner/image.width,imageH/image.height);
+    const sw=inner/scale,sh=imageH/scale;
+    c.drawImage(image,(image.width-sw)/2,(image.height-sh)*.46,sw,sh,left,imageTop,inner,imageH);
   }
-
-  const navY = box.y + box.h - 52;
-  const nw = 86;
-  host.drawBtn(
-    c,
-    'npc_dir_prev',
-    '◀ 上页',
-    { x: box.x + 14, y: navY, w: nw, h: 44 },
-    'ghost',
-    'day',
-    () => {
-      host.setNpcDirPage((safePage + totalPages - 1) % totalPages);
-      return 'paperTap';
-    },
-    11.5
-  );
-  paintText(c, `第 ${safePage + 1}/${totalPages} 页`, box.x + box.w / 2, navY + 22, 11.5, '#6d5d46', 'center', 600);
-  host.drawBtn(
-    c,
-    'npc_dir_next',
-    '下页 ▶',
-    { x: box.x + box.w - 14 - nw, y: navY, w: nw, h: 44 },
-    'ghost',
-    'day',
-    () => {
-      host.setNpcDirPage((safePage + 1) % totalPages);
-      return 'paperTap';
-    },
-    11.5
-  );
+  const townY=imageTop+imageH+19;
+  paintText(c,town.name,left,townY,19,'#244936','left',700);
+  paintText(c,'已熟络 '+befriendedCount+' / 12',right,townY,13,'#6a5942','right',500);
+  const top=townY+16,rowH=(tabY-top-8)/2;
+  TOWN_NPCS_BY_ID[town.id].forEach((spec,i)=>{
+    const y=top+i*rowH;
+    c.fillStyle='#d5c2a2';c.fillRect(left,y,inner,1);
+    host.brush.drawNpcHead(c,spec.id,left+25,y+29,49);
+    paintText(c,spec.name,left+57,y+19,17,'#294a36','left',700);
+    const affinity=host.engine.getNpcBond(spec.id).affinity;
+    paintText(c,spec.title+' · '+host.engine.getNpcTierLabel(affinity)+' '+affinity,left+57,y+40,13,'#655741','left',500);
+    host.drawBtn(c,'npc_dir_visit_'+spec.id,'拜访',{x:right-56,y:y+5,w:56,h:44},'secondary','day',()=>{
+      host.closeToScenicTown(town.id);host.openNpcModal(spec.id);return 'paperTap';
+    },14);
+    paintText(c,spec.personalityTag,left,y+65,13,'#73624e','left',500);
+    const favorites=spec.favoriteItems.map(id=>ITEMS_CATALOG[id].name);
+    // 每行两件，完整保留食物名，换行时无需把上下两行拼起来读。
+    favorites.forEach((name,j)=>{
+      const row=Math.floor(j/2), col=j%2;
+      if(j===0)paintText(c,'喜好',left,y+88,13,'#73624e','left',500);
+      paintText(c,name,left+34+col*(inner-34)/2,y+88+row*19,14,'#473c30','left',500);
+    });
+  });
+  const tw=(inner-12)/3;
+  WORLD_TOWNS_MAP.forEach((t,i)=>host.drawBtn(c,'npc_dir_town_'+t.id,t.name,
+    {x:left+i%3*(tw+6),y:tabY+Math.floor(i/3)*48,w:tw,h:44},t.id===town.id?'accent_green':'ghost','day',()=>{
+      host.setNpcDirPage(i);return 'paperTap';
+    },14));
 }
 
 // ==================== 10. 简洁手账气象卡弹窗（现实 6 时段 ＋ 杭州实时天气） ====================
@@ -1914,263 +1178,53 @@ export function renderWeatherModal(
   c: CanvasRenderingContext2D,
   w: number,
   h: number,
-  nowMs: number
+  nowMs: number,
+  forecast: boolean,
+  turnPage: () => void
 ): void {
-  const compact = h < 620 || w < 350;
-  const period = host.engine.getCurrentTimePeriod(nowMs);
-  const periodMeta = getPeriodMeta(period);
-  const clock = host.engine.getEffectiveClockParts(nowMs);
-  const weather = host.engine.getWeatherSnapshot();
-  const bonuses = host.engine.getWeatherEcoBonuses(nowMs);
-
-  const box = host.drawModalSheet(
-    c,
-    w,
-    h,
-    Math.min(h - 16, compact ? 506 : 524),
-    w < 350 ? '手账气象卡' : '喵村手账气象卡',
-    'close_weather_modal',
-    () => host.closeWeatherModal()
-  );
-
-  const innerX = box.x + 14;
-  const innerW = box.w - 28;
-  let y = box.y + 56;
-
-  // 1. 主实况手账卡（北京时间 + 6 时段 + 杭州实时天气/温度/体感/湿度 + 数据来源标签）
-  const heroH = compact ? 110 : 120;
-  const heroRect: Rect = { x: innerX, y, w: innerW, h: heroH };
-  host.brush.drawBadge(c, heroRect, {
-    materialIdx: 4,
-    tint: '#f6edda',
-    tintAlpha: 0.94,
-    edgeHex: '#c0aa85',
-    stitchHex: 'rgba(148, 124, 90, 0.42)',
-    radius: 10,
-    shadow: false,
+  const engine=host.engine;
+  const clock=engine.getEffectiveClockParts(nowMs), weather=engine.getWeatherSnapshot();
+  const period=getPeriodMeta(engine.getCurrentTimePeriod(nowMs));
+  const ferry=engine.getIslandForecast(), bonuses=engine.getWeatherEcoBonuses(nowMs);
+  const nightSky=weather.hourly.find(p=>p.hour>=19)?.kind??weather.kind;
+  const meteor=meteorForecast(clock.dayKey,nightSky,engine.meteorPreview);
+  const notes=bonuses.items.map(item=>{
+    if(item.id==='rain_fishing')return '雨天钓稀有河鲜的几率 +'+bonuses.fishingRareBonusPct+'%。';
+    if(item.id==='rain_umbrella')return '带油布小伞探险，多收 '+bonuses.umbrellaRainPaperBonus+' 张彩纸。';
+    if(item.id==='night_forage')return '夜里探险，更容易找到肥松茸和星露蜜露。';
+    return item.detail+'。';
   });
-
-  // 顶部行：北京时间与 6 时段名 + 右侧数据来源小标签
-  paintText(
-    c,
-    `${periodMeta.icon} ${periodMeta.label} · 北京时间 ${clock.timeText}`,
-    heroRect.x + 12,
-    heroRect.y + 18,
-    compact ? 11 : 12,
-    '#1e4637',
-    'left',
-    700
-  );
-
-  const sourceLabel =
-    weather.source === 'live'
-      ? '杭州实况'
-      : weather.source === 'override'
-        ? '预览调试'
-        : '杭州离线推演';
-  const badgeW = weather.source === 'fallback' ? 76 : 58;
-  const srcRect: Rect = {
-    x: heroRect.x + heroRect.w - badgeW - 10,
-    y: heroRect.y + 8,
-    w: badgeW,
-    h: 20,
-  };
-  host.brush.drawBadge(c, srcRect, {
-    materialIdx: 2,
-    tint: weather.source === 'live' ? '#245844' : weather.source === 'override' ? '#b85636' : '#7b6a52',
-    tintAlpha: 0.92,
-    edgeHex: weather.source === 'live' ? '#163a2c' : '#584b38',
-    radius: 8,
-    shadow: false,
+  if(meteor)notes.push('今晚有流星雨，可以回小院许愿。');
+  const left=20,inner=w-left*2;
+  const lines=notes.flatMap(note=>wrapChineseLines(c,note,inner,15));
+  const sheetH=forecast?345:235+lines.length*22;
+  const y=h-sheetH, btnY=h-59;
+  host.brush.drawBadge(c,{x:5,y,w:w-10,h:sheetH+6},{
+    materialIdx:6,tint:'#fbf2df',tintAlpha:.97,edgeHex:'#b49a73',
+    stitchHex:'rgba(139,105,71,.4)',radius:9,cutCorner:true,shadow:false
   });
-  paintText(c, sourceLabel, srcRect.x + srcRect.w / 2, srcRect.y + 10, 9.5, '#fffaf0', 'center', 600);
-
-  // 中部主温度与天气状态
-  const weatherIcon = getWeatherIcon(weather.kind);
-  paintText(
-    c,
-    `${weather.city} · ${weatherIcon} ${weather.conditionLabel}`,
-    heroRect.x + 12,
-    heroRect.y + (compact ? 50 : 54),
-    compact ? 15 : 17,
-    '#1e4637',
-    'left',
-    700,
-    true
-  );
-  paintText(
-    c,
-    `${Math.round(weather.tempC)}°C`,
-    heroRect.x + heroRect.w - 14,
-    heroRect.y + (compact ? 50 : 54),
-    compact ? 22 : 26,
-    '#c84b31',
-    'right',
-    700,
-    true
-  );
-
-  // 体感温度、湿度与当前时段氛围句
-  paintText(
-    c,
-    `体感 ${Math.round(weather.apparentTempC)}°C · 湿度 ${weather.humidityPct}%`,
-    heroRect.x + 12,
-    heroRect.y + (compact ? 76 : 82),
-    compact ? 10.5 : 11.5,
-    '#665947',
-    'left',
-    600
-  );
-  const ambMax = w < 350 ? 19 : 25;
-  const skyTonight = weather.hourly.find(point => point.hour >= 19)?.kind ?? weather.kind;
-  const ambText = meteorForecast(host.engine.getEffectiveClockParts().dayKey, skyTonight, host.engine.meteorPreview)
-    ? '晴夜流星雨 · 到小院看流星许愿'
-    : periodMeta.ambiance.slice(0, ambMax);
-  paintText(
-    c,
-    ambText,
-    heroRect.x + 12,
-    heroRect.y + heroRect.h - 14,
-    compact ? 10 : 11,
-    '#7d6b52',
-    'left',
-    400
-  );
-
-  y += heroH + 10;
-
-  // 2. 未来 6 小时天气趋势条
-  const trendH = compact ? 88 : 94;
-  const trendRect: Rect = { x: innerX, y, w: innerW, h: trendH };
-  host.brush.drawBadge(c, trendRect, {
-    materialIdx: 6,
-    tint: '#faf3e4',
-    tintAlpha: 0.94,
-    edgeHex: '#cbb896',
-    radius: 10,
-    shadow: false,
-  });
-  paintText(c, '未来 6 小时天气趋势', trendRect.x + 12, trendRect.y + 16, 11.5, '#1e4637', 'left', 700);
-
-  const hourlyList = weather.hourly.slice(0, 6);
-  const cols = Math.max(1, hourlyList.length);
-  const cellGap = 4;
-  const cellW = Math.floor((trendRect.w - 20 - cellGap * (cols - 1)) / cols);
-  const cellTop = trendRect.y + 28;
-  const cellH = trendRect.h - 36;
-  hourlyList.forEach((pt, idx) => {
-    const cx = trendRect.x + 10 + idx * (cellW + cellGap);
-    const cr: Rect = { x: cx, y: cellTop, w: cellW, h: cellH };
-    c.save();
-    roundPillPath(c, cr, 7);
-    c.fillStyle = idx === 0 ? 'rgba(200, 75, 49, 0.10)' : 'rgba(222, 208, 182, 0.36)';
-    c.fill();
-    c.strokeStyle = idx === 0 ? 'rgba(200, 75, 49, 0.36)' : 'rgba(182, 160, 128, 0.38)';
-    c.lineWidth = 1;
-    c.stroke();
-    c.restore();
-
-    paintText(c, pt.label, cr.x + cr.w / 2, cr.y + 11, compact ? 9.5 : 10, '#685b48', 'center', 500);
-    paintText(c, getWeatherIcon(pt.kind), cr.x + cr.w / 2, cr.y + Math.round(cr.h * 0.52), compact ? 13 : 14, '#1e4637', 'center', 500);
-    paintText(c, `${Math.round(pt.tempC)}°`, cr.x + cr.w / 2, cr.y + cr.h - 10, compact ? 10 : 11, '#26473a', 'center', 700);
-  });
-
-  y += trendH + 8;
-  const ferry = host.engine.getIslandForecast();
-  const sailing = ferry.open ? ferry.tideLabel + '通航' : '退潮';
-  paintText(c, ferry.islandName + ' · ' + sailing + ' · 下一班 ' + ferry.nextDeparture,
-    innerX + 4, y + 11, compact ? 10.5 : 12, '#305746', 'left', 650);
-  y += 25;
-
-  // 3. 当前天色与天气正向生态加成提示条
-  const botBtnY = box.y + box.h - 54;
-  const bonusH = botBtnY - 6 - y;
-  const bonusRect: Rect = { x: innerX, y, w: innerW, h: bonusH };
-  host.brush.drawBadge(c, bonusRect, {
-    materialIdx: 6,
-    tint: '#eef4e7',
-    tintAlpha: 0.94,
-    edgeHex: '#9cb392',
-    stitchHex: 'rgba(104, 134, 98, 0.38)',
-    radius: 10,
-    shadow: false,
-  });
-  paintText(
-    c,
-    '✦ 当前天色与天气正向生态加成',
-    bonusRect.x + 12,
-    bonusRect.y + 17,
-    compact ? 11 : 12,
-    '#1e4d3b',
-    'left',
-    700
-  );
-
-  const visibleItems = bonuses.items.slice(0, Math.min(3, Math.max(1, Math.floor((bonusH - 30) / 30))));
-  const itemAreaTop = bonusRect.y + 30;
-  const itemAreaH = bonusRect.h - 36;
-  const itemStep = Math.floor(itemAreaH / Math.max(1, visibleItems.length));
-  visibleItems.forEach((item, idx) => {
-    const iy = itemAreaTop + idx * itemStep;
-    const rowH = Math.max(30, itemStep - 4);
-    const ir: Rect = { x: bonusRect.x + 10, y: iy, w: bonusRect.w - 20, h: rowH };
-    c.save();
-    roundPillPath(c, ir, 7);
-    c.fillStyle = 'rgba(255, 252, 244, 0.76)';
-    c.fill();
-    c.restore();
-
-    paintText(
-      c,
-      `${item.icon} ${item.title}`,
-      ir.x + 8,
-      ir.y + (rowH >= 42 ? 14 : Math.round(rowH * 0.38)),
-      compact ? 10.5 : 11.5,
-      '#1e4637',
-      'left',
-      700
-    );
-    const detailMaxChars = w < 350 ? 20 : 26;
-    const detailStr = item.detail.length > detailMaxChars ? item.detail.slice(0, detailMaxChars - 1) + '…' : item.detail;
-    paintText(
-      c,
-      detailStr,
-      ir.x + 8,
-      ir.y + (rowH >= 42 ? 31 : Math.round(rowH * 0.76)),
-      compact ? 9.5 : 10.5,
-      '#586657',
-      'left',
-      400
-    );
-  });
-
-  // 4. 底部操作按钮：「刷新杭州天气」 + 「收好手账」（均 >= 44×44px，零重叠零越界）
-  const closeW = Math.max(84, Math.floor(innerW * 0.32));
-  const refreshW = innerW - closeW - 8;
-  host.drawBtn(
-    c,
-    'weather_refresh_btn',
-    '🔄 刷新杭州天气',
-    { x: innerX, y: botBtnY, w: refreshW, h: 44 },
-    'accent_green',
-    'day',
-    () => {
-      host.refreshWeather();
-      return 'lanternChime';
-    },
-    compact ? 11.5 : 12.5
-  );
-  host.drawBtn(
-    c,
-    'weather_close_btn',
-    '收好手账',
-    { x: innerX + refreshW + 8, y: botBtnY, w: closeW, h: 44 },
-    'secondary',
-    'day',
-    () => {
-      host.closeWeatherModal();
-      return 'paperTap';
-    },
-    compact ? 11.5 : 12.5
-  );
+  const source=weather.source==='live'?'杭州实况':weather.source==='override'?'天气预览':'离线推算';
+  paintText(c,period.label+' · 北京时间 '+clock.timeText,left,y+24,14,'#65543e','left',500);
+  paintText(c,source,w-left,y+24,13,'#65543e','right',500);
+  paintText(c,weather.city+' · '+weather.conditionLabel,left,y+63,24,'#284b38','left',700);
+  paintText(c,Math.round(weather.tempC)+'°C',w-left,y+63,25,'#a14d32','right',700);
+  c.fillStyle='#cdb99b';c.fillRect(left,y+86,inner,1);
+  if(forecast){
+    paintText(c,'未来六小时',left,y+109,16,'#294b38','left',700);
+    paintText(c,'体感 '+Math.round(weather.apparentTempC)+'° · 湿度 '+weather.humidityPct+'%',w-left,y+109,13,'#695b47','right',500);
+    const col=inner/3;
+    weather.hourly.slice(0,6).forEach((point,i)=>{
+      const x=left+(i%3+.5)*col,top=y+137+Math.floor(i/3)*68;
+      paintText(c,point.label,x,top,14,'#75644d','center',500);
+      paintText(c,point.conditionLabel+' '+Math.round(point.tempC)+'°',x,top+23,14,'#284b38','center',650);
+    });
+  }else{
+    paintText(c,ferry.islandName+' · '+(ferry.open?ferry.tideLabel+'正在登船':'退潮歇航'),left,y+111,17,'#284b38','left',700);
+    paintText(c,'下一班船  '+ferry.nextDeparture,left,y+137,16,'#544631','left',500);
+    lines.forEach((line,i)=>paintText(c,line,left,y+171+i*22,15,'#405341','left',500));
+  }
+  const bw=(w-40)/3;
+  host.drawBtn(c,'weather_turn_page',forecast?'看渡船':'六小时预报',{x:14,y:btnY,w:bw,h:45},'secondary','day',()=>{turnPage();return 'paperTap';},14);
+  host.drawBtn(c,'weather_refresh_btn','刷新天气',{x:20+bw,y:btnY,w:bw,h:45},'ghost','day',()=>{host.refreshWeather();return 'lanternChime';},14);
+  host.drawBtn(c,'close_weather_modal','收好手账',{x:26+2*bw,y:btnY,w:bw,h:45},'accent_green','day',()=>{host.closeWeatherModal();return 'paperTap';},14);
 }

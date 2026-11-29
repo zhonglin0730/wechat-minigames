@@ -175,6 +175,8 @@ for (const [w, h] of [[320, 568], [390, 844]]) {
     now += 16 * minute;
     render();
     click('roam_paper_note');
+    click('roam_note_stone');
+    click('roam_unfold_note');
     click('roam_close_note');
     assert.equal(app.getButtons().some(b => b.id === 'pet_home_cat'), false);
     click('nav_cooking');
@@ -190,6 +192,8 @@ for (const [w, h] of [[320, 568], [390, 844]]) {
     app.screen = 'courtyard';
     render();
     click('courtyard_open_notes');
+    assert.equal(engine.state.roaming!.cards[0].read, false);
+    click('roam_turn_card');
     assert.equal(engine.state.roaming!.cards[0].read, true);
     click('roam_close_note');
     now += 180 * minute;

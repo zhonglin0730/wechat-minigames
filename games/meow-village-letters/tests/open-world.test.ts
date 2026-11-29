@@ -47,10 +47,10 @@ function makeMockCtx(): CanvasRenderingContext2D {
   } as unknown as CanvasRenderingContext2D;
 }
 
-test('开放世界内容目录与数据完整性（5探险工具、47物产料理、18菜谱、24探险故事、8主线、18支线、8猫被动）', () => {
+test('开放世界内容目录与数据完整性（5探险工具、48物产料理、19菜谱、24探险故事、8主线、18支线、8猫被动）', () => {
   assert.equal(Object.keys(TOOLS_CATALOG).length, 5);
-  assert.equal(Object.keys(ITEMS_CATALOG).length, 47);
-  assert.equal(RECIPES_CATALOG.length, 18);
+  assert.equal(Object.keys(ITEMS_CATALOG).length, 48);
+  assert.equal(RECIPES_CATALOG.length, 19);
   assert.equal(EXPEDITION_STORIES_CATALOG.length, 24);
   assert.equal(MAIN_QUEST_STAGES.length, 8);
   assert.equal(SIDE_QUESTS_CATALOG.length, 18);
@@ -72,7 +72,7 @@ test('开放世界内容目录与数据完整性（5探险工具、47物产料�
     assert.ok(TOOLS_CATALOG[OPEN_TOWNS_CONFIG[tid].secretSpot.requiredTool], `${tid} 秘境工具无效`);
   }
 
-  // 全部 18 道正式食谱皆可通过乱序 2~3 食材准确匹配
+  // 全部正式食谱皆可通过乱序 2~3 食材准确匹配
   for (const rec of RECIPES_CATALOG) {
     const reversed = [...rec.ingredients].reverse();
     const hit = matchCookingRecipe(reversed);
@@ -151,7 +151,7 @@ test('零等待探险、消耗体力寻物带回故事、钓鱼分级与工具�
   assert.equal(engine.state.world.stamina, engine.getMaxStamina());
 });
 
-test('大铁锅烹饪（18正统食谱 + 不知名奇味料理随机增/减体力）、食摊叫卖与热卖行商差价', () => {
+test('大铁锅烹饪（正式食谱 + 不知名奇味料理随机增/减体力）、食摊叫卖与热卖行商差价', () => {
   const now = Date.UTC(2026, 5, 1, 10, 0, 0);
   const engine = new MeowVillageEngine({ nowMs: () => now });
 
@@ -377,8 +377,7 @@ test('十二位动物街坊NPC体系：闲聊拿彩纸学秘方、最爱赠礼�
 
   // 2. 投喂最爱料理（+20好感）、奇味盲盒正负反应、达成 25 熟络与 60 知己里程碑＋本镇卖货 +12% 熟客溢价
   const normalSaleBefore = engine.getMarketSellPrice('riverbend', 'crucian_carp').price;
-  engine.state.world.inventory['dish_scallion_fish_soup'] = 2;
-  engine.state.world.inventory['dish_mystery_ball'] = 2;
+  engine.state.world.inventory = {dish_scallion_fish_soup:2,dish_mystery_ball:2};
   const favGift = engine.giftToNpc('npc_otter', 'dish_scallion_fish_soup');
   assert.equal(favGift.ok, true);
   assert.equal(favGift.affinityGain, 20);
@@ -433,4 +432,38 @@ test('十二位动物街坊NPC体系：闲聊拿彩纸学秘方、最爱赠礼�
   app.screen = 'courtyard';
   app.render(makeMockCtx(), 390, 844, 0.5, now);
   assert.deepEqual(seenAssets, ['cover', 'yard']);
+});
+
+test('十八张委托各有一位本镇街坊收件，交付后只给对应街坊记一次好感',()=>{
+  const linked=Object.values(NPC_RESIDENTS_CATALOG).flatMap(n=>n.linkedSideQuestIds);
+  assert.deepEqual(linked.sort(),SIDE_QUESTS_CATALOG.map(q=>q.id).sort());
+  for(const q of SIDE_QUESTS_CATALOG){
+    const npc=Object.values(NPC_RESIDENTS_CATALOG).find(n=>n.linkedSideQuestIds.includes(q.id))!;
+    assert.equal(npc.townId,q.townId);
+    assert.ok(npc.title.includes(q.npcName)||npc.title.replace('夜','').includes(q.npcName),q.id);
+    const engine=new MeowVillageEngine({nowMs:()=>0});
+    for(const r of q.requires)engine.state.world.inventory[r.itemId]=r.qty;
+    const affinity=engine.getNpcBond(npc.id).affinity;
+    engine.deliverSideQuest(q.id);engine.deliverSideQuest(q.id);
+    assert.equal(engine.getNpcBond(npc.id).affinity,affinity+22);
+    assert.equal(engine.getNpcBond(npc.id).lastReaction,q.completeReply);
+  }
+});
+
+test('回礼必须装得下整份，袋满或只剩一格时保留回礼和钱纸',()=>{
+  const engine=new MeowVillageEngine({nowMs:()=>0}), bond=engine.getNpcBond('npc_mole');
+  bond.affinity=60;
+  const world=engine.state.world, coins=world.coins, paper=engine.state.paperBalance;
+  world.inventory={wheat_flour:engine.getMaxBagSlots()-1};
+  assert.equal(engine.claimNpcMilestone('npc_mole').reason,'bag_full');
+  assert.ok(!bond.claimedLv2);
+  assert.deepEqual([world.coins,engine.state.paperBalance,engine.getItemQty('farm_egg')],[coins,paper,0]);
+  world.inventory.wheat_flour--;
+  assert.ok(engine.claimNpcMilestone('npc_mole').ok);
+  assert.equal(engine.getItemQty('farm_egg'),2);
+  assert.equal(engine.claimNpcMilestone('npc_mole').reason,'bag_full');
+  assert.ok(!bond.claimedLv3);
+  world.inventory.wheat_flour--;
+  assert.ok(engine.claimNpcMilestone('npc_mole').ok);
+  assert.equal(engine.claimNpcMilestone('npc_mole').reason,'not_ready');
 });

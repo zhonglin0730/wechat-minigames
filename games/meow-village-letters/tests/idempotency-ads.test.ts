@@ -116,7 +116,7 @@ test('PilotAppRenderer 在 390x844、320x568 与 0/NaN 异常视口下所有触�
       closePath() {},
       moveTo() {},
       lineTo() {},
-      quadraticCurveTo() {},
+      quadraticCurveTo() {}, bezierCurveTo() {},
       arc() {},
       ellipse() {},
       fill() {},

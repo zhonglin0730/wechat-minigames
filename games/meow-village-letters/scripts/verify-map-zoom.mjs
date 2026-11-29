@@ -137,6 +137,8 @@ await runCanvasChecks('map-zoom', async ({base,page,width,height,click,wait,chec
   await click(go);
   await wait('scenic_to_map');
   await page.goto(origin+'/?map=1&weather=clear&hour=10',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.__MVL_ASSETS_READY__);
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
   await wait(go);
   assert.deepEqual(layout(await buttons()),original,'试玩直达链接应打开完整地图');
   await click(back);

@@ -1,4 +1,8 @@
+import { foodCells } from './kitchen-stove.ts';
+import { printSpecimen } from './fieldwork.ts';
+import { ovalArc } from './paths.ts';
 import type { WorldHostContext } from './screens-world.ts';
+import { ALL_PHOTOS } from '../content/catalog.ts';
 import { paintText } from './ui-primitives.ts';
 import { arrangeDisplay, courtyardCollection } from '../core/courtyard-collection.ts';
 import { collectStardust, meteorVisible, neighbors, teaQuote, tradeTea, wishOnMeteor, type DisplayPiece } from '../core/neighbors.ts';
@@ -12,54 +16,34 @@ export function renderTea(host: WorldHostContext, c: CanvasRenderingContext2D, b
   const clock = engine.getEffectiveClockParts();
   const {price, session} = teaQuote(clock);
   const life = neighbors(engine.state);
-  const x = box.x + 20, y = box.y + 125;
-  paintText(c, '鲜芽茶饼', x, y, 20, '#244b39', 'left', 700);
-  paintText(c, clock.dayKey + ' · ' + session, x, y + 30, 13, '#665437', 'left');
-  paintText(c, '每饼 ' + price + ' 喵币', x, y + 75, 24, '#a1472f', 'left', 700);
-  paintText(c, '茶罐里有 ' + life.teaCakes + ' 饼', x, y + 113, 14, '#314b37', 'left');
-  paintText(c, '每日零点、正午换价。封罐久存，茶饼不腐。', x, y + 144, 11, '#625a48', 'left');
-  const width = (box.w - 48) / 2;
-  for (const [i, buy] of [true, false].entries()) {
-    host.drawBtn(c, buy ? 'tea_buy' : 'tea_sell', buy ? '买一饼' : '卖一饼',
-      { x: x + i * (width + 8), y: y + 171, w: width, h: 46 }, buy ? 'accent_green' : 'secondary', 'day', () => {
-        host.showToast(tradeTea(engine.state, engine.getEffectiveClockParts(), buy));
-        host.save();
-        return 'paperTap';
-      });
+  const left=box.x+16, inner=box.w-32, top=box.y+110;
+  const jar=host.brush.getAssets().teaJar;
+  const artH=Math.min(inner/2,box.h-308);
+  if(jar){
+    const frame=jar.height/2;
+    c.drawImage(jar,0,life.teaCakes?frame:0,jar.width,frame,left,top,inner,artH);
   }
-}
-
-export function renderCollection(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number,
-  slot: Slot, page: number, setPage: (page: number) => void, close: () => void): void {
-  const save = host.engine.state;
-  const all = courtyardCollection(save);
-  const current = neighbors(save)[slot];
-  const box = host.drawModalSheet(c, w, h, 480, slot === 'wall' ? '窗下的相框' : '廊下的陈列台', 'display_close', close);
-  const x = box.x + 16;
-  paintText(c, current ? '正在展示 · ' + current.name : '这里可以摆一份自己的回忆', x, box.y + 73, 14, '#284d39', 'left');
-  if (!all.length) {
-    for (const [i,line] of ['给阿噗装一船货，或亲手做一道菜。','钓到的鱼王、读过的天气明信片也能摆在这里。'].entries()) {
-      paintText(c, line, x, box.y + 123 + i * 26, 12, '#62513d', 'left');
-    }
+  const y=top+artH+26;
+  paintText(c,'鲜芽茶饼',left,y,20,'#294936','left',700);
+  paintText(c,session+' · '+clock.dayKey.slice(5).replace('-','月')+'日',left+inner,y,14,'#736046','right',500);
+  paintText(c,'每饼 '+price+' 喵币',left,y+38,21,'#9c4e32','left',700);
+  paintText(c,'罐里 '+life.teaCakes+' 饼',left+inner,y+38,16,'#294936','right',600);
+  c.fillStyle='#cbb89b';c.fillRect(left,y+61,inner,1);
+  paintText(c,(clock.hour<12?'中午十二点':'午夜零点')+'换价。茶饼可留在罐里慢慢卖。',left,y+82,14,'#665641','left',500);
+  const width=(inner-8)/2;
+  for(const [i,buy] of [true,false].entries()){
+    const available=buy?engine.state.world.coins>=price:life.teaCakes>0;
+    host.drawBtn(c,buy?'tea_buy':'tea_sell',buy?'买一饼入罐':'取一饼卖出',
+      {x:left+i*(width+8),y:box.y+box.h-58,w:width,h:46},available?(buy?'accent_green':'secondary'):'ghost','day',()=>{
+        host.showToast(tradeTea(engine.state,engine.getEffectiveClockParts(),buy));
+        host.save();return 'paperTap';
+      },15);
   }
-  const offset = Math.min(page, Math.max(0, Math.ceil(all.length / 4) - 1)) * 4;
-  all.slice(offset, offset + 4).forEach((piece, i) => host.drawBtn(c, 'display_item_' + piece.id,
-    kindName[piece.kind] + ' · ' + piece.name, { x, y: box.y + 101 + i * 54, w: box.w - 32, h: 46 },
-    current?.id === piece.id ? 'accent_green' : 'ghost', 'day', () => {
-      if (arrangeDisplay(save, slot, piece.id)) { host.save(); close(); host.showToast('摆好了：' + piece.name); }
-      return 'paperTap';
-    }));
-  const bw = (box.w - 44) / 3;
-  const nav = (i:number, id:string, label:string, run:()=>void) => host.drawBtn(c,id,label,
-    {x:x+i*(bw+6),y:box.y+box.h-64,w:bw,h:44},'ghost','day',()=>{run();return 'paperTap';});
-  if (offset > 0) nav(0,'display_prev','上一页',()=>setPage(page-1));
-  if (current) nav(1,'display_clear','收起来',()=>{arrangeDisplay(save,slot,null);host.save();close();});
-  if (offset+4<all.length) nav(2,'display_next','下一页',()=>setPage(page+1));
 }
 
 // 在现有场景空隙里画实物；44 像素触区与顶栏、猫、来信和下方操作区留开间距。
 export function courtyardObjects(host: WorldHostContext, c: CanvasRenderingContext2D, w:number, h:number, seconds:number,
-  occupied: Rect[], open:(slot:Slot)=>void): void {
+  occupied: Rect[], open:(slot:Slot)=>void): Record<Slot,Rect|null> {
   const engine=host.engine, state=engine.state, life=neighbors(state);
   const clock=engine.getEffectiveClockParts();
   const weather=engine.getWeatherSnapshot().kind;
@@ -72,9 +56,11 @@ export function courtyardObjects(host: WorldHostContext, c: CanvasRenderingConte
     }
     return null;
   };
+  const anchors:Record<Slot,Rect|null>={wall:null,table:null};
   for (const slot of ['wall','table'] as const) {
     const r=place(slot==='wall'?0.86:0.68,slot==='wall'?0.245:0.285);
     if(!r)continue;
+    anchors[slot]=r;
     const piece=life[slot];
     drawExhibit(host,c,r,slot,piece);
     host.registerBtn({id:'yard_display_'+slot, label:slot==='wall'?'布置窗下的相框':'布置廊下的陈列台',rect:r,run:()=>{open(slot);return 'paperTap';}});
@@ -103,15 +89,71 @@ export function courtyardObjects(host: WorldHostContext, c: CanvasRenderingConte
       }});
     }
   }
+  return anchors;
+}
+
+export function renderExhibitPreview(host:WorldHostContext,c:CanvasRenderingContext2D,w:number,h:number,inset:number,
+  slot:Slot,anchor:Rect,id:string|null,select:(id:string|null)=>void,leave:(saved:boolean)=>void):void {
+  const save=host.engine.state;
+  const choices=[null,...courtyardCollection(save)];
+  const idx=Math.max(0,choices.findIndex(p=>(p?.id??null)===id));
+  const piece=choices[idx];
+  drawExhibit(host,c,anchor,slot,piece);
+  const top=Math.max(8,inset);
+  host.drawBtn(c,'display_close','先放回去',{x:12,y:top,w:96,h:44},'ghost','day',()=>{
+    leave(false);return 'paperTap';
+  },15);
+  const panelH=188, y=h-panelH;
+  c.fillStyle='#f5e8d2';c.fillRect(0,y,w,panelH);
+  c.fillStyle='#ac8a64';c.fillRect(0,y,w,2);
+  // 手边的大样和窗下的小框共用绘制，保留院子本身的大小和落点。
+  c.save();c.translate(61,y+57);c.rotate(-.04);c.scale(1.85,1.85);
+  drawExhibit(host,c,{x:-22,y:-22,w:44,h:44},slot,piece);
+  c.restore();
+  paintText(c,piece?.name??(slot==='wall'?'空相框':'廊下的陈列台'),115,y+38,17,'#354638','left',700);
+  const caption=piece ? (ALL_PHOTOS[piece.id] || slot==='table' ? piece.caption : kindName[piece.kind]) : slot==='wall' ? '把窗下留空' : choices.length>1 ? '挑一件摆在木台上' : '做好的料理可以摆在这里';
+  paintText(c,caption,115,y+65,14,'#655640','left',500);
+  const side=12, arrowW=62, btnY=h-63;
+  if(choices.length>1) {
+    host.drawBtn(c,'frame_prev','上一件',{x:side,y:btnY,w:arrowW,h:46},'ghost','day',()=>{
+      select(choices[(idx+choices.length-1)%choices.length]?.id??null);return 'paperTap';
+    },14);
+    host.drawBtn(c,'frame_next','下一件',{x:w-side-arrowW,y:btnY,w:arrowW,h:46},'ghost','day',()=>{
+      select(choices[(idx+1)%choices.length]?.id??null);return 'paperTap';
+    },14);
+  }
+  const bx=side+arrowW+7;
+  host.drawBtn(c,'frame_place',slot==='table' ? (piece?'摆在廊下':'留空木台') : (piece?'挂在窗下':'留空相框'),{x:bx,y:btnY,w:w-2*bx,h:46},'accent_green','day',()=>{
+    if(arrangeDisplay(save,slot,piece?.id??null)){host.save();leave(true);}
+    return 'paperTap';
+  },16);
 }
 
 function drawExhibit(host: WorldHostContext, c:CanvasRenderingContext2D,r:Rect,slot:Slot,piece:DisplayPiece|null):void {
   const x=r.x+22,y=r.y+22;
   c.save();
-  if(slot==='wall'){c.fillStyle='#694936';c.fillRect(x-15,y-13,30,26);c.fillStyle='#dfcea1';c.fillRect(x-12,y-10,24,20);}
-  else{c.fillStyle='#99764d';c.fillRect(x-13,y+4,26,3);}
+  if(slot==='wall'){
+    c.fillStyle='rgba(59,38,25,.48)';c.fillRect(x-21,y-15,44,35);
+    c.fillStyle='#704c35';c.fillRect(x-22,y-18,44,35);
+    c.fillStyle='#b99162';c.fillRect(x-20,y-16,40,31);
+    c.fillStyle='#f1deba';c.fillRect(x-18,y-14,36,27);
+  }
+  else {
+    c.fillStyle='rgba(53,38,25,.24)';c.beginPath();ovalArc(c,x+1,y+17,21,4,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#714e35';c.fillRect(x-16,y+8,5,10);c.fillRect(x+11,y+8,5,10);
+    c.fillStyle='#936943';c.fillRect(x-21,y+4,42,6);
+    c.fillStyle='#d2a670';c.beginPath();c.moveTo(x-21,y+4);c.lineTo(x-16,y-2);c.lineTo(x+17,y-2);c.lineTo(x+21,y+4);c.closePath();c.fill();
+    c.fillStyle='#a4a37d';c.fillRect(x-9,y+1,18,5);
+  }
   if(piece){
-    if (piece.kind === 'card') {
+    if (ALL_PHOTOS[piece.id]) {
+      host.brush.drawPhotoOrIllust(c,{x:x-16,y:y-12,w:32,h:23},piece.id,null,true);
+    } else if (piece.id.startsWith('specimen_')) {
+      printSpecimen(host,c,piece.id.slice(9),{x:x-17,y:y-14,w:34,h:22});
+    } else if (piece.kind==='dish' && host.brush.getAssets().kitchenFood && foodCells[piece.id]!==undefined) {
+      const image=host.brush.getAssets().kitchenFood!, cell=foodCells[piece.id], side=image.width/3;
+      c.drawImage(image,cell%3*side,Math.floor(cell/3)*side,side,side,x-16,y-23,32,32);
+    } else if (piece.kind === 'card') {
       c.rotate(0);c.fillStyle='#fff0cf';c.fillRect(x-12,y-10,24,16);
       c.fillStyle='#749480';c.fillRect(x-10,y-8,12,12);
       c.fillStyle='#bf684c';c.fillRect(x+6,y-8,4,4);
@@ -126,7 +168,7 @@ function drawExhibit(host: WorldHostContext, c:CanvasRenderingContext2D,r:Rect,s
     }
   }else{
     if (slot === 'wall') paintText(c,'❀',x,y,12,'#ac9169','center');
-    else { c.fillStyle='#d5c49a';c.fillRect(x-10,y-1,20,4); }
+
   }
   c.restore();
 }

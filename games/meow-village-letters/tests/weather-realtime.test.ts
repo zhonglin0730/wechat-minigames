@@ -378,7 +378,7 @@ test('weather_modal 与全场景新「时间与天气」入口在双视口及异
   app.screen = 'weather_modal';
   app.render(makeStrictMockCtx(), 390, 844, 0.5, now);
   const refreshBtn = app.getButtons().find((b) => b.id === 'weather_refresh_btn');
-  const closeBtn = app.getButtons().find((b) => b.id === 'weather_close_btn');
+  const closeBtn = app.getButtons().find((b) => b.id === 'close_weather_modal');
   assert.ok(refreshBtn && closeBtn, 'weather_modal 应包含刷新与关闭按钮');
   refreshBtn.run();
   assert.equal(refreshCount, 1, '点击刷新按钮应触发 onRefreshWeather 回调');

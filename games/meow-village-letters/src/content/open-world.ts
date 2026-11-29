@@ -1,4 +1,4 @@
-// 《喵村来信 · 微缩开放箱庭版》世界目录：5大工具、20物产、18食谱、8主线、18支线、跑商配置与八猫绝活
+// 《喵村来信 · 微缩开放箱庭版》世界目录：5大工具、20物产、19食谱、8主线、18支线、跑商配置与八猫绝活
 // 纯 TS 数据与匹配函数，严格零 DOM / Canvas / wx API 引用
 import type { CatId, DestinationTownId, MinigameTheme } from '../core/types.ts';
 
@@ -172,7 +172,7 @@ export const ITEMS_CATALOG: Record<string, ItemSpec> = {
   mill_rubbing: { id: 'mill_rubbing', name: '磨坊古石拓片', category: 'quest', staminaRestore: 0, buyPrice: 0, sellPrice: 0, desc: '用炭笔写生本拓下的三十年前喵村磨坊旧铭文。' },
   star_rubbing: { id: 'star_rubbing', name: '古碑星象拓图', category: 'quest', staminaRestore: 0, buyPrice: 0, sellPrice: 0, desc: '在星坡高台拓下的失传双星连线古图。' },
 
-  // --- 18 道正式名菜 ＋ 3 道通用保底料理（21 种）---
+  // --- 正式名菜与家常料理---
   dish_scallion_fish_soup: { id: 'dish_scallion_fish_soup', name: '葱花鲫鱼热汤', category: 'dish', staminaRestore: 5, buyPrice: 0, sellPrice: 42, desc: '河湾最地道的白汤，喝完浑身像晒过午后太阳。' },
   dish_bamboo_fish_pot: { id: 'dish_bamboo_fish_pot', name: '河湾鲜笋鱼煲', category: 'dish', staminaRestore: 6, buyPrice: 0, sellPrice: 68, desc: '鲜鱼滚春笋缀翠葱，小橘日思夜想的故乡底味。' },
   dish_shrimp_dumpling: { id: 'dish_shrimp_dumpling', name: '脆麦河虾包', category: 'dish', staminaRestore: 5, buyPrice: 0, sellPrice: 46, desc: '小麦皮包裹弹嫩河虾肉，一口一个鲜掉眉毛。' },
@@ -184,6 +184,7 @@ export const ITEMS_CATALOG: Record<string, ItemSpec> = {
   dish_star_pudding: { id: 'dish_star_pudding', name: '星露滑蛋布丁', category: 'dish', staminaRestore: 6, buyPrice: 0, sellPrice: 66, desc: '蜜露果酱浇在蛋奶布丁上，在星夜底下微微泛光。' },
   dish_honey_toast: { id: 'dish_honey_toast', name: '崖蜜烤麦脆饼', category: 'dish', staminaRestore: 7, buyPrice: 0, sellPrice: 84, desc: '刷上金黄山崖蜂蜜反复烘烤的麦饼，脆甜掉渣。' },
   dish_koi_banquet: { id: 'dish_koi_banquet', name: '锦鲤团圆黄金锅', category: 'dish', staminaRestore: 10, buyPrice: 0, sellPrice: 210, desc: '金锦鲤、松茸与鲜笋烩成一锅吉庆金汤，千金难求！' },
+  dish_scallion_pancake: { id: 'dish_scallion_pancake', name: '小院葱饼', category: 'dish', staminaRestore: 3, buyPrice: 0, sellPrice: 18, desc: '葱花揉进面里，锅底烙出一圈金黄。' },
   dish_scallion_egg_cake: { id: 'dish_scallion_egg_cake', name: '葱油摊鸡蛋麦饼', category: 'dish', staminaRestore: 5, buyPrice: 0, sellPrice: 36, desc: '路边早摊最受猫欢迎的热乎干粮，顶饱又省钱。' },
   dish_trout_tea_soup: { id: 'dish_trout_tea_soup', name: '清茶炖花纹鳟', category: 'dish', staminaRestore: 7, buyPrice: 0, sellPrice: 76, desc: '花纹鳟配焙香竹青茶与盐花，鲜美毫无半点泥气。' },
   dish_kelp_bamboo_stew: { id: 'dish_kelp_bamboo_stew', name: '山海双鲜素烩', category: 'dish', staminaRestore: 6, buyPrice: 0, sellPrice: 56, desc: '春笋吸饱海带鲜汁，越咀嚼越回甘的家常硬菜。' },
@@ -198,6 +199,7 @@ export const ITEMS_CATALOG: Record<string, ItemSpec> = {
 };
 
 export const RECIPES_CATALOG: RecipeSpec[] = [
+  { id: 'rec_scallion_pancake', dishId: 'dish_scallion_pancake', name: '小院葱饼', ingredients: ['wheat_flour', 'river_scallion'], categoryHint: '面粉＋葱', unlockNote: '一把面，一根葱，在铁锅里烙到两面金黄。' },
   { id: 'rec_01', dishId: 'dish_scallion_fish_soup', name: '葱花鲫鱼热汤', ingredients: ['crucian_carp', 'river_scallion'], categoryHint: '鱼类＋葱', unlockNote: '初入河湾就能轻松学会的基础热汤。' },
   { id: 'rec_02', dishId: 'dish_scallion_egg_cake', name: '葱油摊鸡蛋麦饼', ingredients: ['wheat_flour', 'farm_egg', 'river_scallion'], categoryHint: '面＋蛋＋葱', unlockNote: '成本低廉、性价比最高的旅途干粮。' },
   { id: 'rec_03', dishId: 'dish_shrimp_dumpling', name: '脆麦河虾包', ingredients: ['river_shrimp', 'wheat_flour'], categoryHint: '河虾＋面粉', unlockNote: '食客与街坊最爱买的单人点心。' },

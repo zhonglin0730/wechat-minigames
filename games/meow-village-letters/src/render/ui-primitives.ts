@@ -430,8 +430,8 @@ export function cutRectPath(c: CanvasRenderingContext2D, r: Rect, corner = 8): v
 }
 
 // 从背景上的锚点寻找最近空位。地图纸签和码头路标的绘制与点按共用这个矩形。
-export function placeScenicMarker(anchorX: number, anchorY: number, width: number, bounds: Rect, obstacles: Rect[]): Rect {
-  const height = 44, gap = 3;
+export function placeScenicMarker(anchorX: number, anchorY: number, width: number, bounds: Rect, obstacles: Rect[], height=44): Rect {
+  const gap = 3;
   const right = bounds.x + bounds.w - width;
   const bottom = bounds.y + bounds.h - height;
   const left = Math.min(right, Math.max(bounds.x, anchorX - width / 2));
@@ -632,7 +632,7 @@ export class CraftUiBrush {
   /**
    * 首页专用双股麻绳悬挂原木手作牌匾（活字纸笺标题 + 火漆猫爪印章 + 纪念小邮票）
    */
-  public drawTitlePlaque(c: CanvasRenderingContext2D, r: Rect, title: string, subtitle: string): void {
+  public drawTitlePlaque(c: CanvasRenderingContext2D, r: Rect, title: string): void {
     const compact = r.h < 96 || r.w < 300;
     // 顶部双股麻绳挂钩与木钉投影
     const ropeAnchors = [r.x + 34, r.x + r.w - 34];
@@ -683,34 +683,6 @@ export class CraftUiBrush {
       cutCorner: true,
     });
 
-    // 顶部墨绿手作织带小签（压住上沿，整数对齐防小字虚糊）
-    const ribW = Math.min(r.w - 44, compact ? 164 : 186);
-    const ribH = compact ? 20 : 22;
-    const ribRect: Rect = {
-      x: Math.round(r.x + (r.w - ribW) / 2),
-      y: Math.round(r.y - ribH * 0.45),
-      w: ribW,
-      h: ribH,
-    };
-    this.drawBadge(c, ribRect, {
-      materialIdx: 2,
-      tint: '#214d3d',
-      tintAlpha: 0.95,
-      edgeHex: '#133226',
-      radius: 10,
-      shadow: false,
-    });
-    paintText(
-      c,
-      '✦ 微缩毛毡箱庭 · 六镇奇遇 ✦',
-      Math.round(ribRect.x + ribW / 2),
-      Math.round(ribRect.y + ribH / 2),
-      compact ? 10 : 11,
-      '#f9f1df',
-      'center',
-      500
-    );
-
     // 左侧立体双圈朱红火漆猫爪印章
     const sealX = r.x + (compact ? 25 : 28);
     const sealY = r.y + Math.round(r.h * 0.48);
@@ -753,7 +725,7 @@ export class CraftUiBrush {
     const charGap = compact ? 5 : 6;
     const totalCharsW = chars.length * cardW + Math.max(0, chars.length - 1) * charGap;
     const startCharX = Math.round(r.x + (r.w - totalCharsW) / 2);
-    const baseCharY = r.y + (compact ? 21 : 24);
+    const baseCharY = r.y + (r.h-cardH)/2;
     const tilts = [-0.04, 0.032, -0.025, 0.038];
 
     chars.forEach((ch, idx) => {
@@ -777,17 +749,7 @@ export class CraftUiBrush {
       c.restore();
     });
 
-    // 底部手账副标题
-    paintText(
-      c,
-      subtitle,
-      r.x + r.w / 2,
-      r.y + r.h - (compact ? 14 : 16),
-      compact ? 10.5 : 11.5,
-      '#6d5d46',
-      'center',
-      600
-    );
+
   }
 
   /**
@@ -1130,10 +1092,10 @@ export class CraftUiBrush {
     c.fillStyle = 'rgba(200, 75, 49, 0.85)';
     c.beginPath();
     ovalArc(c, 0, 3, 5.5, 4, 0, 0, Math.PI * 2);
-    c.arc(-5.5, -3.5, 2, 0, Math.PI * 2);
-    c.arc(0, -6, 2, 0, Math.PI * 2);
-    c.arc(5.5, -3.5, 2, 0, Math.PI * 2);
     c.fill();
+    for(const [x,y] of [[-6,-3],[0,-6],[6,-3]]){
+      c.beginPath();c.arc(x,y,2.1,0,Math.PI*2);c.fill();
+    }
     c.restore();
   }
 
@@ -1146,7 +1108,8 @@ export class CraftUiBrush {
     flipX = false,
     framedPhotoId?: string | null,
     tintHex?: string,
-    polished = false
+    polished = false,
+    decorId?: string
   ): void {
     const atlas = this.assets.courtyardProps;
     c.save();
@@ -1161,13 +1124,29 @@ export class CraftUiBrush {
       c.fill();
     }
     // 接地柔影
-    c.fillStyle = 'rgba(28, 20, 12, 0.26)';
+    c.fillStyle = propIndex===1 ? 'transparent' : 'rgba(28, 20, 12, 0.26)';
     c.beginPath();
     ovalArc(c, 0, size * 0.37, size * 0.31, size * 0.095, 0, 0, Math.PI * 2);
     c.fill();
 
     if (flipX) c.scale(-1, 1);
-    if (atlas) {
+    if (decorId==='decor_ribbon_flag') {
+      c.scale(size/64,size/64);
+      c.lineCap='round';c.strokeStyle='#78543b';c.lineWidth=3.5;
+      c.beginPath();c.moveTo(-12,23);c.lineTo(-15,-24);c.stroke();
+      c.beginPath();c.moveTo(-14,-21);c.bezierCurveTo(-3,-26,6,-16,20,-21);
+      c.lineTo(13,-12);c.lineTo(20,-6);c.bezierCurveTo(6,0,-1,-12,-13,-7);c.closePath();
+      c.fillStyle='#c98b58';c.fill();c.strokeStyle='#9e6946';c.lineWidth=1;c.stroke();
+      c.strokeStyle='#efd4a2';c.setLineDash([2,2]);c.beginPath();
+      c.moveTo(-11,-18);c.bezierCurveTo(1,-21,8,-14,16,-18);c.stroke();
+    } else if (decorId==='decor_straw_mat') {
+      c.scale(size/64,size/64);c.translate(0,10);c.scale(1,.55);
+      c.fillStyle='#a88453';c.beginPath();c.arc(0,0,25,0,Math.PI*2);c.fill();
+      for(let r=2;r<25;r+=3){
+        c.lineWidth=2;c.strokeStyle='#d5b57a';c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
+        c.lineWidth=1;c.strokeStyle='#886a42';c.setLineDash([1,4]);c.stroke();c.setLineDash([]);
+      }
+    } else if (atlas) {
       const cw = atlas.width / 3;
       const ch = atlas.height / 2;
       const col = propIndex % 3;
@@ -1213,7 +1192,8 @@ export class CraftUiBrush {
     c: CanvasRenderingContext2D,
     r: Rect,
     photoId: string | null,
-    illustId: string | null
+    illustId: string | null,
+    preserveAspect = false
   ): void {
     c.save();
     cutRectPath(c, r, 6);
@@ -1239,7 +1219,10 @@ export class CraftUiBrush {
         const sy = spec.cropNorm.y * srcImg.height;
         const sw = spec.cropNorm.w * srcImg.width;
         const sh = spec.cropNorm.h * srcImg.height;
-        c.drawImage(srcImg, sx, sy, sw, sh, r.x, r.y, r.w, r.h);
+        const scale = Math.max(r.w / sw, r.h / sh);
+        const cropW = preserveAspect ? r.w / scale : sw;
+        const cropH = preserveAspect ? r.h / scale : sh;
+        c.drawImage(srcImg, sx+(sw-cropW)/2, sy+(sh-cropH)/2, cropW, cropH, r.x, r.y, r.w, r.h);
       }
     }
     c.restore();

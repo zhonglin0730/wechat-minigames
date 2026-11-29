@@ -81,6 +81,11 @@ await runCanvasChecks('orange-float', async ({base,page,click,wait,check,shot,st
   await phase('caught');
   await click('orange_back');
   await wait('island_return');
+  await page.waitForFunction(label=>window.__MVL_PILOT__.getButtons().some(b=>b.id==='island_story' && b.label===label),'看湿爪印');
+  await shot('shore-stamp');
+  const stamped=await state();
+  await click('island_story');await shot('shore-entry');await click('island_story_close');
+  assert.deepEqual((await state()).world.inventory,stamped.world.inventory);
   await click('island_orange_float');
   await phase('ready');
   await check();

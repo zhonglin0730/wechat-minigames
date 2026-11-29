@@ -77,6 +77,7 @@ await runCanvasChecks('frog-chorus', async ({base,page,width,state,wait,check,cl
     await click('set_toggle_sfx');
     await click('set_toggle_motion');
     await click('close_settings_modal');
+    await click('title_enter_game');
     await click('nav_map');
     if (await page.evaluate(() => window.__MVL_PILOT__.getButtons().some(b => b.id === 'welcome_together'))) {
       await click('welcome_together');
@@ -153,6 +154,11 @@ await runCanvasChecks('frog-chorus', async ({base,page,width,state,wait,check,cl
   assert.equal((await snapshot()).phase,'playing');
   assert.deepEqual((await snapshot()).phraseResults,[]);
   await click('chorus_back');
+  await page.waitForFunction(label=>window.__MVL_PILOT__.getButtons().some(b=>b.id==='island_story' && b.label===label),'看荷叶印');
+  await shot('shore-stamp');
+  const stamped=await state();
+  await click('island_story');await shot('shore-entry');await click('island_story_close');
+  assert.deepEqual((await state()).world.inventory,stamped.world.inventory);
   await click('island_frog_chorus');
   assert.equal((await snapshot()).phase,'ready');
   assert.equal((await state()).world.islands.day.visits,visit);

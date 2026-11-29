@@ -107,33 +107,88 @@ function drawSpecimenStamp(c: CanvasRenderingContext2D, itemId: string, lit: boo
   c.restore();
 }
 
+const printOrder = ['crucian_carp','river_shrimp','golden_koi','sea_bream','stream_trout',
+  'island_coral_wrasse','island_lotus_perch','island_onsen_char'];
+
+export function printSpecimen(host:WorldHostContext,c:CanvasRenderingContext2D,id:string,box:Rect) {
+  const fishCell=printOrder.indexOf(id);
+  const assets=host.brush.getAssets();
+  const image=fishCell>=0 ? assets.museumPrints : assets.museumFieldPrints;
+  const cell=fishCell>=0 ? fishCell : ['wild_chestnut','night_matsutake','wild_honey','star_berry',
+    'farm_egg','wheat_flour','otter_watch','tide_chest','island_coral_melon','island_lotus_seed','island_onsen_orange'].indexOf(id);
+  if(image && cell>=0) {
+    const side=image.width/4;
+    // 原拓纸每格上下留白，取出带墨的区域，始终保持鱼身比例。
+    const sourceH=side*(fishCell>=0?.82:1);
+    const scale=Math.min(box.w/side,box.h/sourceH);
+    const dw=side*scale, dh=sourceH*scale;
+    c.drawImage(image,(cell%4)*side,Math.floor(cell/4)*side+(side-sourceH)/2,side,sourceH,
+      box.x+(box.w-dw)/2,box.y+(box.h-dh)/2,dw,dh);
+  } else {
+    c.save();c.translate(box.x+box.w/2,box.y+box.h/2);
+    const scale=Math.min(box.w,box.h)/36;
+    c.scale(scale,scale);drawSpecimenStamp(c,id,true,0,0);c.restore();
+  }
+}
+
 export function renderMuseum(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number) {
-  const field = host.engine.state.world.fieldwork;
-  const box = host.drawModalSheet(c,w,h,490,'博物手账','museum_close',() => host.setMuseumOpen(false));
-  const donated = Object.values(field.records).filter((r) => r.donated).length;
-  paintText(c,'已捐 ' + donated + '/' + specimenIds.length + ' 件 · 秘密 ' + field.discoveries.length + '/18 ' + secretTitle(field),box.x+14,box.y+63,12,'#614928','left',600);
-  const pageSize = 4;
-  const pages = Math.ceil(specimenIds.length/pageSize);
-  const page = Math.max(0,Math.min(pages-1,host.museumPage));
-  specimenIds.slice(page*pageSize,(page+1)*pageSize).forEach((id,index) => {
-    const row = field.records[id];
-    const y = box.y + 82 + index*67;
-    const name = ITEMS_CATALOG[id].name;
-    const tone = row?.donated ? '#477361' : '#806d57';
-    drawSpecimenStamp(c, id, !!row?.donated, box.x + 30, y + 22);
-    paintText(c,name,box.x+50,y+15,13,'#263e38','left',700);
-    paintText(c,row ? specimenMeasure(id,row.best)+' · '+row.count+'件' : '等你亲手发现',box.x+50,y+35,11,tone,'left',500);
-    host.drawBtn(c,'museum_donate_'+id,row?.donated ? '已入藏' : '捐一件',{x:box.x+box.w-82,y,w:68,h:44},row?.donated ? 'ghost':'secondary','day',()=>{
-      const res=host.engine.donateToMuseum(id); host.showToast(res.message); if (res.ok) host.save();
-      return res.ok ? 'stampChord':'paperTap';
-    },11);
+  const world=host.engine.state.world, field=world.fieldwork;
+  const box=host.drawModalSheet(c,w,h,Math.min(h-20,600),'博物手账','museum_close',()=>host.setMuseumOpen(false));
+  const left=box.x+16, right=box.x+box.w-16, inner=right-left;
+  const bottom=box.y+box.h-56;
+  const stories=world.islands?.stories.length??0;
+  const island=()=>{host.openIslandLog();return 'paperTap' as const;};
+  const selected=host.museumSpecimen, record=selected && field.records[selected];
+  if(selected && record) {
+    const pageY=box.y+64, pageH=bottom-pageY-13;
+    c.fillStyle='#ccb99a';c.fillRect(left+2,pageY+3,inner,pageH);
+    c.fillStyle='#fcf5e6';c.fillRect(left,pageY,inner,pageH);
+    const printH=Math.min(inner*.82,pageH-155);
+    const iy=pageY+(pageH-printH-124)/2;
+    printSpecimen(host,c,selected,{x:left+12,y:iy,w:inner-24,h:printH});
+    const nameY=iy+printH+21;
+    paintText(c,ITEMS_CATALOG[selected].name,left+14,nameY,21,'#263e38','left',700,true);
+    if(record.donated){
+      c.save();c.translate(right-35,nameY);c.rotate(-.08);
+      c.strokeStyle='#98402f';c.lineWidth=2;c.strokeRect(-20,-13,40,26);
+      paintText(c,'入藏',0,0,15,'#98402f','center',700,true);c.restore();
+    }
+    paintText(c,'个人纪录  '+specimenMeasure(selected,record.best),left+14,nameY+36,17,'#35483e','left',600);
+    paintText(c,`累计找到 ${record.count} 件 · 包里还有 ${world.inventory[selected]??0} 件`,left+14,nameY+65,15,'#655541','left',500);
+    host.drawBtn(c,'museum_index','翻回目录',{x:left,y:bottom,w:inner*.45,h:44},'secondary','day',()=>{
+      host.selectMuseumSpecimen(null);return 'paperTap';
+    },15);
+    host.drawBtn(c,'museum_island_log','离岛见闻',{x:left+inner*.45+8,y:bottom,w:inner*.55-8,h:44},'ghost','day',island,15);
+    return;
+  }
+  const donated=Object.values(field.records).filter(r=>r.donated).length;
+  paintText(c,`入藏 ${donated}/${specimenIds.length} 件`,left,box.y+65,15,'#534531','left',600);
+  paintText(c,`秘密 ${field.discoveries.length}/18 ${secretTitle(field)}`,right,box.y+65,13,'#655541','right',500);
+  const ids=[...specimenIds].sort((a,b)=>Number(!!field.records[b])-Number(!!field.records[a]));
+  const pages=Math.ceil(ids.length/4), page=Math.min(pages-1,Math.max(0,host.museumPage));
+  const rowH=Math.min(88,(bottom-54-(box.y+85))/4);
+  ids.slice(page*4,page*4+4).forEach((id,i)=>{
+    const row=field.records[id], y=box.y+85+i*rowH;
+    const thumb=Math.min(54,rowH-8);
+    c.save();
+    if(!row) c.globalAlpha=.27;
+    printSpecimen(host,c,id,{x:left,y:y+(rowH-thumb)/2,w:thumb,h:thumb});
+    c.restore();
+    const tx=left+thumb+6;
+    paintText(c,ITEMS_CATALOG[id].name,tx,y+rowH/2-10,15,'#2b443a','left',650);
+    paintText(c,row ? specimenMeasure(id,row.best) : '尚未找到',tx,y+rowH/2+12,13,'#635a4c','left',500);
+    if(row) host.drawBtn(c,'museum_donate_'+id,row.donated?'翻看':world.inventory[id]>0?'捐一件':'看记录',
+      {x:right-64,y:y+(rowH-44)/2,w:64,h:44},!row.donated && world.inventory[id]>0?'accent_green':'ghost','day',()=>{
+        if(!row.donated && world.inventory[id]>0){
+          const result=host.engine.donateToMuseum(id);
+          if(result.ok){host.save(); if(result.paper) host.showToast(result.message);}
+        }
+        host.selectMuseumSpecimen(id);return 'paperTap';
+      },14);
+    c.fillStyle='#d5c6ad';c.fillRect(left,y+rowH-1,inner,1);
   });
-  const y = box.y+box.h-58;
-  const stories = host.engine.state.world.islands?.stories.length ?? 0;
-  host.drawBtn(c, 'museum_island_log', '离岛见闻 · ' + stories + ' / 3',
-    { x: box.x + 14, y: y - 52, w: box.w - 28, h: 44 }, 'secondary', 'day',
-    () => { host.openIslandLog(); return 'paperTap'; }, 12);
-  host.drawBtn(c,'museum_prev','上一页',{x:box.x+14,y,w:76,h:44},'ghost','day',()=>{host.setMuseumPage((page+pages-1)%pages);return 'paperTap';},12);
-  paintText(c,(page+1)+' / '+pages,box.x+box.w/2,y+22,12,'#6a5748','center',600);
-  host.drawBtn(c,'museum_next','下一页',{x:box.x+box.w-90,y,w:76,h:44},'ghost','day',()=>{host.setMuseumPage((page+1)%pages);return 'paperTap';},12);
+  host.drawBtn(c,'museum_island_log','离岛见闻 · '+stories+'/3',{x:left,y:bottom-50,w:inner,h:44},'secondary','day',island,15);
+  host.drawBtn(c,'museum_prev','上一页',{x:left,y:bottom,w:76,h:44},'ghost','day',()=>{host.setMuseumPage((page+pages-1)%pages);return 'paperTap';},14);
+  paintText(c,(page+1)+' / '+pages,w/2,bottom+22,14,'#675541');
+  host.drawBtn(c,'museum_next','下一页',{x:right-76,y:bottom,w:76,h:44},'ghost','day',()=>{host.setMuseumPage((page+1)%pages);return 'paperTap';},14);
 }

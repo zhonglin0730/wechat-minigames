@@ -172,7 +172,7 @@ export const TOWNS: Record<TownId, TownSpec> = {
     },
     trackStops: ['白漆缆桩', '热汤鱼筐', '水獭渡船'],
     catAnchor: { x: 0.44, y: 0.625 },
-    steamAnchor: { x: 0.725, y: 0.465 },
+    steamAnchor: { x: 0.725, y: 0.473 },
     waterRect: { x: 0.25, y: 0.14, w: 0.46, h: 0.30 },
     lanterns: [
       { id: 'river-pavilion-left', pos: { x: 0.605, y: 0.445 }, radius: 74, kind: 'lantern' },
@@ -201,7 +201,7 @@ export const TOWNS: Record<TownId, TownSpec> = {
         anchor: { x: 0.73, y: 0.485 },
         pillOffset: { x: -0.15, y: -0.05 },
         camTarget: { x: 0.64, y: 0.48, zoom: 1.26 },
-        note: '渡口的雨停了。有个汤碗搁在翻过来的鱼筐上，还在冒气。',
+        note: '汤碗搁在翻过来的鱼筐上，葱花浮在汤面。水獭给晚到的客人留了一碗。',
         sound: 'paperTap',
       },
       {

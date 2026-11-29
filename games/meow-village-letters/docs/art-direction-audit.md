@@ -2,6 +2,71 @@
 
 优先做三次相遇：猫出门前等你装饭兜，外镇朋友来你家坐一会，你在灶前给它们做饭。这三个时刻分别考验喵村能不能把陪伴、待客、经营做出自己的样子。门槛拆信已经给出了一个可以比较的成品尺度：小橘、门槛、信封一入眼，玩家就知道是谁回来了、这东西给谁、手该往哪里伸。
 
+## 手机试玩进度
+
+| 场景 | 第一轮：玩家操作 | 第二轮：重进、适配与状态 |
+| --- | --- | --- |
+| [河湾渡口的汤摊](../artifacts/courtyard-life/boat-dock.html) | 从地图到河湾，在灯下找到热汤，点鱼筐旁的地标读水獭留给晚客的那碗汤。 | 320、390 宽都从白天地图与离线雨夜入镇，检查碗口热气逐帧变化、说明展开收起和触区。[白天](../artifacts/river-soup/320-day-note.png) · [雨夜](../artifacts/river-soup/390-rain-note.png) |
+| [送行到待客的小院连玩](../artifacts/courtyard-life/play.html) | 从邮差委托回家，送小橘三赴河湾，拆信装船；点院门口抱船的阿噗迎客，收合影后下厨烙葱饼。 | 晴天 390 宽与雨天 320 宽均在同一存档按顺序完成，重载核对首次来访、照片、料理与库存。另从离线试玩重复送行、接船和下厨。[雨天邀请](../artifacts/courtyard-journey/320-invitation.png) · [合影](../artifacts/courtyard-journey/390-photo.png) · [葱饼上桌](../artifacts/courtyard-journey/320-supper.png) |
+| [墨墨的归家信](../artifacts/courtyard-life/momo-letter.html) | 拆开河湾来信，认脚印照片，翻到信背回墨墨。回过的话与照片标题随信留存。 | 离线门槛拆信与正式存档换旅伴后重读，两种手机尺寸均核对跨页、所选回复、历史记录和彩纸；另复验小橘原信。[换旅伴后翻旧信](../artifacts/momo-letter/390-archive-answered.png) |
+| [三岛游戏回岸](../artifacts/courtyard-life/shore-lotus.html) | 漂暖橘、蛙合唱或敲熟瓜后，回岸即可点湿爪、荷叶或蟹钳印翻开对应见闻。 | 双尺寸先验三岛初访、采获和普通见闻，再分别完成三个游戏，回岸实点各自印面，核对重读不改库存。[蛙合唱后的岸边](../artifacts/frog-chorus/320-shore-stamp.png) |
+| [坡顶望远镜](../artifacts/courtyard-life/hill-telescope.html) | 上观星台，白天望见山坡风车，晴夜看镜中散星，然后陪星枝认星图。 | 两种尺寸从离线白天和地图晴夜分别点镜面或操作键，重进复位，三轮答对并回到镇上。[夜间目镜](../artifacts/hill-telescope/390-night-lens.png) |
+| [雾松镇的陶窑](../artifacts/courtyard-life/pine-kiln.html) | 点刺猬身边的窑口，给原画里的炭火添松柴，看火光先亮再缓下来。 | 离线白天与地图夜间双尺寸实点窑口、添柴键、重进和刺猬交谈，体力不变。[夜里的窑火](../artifacts/pine-kiln/390-night-fire.png) |
+| [竹影镇的晒纸架](../artifacts/courtyard-life/paper-rack.html) | 点原画里的晒纸架，捻起前排竹纸，放回再去茶寮找青团。 | 离线白天与地图夜间入口双尺寸实点纸面、操作键、合起重进和街坊；核对体力不变。[纸角](../artifacts/paper-rack/320-day-corner.png) |
+| [晚风港栈桥看潮](../artifacts/courtyard-life/harbor-tide.html) | 船班开放时有一条系红旗的木船，栈桥牌写目的岛；退潮时显示下一班。点牌看票。 | 离线双尺寸早潮、雨中退潮、雪夜夜潮，地图入口跨三日核对购票、登岛和返航。[退潮的栈桥](../artifacts/harbor-tide/390-hour-11.png) |
+| [阿噗的渡口木箱](../artifacts/courtyard-life/river-parcel.html) | 顺着明信片去河湾，看小橘留的绳结，点码头上的箱盖收虾。 | 离线双尺寸点实物、重访与装船，正式存档从散步收信到赴约领礼；核对河虾、彩纸和重读不重复发奖。[掀盖](../artifacts/river-parcel/320-open.png) |
+| [门槛上的散步纸条](../artifacts/courtyard-life/walk-note.html) | 先认镇名，点石子摊开纸条看饭点约定，还能重新折好压住。 | 两种手机尺寸从离线小院点石头、折纸，从正式新档走另一处展开键并继续收明信片、赴约。[窄屏展开](../artifacts/walk-note/320-open.png) |
+| [散步明信片](../artifacts/courtyard-life/postcard.html) | 正面是寄信小镇，点照片翻到小橘的信和赴约地点，翻到正文才记已读。 | 两种手机尺寸各验离线翻面、手记重读，以及普通存档收信、到渡口领礼。[河湾镇景](../artifacts/roam-postcard/390-photo.png) · [窄屏信背](../artifacts/roam-postcard/320-letter.png) |
+| [点点的采风簿](../artifacts/courtyard-life/village-press.html) | 直接点纸页夹好窑口采访稿，或学一句窑工口音。过关后第零号按本题顺序画上葫芦灯和菱灯。 | 离线与正式名册各走一条分支，320 和 390 宽实点挂灯、出刊和邀请，核对点点入院及 25 彩纸。[第零号小报](../artifacts/village-press/390-issue.png) |
+| [团团的午睡垫](../artifacts/courtyard-life/harbor-mat.html) | 在晚风港直接点翘起的垫角拍平草垫，也能替团团撑伞遮光。一起认过星，再把草垫卷好带回家。 | 离线与正式名册各走一条选择，320 和 390 宽都完成三轮观星、返回与邀请，核对团团入院及 25 彩纸。[海风里的草垫](../artifacts/harbor-mat/320-mat.png) |
+| [阿狸的纸鸢](../artifacts/courtyard-life/bamboo-kite.html) | 点竹梢上的红绸帮阿狸解开纸鸢，或看竹梢试风。挂好雾松檐下的灯，再接过线轴一起回家。 | 离线试玩直接点红绸，普通名册走试风分支。双尺寸实点记灯、返回、阿狸入院与 25 彩纸。[纸鸢升空](../artifacts/bamboo-kite/320-flying.png) |
+| [花花的近路图](../artifacts/courtyard-life/route-sketch.html) | 点卷起的纸角替花花压石子，或递上一截炭枝。帮它装好画卷后，把有风车和河道的折页一道带回家。 | 离线直接点纸张，普通名册走另一条选择，320 与 390 宽实点装船、回到花花身边、入院和 25 彩纸。[风车边的草图](../artifacts/route-sketch/320-paper.png) |
+| [糯糯的围巾](../artifacts/courtyard-life/wool-scarf.html) | 邮筒边替糯糯掖一掖围巾，或一起望灯。陪它认过三幅星图，再披着织长的围巾回家。 | 离线和普通名册分别走两条选择，320 与 390 宽实点三轮观星、结缘返回、入院及 25 彩纸。[掖好的围巾](../artifacts/wool-scarf/320-wrapped.png) |
+| [银豆的旧木盒](../artifacts/courtyard-life/bell-box.html) | 从磨坊的半枚麦穗印找到铜铃，帮银豆把寄修的箱子装船，再分半颗饭团接它回家。 | 临时试玩与正式名册分别走撑伞和查看刻痕两条选择，双视口摆完船上三件货，核对银豆入院与 25 彩纸。[铜铃](../artifacts/bell-box/320-bell.png) |
+| [陪星枝看星](../artifacts/courtyard-life/observatory.html) | 三幅里认对两幅就能到观星台，看刚认出的星图在夜空中连起来。 | 从镇图和街坊对话各进一次，两种手机尺寸实点认对一幅后重试、两幅获胜、回到来处；390 宽加验三幅全对。[观星台夜空](../artifacts/observatory-sky/320-two-friend.png) |
+| [灯影的灯铺](../artifacts/courtyard-life/lantern-shop.html) | 花灯按玩家刚挂好的次序在灯铺檐下逐盏亮起，第一次收到的灯穗随对白留在画面上。 | 离线镇图与网页街坊对话分别进入，双视口实点挂错、免费重试、还原灯序、返回原处；390 宽另验下一排。[窄屏檐下花灯](../artifacts/lantern-eaves/320-first.png) |
+| [阿噗装好的一船行李](../artifacts/courtyard-life/boat-dock.html) | 点渡口竹篓装船。摆稳后看本局三件行李落在阿噗船上，第一次获赠的小木桨随对白一起留在画面上。 | 离线渡口和街坊面谈两条入口，双视口实点失败、原题重试、解题、通关及返回原处。[渡口收尾](../artifacts/boat-launch/320-win.png) |
+| [老石的回礼](../artifacts/courtyard-life/keepsake.html) | 找老石看看回礼，点柜上的蓝布结，看看他留下的鸡蛋与葱饼。 | 离线双档顺次领取，网页从打招呼、递鸡蛋达到熟络。双尺寸实点核对取消、钱纸与食物入袋，单测核对袋满保留资格。[蓝布上的鸡蛋](../artifacts/neighbor-keepsake/320-eggs.png) |
+| [老石的磨坊古碑](../artifacts/courtyard-life/rubbing.html) | 点老石，翻看委托，把试玩袋里的拓片交到他爪边，读他认出碑文后的回话。 | 离线交付核对物品、喵币、彩纸和船票；从六镇名录逐一打开十二位街坊的十八张委托，两种手机宽度复验。[交付后的拓片](../artifacts/neighbor-errand/320-thanks.png) |
+| [街坊闲聊](../artifacts/courtyard-life/bakery.html) | 到麦穗镇找老石，在磨坊柜前听他讲拓碑和烤麦饼。对白下可以接着聊、送礼或问委托。 | 离线镇图与网页名录两条路线，各用两种手机宽度连续交谈七次，核对文字边界、首聊发奖与返回落点。[窄屏对白](../artifacts/neighbor-chat/320-story.png) |
+| [街坊收礼](../artifacts/courtyard-life/bakery.html) | 点麦穗镇的老石，选「递点心意」。从口袋挑鸡蛋，看礼物递到爪边，再听他的回应。 | 离线与网页双尺寸实点，核对收起袋子、偏爱礼物奖励、物品扣除和每日三次上限。[老石收蛋](../artifacts/neighbor-gift/320-received.png) |
+| [村口封面](../artifacts/courtyard-life/village-gate.html) | 点小橘，翻天气、手记和设置，再陪它进院。关掉手记或设置会回到打开它的地方。 | 两种手机宽度复验离线新档和正式旅行存档，核对在外去向、途中信和归家拆信。[小橘带信回村](../artifacts/village-gate/390-returned.png) |
+| [初次出门](../artifacts/courtyard-life/first-walk.html) | 小橘身下的蓝饭布通往装饭，旁边的河湾相片通往渡口。雨雪问候跟着小院天气变。 | 离线新档与正式封面两轮双尺寸实点，核对河湾船主、回院再选饭团，同行不启动寄信旅行。[雪天门口](../artifacts/first-walk/320-weather.png) |
+| [装饭送行](../artifacts/packing-journey/play.html) | 选饭、换饭、装包、送行、拆信 | 两种手机尺寸复验天气、步态、镜头与领奖；已保存版本 `7dc91d6`。 |
+| [水獭来院](../artifacts/visitor-journey/play.html) | 点船后水獭推船，小橘低头、伸爪接稳，再选择船头朝向 | 320 宽中途退出、再邀请与重温；390 宽实点交礼、合影和送客，检查爪子与船同帧、合影不重复入账。 |
+| [小院做饭](../artifacts/kitchen-journey/play.html) | 点鲫鱼、水葱入锅，可拿出换料，再开火、看汤碗落到灶沿和入包。 | 两种视口复验缺料、满锅、食谱快做、干粮页及返回；窄屏检查说明与按钮、长线索与试猜键的间距。 |
+| [小院的门边柳筐](../artifacts/courtyard-life/play.html) | 在家点蓝布装饭；外出留镇名，途中信和归家信直接从筐里拿。 | 离线与普通 Web 构建均实点 320 雨天、390 晴天，检查摸猫、柳筐热区分离，两处收信入口和同趟旅行记录。 |
+| [小橘的饭兜与墨墨的旧相纸](../artifacts/roster-keepsakes/play.html) | 在名册里碰饭兜、翻相纸，看两只猫伸爪和开口。 | 320、390 宽分别从离线试玩与小院「伙伴」进入，核对看物件不会换旅伴，寻访能进入河湾。 |
+| [河湾遇见墨墨](../artifacts/roster-keepsakes/bond.html) | 从墨墨的相纸进入河湾，选择一起看木栏或递干手帕，再帮船主装箱。 | 两种回应分别复验；用求解器完成装船的存档进入第三幕，实点邀请，核对入院和 25 彩纸奖励。 |
+| [途中折信](../artifacts/courtyard-life/midpoint.html) | 门边取信、折好、重读，按折页上的约定去河湾装船。 | 离线与普通 Web 双尺寸检查；普通序章存档显示村口短笺，河湾存档显示镇景与邀约，收信后同趟旅行仍可归家拆信。 |
+| [门前四盘食摊](../artifacts/courtyard-life/stall.html) | 点盘摆货、换篮、招呼街坊，盘底露出后点钱盒收款。 | 320、390 宽各跑离线与普通存档；验证满盘不扣货、卖出两盘仍留一盘、刷新保留待收款、重复收款不加币和彩纸。 |
+| [水边看漂](../artifacts/courtyard-life/fish.html) | 点浮漂或提竿键，水纹双圈时普通鱼获翻倍；回看鱼获名、数量和纪录。 | 320、390 宽离线及普通入口验证；静音和减少动态下可辨单双圈，体力用尽或满包时不扣物资。另从地图实点竹溪与晚风钓点。 |
+| [博物手账](../artifacts/courtyard-life/museum.html) | 实钓取物、背包首捐、展开实物拓页，个人纪录和库存独立显示。 | 320、390 宽离线及普通存档实点，核对无库存仅可看记录、第三件奖励、重读和刷新不重复消耗，离岛见闻可往返。 |
+| [旅行册](../artifacts/courtyard-life/album.html) | 打开即见最近一趟的照片、日期和信件摘录，合上旧信回到原页。 | 离线两趟与普通八趟存档在 320、390 宽逐页核对；查旧镇照片、重进、首次空册通过，重读不改旅行记录和彩纸。 |
+| [窗下试挂](../artifacts/courtyard-life/album.html) | 在旅行册选一张照片，先看它在小院窗下的实际大小，再决定挂好或放回。 | 320、390 宽验证预览和挂好后的木框坐标一致；普通存档换照刷新、取消、收起，以及照片仍可翻看均通过。 |
+| [廊下试摆](../artifacts/courtyard-life/display.html) | 点木台，轮流试摆鲫鱼汤和小木桨，确认后回院看实物。 | 离线试玩与普通存档在两种手机宽度复验。取消保留原摆设，确认才移动信物，刷新仍在，料理库存完整。 |
+| [小院手作](../artifacts/courtyard-life/craft.html) | 在窗檐试挂风铃、院门试插布旗，再选择制作或回柜挑选。 | 离线与普通存档在 320、390 宽复验取消、扣纸、不足、收起和免费重摆，普通存档刷新保留风铃。 |
+| [访客册](../artifacts/courtyard-life/guests.html) | 从河湾渡口的短笺邀请水獭，到院交礼，送客后回来翻合影。 | 两种手机宽度逐一翻六位朋友，离线和普通存档验证邀请、重温和礼物不重复；普通存档刷新保留接待记录。 |
+| [麦朵的面包炉](../artifacts/courtyard-life/bakery.html) | 点镇里的兔子见到柜台，聊做饭，递给麦朵一枚鸡蛋，看她低头捧住。 | 离线和普通地图入口在 320、390 宽实点。验证取消、首次闲聊、偏爱礼物、赠礼次数上限和重载后的库存，风车与名牌间距复验通过。 |
+| [街坊名录](../artifacts/courtyard-life/directory.html) | 按镇翻看两位街坊的喜好，从麦穗镇一页直接到麦朵的柜台。 | 离线与普通入口在两种视口核对全部十二人和每件喜好，检查文字与触区、返回镇子与就近打开名录。 |
+| [出门看天色](../artifacts/courtyard-life/weather.html) | 在雨中的小院打开手账，先看渡船与出门提示，再翻未来六小时。 | 双尺寸断网试玩和普通小院入口实点；核对六个小时、刷新、关闭后回到当下页，普通入口用模拟接口检查雪转雨。 |
+| [小院设置](../artifacts/courtyard-life/settings.html) | 静音、减少动态、八音盒均可点整行切换，重开前可取消。 | 离线与普通存档双尺寸复验。检测静音后不再产生新音符、解除后恢复，验证刷新保存、天气与封面往返。 |
+| [邮差委托单](../artifacts/courtyard-life/commission.html) | 从单据到目的镇探险，回院亲手盖爪印，收开彩纸。 | 三个日期覆盖河湾、雾松和星坡，离线与普通存档双尺寸复验。重复打开及普通存档刷新均不重复发奖。 |
+| [探险归来](../artifacts/courtyard-life/expedition.html) | 回看这趟寻回的物产拓印，翻开见闻，再探或回到镇上。 | 两种宽度离线与普通地图入口复验物产、故事全文、收益、满包折算、减耗和体力不足，普通存档刷新保留记录。 |
+| [六镇选镇纸签](../artifacts/courtyard-life/wind-letters.html) | 正面认镇景与街坊，翻到背面看采集地、地貌与探秘工具，再决定进镇。 | 离线与小院入口在两种宽度逐镇核对原文和居民，进镇再回来保留选镇；另验缩放、拖图和风信手势。[正面](../artifacts/town-cards/320-front.png) · [背面](../artifacts/town-cards/320-back.png) |
+| [地图上的风信](../artifacts/courtyard-life/wind-letters.html) | 地图边缘的三只信封各带地域印，拆开读完原信，折回信封继续逛同一座镇。 | 两种手机宽度核对离线三封、正常地图缩放中读信；折好后保留镜头和选镇，进镇、回院仍可操作。[西崖来信](../artifacts/wind-letters/320-tea.png) |
+| [三岛靠岸](../artifacts/courtyard-life/shore-coral.html) | 点岛景里的蜜瓜、莲蓬或暖橘，点水纹中的鱼影。三格手记逐个收进特产拓印、鱼拓和见闻印。 | 离线双尺寸逐岛点实物、重读与返航；普通地图跨三日购票登岛，复验采获、重进和博物首捐。[荷塘落点](../artifacts/shore-finds/320-lotus-arrival.png) |
+| [离岛见闻](../artifacts/courtyard-life/island-log.html) | 岸上初读与回港重读共用一张岛景相纸，得到的蟹钳、荷叶或湿爪印盖在照片下沿。 | 离线逐页核对三段原文、印记、码头空册与往返；普通游戏从登岛采集走到博物手账重读，两种手机宽度复验。[珊瑚岛见闻](../artifacts/island-log/320-island_coral.png) |
+| [晚风港船票](../artifacts/courtyard-life/pier.html) | 船票印着今日目的岛，买好后票根盖上爪印，点票检票上船。 | 离线早潮购票扣款、登船扣票；普通地图入口跨三个日期在两种宽度走三岛、退潮快艇与每日上限。[检票](../artifacts/pier-ticket/320-ticket.png) |
+| [随身帆布包](../artifacts/courtyard-life/satchel.html) | 工具带与物品袋分开，点物件看全名、数量和用途；料理展开后可吃一份。 | 正式与离线入口各在两种宽度核对空包、满包、翻层、工具、进食增益及返回博物手账、地图。[背包实拍](../artifacts/satchel/320-full.png) |
+| [主线行程](../artifacts/courtyard-life/itinerary.html) | 八张可选图签共用一块阅读区，查看目标、当前进度，领过的图签留记号。 | 普通小院与离线试玩在两种宽度核对八个目标全文、首锅达成后的彩纸与喵币、刷新不可重复领。[窄屏领赏](../artifacts/main-itinerary/320-ready.png) |
+| [旅途见闻](../artifacts/courtyard-life/journal.html) | 新见闻在前，每篇独占一页镇景相纸；换猫后仍读到首次探险的猫名。 | 两种宽度离线翻读两次探险记录，普通手账检查空册去地图、24 篇全文、旧档缺署名与重读无重复奖励。[窄屏内页](../artifacts/story-journal/320-collected.png) |
+| [街坊托付](../artifacts/courtyard-life/errands.html) | 每镇三张便条，完整阅读街坊原话，对照材料，交付后在原页读回信。 | 普通小院与离线试玩各在两种宽度翻遍六镇，核对 18 段对白、特殊谢礼、怀表扣除与钓竿升级。[修桥便条](../artifacts/errand-notes/320-bridge.png) |
+| [河湾集市](../artifacts/courtyard-life/market.html) | 对照货样和袋中件数，按布签上的喵币价进货；卖货签显示每件所得。 | 两种手机宽度各从离线试玩、普通地图入镇买卖鲫鱼，核对件数、收支和余额不足时的扩包结果。[窄屏货摊](../artifacts/market-stall/320-buy.png) |
+| [鲜芽茶市](../artifacts/courtyard-life/tea.html) | 空罐买进第一饼茶，再从罐里取出卖掉，随时可看每饼价格和手中余币。 | 离线与普通集市入口在两种宽度跨正午成交；核对空罐不卖、两市买卖差价与刷新后余币、茶饼数量。 |
+
+两轮均使用浏览器手机视口，微信真机手感另验。
+
 ## 三个最值得先做的场面
 
 | 次序 | 当前画面与落差 | 可以做成什么 | 怎么知道做对了 |

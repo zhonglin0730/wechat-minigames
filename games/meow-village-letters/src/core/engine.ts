@@ -2768,11 +2768,16 @@ export class MeowVillageEngine {
     };
   }
 
+  public getExpeditionStaminaCost():number {
+    const discounted=this.isCatRecruited('ali') && this.state.world.aliFreeGatherUsed<3;
+    return Math.max(1,(discounted?2:4)-(this.state.world.fieldwork.buffs.breeze>0?2:0));
+  }
+
   public goTownExpedition(townId: DestinationTownId): ActionResult & { report?: ExpeditionReport } {
     this.rolloverDailyCountersIfNeeded();
     const aliDiscount = this.isCatRecruited('ali') && this.state.world.aliFreeGatherUsed < 3;
     const buffs = this.state.world.fieldwork.buffs;
-    const staminaCost = Math.max(1, (aliDiscount ? 2 : 4) - (buffs.breeze > 0 ? 2 : 0));
+    const staminaCost = this.getExpeditionStaminaCost();
     if (this.state.world.stamina < staminaCost) {
       return {
         ok: false,
@@ -2799,7 +2804,10 @@ export class MeowVillageEngine {
     const candidates = unownedStories.length > 0 ? unownedStories : poolStories;
     const story = candidates[this.nextWorldSeed() % candidates.length] ?? EXPEDITION_STORIES_CATALOG[0];
     const isNewStory = !w.discoveredStories.includes(story.id);
-    if (isNewStory) w.discoveredStories.push(story.id);
+    if (isNewStory) {
+      w.discoveredStories.push(story.id);
+      (w.storyDiscoverers ??= {})[story.id] = catId;
+    }
 
     // 随机带回 1..3 样当地风物/鱼产/山珍，超背包格折算为喵币
     const eco = this.getWeatherEcoBonuses();
@@ -3024,27 +3032,24 @@ export class MeowVillageEngine {
     return { itemName: spec.name, coins: earned, buyerName };
   }
 
-  public callStallBuyersNow(multiplier = 1): ActionResult & { coinsEarned?: number } {
-    let total = 0;
+  public inviteStallBuyers(multiplier = 1): number {
     let soldCount = 0;
-    while (true) {
-      const one = this.processSingleStallBuyer(multiplier);
-      if (!one) break;
-      total += one.coins;
-      soldCount += 1;
-      if (multiplier === 1 && soldCount >= 2) break;
+    while (multiplier !== 1 || soldCount < 2) {
+      if (!this.processSingleStallBuyer(multiplier)) break;
+      soldCount++;
     }
+    return soldCount;
+  }
+
+  public callStallBuyersNow(multiplier = 1): ActionResult & { coinsEarned?: number } {
+    const soldCount = this.inviteStallBuyers(multiplier);
     if (soldCount === 0 && this.state.world.stallPendingCoins === 0) {
       return { ok: false, reason: 'no_goods', message: '先往木货摊上摆几样拿手菜或鲜鱼吧' };
     }
     const claimed = this.collectStallCoins();
     return {
-      ok: true,
-      coinsEarned: claimed.coinsEarned,
-      message:
-        soldCount > 0
-          ? `来了 ${soldCount} 位街坊光顾木摊，共收银 ${claimed.coinsEarned ?? total} 🪙！`
-          : `已收拢摊位营业额 ${claimed.coinsEarned ?? 0} 🪙！`,
+      ...claimed,
+      message: soldCount ? `来了 ${soldCount} 位街坊光顾木摊，共收银 ${claimed.coinsEarned} 🪙！` : claimed.message,
     };
   }
 
@@ -3260,6 +3265,11 @@ export class MeowVillageEngine {
     const spec = NPC_RESIDENTS_CATALOG[npcId];
     if (!spec) return { ok: false, reason: 'unknown_npc' };
     const rec = this.getNpcBond(npcId);
+    const gift = rec.affinity >= 25 && !rec.claimedLv2 ? spec.lv2Item :
+      rec.affinity >= 60 && !rec.claimedLv3 ? spec.lv3Item : undefined;
+    if (gift && this.getMaxBagSlots() - this.getUsedBagSlots() < gift.qty) {
+      return { ok: false, reason: 'bag_full', message: '回礼先放在这里。袋里腾出 '+gift.qty+' 格再来拿吧。' };
+    }
     if (rec.affinity >= 25 && !rec.claimedLv2) {
       rec.claimedLv2 = true;
       this.state.world.coins += spec.lv2Coins;

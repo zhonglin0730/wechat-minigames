@@ -1,3 +1,5 @@
+import { renderRiverParcel } from './river-parcel.ts';
+import { drawWalkNote } from './walk-note.ts';
 import { NPC_RESIDENTS_CATALOG } from '../content/npcs.ts';
 import { ITEMS_CATALOG } from '../content/open-world.ts';
 import { packRoamDish, readRoamPostcard, roamGiftItem, ROAM_TOWNS, type RoamCard } from '../core/roaming.ts';
@@ -27,6 +29,7 @@ const LOCAL_FAVORS = {
 } as const;
 
 export interface RoamFavor {
+  openedAt?: number;
   playing: boolean;
   choice: number | null;
 }
@@ -56,35 +59,62 @@ export function renderRationShelf(host: WorldHostContext, c: CanvasRenderingCont
 }
 
 export function renderRoamMail(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number,
-  card: RoamCard | undefined, flip: (id: string) => void, close: () => void): void {
-  const state = host.engine.state;
-  const walk = state.roaming?.active;
-  const town = card ? ROAM_TOWNS[card.townId] : walk ? ROAM_TOWNS[walk.card.townId] : null;
-  const box = host.drawModalSheet(c, w, h, 356, card ? '小橘寄来的明信片' : '压在石头下的纸条', 'roam_close_note', close);
-  const x = box.x + 20;
-  const msg = card ? readRoamPostcard(card) : town ? `我去${town.town}逛一逛。饭点前后就回来！——小橘` : '小橘已经回到院子里了。';
-  if (town) host.brush.drawNpcHead(c, town.host, x + 18, box.y + 84, 32);
-  paintText(c, town?.town ?? '喵村小院', x + 42, box.y + 84, 14, '#415a49', 'left', 700);
-  if (card) {
-    const skies = { clear: '晴', cloudy: '多云', fog: '雾', rain: '雨', snow: '雪' };
-    const posted = new Date(card.receivedAtMs + 8 * 3600000);
-    paintText(c, `${posted.getUTCMonth() + 1}月${posted.getUTCDate()}日 · ${skies[card.weather]}`, box.x + box.w - 20, box.y + 84, 12, '#a34f36', 'right');
+  card: RoamCard | undefined, back: boolean, turn: () => void, next: (id: string) => void, close: () => void): void {
+  const roaming = host.engine.state.roaming;
+  const town = card ? ROAM_TOWNS[card.townId] : roaming?.active && ROAM_TOWNS[roaming.active.card.townId];
+  const box = host.drawModalSheet(c,w,h,card ? 450 : 380,card ? '小橘的明信片' : '压在石头下的纸条','roam_close_note',close);
+  const cards = roaming?.cards ?? [];
+  const canBrowse = cards.length > (card ? 1 : 0);
+  const footer = box.y + box.h - 60;
+  const x = box.x + 17, width = box.w - 34;
+  if (card && town) {
+    const top = box.y + 67, height = footer - top - 14;
+    const flip = () => { turn(); return 'paperTap' as const; };
+    host.brush.drawBadge(c,{x,y:top,w:width,h:height},{materialIdx:4,tint:'#fff4d9',tintAlpha:.87,edgeHex:'#c7ad85',radius:2,shadow:true});
+    const posted = new Date(card.receivedAtMs + 8*3600000);
+    const skies = {clear:'晴',cloudy:'多云',fog:'雾',rain:'雨',snow:'雪'};
+    const postmark = (posted.getUTCMonth()+1)+'月'+posted.getUTCDate()+'日 · '+skies[card.weather];
+    if (!back) {
+      const art=host.townArt(card.townId), pw=width-14, ph=height-56;
+      if(art){
+        const scale=Math.max(pw/art.width,ph/art.height), sw=pw/scale, sh=ph/scale;
+        c.drawImage(art,(art.width-sw)*.5,(art.height-sh)*.45,sw,sh,x+7,top+7,pw,ph);
+      }
+      paintText(c,town.town,x+12,top+height-25,21,'#34503e','left',700);
+      paintText(c,postmark,x+width-12,top+height-25,14,'#82583e','right',600);
+    } else {
+      paintText(c,'寄给小院的你',x+13,top+28,19,'#344d3e','left',700);
+      const lines=wrapChineseLines(c,readRoamPostcard(card),width-26,16);
+      lines.forEach((line,i)=>paintText(c,line,x+13,top+68+i*25,16,'#463b32','left'));
+      c.fillStyle='#d2bb97';c.fillRect(x+13,top+height-54,width-26,1);
+      paintText(c,card.claimed?'赴约回忆 · 礼物已收到':'去'+town.town+'找'+NPC_RESIDENTS_CATALOG[town.host].name,x+13,top+height-28,15,'#416447','left',600);
+    }
+    host.registerBtn({id:'roam_turn_card',label:back?'翻回镇景':'翻过来读信',rect:{x,y:top,w:width,h:height},run:flip});
+    host.drawBtn(c,'roam_flip_mail',back?'看镇景':'翻过来读信',{x,y:footer,w:canBrowse?(width-8)/2:width,h:44},'primary','day',flip,16);
+  } else if (town) {
+    const stone=drawWalkNote(c,host.brush,{x,y:box.y+67,w:width,h:footer-box.y-81},town.town,back);
+    const lift=()=>{turn();return 'paperTap' as const;};
+    const label=back?'折好压回去':'挪开压纸石';
+    host.registerBtn({id:'roam_note_stone',label,rect:stone,run:lift});
+    host.drawBtn(c,'roam_unfold_note',label,{x,y:footer,w:canBrowse?(width-8)/2:width,h:44},'primary','day',lift,16);
+  } else {
+    paintText(c,'喵村小院',x,box.y+84,16,'#415a49','left',700);
+    const message='小橘已经回到院子里了。';
+    wrapChineseLines(c,message,width,16).forEach((line,i)=>paintText(c,line,x,box.y+132+i*25,16,'#463b32','left'));
   }
-  wrapChineseLines(c, msg, box.w - 40, 13).forEach((line, i) => paintText(c, line, x, box.y + 129 + i * 21, 13, '#463b32', 'left'));
-  if (card && town) paintText(c, card.claimed ? '赴约回忆 · 礼物已收到' : `赴约：去${town.town}找${NPC_RESIDENTS_CATALOG[town.host].name}`, x, box.y + 238, 12, '#58734c', 'left', 600);
-  const cards = state.roaming?.cards ?? [];
-  if (cards.length > (card ? 1 : 0)) {
-    host.drawBtn(c, 'roam_next_mail', card ? '翻一张明信片' : '打开信箱',
-      { x: box.x + 16, y: box.y + box.h - 64, w: box.w - 32, h: 44 }, 'accent_green', 'day', () => {
-        const index = card ? (cards.findIndex(c => c.id === card.id) + 1) % cards.length : cards.length - 1;
-        flip(cards[index].id); return 'paperTap';
-      }, 13);
+  if (canBrowse) {
+    const bw=town?(width-8)/2:width;
+    host.drawBtn(c,'roam_next_mail',card?'下一张':'打开信箱',{x:x+width-bw,y:footer,w:bw,h:44},'accent_green','day',()=>{
+      const index=card?(cards.findIndex(c=>c.id===card.id)+1)%cards.length:cards.length-1;
+      next(cards[index].id);return 'paperTap';
+    },16);
   }
 }
 
 export function renderRoamPromise(host: WorldHostContext, c: CanvasRenderingContext2D, w: number, h: number,
   card: RoamCard, favor: RoamFavor, close: () => void, chat: () => void): void {
   const town = ROAM_TOWNS[card.townId];
+  if(card.townId==='riverbend')return renderRiverParcel(host,c,w,h,card,favor,close,chat);
   const npc = NPC_RESIDENTS_CATALOG[town.host];
   const local = card.townId === 'wheatfield' || card.townId === 'bambooshade' || card.townId === 'breezeport'
     ? LOCAL_FAVORS[card.townId] : undefined;

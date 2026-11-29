@@ -177,7 +177,7 @@ test('六镇秘密实景热区均可点击并避让街坊、地标和菜单，�
       const select=app.getButtons().find((b)=>b.id.includes(town));
       assert.ok(select, town);
       select.run(); draw();
-      app.getButtons().find((b)=>b.label.includes('立即动身'))!.run(); draw();
+      app.getButtons().find((b)=>b.id==='map_go_town')!.run(); draw();
       const buttons=app.getButtons();
       const secrets=buttons.filter((b)=>b.id.startsWith('field_secret_'));
       assert.equal(secrets.length,3,town+' '+w);

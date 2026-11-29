@@ -1,4 +1,6 @@
 export const SLICE_ASSET_FILES = {
+  teaJar: 'tea-jar.webp',
+  maidoBakery: 'maido-bakery.webp',
   materials: 'materials.webp',
   catHeads: 'cat-heads-paper-cut.webp',
   npcHeads: 'npc-heads-felt.webp',
@@ -9,6 +11,7 @@ export const SLICE_ASSET_FILES = {
   courtyardDiorama: 'courtyard-diorama.webp',
   feltDoorstep: 'felt-doorstep.webp',
   wrapCloth: 'wrap-cloth.webp',
+  bentoParcels: 'bento-parcels.webp',
   openCourtyardGate: 'open-courtyard-gate.webp',
   xiaojuRaincoat: 'xiaoju-raincoat.webp',
   letterEnvelope: 'letter-envelope.webp',
@@ -23,8 +26,18 @@ export const SLICE_ASSET_FILES = {
   islandLotusDiorama: 'island-lotus.webp',
   islandOnsenDiorama: 'island-onsen.webp',
   courtyardProps: 'courtyard-props.webp',
+  kitchenStove: 'kitchen-stove.webp',
+  museumFieldPrints: 'museum-field-prints.webp',
+  museumPrints: 'museum-fish-prints.webp',
+  fishingBank: 'fishing-bank.webp',
+  stallTrays: 'stall-trays.webp',
+  kitchenFood: 'kitchen-food.webp',
   storyXiaojuSoup: 'story-xiaoju-soup.webp',
   storyMomoPrints: 'story-momo-prints.webp',
+  otterAtGate: 'otter-at-gate.webp',
+  visitorHandoff: 'visitor-handoff.webp',
+  visitorPorch: 'visitor-porch.webp',
+  visitorRowboat: 'visitor-rowboat.webp',
   storyOtterVisit: 'story-otter-visit.webp',
   craftIcons: 'craft-icons.webp',
   worldMap: 'world-map-felt.webp',
@@ -35,6 +48,16 @@ export type SliceAssetKey = keyof typeof SLICE_ASSET_FILES;
 export type SliceAssets = Partial<Record<SliceAssetKey, HTMLImageElement>>;
 
 const WECHAT_TOWN_SUBPACKAGE_KEYS = new Set<string>([
+  'bentoParcels',
+  'kitchenStove',
+  'kitchenFood',
+  'stallTrays',
+  'fishingBank',
+  'museumPrints',
+  'museumFieldPrints',
+  'visitorHandoff',
+  'visitorPorch',
+  'visitorRowboat',
   'riverbendDiorama',
   'mistsongDiorama',
   'wheatfieldDiorama',
@@ -84,10 +107,11 @@ export function loadWechatSliceAssets(
 ): SliceAssets {
   const assets: SliceAssets = {};
   const entries = Object.entries(SLICE_ASSET_FILES) as Array<[SliceAssetKey, string]>;
-  const coreEntries = entries.filter(([key]) => !WECHAT_TOWN_SUBPACKAGE_KEYS.has(key));
+  const coreEntries = entries.filter(([key]) => key!=='teaJar' && !WECHAT_TOWN_SUBPACKAGE_KEYS.has(key));
   const townEntries = entries.filter(([key]) => WECHAT_TOWN_SUBPACKAGE_KEYS.has(key));
+  const extraEntries=entries.filter(([key])=>key==='teaJar');
   const corePrefix = rootPath.endsWith('/') ? rootPath : rootPath + '/';
-  const townPrefix = 'paper-towns/';
+
   let remaining = entries.length;
 
   const finishOne = () => {
@@ -110,34 +134,14 @@ export function loadWechatSliceAssets(
     }
   };
 
-  const startTownLoad = () => {
-    if (townEntries.length === 0) return;
-    if (wxApi.loadSubpackage) {
-      wxApi.loadSubpackage({
-        name: 'paper-towns',
-        success: () => loadGroup(townEntries, townPrefix),
-        fail: () => loadGroup(townEntries, townPrefix),
-      });
-    } else {
-      loadGroup(townEntries, townPrefix);
-    }
+  const startPackage=(name:string,load:()=>void)=>{
+    if(wxApi.loadSubpackage)wxApi.loadSubpackage({name,success:load,fail:load});
+    else load();
   };
-
-  if (wxApi.loadSubpackage) {
-    wxApi.loadSubpackage({
-      name: 'paper',
-      success: () => {
-        loadGroup(coreEntries, corePrefix);
-        startTownLoad();
-      },
-      fail: () => {
-        loadGroup(coreEntries, corePrefix);
-        startTownLoad();
-      },
-    });
-  } else {
-    loadGroup(coreEntries, corePrefix);
-    loadGroup(townEntries, townPrefix);
-  }
+  startPackage('paper',()=>{
+    loadGroup(coreEntries,corePrefix);
+    startPackage('paper-towns',()=>loadGroup(townEntries,'paper-towns/'));
+    startPackage('paper-towns-2',()=>loadGroup(extraEntries,'paper-towns-2/'));
+  });
   return assets;
 }

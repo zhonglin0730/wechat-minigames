@@ -17,6 +17,9 @@ const MAIN_BUDGET_BYTES = 256 * 1024;
 const SUBPACKAGE_BUDGET_BYTES = 2 * 1024 * 1024;
 
 const TOWN_SUBPACKAGE_FILES = new Set([
+  'bento-parcels.webp',
+  'kitchen-stove.webp', 'kitchen-food.webp', 'stall-trays.webp', 'fishing-bank.webp', 'museum-fish-prints.webp', 'museum-field-prints.webp',
+  'visitor-porch.webp', 'visitor-rowboat.webp', 'visitor-handoff.webp',
   'riverbend-diorama.webp',
   'mistsong-diorama.webp',
   'wheatfield-diorama.webp',
@@ -288,7 +291,7 @@ await mkdir(wxPaperDir, { recursive: true });
 await mkdir(wxTownsDir, { recursive: true });
 await mkdir(wxDistantDir, { recursive: true });
 
-const corePaperFiles = assetFiles.filter((f) => !TOWN_SUBPACKAGE_FILES.has(f));
+const corePaperFiles = assetFiles.filter((f) => !TOWN_SUBPACKAGE_FILES.has(f) && f!=='tea-jar.webp');
 const townPaperFiles = assetFiles.filter((f) => TOWN_SUBPACKAGE_FILES.has(f));
 
 for (const existing of await readdir(wxPaperDir)) {
@@ -311,7 +314,8 @@ for (const file of townPaperFiles) {
 await writeFile(resolve(wxStageDir, 'game.js'), wechatStageBundle, 'utf8');
 await writeFile(resolve(wxPaperDir, 'game.js'), '// 喵村来信核心庭院与角色纸艺分包\n', 'utf8');
 await writeFile(resolve(wxTownsDir, 'game.js'), '// 喵村来信外镇微缩箱庭纸艺分包\n', 'utf8');
-await writeFile(resolve(wxDistantDir, 'game.js'), '// 第二卷远方美术分包预留\n', 'utf8');
+await cp(resolve(assetSrcDir,'tea-jar.webp'),resolve(wxDistantDir,'tea-jar.webp'));
+await writeFile(resolve(wxDistantDir, 'game.js'), '// 外镇柜台美术\n', 'utf8');
 await writeFile(resolve(wxDir, 'game.js'), wechatBootEntry, 'utf8');
 await writeFile(
   resolve(wxDir, 'game.json'),

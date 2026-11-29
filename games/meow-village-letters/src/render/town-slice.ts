@@ -1,3 +1,4 @@
+import { drawRiverSoupSteam } from './river-soup.ts';
 import { ovalArc } from './paths.ts';
 import {
   CATS,
@@ -675,37 +676,23 @@ export class TownSliceRenderer {
       }
     }
 
-    // 5. 热汤白气（河湾）或毛茸茸软烟团（雾松陶窑）
-    if (!state.reducedMotion) {
+    if (state.townId === 'riverbend') {
+      drawRiverSoupSteam(c, drawX, drawY, drawW, drawH, clockSec, state.reducedMotion);
+    } else if (!state.reducedMotion) {
       const sx = drawX + town.steamAnchor.x * drawW;
       const sy = drawY + town.steamAnchor.y * drawH;
       c.save();
-      if (state.townId === 'mistsong') {
-        // 陶窑烟囱口缓慢飘散的毛毡感圆软烟球
-        for (let i = 0; i < 3; i++) {
-          const phase = (clockSec * 0.28 + i * 0.33) % 1;
-          const ox = Math.sin(phase * Math.PI * 2 + i) * 7 + phase * 6;
-          const oy = -phase * 34;
-          const rad = 5 + phase * 9;
-          const alpha = Math.sin(phase * Math.PI) * 0.38;
-          c.fillStyle = `rgba(250, 244, 234, ${alpha.toFixed(3)})`;
-          c.beginPath();
-          c.arc(sx + ox, sy + oy, rad, 0, Math.PI * 2);
-          c.fill();
-        }
-      } else {
-        for (let i = 0; i < 3; i++) {
-          const phase = (clockSec * 0.48 + i * 0.33) % 1;
-          const sway = Math.sin(phase * Math.PI * 2 + i) * 3.5;
-          const alpha = Math.sin(phase * Math.PI) * 0.48;
-          c.strokeStyle = `rgba(255, 250, 240, ${alpha.toFixed(3)})`;
-          c.lineWidth = 1.7;
-          c.lineCap = 'round';
-          c.beginPath();
-          c.moveTo(sx + (i - 1) * 4, sy - phase * 18);
-          c.quadraticCurveTo(sx + sway, sy - phase * 18 - 8, sx - sway * 0.5, sy - phase * 18 - 16);
-          c.stroke();
-        }
+      // 陶窑烟囱口缓慢飘散的毛毡感圆软烟球
+      for (let i = 0; i < 3; i++) {
+        const phase = (clockSec * 0.28 + i * 0.33) % 1;
+        const ox = Math.sin(phase * Math.PI * 2 + i) * 7 + phase * 6;
+        const oy = -phase * 34;
+        const rad = 5 + phase * 9;
+        const alpha = Math.sin(phase * Math.PI) * 0.38;
+        c.fillStyle = `rgba(250, 244, 234, ${alpha.toFixed(3)})`;
+        c.beginPath();
+        c.arc(sx + ox, sy + oy, rad, 0, Math.PI * 2);
+        c.fill();
       }
       c.restore();
     }

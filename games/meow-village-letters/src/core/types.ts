@@ -111,6 +111,7 @@ export interface OpenWorldState {
   totalDishesCooked: number;
   totalExpeditions: number;
   discoveredStories: string[];
+  storyDiscoverers?: Record<string,CatId>;
   lastExpedition: ExpeditionReport | null;
   npcs: Record<string, NpcBondRecord>;
   visitingCourtyardNpcId: string;

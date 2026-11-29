@@ -42,7 +42,7 @@ function makeMockCtx(): CanvasRenderingContext2D {
     closePath() {},
     moveTo() {},
     lineTo() {},
-    quadraticCurveTo() {},
+    quadraticCurveTo() {}, bezierCurveTo() {},
     arc() {},
     ellipse() {},
     fill() {},
@@ -311,6 +311,10 @@ test('商业验证版全屏 UI（含记忆挂灯/观星/装饰分页/六镇相�
     }
 
     app.screen = 'album_modal';
+    app.render(makeMockCtx(), w, h, 1.0, clock.nowMs());
+    const photosTab = app.getButtons().find(b => b.id === 'album_tab_photos');
+    assert.ok(photosTab, '旅行册应可按镇查看照片');
+    photosTab.run();
     app.render(makeMockCtx(), w, h, 1.0, clock.nowMs());
     const nextTownBtn = app.getButtons().find((b) => b.id === 'album_town_next');
     assert.ok(nextTownBtn, '相册页应有下一镇按钮');

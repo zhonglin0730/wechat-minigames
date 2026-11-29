@@ -41,7 +41,7 @@ function makeMockCtx(): CanvasRenderingContext2D {
     closePath() {},
     moveTo() {},
     lineTo() {},
-    quadraticCurveTo() {},
+    quadraticCurveTo() {}, bezierCurveTo() {},
     arc() {},
     ellipse() {},
     fill() {},

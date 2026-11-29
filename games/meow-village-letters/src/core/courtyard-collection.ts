@@ -1,5 +1,5 @@
 import { ITEMS_CATALOG } from '../content/open-world.ts';
-import { WORLD_TOWNS_MAP } from '../content/catalog.ts';
+import { ALL_PHOTOS, WORLD_TOWNS_MAP } from '../content/catalog.ts';
 import { getRoamingArchive, ROAM_TOWNS } from './roaming.ts';
 import { listMuseumDisplays } from './fieldwork.ts';
 import { neighbors, type DisplayPiece } from './neighbors.ts';
@@ -22,6 +22,10 @@ export function courtyardCollection(save: SaveState): DisplayPiece[] {
   if (life.stardust) pieces.push({ id: 'stardust', kind: 'keepsake', name: '星尘碎片', caption: '许愿后落在石阶上的星光' });
   if (save.ownedDecorIds.includes('gift_otter_paddle') || save.claims['otter_paddle']) {
     pieces.push({ id: 'paddle', kind: 'keepsake', name: '小木桨挂件', caption: '阿噗削下的第一件装船谢礼' });
+  }
+  for (const id of save.ownedPhotoIds) {
+    const photo = ALL_PHOTOS[id];
+    if (photo) pieces.push({id,kind:'card',name:photo.title,caption:photo.landmark});
   }
   return [...new Map(pieces.map(piece => [piece.id, piece])).values()];
 }

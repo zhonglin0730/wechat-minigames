@@ -1,12 +1,15 @@
+import { printSpecimen } from './fieldwork.ts';
+import { ovalArc } from './paths.ts';
 import { ITEMS_CATALOG } from '../content/open-world.ts';
-import { ISLANDS } from '../core/islands.ts';
+import type { Rect } from '../core/slice.ts';
+import { ISLANDS, type IslandId } from '../core/islands.ts';
 import type { SliceAssetKey } from '../platform/assets.ts';
 import type { WorldHostContext } from './screens-world.ts';
 import { paintText, wrapChineseLines } from './ui-primitives.ts';
 
 export const islandArt = {
   island_coral: { asset: 'islandCoralDiorama', crop: [.80,.42], fish: [.27,.71], note: [.70,.25] },
-  island_lotus: { asset: 'islandLotusDiorama', crop: [.68,.62], fish: [.34,.40], note: [.69,.25] },
+  island_lotus: { asset: 'islandLotusDiorama', crop: [.68,.62], fish: [.475,.414], note: [.69,.25] },
   island_onsen: { asset: 'islandOnsenDiorama', crop: [.34,.60], fish: [.63,.49], note: [.74,.29] },
 } satisfies Record<keyof typeof ISLANDS, { asset: SliceAssetKey; crop: number[]; fish: number[]; note: number[] }>;
 
@@ -19,41 +22,53 @@ export function renderPier(
   const canUseBoat = f.speedboatAvailable && host.ferryAdsSupported && host.engine.canOfferAd('island_speedboat').available;
   const spareTicket = !f.active && f.visitsLeft > 0 && f.open && f.tickets > 0;
   const journalRow = (spareTicket || canEarnTicket || canUseBoat) ? 2 : 1;
-  const box = host.drawModalSheet(c, w, h, journalRow === 2 ? 414 : 359, '晚风港 · 木栈码头', 'pier_close', onClose);
-  const left = box.x + 16;
-  const width = box.w - 32;
-  const card = { x: left, y: box.y + 57, w: width, h: 108 };
-  host.brush.drawBadge(c, card, { materialIdx: 4, tint: '#e5ead7', tintAlpha: .94, edgeHex: '#7d997e', radius: 10, cutCorner: true });
-  paintText(c, '今日航线', left + 12, card.y + 20, 11, '#546755', 'left', 600);
-  paintText(c, '街坊支线也赠船票', left + width - 12, card.y + 20, 10, '#63765f', 'right', 500);
-  paintText(c, f.islandName, left + 12, card.y + 48, 22, '#233f35', 'left', 700);
-  paintText(c, f.open ? f.tideLabel + ' · 正在登船' : '退潮 · 班船歇航', left + 12, card.y + 72, 13, '#994c32', 'left', 600);
-  paintText(c, '下一班 ' + f.nextDeparture, left + 12, card.y + 91, 12, '#534b3f', 'left', 500);
-  paintText(c, '07:00–10:59　12:00–16:59　19:00–23:59', left, box.y + 185, w < 350 ? 11 : 12, '#514a3f', 'left', 500);
-  paintText(c, '船票 ' + f.tickets + ' 张  ·  今日余 ' + f.visitsLeft + ' 趟  ·  喵币 ' + host.engine.state.world.coins, left, box.y + 208, 12, '#233f35', 'left', 650);
-  const half = (width - 8) / 2;
-  const action = (id: string, label: string, row: number, col: number | null, run: () => void, primary = false) => {
-    host.drawBtn(c, id, label, { x: col === 1 ? left + half + 8 : left, y: box.y + 226 + row * 55, w: col === null ? width : half, h: 46 },
-      primary ? 'primary' : 'secondary', 'day', () => { run(); return 'paperTap'; }, w < 350 ? 11.5 : 13);
+  const box = host.drawModalSheet(c,w,h,journalRow===2?438:383,'晚风港 · 木栈码头','pier_close',onClose);
+  const left=box.x+16, width=box.w-32, half=(width-8)/2;
+  const finish=(result:{ok:boolean;message?:string})=>{
+    if(result.ok) host.save();
+    if(result.message) host.showToast(result.message);
   };
-  const finish = (r: { ok: boolean; message?: string }) => {
-    if (r.ok) host.save();
-    if (r.message) host.showToast(r.message);
-  };
-  if (f.active) {
-    action('pier_board', '回到' + ISLANDS[f.active.islandId].name, 0, null, enter, true);
-  } else if (f.visitsLeft > 0 && f.open && f.tickets > 0) {
-    action('pier_board', '检票登船', 0, null, () => {
-      const r = host.engine.boardIsland();
-      if (r.ok) enter();
-      finish(r);
-    }, true);
-  } else if (f.visitsLeft > 0) {
-    const buy = (f.open ? '买船票 · ' : '为下班备票 · ') + f.price + ' 喵币';
-    action('pier_buy_ticket', buy, 0, null, () => finish(host.engine.buyIslandTicket()), f.open);
-  } else {
-    paintText(c, '今天的两趟都走过了，明早再来。', left, box.y + 250, 13, '#6a5a47', 'left', 500);
+  const resume=!!f.active;
+  const board=resume || (f.visitsLeft>0 && f.open && f.tickets>0);
+  const soldOut=!resume && !f.visitsLeft;
+  const island=f.active?.islandId ?? f.islandId;
+  const ticket={x:left,y:box.y+65,w:width,h:128};
+  const stub=left+width-65;
+  host.brush.drawBadge(c,ticket,{materialIdx:4,tint:'#efe3c5',tintAlpha:.94,edgeHex:'#9a845d',radius:6,cutCorner:true,shadow:true});
+  const pw=stub-left-12, ph=76;
+  const photo=host.brush.getAssets()[islandArt[island].asset];
+  if(photo){
+    const scale=Math.max(pw/photo.width,ph/photo.height);
+    const sw=pw/scale,sh=ph/scale;
+    c.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)*.48,sw,sh,left+6,ticket.y+6,pw,ph);
   }
+  paintText(c,'晚风港 → '+ISLANDS[island].name,left+8,ticket.y+103,17,'#294d3b','left',700);
+  c.save();c.strokeStyle='#a9916b';c.setLineDash([3,4]);c.beginPath();
+  c.moveTo(stub,ticket.y+3);c.lineTo(stub,ticket.y+125);c.stroke();c.restore();
+  const stubX=stub+32;
+  paintText(c,soldOut?'满两趟':resume?'续程':board?'检票':f.tickets?'备票':'购票',stubX,ticket.y+41,19,'#7e4833','center',700);
+  paintText(c,soldOut?'明日再来':resume?'回岛上':board?'上船':'一张',stubX,ticket.y+70,14,'#614a34','center',600);
+  if(board) host.brush.drawPawStamp(c,stubX,ticket.y+102,.48);
+  if(!soldOut && !board) paintText(c,f.price+' 喵币',stubX,ticket.y+99,13,'#604d38','center',600);
+  if(!soldOut){
+    host.registerBtn({id:board?'pier_board':'pier_buy_ticket',label:resume?'回到'+ISLANDS[island].name:board?'检票登船':'买船票 · '+f.price+' 喵币',rect:ticket,run:()=>{
+      if(resume){enter();return 'paperTap';}
+      if(!board){finish(host.engine.buyIslandTicket());return 'paperTap';}
+      const r=host.engine.boardIsland();if(r.ok)enter();finish(r);return r.ok?'stampChord':'woodKnock';
+    }});
+  }
+  const tide=soldOut?'今日已乘两趟':f.open?f.tideLabel+' · 正在登船':'退潮 · 班船歇航';
+  paintText(c,tide,left,box.y+217,15,'#315543','left',650);
+  paintText(c,'下一班 '+(soldOut?'明日 07:00':f.nextDeparture),left+width,box.y+217,13,'#614c34','right',550);
+  const hours=['07:00–10:59','12:00–16:59','19:00–23:59'];
+  hours.forEach((range,i)=>paintText(c,range,left+(i+.5)*width/3,box.y+244,13,'#635540','center',500));
+  paintText(c,'船票 '+f.tickets+' 张 · 余 '+f.visitsLeft+' 趟',left,box.y+274,15,'#314b3c','left',600);
+  paintText(c,host.engine.state.world.coins+' 喵币',left+width,box.y+274,15,'#695332','right',600);
+  paintText(c,'帮街坊办完委托，也能收到船票。',left,box.y+300,13,'#6a5943','left',500);
+  const action=(id:string,label:string,row:number,col:number|null,run:()=>void)=>{
+    host.drawBtn(c,id,label,{x:col===1?left+half+8:left,y:box.y+321+(row-1)*55,w:col===null?width:half,h:46},
+      'secondary','day',()=>{run();return 'paperTap';},14);
+  };
   if (!f.active && f.visitsLeft > 0) {
     if (spareTicket) {
       action('pier_buy_ticket', '备张船票 · ' + f.price + ' 币', 1, 0, () => finish(host.engine.buyIslandTicket()));
@@ -76,22 +91,41 @@ export function renderIslandLog(
   page: number, setPage: (page: number) => void, close: () => void,
 ) {
   const ids = host.engine.state.world.islands?.stories ?? [];
-  const box = host.drawModalSheet(c, w, h, 314, '离岛见闻', 'pier_log_close', close);
-  if (!ids.length) {
-    paintText(c, '第一次靠岸后，去岛上走一走。', box.x + 16, box.y + 100, 14, '#5d5549','left',500);
+  const box=host.drawModalSheet(c,w,h,ids.length ? (ids.length>1?488:440) : 184,'离岛见闻','pier_log_close',close);
+  if(!ids.length){
+    wrapChineseLines(c,'登岛后，点开岸边的「岛上见闻」，就能带回第一页。',box.w-44,16)
+      .forEach((line,i)=>paintText(c,line,box.x+22,box.y+84+i*25,16,'#524b3b','left',500));
     return;
   }
-  const idx = Math.min(page, ids.length - 1);
-  const story = ISLANDS[ids[idx]];
-  paintText(c,story.storyTitle,box.x+16,box.y+76,17,'#234a3c','left',700);
-  const lines = wrapChineseLines(c,story.storyText,box.w-36,13);
-  lines.forEach((line,i)=>paintText(c,line,box.x+18,box.y+109+i*21,13,'#594f40','left',500));
-  if (ids[idx] === 'island_onsen' && host.engine.state.world.islands?.onsenPawStamp) {
-    host.brush.drawPawStamp(c,box.x+box.w-54,box.y+210,.65);
-    paintText(c,'小橘的湿爪印',box.x+box.w-16,box.y+239,11,'#4c726b','right');
+  const idx=Math.max(0,Math.min(page,ids.length-1));
+  drawIslandEntry(host,c,box,ids[idx],ids.length>1);
+  if(ids.length>1){
+    const y=box.y+box.h-57;
+    host.drawBtn(c,'pier_log_prev','上一篇',{x:box.x+16,y,w:82,h:44},'ghost','day',()=>{
+      setPage((idx+ids.length-1)%ids.length);return 'paperTap';
+    },14);
+    paintText(c,(idx+1)+' / '+ids.length,box.x+box.w/2,y+22,14,'#67553e','center',600);
+    host.drawBtn(c,'pier_log_next','下一篇',{x:box.x+box.w-98,y,w:82,h:44},'ghost','day',()=>{
+      setPage((idx+1)%ids.length);return 'paperTap';
+    },14);
   }
-  if (ids[idx] === 'island_lotus' && host.engine.state.world.islands?.lotusChorusStamp) {
-    const x = box.x + box.w - 55, y = box.y + 202;
+}
+
+function earnedIslandStamp(host:WorldHostContext,id:IslandId):string|null{
+  const islands=host.engine.state.world.islands;
+  if(id==='island_onsen' && islands?.onsenPawStamp)return '小橘的湿爪印';
+  if(id==='island_lotus' && islands?.lotusChorusStamp)return '荷叶合唱印';
+  if(id==='island_coral' && islands?.coralClawStamp)return '蟹钳瓜印';
+  return null;
+}
+
+function drawIslandStamp(host:WorldHostContext,c:CanvasRenderingContext2D,id:IslandId,cx:number,cy:number,scale:number){
+  c.save();c.translate(cx,cy);c.scale(scale,scale);
+  const x=0,y=0;
+  if (id === 'island_onsen') {
+    host.brush.drawPawStamp(c,x,y,1);
+  }
+  if (id === 'island_lotus') {
     c.save();
     c.translate(x,y);
     c.rotate(-.12);
@@ -110,10 +144,8 @@ export function renderIslandLog(
       c.stroke();
     }
     c.restore();
-    paintText(c,'荷叶合唱印',box.x+box.w-16,box.y+239,11,'#476744','right');
   }
-  if (ids[idx] === 'island_coral' && host.engine.state.world.islands?.coralClawStamp) {
-    const x = box.x + box.w - 55, y = box.y + 202;
+  if (id === 'island_coral') {
     c.save();
     c.translate(x,y);
     c.rotate(-.15);
@@ -133,12 +165,33 @@ export function renderIslandLog(
     c.closePath();
     c.fill();
     c.restore();
-    paintText(c,'蟹钳瓜印',box.x+box.w-16,box.y+239,11,'#914f3c','right');
   }
-  if (ids.length > 1) host.drawBtn(c,'pier_log_next','下一篇 · '+(idx+1)+'/'+ids.length,
-    {x:box.x+16,y:box.y+box.h-58,w:box.w-32,h:44},'secondary','day',()=>{
-      setPage((idx+1)%ids.length); return 'paperTap';
-    });
+  c.restore();
+}
+
+function drawIslandEntry(host:WorldHostContext,c:CanvasRenderingContext2D,box:Rect,id:IslandId,paged=false):void {
+  const story=ISLANDS[id], assets=host.brush.getAssets(), image=assets[islandArt[id].asset];
+  const left=box.x+19, top=box.y+61, width=box.w-38;
+  const lines=wrapChineseLines(c,story.storyText,width-8,16);
+  const photoH=Math.min(164,box.h-(paged?224:180)-lines.length*24);
+  c.fillStyle='#c4b399';c.fillRect(left+1,top+2,width,photoH+45);
+  c.fillStyle='#fffae9';c.fillRect(left,top,width,photoH+45);
+  if(image){
+    const pw=width-10,scale=Math.max(pw/image.width,photoH/image.height);
+    const sw=pw/scale,sh=photoH/scale;
+    const focus=islandArt[id].note;
+    c.drawImage(image,(image.width-sw)*focus[0],(image.height-sh)*focus[1],sw,sh,left+5,top+5,pw,photoH);
+  }
+  paintText(c,story.name,left+10,top+photoH+25,15,'#4c5a42','left',600);
+  const x=left+width-28,y=top+photoH+10;
+  const stamp=earnedIslandStamp(host,id);
+  if(stamp){
+    drawIslandStamp(host,c,id,x,y,1);
+    paintText(c,stamp,x-23,top+photoH+25,13,'#4c6250','right');
+  }
+  const titleY=top+photoH+76;
+  paintText(c,story.storyTitle,left+3,titleY,18,'#284d3a','left',700);
+  lines.forEach((line,i)=>paintText(c,line,left+3,titleY+31+i*24,16,'#434537','left',400));
 }
 
 export function renderIslandShore(
@@ -152,36 +205,63 @@ export function renderIslandShore(
   const art = islandArt[visit.islandId];
   const pad = 14;
   const top = Math.max(14, topInset);
-  const plaque = { x: pad, y: top, w: Math.min(176,w-2*pad), h: 54 };
-  host.brush.drawBadge(c, plaque, {materialIdx:6,tint:'#fbf3df',tintAlpha:.94,edgeHex:'#998567',radius:10,cutCorner:true});
-  paintText(c,info.name,pad+12,top+18,17,'#214536','left',700);
   const found = Number(visit.specialty) + Number(visit.fish) + Number(visit.story);
-  paintText(c,'靠岸手记 · '+found+' / 3',pad+12,top+38,11,'#655943','left',500);
   if (storyOpen) {
-    const box = host.drawModalSheet(c,w,h,258,info.storyTitle,'island_story_close',()=>setStoryOpen(false));
-    wrapChineseLines(c,info.storyText,box.w-36,13).forEach((line,i)=>{
-      paintText(c,line,box.x+18,box.y+81+i*22,13,'#514939','left',500);
-    });
+    const box=host.drawModalSheet(c,w,h,440,'岛上见闻','island_story_close',()=>setStoryOpen(false));
+    drawIslandEntry(host,c,box,visit.islandId);
     return;
   }
+  const plaque={x:pad,y:top,w:Math.min(w-2*pad,215),h:60};
+  host.brush.drawBadge(c,plaque,{materialIdx:6,tint:'#faf1de',tintAlpha:.96,edgeHex:'#987e58',radius:9,cutCorner:true});
+  paintText(c,info.name,pad+10,top+19,16,'#2d4f3c','left',700);
+  paintText(c,'已发现 '+found+' / 3',pad+10,top+42,13,'#68553e','left',550);
+  const stamp=earnedIslandStamp(host,visit.islandId);
+  const finds=[visit.specialty,visit.fish,visit.story];
+  finds.forEach((got,i)=>{
+    const x=plaque.x+plaque.w-96+i*30,y=top+16;
+    c.save();c.setLineDash([2,2]);c.strokeStyle=got?'#698063':'#b2a182';c.strokeRect(x,y,27,28);c.restore();
+    if(!got)return;
+    if(i<2) printSpecimen(host,c,i===0?info.specialtyId:info.fishId,{x:x+2,y:y+2,w:23,h:24});
+    else if(stamp)drawIslandStamp(host,c,visit.islandId,x+14,y+14,.53);
+    else host.brush.drawPawStamp(c,x+14,y+14,.57);
+  });
   type Find = 'specialty'|'fish'|'story';
   const spots: Array<{kind:Find;anchor:number[];label:string}> = [
-    {kind:'specialty',anchor:art.crop,label:ITEMS_CATALOG[info.specialtyId].name},
-    {kind:'fish',anchor:art.fish,label:visit.fish ? ITEMS_CATALOG[info.fishId].name : '水面鱼影'},
-    {kind:'story',anchor:art.note,label:'岛上见闻'},
+    {kind:'specialty',anchor:visit.islandId==='island_coral'?[.70,.32]:art.crop,
+      label:visit.islandId==='island_coral'?'摘蜜瓜':visit.islandId==='island_lotus'?'采莲蓬':'捞暖橘'},
+    {kind:'fish',anchor:visit.islandId==='island_onsen'?[.48,.55]:art.fish,label:'水面鱼影'},
+    {kind:'story',anchor:visit.islandId==='island_coral'?[.36,.51]:art.note,label:stamp?({island_coral:'看蟹钳印',island_lotus:'看荷叶印',island_onsen:'看湿爪印'}[visit.islandId]):visit.story?'重读见闻':'岛上见闻'},
   ];
-  const occupied: Array<{ x:number;y:number;w:number;h:number }> = [];
-  for (const spot of spots) {
-    const width = Math.max(72,spot.label.length*12+24);
-    const x = Math.max(pad,Math.min(w-pad-width,stage.drawX+stage.drawW*spot.anchor[0]-width/2));
-    let y = Math.max(top+74,Math.min(h-141,stage.drawY+stage.drawH*spot.anchor[1]-22));
-    while (occupied.some(r=> x < r.x+r.w+5 && x+width+5 > r.x && y < r.y+r.h+5 && y+49 > r.y)) y+=50;
-    occupied.push({x,y,w:width,h:44});
-    const name = (visit[spot.kind] ? '✓ ' : '') + spot.label;
-    const pill = { x, y:y+7, w:width, h:30 };
-    host.brush.drawBadge(c,pill,{ materialIdx:6,tint:visit[spot.kind]?'#dce6d2':'#fff2d5',tintAlpha:.93,edgeHex:'#94794e',radius:14 });
-    paintText(c,name,x+width/2,y+22,11.5,'#254435','center',650);
-    host.registerBtn({id:'island_'+spot.kind,label:name,rect:{x,y,w:width,h:44},run:()=>{
+  const occupied: Rect[]=[];
+  for(const spot of spots){
+    const width=spot.label.length*13+18,hh=66;
+    const cx=Math.max(pad+width/2,Math.min(w-pad-width/2,stage.drawX+stage.drawW*spot.anchor[0]));
+    const cy=stage.drawY+stage.drawH*spot.anchor[1];
+    const x=cx-width/2;
+    const low=top+70, high=h-71-hh;
+    const base=Math.max(low,Math.min(high,cy-17));
+    const y=[base,base+hh+5,base-hh-5,high,low].find(v=>v>=low && v<=high && occupied.every(r=>
+      x+width+4<=r.x || r.x+r.w+4<=x || v+hh+4<=r.y || r.y+r.h+4<=v)) ?? base;
+    occupied.push({x,y,w:width,h:hh});
+    if(visit[spot.kind] && spot.kind!=='story')continue;
+    const markY=y+17;
+    if(spot.kind==='fish'){
+      c.save();c.translate(cx,markY);c.rotate(-.18);
+      c.fillStyle='rgba(33,78,75,.76)';c.beginPath();ovalArc(c,-1,0,8,3,0,0,Math.PI*2);
+      c.moveTo(5,0);c.lineTo(12,-4);c.lineTo(12,4);c.closePath();c.fill();
+      c.strokeStyle='rgba(254,248,218,.87)';c.lineWidth=1.5;c.beginPath();ovalArc(c,0,0,16,6,0,.3,5.5);c.stroke();c.restore();
+    } else if(spot.kind==='story' && stamp){
+      // 相同印面从岸边指向相纸，也留在回港后的见闻里。
+      c.fillStyle='#fff0cc';c.beginPath();c.arc(cx,markY,15,0,Math.PI*2);c.fill();
+      drawIslandStamp(host,c,visit.islandId,cx,markY,.60);
+    } else {
+      c.strokeStyle='#ffefd4';c.lineWidth=2;c.beginPath();c.arc(cx,markY,12,.16,2.92);c.stroke();
+    }
+    const labelY=y+36;
+    host.brush.drawBadge(c,{x:x+1,y:labelY,w:width-2,h:24},{materialIdx:6,tint:'#fff1d6',tintAlpha:.96,edgeHex:'#9a8059',radius:5,cutCorner:true,shadow:false});
+    const name=spot.label;
+    paintText(c,name,cx,labelY+12,13,'#334d39','center',650);
+    host.registerBtn({id:'island_'+spot.kind,label:name,rect:{x,y,w:width,h:hh},run:()=>{
       if (!visit[spot.kind]) {
         const r = host.engine.collectIslandFind(spot.kind);
         if (r.ok) host.save();

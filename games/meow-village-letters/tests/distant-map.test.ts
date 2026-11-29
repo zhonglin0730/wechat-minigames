@@ -78,7 +78,7 @@ test('地图远方使用三枚独立剪影，风信拦住底图点击，收起�
       assert.deepEqual(crops, [0,300,600]);
       tap('map_mist_' + region);
       assert.deepEqual(crops, [i * 300]);
-      assert.ok(labels.includes('远方风信预告卡'));
+      assert.ok(labels.includes(['北境来信','东海来信','西崖来信'][i]));
       assert.deepEqual(app.getButtons().map(b => b.id), ['map_close_wind']);
       tap('map_close_wind');
       assert.ok(app.getButtons().find(b => b.id === 'map_go_town')?.label.includes('晚风港'));

@@ -43,7 +43,8 @@ test('从晚风港登岛、三处采集、重进、返港和手账重读，两�
     for (const [weather,island] of [['clear','island_coral'],['rain','island_lotus'],['snow','island_onsen']] as const) {
       const s=scene(w,h,weather,8);
       s.app.screen='weather_modal';s.draw();
-      assert.ok(s.ink.some(line=>line.includes(ISLANDS[island].name)&&line.includes('今日 12:00')));
+      assert.ok(s.ink.some(line=>line.includes(ISLANDS[island].name)));
+      assert.ok(s.ink.some(line=>line.includes('下一班船') && line.includes('今日 12:00')));
       s.app.screen='world_map';s.dock();s.checkLayout();
       s.click('pier_buy_ticket');s.click('pier_board');s.checkLayout();
       assert.equal(s.app.screen,'island_shore');
