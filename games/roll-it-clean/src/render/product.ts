@@ -828,6 +828,10 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(assist){const a=assistLayout(layout.height,layout.top,layout.bottom);return [{...button('assist-confirm',assist.kind==='undo'?playWords.confirmUndo:assist.kind==='shuffle'?playWords.confirmShuffle:playWords.confirmExpand,66,a.resumeY,228,50,true),disabled:assistBusy},{...button('assist-cancel',playWords.cancel,66,a.optionsY,228,44),disabled:assistBusy}];}
   if(screen==='workbench'){
    const bottom=layout.height-layout.bottom;
+   const allPlaced=rooftopCrafts.every(craft=>rooftop.parts[craft.id]===3&&sceneDisplay.enabledDecorIds.includes(craft.decorId));
+   if(allPlaced&&windmillEnabled)return [topButton('roof-home',words.back,12,72),
+    button('windmill-open',dailyWords.featured,69,bottom-106,222,46,true),
+    button('roof-room',roofWords.visit,69,bottom-52,222,42)];
    return [topButton('roof-home',words.back,12,72),
     ...rooftopCrafts.map((craft,i)=>{
      const step=rooftop.parts[craft.id],resume=rooftop.run?.craft===craft.id;

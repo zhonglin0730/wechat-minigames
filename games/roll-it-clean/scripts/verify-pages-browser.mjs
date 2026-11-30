@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {build} from 'esbuild';
 import assert from 'node:assert/strict';
 const out=process.env.PAPER_PAGES_OUT||'artifacts/paper-v1/mainline/pages-final',url=process.env.PAPER_URL||'http://127.0.0.1:4173/';await mkdir(out,{recursive:true});
-const b=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export {CAT_COLLECTION_V2} from './src/core/cat-collection';export * from './src/core/permanent-rewards';export * from './src/core/storage-game';export * from './src/core/main-tray';export * from './src/content/tray-main';export * from './src/content/rooftop-crafts';export * from './src/content/featured-tray';export * from './src/render/hit';export {blockedCopy,mainPlayCopy} from './src/copy';export {paperPoint} from './src/core/geometry';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
+const b=await build({stdin:{contents:`export * from './src/core/progress';export * from './src/core/recruitment';export {CAT_COLLECTION_V2} from './src/core/cat-collection';export * from './src/core/permanent-rewards';export * from './src/core/storage-game';export * from './src/core/main-tray';export * from './src/content/tray-main';export {campaignRounds} from './src/content/campaign-rounds';export * from './src/content/rooftop-crafts';export * from './src/content/featured-tray';export * from './src/render/hit';export {blockedCopy,mainPlayCopy} from './src/copy';export {paperPoint} from './src/core/geometry';`,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const m=await import('data:text/javascript;base64,'+Buffer.from(b.outputFiles[0].text).toString('base64'));
 function fixture(){const p={...m.parseProgress(undefined,Object.fromEntries(Array.from({length:20},(_,i)=>[i+1,600])),'off',20),currentLevel:12,unlockedLevel:20,tutorialDone:true};let r=m.emptyRecruitmentData(m.CAT_COLLECTION_V2);Object.assign(r.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});r.firstRecruitmentTicketGranted=true;let permanent=m.preparePermanentData({...p,recruitmentData:r},r,[]);for(let n=1;n<=20;n++)permanent=m.queueMainClear(permanent,{permanentId:m.legacyMainId(n),mainLevel:n,recordKey:`legacy-single-v1:${n}`},'whole-completion');({permanent,recruitment:r}=m.settlePermanentRewards(permanent,r));m.parsePermanentData(permanent,m.parseRecruitmentData(r));return {...p,recruitmentData:r,permanentData:permanent};}
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']}),checks=[],errors=[];
@@ -38,9 +38,16 @@ async function shot(p,name){await p.evaluate(()=>new Promise(r=>requestAnimation
 }
 async function tap(p,id){await p.waitForFunction(()=>!window.__game.mainTray?.motion.busy);const s=await state(p),point=m.visibleEndPoint(s.ribbons,new Set(s.removed),id);assert(point);const r=await p.locator('#game').boundingBox();await p.mouse.click(r.x+s.layout.boardX+point.x*s.layout.boardScale,r.y+s.layout.boardY+point.y*s.layout.boardScale);}
 async function clearTray(p,board){
- const s=await state(p),route=m.createStorageSolver(board).solve(s.removed,s.mainTray.capacity,s.mainTray.fullMatch);
- assert(route,'存档盘面须有可点击的清盘路线');
- for(const id of route)await tap(p,id);
+ const boards=board===m.trayMainLevels[board.id-1]?m.campaignRounds(board.id):[board];
+ for(const round of boards){
+  await p.waitForFunction(id=>window.__game.ribbons[0]?.id===id,round.ribbons[0].id);
+  const s=await state(p),route=m.createStorageSolver(round).solve(s.removed,s.mainTray.capacity,s.mainTray.fullMatch);
+  assert(route,'存档盘面须有可点击的清盘路线');
+  for(const id of route){
+   await tap(p,id);
+   await p.waitForFunction(id=>window.__game.removed.includes(id)||window.__game.screen==='win',id);
+  }
+ }
  await p.waitForFunction(()=>window.__game.screen==='win');
 }
 async function playRooftop(width,height){
@@ -61,7 +68,21 @@ async function playRooftop(width,height){
    assert.equal((await state(p)).screen,'memorial');
    assert((await state(p)).sceneDisplay.enabledDecorIds.includes(craft.decorId));
    await click(craft.id==='tent'?'room-prop':'room-roof-lamp');await shot(p,`${craft.id}-placed`);
-   if(craft.id==='tent')await click('roof-table');
+   await click('roof-table');
+   if(craft.id==='tent'){
+    assert.equal(await p.locator('#roof-room').count(),1);
+   }else{
+    assert.equal(await p.locator('[id^="roof-craft-"]').count(),0);
+    assert.equal(await p.locator('#roof-room').count(),1);
+    await shot(p,'workbench-complete');
+    await click('windmill-open');
+    const daily=await state(p);assert.equal(daily.screen,'playing');
+    const board=m.featuredTrayLevel(daily.daily.question);
+    assert.deepEqual(daily.ribbons.map(r=>r.id),board.ribbons.map(r=>r.id));
+    await clearTray(p,board);await click('daily-home');
+    assert.equal((await state(p)).screen,'home');
+    assert.deepEqual((await state(p)).rooftop.parts,{tent:3,lamp:3});
+   }
   }
  }finally{await p.close();}
 }
