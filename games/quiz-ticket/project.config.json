@@ -1,0 +1,13 @@
+{
+  "description": "开卷上场 · 本地试玩",
+  "projectname": "quiz-ticket",
+  "compileType": "game",
+  "miniprogramRoot": "dist-wechat/",
+  "appid": "touristappid",
+  "setting": {"es6": true},
+  "packOptions": {
+    "ignore": [
+      {"type": "glob", "value": "**/*.md"}
+    ]
+  }
+}

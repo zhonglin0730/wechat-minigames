@@ -1,0 +1,13 @@
+{
+  "name": "quiz-ticket",
+  "private": true,
+  "scripts": {
+    "dev": "node serve.js",
+    "build": "node build.js",
+    "build:wechat": "node build.js",
+    "wechat:upload": "node ../../shared/wechat-upload.mjs --project dist-wechat --title 开卷上场 --main-budget 524288",
+    "verify:wechat-capsule": "node ../../shared/wechat-browser-sim.mjs --entry play.html --out artifacts/wechat-capsule-390.png --controls-expr \"Array.from(document.querySelectorAll('#controls button')).map(b=>{const r=b.getBoundingClientRect();return {id:b.id,label:b.textContent,x:r.x,y:r.y,w:r.width,h:r.height}})\"",
+    "test": "node --test verify.test.js bay.test.js runtime.test.js",
+    "verify:bay": "node verify-bay.js"
+  }
+}

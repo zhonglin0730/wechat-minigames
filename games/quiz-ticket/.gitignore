@@ -1,0 +1,23 @@
+/dist-wechat/
+
+# 本地调试画面可重新生成。只保留试玩文档引用的截图、实录与选路记录。
+/artifacts/**
+!/artifacts/bay/
+!/artifacts/bay/round.mp4
+!/artifacts/bay/rewards.mp4
+!/artifacts/bay/places.mp4
+!/artifacts/bay/chase.mp4
+!/artifacts/bay/390-ready.png
+!/artifacts/bay/390-choose.png
+!/artifacts/bay/390-quiz.png
+!/artifacts/bay/390-landed.png
+!/artifacts/bay/320-timeout.png
+!/artifacts/bay/390-earned.png
+!/artifacts/bay/390-lucky.png
+!/artifacts/bay/390-half.png
+!/artifacts/*-trips/
+!/artifacts/*-trips/trip-log.txt
+!/artifacts/landmark-trips/63.png
+!/artifacts/landmark-trips/66.png
+!/artifacts/sail-trips/9.png
+!/artifacts/sail-trips/55.png
