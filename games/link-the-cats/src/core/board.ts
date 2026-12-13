@@ -8,6 +8,7 @@ export interface SolveResult {
 }
 export const copyBoard = (board: Board): Board => ({
   ...board, cells: [...board.cells],
+  ...(board.puzzle?{puzzle:{...board.puzzle,groups:board.puzzle.groups.map(g=>g.slice())}}:{}),
   ...(board.hidden ? { hidden: board.hidden.map(stack => [...stack]) } : {}),
   ...(board.layout ? { layout: board.layout.map(tile => ({ ...tile })) } : {}),
 });
@@ -36,9 +37,34 @@ function covers(layout: TilePlacement[]): number[][] {
 }
 
 /** A shared edge is not a cover; any positive-area overlap from above is. */
-export function isExposed(board: Board, index: number): boolean {
+export function isUncovered(board: Board, index: number): boolean {
   if (!Number.isInteger(index) || index < 0 || index >= board.cells.length || board.cells[index] === null) return false;
   return !board.layout || covers(board.layout)[index].every(upper => board.cells[upper] === null);
+}
+
+// Conditions depend only on occupied slots, so search, undo, hints and tool previews agree.
+export function isFastened(board:Board,group:number[]){
+  if(board.cells[group[0]]===null||board.puzzle?.kind==='bag')return false;
+  return board.puzzle?.kind==='sleep'
+    ?group.every(i=>board.cells[i]!==null)
+    :group.some((i,j)=>j>0&&board.cells[i]!==null);
+}
+
+export function isExposed(board:Board,index:number){
+  if(!isUncovered(board,index))return false;
+  return !board.puzzle?.groups.some(group=>group[0]===index&&isFastened(board,group));
+}
+
+export function puzzleTargets(board:Board){
+  const ids=new Set<number>();
+  for(const group of board.puzzle?.groups??[]){
+    if(board.puzzle?.kind==='bag'&&isExposed(board,group[0]))ids.add(group[0]);
+    if(isFastened(board,group))for(let i=1;i<group.length;i++){
+      const slot=group[i];
+      if(isExposed(board,slot))ids.add(slot);
+    }
+  }
+  return ids;
 }
 
 interface PlaneGrid { horizontal: Uint16Array; vertical: Uint16Array }
@@ -188,7 +214,7 @@ export function findPath(board: Board, a: number, b: number): LinkPath | null {
   return route(board, a, b, board.layout ? contextFor(board) : undefined);
 }
 
-function pairsFor(board: Board, ignoreCats: boolean): LegalPair[] {
+function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false): LegalPair[] {
   const groups: number[][] = Array.from({ length: 8 }, () => []);
   board.cells.forEach((cat, index) => {
     if (cat !== null && isExposed(board, index)) groups[ignoreCats ? 0 : cat].push(index);
@@ -197,11 +223,15 @@ function pairsFor(board: Board, ignoreCats: boolean): LegalPair[] {
   const pairs: LegalPair[] = [];
   for (const group of groups) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
     const path = route(board, group[i], group[j], context);
-    if (path) pairs.push({ a: group[i], b: group[j], path });
+    if (path) {
+      pairs.push({ a: group[i], b: group[j], path });
+      if(firstOnly)return pairs;
+    }
   }
   return pairs;
 }
 
+export function hasLegalPair(board: Board): boolean { return pairsFor(board,false,true).length>0; }
 export function legalPairs(board: Board): LegalPair[] { return pairsFor(board, false); }
 /** Geometry-only pairs for content construction; cat identities are ignored. */
 export function geometryPairs(board: Board): LegalPair[] { return pairsFor(board, true); }
@@ -345,6 +375,9 @@ function shuffleLayout(input: Board, cats: CatId[], random: () => number, initia
       complete = result.moves;
       initialGeometryPlans.set(initialBoard, result.moves);
     }
+    // Rebuilding a suffix can bring back a cleared fastener or a closed bag.
+    // Let the cat finish this puzzle if recovery must move occupied slots.
+    delete board.puzzle;
     // The suffix is exactly the geometry after removing its prefix. Restoring
     // those fixed original IDs rescues even a lone exposed tile without moving
     // the layout, dropping tiles, or guessing through random retries.

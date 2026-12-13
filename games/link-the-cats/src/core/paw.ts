@@ -1,0 +1,38 @@
+import type {LevelDefinition,LinkPath,RunState} from './types.ts';
+import {tileCount} from './board.ts';
+
+// Optional feats. Winning, stars, score and unlocks stay independent.
+export function pawTask(level:LevelDefinition){
+  const n=level.number;
+  if(level.stages.length!==1)return;
+  if(n>=35&&level.stages[0].goal)return 'early';
+  if(n>=75&&n%2)return (['edge','peel','combo'] as const)[(n-75)%6/2];
+}
+// Final star stack opens later than the earlier formations.
+const earlyTarget=(level:LevelDefinition)=>level.number===132?20:24;
+export function pawHint(level:LevelDefinition,s:RunState){
+  if(s.paw)return '已收下金爪章';
+  switch(pawTask(level)){
+    case 'early':return tileCount(s.board)>=earlyTarget(level)?'剩至少'+earlyTarget(level)+'张时集齐，得金爪章':'';
+    case 'edge':return '外圈连线 '+(s.edges??0)+' / 4';
+    case 'peel':return '一次揭开 5 张';
+    case 'combo':return '连续配对 '+s.combo+' / 6';
+  }
+}
+export function trackPaw(level:LevelDefinition,s:RunState,path?:LinkPath){
+  if(s.paw)return;
+  let earned=false;
+  switch(pawTask(level)){
+    case 'early':
+      earned=s.goalMask===(1<<level.stages[0].goal!.tiles.length)-1&&tileCount(s.board)>=earlyTarget(level);
+      break;
+    case 'edge':
+      if(path?.points.some(p=>p.row<0||p.row>=s.board.rows||p.col<0||p.col>=s.board.cols)){
+        s.edges=(s.edges??0)+1;earned=s.edges>=4;
+      }
+      break;
+    case 'peel':earned=(s.bestReveal??0)>=5;break;
+    case 'combo':earned=s.combo>=6;break;
+  }
+  if(earned)s.paw=true;
+}

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {freshProgress,loadProgress,saveProgress,validateRun,SAVE_KEY,CONTENT_SIGNATURE,localDay} from '../src/platform/store.ts';
-import {beforeCampaignBalancingLevels,beforeShapeRefinementLevels,getLevel,flatCampaignLevels,legacyBellLevel,legacyRhythmLevel,legacyPileCampaignLevels,legacyOffsetCampaignLevels,legacyBalancedCampaignLevels} from '../src/content/levels.ts';
+import {beforePaceLevels,beforeCampaignBalancingLevels,beforeShapeRefinementLevels,getLevel,flatCampaignLevels,legacyBellLevel,legacyRhythmLevel,legacyPileCampaignLevels,legacyOffsetCampaignLevels,legacyBalancedCampaignLevels} from '../src/content/levels.ts';
 import {legacyPilotCampaignLevels} from '../src/content/legacy-pilot-campaign.ts';
 import {levelForRun} from '../src/platform/store.ts';
 import {createGame} from '../src/core/game.ts';
@@ -185,13 +185,14 @@ for(const [levels,contentSignature] of [
    const progress=freshProgress();progress.growth.cleared=72;progress.growth.tickets=5;
    progress.records[level.id]={score:800,stars:3,clears:1,lastRunId:'ltc-1'};
    const old={...progress,sequence:3,active,contentSignature};
-   const current=getLevel(level.id)!;
+   const current=beforePaceLevels[level.number-1];
    if(level.timeLimitMs!==current.timeLimitMs || level.stages[0].bellCat!==current.stages[0].bellCat ||
       JSON.stringify(level.stages[0].board)!==JSON.stringify(current.stages[0].board)){
      assertRestart(old,level.id);restarted++;
    }else{
      const port=memory(JSON.stringify(old)),loaded=loadProgress(port);
      assert.ok(loaded.ok,level.id);
+     if(current.timeLimitMs!==getLevel(level.id)!.timeLimitMs)active.originalClock=true;
      assert.deepEqual(loaded.progress,{...old,contentSignature:CONTENT_SIGNATURE},level.id);
      assert.equal(saveProgress(port,loaded.progress),true);
      assert.deepEqual(loadProgress(port),loaded);
@@ -215,8 +216,8 @@ test('a recent public save on any board or stage opens the new single-board camp
      if([4,8,12].includes(level.number)){
        const loaded=loadProgress(memory(JSON.stringify(old)));assert.ok(loaded.ok,stage.id);
        assert.equal(loaded.progress.contentSignature,CONTENT_SIGNATURE);
-       assert.deepEqual(loaded.progress.active,state,stage.id);
-       assert.strictEqual(levelForRun(loaded.progress.active!),getLevel(level.id));
+       assert.deepEqual(loaded.progress.active,{...state,originalClock:true},stage.id);
+       assert.equal(levelForRun(loaded.progress.active!)!.timeLimitMs,level.timeLimitMs);
      }else{
        assertRestart(old,level.id);
      }

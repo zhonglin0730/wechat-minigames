@@ -5,6 +5,9 @@ export function text(c: CanvasRenderingContext2D, value: string, x: number, y: n
   c.font = weight + ' ' + size + 'px "Microsoft YaHei","PingFang SC",sans-serif';
   c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = ink; c.fillText(value, x, y);
 }
+export function disc(c:CanvasRenderingContext2D,x:number,y:number,r:number,fill:string){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();
+}
 export function cut(c: CanvasRenderingContext2D, r: Rect, corner = 5) {
   const k = Math.min(corner, r.w / 4, r.h / 4);
   c.beginPath(); c.moveTo(r.x + k, r.y); c.lineTo(r.x + r.w - k, r.y); c.lineTo(r.x + r.w, r.y + k);
@@ -44,27 +47,56 @@ export function tile(c: CanvasRenderingContext2D, art: Art, id: CatId, r: Rect, 
   catFace(c, art, id, r);
 }
 
-// Bake the different paper faces once per tile size for the dense boards.
+// 分层烘焙。被盖住的牌留在窗影里，明牌迎光，牌的轮廓、层纸厚度与明度一起区分。
+export function faceColumn(z:number,exposed:boolean,selected:boolean){
+  return selected?4:(exposed?2:0)+Number(z>0);
+}
+
 export function createLayerFaces(make: MakeSurface, art: Art, cell: number) {
-  const pad=6, stride=cell+2*pad, scale=2;
-  const surface=make(stride*4*scale,stride*8*scale), c=surface.ctx;
+  const pad=7, stride=cell+2*pad, scale=2;
+  const surface=make(stride*5*scale,stride*8*scale), c=surface.ctx;
   c.scale(scale,scale);
-  for(let id=0;id<8;id++)for(let variant=0;variant<4;variant++){
-    const covered=variant===0, raised=variant===2||variant===3, selected=variant===3;
-    const r={x:variant*stride+pad+1.5,y:id*stride+pad+1.5,w:cell-3,h:cell-4};
+  for(let id=0;id<8;id++)for(let variant=0;variant<5;variant++){
+    const covered=variant<2,raised=variant===1||variant>=3,selected=variant===4;
+    const thick=raised?3.2:2,edge=cell<50?5:6;
+    const r={x:variant*stride+pad+1.6,y:id*stride+pad+1-(selected?2:0),w:cell-3.2,h:cell-3.4-thick};
+    const {x,y,w,h}=r;
     c.save();
-    cut(c,{...r,y:r.y+(raised?2.5:1.3)},4);
-    c.shadowColor=raised?'#40312191':'#463c343e';c.shadowBlur=raised?4:1.5;c.shadowOffsetY=raised?2.8:1;
-    c.fillStyle=raised?'#a39070':'#b3a691';c.fill();c.shadowColor='transparent';
-    cut(c,r,4);c.fillStyle=covered?'#e2d8c4':selected?'#edf2dc':'#fff4df';c.fill();
-    c.strokeStyle=selected?color.green:covered?'#a79b81':raised?'#9f835d':'#baaa8e';c.lineWidth=selected?2:1;c.stroke();c.clip();
-    material(c,art,r,6,.32);
-    catFace(c,art,id as CatId,r);
-    if(covered){c.fillStyle='#756c5659';c.fillRect(r.x,r.y,r.w,r.h);}
+    c.beginPath();c.rect(x-pad,y-pad,stride-2,stride);c.clip();
+    cut(c,{...r,y:y+thick},edge);
+    c.shadowColor=selected?'#ffc244':raised?'#160f21cf':'#12102673';
+    c.shadowBlur=raised?7:3;c.shadowOffsetY=raised?5:2;
+    const side=c.createLinearGradient(x,0,x+w,0);
+    side.addColorStop(0,covered?'#435064':'#99512c');
+    side.addColorStop(.14,covered?'#677789':'#edb670');
+    side.addColorStop(.77,covered?'#526071':'#c48649');
+    side.addColorStop(1,covered?'#374053':'#874426');
+    c.fillStyle=side;c.fill();c.shadowColor='transparent';
+    c.lineWidth=.9;c.strokeStyle=covered?'#293349':'#673c2e';c.stroke();
+    const paper=c.createLinearGradient(x,y,x+w*.45,y+h);
+    paper.addColorStop(0,covered?raised?'#d8dce1':'#bfc9d1':selected?'#fff6ae':'#fffef5');
+    paper.addColorStop(1,covered?raised?'#a0a9b9':'#818da1':selected?'#ffb543':raised?'#ffdea2':'#ffe9bf');
+    cut(c,r,edge);c.fillStyle=paper;c.fill();
+    c.strokeStyle=selected?'#ffb12d':covered?'#596378':raised?'#ffc468':'#f1cb97';
+    c.lineWidth=selected?3:1;c.stroke();c.clip();
+    material(c,art,r,6,.33);
+    // 牌底比头像多留一道反光边，轮廓和胡须不染色。
+    c.globalAlpha=covered?.65:1;
+    catFace(c,art,id as CatId,{x:x+.6,y:y+.5,w:w-1.2,h:h-1});
+    c.globalAlpha=1;
+    if(covered){
+      c.fillStyle=raised?'#25325036':'#1d2a4a49';c.fillRect(x,y,w,h);
+    }else if(selected){
+      cut(c,{x:x+1.6,y:y+1.6,w:w-3.2,h:h-3.2},edge-1);
+      c.strokeStyle='#99471b';c.lineWidth=1.7;c.stroke();
+    }
+    c.strokeStyle=covered?'#e3f0ff56':'#ffffffed';c.lineWidth=covered?.9:1.45;
+    c.beginPath();c.moveTo(x+1,y+h-edge);c.lineTo(x+1,y+edge);
+    c.lineTo(x+edge,y+1);c.lineTo(x+w-edge,y+1);c.stroke();
     c.restore();
   }
   return (target: CanvasRenderingContext2D,id: CatId,x:number,y:number,z:number,exposed:boolean,selected:boolean)=>{
-    const variant=selected?3:!exposed?0:z?2:1;
+    const variant=faceColumn(z,exposed,selected);
     target.drawImage(surface.image,variant*stride*scale,id*stride*scale,stride*scale,stride*scale,x-pad,y-pad,stride,stride);
   };
 }
@@ -83,10 +115,21 @@ export function pile(c: CanvasRenderingContext2D, art: Art, id: CatId, r: Rect, 
   cut(c,label,2);c.fillStyle=color.green;c.fill();
   text(c,String(hidden+1),label.x+7,label.y+6.5,10,'#fff6dc','center',700);
 }
-export function star(c: CanvasRenderingContext2D, x: number, y: number, size: number, active: boolean) {
+export function star(c: CanvasRenderingContext2D, x: number, y: number, size: number, active: boolean, gilded:boolean|'paper'=false) {
   c.save(); c.beginPath();
   for (let i=0;i<10;i++) { const a=-Math.PI/2+i*Math.PI/5, r=i%2?size*.44:size; const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r; if(i===0)c.moveTo(px,py);else c.lineTo(px,py); }
-  c.closePath(); c.fillStyle=active?color.ochre:'#ddd1bb'; c.fill(); c.restore();
+  c.closePath();
+  if(active&&gilded){
+    const g=c.createLinearGradient(x,y-size,x,y+size);
+    g.addColorStop(0,'#fff6b6');g.addColorStop(.47,'#ffd775');
+    g.addColorStop(.51,'#ed9b36');g.addColorStop(1,'#ffcb58');
+    c.fillStyle=g;c.fill();
+    c.strokeStyle=gilded==='paper'?'#9d521c':'#fff0ac';c.lineWidth=.9;c.stroke();
+  }else{
+    c.fillStyle=active?color.ochre:gilded==='paper'?'#b7a083':'#ddd1bb';c.fill();
+    if(gilded==='paper'){c.strokeStyle='#f9ecd4';c.lineWidth=.65;c.stroke();}
+  }
+  c.restore();
 }
 export function createPaper(art: Art, make: MakeSurface, width: number, height: number) {
   const surface = make(width, height), c=surface.ctx;

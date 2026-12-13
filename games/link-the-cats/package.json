@@ -9,9 +9,16 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check:types": "tsc --noEmit",
     "check:levels": "node --experimental-strip-types scripts/check-levels.ts",
+    "check:journey": "node --experimental-strip-types scripts/check-journey.ts",
+    "test:scenes": "node scripts/verify-scenes.mjs",
+    "test:puzzles": "node scripts/verify-puzzles.mjs",
+    "test:journey-browser": "node scripts/verify-journey.mjs",
     "test:browser": "node scripts/verify-browser.mjs",
     "build:wechat": "node scripts/build.mjs wechat",
+    "build:wechat:release": "node scripts/build.mjs wechat --release",
     "test:wechat": "node scripts/verify-wechat.mjs",
+    "wechat:upload": "node ../../shared/wechat-upload.mjs --project dist-wechat --title 连个猫猫 --main-budget 262144 --subpackage-budget 2097152",
+    "verify:wechat-capsule": "node ../../shared/wechat-browser-sim.mjs --serve-dir dist --out artifacts/wechat-capsule-390.png --controls-expr \"(window.__linkGame?.controls||[]).map(c=>({id:c.id,label:c.label,x:c.x,y:c.y,w:c.w,h:c.h}))\"",
     "check:isolation": "node scripts/check-isolation.mjs"
   },
   "devDependencies": {

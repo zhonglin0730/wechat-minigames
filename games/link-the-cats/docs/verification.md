@@ -1,0 +1,164 @@
+# 本地验收
+
+[本轮实录与验收结果](../artifacts/keepsakes/本地复核.md) 包含连击、道具、猫屋、补星换关和包体对照。
+
+先构建再测。浏览器脚本要用独立的本地服务，命令中的 `<试玩首页>` 可换成 `http://127.0.0.1:5190/`。
+
+## 每次改动
+
+### 微信本地发布前检查
+
+先执行 `npm run check:types`、`npm run check:isolation` 和 `npm test`，再构建 Web 与微信包。普通本机验证用 `npm run build:wechat`，完整广告版另用 `npm run build:wechat:release`，缺配置时不能拿上次生成的旧包代替。检查构建输出的主包和分包大小及本作提交说明。
+
+运行 `npm run test:wechat`。第 4 关连续模拟 60 次各一分钟的后台停留，每轮返回后再继续。核对原盘和挑战号、前台累计消耗、预热后的画布创建数。配置模拟入口与实际构建复用相同压缩流程。云存档回退另可独立运行 `node --test tests/cloud-preflight.test.ts`。
+
+用 `node scripts/verify-wechat-canvas.mjs` 检查微信构建包，用 `npm run verify:wechat-capsule` 检查首页胶囊遮挡。Web 服务启动后运行下文的启动、道具、奖励与画面检查。浏览器里要用与服务相同的可访问本机地址。浏览器若报连接超时，先核对服务端口和游戏脚本指纹，不能以历史截图代替本轮结果。
+
+### `npm test`
+
+自动规则、存档和产品流程测试。包含叠层揭片、旧盘迁移和深堆重排。覆盖 72 关连续结算、权益保存重试、换关取消，以及触摸和键盘输入跨过超时边界
+
+### `node scripts/verify-feel.mjs <本地首页>`
+
+Chrome 下用第 140 关连续触控 12 对，记录抬起事件到下一帧画布绘制后的耗时。四倍 CPU 减速，24 次均低于 100 毫秒才通过。计时不包含硬件触控和屏幕扫描。
+
+另用可控时钟截取第 4 关揭牌、三连、六连、十连和结算画面，覆盖 320、390 和桌面，并检查第 67、140 关满盘。390 宽时分别对照三连第 24、80、136 毫秒，六连第 24、80、152 毫秒和十连第 24、130、290 毫秒。小屏结算中点击下一关必须立即生效。截图与计时见[本地结果](../artifacts/feel/checks.json)。
+
+要核对第 4 关音画，运行 `node artifacts/feel/record.mjs http://127.0.0.1:5238/`，端口按实际服务替换。只录本地游戏画布和合成音效，不含麦克风与背景音乐。录制音轨保留静音输入，避免音符间的空白被跳过。回放时检查整段时长、32 次抬手和相应的音频波形，详见[录制记录](../artifacts/feel/a1-playback.json)。设备扬声器和屏幕延迟另验。
+
+### `node scripts/verify-keepsakes.mjs <本地首页>`
+
+用独立 Chrome 会话核对首页预告、带星级与无记录的选关、图鉴、设置、减动通关。320、390 宽用触摸，桌面用鼠标。第 9、140 关消掉一对后点补星，核对提示里的当前关号和目标关号，取消后保留原盘。旧关重玩回首页不提示新奖励。用三枚爪印分别接六只寻访猫，再点猫只回放姿势，仍可直接进屋。第 4、20 关结算重复摸猫也不再发奖。
+
+第 25 关在相同开局分别试两件道具，拍下预览和确认后 17、90、180、330、780 毫秒的画面。核对实际清牌数和两件道具共用机会。另开 320 宽的相同局面，在道具动画刚开始时连点下一对，核对选中牌、实际消牌数和配对次数。第 4、20 关另拍到结算后 2100 毫秒。可控时钟只用于复验动作和画面，触控耗时以 `verify-feel` 的实时时钟为准。见[截图清单与构建指纹](../artifacts/keepsakes/verification.json)。
+
+### `npm run check:types`、`npm run check:isolation`
+
+类型及跨游戏隔离
+
+### `npm run build:wechat`
+
+主包预算 256 KiB、美术分包预算 2 MiB，构建超限会失败。[最新包体](../artifacts/bootstrap/package-wechat.json)
+
+### `npm run test:wechat`
+
+构建后执行，15 组微信模拟检查，覆盖加载重试、音效、广告、切后台补传与云存档冲突。[结果](../artifacts/bootstrap/wechat-checks.json)
+
+### `node scripts/verify-video.mjs <本地首页>`
+
+脚本在独立 Chrome 会话里拦截本机游戏脚本，仅给这次测试构建注入微信广告适配器和可控的模拟平台。三种尺寸各点按六条路径，检查撤回加载、关闭、无填充应急、续玩完播、新猫和重复猫。另用第 120 关进度，无视频切换六处花灯并刷新。[模拟回调与截图清单](../artifacts/rewards/checks.json)
+
+`state().videos` 只在本次运行内计数，按续玩和寻访分开。按钮从不可用变为可用记一次 offered，点击记 requested，实际展示记 shown，播放前撤回记 aborted，中途关闭或播放结果缺失记 cancelled，未能展示记 unavailable，明确完播记 completed。存档成功后才记 granted。它们不写入玩家存档，也不上传。固定脚本只检验各路径次数能否对上。
+
+`node --test tests/video.test.ts tests/campaign-product.test.ts` 检查加载及关闭回调丢失、迟到的预约、按下时尚未结束的冷却、存盘失败与重试。`node scripts/check-video-balance.mjs` 按同一天连续过关、每次开放马上只用券寻访、从不兑换的规则，枚举各轮重复次数。检查每个节点都能接到新猫。[用券上下界](../artifacts/rewards/balance.json)
+
+### `node scripts/verify-wechat-canvas.mjs`
+
+用 Chrome 加载微信构建包。模拟分包进度、断线重试、点按首对、切后台和第 140 关道具。检查两种屏幕下提示与托盘的间距。[模拟记录](../artifacts/wechat-canvas/checks.json)
+
+### `npm run verify:wechat-capsule`
+
+模拟微信右上角菜单，检查首页按钮有没有被挡住。
+
+## 关卡和进度
+
+### `node scripts/verify-local-run.mjs <本地首页>`
+
+在 320 × 568 的独立 Chrome 会话里，从空档依次玩到 140 关。中途回屋、用券和刷新续局。检查 140 条记录各通关一次、12 次旅行册入口、八猫合照、24 段回忆和六间房的换景选择。第 84 关换猫，第 120 关挂上花灯，第 140 关换外观，刷新后重看烟花并核对存档。[逐关记录](../artifacts/local-run/report.json)
+
+### `npm run test:puzzles -- <本地首页>`
+
+构建 Web 后，用独立 Chrome 在三种尺寸检查机关提示、纸袋遮挡、解锁反馈和道具预览。按清盘路线触控 16 关，另用公开的猫名和翻袋记忆走完 4 个纸袋关。最后核对第 46 关新旧进度刷新续局。[截图和记录](../artifacts/puzzles/report.json)
+
+`node --test tests/puzzles.test.ts` 检查机关条件、解锁时点、道具、重排及再访篇压缩还原。用 `node scripts/check-puzzles.mjs` 对比原盘、加机关后任选、优先拆标记。每关每种走法抽样 80 次，首次无路即止。[走法对照](../artifacts/puzzles/strategies.json)
+
+### `node scripts/check-pace.mjs`
+
+把上一版的 140 盘和现行版按同一批独立种子配对比较。每关 40 次随机走法遇到第一次无解就记录，未换牌且无新增机关的关共用结果。另用短线、目标优先两种走法分别清完找物和外圈挑战，核对规划目标是否有收益。[随机对照](../artifacts/feel/holdout.json) · [金爪章路线](../artifacts/feel/verified-routes.json)
+
+### `npm run check:levels`
+
+检查 72 关单盘的清盘顺序和种子抽样。逐关牌量、遮挡、开局外露张数和死局重排结果见[关卡报告](../artifacts/offset/level-metrics.json)。
+
+### `npm run check:journey`
+
+检查 68 个再访新盘、独立随机策略及目标、连排和重排率，见 [再访篇报告](../artifacts/journey/level-metrics.json)。
+
+### `node scripts/verify-stage-goals.mjs <试玩首页>`
+
+点按第 35、50、67 关，检查三种目标和炸弹拆星上限。
+
+### `node scripts/verify-journey.mjs <试玩首页>`
+
+三尺寸再访入口、第 84 关两种走法、新猫开放与结算寻访往返、道具冷恢复、追星和隔离试玩；输出 `artifacts/journey-browser/`。
+
+### `node scripts/verify-browser.mjs --growth-only`
+
+手机尺寸点按通关第 20、40、60 关，核对花花赠送、寻访门槛和用券结果。
+
+### `node scripts/verify-board-tools.mjs <试玩首页>`
+
+三种尺寸实际点按道具，核对预览、取消、消除、共用次数和刷新续局。
+
+## 猫屋和美术
+
+### 首页待机与旅行册构图
+
+执行 `node --test tests/feel.test.ts tests/campaign-product.test.ts`。检查摸猫打断待机、减动静止、六页裁切等比且不串格，以及缩成 320 × 320 后换猫和挂灯仍可操作。画布模拟只能检查绘制参数和状态。
+
+本地打开 `/?preview=roster`，观察小橘耳动、甩尾和第一次哈欠，摸猫后开减动。打开 `/?preview=album`，在 320 × 568 与 390 × 844 挂灯翻遍六页，核对第一章风铃、第三章落地灯、第四章吊兰和第六章月牙，换猫后切换方窗再回竖屏。两个入口都使用独立内存档。
+
+用 `node scripts/pack-room-art.mjs --prints` 只重建两张旅行册图集和清单。用 `node scripts/export-promo.mjs` 从原画和首页题字输出四份宣传素材至 `assets/promo/`。两条命令需本机 Chrome，导出素材不进运行包。
+
+### `npm run test:scenes -- <本地首页>`
+
+三种尺寸核对六张底图、24 个摆件入口、落座后的猫头与篮沿、减少动态和隔离存档。在两种手机尺寸各用八只猫，点按首页与猫屋，再用局内触控触发对应动作。脚本固定动画时间来取中间帧，对照图集的实际切块与提示、道具使用记录。另用连续闯关与性能脚本测真实时钟。见 [截图索引与结果](../artifacts/scenes/report.json) 和 [原画说明](../concepts/production-v1/rooms-a1/原画说明.md)。
+
+### `node scripts/verify-life.mjs <试玩首页>`
+
+在三种尺寸点按全部摆件、八猫合照和声音开关。核对四首配乐、第 67 关金爪章、回屋追星和取消换猫。见 [结果](../artifacts/life/review.json)。
+
+### `node scripts/verify-travel.mjs <本地首页>`
+
+用独立测试档点完第 12、72、84、140 关最后一对。终局检查 320 × 568、390 × 844、1440 × 900，另测减少动态。核对翻页、换猫、换外观与锁定门槛、刷新、补章、重看烟花、回屋，以及两个预览地址不写入正常进度。[截图和断言](../artifacts/travel/report.json)
+
+`node --test tests/collection.test.ts tests/packed-catalog.test.ts` 另验写入失败重试、换关保护、七张关卡表实际压缩和历史内容签名。
+
+### `node scripts/verify-memories.mjs <试玩首页>`
+
+三尺寸检查迎新、带猫通关、回屋保存与回看，覆盖换猫、旧进行中档、刷新、静音和减少动态。两种手机尺寸额外检查六间房的独立换景与八块窝垫。见 [本地报告](../artifacts/memories/local.json)。
+
+### `node scripts/verify-room-rewards.mjs <试玩首页>`
+
+检查第 9 关花花预告、风铃与台灯、[第 50 关茶笺](../artifacts/room-rewards/tea-note-320.png)和[第 51 关杯垫](../artifacts/room-rewards/coaster-51-320.png)。覆盖三个尺寸、旧档、静音和减少动态。
+
+### `node scripts/verify-room-props.mjs <试玩首页>`
+
+核对第 2 至 6 章 20 个精确图集切块的等比绘制，点按笔筒与睡篮，留存第 1 关提示和第 25 关炸弹前后画面。[验收记录](../artifacts/ltc-004/checks.json)
+
+## 操作与性能
+
+### `node scripts/verify-web-startup.mjs <试玩首页>`
+
+模拟启动延迟和断线。检查必要图片重试、过期回调失效，以及屋顶摆件在网络恢复、自动或手动重试后重新可点。额外模拟浏览器缺少位图接口、拒绝解码和解码超时，检查普通图片能接手，迟到的位图已释放。[恢复画面](../artifacts/web-startup/restored-props-320.png)
+
+### `npm run test:browser`
+
+三种尺寸实点前三关、满盘、存档恢复与拒写。第 69 关还会检查消牌后其他按钮保留，桌面键盘焦点落到可选猫牌上。[记录与截图](../artifacts/campaign/browser-checks.json)
+
+### `node scripts/measure-runtime.mjs <试玩首页> --trace`
+
+桌面 Chrome 四倍 CPU 减速，记录首页、两类棋盘连消 12 对、点灯、客厅和屋顶摸猫、切换极光、旅行册翻页换猫、放烟花、选关、图鉴和设置时的帧间隔与按钮增删数。省略 `--trace` 可单测帧间隔，真机表现另验。
+
+单测选关用 `node scripts/measure-runtime.mjs <本地首页> --levels`。五轮各开独立会话，从第一章连续翻到第六章，逐轮核对最慢一帧与超过 50 毫秒的帧数，见[翻章记录](../artifacts/runtime/levels-local.json)。定位卡顿可加 `--trace`，只录一轮，轨迹单独保存在 `artifacts/runtime/`。
+
+### `node scripts/playtest-experience.mjs`
+
+320 小屏按较短路线连牌，清 11 个代表关卡并记录重排、风铃与猫屋往返。可用 `--levels=5-7,9-11` 复玩指定关卡。[试玩问题和复验](../artifacts/experience-review/试玩问题与复测.md) · [剩余 61 关与节奏校准](../artifacts/experience-review/全关复玩与节奏校准.md)
+
+浏览器检查要求先启动本地服务。若用 5191 端口，先设 `$env:LINK_THE_CATS_URL='http://127.0.0.1:5191/'`。测试在独立浏览器上下文运行。
+
+## 待真人验证
+
+- 静音玩前三关，观察第一次连错后如何改选，第三关能否独立找到外圈路线。
+- 记录中后期找牌用时、提示和超时位置。排除暂停和后台时间，再对照 4—6 分钟目标。

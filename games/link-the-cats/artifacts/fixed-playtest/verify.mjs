@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {chromium} from '@playwright/test';
+import {legalPairs} from '../../src/core/board.ts';
+import {SAVE_KEY} from '../../src/platform/store.ts';
+
+const [mode,origin,oldOrigin,revision='stable']=process.argv.slice(2);
+const path=name=>resolve(import.meta.dirname,name+'.json');
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const mobile={viewport:{width:390,height:844},hasTouch:true,isMobile:true};
+const gameReady=page=>page.waitForFunction(()=>window.__linkGame?.controls.length>0);
+const run=page=>page.evaluate(()=>window.__linkGame.run);
+const stored=page=>page.evaluate(key=>localStorage.getItem(key),SAVE_KEY);
+
+async function tap(page,id){
+  const control=await page.evaluate(id=>window.__linkGame.controls.find(c=>c.id===id&&!c.disabled),id);
+  assert.ok(control,id);
+  const canvas=await page.locator('canvas').boundingBox();
+  await page.touchscreen.tap(canvas.x+control.x+control.w/2,canvas.y+control.y+control.h/2);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+}
+
+async function makeProgress(page,url){
+  assert.equal((await page.goto(url)).status(),200);
+  await gameReady(page);
+  await tap(page,'start');
+  const pair=legalPairs((await run(page)).board)[0];
+  await tap(page,'tile-'+pair.a);
+  await tap(page,'tile-'+pair.b);
+  await page.waitForFunction(()=>window.__linkGame.run.matchCount===1);
+  const raw=await stored(page);
+  assert.ok(raw);
+  return JSON.parse(raw).active;
+}
+
+async function verifyResume(page,expected){
+  await gameReady(page);
+  await tap(page,'start');
+  const resumed=await run(page);
+  assert.equal(resumed.runId,expected.runId);
+  assert.equal(resumed.matchCount,expected.matchCount);
+  assert.deepEqual(resumed.board,expected.board);
+}
+
+try{
+  if(mode==='before'){
+    const context=await browser.newContext(mobile);
+    const page=await context.newPage();
+    const saved=await makeProgress(page,origin);
+    await context.storageState({path:path('synthetic-browser')});
+    await writeFile(path('synthetic-run'),JSON.stringify(saved));
+    console.log(JSON.stringify({phase:'before',origin,matchCount:saved.matchCount}));
+  }else{
+    const expected=JSON.parse(await readFile(path('synthetic-run'),'utf8'));
+    const context=await browser.newContext({...mobile,storageState:path('synthetic-browser')});
+    const page=await context.newPage();
+    await page.goto(origin);
+    await verifyResume(page,expected);
+    const release=await (await page.request.get(origin+'/release.json')).json();
+    assert.equal(release.revision,revision);
+    const migration=await browser.newContext(mobile);
+    const legacy=await migration.newPage();
+    const legacyRun=await makeProgress(legacy,oldOrigin);
+    await legacy.goto(oldOrigin+'/transfer.html');
+    const oldRaw=await stored(legacy);
+    await legacy.getByRole('button',{name:'带进度去新地址'}).click();
+    await legacy.getByRole('button',{name:'导入进度'}).waitFor();
+    assert.equal(new URL(legacy.url()).origin,origin);
+    assert.equal(new URL(legacy.url()).hash,'');
+    await legacy.getByRole('button',{name:'导入进度'}).click();
+    await legacy.waitForURL(origin+'/');
+    assert.equal(await stored(legacy),oldRaw);
+    await verifyResume(legacy,legacyRun);
+
+    await tap(page,'pause');
+    const protectedRaw=await stored(page);
+    const differentSave=JSON.parse(oldRaw);
+    differentSave.sound=!JSON.parse(protectedRaw).sound;
+    await context.addInitScript(({key,value})=>{
+      if(location.hostname.endsWith('trycloudflare.com'))localStorage.setItem(key,value);
+    },{key:SAVE_KEY,value:JSON.stringify(differentSave)});
+    await page.goto(oldOrigin+'/transfer.html');
+    await page.getByRole('button',{name:'带进度去新地址'}).click();
+    await page.getByText('新地址已有进度，已保留。').waitFor();
+    assert.equal(await stored(page),protectedRaw);
+    const report={origin,oldOrigin,release:release.revision,resumedAfterRedeploy:true,
+      migratedActiveBoard:true,existingProgressPreserved:true};
+    await writeFile(path('verification'),JSON.stringify(report,null,2)+'\n');
+    console.log(JSON.stringify(report));
+  }
+}finally{
+  await browser.close();
+}

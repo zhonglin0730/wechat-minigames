@@ -88,7 +88,7 @@ test('the chapter one finale uncovers a unique bell pair within a single three-l
   const level = getLevel('12')!;
   const stage = level.stages.at(-1)!;
   assert.equal(level.stages.length,1);
-  assert.equal(level.timeLimitMs,230_000);
+  assert.equal(level.timeLimitMs,256_000);
   assert.equal(legacyBellLevel.stages.at(-1)!.board.layout, undefined);
   assert.equal(legacyBellLevel.stages.at(-1)!.bellCat, undefined);
   assert.equal(stage.witness.length, 30);
@@ -108,9 +108,9 @@ test('the chapter one finale uncovers a unique bell pair within a single three-l
   assert.equal(game.state.phase, 'won');
 });
 
-test('the three chapter objectives are on authored piles and can finish before the last match',()=>{
-  assert.deepEqual(campaignLevels.filter(level=>level.stages[0].goal).map(level=>level.number),[35,50,67]);
-  for(const [number,kind,count] of [[35,'reveal',3],[50,'collect',2],[67,'dismantle',6]] as const){
+test('the four chapter objectives are on authored piles and can finish before the last match',()=>{
+  assert.deepEqual(campaignLevels.filter(level=>level.stages[0].goal).map(level=>level.number),[24,35,50,67]);
+  for(const [number,kind,count] of [[24,'reveal',3],[35,'reveal',3],[50,'collect',2],[67,'dismantle',6]] as const){
     const level=getLevel(String(number))!,stage=level.stages[0],goal=stage.goal!;
     assert.equal(goal.kind,kind);
     assert.equal(new Set(goal.tiles).size,count);
@@ -159,7 +159,7 @@ test('saved chapter objectives keep progress by tile ID after targets move',()=>
 test('level 8 can reveal either side of its single three-layer board first', () => {
   const level = getLevel('8')!;
   assert.equal(level.stages.length, 1);
-  assert.equal(level.timeLimitMs, 190_000);
+  assert.equal(level.timeLimitMs, 248_000);
   const [stage] = level.stages;
   assert.equal(tileCount(stage.board), 48);
   const [left, right, ...rest] = stage.witness;

@@ -1,4 +1,7 @@
+import { eyelids } from './eyelids.ts';
 import { courtyardCat } from './courtyard.ts';
+import { disc } from './paint.ts';
+import { actionCat } from './cat-acting.ts';
 import { paintSleepBasketFront, sleepBasketBounds } from './room-decor.ts';
 import type { Art } from './types.ts';
 import type { CatId } from '../core/types.ts';
@@ -7,16 +10,12 @@ type Point = [number, number];
 type Brush = CanvasRenderingContext2D;
 
 // Coordinates are in the 360 × 315 paper model, independent of the phone size.
-function piece(c: Brush, points: Point[], ink: string) {
+function piece(c: Brush, points: Point[], ink: string|CanvasGradient) {
   c.beginPath();
   points.forEach(([x,y],i)=>i ? c.lineTo(x,y) : c.moveTo(x,y));
   c.closePath();
   c.fillStyle=ink;
   c.fill();
-}
-
-function disc(c: Brush, x:number, y:number, radius:number, ink:string){
-  c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=ink;c.fill();
 }
 
 export const basketTravelMs=820;
@@ -40,12 +39,25 @@ export function pencilTapPose(age:number,reducedMotion:boolean) {
   return {approach,reach,sway,accent:phase(age,impact-12,impact+31)*(1-phase(age,impact+45,impact+180))};
 }
 
-export function paintDeskCompanion(c:Brush,art:Art,companion:CatId,approach:number,reach:number) {
-  const center=198.5-62.5*approach-4*reach;
-  const footfall=Math.sin(approach*Math.PI*2)**2*Math.sin(approach*Math.PI)*3;
+export function paintDeskCompanion(c:Brush,art:Art,companion:CatId,approach:number,reach:number,lamp=0,lid=0) {
+  const nearLamp=lamp*(1-approach);
+  const center=198.5+39*nearLamp-62.5*approach-4*reach;
+  const footfall=(Math.sin(approach*Math.PI*2)**2*Math.sin(approach*Math.PI)+Math.sin(lamp*Math.PI*2)**2*Math.sin(lamp*Math.PI)*(1-approach))*3;
   c.save();c.translate(center,248);c.scale(1,.18);disc(c,0,0,44,'#4c352d35');c.restore();
-  c.save();c.translate(center,253-footfall-4*reach);c.rotate(-.06*reach);c.scale(-1-.03*reach,1-.027*reach);
-  courtyardCat(c,art,companion,{x:-67.5,y:-135,w:135,h:135});c.restore();
+  c.save();c.translate(center,253+(companion?10:0)-footfall-4*reach);c.rotate(-.06*reach+.035*nearLamp);c.scale(nearLamp>.5?1:-1-.03*reach,1-.027*reach);
+  courtyardCat(c,art,companion,{x:-67.5,y:-135,w:135,h:135},lid);c.restore();
+}
+
+export function paintDeskLight(c:Brush,amount:number) {
+  if(amount<=0)return;
+  c.save();c.globalAlpha=amount;
+  const glow=c.createRadialGradient(323,195,4,304,216,117);
+  glow.addColorStop(0,'#ffe4a55c');glow.addColorStop(.35,'#ffd17b28');glow.addColorStop(1,'#ffd17b00');
+  c.fillStyle=glow;c.fillRect(185,95,175,175);
+  const pool=c.createLinearGradient(0,200,0,258);
+  pool.addColorStop(0,'#ffe9b508');pool.addColorStop(1,'#ffe9b53d');
+  piece(c,[[306,197],[339,197],[360,253],[226,253]],pool);
+  c.restore();
 }
 
 export function plantSniffPose(age:number,reducedMotion:boolean) {
@@ -59,14 +71,18 @@ export function plantSniffPose(age:number,reducedMotion:boolean) {
   return {reach,scent,lean:(first-second*.7)*.06,dip};
 }
 
-export function paintWindowSunlight(c:Brush,open:number) {
+export function paintWindowSunlight(c:Brush,open:number,moon=false) {
   if(open<=0)return;
   c.save();c.globalAlpha=open*.64;
-  const light=c.createLinearGradient(25,83,250,250);
-  light.addColorStop(0,'#fff6ba39');light.addColorStop(.65,'#ffd2801e');light.addColorStop(1,'#ffd58006');
-  c.beginPath();c.moveTo(0,58);c.lineTo(48,70);c.lineTo(290,252);c.lineTo(129,250);c.closePath();
-  c.fillStyle=light;c.fill();
-  piece(c,[[78,251],[163,242],[284,248],[216,256]],'#ffdc7e48');
+  const light=c.createLinearGradient(20,60,259,237);
+  light.addColorStop(0,moon?'#a8dfff47':'#fff6ba54');light.addColorStop(.65,moon?'#a8dfff24':'#ffd28024');light.addColorStop(1,'#ffd58000');
+  const x=78+65*open;
+  piece(c,[[0,19],[72,55],[x+160,248],[x,258]],light);
+  c.translate(x+40,252);c.transform(1,-.04,.7,1,0,0);
+  const pool=c.createLinearGradient(-60,-6,61,26);
+  pool.addColorStop(0,'#fff9e100');pool.addColorStop(.5,moon?'#cceaff6b':'#ffe98a73');pool.addColorStop(1,'#fff9e100');
+  c.fillStyle=pool;
+  for(let i=-1;i<=1;i++)for(let j=0;j<2;j++)c.fillRect(i*51-22,j*16-8,45,13);
   c.restore();
 }
 
@@ -82,24 +98,45 @@ export function windChimePose(age:number,reducedMotion:boolean) {
   };
 }
 
-export function paintWindowCompanion(c:Brush,art:Art,companion:CatId,hasBasket:boolean,progress:number,gaze=0,sniff=0,sniffDip=0,firstRoom=false) {
-  const shift=phase(progress,.08,.78);
+export function basketPosition(progress:number){
+  const target=sleepBasketBounds.x+sleepBasketBounds.w/2;
+  return 218+(target-218)*phase(progress,.16,.78);
+}
+
+export function paintWindowCompanion(c:Brush,art:Art,companion:CatId,hasBasket:boolean,progress:number,gaze=0,sniff=0,sniffDip=0,firstRoom=false,empty=false,chime=false,lid=0) {
   const settle=phase(progress,.68,1);
   const resting=settle*(1-sniff);
-  const basketCenter=sleepBasketBounds.x+sleepBasketBounds.w/2;
-  const size=(hasBasket?135-17*resting:firstRoom?144:148)-4*sniff;
-  const idleCenter=hasBasket?218+(basketCenter-218)*shift:firstRoom?202:198.5;
-  const sniffCenter=companion===0?238:246;
+  // Use a real seated silhouette for the tall pose. The lower pose still fits under the basket rim.
+  if(chime&&!companion&&art.windowPair&&progress<.14&&sniff<.12){
+    c.save();c.translate(210,254);c.rotate(.09-.13*gaze);
+    c.scale(1,1+.045*gaze-.1*phase(Math.max(sniff,progress),0,.14));
+    c.drawImage(art.windowPair,144,0,326,380,-81,-169,150,175);
+    eyelids(c,9,-81-144*150/326,-169,150/326,lid);
+    c.restore();
+    if(art.roomProps)paintSleepBasketFront(c,art.roomProps);
+    return;
+  }
+  const size=(empty?191:hasBasket?139-21*resting:firstRoom?149:154)-4*sniff;
+  const idleCenter=empty?180:hasBasket?basketPosition(progress):firstRoom?202:198.5;
+  const sniffCenter=companion===0?242:253;
   const center=idleCenter+(sniffCenter-idleCenter)*sniff+(companion===0?4*resting:0);
-  const step=Math.sin(shift*2*Math.PI)**2*Math.sin(shift*Math.PI)*4;
+  const step=Math.sin(phase(progress,.16,.78)*Math.PI*2)**2*4;
   const climb=(phase(progress,.46,.67)-phase(progress,.69,.88))*9*(1-sniff);
   const footfall=(step+climb)*(1-sniff);
-  const feet=253-5*resting-footfall;
-  const tilt=-.048*resting-.16*gaze+.055*sniff+.075*sniffDip;
+  const feet=253+(companion?size*.076:0)-5*resting-footfall;
+  const tilt=-.048*resting-.16*gaze+(companion ? .04 : -.15)*sniff+.04*sniffDip;
   c.save();c.translate(center,247);c.scale(1,.18);
   disc(c,0,0,size*.35,'#3c261d54');c.restore();
   const settleWidth=companion===0?-.08:.032;
-  c.save();c.translate(center,feet);c.rotate(tilt);c.scale(1+settleWidth*resting+.028*footfall,1+.10*gaze-.11*resting-.038*sniffDip);
-  courtyardCat(c,art,companion,{x:-size/2,y:-size,w:size,h:size});c.restore();
-  if(hasBasket)paintSleepBasketFront(c,art.roomProps);
+  const towardBasket=progress>=.14&&progress<.82&&sniff===0;
+  // 先转身，再用扑跃原画越过篮沿。抵消部分扑跃位移，让落脚点和睡篮对齐。
+  const jump=(progress-.22)/.52;
+  const leaping=towardBasket&&companion===0&&actionCat(c,art,0,
+    {x:center-62+60*jump*(1-jump),y:feet-124,w:124,h:124},jump,false,0);
+  if(!leaping){
+    c.save();c.translate(center,feet);c.rotate(tilt);
+    c.scale((towardBasket?-1:1)*(1+settleWidth*resting+.028*footfall),1+.10*gaze-.11*resting-.038*sniffDip);
+    courtyardCat(c,art,companion,{x:-size/2,y:-size,w:size,h:size},lid);c.restore();
+  }
+  if(hasBasket&&art.roomProps)paintSleepBasketFront(c,art.roomProps);
 }

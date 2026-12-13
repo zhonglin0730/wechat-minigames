@@ -14,12 +14,14 @@ export function paperEdge(ctx:CanvasRenderingContext2D, rect:Rect, opacity:numbe
   ctx.stroke();ctx.restore();
 }
 
-export function bombTileEdge(ctx:CanvasRenderingContext2D,rect:Rect) {
+export function toolTileEdge(ctx:CanvasRenderingContext2D,rect:Rect,target:boolean,matching:boolean) {
   ctx.save();
   cut(ctx,{x:rect.x+2,y:rect.y+2,w:rect.w-4,h:rect.h-4},4);
-  ctx.fillStyle='#ffd77a32';ctx.fill();
-  ctx.strokeStyle='#684517';ctx.lineWidth=3.5;ctx.stroke();
-  ctx.strokeStyle='#f5c654e6';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=!target?'#17182a50':matching?'#a2ffe822':'#ffd77a32';ctx.fill();
+  if(target){
+    ctx.strokeStyle=matching?'#064c4a':'#684517';ctx.lineWidth=4.4;ctx.stroke();
+    ctx.strokeStyle=matching?'#7dffdb':'#ffce51';ctx.lineWidth=2.5;ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -36,13 +38,18 @@ export function bellSeal(ctx:CanvasRenderingContext2D,x:number,y:number) {
   ctx.restore();
 }
 
-export function goalSeal(ctx:CanvasRenderingContext2D,x:number,y:number,kind:StageGoal['kind'],covered:boolean) {
+export function goalSeal(ctx:CanvasRenderingContext2D,x:number,y:number,kind:StageGoal['kind'],covered:boolean,theme?:StageGoal['theme'],part=0) {
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=covered ? .92 : 1;
   cut(ctx,{x:0,y:0,w:15,h:15},3);
   ctx.fillStyle=kind==='reveal'?'#794751':kind==='collect'?'#294f4e':'#3c435c';ctx.fill();
   ctx.strokeStyle='#ffebaf';ctx.lineWidth=1.35;ctx.stroke();
   ctx.fillStyle='#ffeab7';
-  if(kind==='reveal'){
+  if(theme==='lamp'){
+    if(part===0){
+      ctx.beginPath();ctx.moveTo(5,4);ctx.lineTo(10,4);ctx.lineTo(12,10);ctx.lineTo(3,10);ctx.closePath();ctx.fill();
+    }else if(part===1){ctx.fillRect(6.5,3,2,9);ctx.fillRect(5,3,5,1.5);}
+    else {ctx.beginPath();ctx.ellipse(7.5,9,5,2,0,0,Math.PI*2);ctx.fill();ctx.fillRect(6.5,5,2,4);}
+  }else if(kind==='reveal'){
     ctx.beginPath();ctx.arc(7.5,7.5,4.8,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#794751';
     for(const a of [5.5,8.5])for(const b of [5.5,8.5])ctx.fillRect(a,b,1,1);

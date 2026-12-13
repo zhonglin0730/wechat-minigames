@@ -1,3 +1,6 @@
+import { installWxBootErrorGuard, normalizeWxPerfNow, patchCanvas2DCompat, readWechatViewport } from '../../../../shared/wechat-compat.ts';
+import {paintBoot} from '../render/boot.ts';
+import {createMusic} from './music.ts';
 import { createProduct } from '../render/product.ts';
 import { SAVE_KEY, type StoragePort } from './store.ts';
 import { createWechatSound } from './wechat-audio.ts';
@@ -8,6 +11,7 @@ import type { Art } from '../render/types.ts';
 declare const wx:any;
 declare const __LINK_CATS_CONFIG__: {adUnitId:string; cloudEnv:string};
 const config=__LINK_CATS_CONFIG__;
+const music=createMusic(()=>wx.createInnerAudioContext(),'paper/');
 const sound=createWechatSound(wx.createWebAudioContext ? () => wx.createWebAudioContext() : undefined);
 const local:StoragePort={
   read(){
@@ -45,40 +49,70 @@ const backup=remote ? createBackup(remote,{
 }) : undefined;
 const video=remote && config.adUnitId && wx.createRewardedVideoAd
   ? createWechatVideo(()=>wx.createRewardedVideoAd({adUnitId:config.adUnitId}),createAdQuota(remote)) : undefined;
-const canvas=wx.createCanvas(),ctx=canvas.getContext('2d');
+const bootGuard=installWxBootErrorGuard(wx,'连个猫猫启动诊断');
+const canvas=wx.createCanvas(),ctx=patchCanvas2DCompat(canvas.getContext('2d'));
 let app:ReturnType<typeof createProduct>|undefined,dpr=1,failed=false,loading=false;
-const now=()=>wx.getPerformance?.().now()??Date.now();
+let dirty=true,percent=0;
+const now=()=>normalizeWxPerfNow(wx);
 function resize(){
-  const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();
-  if(!(info.windowWidth>0&&info.windowHeight>0))return;
-  const menu=wx.getMenuButtonBoundingClientRect?.(),top=Math.max(12,info.safeArea?.top??0,menu?menu.bottom+8:0);
-  const bottom=Math.max(8,info.windowHeight-(info.safeArea?.bottom??info.windowHeight));
-  if(app&&!app.resize(info.windowWidth,info.windowHeight,top,bottom))return;
-  dpr=Math.min(2,info.pixelRatio||1);canvas.width=Math.round(info.windowWidth*dpr);canvas.height=Math.round(info.windowHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const vp=readWechatViewport(wx,{minTop:12,minBottom:8,capsuleGap:8});
+  if(!vp.valid)return;
+  if(app&&!app.resize(vp.width,vp.height,vp.top,vp.bottom))return;
+  dirty=true;dpr=vp.dpr;canvas.width=Math.round(vp.width*dpr);canvas.height=Math.round(vp.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+let bootArt:Partial<Art>={},restore:Promise<void>|undefined;
+function picture(file:string):Promise<HTMLImageElement>{
+  return new Promise((resolve,reject)=>{
+    const img=wx.createImage(),timer=setTimeout(()=>reject(Error('图片加载超时')),12000);
+    img.onload=()=>{clearTimeout(timer);resolve(img);};
+    img.onerror=()=>{clearTimeout(timer);reject(Error('图片加载失败'));};
+    img.src='paper/'+file;
+  });
 }
 async function load(){
-  if(loading)return;loading=true;failed=false;
+  if(loading)return;loading=true;failed=false;percent=0;dirty=true;
   try{
-    await new Promise<void>((resolve,reject)=>wx.loadSubpackage({name:'paper',success:resolve,fail:reject}));
-    const entries=await Promise.all(Object.entries(ASSET_FILES).map(([name,file])=>
-      new Promise<readonly [string,HTMLImageElement]>((resolve,reject)=>{const image=wx.createImage();image.onload=()=>resolve([name,image]);image.onerror=reject;image.src='paper/'+file;})));
-    await backup?.initialize();
+    restore??=backup?.initialize();
+    await new Promise<void>((resolve,reject)=>{
+      let pending=true;
+      const finish=()=>{pending=false;clearTimeout(timer);};
+      const timer=setTimeout(()=>{finish();reject(Error('美术分包加载超时'));},20000);
+      const task=wx.loadSubpackage({name:'paper',success:()=>{finish();resolve();},fail:(error:unknown)=>{finish();reject(error);}});
+      task?.onProgressUpdate?.(({progress}:{progress:number})=>{
+        if(!pending||!Number.isFinite(progress))return;
+        percent=Math.max(0,Math.min(100,progress));dirty=true;
+      });
+    });
+    const art:Partial<Art>={};bootArt=art;
+    const critical=['heads','materials','courtyard','courtyardOrange','courtyardWordmark','homeInk','courtyardCats','windowRoom','windowOrange','roomProps','laterRoomProps'] as const;
+    const loadKey=async(key:keyof Art)=>{art[key]=await picture(ASSET_FILES[key]);dirty=true;};
+    await Promise.all([restore,...critical.map(loadKey)]);
+    // These scenes can fall back to the original room until ready.
+    for(const key of ['windowPair','roomTitles','studio','lounge','veranda','teahouse','starlight','actions','elements','postcards','landscapes'] as const)
+      void loadKey(key).catch(()=>console.warn('场景暂用窗台',key));
     app=createProduct(ctx,{
-      art:Object.fromEntries(entries) as unknown as Art,
+      art:art as Art,
       storage:backup?.storage??local,
       ...(video?{rewardedVideo:video}:{}),
-      wallTime:()=>Date.now(),sound:sound.play,
-      makeSurface(w,h){const image=wx.createCanvas();image.width=w;image.height=h;return {image,ctx:image.getContext('2d')};},
+      wallTime:()=>Date.now(),sound:sound.play,music:wx.createInnerAudioContext?music.select:undefined,
+      makeSurface(w,h){const image=wx.createCanvas();image.width=w;image.height=h;return {image,ctx:patchCanvas2DCompat(image.getContext('2d'))};},
     });resize();
-  }catch(error){console.error('猫片加载失败',error);failed=true;}finally{loading=false;}
+  }catch(error){console.error('猫片加载失败',error);failed=true;dirty=true;}finally{loading=false;}
 }
 interface Touch { identifier:number; clientX:number; clientY:number }
 interface TouchEvent { changedTouches:Touch[] }
 wx.onTouchStart((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerDown(t.identifier,t.clientX,t.clientY);});
 wx.onTouchMove((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerMove(t.identifier,t.clientX,t.clientY);});
-wx.onTouchEnd((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerUp(t.identifier,t.clientX,t.clientY,now());if(failed)void load();});
+wx.onTouchEnd((e:TouchEvent)=>{music.touch();for(const t of e.changedTouches)app?.pointerUp(t.identifier,t.clientX,t.clientY,now());if(failed)void load();});
 wx.onTouchCancel((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerCancel(t.identifier);});
-wx.onHide(()=>{app?.pause();sound.pause();void backup?.flush();});wx.onShow(()=>{app?.resetClock();resize();});wx.onWindowResize?.(resize);
-function frame(){requestAnimationFrame(frame);ctx.setTransform(dpr,0,0,dpr,0,0);if(app)app.draw(now());else{const w=canvas.width/dpr,h=canvas.height/dpr;ctx.fillStyle='#f5f0e4';ctx.fillRect(0,0,w,h);ctx.fillStyle='#28584d';ctx.textAlign='center';ctx.font='18px sans-serif';ctx.fillText(failed?'猫片没有加载好，点一下重试':'正在展开猫片',w/2,h/2);}}
+wx.onHide(()=>{music.background(true);app?.pause();sound.pause();void backup?.flush();});wx.onShow(()=>{music.background(false);app?.resetClock();resize();});wx.onWindowResize?.(resize);
+function frame(){
+  requestAnimationFrame(frame);
+  if(!app&&!dirty)return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(app){app.draw(now());bootGuard.markBootOk();return;}
+  paintBoot(ctx,canvas.width/dpr,canvas.height/dpr,bootArt,failed,percent);
+  dirty=false;
+}
 resize();requestAnimationFrame(frame);void load();
 

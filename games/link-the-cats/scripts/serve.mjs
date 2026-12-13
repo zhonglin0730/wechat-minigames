@@ -5,7 +5,7 @@ const root=resolve(import.meta.dirname,'../dist');
 const at=process.argv.indexOf('--port'),port=at>=0?Number(process.argv[at+1]):5190;
 if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid port');
 await stat(resolve(root,'index.html'));
-const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.json':'application/json'};
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.webp':'image/webp','.mp3':'audio/mpeg','.png':'image/png','.json':'application/json'};
 createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://127.0.0.1'),path=resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));

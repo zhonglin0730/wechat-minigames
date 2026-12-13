@@ -1,0 +1,208 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {beforePaceJourney} from '../src/content/journey-levels.ts';
+import {beforePaceLevels,campaignLevels,getLevel,journeyLevels} from '../src/content/levels.ts';
+import {hasLegalPair,legalPairs,removePair,solve,verifyWitness} from '../src/core/board.ts';
+import {COMBO_WINDOW_MS,createGame,stars} from '../src/core/game.ts';
+import {CONTENT_SIGNATURE,freshProgress,levelForRun,loadProgress,saveProgress} from '../src/platform/store.ts';
+import {matchPitch,paperNote} from '../src/platform/paper-sound.ts';
+import {blink} from '../src/render/eyelids.ts';
+import {coverIdle} from '../src/render/cover-idle.ts';
+import {threadPoint} from '../src/render/match-feel.ts';
+import {faceColumn} from '../src/render/paint.ts';
+import {nextMilestone} from '../src/render/milestone.ts';
+
+test('金线按实际距离拐弯，能沿边框经过零长段并停在末端',()=>{
+  const path=[{x:10,y:20},{x:10,y:20},{x:-5,y:20},{x:-5,y:60},{x:15,y:60},{x:15,y:60}];
+  assert.deepEqual(threadPoint(path,0),{x:10,y:20,next:2});
+  assert.deepEqual(threadPoint(path,15),{x:-5,y:20,next:2});
+  assert.deepEqual(threadPoint(path,35),{x:-5,y:40,next:3});
+  assert.deepEqual(threadPoint(path,65),{x:5,y:60,next:4});
+  assert.deepEqual(threadPoint(path,76),{x:15,y:60,next:6});
+  assert.deepEqual(threadPoint(path.slice(0,2),0),{x:10,y:20,next:2});
+});
+test('底层、浮层及其受压状态取不同烘焙列，选中只取最后一列',()=>{
+  assert.deepEqual([false,true].flatMap(open=>[0,2].map(z=>faceColumn(z,open,false))),[0,1,2,3]);
+  for(const z of [0,1,3])assert.equal(faceColumn(z,true,true),4);
+});
+test('首页预告跟随主线，保留提前拥有的猫，区分到家与寻访，重玩不承诺奖励',()=>{
+  const preview=(n:number)=>nextMilestone(n,n-1,n<=20?[0]:[0,1]);
+  assert.deepEqual(preview(1),{at:3,prop:0,label:'格纹窗帘',when:'再过 3 关'});
+  assert.equal(preview(9)?.label,'藤编睡篮');
+  assert.equal(preview(12)?.when,'这关过后');
+  assert.equal(preview(19)?.label,'花花到家');
+  assert.equal(nextMilestone(19,18,[0,1])?.at,21);
+  assert.equal(preview(40)?.label,'可寻访墨墨');
+  assert.equal(preview(60)?.label,'可寻访阿狸');
+  assert.equal(preview(72)?.label,'纸灯串');
+  assert.equal(preview(73)?.label,'月下窗影');
+  assert.equal(preview(83)?.label,'阳光窗台合影');
+  assert.equal(preview(140)?.label,'可寻访糯糯');
+  assert.equal(nextMilestone(12,20,[0,1]),undefined);
+  assert.equal(nextMilestone(139,140,[0,1]),undefined);
+  for(let n=1;n<=140;n++){
+    const item=preview(n)!;
+    assert.ok(item.at>=n&&item.at<=Math.min(n+5,140));
+    assert.ok(item.label.length<=6);
+  }
+});
+
+test('首页八猫耳朵会回位，只有小橘在打哈欠时闭眼张口',()=>{
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    assert.ok(Object.values(coverIdle(id,0)).every(value=>value===0));
+    assert.ok(Math.abs(coverIdle(id,845+id*116).ear)>.1);
+    assert.ok(coverIdle(id,1290+id*116).ear===0);
+    if(id)assert.equal(coverIdle(id,5130).jaw,0);
+  }
+  assert.ok(coverIdle(0,1250).tail>0&&coverIdle(0,2120).tail<0);
+  const peak=coverIdle(0,5130);
+  assert.equal(peak.lid,1);assert.equal(peak.jaw,1);
+  assert.equal(coverIdle(0,6000).jaw,0);
+});
+
+test('八猫闭眼后会睁开，花花与点点连眨，进篮后延长闭眼时间',()=>{
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    let count=0,open=true;
+    for(let ms=0;ms<4500;ms+=10){
+      const lid=blink(id,ms);
+      assert.ok(lid>=0&&lid<=1);
+      if(lid===1&&open){count++;open=false;}
+      if(lid===0)open=true;
+    }
+    assert.ok(open);assert.equal(count,id===1||id===5?2:1);
+    assert.equal(blink(id,3500,true),1);
+    assert.equal(blink(id,0),0);
+  }
+});
+
+test('new timers fit four to six minutes, and paired swaps keep published geometry, goals and a clear witness',()=>{
+  for(const old of [...beforePaceLevels,...beforePaceJourney]){
+    const level=getLevel(old.id)!;
+    const stage=level.stages[0],prior=old.stages[0];
+    if(level.number<=3)assert.equal(level.timeLimitMs,null);
+    else assert.ok(level.timeLimitMs!>=240000&&level.timeLimitMs!<=360000,old.id);
+    if(level.number>=24)assert.equal(level.timeLimitMs,old.timeLimitMs);
+    assert.deepEqual(stage.board.layout,prior.board.layout);
+    assert.deepEqual(stage.board.cells.map(c=>c===null),prior.board.cells.map(c=>c===null));
+    assert.deepEqual(stage.board.cells.slice().sort(),prior.board.cells.slice().sort());
+    assert.deepEqual(stage.goal,prior.goal);
+    for(const id of stage.goal?.tiles??[])assert.equal(stage.board.cells[id],prior.board.cells[id]);
+    assert.ok(verifyWitness(stage.board,stage.witness));
+  }
+});
+
+test('f242138e saves on all 140 boards keep their cards, active timer, score and hints through a second load',()=>{
+  for(const old of [...beforePaceLevels,...beforePaceJourney]){
+    const g=createGame(old,'ltc-8');
+    for(const [a,b] of old.stages[0].witness.slice(0,2)){g.select(a);g.select(b);}
+    g.advance(3111);g.hint();g.pause();
+    const saved={...freshProgress(),sequence:8,contentSignature:'f242138e',active:g.snapshot()};
+    saved.growth.cleared=72;saved.growth.journeyCleared=68;
+    let raw=JSON.stringify(saved);
+    const port={read:()=>raw,write:(v:string)=>{raw=v;}};
+    const result=loadProgress(port);
+    assert.ok(result.ok,old.id);
+    assert.equal(result.progress.contentSignature,CONTENT_SIGNATURE);
+    const active=result.progress.active!;
+    const {originalClock,...rest}=active;
+    assert.deepEqual(rest,saved.active);
+    assert.equal(!!originalClock,old.timeLimitMs!==getLevel(old.id)!.timeLimitMs);
+    assert.equal(levelForRun(active)!.timeLimitMs,old.timeLimitMs);
+    assert.ok(saveProgress(port,result.progress));
+    assert.deepEqual(loadProgress(port),result);
+  }
+});
+
+test('an old four-minute upgrade does not grant new seconds or demote a three-star result',()=>{
+  const old=beforePaceLevels[3];
+  const original=createGame(old,'ltc-1');
+  original.advance(old.timeLimitMs!*.79);
+  const raw=JSON.stringify({...freshProgress(),sequence:1,contentSignature:'f242138e',active:original.snapshot()});
+  const loaded=loadProgress({read:()=>raw,write(){}});
+  assert.ok(loaded.ok);
+  const s=loaded.progress.active!,level=levelForRun(s)!;
+  const g=createGame(level,s.runId,s);
+  for(const [a,b] of old.stages[0].witness){g.select(a);g.select(b);}
+  assert.equal(stars(level,g.state),3);
+  assert.equal(createGame(getLevel('4')!,'ltc-2').state.remainingMs,240000);
+});
+
+test('第 2 关同一张墨墨换个配对，揭开四张或八张，后者能沿上沿连新露出的小橘',()=>{
+  const level=getLevel('2')!;
+  for(const partner of [5,19]){
+    const game=createGame(level,'ltc-1');
+    game.select(18);
+    const first=game.select(partner);
+    assert.equal(first.kind,'matched');
+    assert.equal(first.cat,2);
+    assert.equal(first.shuffled,false);
+    assert.equal(first.revealed.length,partner===5?4:8);
+    const next=legalPairs(game.state.board).find(p=>p.a===0&&p.b===2);
+    assert.equal(!!next,partner===19);
+    if(next){
+      assert.equal(next.path.turns,2);
+      assert.ok(next.path.points.some(p=>p.row<0));
+      game.select(0);
+      assert.equal(game.select(2).kind,'matched');
+    }
+    const board=game.snapshot().board;
+    const result=solve(board);
+    assert.equal(result.status,'solved');
+    assert.ok(verifyWitness(board,result.moves));
+  }
+});
+
+test('the short-path strategy never needs two consecutive forced shuffles',()=>{
+  let previous=false,affected=0;
+  for(const l of [...campaignLevels,...journeyLevels]){
+    const board={...l.stages[0].board,cells:l.stages[0].board.cells.slice()};
+    let dead=false;
+    for(let i=0;i<l.stages[0].witness.length;i++){
+      const [p]=legalPairs(board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length);
+      assert.equal(hasLegalPair(board),!!p);
+      if(!p){dead=true;break;}
+      removePair(board,p.a,p.b);
+    }
+    if(dead)affected++;
+    assert.ok(!(dead&&previous),'consecutive stalls at '+l.number);
+    previous=dead;
+  }
+  assert.ok(affected<=14,'short-route reshuffles: '+affected);
+});
+
+test('a hint works towards the stars, then checks the last five pairs for a complete continuation',()=>{
+  const level=getLevel('67')!,stage=level.stages[0];
+  const g=createGame(level,'ltc-1'),hint=g.hint();
+  assert.ok(stage.goal!.tiles.includes(hint.a!)||stage.goal!.tiles.includes(hint.b!));
+  const end=createGame(level,'ltc-2');
+  for(const [a,b] of stage.witness.slice(0,-5)){end.select(a);end.select(b);}
+  const trap=end.snapshot().board;
+  removePair(trap,41,56);
+  assert.ok(legalPairs(trap).length>0);assert.equal(solve(trap).status,'unsolvable');
+  const p=end.hint();
+  end.select(p.a!);assert.ok(!end.select(p.b!).shuffled);
+  assert.equal(solve(end.state.board).status,'solved');
+});
+
+test('the sixth note follows the score window, and an expired combo vanishes before the next tap',()=>{
+  const level=getLevel('4')!;
+  for(let trial=0;trial<10;trial++){
+    const g=createGame(level,'ltc-'+trial);
+    for(const [i,[a,b]] of level.stages[0].witness.slice(0,6).entries()){
+      g.advance(35);
+      g.select(a);g.select(b);assert.equal(g.state.combo,i+1);
+    }
+    g.advance(COMBO_WINDOW_MS);
+    assert.equal(g.state.combo,6);g.advance(1);
+    assert.equal(g.state.combo,0);assert.equal(g.state.score,2100);
+  }
+  const samples=new Float32Array(4000);
+  const audio={createBuffer:()=>({getChannelData:()=>samples})} as unknown as AudioContext;
+  for(let i=1;i<=6;i++){
+    if(i>1)assert.ok(matchPitch(i)>matchPitch(i-1));
+    paperNote(audio,matchPitch(i));
+    assert.ok(samples.some(v=>Math.abs(v)>.02));
+    assert.ok(samples.every(v=>Math.abs(v)<.12));
+    assert.ok(samples.slice(-300).every(v=>Math.abs(v)<.001));
+  }
+});

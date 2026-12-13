@@ -26,11 +26,27 @@ test('campaign advances via the start and next buttons, saves all 72 clears and 
     }
     assert.equal(app.state().screen,'result');
     assert.equal(app.state().progress!.growth.cleared,level.number);
+    assert.equal(app.state().gift,level.number===20);
+    assert.deepEqual(app.state().progress!.owned,level.number<20?[0]:[0,1]);
     app.activate('next');
+    assert.equal(app.state().progress!.companion,level.number<20?0:1);
   }
   assert.equal(app.state().screen,'room');
   const loaded=loadProgress(port);assert.ok(loaded.ok);assert.equal(Object.keys(loaded.progress.records).length,72);
   assert.equal(loaded.progress.growth.tickets,7);
+});
+
+test('an early legacy companion stays owned and is not granted again at level 20',()=>{
+  const saved=freshProgress();saved.growth.cleared=19;saved.owned=[0,1,4];saved.companion=4;
+  const {app,port}=fixture(saved);
+  app.activate('start');
+  for(const [a,b] of getLevel('20')!.stages[0].witness){
+    app.activate('tile-'+a);app.activate('tile-'+b);
+  }
+  const loaded=loadProgress(port);assert.ok(loaded.ok);
+  assert.deepEqual(loaded.progress.owned,saved.owned);
+  assert.equal(loaded.progress.companion,4);
+  assert.equal(app.state().gift,false);
 });
 
 test('visiting a room from a replay result returns to that result and its next level',()=>{
@@ -44,8 +60,8 @@ test('visiting a room from a replay result returns to that result and its next l
   app.activate('next');assert.equal(app.state().run!.levelId,'4');
 });
 
-test('a daily review starting at level 72 goes to its second recommendation and awards one ticket',()=>{
-  const saved=freshProgress();saved.growth.cleared=72;
+test('after both campaigns a daily review starting at level 72 goes to its second recommendation and awards one ticket',()=>{
+  const saved=freshProgress();saved.growth.cleared=72;saved.growth.journeyCleared=68;
   const {app,port}=fixture(saved,undefined,Date.parse('2026-12-20T12:00:00+08:00'));
   app.activate('start');
   for(const id of ['72','35']){
@@ -66,22 +82,198 @@ function expired():Progress{
   return p;
 }
 const settled=()=>new Promise<void>(resolve=>setImmediate(resolve));
-function drawnFixture(progress:Progress){
+function drawnFixture(progress:Progress,video?:Host['rewardedVideo'],now=()=>0){
   let paintedThreads=0;
+  const sounds:string[]=[],captions:string[]=[];
+  let gradients=0;
   const noop=()=>{};
   const ctx=new Proxy({stroke(this:CanvasRenderingContext2D){if(this.strokeStyle===threadColor)paintedThreads++;},
-    createLinearGradient:()=>({addColorStop:noop})}, {
+    fillText:(s:string)=>captions.push(s),
+    createRadialGradient:()=>{gradients++;return {addColorStop:noop};},createLinearGradient:()=>({addColorStop:noop})}, {
     get:(target,key)=>Reflect.get(target,key)??noop,
   }) as unknown as CanvasRenderingContext2D;
-  const host={storage:{read:()=>JSON.stringify(progress),write:noop},wallTime:()=>0,sound:noop,
+  const host={storage:{read:()=>JSON.stringify(progress),write:noop},wallTime:now,rewardedVideo:video,sound:(name:string)=>sounds.push(name),
     art:{roomProps:{width:512,height:512},laterRoomProps:{width:800,height:640},heads:{width:512,height:256},materials:{width:1024,height:512},
       courtyard:{width:768,height:1152},windowRoom:{width:768,height:1152},courtyardOrange:{width:646,height:646},
       windowOrange:{width:490,height:490},courtyardCats:{width:1680,height:840},courtyardWordmark:{width:750,height:235},
-      courtyardStart:{width:460,height:110}},
+      homeInk:{width:640,height:356},windowPair:{width:470,height:520}},
     makeSurface:()=>({image:{},ctx})} as unknown as Host;
   const app=createProduct(ctx,host);
-  return {app,paintedThreads:()=>paintedThreads};
+  return {app,ctx,art:host.art,paintedThreads:()=>paintedThreads,sounds,captions,gradients:()=>gradients};
 }
+
+test('旅行册按画框比例切换六幅构图，换猫和挂灯不串格，未解锁时不提前展示',()=>{
+  const progress=freshProgress();
+  progress.growth.cleared=72;progress.growth.journeyCleared=68;
+  progress.owned=[0,1,2,3,4,5,6,7];
+  const postcards={width:1080,height:720},landscapes={width:640,height:540};
+  for(const [w,h,wide] of [[320,568,true],[375,667,true],[390,844,false],[440,900,false]] as const){
+    const {app,ctx,art}=drawnFixture(progress);
+    Object.assign(art,{postcards,landscapes});
+    let page=0,prints=0;
+    Object.assign(ctx,{drawImage(image:unknown,...a:number[]){
+      if(image!==postcards&&image!==landscapes)return;
+      assert.equal(image,wide?landscapes:postcards);
+      const [x,y,sw,sh,,,dw,dh]=a,cols=wide?2:3,cw=wide?320:360,ch=wide?180:360;
+      assert.equal(Math.floor(y/ch)*cols+Math.floor(x/cw),page);
+      assert.ok(x%cw>0&&y%ch>0&&x%cw+sw<cw&&y%ch+sh<ch);
+      assert.ok(Math.abs(sw/sh-dw/dh)<1e-6);
+      prints++;
+    }});
+    app.resize(w,h);app.activate('cats');app.activate('album');
+    for(;page<6;page++){
+      app.activate('page:'+page);app.draw(page*100);
+      app.activate('swap:0');app.activate('swap:1');app.activate('lantern');app.draw(page*100+50);
+      assert.equal(new Set(app.state().progress!.photos![page]).size,2);
+      assert.equal(app.state().progress!.lantern,page%2===0);
+      assert.equal(prints,2*(page+1));
+    }
+  }
+  const early=freshProgress();early.growth.cleared=12;
+  const {app,ctx,art}=drawnFixture(early);
+  Object.assign(art,{postcards,landscapes});
+  let prints=0;
+  Object.assign(ctx,{drawImage(image:unknown){if(image===postcards||image===landscapes)prints++;}});
+  app.activate('cats');app.activate('album');app.activate('page:5');app.draw(0);
+  assert.equal(prints,0);
+  app.activate('page:0');app.draw(50);
+  assert.equal(prints,1);
+});
+
+test('旅行册切到方窗再回到竖屏，合影与灯笼始终可画、可点',()=>{
+  const progress=freshProgress();
+  progress.growth.cleared=72;progress.growth.journeyCleared=68;progress.owned=[0,1,2];
+  const {app,ctx}=drawnFixture(progress);
+  Object.assign(ctx,{ellipse(_x:number,_y:number,rx:number,ry:number){
+    assert.ok(rx>=0&&ry>=0,'猫影半径无效 '+rx+' / '+ry);
+  }});
+  app.activate('cats');app.activate('album');
+  let ms=0;
+  for(const [w,h] of [[390,844],[320,320],[440,320],[440,430],[320,568]]){
+    app.resize(w,h);app.draw(++ms);
+    const buttons=app.ui().controls;
+    const left=buttons.find(c=>c.id==='swap:0')!;
+    assert.ok((left.w*2-20)/(left.h-47)<=2.21);
+    assert.equal(left.x+left.w,w/2);
+    for(const r of buttons){
+      assert.ok(r.x>=0&&r.y>=0&&r.x+r.w<=w+1&&r.y+r.h<=h+1,r.id);
+      assert.ok(r.w>=44&&r.h>=44,r.id);
+    }
+    for(const id of ['swap:0','lantern']){
+      const c=buttons.find(v=>v.id===id)!,x=c.x+c.w/2,y=c.y+c.h/2;
+      const before=app.state().progress!;
+      app.pointerDown(1,x,y);app.pointerUp(1,x,y,++ms);app.draw(++ms);
+      const after=app.state().progress!;
+      if(id==='lantern')assert.equal(after.lantern,!before.lantern);
+      else assert.notDeepEqual(after.photos,before.photos);
+    }
+  }
+});
+
+test('八猫结算第一帧可继续，摸猫会重演动作且不改分、不重发奖励',()=>{
+  const actions={width:768,height:384};
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    const {app,art,ctx,sounds}=drawnFixture({...freshProgress(),owned:[0,1,2,3,4,5,6,7],companion:id});
+    Object.assign(art,{actions});
+    let sheetCell=-1;
+    Object.assign(ctx,{drawImage(img:unknown,x:number,y:number){if(img===actions)sheetCell=(y*4+x)/192;}});
+    app.resize(320,568);app.draw(0);app.activate('start');
+    for(const [a,b] of getLevel('1')!.stages[0].witness){app.activate('tile-'+a);app.activate('tile-'+b);}
+    app.draw(1);assert.equal(app.state().screen,'result');
+    assert.ok(app.ui().controls.some(b=>b.id==='next'&&!b.disabled));assert.equal(sheetCell,id);
+    const earned=app.state().progress;
+    app.draw(2100);sheetCell=-1;
+    const cat=app.ui().controls.find(c=>c.id==='pet-winner')!,x=cat.x+cat.w/2,y=cat.y+cat.h/2;
+    app.pointerDown(1,x,y);app.pointerUp(1,x,y,2101);app.draw(2200);
+    assert.equal(sheetCell,id);
+    assert.deepEqual(app.state().progress,earned);
+    assert.equal(sounds.filter(s=>s==='win').length,1);
+    app.activate('next');assert.equal(app.state().run?.levelId,'2');
+  }
+});
+
+test('六只寻访猫初见即能进屋，再点猫不重复消耗爪印和券',()=>{
+  for(const id of [2,3,4,5,6,7] as const){
+    const progress=freshProgress();progress.owned=[0,1];
+    Object.assign(progress.growth,{cleared:72,journeyCleared:68,paws:3,tickets:1});
+    const {app,art}=drawnFixture(progress);Object.assign(art,{actions:{width:768,height:384}});
+    app.draw(0);app.activate('cats');app.activate('recruit');app.activate('redeem:'+id);app.draw(10);
+    const saved=app.state().progress!;
+    assert.equal(saved.growth.paws,0);assert.equal(saved.growth.tickets,1);
+    assert.ok(app.ui().controls.some(c=>c.id==='greet'&&!c.disabled));
+    app.activate('pet-arrival');app.draw(600);app.activate('pet-arrival');app.draw(680);
+    assert.deepEqual(app.state().progress,saved);
+    app.activate('greet');assert.equal(app.state().screen,'room');assert.equal(app.state().progress?.companion,id);
+  }
+});
+
+test('首页耳动、甩尾与哈欠保持触区不动，摸猫立刻接管，减动时只画静态立绘',()=>{
+  for(const reducedMotion of [false,true]){
+    const {app,art,ctx}=drawnFixture({...freshProgress(),reducedMotion});
+    const actions={width:768,height:384};
+    Object.assign(art,{actions});
+    let layers=0,poses=0;
+    Object.assign(ctx,{drawImage(image:unknown){
+      if(image===art.courtyardOrange)layers++;
+      if(image===actions)poses++;
+    }});
+    app.draw(0);
+    const controls=structuredClone(app.ui().controls);
+    for(const ms of [845,1250,5130]){
+      layers=0;app.draw(ms);
+      assert.deepEqual(app.ui().controls,controls);
+      assert.equal(poses,0);
+      if(reducedMotion)assert.equal(layers,1);else assert.ok(layers>1);
+    }
+    const pet=controls.find(c=>c.id==='pet')!,x=pet.x+pet.w/2,y=pet.y+pet.h/2;
+    app.pointerDown(1,x,y);app.pointerUp(1,x,y,5131);
+    layers=0;app.draw(5211);
+    assert.equal(poses,1);assert.equal(layers,0);
+    app.draw(7000);assert.equal(layers,1);
+  }
+});
+
+test('首页只在眨眼期间画眼睑，开启减少动态时不绘制',()=>{
+  for(const reducedMotion of [false,true]){
+    const {app,gradients}=drawnFixture({...freshProgress(),reducedMotion});
+    app.draw(0);
+    const sample=(ms:number)=>{const n=gradients();app.draw(ms);return gradients()-n;};
+    const open=sample(1100),closed=sample(1780);
+    assert.equal(sample(2180),open);
+    if(reducedMotion)assert.equal(closed,open);else assert.ok(closed>open);
+  }
+});
+
+test('muted reduced-motion matches keep the line and count without glow, delayed input or duplicate rewards',()=>{
+  const progress=freshProgress();progress.growth.cleared=3;
+  progress.reducedMotion=true;progress.sound=false;
+  const {app,sounds,captions,paintedThreads,gradients}=drawnFixture(progress);
+  app.activate('start');app.draw(0);
+  const {witness}=getLevel('4')!.stages[0];
+  const before=gradients();
+  for(const [i,[a,b]] of witness.entries()){
+    app.activate('tile-'+a);app.activate('tile-'+b);
+    app.draw(60*(i+1));
+    if(!i){assert.ok(paintedThreads());assert.ok(captions.includes('揭开 6 张猫片'));}
+    if(i===5){assert.ok(captions.includes('6 连击'));assert.equal(gradients(),before);}
+  }
+  assert.equal(app.state().screen,'result');assert.deepEqual(sounds,[]);
+  assert.ok(app.ui().controls.some(c=>c.id==='next'&&!c.disabled));
+  app.activate('next');app.draw(1000);
+  assert.equal(app.state().run?.levelId,'5');
+  assert.equal(app.state().progress?.records['4'].clears,1);
+});
+
+test('late frame timestamps do not charge time twice after a fast tap',()=>{
+  const progress=freshProgress();progress.growth.cleared=3;
+  const {app}=drawnFixture(progress);
+  app.activate('start');app.draw(1000);
+  const c=app.ui().controls.find(c=>c.id.startsWith('tile-')&&!c.disabled)!;
+  const x=c.x+c.w/2,y=c.y+c.h/2;
+  app.pointerDown(1,x,y);app.pointerUp(1,x,y,1025);
+  app.draw(1014);app.draw(1040);
+  assert.equal(app.state().run?.elapsedMs,40);
+});
 
 test('quick tile selections keep both completed match threads visible on the next frame',()=>{
   const progress=freshProgress();progress.growth.cleared=3;
@@ -146,6 +338,25 @@ test('input crossing the timeout cannot open the old pause control',()=>{
     assert.ok(app.ui().controls.some(c=>c.id==='continue'));
   }
 });
+test('holding a direct continue button cannot consent to an ad when cooldown ends',async()=>{
+  for(const redraw of [true,false]){
+    const p=expired();let now=1770000000000,shows=0;
+    p.growth.shown=[now-119900];
+    const {app}=drawnFixture(p,async()=>{shows++;return 'unavailable';},()=>now);
+    app.activate('start');app.draw(0);
+    const c=app.ui().controls.find(c=>c.id==='continue')!;
+    assert.equal(c.label,'再给我两分钟');
+    const x=c.x+c.w/2,y=c.y+c.h/2;
+    app.pointerDown(1,x,y);now+=101;
+    if(redraw)app.draw(101);
+    app.pointerUp(1,x,y,110);
+    assert.equal(shows,0);assert.equal(app.state().run!.phase,'timeout');
+    app.draw(120);app.draw(135);
+    assert.equal(app.state().videos.continue.offered,1);
+    app.pointerDown(1,x,y+14);app.pointerUp(1,x,y+14,150);
+    await settled();assert.equal(shows,1);
+  }
+});
 test('closed video prevents same-attempt emergency, unavailable video offers it, completed video grants once',async()=>{
   for(const outcome of ['cancelled','unavailable','completed'] as const){
     let shows=0;
@@ -163,12 +374,15 @@ test('closed video prevents same-attempt emergency, unavailable video offers it,
   }
 });
 test('rewarded recruitment survives write retry without a second video or consuming a ticket',async()=>{
-  const p=freshProgress();p.growth.cleared=3;p.growth.tickets=2;
+  const p=freshProgress();p.growth.cleared=40;p.growth.tickets=2;
   let shows=0;
   const f=fixture(p,async(_placement,shown)=>{shows++;shown();f.setDenied(true);return 'completed';});
   f.app.activate('cats');f.app.activate('recruit');f.app.activate('recruit-video');
   await settled();assert.equal(f.app.state().screen,'save-error');
-  f.setDenied(false);f.app.activate('retry-save');
+  assert.equal(f.app.state().videos.recruit.completed,1);assert.equal(f.app.state().videos.recruit.granted,0);
+  assert.equal(f.app.state().progress!.lantern,undefined);
+  f.setDenied(false);f.app.activate('retry-save');f.app.activate('retry-save');
   const loaded=loadProgress(f.port);assert.ok(loaded.ok);assert.deepEqual(loaded.progress.owned,[0,2]);
+  assert.equal(loaded.progress.lantern,true);assert.equal(f.app.state().videos.recruit.granted,1);
   assert.equal(loaded.progress.growth.tickets,2);assert.equal(loaded.progress.growth.recruitViews,1);assert.equal(shows,1);
 });

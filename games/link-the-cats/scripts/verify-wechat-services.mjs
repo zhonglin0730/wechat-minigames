@@ -90,6 +90,9 @@ export async function checkServices() {
   checks.push('微信音效合成、复用、播放与切后台停止');
   assert.throws(()=>wechatConfig({LINK_CATS_AD_UNIT_ID:'adunit-abc'}));
   assert.equal(wechatConfig({}).appId,'touristappid');
-  checks.push('开发体验配置与广告依赖校验');
+  const release={LINK_CATS_APP_ID:'wx0123456789abcdef',LINK_CATS_CLOUD_ENV:'fixture-cloud',LINK_CATS_AD_UNIT_ID:'adunit-fixture'};
+  for(const key of Object.keys(release))assert.throws(()=>wechatConfig({...release,[key]:''},true));
+  assert.equal(wechatConfig(release,true).adUnitId,release.LINK_CATS_AD_UNIT_ID);
+  checks.push('游客与完整广告版配置检查，缺任意一项时拦截广告版构建');
   return checks.map(name=>({name,passed:true}));
 }

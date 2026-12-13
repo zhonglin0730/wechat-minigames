@@ -1,5 +1,6 @@
+import {pawTask,trackPaw} from './paw.ts';
 import type { ActionResult, Board, CatId, LegalPair, LevelDefinition, LinkGame, LinkPath, RunState, StageGoal, ToolKind } from './types.ts';
-import { copyBoard, findPath, isExposed, legalPairs, removePair, shuffleBoard, tileCount } from './board.ts';
+import { copyBoard, findPath, hasLegalPair, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
 
 export const STAGE_TRANSITION_MS = 800;
 export const RESHUFFLE_MS = 500;
@@ -21,9 +22,19 @@ export function visibleGoalMask(board: Board, goal: StageGoal): number {
     (goal.kind === 'reveal' && isExposed(board, id)) ? mask | (1 << bit) : mask, 0);
 }
 
-export function hasBoardTools(level: LevelDefinition): boolean {
-  const n = level.number;
-  return n >= 25 && n <= 70 && (n - 25) % 3 === 0 && level.id === String(n) &&
+export function hasBoardTools(level:LevelDefinition){
+  return toolsInRun(level,{toolSchedule:1});
+}
+
+// Four charges per full chapter. Vary the spacing so each type of target gets a turn.
+const journeyToolDays=[[0,3,7,11],[1,3,6,9],[0,3,7,10]];
+export function toolsInRun(level:LevelDefinition,run:Pick<RunState,'toolSchedule'>){
+  const n=level.number;
+  // Preserve the original rotation for unfinished saves.
+  const cycle=journeyToolDays[Math.floor((n-73)/12)%3];
+  const scheduled=n>=73&&n<=140&&level.id==='journey-'+(n-72)?(run.toolSchedule?cycle.includes((n-73)%12):(n-73)%3===0):
+    n >= 25 && n <= 70 && (n - 25) % 3 === 0 && level.id === String(n);
+  return scheduled &&
     level.stages.length === 1 && !!level.stages[0].board.layout && level.stages[0].bellCat === undefined;
 }
 
@@ -72,18 +83,36 @@ export function teachesRoute(path:LinkPath,board:Board,tutorial:LevelDefinition[
 function preferredHint(level:LevelDefinition,state:RunState,pairs:LegalPair[]) {
   const {board}=state;
   const covered=board.layout?board.cells.flatMap((cat,id)=>cat!==null&&!isExposed(board,id)?[id]:[]):[];
-  const target=level.stages[state.stageIndex].bellCat;
+  const {bellCat:target,goal}=level.stages[state.stageIndex];
+  const targets=puzzleTargets(board);
+  const outside=!state.paw&&pawTask(level)==='edge';
+  const pending=goal?.tiles.filter((_,i)=>!((state.goalMask??0)&(1<<i)))??[];
+  const goalWeight=(i:number)=>pending.reduce((sum,id)=>{
+    if(id===i)return sum+10;
+    const top=board.layout?.[i],lower=board.layout?.[id];
+    return sum+Number(!!top&&!!lower&&top.z>lower.z&&Math.abs(top.x-lower.x)<1&&Math.abs(top.y-lower.y)<1);
+  },0);
   const ranked=pairs.map(pair=>{
     const {a,b,path}=pair;
-    const next=copyBoard(board);
+    const next=board.layout?{...board,cells:board.cells.slice()}:copyBoard(board);
     removePair(next,a,b);
-    const safe=!remaining(next)||legalPairs(next).length>0;
+    const safe=!remaining(next)||hasLegalPair(next);
     const teaches=teachesRoute(path,board,level.tutorial);
     const revealed=covered.filter(id=>isExposed(next,id)).length;
-    return {pair,safe,bell:board.cells[a]===target,teaches,revealed};
+    const advance=Number(targets.has(a))+Number(targets.has(b))+goalWeight(a)+goalWeight(b)+Number(outside&&teachesRoute(path,board,'outside'));
+    return {pair,safe,bell:board.cells[a]===target,teaches,advance,revealed};
   });
   ranked.sort((a,b)=>Number(b.safe)-Number(a.safe)||Number(b.bell)-Number(a.bell)||
-    Number(b.teaches)-Number(a.teaches)||b.revealed-a.revealed);
+    Number(b.teaches)-Number(a.teaches)||b.advance-a.advance||b.revealed-a.revealed);
+  // In a small layered endgame prefer a verified route over one that only lasts one move.
+  if(board.layout&&tileCount(board)<=10){
+    for(const {pair,safe} of ranked){
+      if(!safe)break;
+      const after={...board,cells:board.cells.slice()};
+      removePair(after,pair.a,pair.b);
+      if(solve(after,24).status==='solved')return pair;
+    }
+  }
   return ranked[0].pair;
 }
 
@@ -95,7 +124,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     lastMatchAt: null, hintsUsed: level.stages.map(() => false), continued: false,
     shuffleCount: 0, selected: null, matchCount: 0, transitionRemainingMs: 0, revision: 0,
   };
-  const toolsAvailable = hasBoardTools(level);
+  if(!snapshot&&level.number>=73)state.toolSchedule=1;
+  const toolsAvailable=toolsInRun(level,state);
   const goal = level.stages[state.stageIndex].goal;
   if (goal?.previousTiles && state.goalRevision === undefined) {
     let migrated = 0;
@@ -118,7 +148,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   const changed = () => { state.revision++; };
   const clearCombo = () => { state.combo = 0; state.lastMatchAt = null; };
   function reshuffleIfNeeded(): boolean {
-    if (!remaining(state.board) || legalPairs(state.board).length) return false;
+    if (!remaining(state.board) || hasLegalPair(state.board)) return false;
     state.shuffleCount++;
     state.board = shuffleBoard(state.board, runSeed(state.runId, state.stageIndex, state.shuffleCount),
       level.stages[state.stageIndex].board, level.stages[state.stageIndex].witness).board;
@@ -131,7 +161,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   function coveredTiles(board: Board) {
     return board.layout ? board.cells.flatMap((cat, id) => cat !== null && !isExposed(board, id) ? [id] : []) : [];
   }
-  function settleRemoval(covered: number[]) {
+  function settleRemoval(covered: number[],path?:LinkPath) {
     const priorGoal = state.goalMask;
     // A fallback shuffle can repopulate a slot that was just cleared.
     recordGoal();
@@ -143,6 +173,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     const revealed = shuffled ? [] : covered.filter(id => isExposed(state.board, id));
     if (revealed.length > (state.bestReveal ?? 0)) state.bestReveal = revealed.length;
     changed();
+    trackPaw(level,state,path);
     return { shuffled, ...(revealed.length ? { revealed } : {}),
       ...(state.goalMask !== priorGoal ? { goalAdvanced: true as const } : {}) };
   }
@@ -184,7 +215,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       state.score += 100 * state.combo;
       state.matchCount++;
       return {
-        kind: 'matched', a, b: index, cat, path, ...settleRemoval(covered),
+        kind: 'matched', a, b: index, cat, path, ...settleRemoval(covered,path),
         ...(bellFound ? { bellFound: true } : {}),
       };
     },
@@ -224,6 +255,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if (state.phase !== 'playing') return;
       const elapsed = state.remainingMs === null ? deltaMs : Math.min(state.remainingMs, deltaMs);
       state.elapsedMs += elapsed;
+      if(state.lastMatchAt!==null&&state.elapsedMs-state.lastMatchAt>COMBO_WINDOW_MS)clearCombo();
       if (state.remainingMs !== null) {
         state.remainingMs = Math.max(0, state.remainingMs - elapsed);
         if (state.remainingMs === 0) {

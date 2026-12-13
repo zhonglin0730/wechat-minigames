@@ -1,40 +1,69 @@
-import { basketTravelMs, curtainMs, paintWindowCompanion, paintWindowSunlight, plantSniffPose, sniffMs, windChimeMs, windChimePose } from './home-window.ts';
-import { curtainBounds, flowerpotBounds, paintRoomDecor, paintSleepBasketBack, paintWindChime, paintWindowCurtain, paintWindowFlowerpot, sleepBasketBounds, windChimeBounds } from './room-decor.ts';
-import { paintDeskCompanion, pencilContactMs, pencilTapMs, pencilTapPose } from './home-window.ts';
-import { pencilPotBounds } from './room-decor.ts';
-import { makeGameTable, threadColor, trayMargin } from './game-table.ts';
-import { coverCompanion, coverText, coverWordmark, courtyardBackdrop, courtyardButton, courtyardCat, courtyardInk, courtyardPanel, courtyardSwitch, courtyardTitle } from './courtyard.ts';
+import {blink} from './eyelids.ts';
+import {milestoneAt,milestoneIcon,nextMilestone} from './milestone.ts';
+import {levelPaper,portrait,settingsMark} from './collection-book.ts';
+import {actionCat,catActs,companionCues} from './cat-acting.ts';
+import {contact,roomAir} from './room-air.ts';
+import {badge,releaseBadge,describePuzzle,hideInBag,puzzleNames,type Badge} from './board-puzzles.ts';
+import {burstRing,confetti,gather,hop,paperLift,paw,pawLift,revealLift,ribbon,runner,scoreSlip,streak,threadPoint} from './match-feel.ts';
+import {pawHint,pawTask} from '../core/paw.ts';
+import {glint,teaNote,teaNoteBounds,laterMessage,motion,petPose,petDetail,afterProps,catLines,halo,propVerbs,yarnX} from './room-life.ts';
+import {paintPrize,paintLevelProp,propRect} from './room-decor.ts';
+import {roomKeys,sceneTier} from '../platform/assets.ts';
+import { basketPosition, basketTravelMs, curtainMs, paintWindowCompanion, paintWindowSunlight, plantSniffPose, sniffMs, windChimeMs, windChimePose } from './home-window.ts';
+import { flowerpotBounds, paintRoomDecor, paintSleepBasketBack, paintSleepBasketFront, paintWindChime, paintWindowCurtain, paintWindowFlowerpot, sleepBasketBounds, windowLayout } from './room-decor.ts';
+import { paintDeskCompanion, paintDeskLight, pencilContactMs, pencilTapMs, pencilTapPose } from './home-window.ts';
+import { deskLampBounds, pencilPotBounds } from './room-decor.ts';
+import type {VideoControl,VideoOutcome} from '../platform/wechat-ads.ts';
+import {lanternLevel,charms,photoLevels,frameGoals,frames,goldCount,photoPair,switchCat} from '../core/collection.ts';
+import {charm,festival,postcard,roofStep} from './travel.ts';
+import { makeGameTable, threadColor, trayMargin, lacquer,foil, toolButton } from './game-table.ts';
+import { coverButton, coverCompanion, coverText, coverWordmark, sceneArt, courtyardBackdrop, courtyardButton, courtyardCat, courtyardInk, courtyardPanel, courtyardSwitch, courtyardTitle, stageFrame } from './courtyard.ts';
 import type { CourtyardScene } from './courtyard.ts';
-import { bellSeal, bombTileEdge, goalSeal, paperEdge, revealDuration } from './reveal.ts';
-import { createGame, hasBoardTools, stars, teachesRoute } from '../core/game.ts';
-import { findPath, isExposed, legalPairs, tileCount } from '../core/board.ts';
-import { campaignLevels, getLevel } from '../content/levels.ts';
-import type { ActionResult, Board, CatId, LinkGame, RunState, StageGoal, ToolKind } from '../core/types.ts';
+import { bellSeal, toolTileEdge, goalSeal, paperEdge, revealDuration } from './reveal.ts';
+import { COMBO_WINDOW_MS, createGame, toolsInRun, stars, teachesRoute } from '../core/game.ts';
+import { chapterMastery, personalBest, starTarget } from '../core/mastery.ts';
+import { alternateLight, atmosphere, cushion, memoryPrint } from './revisit.ts';
+import { lightLevel, routesFor, readyBits, roomPropActions, memoryRoutes, earnMemory, saveMemory, countMemories, type MemoryAction } from '../core/memories.ts';
+import { findPath, isExposed, isUncovered, legalPairs, tileCount } from '../core/board.ts';
+import { campaignLevels, getLevel, journeyLevels } from '../content/levels.ts';
+import type { ActionResult, Board, CatId, LevelDefinition, LinkGame, RunState, StageGoal, ToolKind } from '../core/types.ts';
 import { loadProgress, saveProgress, localDay, levelForRun, type Progress, type StoragePort } from '../platform/store.ts';
 import { catNames, sceneNames, words } from '../copy.ts';
 import { color, text, tile, pile, catFace, star, createLayerFaces } from './paint.ts';
-import type { Art, Control, Rect, MakeSurface, SoundName, Surface } from './types.ts';
-import {availableCats, canShow, completeLevel, decorations, markShown, milestones, recruit, redeem, todayGrowth, type Placement} from '../core/growth.ts';
-type Screen = 'room'|'recruit'| 'home'|'game'|'pause'|'result'|'levels'|'cats'|'settings'|'confirm'|'save-error'|'read-error';
-const roomPropActions=[
-  ['room-curtain','room-plant','room-basket','room-chime'],
-  ['room-pencil'],
-] as const;
-type RoomPropAction = typeof roomPropActions[number][number];
-const matchThreadMs=150;
+import type { Art, Control, Rect, MakeSurface, SceneImage, SoundName, Surface } from './types.ts';
+import {availableCats, videoWait, canShow, completeJourney, completeLevel, decorations, flowerGiftLevel, markShown, recruitMilestones, recruit, redeem, todayGrowth, totalCleared, type Placement} from '../core/growth.ts';
+type Screen = 'album'|'finale'|'memories'|'room'|'recruit'| 'home'|'game'|'pause'|'result'|'levels'|'cats'|'settings'|'confirm'|'save-error'|'read-error';
+const matchThreadMs=175;
 const maxMatchThreads=4;
+const memoryActionLabels:Partial<Record<MemoryAction,string>>={
+  'room-curtain':'拉开窗帘','room-plant':'闻一闻花盆','room-basket':'窝进睡篮',
+  'room-chime':'拨响风铃','room-pencil':'拨一拨铅笔','room-lamp':'点亮台灯',
+};
+function memoryLabel(action:MemoryAction){
+  const slot=roomPropActions.flat().indexOf(action);
+  return memoryActionLabels[action]??decorations[slot]+' · '+propVerbs[slot];
+}
+function lightingAt(n:number){
+  const i=(n-lightLevel(0))/12;
+  return Number.isInteger(i)&&i>=0&&i<6?i:-1;
+}
 const goalCopy={
   reveal:{title:'找纽扣',marker:'纽扣',instruction:'纽扣露出来就算找到',done:'纽扣找齐了'},
   collect:{title:'收茶笺',marker:'茶笺',instruction:'揭开笺印猫牌，配对后才收下',done:'茶笺收齐了'},
-  dismantle:{title:'拆星垛',marker:'星牌',instruction:'分三处拆星牌，炸弹可拆一处',done:'星垛拆开了'},
+  dismantle:{title:'拆星垛',marker:'星牌',instruction:'拆开分散的星牌，炸弹可帮忙',done:'星垛拆开了'},
 };
-function goalStatus(goal:StageGoal,mask:number){
-  const copy=goalCopy[goal.kind],total=goal.tiles.length;
+const lampCopy={title:'拼好台灯',marker:'部件',instruction:'拆开三处盖牌，找灯罩、灯杆和灯座',done:'台灯拼好了'};
+function copyForGoal(goal:StageGoal){return goal.theme==='lamp'?lampCopy:goalCopy[goal.kind];}
+function goalStatus(goal:StageGoal,mask:number,bomb:boolean){
+  const copy=copyForGoal(goal),total=goal.tiles.length;
   const found=goal.tiles.reduce((n,_,i)=>n+Number(!!(mask&(1<<i))),0);
-  return {copy,count:copy.marker+' '+found+' / '+total,instruction:found===total?copy.done+'，继续清盘':copy.instruction};
+  const parts=goal.theme==='lamp'&&found?['灯罩','灯杆','灯座'].filter((_,i)=>mask&(1<<i)).join('、'):'';
+  return {copy,count:copy.marker+' '+found+' / '+total,instruction:found===total?copy.done+'，继续清盘':parts?'已找到'+parts+'，继续拆盖牌':goal.kind==='dismantle'&&!bomb?'先拆盖牌，再连带星的猫':copy.instruction};
 }
 export interface Host {
-  rewardedVideo?(placement:Placement,onShown:()=>void): Promise<'completed'|'cancelled'|'unavailable'>;
+  scenery?:{missing:ReadonlySet<keyof Art>;retry():void};
+  music?(tier:number):void;
+  rewardedVideo?(placement:Placement,onShown:()=>void,control:VideoControl):Promise<VideoOutcome>;
   art: Art; storage: StoragePort; makeSurface: MakeSurface;
   sound(name: SoundName, combo: number): void; wallTime(): number;
 }
@@ -43,39 +72,75 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   let screen: Screen = load.ok ? 'home' : 'read-error';
   if(load.ok) progress=load.progress;
   else progress=undefined as unknown as Progress;
-  let chapter=0, roomChapter=0, notice='', rewardText='', busy=false, failedAdRun='', recruitUnavailable=false;
-  let roomReturn:'home'|'result'='home';
+  let chapter=0, roomChapter=0, notice='', rewardText='',failedAdRun='',paperGift=false;
+  let busy:VideoControl|undefined,offer:Placement|undefined;
+  // 本次运行的汇总，用于本地核对展示、完播与实际到账，不进存档。
+  const counts=()=>({offered:0,requested:0,shown:0,aborted:0,cancelled:0,completed:0,unavailable:0,granted:0});
+  const videos={continue:counts(),recruit:counts()};
+  let journeyPage=false;
+  let roomReturn:'home'|'result'|'memories'|'recruit'='home';
+  let memoryCat:CatId=0;
+  let albumReturn:'cats'|'result'|'recruit'='cats',page=0,albumGoal:LevelDefinition|undefined;
+  let finaleAt=-Infinity,skyTap:{x:number;y:number;at:number}|undefined,skinReward='';
+  let memoryMessage='',memoryMessageUntil=0;
+  let recruitReturn:'cats'|'result'='cats';
+  let arrival:CatId|undefined,portraitCat:CatId=0;
+  let arrivalAt=-Infinity,encoreAt=-Infinity;
+  let petAt=-Infinity,lights=false;
   let basketAt:number|undefined;
   let curtain:{from:number;to:0|1;at:number}|undefined;
   let sniffAt:number|undefined;
   let pencilAt:number|undefined;
   let chimeAt:number|undefined;
-  let roomCue:{id:RoomPropAction;at:number}|undefined;
+  let lamp:{from:number;to:0|1;at:number}|undefined;
+  let rewardRoomVisited=false;
+  let bestMessage='';
+  let roomCue:{id:MemoryAction|'room-note';at:number}|undefined;
+  let roomEnteredAt=0;
   let game: LinkGame | undefined;
   if(load.ok && progress.active) { game=createGame(levelForRun(progress.active)!,progress.active.runId,progress.active); game.pause(); }
   let lessonSeen=(game?.state.matchCount??0)>0;
   let width=390,height=844,top=12,bottom=12;
   let controls:Control[]=[],focused='',clock=0,lastFrame:number|undefined,lastSave=0;
   let confirmOrigin:Screen='home',returnScreen:Screen='home',queuedLevel='',gift=false,guideSuppressed=false;
-  let effect:{result:ActionResult;until:number}|undefined;
+  let effect:{result:ActionResult;until:number;tool?:ToolKind}|undefined;
   let toolAim:{kind:ToolKind;pivot?:number;tiles:number[];reveals?:number;shuffles?:boolean}|undefined;
-  const matchThreads:{result:ActionResult;until:number}[]=[];
-  const revealedAt=new Map<number,number>();
+  const matchThreads:{result:ActionResult;until:number;combo:number}[]=[];
+  let celebration:{at:number;index:number;stamp:boolean}|undefined;
+  const cues=companionCues();
+  let finishAt=-Infinity,finalCat:CatId|undefined;
+  let goalUntil=0;
+  const revealedAt=new Map<number,{at:number;big:boolean;release?:boolean}>();
   let reveal:{count:number;at:number}|undefined;
-  let coverNoticeUntil=0;
+  let coverNoticeUntil=0,lockedSlot=-1;
+  let puzzleBoard:Board|undefined,puzzleMatches=-1,puzzleView:ReturnType<typeof describePuzzle>|undefined;
+  function puzzleInfo(){
+    const state=game?.state,p=state?.board.puzzle;
+    if(!p||!state)return;
+    if(puzzleBoard!==state.board||puzzleMatches!==state.matchCount){
+      puzzleView=describePuzzle(state.board,p);puzzleBoard=state.board;puzzleMatches=state.matchCount;
+    }
+    return puzzleView;
+  }
   let faceSize=0, drawFace:ReturnType<typeof createLayerFaces>|undefined;
   let table:Surface|undefined,tableKey='';
-  let exposureBoard:Board|undefined, exposureMatches=-1, exposed:boolean[]=[];
+  let exposureBoard:Board|undefined, exposureMatches=-1;
+  let faces:{id:string;label:string;exposed:boolean;isGoal:boolean;coversGoal:boolean;mark?:Badge}[]=[];
   let pending:{value:Progress;after:Screen;done?:()=>void}|undefined;
   const pointers=new Map<number,{x:number;y:number;distance:number;id:string;context:string}>();
   const clone = <T>(value:T):T => JSON.parse(JSON.stringify(value)) as T;
   const playSound=(name:SoundName,combo=1)=>{if(progress?.sound)host.sound(name,combo);};
-  function context(){return [screen,game?.state.runId,game?.state.stageIndex,game?.state.phase,toolAim?.kind,toolAim?.pivot].join(':');}
-  function clearBoardFeedback(){effect=undefined;toolAim=undefined;matchThreads.length=0;revealedAt.clear();reveal=undefined;}
+  function context(){
+    const offer=game?.state.phase==='timeout'?controls.find(c=>c.id==='continue')?.label:undefined;
+    return [screen,game?.state.runId,game?.state.stageIndex,game?.state.phase,toolAim?.kind,toolAim?.pivot,offer].join(':');
+  }
+  function clearBoardFeedback(){cues.reset();coverNoticeUntil=0;effect=undefined;toolAim=undefined;matchThreads.length=0;revealedAt.clear();reveal=undefined;celebration=undefined;finishAt=-Infinity;goalUntil=0;}
   function showRevealed(tiles?:number[]){
     if(!tiles?.length)return;
     reveal={count:tiles.length,at:clock};
-    tiles.forEach((tile,order)=>revealedAt.set(tile,clock+order*20));
+    const big=tiles.length>=5;
+    const puzzle=game!.state.board.puzzle;
+    tiles.forEach((tile,order)=>revealedAt.set(tile,{big,release:puzzle&&puzzle.kind!=='bag'&&puzzle.groups.some(([id])=>id===tile),at:clock+(progress.reducedMotion?0:Math.min(190,order*(big?32:18)))}));
   }
   function commit(value:Progress,after:Screen,done?:()=>void):boolean {
     if(screen==='read-error')return false;
@@ -85,45 +150,77 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     lastSave=clock;return true;
   }
   function persist(after:Screen=screen){return commit({...progress,active:game?.snapshot()},after);}
-  function begin(id:string,confirmed=false,dailyReview=false) {
-    const level=getLevel(id);if(!level || level.number>progress.growth.cleared+1)return;
+  function begin(id:string,confirmed=false,dailyReview=false,cat=progress.companion) {
+    const level=getLevel(id);if(!level || (level.number>72?
+      progress.growth.cleared<72||level.number>totalCleared(progress.growth)+1:
+      level.number>progress.growth.cleared+1))return;
     if(!confirmed&&game&&game.state.phase!=='won'){
-      if(id===game.state.levelId){resume();return;}
+      if(id===game.state.levelId){resume(cat);return;}
       const run=game.state;
       if(run.matchCount>0 || run.hintsUsed.some(Boolean) || run.continued || run.phase==='timeout'){
         queuedLevel=id;game.pause();confirmOrigin=screen;screen='confirm';return;
       }
     }
     const sequence=progress.sequence+1,newGame=createGame(level,'ltc-'+sequence);
+    newGame.state.companionAtStart=cat;
     if(dailyReview)newGame.state.dailyReview=true;
-    commit({...progress,sequence,lastSampleId:id,active:newGame.snapshot()},'game',()=>{
-      game=newGame;gift=false;rewardText='';notice='';failedAdRun='';clearBoardFeedback();guideSuppressed=false;lessonSeen=false;pointers.clear();
+    commit({...progress,companion:cat,sequence,lastSampleId:id,active:newGame.snapshot()},'game',()=>{
+      game=newGame;gift=false;rewardText='';bestMessage='';notice='';failedAdRun='';rewardRoomVisited=false;clearBoardFeedback();guideSuppressed=false;lessonSeen=false;pointers.clear();
     });
   }
-  function resume(){if(!game)return;game.resume();screen='game';clearBoardFeedback();pointers.clear();persist('game');}
-  function finish(){
+  function resume(companion=progress.companion){
+    if(!game)return;
+    game.resume();screen='game';clearBoardFeedback();pointers.clear();
+    commit({...progress,companion,active:game.snapshot()},'game');
+  }
+  function finish(lastCat?:CatId){
     if(!game||game.state.phase!=='won')return;
     const state=game.state,level=levelForRun(state)!;
     const next=clone(progress),old=next.records[level.id],rating=stars(level,state);
     if(old?.lastRunId!==state.runId){
-      next.records[level.id]={score:state.continued?(old?.score??0):Math.max(old?.score??0,state.score),stars:Math.max(old?.stars??0,rating),clears:(old?.clears??0)+1,lastRunId:state.runId};
-      const completion=completeLevel(next.growth,level.number,localDay(host.wallTime()));
+      bestMessage=personalBest(level,state,old).message;
+      skinReward='';
+      next.records[level.id]={...(state.paw||old?.paw?{paw:true as const}:{}),score:state.continued?(old?.score??0):Math.max(old?.score??0,state.score),stars:Math.max(old?.stars??0,rating),clears:(old?.clears??0)+1,lastRunId:state.runId};
+      if(state.paw&&!old?.paw)skinReward=frames[frameGoals.indexOf(goldCount(next.records))]??'';
+      if(state.companionAtStart!==undefined)next.memories=earnMemory(next.memories,state.companionAtStart,level.id);
+      const completion=level.number>72?completeJourney(next.growth,level.number-72,localDay(host.wallTime())):
+        completeLevel(next.growth,level.number,localDay(host.wallTime()));
+      const reached=totalCleared(completion.growth)>totalCleared(next.growth);
       next.growth=completion.growth;
+      if(reached&&level.number===lanternLevel&&next.lantern===undefined)completion.rewards.push('花灯相纸');
+      const light=lightingAt(level.number);
+      if(reached&&light>=0)completion.rewards.unshift(sceneNames[light]+' · '+alternateLight[light]);
+      const recruitIndex=recruitMilestones.indexOf(level.number);
+      if(reached&&recruitIndex>=0&&!next.owned.includes((recruitIndex+2) as CatId)){
+        completion.rewards.unshift(catNames[recruitIndex+2]+'可以寻访了');
+      }
       rewardText=completion.rewards.join(' · ');
-      gift=level.id==='1'&&!next.owned.includes(1);if(gift)next.owned.push(1);
+      gift=level.number===flowerGiftLevel&&next.growth.cleared>=flowerGiftLevel&&!next.owned.includes(1);
+      if(gift)next.owned.push(1);
     }
     next.active=game.snapshot();
-    next.lastSampleId=String(Math.min(72,next.growth.cleared+1));
-    if(commit(next,'result'))playSound('win');
+    next.lastSampleId=next.growth.cleared<72?String(next.growth.cleared+1):
+      'journey-'+Math.min(68,(next.growth.journeyCleared??0)+1);
+    commit(next,'result',()=>{
+      finishAt=clock;encoreAt=-Infinity;finalCat=lastCat;playSound('win');
+      if(level.number===140&&!state.dailyReview){finaleAt=clock;skyTap=undefined;}
+    });
   }
-  function suggestedLevel(){
+  function suggestedLevel(review=false){
     const cleared=progress.growth.cleared;
-    if(cleared<72)return cleared+1;
+    if(cleared<72)return String(cleared+1);
+    if(!review&&(progress.growth.journeyCleared??0)<68)return 'journey-'+((progress.growth.journeyCleared??0)+1);
     const day=localDay(host.wallTime());
+    const today=todayGrowth(progress.growth,day);
+    const preferred=memoryRoutes[progress.companion].find((r,i)=>!r.home&&!((progress.memories?.[progress.companion]?.readyMask??0)&(1<<i)));
+    const candidate=preferred&&getLevel(preferred.levelId);
+    if(candidate&&progress.records[candidate.id]&&!today.dailyLevels.includes(candidate.number))return candidate.id;
+    const needsStars=(l:LevelDefinition)=>progress.records[l.id]?.stars<3&&!today.dailyLevels.includes(l.number);
+    const missing=campaignLevels.find(needsStars)??journeyLevels.find(needsStars);
+    if(missing)return missing.id;
     const index=Math.floor(Date.parse(day)/86400000)%72;
     const first=index+1,second=(index+35)%72+1;
-    const daily=growthToday();
-    return daily.dailyLevels.includes(first)&&!daily.dailyGranted?second:first;
+    return String(today.dailyLevels.includes(first)&&!today.dailyGranted?second:first);
   }
   function growthToday(){return todayGrowth(progress.growth,localDay(host.wallTime()));}
   function adReady(placement: Placement) {
@@ -141,66 +238,115 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const candidate=createGame(levelForRun(game.state)!,game.state.runId,game.snapshot());
     if(!candidate.continueOnce())return;
     commit({...progress,firstContinueUsed:true,emergencyDay:mode==='emergency'?localDay(host.wallTime()):progress.emergencyDay,
-      active:candidate.snapshot()},'game',()=>{game=candidate;clearBoardFeedback();notice='';});
+      active:candidate.snapshot()},'game',()=>{
+        if(mode==='video')videos.continue.granted++;
+        game=candidate;clearBoardFeedback();notice='';
+      });
   }
   function drawRecruit(source:'ticket'|'video'){
     const draw=recruit(growthToday(),progress.owned,source);
     if(!draw)return;
-    commit({...progress,growth:draw.growth,owned:draw.owned},'recruit',()=>{
-      notice=draw.duplicate?catNames[draw.cat]+' 留下了一枚爪印':catNames[draw.cat]+' 来啦';
+    const gift=source==='video'&&progress.lantern===undefined&&totalCleared(draw.growth)<lanternLevel;
+    commit({...progress,growth:draw.growth,owned:draw.owned,...(gift?{lantern:true}:{})},'recruit',()=>{
+      if(source==='video')videos.recruit.granted++;
+      paperGift=gift;
+      arrival=draw.duplicate?undefined:draw.cat;
+      arrivalAt=clock;
+      notice=draw.duplicate?catNames[draw.cat]+(draw.growth.repeats===2?' 送来爪印，下次一定遇到新猫':' 留下了一枚爪印'):catNames[draw.cat]+' 来啦';
     });
   }
   async function watch(placement:Placement){
     if(busy || !host.rewardedVideo || !adReady(placement))return;
-    busy=true;
+    const stats=videos[placement];stats.requested++;
+    busy={};offer=undefined;pointers.clear();host.music?.(-1);
     const target=placement==='continue'?'game':'recruit';
     let shown=false;
     const onShown=()=>{
       if(shown)return;
-      shown=true;
+      shown=true;stats.shown++;
       // Record the impression even if the player closes the video early.
       progress={...progress,growth:markShown(growthToday(),placement,host.wallTime())};
       saveProgress(host.storage,progress);
     };
-    let outcome:'completed'|'cancelled'|'unavailable'='unavailable';
-    try { outcome=await host.rewardedVideo(placement,onShown); }
+    let outcome:VideoOutcome;
+    try { outcome=await host.rewardedVideo(placement,onShown,busy); }
     catch { outcome='unavailable'; }
-    busy=false;
+    busy=undefined;stats[outcome]++;
+    if(outcome==='aborted')return;
     if(outcome==='completed'){
       onShown();
       if(placement==='continue')grantContinue('video');else drawRecruit('video');
       return;
     }
     if(outcome==='cancelled'){
-      notice='视频已关闭';
+      notice=placement==='continue'?'已关闭视频，本次没有加时':'已关闭视频，未使用招募券';
       if(placement==='continue' && game)progress={...progress,growth:{...progress.growth,cancelledRun:game.state.runId}};
     }else{
       notice='视频暂时不可用';
-      if(placement==='continue')failedAdRun=game?.state.runId??'';else recruitUnavailable=true;
+      if(placement==='continue')failedAdRun=game?.state.runId??'';
     }
     commit(progress,target);
   }
-  function activate(id:string) {
+  function activate(id:string,point?:{x:number;y:number}) {
     if(!id.startsWith('tile-') && id!=='board-blank')pointers.clear();
-    if(busy)return;
+    if(busy){if(id==='video-cancel')busy.cancel?.();return;}
     coverNoticeUntil=0;
+    if(id==='retry-art'&&screen==='room'){host.scenery?.retry();return;}
     if(id==='retry-read'){load=loadProgress(host.storage);if(load.ok){progress=load.progress;game=progress.active?createGame(levelForRun(progress.active)!,progress.active.runId,progress.active):undefined;game?.pause();screen='home';}return;}
     if(id==='retry-save'){if(pending)commit(pending.value,pending.after,pending.done);return;}
     if(!progress)return;
+    if(!id.startsWith('tile-'))petAt=-Infinity;
+    if(id==='sky'&&!progress.reducedMotion&&(screen==='finale'||screen==='result'&&game?.state.levelId==='journey-68')){
+      if(!skyTap||clock-skyTap.at>380)playSound('bell');
+      skyTap={x:point?.x??width/2,y:point?.y??height*.32,at:clock};return;
+    }
+    if(id==='album'&&(screen==='cats'||screen==='result'||screen==='recruit'&&paperGift)){
+      const n=totalCleared(progress.growth);
+      albumReturn=screen;
+      const current=screen==='result'&&game?levelForRun(game.state)?.number:n;
+      page=pageFor(current??n)??Math.max(0,n>72?photoLevels.filter(v=>v<=n).length-1:Math.floor(n/12)-1);
+      albumGoal=[...campaignLevels,...journeyLevels].find(l=>l.number<=n+1&&pawTask(l)&&!progress.records[l.id]?.paw);
+      screen='album';return;
+    }
+    if(screen==='album'){
+      const n=totalCleared(progress.growth);
+      if(id==='album-back')screen=albumReturn;
+      else if(id==='lantern'&&(progress.lantern!==undefined||n>=lanternLevel)&&n>=12*(page+1))
+        commit({...progress,lantern:!progress.lantern},'album',()=>playSound('bell'));
+      else if(id==='album-finale'&&n===140){screen='finale';finaleAt=clock;skyTap=undefined;playSound('win');}
+      else if(id==='album-goal'&&albumGoal)begin(albumGoal.id);
+      else if(/^page:[0-5]$/.test(id)){page=Number(id.slice(5));playSound('tap');}
+      else if(/^style:[0-3]$/.test(id)){
+        const skin=Number(id.slice(6));
+        if(skin!==(progress.skin??0)&&goldCount(progress.records)>=frameGoals[skin])
+          commit({...progress,skin},'album',()=>playSound('bell'));
+      }else if(/^swap:[01]$/.test(id)&&n>=photoLevels[page]&&progress.owned.length>=2){
+        const pair=photoPair(progress.owned,progress.photos,page);
+        const photos={...progress.photos,[page]:switchCat(progress.owned,pair,Number(id.slice(5)))};
+        commit({...progress,photos},'album',()=>playSound('reveal'));
+      }
+      return;
+    }
+    if(screen==='finale'){
+      if(id==='finale-back')screen='album';
+      return;
+    }
+    if(screen==='room'&&(id.startsWith('room-')||id==='pet'))memoryMessageUntil=0;
     if(id.startsWith('room-item-'))id='room-'+id.slice('room-item-'.length);
     if(id.startsWith('tool-')){
       if(screen!=='game'||!game||game.state.phase!=='playing')return;
       if(id==='tool-cancel'){toolAim=undefined;playSound('tap');return;}
       if(id==='tool-confirm'&&toolAim?.pivot!==undefined&&toolAim.tiles.length){
-        const result=game.useTool(toolAim.kind,toolAim.pivot);
+        const tool=toolAim.kind,result=game.useTool(tool,toolAim.pivot);
         clearBoardFeedback();
         if(result.kind==='tool'){
+          cues.signal(progress.companion,game.state,result);
           playSound('reveal',1);
           if(!result.shuffled)showRevealed(result.revealed);
-          effect={result,until:clock+1100};
+          effect={result,until:clock+1100,tool};
           if(tileCount(game.state.board)===0)finish();else persist('game');
         }
-      }else if((id==='tool-bomb'||id==='tool-cat-clear')&&!game.state.toolUsed&&hasBoardTools(levelForRun(game.state)!)){
+      }else if((id==='tool-bomb'||id==='tool-cat-clear')&&!game.state.toolUsed&&toolsInRun(levelForRun(game.state)!,game.state)){
         toolAim={kind:id==='tool-bomb'?'bomb':'cat-clear',tiles:[]};
         effect=undefined;playSound('tap');
       }
@@ -215,6 +361,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const index=Number(id.slice(5)),state=game.state;
       if(state.phase==='playing' && state.board.layout && state.board.cells[index]!=null && !isExposed(state.board,index)){
         if(toolAim)toolAim={kind:toolAim.kind,tiles:[]};
+        lockedSlot=isUncovered(state.board,index)?index:-1;
         coverNoticeUntil=clock+1500;return;
       }
       if(toolAim){
@@ -229,14 +376,23 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         playSound('tap');return;
       }
       const result=game.select(index);
+      cues.signal(progress.companion,state,result);
       if(result.kind==='matched'){
         if(!lessonSeen&&result.path)lessonSeen=teachesRoute(result.path,state.board,levelForRun(state)?.tutorial);
-        playSound(result.bellFound?'bell':result.goalAdvanced||result.revealed?.length?'reveal':'match',game.state.combo);
+        const combo=game.state.combo;
+        if(result.bellFound)playSound('bell');
+        else if(game.state.phase!=='won'){
+          playSound('match',combo);
+          if(result.goalAdvanced||(result.revealed?.length??0)>=5||
+            state.board.puzzle?.groups.some(([i])=>state.board.puzzle!.kind!=='bag'&&result.revealed?.includes(i)))playSound('reveal');
+        }
         effect=undefined;guideSuppressed=true;
         if(result.shuffled)clearBoardFeedback();
         else{
           if(matchThreads.length===maxMatchThreads)matchThreads.shift();
-          matchThreads.push({result,until:clock+matchThreadMs});
+          matchThreads.push({result,until:clock+matchThreadMs,combo});
+          if(combo%6===0||combo%10===0)celebration={at:clock,index,stamp:combo%10===0};
+          if(result.goalAdvanced)goalUntil=clock+1050;
           showRevealed(result.revealed);
           if(result.bellFound)reveal=undefined;
         }
@@ -248,8 +404,52 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         if(result.kind==='selected')playSound('tap');
         if(effect?.result.kind!=='hint' || (result.a!==effect.result.a && result.a!==effect.result.b))effect=undefined;
       }
-      if(game.state.phase==='won')finish();else if(result.kind!=='ignored')persist('game');
+      if(game.state.phase==='won')finish(result.cat);else if(result.kind!=='ignored')persist('game');
       return;
+    }
+    if(id==='meet-flower'&&gift&&screen==='result'){
+      commit({...progress,companion:1,memories:saveMemory(progress.memories,1,'room-chime',totalCleared(progress.growth))},'room',()=>{
+        enterRoom(0,'result');chimeAt=clock;playSound('bell');
+        memoryMessage='花花竖起耳朵，追着铃声看 · 回忆已留下';memoryMessageUntil=clock+4000;
+      });
+      return;
+    }
+    if(id.startsWith('portrait:')&&screen==='recruit'&&progress.owned.length===8){
+      const idNumber=Number(id.slice(9)) as CatId;
+      if(progress.owned.includes(idNumber)){portraitCat=idNumber;petAt=clock;playSound('bell');}
+      return;
+    }
+    if(id==='pet'&&(screen==='home'||screen==='room')){
+      petAt=clock;roomCue=undefined;playSound('reveal');return;
+    }
+    if(id==='visit-light'&&screen==='result'&&game){
+      const i=lightingAt(levelForRun(game.state)!.number);
+      if(i>=0&&totalCleared(progress.growth)>=lightLevel(i))
+        commit({...progress,roomLight:(progress.roomLight??0)|(1<<i)},'room',()=>enterRoom(i,'result'));
+      return;
+    }
+    if(screen==='room'&&id==='room-light'&&totalCleared(progress.growth)>=lightLevel(roomChapter)){
+      commit({...progress,roomLight:(progress.roomLight??0)^(1<<roomChapter)},'room',()=>playSound('bell'));
+      return;
+    }
+    if(screen==='room'&&id==='room-story'){
+      const route=waitingRoute();
+      if(route)enterRoom(route.chapter,roomReturn,route.action);
+      return;
+    }
+    if(screen==='room'&&id==='room-note'&&hasTeaNote()){
+      petAt=-Infinity;roomCue={id,at:clock};playSound('reveal');return;
+    }
+    if(screen==='room'&&roomChapter>0&&id.startsWith('room-')&&!['room-pencil','room-lamp'].includes(id)){
+      const slot=roomPropActions[roomChapter].findIndex(action=>action===id);
+      if(slot>=0&&slot<placedDecor(roomChapter+1)){
+        if(id==='room-star'&&placedDecor(6)===4)lights=true;
+        if(id==='room-lights'||id==='room-glow')lights=!lights;
+        petAt=-Infinity;roomCue={id:roomPropActions[roomChapter][slot],at:clock};
+        playSound(id==='room-star'||id==='room-lights'||id==='room-tea'?'bell':'reveal');
+        if(lights||!['room-lights','room-glow'].includes(id))remember(roomPropActions[roomChapter][slot]);
+        return;
+      }
     }
     if(id==='room-curtain'||id==='room-plant'){
       if(screen!=='room'||roomChapter!==0)return;
@@ -257,85 +457,170 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         curtain={from:curtainProgress(),to:curtain?.to===1?0:1,at:clock};
         roomCue={id,at:clock};
         playSound('tap');
+        if(curtain.to===1)remember('room-curtain');
       }else if(id==='room-plant'&&placedDecor(1)>=2&&!isSniffing()){
-        sniffAt=clock;roomCue={id,at:clock};playSound('tap');
+        petAt=-Infinity;sniffAt=clock;roomCue={id,at:clock};playSound('tap');
+        remember('room-plant');
+      }
+      return;
+    }
+    if(id==='room-lamp'){
+      if(screen==='room'&&roomChapter===1&&placedDecor(2)===4){
+        lamp={from:lampProgress(),to:lamp?.to===1?0:1,at:clock};
+        roomCue={id,at:clock};playSound('tap');
+        if(lamp.to===1)remember('room-lamp');
       }
       return;
     }
     if(id==='room-pencil'){
       if(screen==='room'&&roomChapter===1&&placedDecor(2)>=1&&(pencilAt===undefined||clock-pencilAt>=pencilTapMs)){
         pencilAt=clock;roomCue={id,at:clock};playSound('tap');
+        remember('room-pencil');
       }
       return;
     }
     if(id==='room-chime'){
       if(screen==='room'&&roomChapter===0&&placedDecor(1)===4&&(chimeAt===undefined||clock-chimeAt>=430)){
-        chimeAt=clock;roomCue={id,at:clock};playSound('bell');
+        petAt=-Infinity;chimeAt=clock;roomCue={id,at:clock};playSound('bell');
+        remember('room-chime');
       }
       return;
     }
     if(id==='room-basket'){
       if(screen==='room'&&roomChapter===0&&placedDecor(1)>=3&&basketAt===undefined){
-        basketAt=clock;roomCue={id,at:clock};playSound('tap');
+        petAt=-Infinity;sniffAt=undefined;basketAt=clock;roomCue={id,at:clock};playSound('tap');
+        remember('room-basket');
       }
       return;
     }
     playSound('tap');
-    if(id==='start'){if(game&&game.state.phase!=='won')resume();else begin(String(suggestedLevel()),true,progress.growth.cleared===72);}
-    else if(id==='levels'){chapter=Math.min(5,Math.floor(progress.growth.cleared/12));game?.pause();returnScreen=screen==='pause'?'pause':'home';screen='levels';}
+    if(id==='memories'){memoryCat=progress.companion;petAt=-Infinity;screen='memories';}
+    else if(id==='memory-pet'&&screen==='memories')petAt=clock;
+    else if(id==='memories-back')screen='cats';
+    else if(id==='memory-prev'||id==='memory-next'){
+      const owned=progress.owned.slice().sort((a,b)=>a-b),i=owned.indexOf(memoryCat);
+      petAt=-Infinity;
+      memoryCat=owned[(i+(id==='memory-next'?1:owned.length-1))%owned.length];
+    }
+    else if(id.startsWith('memory:')&&screen==='memories'){
+      const i=Number(id.slice(7)),route=routesFor(progress.memories,memoryCat)[i];
+      if(!route||!progress.owned.includes(memoryCat))return;
+      const level=getLevel(route.levelId)!;
+      if(level.number>totalCleared(progress.growth)+(route.home?0:1))return;
+      if(readyBits(progress.memories,memoryCat,totalCleared(progress.growth))&(1<<i)){
+        if(!commit({...progress,companion:memoryCat},'memories'))return;
+        enterRoom(route.chapter,'memories',route.action);
+        const saved=!!((progress.memories?.[memoryCat]?.savedMask??0)&(1<<i));
+        if(saved){guidedAction=undefined;activate(route.action);}
+        memoryMessage=saved?route.caption:memoryLabel(route.action)+'，留下这段回忆';memoryMessageUntil=clock+6000;
+      }else if(game&&game.state.phase!=='won'&&game.state.levelId===route.levelId&&game.state.companionAtStart!==memoryCat){
+        queuedLevel=route.levelId;game.pause();confirmOrigin='memories';screen='confirm';
+      }else begin(route.levelId,false,false,memoryCat);
+    }
+    else if(id==='result-memory'&&game){
+      const cat=game.state.companionAtStart;
+      if(cat===undefined)return;
+      const route=pendingMemory(cat);
+      if(route&&commit({...progress,companion:cat},'result')){memoryCat=cat;enterRoom(route.chapter,'result',route.action);}
+    }
+    else if(id==='start'){if(game&&game.state.phase!=='won')resume();else begin(String(suggestedLevel()),true,totalCleared(progress.growth)===140);}
+    else if(id==='levels'){
+      journeyPage=progress.growth.cleared===72;
+      chapter=Math.min(5,Math.floor((journeyPage?(progress.growth.journeyCleared??0):progress.growth.cleared)/12));
+      game?.pause();returnScreen=screen==='pause'?'pause':'home';screen='levels';
+    }
+    else if(id==='levels-main'){journeyPage=false;chapter=0;}
+    else if(id==='levels-journey'&&progress.growth.cleared===72){journeyPage=true;chapter=Math.min(5,Math.floor((progress.growth.journeyCleared??0)/12));}
     else if(id==='chapter-prev')chapter=Math.max(0,chapter-1);
     else if(id==='chapter-next')chapter=Math.min(5,chapter+1);
     else if(id==='room'){
       const earned=Math.floor(progress.growth.cleared/3);
       enterRoom(Math.floor(Math.max(0,earned-1)/4));
     }
-    else if(id==='bell-room'||id==='basket-room'||id==='curtain-room'||id==='plant-room')enterRoom(0,'result');
-    else if(id==='pencil-room')enterRoom(1,'result');
-    else if(id==='room-prev'){roomChapter=Math.max(0,roomChapter-1);chimeAt=sniffAt=pencilAt=undefined;roomCue=undefined;}
-    else if(id==='room-next'){roomChapter=Math.min(5,roomChapter+1);chimeAt=sniffAt=pencilAt=undefined;roomCue=undefined;}
+    else if(['bell-room','basket-room','curtain-room','plant-room','pencil-room','lamp-room'].includes(id)){
+      const chapter=id==='pencil-room'||id==='lamp-room'?1:0;
+      const cat=game?.state.companionAtStart;
+      const route=pendingMemory(cat);
+      if(cat!==undefined&&route?.chapter===chapter)
+        commit({...progress,companion:cat},'room',()=>enterRoom(chapter,'result',route.action));
+      else enterRoom(chapter,'result');
+    }
+    else if(id==='room-prev')enterRoom(Math.max(0,roomChapter-1),roomReturn);
+    else if(id==='room-next')enterRoom(Math.min(5,roomChapter+1),roomReturn);
+    else if(id==='reward-play'&&screen==='result'&&game){
+      const n=levelForRun(game.state)!.number;
+      const index=n===35?2:n===50?4:5;
+      enterRoom(index,'result');
+      activate(n===35?'room-yarn':n===50?hasTeaNote()?'room-note':'room-mat':'room-star');
+    }
     else if(id==='room-back')screen=roomReturn;
-    else if(id==='recruit'){notice='';recruitUnavailable=false;screen='recruit';}
-    else if(id==='recruit-back')screen='cats';
+    else if(id==='recruit'||id==='reward-recruit'){
+      arrival=undefined;recruitReturn=id==='reward-recruit'?'result':'cats';notice='';paperGift=false;screen='recruit';
+    }
+    else if(id==='pet-arrival'&&screen==='recruit'&&arrival!==undefined){arrivalAt=clock;playSound('tap');}
+    else if(id==='pet-winner'&&screen==='result'){encoreAt=clock;playSound('tap');}
+    else if(id==='greet'&&arrival!==undefined&&screen==='recruit'){
+      const route=waitingRoute(arrival);
+      commit({...progress,companion:arrival},'room',()=>{
+        enterRoom(route?.chapter??Math.min(5,Math.max(0,Math.floor((progress.growth.cleared-1)/12))),'recruit',route?.action);
+        if(!route)petAt=clock;
+        playSound('reveal');
+      });
+    }
+    else if(id==='recruit-back')screen=recruitReturn;
     else if(id==='use-ticket')drawRecruit('ticket');
-    else if(id==='recruit-video' && availableCats(progress.growth).some(cat=>!progress.owned.includes(cat)))void watch('recruit');
+    else if(id==='recruit-video' && screen==='recruit' && arrival===undefined && availableCats(progress.growth).some(cat=>!progress.owned.includes(cat)))void watch('recruit');
     else if(id.startsWith('redeem:')){
       const cat=Number(id.slice(7)) as CatId;
       const result=redeem(progress.growth,progress.owned,cat);
-      if(result)commit({...progress,...result},'recruit',()=>{notice=catNames[cat]+' 来啦';});
+      if(result)commit({...progress,...result},'recruit',()=>{arrival=cat;arrivalAt=clock;paperGift=false;notice=catNames[cat]+' 来啦';});
     }
     else if(id.startsWith('level:'))begin(id.slice(6));
+    else if(id.startsWith('mastery:'))begin(id.slice(8));
     else if(id==='pause'){game?.pause();clearBoardFeedback();persist('pause');}
     else if(id==='resume')resume();
     else if(id==='home'){game?.pause();clearBoardFeedback();persist('home');}
     else if(id==='hint'&&game){toolAim=undefined;const result=game.hint();if(result.kind==='hint'){effect={result,until:clock+1400};guideSuppressed=true;persist('game');}}
-    else if(id==='continue'){
+    else if(id==='continue'&&screen==='game'){
       const mode=continueMode();
-      if(mode==='video')void watch('continue');
+      // 冷却恰好在按住期间结束时，不能把直接续玩的点击当作同意看视频。
+      if(mode==='video'){
+        if(controls.some(c=>c.id==='continue'&&c.label!==words.videoContinue))return;
+        void watch('continue');
+      }
       else if(mode==='first'||mode==='emergency')grantContinue(mode);
     }
     else if(id==='restart'&&game){queuedLevel=game.state.levelId;confirmOrigin=screen;game.pause();screen='confirm';}
-    else if(id==='confirm-restart')begin(queuedLevel,true,queuedLevel===game?.state.levelId&&game?.state.dailyReview===true);
+    else if(id==='retry-stars'&&screen==='result'&&game)begin(game.state.levelId,true);
+    else if(id==='confirm-restart')begin(queuedLevel,true,queuedLevel===game?.state.levelId&&game?.state.dailyReview===true,confirmOrigin==='memories'?memoryCat:progress.companion);
     else if(id==='cancel'){screen=confirmOrigin;}
     else if(id==='cats'){game?.pause();clearBoardFeedback();returnScreen=screen==='game'||screen==='pause'?'pause':'home';screen='cats';persist('cats');}
     else if(id.startsWith('cat:')){const value=Number(id.slice(4)) as CatId;if(progress.owned.includes(value))commit({...progress,companion:value},'cats');}
     else if(id==='settings'){game?.pause();returnScreen=screen==='pause'?'pause':'home';screen='settings';}
     else if(id==='back'){screen=returnScreen;}
     else if(id==='sound')commit({...progress,sound:!progress.sound},'settings');
+    else if(id==='music')commit({...progress,music:progress.music===false},'settings');
     else if(id==='motion')commit({...progress,reducedMotion:!progress.reducedMotion},'settings');
     else if(id==='next'&&game){
       if(gift)progress={...progress,companion:1};
       const current=getLevel(game.state.levelId)!.number;
       if(game.state.dailyReview){
         if(growthToday().dailyGranted)persist('home');
-        else begin(String(suggestedLevel()),true,true);
+        else begin(String(suggestedLevel(true)),true,true);
       }
-      else if(current===72 && progress.growth.cleared===72)enterRoom(5,'result');
+      else if(current===72 && !rewardRoomVisited)enterRoom(5,'result');
+      else if(current===140)enterRoom(5,'result');
+      else if(current>=72)begin('journey-'+Math.min(current-71,(progress.growth.journeyCleared??0)+1,68),true);
       else begin(String(Math.min(current+1,progress.growth.cleared+1,72)),true);
     }
   }
   function advance(now:number) {
     const previousClock=clock;
-    const delta=lastFrame===undefined?0:Math.max(0,now-lastFrame);lastFrame=now;clock+=delta;
+    // A queued animation frame can predate a pointer event already handled this turn.
+    const delta=lastFrame===undefined?0:Math.max(0,now-lastFrame);
+    lastFrame=Math.max(now,lastFrame??now);clock+=delta;
+    if((screen==='finale'||screen==='result'&&game?.state.levelId==='journey-68'&&!game.state.dailyReview)&&
+      !progress.reducedMotion&&previousClock<finaleAt+1280&&clock>=finaleAt+1280&&clock-finaleAt<1680)playSound('bell');
     if(screen==='room'&&roomChapter===1&&pencilAt!==undefined){
       const contact=pencilAt+pencilContactMs;
       if(previousClock<contact&&clock>=contact&&clock-pencilAt<pencilTapMs)playSound('tap');
@@ -343,6 +628,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(screen==='game'&&game&&!busy){
       const old=game.state.phase,stage=game.state.stageIndex;
       game.advance(delta);
+      if(progress.companion===1&&game.state.phase==='playing'&&!effect&&!toolAim)cues.look(game.state);
       if(game.state.phase!=='playing')toolAim=undefined;
       if(game.state.stageIndex!==stage){clearBoardFeedback();guideSuppressed=false;pointers.clear();playSound('stage');}
       if(game.state.phase==='timeout'&&old!=='timeout'){pointers.clear();clearBoardFeedback();playSound('timeout');}
@@ -351,11 +637,13 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
     if(effect&&clock>effect.until)effect=undefined;
     while(matchThreads.length&&clock>=matchThreads[0].until)matchThreads.shift();
-    for(const [tile,at] of revealedAt)if(clock>=at+560)revealedAt.delete(tile);
+    for(const [tile,{at}] of revealedAt)if(clock>=at+560)revealedAt.delete(tile);
+    if(celebration&&clock>=celebration.at+600)celebration=undefined;
     if(reveal&&clock>=reveal.at+revealDuration)reveal=undefined;
   }
   function add(id:string,label:string,r:Rect,primary=false,disabled=false,size=18,tool=false){
-    if(primary)courtyardButton(ctx,r,label,size,disabled);
+    if((tool||id==='hint')&&host.art.elements)toolButton(ctx,host.art.elements,id,r,label,disabled);
+    else if(primary)courtyardButton(ctx,r,label,size,disabled);
     else{
       courtyardPanel(ctx,r,disabled?'muted':tool?'tool':'normal');
       text(ctx,label,r.x+r.w/2,r.y+r.h/2,size,disabled?'#c5bba8':courtyardInk.cream);
@@ -370,12 +658,24 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     courtyardTitle(ctx,title,width/2,top+35,Math.min(36,width*.091));
     if(sub)text(ctx,sub,width/2,top+72,13,courtyardInk.gold);
   }
-  let backdrop:Surface|undefined,backdropKey='';
+  let backdrop:Surface|undefined,backdropKey='',backdropArt:SceneImage|undefined;
+  let backdropWidth=0,backdropHeight=0;
   function drawCourtyard(scene:CourtyardScene,chapter:number){
-    const key=[scene,chapter,width,height].join(':');
-    if(!backdrop||backdropKey!==key){
-      backdrop=courtyardBackdrop(host.makeSurface,host.art,width,height,scene,chapter);
-      backdropKey=key;
+    const alternate=scene==='room'&&screen==='room'&&!!((progress.roomLight??0)&(1<<(chapter-1)));
+    const key=[scene,chapter,width,height,alternate].join(':');
+    const image=sceneArt(host.art,scene,chapter);
+    if(!backdrop||backdropKey!==key||backdropArt!==image){
+      if(!backdrop||backdropWidth!==width||backdropHeight!==height){
+        backdrop=host.makeSurface(Math.ceil(width),Math.ceil(height));
+        backdropWidth=width;backdropHeight=height;
+      }
+      const brush=backdrop.ctx;
+      brush.clearRect(0,0,Math.ceil(width),Math.ceil(height));
+      brush.save();
+      courtyardBackdrop(brush,host.art,width,height,scene,chapter);
+      if(alternate)atmosphere(brush,width,height,chapter-1,image);
+      brush.restore();
+      backdropKey=key;backdropArt=image;
     }
     ctx.drawImage(backdrop.image,0,0,width,height);
   }
@@ -385,6 +685,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       current??Math.min(6,Math.floor((progress?.growth.cleared??0)/12)+1);
     drawCourtyard('menu',scene);
   }
+  function hasTeaNote(){return roomChapter===4&&progress.growth.cleared===50;}
   function placedDecor(chapter:number){
     return Math.max(0,Math.min(4,Math.floor(progress.growth.cleared/3)-(chapter-1)*4));
   }
@@ -392,12 +693,44 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     return basketAt===undefined?0:progress.reducedMotion?1:Math.min(1,(clock-basketAt)/basketTravelMs);
   }
   function chimeAge(){return chimeAt===undefined?-1:clock-chimeAt;}
-  function enterRoom(index:number,returnTo:'home'|'result'='home'){
+  function lampProgress(){
+    if(!lamp)return 0;
+    const t=progress.reducedMotion?1:Math.min(1,(clock-lamp.at)/680);
+    return lamp.from+(lamp.to-lamp.from)*t*t*(3-2*t);
+  }
+  function pendingMemory(cat:CatId|undefined){
+    if(cat===undefined)return;
+    const entry=progress.memories?.[cat];
+    if(!entry)return;
+    const remaining=entry.readyMask&~entry.savedMask;
+    const level=game&&levelForRun(game.state)?.number;
+    return routesFor(progress.memories,cat).find((route,i)=>(entry.at?.[i]??route.level)===level&&(remaining&(1<<i)));
+  }
+  function waitingRoute(cat=progress.companion,chapter?:number){
+    const bits=readyBits(progress.memories,cat,totalCleared(progress.growth))&~(progress.memories?.[cat]?.savedMask??0);
+    if(bits)return routesFor(progress.memories,cat).find((r,i)=>(bits&(1<<i))&&(chapter===undefined||r.chapter===chapter));
+  }
+  function remember(action:MemoryAction){
+    const cat=progress.companion,memories=saveMemory(progress.memories,cat,action,totalCleared(progress.growth));
+    if((memories[cat]?.savedMask??0)===(progress.memories?.[cat]?.savedMask??0))return;
+    commit({...progress,memories},'room',()=>{
+      const count=countMemories(memories,cat);
+      guidedAction=undefined;
+      memoryMessage=count===3?catNames[cat]+'的回忆集齐了 · 专属窝垫已铺好':cat===1&&action==='room-chime'?'花花竖起耳朵，追着铃声看 · 回忆已留下':'和'+catNames[cat]+'留下了一段回忆 · '+count+'/3';
+      memoryMessageUntil=clock+4500;
+    });
+  }
+  let guidedAction:MemoryAction|undefined;
+  function enterRoom(index:number,returnTo:'home'|'result'|'memories'|'recruit'='home',guide?:MemoryAction){
+    guidedAction=guide;
+    if(returnTo==='result')rewardRoomVisited=true;
     roomReturn=returnTo;
-    roomChapter=index;
+    roomChapter=index;roomEnteredAt=clock;petAt=-Infinity;lights=false;
+    memoryMessage='';memoryMessageUntil=0;
     basketAt=chimeAt=sniffAt=pencilAt=undefined;
     roomCue=undefined;
     curtain=undefined;
+    lamp=undefined;
     screen='room';
   }
   function curtainProgress(){
@@ -407,49 +740,122 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     return curtain.from+(curtain.to-curtain.from)*(1-(1-elapsed)**3);
   }
   function isSniffing(){return sniffAt!==undefined&&clock-sniffAt<sniffMs;}
-  function curtainHeight(){return Math.min(1.76,Math.max(1,(height-480)/382+1));}
   function roomReaction(){
+    if(clock<memoryMessageUntil)return memoryMessage;
     const name=catNames[progress.companion];
+    if(clock-petAt<2300)return name+catLines[progress.companion];
+    if(roomChapter&&roomCue&&clock-roomCue.at<2300){
+      if(roomCue.id==='room-note')return name+'追着茶笺看';
+      const slot=roomPropActions[roomChapter].findIndex(id=>id===roomCue!.id);
+      const line=laterMessage(roomChapter+1,slot);
+      if(line)return !lights&&['room-lights','room-glow'].includes(roomCue.id)?'灯熄了，晚安呀':name+line;
+    }
     if(roomChapter===1&&pencilAt!==undefined&&clock-pencilAt<pencilTapMs)return name+'凑过去拨了拨笔';
+    if(guidedAction&&!roomCue)return memoryLabel(guidedAction)+'，留下这段回忆';
+    if(roomChapter===1&&lamp)return lamp.to===1?name+'凑到灯下，陪你坐一会儿':'灯关好了，'+name+'回到桌边';
     if(roomChapter!==0)return '';
-    const curtainText=curtain?.to===1?'阳光照进来了':'窗帘拉回来了';
+    const curtainText=curtain?.to===1?((progress.roomLight??0)&1?'月光照进来了':'阳光照进来了'):'窗帘拉回来了';
     if(roomCue?.id==='room-curtain'&&clock-roomCue.at<1000)return curtainText;
     if(roomCue?.id==='room-plant'&&isSniffing())return name+'凑过去闻花盆';
     if(roomCue?.id==='room-basket'&&basketProgress()<1)return name+'过去啦';
-    if(chimeAge()>=0&&chimeAge()<windChimeMs)return name+'抬头听风铃';
+    if(chimeAge()>=0&&chimeAge()<windChimeMs)return progress.companion===1?'花花竖起耳朵，追着铃声看':name+'抬头听风铃';
     if(isSniffing())return name+'凑过去闻花盆';
     if(basketAt!==undefined)return basketProgress()===1?name+'窝进睡篮了':name+'过去啦';
     return curtain?curtainText:'';
+  }
+  function keepsakeHint(level:number){
+    if(level===2)return '再过一关，给小橘拉开窗帘';
+    if(level===12)return '挂到窗边，拨一下听听';
+    if(level===24)return '带回书桌，亲手点亮它';
+    if(level===9&&!progress.owned.includes(1))return '回猫屋，试试新睡篮';
+    if(gift)return '花花爱听铃声，带她回窗边试试';
+    if(level===23)return '再过一关，给书桌添一盏灯';
+    if(level===72)return '再访篇开启，第 78 关去窗台看月色';
+    if(level>72){
+      const next=alternateLight.findIndex((_,i)=>lightLevel(i)>level&&lightLevel(i)-level<=2);
+      if(next>=0)return '再过 '+(lightLevel(next)-level)+' 关，解锁'+alternateLight[next];
+    }
+    if(level===140)return '八只猫都已开放，随时回来作伴';
+    const nextCat=recruitMilestones.find(n=>n>level&&n-level<=3);
+    return nextCat?'再过 '+(nextCat-level)+' 关，可以寻访'+catNames[recruitMilestones.indexOf(nextCat)+2]:'';
   }
   function drawRoomProps(chapter:number,shelf:number){
     const placed=placedDecor(chapter);
     const scale=Math.max(.1,Math.min((width-16)/360,(shelf-top-57)/206));
     const x=(width-360*scale)/2,y=shelf-250*scale;
     const hangerTop=-y/scale;
-    const hasBasket=chapter===1&&placed>=3;
+    const atlas=host.art.roomProps,laterAtlas=host.art.laterRoomProps;
+    const hasBasket=chapter===1&&placed>=3&&!!atlas;
     const firstRoom=chapter===1;
-    const desk=chapter===2&&placed>=1;
+    const desk=chapter===2&&placed>=1&&!!laterAtlas;
     const pencil=pencilTapPose(desk&&pencilAt!==undefined?clock-pencilAt:-1,progress.reducedMotion);
     const pose=windChimePose(firstRoom?chimeAge():-1,progress.reducedMotion);
+    if(progress.companion===1)pose.gaze*=1.35;
     const open=firstRoom?curtainProgress():0;
+    const frame=stageFrame(width,height);
+    const beam=Math.max(top+108,frame.y+frame.h*.174);
+    const layout=windowLayout(hangerTop,(beam-y)/scale,open);
     const sniff=plantSniffPose(firstRoom&&sniffAt!==undefined?clock-sniffAt:-1,progress.reducedMotion);
-    const atlas=host.art.roomProps;
     ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-    if(!firstRoom)paintRoomDecor(ctx,host.art.laterRoomProps,chapter,placed,false,hangerTop,pencil);
-    if(chapter===1&&placed>=1){
-      paintWindowSunlight(ctx,open);
-      ctx.save();ctx.translate(0,216);ctx.scale(1,curtainHeight());ctx.translate(0,-216);
-      paintWindowCurtain(ctx,atlas,open);ctx.restore();
+    if(atlas&&firstRoom){
+      if(placed>=1)paintWindowSunlight(ctx,open,!!((progress.roomLight??0)&1));
+      if(placed>=2)contact(ctx,308,245,36,9);
+      if(placed>=3)contact(ctx,93,264,69,13);
     }
-    if(chapter===1&&placed===4)paintWindChime(ctx,atlas,hangerTop,pose.swing,pose.tailSwing,pose.glint);
-    if(hasBasket)paintSleepBasketBack(ctx,atlas);
-    if(desk)paintDeskCompanion(ctx,host.art,progress.companion,pencil.approach,pencil.reach);
-    else paintWindowCompanion(ctx,host.art,progress.companion,hasBasket,firstRoom?basketProgress():0,pose.gaze,sniff.reach,sniff.dip,firstRoom);
-    if(!firstRoom)paintRoomDecor(ctx,host.art.laterRoomProps,chapter,placed,true,hangerTop,pencil);
-    if(chapter===1&&placed>=2)paintWindowFlowerpot(ctx,atlas,sniff.lean,sniff.scent);
+    if(laterAtlas&&!firstRoom)for(let j=0;j<placed;j++){
+      const p=propRect(chapter,j);
+      if(p.y+p.h>235)contact(ctx,p.x+p.w*.5,p.y+p.h-7,p.w*.39,9);
+    }
+    if(desk&&placed===4)paintDeskLight(ctx,lampProgress());
+    const slot=roomCue?.id==='room-note'?0:roomCue?roomPropActions[roomChapter].findIndex(id=>id===roomCue!.id):-1;
+    const m={slot,age:roomCue?clock-roomCue.at:-1,lights,reduced:progress.reducedMotion};
+    if(!firstRoom&&laterAtlas)paintRoomDecor(ctx,laterAtlas,chapter,placed,false,hangerTop,pencil,m);
+    if(atlas&&firstRoom&&placed===4)paintWindChime(ctx,atlas,layout.bell,pose.swing,pose.tailSwing,pose.glint);
+    if(atlas&&hasBasket)paintSleepBasketBack(ctx,atlas);
+    const cat=progress.companion,pet=petPose(cat,clock-petAt,m.reduced);
+    const v=chapter>=3?motion(m.age,m.reduced):0;
+    const target=chapter===3?[124,198,162,135]:chapter===4?[120,181,207,148]:chapter===5?[159,167,204,217]:[175,118,198,216];
+    const dx=(target[slot]-198||0)*v;
+    const rest=firstRoom?basketProgress():0;
+    const center=hasBasket?basketPosition(rest):desk?198+39*lampProgress()*(1-pencil.approach)-64*pencil.approach:!placed?180:firstRoom?202:198;
+    const lookAt=slot>=0&&slot<4?target[slot]:198;
+    const poseX=center+dx;
+    const petAge=clock-petAt;
+    const acting=petAge>=0&&petAge<1680&&!!host.art.actions&&(!rest||rest===1);
+    const size=rest?99:!placed?184:hasBasket||desk?128:142;
+    if(countMemories(progress.memories,cat)===3)cushion(ctx,cat,hasBasket?218:desk||placed?198:180,252,hasBasket?.9:1);
+    contact(ctx,poseX,248-rest*4,rest?39:54,11);
+    if(acting){
+      actionCat(ctx,host.art,cat,{x:center-size/2,y:(rest?238:250)-size,w:size,h:size},petAge/1680,m.reduced);
+      if(hasBasket&&atlas)paintSleepBasketFront(ctx,atlas);
+    }else{
+      const track=chapter===6&&[0,2,3].includes(slot)||chapter===4&&slot===2;
+      const chasing=chapter===3&&slot===2;
+      const leap=chasing?Math.sin(v*Math.PI)*22:0;
+      ctx.save();
+      ctx.translate(198+dx+pet.x,250+pet.y-leap);
+      ctx.rotate(pet.angle+(track?-.14:.035)*v);
+      const turn=chasing?yarnX(chapter,v)<poseX:v>.18&&lookAt<173&&!(chapter===6&&slot===0);
+      ctx.scale((turn?-1:1)*pet.size,pet.size*(1+(track?.07:-.06)*v));
+      ctx.translate(-198,-250);
+      const idle=clock-Math.max(petAt,basketAt??0,chimeAt??0,sniffAt??0,pencilAt??0);
+      const lid=m.reduced||pose.gaze||sniff.reach||pencil.approach||v||rest>0&&rest<1?0:blink(cat,idle,rest===1);
+      if(desk)paintDeskCompanion(ctx,host.art,cat,pencil.approach,pencil.reach,lampProgress(),lid);
+      else paintWindowCompanion(ctx,host.art,progress.companion,hasBasket,rest,pose.gaze,sniff.reach,sniff.dip,firstRoom,!placed,hasBasket&&placed===4,lid);
+      ctx.restore();
+    }
+    if(!firstRoom&&laterAtlas){
+      paintRoomDecor(ctx,laterAtlas,chapter,placed,true,hangerTop,pencil,m);
+      afterProps(ctx,chapter,m);
+    }
+    if(hasTeaNote())teaNote(ctx,m);
+    petDetail(ctx,cat,petAge,poseX+45,rest?164:124,m.reduced);
+    if(atlas&&chapter===1&&placed>=2)paintWindowFlowerpot(ctx,atlas,sniff.lean-.18*sniff.reach,sniff.scent);
+    if(atlas&&firstRoom&&placed>=1)paintWindowCurtain(ctx,atlas,host.art.windowPair,layout.curtain);
     ctx.restore();
-    return {x,y,scale};
+    return {x,y,scale,center,...layout};
   }
+  let homeProgress='';
   function home(){
     const active=!!game && game.state.phase!=='won';
     const level=active?getLevel(game!.state.levelId)!:getLevel(String(suggestedLevel()))!;
@@ -468,40 +874,63 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const settingsX=width-margin-48;
     coverText(ctx,words.settings,settingsX+24,top+12,15);
     controls.push({id:'settings',label:words.settings,x:settingsX,y:top,w:48,h:44});
-    const infoY=Math.min(primaryY-34,height*.787);
-    const titleBottom=titleY+titleWidth*host.art.courtyardWordmark.height/host.art.courtyardWordmark.width/2;
-    coverCompanion(ctx,host.art,progress.companion,width,titleBottom+6,height*.62,infoY);
-    coverText(ctx,'第 '+level.number+' 关',width/2,infoY,23);
-    const gap=4,unit=Math.min(14,(span-gap*11)/12),track=unit*12+gap*11;
-    const filled=Math.max(0,Math.min(12,progress.growth.cleared-(level.chapter-1)*12));
-    for(let i=0;i<12;i++){
-      ctx.fillStyle=i<filled?courtyardInk.gold:i===(level.number-1)%12?'#fcae74':'#f0d2a552';
-      ctx.fillRect((width-track)/2+i*(unit+gap),infoY+17,unit,3);
+    const reward=nextMilestone(level.number,totalCleared(progress.growth),progress.owned);
+    const infoY=Math.min(primaryY-32,height*.787);
+    const cardsEnd=infoY-(reward?15:0);
+    const wordmark=host.art.courtyardWordmark;
+    const titleBottom=titleY+titleWidth*(wordmark?wordmark.height/wordmark.width:267/700)/2;
+    const sill=Math.min(height*.615,cardsEnd-width*.25);
+    coverCompanion(ctx,host.art,progress.companion,width,titleBottom+6,sill,cardsEnd,clock-petAt,progress.reducedMotion,clock);
+    if(!progress.companion)petDetail(ctx,0,clock-petAt,width*.73,height*.41,progress.reducedMotion);
+    controls.push({id:'pet',label:'摸摸'+catNames[progress.companion],x:width*.07,y:titleBottom+6,w:width*.88,h:sill-titleBottom});
+    const chapterX=reward?width*.31:width/2,caption='第 '+level.number+' 关';
+    homeProgress=caption+(reward?'，'+reward.when+'，'+reward.label:'');
+    if(reward){
+      const shade=ctx.createLinearGradient(0,infoY-29,0,infoY+32);
+      shade.addColorStop(0,'#16121e00');shade.addColorStop(.5,'#16121ebd');shade.addColorStop(1,'#16121e00');
+      ctx.fillStyle=shade;ctx.fillRect(0,infoY-29,width,61);
+      const seam=width*.506;
+      ctx.fillStyle='#f5ca7b88';ctx.fillRect(seam,infoY-14,1,28);
+      glint(ctx,seam,infoY,3.2);
+      milestoneIcon(ctx,host.art,reward,seam+26,infoY,30);
+      text(ctx,reward.when,seam+49,infoY-9,12,courtyardInk.gold,'left',600);
+      text(ctx,reward.label,seam+49,infoY+8,15,courtyardInk.cream,'left',700);
     }
-    const startLabel=active?words.resume:progress.growth.cleared===72?'今日重温':words.start;
+    coverText(ctx,caption,chapterX,infoY-3,23);
+    const steps=level.number>132?8:12;
+    const gap=reward?2:4,unit=reward?Math.min(9,(width*.32-gap*(steps-1))/steps):14,track=unit*steps+gap*(steps-1);
+    const journeyIndex=level.number-73;
+    const filled=Math.max(0,Math.min(12,level.number>72?
+      (progress.growth.journeyCleared??0)-Math.floor(journeyIndex/12)*12:
+      progress.growth.cleared-(level.chapter-1)*12));
+    for(let i=0;i<steps;i++){
+      ctx.fillStyle=i<filled?courtyardInk.gold:i===(level.number-1)%12?'#fcae74':'#f0d2a552';
+      ctx.fillRect(chapterX-track/2+i*(unit+gap),infoY+14,unit,3);
+    }
+    const startLabel=active?words.resume:totalCleared(progress.growth)===140?'今日重温':words.start;
     const startRect={x:margin,y:primaryY,w:span,h:54};
-    courtyardButton(ctx,startRect,startLabel,23,false,startLabel===words.start?host.art.courtyardStart:undefined);
+    coverButton(ctx,host.art.homeInk,startRect,startLabel,active?1:startLabel===words.start?0:2);
     controls.push({id:'start',label:startLabel,...startRect});
-    ctx.strokeStyle='#f4e5bd';ctx.lineWidth=2;ctx.beginPath();
-    const ax=width-margin-25,ay=primaryY+27;
-    ctx.moveTo(ax-11,ay);ctx.lineTo(ax,ay);ctx.lineTo(ax-5,ay-5);
-    ctx.moveTo(ax,ay);ctx.lineTo(ax-5,ay+5);ctx.stroke();
   }
   function boardLayout() {
     const state=game!.state,{rows,cols}=state.board;
-    const cell=Math.max(44,Math.min(56,Math.floor((width-48)/cols),Math.floor((height-top-bottom-174)/rows)));
+    const cell=Math.max(44,Math.min(56,Math.floor((width-48)/cols),Math.floor((height-top-bottom-193)/rows)));
     const w=cell*cols,h=cell*rows;
-    const minimumY=top+(height<650?90:105),maximumBottom=height-bottom-(height<650?72:107);
+    const minimumY=top+(height<650?94:105),maximumBottom=height-bottom-(height<650?72:107);
     const level=levelForRun(state)!;
-    const caption=height<650&&(hasBoardTools(level)||level.stages[state.stageIndex].goal);
-    const y=Math.max(minimumY,(minimumY+maximumBottom-h)/2-(caption?10:0));
-    return {x:(width-w)/2,y,w,h,cell,rows,cols};
+    const caption=height<650&&(toolsInRun(level,state)||level.stages[state.stageIndex].goal||pawTask(level));
+    // Reserve a full line between the tray and the buttons, even below a WeChat capsule.
+    const latestY=height-bottom-(height<650?98:114)-h;
+    const compact=minimumY>latestY;
+    const y=compact?Math.max(top+61,latestY):
+      Math.min(latestY,Math.max(minimumY,(minimumY+maximumBottom-h)/2-(caption?14:0)));
+    return {x:(width-w)/2,y,w,h,cell,rows,cols,compact};
   }
   function boardPoint(index:number,r:ReturnType<typeof boardLayout>){
     const p=game!.state.board.layout?.[index];
     return {x:r.x+((p?.x??index%r.cols)+.5)*r.cell,y:r.y+((p?.y??Math.floor(index/r.cols))+.5)*r.cell};
   }
-  function path(result:ActionResult,r:ReturnType<typeof boardLayout>,hint=false){
+  function path(result:ActionResult,r:ReturnType<typeof boardLayout>,hint=false,combo=0,t=0){
     if(!result.path)return;
     const points=result.path.points.map(p=>({
       x:r.x+Math.max(-10,Math.min(r.w+10,(p.col+.5)*r.cell)),
@@ -520,15 +949,28 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       moveEndpoint(points[0],firstNeighbor,limit);
       moveEndpoint(points[last],lastNeighbor,limit);
     }
+    const moving=!hint&&!progress.reducedMotion;
+    let distance=0;
+    if(moving)for(let i=1;i<points.length;i++)
+      distance+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+    // 第一帧保留完整路线，再沿路线收线。提示虚线与减动模式始终显示全线。
+    const start=threadPoint(points,distance*Math.max(0,(t-.34)/.66)**2);
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
-    ctx.beginPath();points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+    ctx.beginPath();ctx.moveTo(start.x,start.y);
+    for(let i=start.next;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
     if(hint)ctx.setLineDash([5,4]);
     ctx.strokeStyle='#291e17cc';ctx.lineWidth=5;ctx.stroke();
-    ctx.strokeStyle=threadColor;ctx.lineWidth=hint?2:2.3;ctx.stroke();ctx.restore();
+    if(combo>=3){
+      ctx.strokeStyle='#ffbd56';ctx.lineWidth=3.6;ctx.stroke();
+    }
+    ctx.strokeStyle=combo>=3?'#fff8d2':threadColor;ctx.lineWidth=hint?2:2.3;ctx.stroke();
+    if(combo>=3&&moving)runner(ctx,points,t,combo,distance);
+    ctx.restore();
   }
   function boardFeedback(bellCat:CatId|undefined,goal?:StageGoal) {
     if(game?.state.phase==='reshuffling')return words.shuffle;
-    if(coverNoticeUntil>clock)return '这张猫片还被压着';
+    const puzzle=puzzleInfo();
+    if(coverNoticeUntil>clock)return lockedSlot<0?'这张猫片还被压着':puzzle?.help;
     if(toolAim){
       if(toolAim.pivot===undefined)return toolAim.kind==='bomb'?'点选中心，优先拆开盖牌':'点一张猫牌，清除所有层的同款';
       if(!toolAim.tiles.length)return '这片没有成对的猫牌，换个位置';
@@ -539,19 +981,26 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       }
       return prefix+'清除 '+toolAim.tiles.length+' 张 · '+(toolAim.shuffles?'随后重排':'揭开 '+toolAim.reveals+' 张');
     }
-    if(goal&&(effect?.result.goalAdvanced||matchThreads[matchThreads.length-1]?.result.goalAdvanced)){
+    if(effect?.result.kind==='blocked')return words.blocked;
+    if(goal&&(effect?.result.goalAdvanced||clock<goalUntil)){
       const mask=game!.state.goalMask??0;
-      if(mask===(1<<goal.tiles.length)-1)return goalCopy[goal.kind].done+'，继续清盘';
+      if(mask===(1<<goal.tiles.length)-1)return copyForGoal(goal).done+'，继续清盘';
+      if(goal.theme==='lamp')return '找到台灯部件了';
       return goal.kind==='reveal'?'找到纽扣了':goal.kind==='collect'?'收下茶笺了':'收下星牌了';
     }
     if(effect?.result.kind==='tool'){
       const {removed,revealed}=effect.result;
       return '已清除 '+removed?.length+' 张'+(revealed?.length?' · 揭开 '+revealed.length+' 张':'');
     }
-    if(effect?.result.kind==='blocked')return words.blocked;
+    if(puzzle){
+      if(reveal)for(const edge of revealedAt.values())if(edge.release)return puzzle.notice;
+      if(puzzle.help&&game!.state.board.puzzle?.kind==='bag'&&game!.state.selected!==null&&puzzle.marks.has(game!.state.selected))return '找到'+catNames[game!.state.board.cells[game!.state.selected]!]+ '了，连一张同款';
+      if(puzzle.help)return puzzle.help;
+    }
     if(reveal && game!.state.phase==='playing')return '揭开 '+reveal.count+' 张猫片';
     if(bellCat!==undefined)return game!.state.board.cells.includes(bellCat)?'连起两张铃印猫片':'风铃找回来了，收好剩余猫片';
   }
+
   function drawGame(){
     if(!game)return;const state=game.state,level=levelForRun(state)!;
     drawCourtyard('game',level.chapter);
@@ -560,33 +1009,62 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const covered=state.selected===null?undefined:state.board.hidden?.[state.selected];
     const below=covered?.length?covered[covered.length-1]:undefined;
     const currentStage=level.stages[state.stageIndex],{bellCat,goal}=currentStage,goalMask=state.goalMask??0;
-    const objective=goal&&goalStatus(goal,goalMask);
+    const objective=goal&&goalStatus(goal,goalMask,toolsInRun(level,state)&&!state.toolUsed);
     const feedback=boardFeedback(bellCat,goal)??(below!==undefined?'下面是'+catNames[below]:null);
-    text(ctx,sceneNames[level.chapter-1]+'  ·  第 '+level.number+' 关',20,top+15,12,courtyardInk.gold,'left',650);
-    const title=objective?.copy.title??(bellCat===undefined?(currentStage.label??level.label):state.board.cells.includes(bellCat)?'找风铃':'收好猫片');
-    text(ctx,title,20,top+45,23,courtyardInk.cream,'left',750);
-    link('pause','Ⅱ',{x:width-55,y:top+4,w:44,h:44},false,'暂停游戏');
+    const r=boardLayout(),statsY=top+(r.compact?34:70);
+    const puzzle=puzzleInfo(),focus=coverNoticeUntil>clock?puzzle?.marks.get(lockedSlot):undefined;
+    const title=puzzle?.title??objective?.copy.title??(bellCat===undefined?(currentStage.label??level.label):state.board.cells.includes(bellCat)?'找风铃':'收好猫片');
+    if(r.compact)text(ctx,'第 '+level.number+' 关 · '+title,18,top+12,15,courtyardInk.cream,'left',750);
+    else{
+      text(ctx,sceneNames[level.chapter-1]+'  ·  第 '+level.number+' 关',20,top+15,12,courtyardInk.gold,'left',650);
+      text(ctx,title,20,top+45,23,courtyardInk.cream,'left',750);
+      const sealX=26+title.length*23;
+      if(sealX+17<width-124){
+        if(bellCat!==undefined&&state.board.cells.includes(bellCat))bellSeal(ctx,sealX,top+38);
+        else if(goal&&!puzzle&&goalMask!==(1<<goal.tiles.length)-1)
+          goalSeal(ctx,sealX,top+38,goal.kind,false,goal.theme,goal.tiles.findIndex((_,i)=>!(goalMask&(1<<i))));
+      }
+    }
+    link('pause','Ⅱ',{x:width-55,y:top+(r.compact?0:4),w:44,h:44},false,'暂停游戏');
     const remaining=state.remainingMs===null?null:Math.max(0,Math.ceil(state.remainingMs/1000));
     const time=remaining===null?words.slow:String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
     const timeColor=remaining!==null&&remaining<30?courtyardInk.alert:courtyardInk.cream;
-    text(ctx,time,width-93,top+24,remaining===null?15:22,timeColor,'center',750);
+    text(ctx,time,width-93,top+(r.compact?12:24),r.compact?16:remaining===null?15:22,timeColor,'center',750);
     const ratio=state.remainingMs===null?1:Math.min(1,state.remainingMs/level.timeLimitMs!);
-    if(remaining!==null){
+    if(remaining!==null&&!r.compact){
       ctx.fillStyle='#dec69750';ctx.fillRect(width-122,top+44,58,3);
       ctx.fillStyle=timeColor;ctx.fillRect(width-122,top+44,58*ratio,3);
     }
     const remainingTiles=tileCount(state.board);
-    text(ctx,'剩 '+remainingTiles+' 张',20,top+70,12,courtyardInk.dim,'left',600);
-    text(ctx,words.score+' '+state.score,width-20,top+70,12,courtyardInk.dim,'right');
-    if(objective)text(ctx,objective.count,width/2,top+70,12,courtyardInk.gold,'center',650);
+    const finalPairs=remainingTiles<=6&&state.matchCount>0&&level.stages.length===1;
+    text(ctx,finalPairs?'还剩 '+remainingTiles/2+' 对':'剩 '+remainingTiles+' 张',20,statsY,12,finalPairs?courtyardInk.gold:courtyardInk.dim,'left',600);
+    const chain=state.combo>=3&&state.lastMatchAt!==null?1-(state.elapsedMs-state.lastMatchAt)/COMBO_WINDOW_MS:0;
+    const task=pawTask(level),hint=pawHint(level,state);
+    const roomForRibbon=r.y-trayMargin-statsY>=58;
+    const inScore=chain>0&&!roomForRibbon&&((task&&!(task==='combo'&&!state.paw))||objective||puzzle||level.stages.length>1);
+    const score=inScore?state.combo+(r.compact?'连 ':'连 · ')+state.score:r.compact?state.score+' 分':words.score+' '+state.score;
+    text(ctx,score,width-(r.compact?61:20),statsY,12,inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
+    if(chain>0&&roomForRibbon){
+      const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,5):0;
+      ribbon(ctx,host.art,progress.companion,width/2,r.y-trayMargin-28,state.combo,chain,progress.reducedMotion,bounce);
+    }else if(chain>0&&!inScore&&(!task||state.paw))streak(ctx,width/2-(r.compact?21:0),statsY,state.combo,chain,progress.reducedMotion);
+    if(puzzle)text(ctx,puzzle.count,width/2-(r.compact?26:0),statsY,12,courtyardInk.gold,'center',650);
+    else if(objective){
+      const center=width/2-(r.compact?21:0);
+      text(ctx,objective.count,center,statsY,12,courtyardInk.gold,'center',650);
+      if(state.paw)paw(ctx,center+(r.compact?-39:40),statsY,6,true);
+    }
     else if(!feedback && level.stages.length>1)
-      text(ctx,'第 '+(state.stageIndex+1)+' / '+level.stages.length+' 幕',width/2,top+70,12,courtyardInk.dim);
-    const r=boardLayout();
-    const tools=hasBoardTools(level);
+      text(ctx,'第 '+(state.stageIndex+1)+' / '+level.stages.length+' 幕',width/2,statsY,12,courtyardInk.dim);
+    if(task&&!objective)text(ctx,state.paw?'金爪章':task==='combo'?'连击 '+state.combo+'/6':task==='edge'?'绕行 '+(state.edges??0)+'/4':'揭牌 '+(state.bestReveal??0)+'/5',width/2-(r.compact?21:0),statsY,12,courtyardInk.gold,'center',650);
+    const tools=toolsInRun(level,state);
     let instruction=feedback??objective?.instruction??(tools?(state.toolUsed?'本局道具已用':'两种道具共用 1 次'):null);
-    const newTableKey=r.w+':'+r.h+':'+level.chapter;
+    if(hint&&!feedback&&(!goal||state.paw||state.matchCount>=2)){
+      instruction=state.paw?hint+'，继续清盘':goal?hint:hint+'，得金爪章';
+    }
+    const newTableKey=r.w+':'+r.h+':'+level.chapter+':'+progress.skin;
     if(!table||tableKey!==newTableKey){
-      table=makeGameTable(host.makeSurface,host.art,r.w,r.h,level.chapter);
+      table=makeGameTable(host.makeSurface,host.art,r.w,r.h,level.chapter,progress.skin);
       tableKey=newTableKey;
     }
     ctx.drawImage(table.image,r.x-trayMargin,r.y-trayMargin);
@@ -599,39 +1077,76 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         drawFace=createLayerFaces(host.makeSurface,host.art,r.cell);faceSize=r.cell;
       }
       if(layout && (exposureBoard!==state.board || exposureMatches!==state.matchCount)){
-        exposed=state.board.cells.map((_,i)=>isExposed(state.board,i));
+        // Only removals or a new deal can change these labels and cover relationships.
+        const pendingGoals=goal?.tiles.filter((_,i)=>!(goalMask&(1<<i)))??[];
+        faces=layout.map((position,i)=>{
+          const value=state.board.cells[i],exposed=isExposed(state.board,i),isGoal=pendingGoals.includes(i);
+          const coversGoal=exposed&&pendingGoals.some(id=>{
+            const lower=layout[id];
+            return position.z>lower.z&&Math.abs(position.x-lower.x)<1&&Math.abs(position.y-lower.y)<1;
+          });
+          const mark=puzzle?.marks.get(i);
+          const label=value===null?'':(mark?.kind==='bag'?'纸袋':catNames[value]+(mark?'，'+mark.name:''))+(value===bellCat?'，有铃印':isGoal?'，目标'+objective!.copy.marker:'')+
+            '，第'+(position.z+1)+'层，第'+(position.y+1)+'行第'+(position.x+1)+'列'+(exposed?'':mark?.locked?'，未解开':'，被压住');
+          return {id:'tile-'+i,label,exposed,isGoal,coversGoal,mark};
+        });
         exposureBoard=state.board;exposureMatches=state.matchCount;
       }
+      // Draw residual outlines and paw prints under the newly exposed paper.
+      const toolAge=effect?.tool&&!effect.result.shuffled?1-(effect.until-760-clock)/340:1;
+      if(effect&&toolAge<1){
+        ctx.save();ctx.beginPath();ctx.rect(r.x-11,r.y-11,r.w+22,r.h+22);ctx.clip();
+        for(const index of effect.result.removed??[]){
+          const point=boardPoint(index,r);
+          paperEdge(ctx,{x:point.x-r.cell/2,y:point.y-r.cell/2,w:r.cell,h:r.cell},
+            progress.reducedMotion ? .75 : Math.min(.85,(1-toolAge)*1.3));
+          if(effect.tool==='cat-clear'&&!progress.reducedMotion)pawLift(ctx,point.x,point.y,r.cell*.23,toolAge);
+        }
+        ctx.restore();
+      }
+      if(celebration?.stamp&&!progress.reducedMotion&&!toolAim){
+        const p=boardPoint(celebration.index,r);
+        pawLift(ctx,p.x,p.y,r.cell*.33,(clock-celebration.at)/600);
+      }
       const selectedCover=level.number===4&&state.selected!==null?layout?.[state.selected]:undefined;
-      const pendingGoals=goal?.tiles.filter((_,i)=>!(goalMask&(1<<i)));
       for(let i=0;i<state.board.cells.length;i++){
         const value=state.board.cells[i];if(value===null)continue;
         const position=layout?.[i],x=r.x+(position?.x??i%r.cols)*r.cell,y=r.y+(position?.y??Math.floor(i/r.cols))*r.cell;
         if(position){
           const selected=(toolAim?toolAim.pivot:state.selected)===i;
-          drawFace!(ctx,value,x,y,position.z,exposed[i],selected);
+          const edge=revealedAt.get(i),age=edge?clock-edge.at:-1;
+          const lift=edge?.big&&!selected&&!progress.reducedMotion?revealLift(age):0;
+          if(lift>0){
+            ctx.save();ctx.translate(0,-lift);
+            halo(ctx,x+r.cell/2,y+r.cell/2,r.cell*(.72+age/440),'#ffd276');
+          }
+          const face=faces[i],mark=face.mark;
+          const peek=mark?.kind==='bag'&&(selected||((effect?.result.kind==='hint'||blocked)&&
+            (effect?.result.a===i||effect?.result.b===i)));
+          if(mark?.kind==='bag'&&!peek)hideInBag(ctx,host.art,x,y,r.cell,!face.exposed);
+          else{
+            drawFace!(ctx,value,x,y,position.z,face.exposed,selected);
+            if(mark&&mark.kind!=='bag')badge(ctx,mark,x,y,r.cell,face.exposed&&mark.group===focus?.group);
+          }
           if(value===bellCat)bellSeal(ctx,x+r.cell-18,y+3);
           const card={x,y,w:r.cell,h:r.cell};
-          const isGoal=pendingGoals?.includes(i);
-          if(isGoal)goalSeal(ctx,x+r.cell-18,y+3,goal!.kind,!exposed[i]);
-          else if(exposed[i]&&pendingGoals?.some(id=>{
-            const lower=layout![id];
-            return position.z>lower.z&&Math.abs(position.x-lower.x)<1&&Math.abs(position.y-lower.y)<1;
-          }))paperEdge(ctx,card,.65,true);
-          if(toolAim?.tiles.includes(i)){
-            if(toolAim.kind==='bomb')bombTileEdge(ctx,card);
-            else paperEdge(ctx,card,1);
-          }
+          if(face.isGoal)goalSeal(ctx,x+r.cell-18,y+3,goal!.kind,!face.exposed,goal!.theme,goal!.tiles.indexOf(i));
+          else if(face.coversGoal)paperEdge(ctx,card,.65,true);
+          if(toolAim?.tiles.length)toolTileEdge(ctx,card,toolAim.tiles.includes(i),toolAim.kind==='cat-clear');
           if(selectedCover && selectedCover.z>position.z && Math.abs(selectedCover.x-position.x)<1 && Math.abs(selectedCover.y-position.y)<1)
             paperEdge(ctx,card,.9,true);
-          const edgeAt=revealedAt.get(i);
-          if(edgeAt!==undefined){
-            const age=clock-edgeAt;
+          if(edge&&!selected){
             const fade=progress.reducedMotion ? .85 : age<0 ? .42 : Math.max(.18,1-age/560);
             paperEdge(ctx,card,fade);
+            if(edge.release&&!progress.reducedMotion)releaseBadge(ctx,state.board.puzzle!.kind,x,y,r.cell,age/530);
+            if(lift>0){
+              ctx.strokeStyle='#e8a644';ctx.lineWidth=1.4;
+              ctx.strokeRect(x+3,y+3,r.cell-6,r.cell-6);
+              glint(ctx,x+5,y+6,lift*2.2);
+            }
           }
-          controls.push({id:'tile-'+i,label:catNames[value]+(value===bellCat?'，有铃印':isGoal?'，目标'+objective!.copy.marker:'')+'，第'+(position.z+1)+'层，第'+(position.y+1)+'行第'+(position.x+1)+'列'+(exposed[i]?'':'，被压住'),
-            pressed:selected,disabled:state.phase!=='playing'||!exposed[i],x,y,w:r.cell,h:r.cell});
+          if(lift>0)ctx.restore();
+          controls.push({id:face.id,label:peek?catNames[value]+'，'+face.label:face.label,pressed:selected,disabled:state.phase!=='playing'||!face.exposed,x,y,w:r.cell,h:r.cell});
           continue;
         }
         const cellRect={x:x+2,y:y+2,w:r.cell-4,h:r.cell-4};
@@ -651,17 +1166,37 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         ctx.strokeStyle=courtyardInk.gold;ctx.lineWidth=1.5;ctx.strokeRect(...area);
         ctx.restore();
       }
-      if(effect?.result.kind==='tool'&&!effect.result.shuffled&&clock<effect.until-760){
-        for(const index of effect.result.removed??[]){
-          const point=boardPoint(index,r);
-          paperEdge(ctx,{x:point.x-r.cell/2,y:point.y-r.cell/2,w:r.cell,h:r.cell},
-            progress.reducedMotion ? .75 : Math.min(.85,(effect.until-760-clock)/260));
+      if(effect?.tool==='cat-clear'&&!progress.reducedMotion&&toolAge<1){
+        const radius=r.cell*(.48-.2*toolAge);
+        for(const tile of effect.result.removed??[]){
+          const p=boardPoint(tile,r);
+          glint(ctx,p.x+radius,p.y-radius,7*Math.sin(Math.PI*toolAge));
         }
+      }
+      if(effect?.tool==='bomb'&&!progress.reducedMotion&&toolAge<1){
+        const pivot=boardPoint(effect.result.a!,r);
+        ctx.save();ctx.beginPath();ctx.rect(r.x-11,r.y-11,r.w+22,r.h+22);ctx.clip();
+        burstRing(ctx,pivot.x,pivot.y,r.cell,toolAge);
+        confetti(ctx,pivot.x,pivot.y,r.cell*1.5,toolAge,18);
+        ctx.restore();
       }
       for(const thread of matchThreads){
         ctx.save();
+        const t=1-(thread.until-clock)/matchThreadMs;
         if(!progress.reducedMotion)ctx.globalAlpha=Math.min(1,(thread.until-clock)/95);
-        path(thread.result,r);ctx.restore();
+        path(thread.result,r,false,thread.combo,t);
+        if(!progress.reducedMotion){
+          for(const id of [thread.result.a!,thread.result.b!]){
+            const p=boardPoint(id,r);
+            paperLift(ctx,p.x,p.y,t,id===thread.result.a?-1:1,thread.combo);
+          }
+        }
+        ctx.restore();
+      }
+      if(celebration&&!progress.reducedMotion&&!toolAim){
+        const p=boardPoint(celebration.index,r);
+        const t=(clock-celebration.at)/600;
+        confetti(ctx,p.x,p.y,r.cell*1.35,t,14);
       }
       if(effect && (effect.result.kind==='hint'||blocked)){
         if(!blocked)path(effect.result,r,true);
@@ -699,6 +1234,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
     const footer=height-bottom-(height<650?52:67);
     const used=state.hintsUsed[state.stageIndex],playing=state.phase==='playing';
+    const id=progress.companion;
+    const leap=playing&&celebration?.stamp&&!progress.reducedMotion?
+      {t:(clock-celebration.at)/600,aim:boardPoint(celebration.index,r).x/width}:undefined;
+    const cue=playing?leap??cues.pose(id,state):undefined;
     if(toolAim){
       const w=(width-46)/2;
       add('tool-cancel','取消',{x:18,y:footer,w,h:46},false,false,16);
@@ -707,11 +1246,21 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const w=(width-56)/3,disabled=!playing||!!state.toolUsed;
       add('tool-bomb','炸弹',{x:18,y:footer,w,h:46},false,disabled,15,true);
       add('tool-cat-clear','同款清除',{x:28+w,y:footer,w,h:46},false,disabled,15,true);
-      add('hint',used?'提示已用':words.hint,{x:38+2*w,y:footer,w,h:46},true,used||!playing,15);
+      const r={x:38+2*w,y:footer,w,h:46},label=used?'提示已用':words.hint;
+      if(cue&&host.art.actions){
+        courtyardButton(ctx,r,'',15,used);
+        const size=Math.min(48,(w-43)/(id===5||id===0?1.25:1));
+        actionCat(ctx,host.art,id,{x:r.x+3,y:footer+42-size,w:size,h:size},cue.t,progress.reducedMotion,cue.aim,currentStage);
+        text(ctx,used?'已用':words.hint,r.x+w-23,footer+23,15,courtyardInk.cream,'center',650);
+        controls.push({id:'hint',label,...r,disabled:used});
+      }else add('hint',label,r,true,used||!playing,15);
     }else{
       const catSize=height<650?49:63;
       courtyardPanel(ctx,{x:18,y:footer,w:126,h:46});
-      courtyardCat(ctx,host.art,progress.companion,{x:18,y:footer+44-catSize,w:catSize,h:catSize});
+      const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,height<650?6:10):0;
+      const spot={x:18,y:footer+44-catSize,w:catSize,h:catSize};
+      if(!cue||!actionCat(ctx,host.art,id,spot,cue.t,progress.reducedMotion,cue.aim,currentStage))
+        courtyardCat(ctx,host.art,id,{...spot,x:18+bounce*.55,y:spot.y-bounce});
       text(ctx,'猫咪',106,footer+23,15,courtyardInk.cream,'center',650);
       controls.push({id:'cats',label:'猫咪',x:18,y:footer,w:126,h:46});
       add('hint',used?'提示已用':words.hint,{x:width-137,y:footer,w:119,h:46},true,used||!playing,17);
@@ -731,7 +1280,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   function timeout(){
     const mode=continueMode(),eligible=mode!=='none';
     const message=game?.state.continued?words.noContinue:eligible?words.continueDetail:notice||words.unavailable;
-    const detail=mode==='video'?'完整观看后增加两分钟':mode==='emergency'?'今天再帮你一次':'';
+    const detail=mode==='video'?'看完视频再继续，本局只限一次':mode==='emergency'?
+      (failedAdRun===game?.state.runId?'视频没能加载，今天直接续玩一次':'今天再帮你一次'):'';
     const detailHeight=detail?28:0;
     const r=card(words.timeout,message,eligible?342+detailHeight:270,true);
     if(eligible){
@@ -746,106 +1296,399 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
   }
   function pauseScreen(){
-    const r=card(words.pause,'连同款，最多拐两次弯，也能绕外圈',335);
+    const record=game&&progress.records[game.state.levelId];
+    const r=card(words.pause,record?'本关纪录 '+record.score+' 分 · 已获 '+record.stars+' 星':'连同款，最多拐两次弯，也能绕外圈',335);
     add('resume',words.resume,{x:r.x+18,y:r.y+109,w:r.w-36,h:50},true);
     add('restart',words.restart,{x:r.x+18,y:r.y+172,w:r.w-36,h:44});
     link('settings',words.settings,{x:r.x+18,y:r.y+225,w:(r.w-36)/2,h:44});
     link('cats','换只猫陪你',{x:r.x+r.w/2,y:r.y+225,w:(r.w-36)/2,h:44});
     link('home',words.home,{x:r.x+18,y:r.y+279,w:r.w-36,h:44});
   }
+  function pageFor(n:number){
+    if(n>0&&n<=72&&n%12===0)return n/12-1;
+    const i=photoLevels.indexOf(n);return i<0?undefined:i;
+  }
+  function albumScreen(){
+    drawCourtyard('menu',page+1);
+    // 旋转手机或拖动窗口时，先收起标题和统计，给照片与触区留足高度。
+    const room=height-top-bottom,compact=room<510;
+    const back=albumReturn==='cats'?'返回图鉴':albumReturn==='recruit'?'返回寻访':'返回结算';
+    if(room<264||width<280){
+      text(ctx,'放大窗口查看合影',width/2,height/2-22,14,courtyardInk.cream);
+      link('album-back',back,{x:0,y:height/2,w:width,h:44});
+      return;
+    }
+    const n=totalCleared(progress.growth),earned=goldCount(progress.records),skin=progress.skin??0;
+    const collected=Math.min(6,Math.floor(n/12)),prints=photoLevels.filter(v=>v<=n).length;
+    if(!compact)heading('旅行册','纪念牌 '+collected+' / 6    ·    合影 '+prints+' / 6');
+    const footer=height-bottom-(compact?44:56),stylesY=footer-(compact?56:63);
+    const span=Math.min(432,width-36),x=(width-span)/2,slot=span/6;
+    const rowY=top+(compact?2:91),diam=Math.min(compact?42:59,slot-2);
+    ctx.fillStyle='#d7a467';ctx.fillRect(x+slot/2,rowY+diam*.5,span-slot,1);
+    charms.forEach((name,i)=>{
+      charm(ctx,host.art,i,x+slot*(i+.5),rowY+diam*.5,diam,i<collected,i===page);
+      controls.push({id:'page:'+i,label:sceneNames[i]+' · '+name+'纪念牌，'+(i<collected?'已收藏':'第 '+(i+1)*12+' 关获得'),
+        x:x+slot*i,y:rowY-2,w:slot,h:diam+6,pressed:i===page});
+    });
+    const unlocked=collected>page,open=page<prints;
+    const pair=photoPair(progress.owned,progress.photos,page),swappable=open&&pair.length>1;
+    const paper=unlocked&&(progress.lantern!==undefined||n>=lanternLevel);
+    const photoTop=rowY+diam+(compact?8:15),space=stylesY-(compact?10:paper?80:66)-photoTop;
+    const h=Math.min(space,span*1.04);
+    const photoWidth=compact?Math.min(span,Math.max(190,20+(h-47)*2.2)):span;
+    const r={x:(width-photoWidth)/2,y:photoTop+(space-h)*.4,w:photoWidth,h};
+    const title=sceneNames[page]+'  ·  '+(swappable?pair.map(c=>catNames[c]).join('和'):compact&&!unlocked?'第 '+(page+1)*12+' 关获得':charms[page]+'纪念牌');
+    postcard(ctx,host.art,r,page,skin,swappable?pair:unlocked?[progress.companion]:[],title,paper&&progress.lantern);
+    if(!unlocked)charm(ctx,host.art,page,width/2,r.y+h/2-10,Math.min(100,h*.6),false);
+    if(swappable)pair.forEach((id,i)=>{
+      controls.push({id:'swap:'+i,label:'换下'+catNames[id],x:r.x+i*r.w/2,y:r.y,w:r.w/2,h:r.h});
+    });
+    const caption=!unlocked?'第 '+(page+1)*12+' 关收下纪念牌':!open?'第 '+photoLevels[page]+' 关再来合影':
+      swappable?'点猫咪换一只，自动保存':'再接一只猫回家就能合影';
+    const lamp=progress.lantern?'收起花灯':'挂上花灯';
+    if(!compact&&paper){
+      const y=r.y+h+28,button={x:x+span-94,y:y-22,w:94,h:44};
+      text(ctx,caption,x+1,y,13,courtyardInk.cream,'left');
+      courtyardPanel(ctx,{...button,y:y-17,h:34},progress.lantern?'selected':'normal');
+      link('lantern',lamp,button);
+    }else if(!compact)text(ctx,caption,width/2,r.y+h+17,13,courtyardInk.cream);
+    if(!compact){
+      text(ctx,'棋盘与相框',x+2,stylesY-17,13,courtyardInk.cream,'left',650);
+      text(ctx,'金爪章 '+earned+' / 53',width-x-2,stylesY-17,13,courtyardInk.gold,'right');
+    }
+    frames.forEach((name,i)=>{
+      const w=span/4,available=earned>=frameGoals[i],picked=skin===i;
+      const rect={x:x+i*w+2,y:stylesY,w:w-4,h:52};
+      courtyardPanel(ctx,rect,picked?'selected':available?'normal':'muted');
+      ctx.fillStyle=lacquer[i];ctx.fillRect(rect.x+7,stylesY+5,rect.w-14,5);
+      ctx.fillStyle=foil[i];ctx.fillRect(rect.x+7,stylesY+5,rect.w-14,1);
+      const tip=picked?'使用中':available?'换上':frameGoals[i]+' 枚';
+      text(ctx,name,rect.x+rect.w/2,stylesY+23,14,courtyardInk.cream,'center',650);
+      text(ctx,tip,rect.x+rect.w/2,stylesY+40,11,courtyardInk.gold);
+      controls.push({id:'style:'+i,label:name+'，'+tip,disabled:!available,pressed:picked,...rect});
+    });
+    const cols=1+Number(!!albumGoal)+Number(n===140)+Number(compact&&paper),w=span/cols;
+    link('album-back',back,{x,y:footer,w,h:44});
+    if(albumGoal)link('album-goal',w<90?'补章':'挑战 '+albumGoal.number+' 关',{x:x+w,y:footer,w,h:44},false,'第 '+albumGoal.number+' 关，挑战金爪章');
+    if(compact&&paper)link('lantern',lamp,{x:x+w*(albumGoal?2:1),y:footer,w,h:44});
+    if(n===140)link('album-finale','重看烟花',{x:x+span-w,y:footer,w,h:44});
+  }
+
+  function finaleScreen(replay:boolean){
+    const x=width/2,primary=height-bottom-124,base=primary-88,age=clock-finaleAt;
+    const g=progress.growth,still=progress.reducedMotion;
+    drawCourtyard('room',6);
+    festival(ctx,host.art,progress.owned,width,top,base,age,still,replay?progress.companion:finalCat,
+      skyTap&&{...skyTap,t:(clock-skyTap.at+130)/1450});
+    if(!still)controls.push({id:'sky',label:'点亮一朵猫爪烟花',x:0,y:top+98,w:width,h:Math.max(44,base-top-114)});
+    const shade=ctx.createLinearGradient(0,base+4,0,primary);
+    shade.addColorStop(0,'#141c2b00');shade.addColorStop(.35,'#151829e8');shade.addColorStop(1,'#11182bad');
+    ctx.fillStyle=shade;ctx.fillRect(0,base+4,width,height-base);
+    const small=base-top<395;
+    const size=Math.min(53,width*.128);
+    const titleY=top+(small?57:83);
+    const dusk=ctx.createLinearGradient(0,0,0,titleY+size*.94);
+    dusk.addColorStop(0,'#121b31ec');dusk.addColorStop(.63,'#121b3180');dusk.addColorStop(1,'#121b3100');
+    ctx.fillStyle=dusk;ctx.fillRect(0,0,width,titleY+size);
+    text(ctx,'第 140 关   ·   再访篇完成',x,titleY-size*.93,14,courtyardInk.gold,'center',650);
+    courtyardTitle(ctx,'一路有你',x,titleY,size);
+    const trail=base+28;
+    if(replay){
+      text(ctx,countMemories(progress.memories)?'一起走过 140 关，留下了 '+countMemories(progress.memories)+' 段回忆':'从第一扇窗，到今晚的屋顶',x,trail,15,courtyardInk.cream);
+      text(ctx,still?'六间猫屋，六张合影':'点夜空，放一朵猫爪烟花',x,trail+27,13,courtyardInk.gold);
+      add('finale-back','回到旅行册',{x:24,y:primary+20,w:width-48,h:52},true);
+      return;
+    }
+    const run=game!.state,rating=stars(levelForRun(run)!,run);
+    for(let i=0;i<3;i++)star(ctx,x-88+i*24,trail,9,i<rating);
+    text(ctx,words.score+'  '+run.score,x+43,trail,17,courtyardInk.cream,'center',650);
+    if(run.paw)paw(ctx,x+116,trail,8,true);
+    text(ctx,age>3600&&!still?'点夜空，放一朵猫爪烟花':rewardText||bestMessage||'六张合影已收进旅行册',x,trail+29,13,courtyardInk.gold);
+    add('next','回猫屋看看',{x:22,y:primary,w:width-44,h:54},true);
+    const w=(width-24)/3,y=height-bottom-59;
+    link('home',words.home,{x:12,y,w,h:44});
+    link('album',skinReward?'新外观':'看合影',{x:12+w,y,w,h:44});
+    const missing=!progress.owned.includes(7)&&totalCleared(g)===140;
+    link(missing?'reward-recruit':'levels',missing?'去寻访糯糯':'选择关卡',{x:12+2*w,y,w,h:44});
+  }
   function resultScreen(){
     if(!game)return;const level=levelForRun(game.state)!,rating=stars(level,game.state);
+    if(level.number===140&&!game.state.dailyReview){finaleScreen(false);return;}
     drawCourtyard('result',level.chapter);
     const {bellCat,goal}=level.stages[game.state.stageIndex],foundBell=bellCat!==undefined;
     const bestReveal=game.state.bestReveal??0;
-    courtyardTitle(ctx,gift?words.gifted:foundBell?'风铃找回来了':goal?goalCopy[goal.kind].done:words.win,width/2,top+43,Math.min(width*.094,39));
-    text(ctx,gift?words.giftDetail:'第 '+level.number+' 关完成',width/2,top+82,14,courtyardInk.dim);
-    for(let i=0;i<3;i++)star(ctx,width/2+(i-1)*35,top+116,12,i<rating);
-    const size=Math.min(245,height*.32);
+    const cat=game.state.companionAtStart;
+    const due=pendingMemory(cat),light=lightingAt(level.number);
+    const memory=due?.level!==level.number && (light>=0||gift||foundBell||[6,9,15,24,35,50].includes(level.number)||goal?.kind==='dismantle'||recruitMilestones.includes(level.number))?undefined:due;
+    const award=pageFor(level.number),age=clock-finishAt,still=progress.reducedMotion;
+    if(award!==undefined&&!still&&host.art[roomKeys[award]])roomAir(ctx,award+1,width,height,age,false);
+    courtyardTitle(ctx,gift?words.gifted:level.number===140?'再访篇完成':foundBell?'风铃找回来了':goal?copyForGoal(goal).done:words.win,width/2,top+43,Math.min(width*.094,39));
+    text(ctx,'第 '+level.number+' 关完成',width/2,top+82,14,courtyardInk.dim);
+    for(let i=0;i<3;i++){
+      const earned=i<rating,x=width/2+(i-1)*35;
+      const pop=still||!earned?0:hop(age-180-i*110,3);
+      if(earned)halo(ctx,x,top+116,20+pop*2,'#eb8726');
+      star(ctx,x,top+116,12+pop,earned,true);
+      if(pop)glint(ctx,x+7,top+108,2*pop);
+    }
+    if(award!==undefined||pawTask(level)){
+      const label=skinReward?'新外观':award===undefined?'旅行册':level.number>72?'看合影':'纪念牌';
+      if(award===undefined)link('album',label+' ›',{x:width-85,y:top+63,w:80,h:44},false,label+'，打开旅行册');
+      else{
+        const x=width-78,y=top+84,pop=still?0:hop(age-500,4);
+        courtyardPanel(ctx,{x:x-19,y:y-17,w:91,h:34},'tool');
+        if(level.number<=72)charm(ctx,host.art,award,x,y,29+pop,true);
+        else photoPair(progress.owned,progress.photos,award).forEach((id,i)=>
+          catFace(ctx,host.art,id,{x:x-16+i*13,y:y-13+i*5-pop,w:21,h:21}));
+        text(ctx,label+' ›',x+44,y,13,courtyardInk.cream,'center',650);
+        controls.push({id:'album',label:label+'，打开旅行册',x:x-19,y:y-22,w:91,h:44});
+      }
+    }
     const primaryY=height-bottom-124;
     const sy=Math.min(height*.665,primaryY-75);
-    const catY=Math.max(top+141,sy-size-15);
-    courtyardCat(ctx,host.art,gift?1:progress.companion,{x:(width-size)/2,y:catY,w:size,h:size});
+    const winner=gift?1:progress.companion;
+    // Keep a full jump clear of both the stars and the score on short screens.
+    const space=Math.max(36,sy-top-164);
+    const roomReward=foundBell||!!goal;
+    const size=Math.min(width*(roomReward?.66:.72),height*.34,space/(winner===7?1.18:1));
+    const catY=sy-size-27;
+    const hero={x:(width-size)/2-(roomReward?size*.14:0),y:catY,w:size,h:size};
+    contact(ctx,hero.x+size/2,catY+size-3,size*.47,size*.058);
+    if(!progress.reducedMotion&&age<820){
+      gather(ctx,host.art,table,finalCat,hero,age,roomReward);
+    }
+    const actAge=Math.min(age,clock-encoreAt);
+    const bounds={...hero};
+    controls.push({id:'pet-winner',label:'摸摸'+catNames[winner],...bounds});
+    const leap=winner===0||winner===5;
+    const actSize=size*(leap?.87:winner===7?.94:.98);
+    const pose={x:hero.x+(size-actSize)/2-(roomReward&&leap?size*.07:0),y:hero.y+size-actSize,w:actSize,h:actSize};
+    if(still&&winner!==7||!actionCat(ctx,host.art,winner,pose,actAge/(winner===7?1560:1160),still,.74)){
+      if(!still)hero.y-=hop(actAge-(host.art.actions?1160:60),6);
+      // The atlas leaves a strip of clear paper below the toes. The orange side pose does not.
+      if(winner&&host.art.courtyardCats)hero.y+=size*.076;
+      courtyardCat(ctx,host.art,winner,hero,still?0:blink(winner,age));
+    }
+    if(!still&&encoreAt>=0)petDetail(ctx,winner,clock-encoreAt,width/2-size*.38,catY+size*.36,false);
+    if(roomReward)paintPrize(ctx,host.art,width/2+size*.42,catY+size,size,foundBell,goal);
+    scoreSlip(ctx,host.art,finalCat,width/2,sy,age,still);
     text(ctx,words.score+'  '+game.state.score,width/2,sy,23,courtyardInk.cream,'center',650);
     const nextBasket=level.number===8&&progress.growth.cleared===8?'再过一关，给猫摆上'+decorations[2]:'';
-    const resultLine=rewardText || nextBasket || (bestReveal?'':game.state.continued?'这次有猫咪帮忙':'收得干干净净');
+    const resultLine=(level.number===9&&!progress.owned.includes(1)?'睡篮已摆好 · 第 20 关花花来作伴':rewardText==='日券 ×1'&&progress.growth.cleared<40?'招募券已存好，第 40 关可用':rewardText.includes('章券')&&progress.growth.cleared<40?
+      rewardText+'（第 40 关寻访用）':rewardText) || bestMessage || nextBasket || (bestReveal?'':game.state.continued?'这次有猫咪帮忙':'收得干干净净');
     if(resultLine)text(ctx,resultLine,width/2,sy+27,13,courtyardInk.dim);
-    if(nextBasket&&rewardText)text(ctx,nextBasket,width/2,sy+48,12,courtyardInk.gold);
+    const keepsake=keepsakeHint(level.number);
+    if(game.state.paw){
+      const x=width/2+67,y=top+115;
+      halo(ctx,x,y,18);paw(ctx,x,y,10,true);
+      petDetail(ctx,0,progress.reducedMotion?800:clock%2300,width/2+size*.4,catY+size*.24,progress.reducedMotion);
+    }
+    if(memory)text(ctx,'和'+catNames[cat!]+'回猫屋 · '+memoryLabel(memory.action),width/2,sy+48,12,courtyardInk.gold);
+    else if(game.state.paw&&!keepsake)text(ctx,'金爪章已收好',width/2,sy+48,13,courtyardInk.gold);
+    else if(keepsake)text(ctx,keepsake,width/2,sy+48,12,courtyardInk.gold);
+    else if(bestMessage&&rewardText)text(ctx,bestMessage,width/2,sy+48,12,courtyardInk.gold);
+    else if(starTarget(level,rating))text(ctx,starTarget(level,rating),width/2,sy+48,12,courtyardInk.gold);
+    else if(nextBasket&&rewardText)text(ctx,nextBasket,width/2,sy+48,12,courtyardInk.gold);
     else if(bestReveal)text(ctx,'一次最多揭开 '+bestReveal+' 张',width/2,sy+(resultLine?48:29),12,courtyardInk.gold);
     const nextLabel=game.state.dailyReview?(growthToday().dailyGranted?words.home:'再重温一关'):
-      gift?'和花花一起连':level.number===72?'去屋顶看星星':words.next;
-    add('next',nextLabel,{x:22,y:primaryY,w:width-44,h:54},true);
+      gift?'和花花一起连':level.number===72?!rewardRoomVisited?'去屋顶看星星':'开启再访篇':level.number===140?'回猫屋看看':words.next;
+    const roomFirst=!rewardRoomVisited&&!game.state.dailyReview&&(foundBell||level.number===24);
+    add(roomFirst?(foundBell?'bell-room':'lamp-room'):'next',roomFirst?(foundBell?'把风铃挂到窗边':'把台灯带回书桌'):nextLabel,{x:22,y:primaryY,w:width-44,h:54},true);
     const footer=height-bottom-58;
-    const roomLink=foundBell?['bell-room','去猫屋看风铃']:level.number===9?['basket-room','去猫屋看睡篮']:
+    const roomLink=light>=0&&!memory?['visit-light','去看'+alternateLight[light]]:gift?['meet-flower','陪花花听风铃']:foundBell?['bell-room','去猫屋看风铃']:level.number===9?['basket-room','去猫屋看睡篮']:
       level.number===6?['plant-room','去猫屋看花盆']:level.number===3?['curtain-room','去猫屋拉窗帘']:
-      level.number===15?['pencil-room','去书桌拨笔']:undefined;
-    if(roomLink&&nextLabel===words.home)link(roomLink[0],roomLink[1],{x:22,y:footer,w:width-44,h:44});
-    else if(roomLink){
+      level.number===15?['pencil-room','去书桌拨笔']:level.number===24?['lamp-room','去书桌点灯']:
+      level.number===35&&!memory?['reward-play','去追毛线球']:level.number===50&&!memory?['reward-play',progress.growth.cleared===50?'和猫玩茶笺':'去茶室听一听']:
+      goal?.kind==='dismantle'&&!memory?['reward-play','去屋顶追星光']:undefined;
+    const recruitIndex=recruitMilestones.indexOf(level.number);
+    const recruitCat=(recruitIndex+2) as CatId;
+    const canMeet=recruitIndex>=0&&!progress.owned.includes(recruitCat)&&availableCats(progress.growth).includes(recruitCat);
+    if(roomFirst){
+      link('home',words.home,{x:22,y:footer,w:width/2-22,h:44});
+      link('next',words.next,{x:width/2,y:footer,w:width/2-22,h:44});
+    }
+    else if(roomLink&&!canMeet&&nextLabel===words.home)link(roomLink[0],roomLink[1],{x:22,y:footer,w:width-44,h:44});
+    else if(roomLink&&!canMeet){
       link('home',words.home,{x:22,y:footer,w:width/2-22,h:44});
       link(roomLink[0],roomLink[1],{x:width/2,y:footer,w:width/2-22,h:44});
-    }else if(nextLabel!==words.home)link('home',words.home,{x:22,y:footer,w:width-44,h:44});
+    }else if(nextLabel!==words.home){
+      link('home',words.home,{x:22,y:footer,w:width/2-22,h:44});
+      link(canMeet?'reward-recruit':memory?'result-memory':rating<3?'retry-stars':'levels',canMeet?'去寻访'+catNames[recruitCat]:memory?'去留下回忆':rating<3?'再试一次拿星':'选择关卡',{x:width/2,y:footer,w:width/2-22,h:44});
+    }
   }
   function levelsScreen(){
     drawMenu();
-    heading(sceneNames[chapter],'第 '+(chapter+1)+' 章   ·   已完成 '+progress.growth.cleared+' / 72 关');
+    const catalog=journeyPage?journeyLevels:campaignLevels;
+    const chapterLevels=catalog.slice(chapter*12,chapter*12+12);
+    const mastery=chapterMastery(chapterLevels,progress.records);
+    const titles=host.art.roomTitles,tw=Math.min(185,width-164),th=tw*88/288;
+    if(titles)ctx.drawImage(titles,chapter%2*288,Math.floor(chapter/2)*88,288,88,(width-tw)/2,top+31-th/2,tw,th);
+    else courtyardTitle(ctx,sceneNames[chapter],width/2,top+31,Math.min(35,width*.088));
+    const masteryLine='本章星星 '+mastery.earned+' / '+mastery.total;
+    text(ctx,masteryLine,width/2,top+70,13,courtyardInk.gold,'center',650);
+    for(const side of [-1,1])star(ctx,width/2+side*73,top+69,6.5,true,true);
     link('chapter-prev','上一章',{x:8,y:top+9,w:65,h:44},chapter===0);
     link('chapter-next','下一章',{x:width-73,y:top+9,w:65,h:44},chapter===5);
-    const gap=10,w=(width-54)/3,h=Math.min(94,(height-top-bottom-195)/4),start=top+102;
-    campaignLevels.slice(chapter*12,chapter*12+12).forEach((level,i)=>{
+    link('levels-main','初遇篇 · 1—72',{x:22,y:top+88,w:width/2-22,h:44},false);
+    link('levels-journey',progress.growth.cleared<72?'再访篇 · 72关后':'再访篇 · 73—140',{x:width/2,y:top+88,w:width/2-22,h:44},progress.growth.cleared<72);
+    ctx.fillStyle=courtyardInk.gold;ctx.fillRect(journeyPage?width/2+12:34,top+129,width/2-46,2);
+    const gap=10,w=(width-54)/3,h=Math.min(108,(height-top-bottom-237)/4),start=top+144;
+    const cleared=journeyPage?totalCleared(progress.growth):progress.growth.cleared;
+    chapterLevels.forEach((level,i)=>{
       const r={x:17+i%3*(w+gap),y:start+Math.floor(i/3)*(h+10),w,h};
-      const locked=level.number>progress.growth.cleared+1,current=level.number===progress.growth.cleared+1;
-      courtyardPanel(ctx,r,locked?'muted':current?'selected':'normal');
-      text(ctx,String(level.number),r.x+w/2,r.y+h*.34,26,locked?'#b9b0a1':current?courtyardInk.gold:courtyardInk.cream,'center',700);
-      const record=progress.records[level.id];if(record)for(let s=0;s<3;s++)star(ctx,r.x+w/2+(s-1)*12,r.y+h-11,4,s<record.stars);
-      text(ctx,locked?'待解锁':current?'当前关':'已收好',r.x+w/2,r.y+h*.63,12,locked?'#b9b0a1':courtyardInk.dim);
-      controls.push({id:'level:'+level.id,label:'第 '+level.number+' 关 '+level.label,...r,disabled:locked});
+      const locked=level.number>cleared+1,current=level.number===cleared+1;
+      const event=milestoneAt(level.number,progress.owned),reward=event?.label;
+      const stage=level.stages[0],puzzle=stage.board.puzzle,record=progress.records[level.id];
+      const title=puzzle?puzzleNames[puzzle.kind]:stage.goal?copyForGoal(stage.goal).title:stage.label??level.label;
+      if(i%3){
+        ctx.fillStyle=locked?'#af916174':'#f1c172';ctx.fillRect(r.x-gap,r.y+h/2-1,gap,2);
+        if(!locked)glint(ctx,r.x-gap/2,r.y+h/2,3.5);
+      }
+      levelPaper(ctx,host.art,r,current,locked,!!event);
+      if(event){
+        milestoneIcon(ctx,host.art,event,r.x+w*.16,r.y+h*.25,Math.min(30,w*.24));
+      }
+      const numberSize=w<100&&level.number>99?22:26;
+      text(ctx,String(level.number),r.x+w/2,r.y+h*.34,numberSize,locked?event?'#f0d9b5':'#adadad':current?'#893117':'#47312e','center',750);
+      if(!locked&&pawTask(level)){
+        const x=r.x+w-13,y=r.y+13;
+        ctx.fillStyle=record?.paw?'#994b25':'#554644';ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();
+        paw(ctx,x,y,7,!!record?.paw);
+      }
+      if(record)for(let s=0;s<3;s++)star(ctx,r.x+w/2+(s-1)*16,r.y+h-11,6.5,s<record.stars,'paper');
+      const description=locked?reward:current&&!puzzle&&!stage.goal?'当前关':title;
+      if(description)text(ctx,description,r.x+w/2,r.y+h*(record?.605:.69),12,locked?'#ffda9b':'#663e25','center',600);
+      controls.push({id:'level:'+level.id,label:'第 '+level.number+' 关 '+title+(reward?'，'+reward:'')+(record?'，'+record.stars+' 星，最高 '+record.score+' 分':'')+(locked?'，待解锁':current?'，当前关':''),...r,disabled:locked});
     });
-    link('back','返回',{x:22,y:height-bottom-53,w:width-44,h:44});
+    if(mastery.next){
+      link('back','返回',{x:22,y:height-bottom-53,w:width/2-22,h:44});
+      add('mastery:'+mastery.next.id,'补星 · 第 '+mastery.next.number+' 关',{x:width/2,y:height-bottom-53,w:width/2-22,h:44},true,false,15);
+    }else link('back','返回',{x:22,y:height-bottom-53,w:width-44,h:44});
   }
   function catsScreen(){
     drawMenu();
-    heading(words.cats,'已拥有 '+progress.owned.length+' / 8');
-    const gap=10,w=(width-54)/2,h=Math.min(138,(height-top-bottom-184)/4),start=top+92;
+    const bound=game?.state.phase!=='won'?game?.state.companionAtStart:undefined;
+    heading(words.cats,bound!==undefined&&bound!==progress.companion?'本局回忆记给'+catNames[bound]+'，新局跟随选中猫':catNames[progress.companion]+' · '+catActs[progress.companion]);
+    link('album','旅行册 ›',{x:width-91,y:top+11,w:83,h:44});
+    const gap=10,w=(width-54)/2,h=Math.min(163,(height-top-bottom-184)/4),start=top+92;
+    const upcoming=catNames.findIndex((_,i)=>!progress.owned.includes(i as CatId));
     catNames.forEach((name,index)=>{
       const id=index as CatId,owned=progress.owned.includes(id),r={x:22+index%2*(w+gap),y:start+Math.floor(index/2)*(h+8),w,h};
       const current=progress.companion===id;
-      courtyardPanel(ctx,r,current?'selected':owned?'normal':'muted');ctx.save();ctx.globalAlpha=owned?1:.36;
-      courtyardCat(ctx,host.art,id,{x:r.x+12,y:r.y-2,w:w-24,h:h-35});ctx.restore();
-      text(ctx,name,r.x+w/2,r.y+h-24,14,owned?courtyardInk.cream:'#c5bba8');
-      text(ctx,current?words.accompanyActive:owned?words.accompany:words.unowned,r.x+w/2,r.y+h-9,11,current?courtyardInk.gold:courtyardInk.dim);
-      controls.push({id:'cat:'+id,label:name+' '+(owned?words.accompany:words.unowned),...r,disabled:!owned,pressed:progress.companion===id});
+      const unlock=id===1?flowerGiftLevel:recruitMilestones[id-2];
+      const label=current?words.accompanyActive:owned?words.accompany:
+        id===1?'第 '+flowerGiftLevel+' 关相遇':
+          unlock?totalCleared(progress.growth)<unlock?'第 '+unlock+' 关开放':'可以寻访':'后续开放';
+      const next=index===upcoming;
+      const memories=countMemories(progress.memories,id);
+      portrait(ctx,host.art,r,id,owned,next,current,name,label,memories);
+      controls.push({id:'cat:'+id,label:name+' '+label+(owned?'，回忆 '+memories+'/3，'+catActs[id]:''),...r,disabled:!owned,pressed:current});
     });
-    link('back','返回',{x:22,y:height-bottom-53,w:(width-44)/2,h:44});
-    add('recruit','寻访猫咪',{x:width/2,y:height-bottom-53,w:width/2-22,h:44},true,false,16);
+    const slot=(width-44)/3;
+    link('back','返回',{x:22,y:height-bottom-53,w:slot,h:44});
+    link('memories','回忆册',{x:22+slot,y:height-bottom-53,w:slot,h:44});
+    add('recruit',progress.owned.length===8?'八猫合照':'寻访猫咪',{x:22+slot*2,y:height-bottom-53,w:slot,h:44},true,false,14);
+  }
+  function memoriesScreen(){
+    drawMenu();
+    const name=catNames[memoryCat],age=clock-petAt,count=countMemories(progress.memories,memoryCat);
+    const cleared=totalCleared(progress.growth),available=readyBits(progress.memories,memoryCat,cleared);
+    heading(name+'的回忆',age<2300?name+catLines[memoryCat]:count===3?'3 / 3 段 · 专属窝垫已铺好':'已留下 '+count+' / 3 段 · 集齐获得专属窝垫');
+    const r={x:width/2-44,y:top+89,w:88,h:88};
+    if(count===3)cushion(ctx,memoryCat,width/2,r.y+79,.72);
+    const pose=petPose(memoryCat,age,progress.reducedMotion);
+    ctx.save();ctx.translate(width/2+pose.x*.45,r.y+77+pose.y*.35);ctx.rotate(pose.angle);ctx.scale(pose.size,pose.size);
+    const poseRect={x:-44,y:-77,w:88,h:88};
+    if(!actionCat(ctx,host.art,memoryCat,poseRect,age/1640,progress.reducedMotion))courtyardCat(ctx,host.art,memoryCat,poseRect);
+    ctx.restore();
+    petDetail(ctx,memoryCat,age,width/2+33,r.y+20,progress.reducedMotion);
+    controls.push({id:'memory-pet',label:'摸摸'+name,...r});
+    link('memory-prev','‹ 换一只',{x:18,y:top+109,w:92,h:44},progress.owned.length<2);
+    link('memory-next','换一只 ›',{x:width-110,y:top+109,w:92,h:44},progress.owned.length<2);
+    const space=height-top-bottom-259,h=Math.min(118,space/3),gap=Math.min(16,Math.max(8,(space-h*3)/4));
+    routesFor(progress.memories,memoryCat).forEach((route,i)=>{
+      const saved=!!((progress.memories?.[memoryCat]?.savedMask??0)&(1<<i)),ready=!!(available&(1<<i));
+      const locked=!ready&&route.level>cleared+(route.home?0:1);
+      const r={x:21,y:top+186+i*(h+gap),w:width-42,h};
+      courtyardPanel(ctx,r,locked?'muted':saved?'selected':'normal');
+      const status=locked?'第 '+route.level+' 关开启':saved?'回看  ›':ready?'去猫屋  ›':'带'+name+'去第 '+route.level+' 关  ›';
+      const size=Math.min(h-32,r.w*.23),tx=r.x+size+26;
+      memoryPrint(ctx,host.art,memoryCat,route,r.x+13,r.y+(h-size)/2,size,saved);
+      text(ctx,route.title,tx,r.y+h*.24,Math.min(18,r.w*.059),courtyardInk.cream,'left',650);
+      text(ctx,sceneNames[route.chapter]+' · '+memoryLabel(route.action),tx,r.y+h*.51,12,courtyardInk.dim,'left');
+      text(ctx,status,r.x+r.w-15,r.y+h*.78,13,courtyardInk.gold,'right',650);
+      controls.push({id:'memory:'+i,label:route.title+'，'+(saved?'已留下，':ready?'回猫屋留下回忆，':'')+status,...r,disabled:locked});
+    });
+    link('memories-back','返回图鉴',{x:22,y:height-bottom-53,w:width-44,h:44});
+  }
+  function roomCount(){
+    if(hasTeaNote())return '茶笺已收好';
+    const placed=placedDecor(roomChapter+1),ready=roomChapter===0?host.art.roomProps:host.art.laterRoomProps;
+    return (!ready&&placed?'已收集 ':'已摆 ')+placed+' / 4 件';
   }
   function roomScreen(){
     const first=roomChapter*4,placed=placedDecor(roomChapter+1);
+    const atlasKey=roomChapter===0?'roomProps':'laterRoomProps';
+    const propsReady=!!host.art[atlasKey];
     drawCourtyard('room',roomChapter+1);
-    if(roomChapter===0&&placed>=1){
+    const live=!progress.reducedMotion&&!!host.art[roomKeys[roomChapter]];
+    if(live)roomAir(ctx,roomChapter+1,width,height,clock,false);
+    if(propsReady&&roomChapter===0&&placed>=1){
       ctx.fillStyle='rgba(32,34,47,'+(1-curtainProgress())*.24+')';
       ctx.fillRect(0,0,width,height);
     }
     const margin=20,ledgerWidth=width-margin*2,footer=height-bottom-53;
-    const ledgerY=footer-70;
-    const hasBasket=roomChapter===0&&placed>=3,hasChime=roomChapter===0&&placed===4;
+    const extra=Math.min(32,Math.max(0,(height-top-bottom-590)*.21));
+    const ledgerY=footer-70-extra,slotHeight=60+extra;
+    const hasBasket=propsReady&&roomChapter===0&&placed>=3,hasChime=propsReady&&roomChapter===0&&placed===4;
     const shelf=Math.min(ledgerY-28,height*.681);
     const scene=drawRoomProps(roomChapter+1,shelf);
-    courtyardTitle(ctx,sceneNames[roomChapter],width/2,top+43,Math.min(width*.115,49));
-    text(ctx,'已摆 '+placed+' / 4 件',width/2,top+81,13,courtyardInk.gold,'center',650);
+    if(live)roomAir(ctx,roomChapter+1,width,height,clock,true);
+    const captionY=Math.min(shelf+52,ledgerY-14);
+    const shade=ctx.createLinearGradient(0,captionY-23,0,captionY+24);
+    shade.addColorStop(0,'#17152600');shade.addColorStop(.5,'#151324bd');shade.addColorStop(1,'#15132400');
+    ctx.fillStyle=shade;ctx.fillRect(0,captionY-23,width,47);
+    if(top+90>height*.13){
+      const band=ctx.createLinearGradient(0,0,0,top+145);
+      band.addColorStop(0,'#111c2b00');band.addColorStop(.61,'#111c2b8a');band.addColorStop(1,'#111c2b00');
+      ctx.fillStyle=band;ctx.fillRect(0,0,width,top+145);
+    }
+    const titles=host.art.roomTitles,tw=Math.min(210,width*(roomChapter===5 ? .5 : .56)),th=tw*88/288;
+    const cx=width*(roomChapter===0&&placed ? .55 : .5);
+    if(titles){
+      ctx.save();ctx.shadowColor='#170f1cba';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
+      ctx.drawImage(titles,roomChapter%2*288,Math.floor(roomChapter/2)*88,288,88,cx-tw/2,top+35-th/2,tw,th);
+      ctx.restore();
+    }else courtyardTitle(ctx,sceneNames[roomChapter],cx,top+39,Math.min(width*.11,47));
+    const cat=progress.companion,waiting=waitingRoute(cat),here=waitingRoute(cat,roomChapter);
+    const light=totalCleared(progress.growth)>=lightLevel(roomChapter),alt=!!((progress.roomLight??0)&(1<<roomChapter));
+    if(light){
+      const label=alt?'切回原景':alternateLight[roomChapter];
+      const r={x:width-106,y:top+61,w:96,h:44};
+      courtyardPanel(ctx,{...r,y:r.y+7,h:30},alt?'selected':'normal');
+      text(ctx,label,r.x+48,r.y+22,13,courtyardInk.gold,'center',650);
+      controls.push({id:'room-light',label:'切换到'+label,pressed:alt,...r});
+    }
+    if(waiting&&!here){
+      const r={x:12,y:top+61,w:width-(light?125:24),h:44};
+      link('room-story','下一段 · '+waiting.title+' ›',r);
+    }else text(ctx,alt?alternateLight[roomChapter]:roomCount(),width/2,top+81,13,courtyardInk.gold,'center',650);
     function propControl(id:string,label:string,bounds:Rect,pressed?:boolean){
       const w=Math.max(44,bounds.w*scene.scale),h=Math.max(44,bounds.h*scene.scale);
-      controls.push({id,label,pressed,x:scene.x+(bounds.x+bounds.w/2)*scene.scale-w/2,
+      controls.push({id,label,pressed,x:Math.max(0,Math.min(width-w,scene.x+(bounds.x+bounds.w/2)*scene.scale-w/2)),
         y:scene.y+(bounds.y+bounds.h/2)*scene.scale-h/2,w,h});
     }
-    if(roomChapter===0&&placed>=1){
+    const rx=scene.center;
+    if(!hasBasket||basketProgress()<1)propControl('pet','摸摸'+catNames[progress.companion],{x:rx-48,y:hasChime?98:150,w:100,h:hasChime?141:89});
+    if(!placed&&roomChapter<=1)text(ctx,roomReaction()||'摸摸'+catNames[progress.companion],width/2,captionY,13,courtyardInk.cream,'center',650);
+    if(propsReady&&roomChapter===0&&placed>=1){
       const open=curtain?.to===1;
-      const drape=curtainHeight();
-      propControl('room-curtain',open?'拉回窗帘':'拉开窗帘',
-        {...curtainBounds,w:curtainBounds.w*(1-.62*curtainProgress()),
-          y:216+(curtainBounds.y-216)*drape,h:curtainBounds.h*drape},open);
+      propControl('room-curtain',open?'拉回窗帘':'拉开窗帘',scene.handle,open);
       if(placed>=2)propControl('room-plant','小花盆，让'+catNames[progress.companion]+'闻一下',flowerpotBounds);
-      const message=roomReaction()||(placed===1?'点一下窗帘':placed===2?'点窗帘或花盆':'点窗台上的摆件');
-      text(ctx,message,width/2,Math.min(shelf+36,ledgerY-12),13,courtyardInk.cream,'center',650);
+      const message=roomReaction()||(roomReturn==='result'&&game?.state.levelId==='12'&&placed===4?'找回的风铃挂好了，点一下':
+        placed===3&&!progress.owned.includes(1)?'第 20 关花花来作伴，先试试睡篮':
+        placed===1?'点一下窗帘':placed===2?'点窗帘或花盆':'点窗台上的摆件');
+      text(ctx,message,width/2,captionY,13,courtyardInk.cream,'center',650);
     }
     if(hasBasket){
       const catName=catNames[progress.companion],done=basketProgress()===1;
@@ -854,79 +1697,228 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         pressed:basketAt!==undefined,x:scene.x+bounds.x*scene.scale,y:scene.y+bounds.y*scene.scale,
         w:bounds.w*scene.scale,h:Math.max(44,bounds.h*scene.scale)});
     }
-    if(hasChime)propControl('room-chime','拨响风铃',windChimeBounds);
-    if(roomChapter===1&&placed>=1){
+    if(hasBasket&&basketProgress()===1)propControl('pet','摸摸'+catNames[progress.companion],{x:rx-35,y:141,w:70,h:66});
+    if(hasChime)propControl('room-chime','拨响风铃',scene.bell);
+    if(propsReady&&roomChapter===1&&placed>=1){
       propControl('room-pencil','笔筒，让'+catNames[progress.companion]+'拨一下笔',pencilPotBounds);
-      text(ctx,roomReaction()||'点一下笔筒',width/2,Math.min(shelf+36,ledgerY-12),13,courtyardInk.cream,'center',650);
+      if(placed===4)propControl('room-lamp',lamp?.to===1?'关掉小台灯':'点亮小台灯',deskLampBounds,lamp?.to===1);
+      text(ctx,roomReaction()||(placed===4?'点一下台灯，让猫陪你坐坐':'点一下笔筒'),width/2,captionY,13,courtyardInk.cream,'center',650);
     }
-    courtyardPanel(ctx,{x:margin,y:ledgerY,w:ledgerWidth,h:60});
-    ctx.fillStyle='#d6bb8361';
-    for(let i=1;i<4;i++)ctx.fillRect(margin+i*ledgerWidth/4,ledgerY+11,1,38);
-    const slot=ledgerWidth/4,actions:readonly RoomPropAction[]|undefined=roomPropActions[roomChapter];
-    decorations.slice(first,first+4).forEach((label,i)=>{
-      const needed=(first+i+1)*3,owned=i<placed;
-      const x=margin+i*slot,center=x+slot/2;
-      const action=owned?actions?.[i]:undefined;
-      const rested=action==='room-basket'&&basketProgress()===1;
-      const pressed=action==='room-curtain'?curtain?.to===1:action==='room-basket'?basketAt!==undefined:undefined;
-      if(action && (pressed||roomCue?.id===action&&clock-roomCue.at<640)){
-        ctx.fillStyle='#efcd8e28';ctx.fillRect(x+3,ledgerY+6,slot-6,48);
+    if(hasTeaNote()){
+      propControl('room-note','拨一拨茶笺',teaNoteBounds);
+      text(ctx,roomReaction()||'点点茶笺，逗逗'+catNames[progress.companion],width/2,captionY,13,courtyardInk.cream,'center',650);
+    }else if(propsReady&&roomChapter){
+      for(let i=0;i<placed;i++){
+        const action=roomPropActions[roomChapter][i];
+        if(action==='room-lamp'||action==='room-pencil')continue;
+        const r=propRect(roomChapter+1,i),w=Math.max(44/scene.scale,Math.min(65,r.w*.58));
+        let cx=r.x+r.w/2,cy=r.y+r.h/2;
+        if(roomChapter===4&&i===0)cy=251;
+        if(roomChapter===4&&i===1)cy=199;
+        if(roomChapter===2&&i===3){cx=119;cy=185;}
+        if(roomChapter===1&&i===2)cx=259;
+        if((roomChapter===2&&i===1)||(roomChapter===5&&i===2))cy=258;
+        const h=Math.max(44/scene.scale,Math.min(51,r.h*.72));
+        propControl(action,'点一下'+decorations[first+i],{x:cx-w/2,y:cy-h/2,w,h});
       }
-      text(ctx,label,center,ledgerY+20,Math.min(15,ledgerWidth/21),courtyardInk.cream,'center',650);
-      const status=action==='room-curtain'&&pressed?'点按拉回':rested?'猫窝好了':
-        action?'点按互动':owned?'已摆好':'第 '+needed+' 关';
-      text(ctx,status,center,ledgerY+42,11,action?courtyardInk.gold:courtyardInk.dim);
-      if(action){
-        controls.push({id:'room-item-'+action.slice('room-'.length),label:label+'，'+status,pressed,x,y:ledgerY,w:slot,h:60});
+      if(roomChapter>1)text(ctx,roomReaction()||(placed?'点点摆件，逗逗'+catNames[progress.companion]:'摸摸'+catNames[progress.companion]),width/2,captionY,13,courtyardInk.cream,'center',650);
+    }
+    if(placed&&!propsReady&&host.scenery){
+      if(host.scenery.missing.has(atlasKey)){
+        add('retry-art','摆件没加载好，点此重试',{x:margin,y:ledgerY,w:ledgerWidth,h:56},false,false,15);
+      }else text(ctx,'正在摆放…',width/2,ledgerY+30,15,courtyardInk.cream);
+    }else {
+      const wash=ctx.createLinearGradient(0,ledgerY-8,0,footer+4);
+      wash.addColorStop(0,'#131c2800');wash.addColorStop(.36,'#121b2bc7');wash.addColorStop(1,'#131c2880');
+      ctx.fillStyle=wash;ctx.fillRect(0,ledgerY-8,width,slotHeight+22);
+      ctx.fillStyle='#e2b46b69';ctx.fillRect(margin,footer-4,ledgerWidth,1);
+      glint(ctx,width/2,footer-4,3.6);
+      const slot=ledgerWidth/4,actions:readonly (MemoryAction|undefined)[]|undefined=roomPropActions[roomChapter];
+      const focus=guidedAction??here?.action;
+      // 光点指向真实摆件，位置随窗帘把手和摆件触区移动，不拦截触摸。
+      const since=clock-roomEnteredAt,age=roomCue?clock-roomCue.at:Infinity;
+      const firstHint=!roomCue&&petAt<roomEnteredAt&&since<3200?actions?.[placed-1]:undefined;
+      const target=age<650?roomCue?.id:focus??firstHint;
+      const hot=target&&controls.find(c=>c.id===target);
+      if(hot){
+        const dx=hot.x+hot.w*.72,dy=Math.max(top+115,hot.y+hot.h*.17);
+        const still=progress.reducedMotion;
+        const pulse=still?0:Math.sin(since/230);
+        const size=still?6:age<650?9*(1-age/650):6+1.8*pulse;
+        const sy=dy-(!still&&age<650?16*age/650:0);
+        if(!still)halo(ctx,dx,sy,2.3*size,'#ffb535');
+        glint(ctx,dx,sy,size);glint(ctx,dx-7,sy+5,size*.47);
       }
-    });
+      decorations.slice(first,first+4).forEach((label,i)=>{
+        const needed=(first+i+1)*3,owned=i<placed;
+        const x=margin+i*slot,center=x+slot/2;
+        const action=owned&&propsReady?actions?.[i]:undefined;
+        const rested=action==='room-basket'&&basketProgress()===1;
+        const pressed=action==='room-curtain'?curtain?.to===1:action==='room-basket'?basketAt!==undefined:action==='room-lamp'?lamp?.to===1:undefined;
+        const story=action&&action===focus;
+        const fresh=action&&roomCue?.id===action&&age<650,lit=story||pressed||fresh;
+        const thumbY=ledgerY+12+extra/2;
+        const lift=fresh&&!progress.reducedMotion?hop(age,4):0;
+        if(i){
+          ctx.fillStyle='#d6bb834a';ctx.fillRect(x,ledgerY+15+extra,1,37);
+        }
+        if(lit){
+          halo(ctx,center,thumbY,slot*.49,'#f2a74c');
+          ctx.fillStyle=courtyardInk.gold;ctx.fillRect(x+14,ledgerY+slotHeight+3,slot-28,2);
+          if(story)glint(ctx,center+17,thumbY-5,5);
+        }
+        ctx.save();ctx.globalAlpha=owned?1:.45;
+        paintLevelProp(ctx,host.art,roomChapter,i,center,thumbY-lift,21+extra*.83);
+        ctx.restore();
+        text(ctx,label,center,ledgerY+34+extra,Math.min(14,ledgerWidth/21),owned?courtyardInk.cream:'#c8bba9','center',650);
+        const status=story?'留下回忆':action==='room-curtain'&&pressed?'点按拉回':action==='room-lamp'&&pressed?'点按关灯':rested?'猫窝好了':
+          action?lights&&['room-lights','room-glow'].includes(action)?'熄灯':propVerbs[first+i]:owned?propsReady?'已摆好':'待显示':'第 '+needed+' 关';
+        text(ctx,status,center,ledgerY+52+extra,12,action?courtyardInk.gold:courtyardInk.dim);
+        if(action){
+          controls.push({id:'room-item-'+action.slice('room-'.length),label:label+'，'+status,pressed,x,y:ledgerY,w:slot,h:slotHeight});
+        }
+      });
+    }
     const third=ledgerWidth/3;
     link('room-prev','‹ 上一处',{x:margin,y:footer,w:third,h:44},!roomChapter);
-    link('room-back',roomReturn==='result'?'返回结算':words.home,{x:margin+third,y:footer,w:third,h:44});
+    link('room-back',roomReturn==='result'?'返回结算':roomReturn==='memories'?'返回回忆册':roomReturn==='recruit'?'返回寻访':words.home,{x:margin+third,y:footer,w:third,h:44});
     link('room-next','下一处 ›',{x:margin+third*2,y:footer,w:third,h:44},roomChapter===5);
   }
+  function recruitBack(){
+    const y=height-bottom-54;
+    link('recruit-back',recruitReturn==='result'?'返回结算':'返回图鉴',{x:22,y,w:paperGift?width/2-22:width-44,h:44});
+    if(paperGift)link('album','看花灯相纸 ›',{x:width/2,y,w:width/2-22,h:44});
+  }
   function recruitScreen(){
+    if(progress.owned.length===8&&arrival===undefined){
+      drawCourtyard('room',6);
+      const earned=goldCount(progress.records);
+      heading('全家福','金爪章 '+earned+' 枚   ·   回忆 '+countMemories(progress.memories)+' / 24');
+      const scale=Math.min(width/360,(height-top-bottom-202)/245);
+      const y=Math.min(height-bottom-128,height*.69),x=width/2;
+      ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+      halo(ctx,0,-87,167,'#ffd988');
+      roofStep(ctx,host.art,-width/scale/2,-85,width/scale,85);
+      roofStep(ctx,host.art,-width/scale/2,0,width/scale,42);
+      for(const [i,id] of ([4,5,6,3,2,0,1,7] as CatId[]).entries()){
+        const cx=-123+i%4*82,feet=i<4?-85:0;
+        const age=id===portraitCat?clock-petAt:-1;
+        const pose=petPose(id,age,progress.reducedMotion);
+        ctx.save();ctx.translate(cx+pose.x*.4,feet+pose.y*.5);ctx.rotate(pose.angle);
+        ctx.save();ctx.translate(0,id===0?0:-10);ctx.scale(1,.12);ctx.fillStyle='#17182a80';ctx.beginPath();ctx.arc(0,0,40,0,Math.PI*2);ctx.fill();ctx.restore();
+        const d=103*pose.size;
+        const spot={x:-d/2,y:-d,w:d,h:d};
+        if(!actionCat(ctx,host.art,id,spot,age/1640,progress.reducedMotion))courtyardCat(ctx,host.art,id,spot);
+        ctx.restore();
+        petDetail(ctx,id,age,cx+25,feet-91,progress.reducedMotion);
+        controls.push({id:'portrait:'+id,label:'摸摸'+catNames[id],x:x+(cx-40)*scale,y:y+(feet-73)*scale,w:80*scale,h:72*scale});
+      }
+      ctx.restore();
+      text(ctx,clock-petAt<2300?catNames[portraitCat]+catLines[portraitCat]:'点点猫咪，和它们打招呼',x,y+38,14,courtyardInk.cream);
+      link('recruit-back','返回图鉴',{x:22,y:height-bottom-54,w:width-44,h:44});
+      return;
+    }
     drawMenu();
     const g=growthToday(),available=availableCats(g),missing=available.filter(id=>!progress.owned.includes(id));
-    heading('寻访猫咪','招募券 '+g.tickets+' 张     爪印 '+g.paws+' 枚');
-    const row=Math.max(44,Math.min(50,(height-top-bottom-301)/6));
-    courtyardPanel(ctx,{x:22,y:top+80,w:width-44,h:row*6});
+    if(arrival!==undefined){
+      const name=catNames[arrival],age=clock-arrivalAt,still=progress.reducedMotion;
+      heading(name+'到家啦',paperGift?'旅行册里多了一张花灯相纸':undefined);
+      const x=width/2,feet=Math.min(height*.67,height-bottom-198);
+      const size=Math.max(48,Math.min(width*.72,height*.36,(feet-top-96)/(arrival===7?1.2:1)));
+      halo(ctx,x,feet-size*.36,size*.7,'#f1b865');
+      ctx.save();ctx.translate(x,feet);ctx.scale(1,.12);
+      halo(ctx,0,0,size*.53,'#21151a');ctx.restore();
+      const bounds={x:x-size/2,y:feet-size,w:size,h:size};
+      if(!actionCat(ctx,host.art,arrival,bounds,still?.5:age/1580,still))
+        courtyardCat(ctx,host.art,arrival,{...bounds,y:feet-size*.92},still?0:blink(arrival,age-1580));
+      if(!still)petDetail(ctx,arrival,age,x+size*(arrival===3?.39:-.42),feet-size*(arrival===3?.81:.64),false);
+      controls.push({id:'pet-arrival',label:'摸摸'+name,...bounds});
+      text(ctx,['','','墨墨探出头，悄悄看你','阿狸举起爪子，等你击掌','团团翻了个身，露出小肚皮','点点追着亮光跑过来','银豆叼来一颗小星星','糯糯张开爪子，要抱抱'][arrival],
+        x,feet+35,15,courtyardInk.cream);
+      add('greet','带'+name+'去猫屋',{x:26,y:height-bottom-130,w:width-52,h:54},true);
+      recruitBack();
+      return;
+    }
+    const size=height-top-bottom,compact=size<552;
+    const summary='招募券 '+g.tickets+' 张     爪印 '+g.paws+' 枚';
+    if(compact){
+      courtyardTitle(ctx,'寻访猫咪',width/2,top+22,27);
+      text(ctx,summary,width/2,top+51,13,courtyardInk.gold);
+    }else heading('寻访猫咪',summary);
+    const first=top+(compact?64:80),y=height-bottom-(compact?152:172);
+    const row=Math.min(50,(y-first-28)/6);
+    courtyardPanel(ctx,{x:22,y:first,w:width-44,h:row*6});
     for(let i=0;i<6;i++){
-      const id=(i+2) as CatId,y=top+80+i*row;
+      const id=(i+2) as CatId,y=first+i*row;
       if(i){ctx.fillStyle='#d6bd8740';ctx.fillRect(32,y,width-64,1);}
       catFace(ctx,host.art,id,{x:29,y:y+4,w:row-8,h:row-8});
       text(ctx,catNames[id],40+row,y+row/2,16,courtyardInk.cream,'left');
       if(missing.includes(id)&&g.paws>=3)link('redeem:'+id,'3 枚爪印兑换',{x:width-145,y,w:120,h:row});
-      else text(ctx,progress.owned.includes(id)?'已相遇':available.includes(id)?'可以寻访':'第 '+milestones[i]+' 关开放',width-36,y+row/2,13,courtyardInk.dim,'right');
+      else text(ctx,progress.owned.includes(id)?'已相遇':available.includes(id)?'可以寻访':
+        recruitMilestones[i]?'第 '+recruitMilestones[i]+' 关开放':'后续开放',width-36,y+row/2,13,courtyardInk.dim,'right');
     }
-    const y=height-bottom-172;
-    text(ctx,notice || (!missing.length?(available.length?'当前开放的猫已集齐':'完成第 3 关后开放寻访'):g.dailyGranted?'今日招募券已领取':'今天再完成 '+(2-g.dailyLevels.length)+' 道不同关卡得券'),width/2,y-16,13,courtyardInk.gold);
+    const space=y-first-6*row-44;
+    if(host.rewardedVideo&&missing.length&&space>=142&&(paperGift||progress.lantern===undefined&&totalCleared(g)<lanternLevel)){
+      const h=Math.min(215,space),w=Math.min(width-70,1.53*h);
+      const chapter=Math.min(5,Math.floor(g.cleared/12)-1);
+      postcard(ctx,host.art,{x:(width-w)/2,y:first+6*row+8+(space-h)/2,w,h},chapter,
+        progress.skin??0,[progress.companion],(paperGift?'已收到花灯相纸':'花灯相纸预览')+' · '+sceneNames[chapter],true);
+    }
+    const nextRecruit=recruitMilestones.find(level=>level>totalCleared(g));
+    text(ctx,notice || (missing.length&&g.repeats===2?'下次寻访一定遇到新猫':!missing.length?(nextRecruit?'完成第 '+nextRecruit+' 关后开放寻访':'当前开放的猫已集齐'):g.dailyGranted?'今日招募券已领取':'今天再完成 '+(2-g.dailyLevels.length)+' 道不同关卡得券'),width/2,y-16,13,courtyardInk.gold);
     add('use-ticket','用一张券寻访',{x:26,y,w:width-52,h:46},true,!missing.length||!g.tickets);
-    if(host.rewardedVideo && g.cleared>=3)add('recruit-video',recruitUnavailable?'视频暂时不可用':'看视频寻访',{x:26,y:y+54,w:width-52,h:44},false,!missing.length||recruitUnavailable||!adReady('recruit'),15);
-    link('recruit-back','返回图鉴',{x:22,y:height-bottom-54,w:width-44,h:44});
+    if(host.rewardedVideo&&missing.length){
+      const wait=videoWait(g,'recruit',host.wallTime());
+      const rect={x:26,y:y+54,w:width-52,h:44},tip='看完视频寻访一次，不扣券';
+      if(!wait&&progress.lantern===undefined&&totalCleared(g)<lanternLevel){
+        const extra='赠花灯相纸，第 '+lanternLevel+' 关也能拿到';
+        courtyardPanel(ctx,rect);
+        text(ctx,tip,width/2,rect.y+13,15,courtyardInk.cream);
+        text(ctx,extra,width/2,rect.y+31,12,courtyardInk.gold);
+        controls.push({id:'recruit-video',label:tip+'。'+extra,...rect});
+      }else add('recruit-video',wait===Infinity?'今天的视频寻访已用完':wait?'再等 '+Math.ceil(wait/1000)+' 秒可看视频寻访':tip,
+        rect,false,wait>0,15);
+    }
+    recruitBack();
   }
   function settingsScreen(){
     drawMenu();
     heading(words.settings);
-    const y=top+111;
-    const settings=[['sound',words.sound,progress.sound],['motion',words.motion,progress.reducedMotion]] as const;
+    const y=top+103;
+    const settings=[['sound','全部声音',progress.sound],['motion',words.motion,progress.reducedMotion],['music','背景音乐',progress.music!==false]] as const;
+    courtyardPanel(ctx,{x:22,y:y-12,w:width-44,h:206},'tool');
     settings.forEach(([id,label,on],i)=>{
       const r={x:28,y:y+i*64,w:width-56,h:54};
-      courtyardPanel(ctx,r);
-      text(ctx,label,r.x+16,r.y+r.h/2,17,courtyardInk.cream,'left',650);
-      text(ctx,on?words.on:words.off,r.x+r.w-80,r.y+r.h/2,14,courtyardInk.dim);
-      courtyardSwitch(ctx,r.x+r.w-40,r.y+r.h/2,on);
-      controls.push({id,label,pressed:on,...r});
+      if(i){ctx.fillStyle='#ddbd8655';ctx.fillRect(r.x+13,r.y-5,r.w-26,1);}
+      settingsMark(ctx,i,r.x+25,r.y+27);
+      text(ctx,label,r.x+51,r.y+r.h/2,17,courtyardInk.cream,'left',650);
+      const muted=id==='music'&&on&&!progress.sound;
+      text(ctx,muted?'已静音':on?words.on:words.off,r.x+r.w-77,r.y+r.h/2,muted?12:14,on&&!muted?courtyardInk.gold:courtyardInk.dim,'right');
+      courtyardSwitch(ctx,r.x+r.w-40,r.y+r.h/2,on,muted);
+      controls.push({id,label:muted?label+'，已随全部声音静音':label,pressed:on,...r});
     });
-    const size=Math.min(175,height*.29);
-    const catY=Math.max(y+122,Math.min(height*.681,height-bottom-107)-size);
-    courtyardCat(ctx,host.art,progress.companion,{x:(width-size)/2,y:catY,w:size,h:size});
+    const size=Math.min(width*.59,Math.max(0,height-bottom-109-(y+195)));
+    const catY=Math.max(y+195,Math.min(height*.73,height-bottom-107)-size);
+    if(size>0)contact(ctx,width/2,catY+size-3,size*.42,size*.049);
+    courtyardCat(ctx,host.art,progress.companion,{x:(width-size)/2,y:catY,w:size,h:size},progress.reducedMotion?0:blink(progress.companion,clock));
     add('back','好了',{x:28,y:height-bottom-89,w:width-56,h:52},true);
   }
   function draw(now:number){
     advance(now);controls=[];
-    if(busy){card('正在播放视频','看完后即可回来',160);return;}
+    const musicChapter=screen==='album'?page+1:screen==='finale'?6:screen==='room'?roomChapter+1:game?levelForRun(game.state)?.chapter??1:Math.min(6,1+Math.floor(((progress?.growth.cleared??0)%72)/12));
+    host.music?.(!busy&&progress?.sound&&progress.music!==false?sceneTier(musicChapter):-1);
+    if(busy){
+      const loading=!!busy.cancel;
+      const r=card(loading?'正在准备视频':'正在播放视频',loading?'随时可取消，进度会保留':'看完视频才会获得奖励',loading?234:160);
+      if(loading){
+        courtyardCat(ctx,host.art,progress.companion,{x:width/2-33,y:r.y+94,w:66,h:66});
+        add('video-cancel','取消加载',{x:r.x+26,y:r.y+170,w:r.w-52,h:44});
+      }
+      return;
+    }
     if(screen==='room')roomScreen();
+    else if(screen==='album')albumScreen();
+    else if(screen==='finale')finaleScreen(true);
     else if(screen==='recruit')recruitScreen();
     else if(screen==='home')home();
     else if(screen==='game')drawGame();
@@ -934,11 +1926,13 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     else if(screen==='result')resultScreen();
     else if(screen==='levels')levelsScreen();
     else if(screen==='cats')catsScreen();
+    else if(screen==='memories')memoriesScreen();
     else if(screen==='settings')settingsScreen();
     else if(screen==='confirm'){
       const switching=queuedLevel!==game?.state.levelId;
       const target=getLevel(queuedLevel);
-      const r=card(switching?'换到第 '+target!.number+' 关？':words.restartTitle,words.restartNote,260);
+      const r=card(switching?'换到第 '+target!.number+' 关？':words.restartTitle,
+        switching?'会放弃第 '+levelForRun(game!.state)!.number+' 关的当前牌局':words.restartNote,260);
       add('confirm-restart',switching?'换关':words.restart,{x:r.x+18,y:r.y+113,w:r.w-36,h:50},true);
       link('cancel',words.cancel,{x:r.x+18,y:r.y+184,w:r.w-36,h:44});
     }else if(screen==='save-error'){
@@ -948,6 +1942,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const r=card(!load.ok&&load.reason==='version'?words.incompatible:words.readError,words.readHelp,240);
       add('retry-read',words.retryRead,{x:r.x+18,y:r.y+125,w:r.w-36,h:50},true);
     }
+    const visible=host.rewardedVideo&&screen==='game'&&game?.state.phase==='timeout'&&controls.some(c=>c.id==='continue'&&c.label===words.videoContinue)?'continue':
+      screen==='recruit'&&controls.some(c=>c.id==='recruit-video'&&!c.disabled)?'recruit':undefined;
+    if(visible&&offer!==visible)videos[visible].offered++;
+    offer=visible;
     const focus=controls.find(c=>c.id===focused);if(focus){ctx.save();ctx.strokeStyle=color.ochre;ctx.lineWidth=2;ctx.strokeRect(focus.x-2,focus.y-2,focus.w+4,focus.h+4);ctx.restore();}
   }
   function hit(x:number,y:number):string|undefined {
@@ -982,29 +1980,37 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     pointerUp(id:number,x:number,y:number,now:number){
       advance(now);const p=pointers.get(id);pointers.delete(id);if(!p)return;
       p.distance+=Math.hypot(x-p.x,y-p.y);
-      if(p.distance<=8&&p.context===context()&&hit(x,y)===p.id)activate(p.id);
+      if(p.distance<=8&&p.context===context()&&hit(x,y)===p.id)activate(p.id,{x,y});
     },
     pointerCancel(id:number){pointers.delete(id);},
     focus(id:string){focused=id;},
     pause(){pointers.clear();clearBoardFeedback();if(game&&!busy&&screen!=='read-error'&&screen!=='save-error'){game.pause();persist(screen==='game'?'pause':screen);}lastFrame=undefined;},
     resetClock(){lastFrame=undefined;},
     ui(){
+      if(busy)return {controls,feedback:busy.cancel?'正在准备视频，可以取消':'正在播放视频'};
+      if(screen==='home')return {controls,feedback:homeProgress};
       const level=(screen==='game'||screen==='result')&&game?levelForRun(game.state):undefined;
       const stage=level?.stages[game!.state.stageIndex];
       if(screen==='result')return {controls,levelId:game?.state.levelId,score:game?.state.score,
-        feedback:stage?.goal?goalCopy[stage.goal.kind].done:undefined};
-      const objective=stage?.goal&&goalStatus(stage.goal,game!.state.goalMask??0);
+        feedback:[game!.state.paw?'金爪章已收好':'',gift?words.gifted:stage?.goal?copyForGoal(stage.goal).done:'',rewardText,bestMessage,keepsakeHint(level!.number),starTarget(level!,stars(level!,game!.state))].filter(Boolean).join('，')||undefined};
+      if(screen==='album')return {controls,feedback:sceneNames[page]+'，金爪章 '+goldCount(progress.records)+' 枚，当前棋盘 '+frames[progress.skin??0]};
+      if(screen==='finale')return {controls,feedback:'一路有你，140 关通关纪念'};
+      const objective=stage?.goal&&goalStatus(stage.goal,game!.state.goalMask??0,toolsInRun(level!,game!.state)&&!game!.state.toolUsed);
       const reaction=screen==='room'?roomReaction():'';
+      const taskHint=level&&game?pawHint(level,game.state):undefined;
       const boardAction=stage&&boardFeedback(stage.bellCat,stage.goal);
-      const boardStatus=stage?boardAction??(hasBoardTools(level!)?
+      const puzzle=stage&&puzzleInfo();
+      const boardStatus=stage?boardAction??(toolsInRun(level!,game!.state)?
         game!.state.toolUsed?'本局道具已用':'两种道具共用 1 次':stage.label):undefined;
-      const feedback=screen==='room'?sceneNames[roomChapter]+'，已摆 '+placedDecor(roomChapter+1)+' / 4 件'
+      const feedback=screen==='memories'&&clock-petAt<2300?catNames[memoryCat]+catLines[memoryCat]:screen==='room'?sceneNames[roomChapter]+'，'+roomCount()
         +(reaction?'，'+reaction:''):
-        objective?objective.count+'，'+(boardAction??objective.instruction):
+        puzzle?puzzle.count+(boardStatus?'，'+boardStatus:''):
+        objective?objective.count+'，'+(boardAction??objective.instruction)+(taskHint?'，'+taskHint:''):
+        taskHint&&!boardAction?taskHint:
         stage?.bellCat!==undefined?boardStatus+'，剩 '+tileCount(game!.state.board)+' 张':boardStatus;
       return {controls,levelId:game?.state.levelId,score:game?.state.score,feedback};
     },
-    state(){return {screen,width,height,controls:controls.map(c=>({...c})),run:game?.snapshot(),progress:progress?clone(progress):undefined,saveKey:'link-the-cats:prototype:v1',gift};},
+    state(){return {screen,width,height,videos:clone(videos),controls:controls.map(c=>({...c})),run:game?.snapshot(),progress:progress?clone(progress):undefined,saveKey:'link-the-cats:prototype:v1',gift};},
   };
 }
 

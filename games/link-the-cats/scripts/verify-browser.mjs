@@ -46,6 +46,18 @@ async function checkBounds(){
  assert.ok(geometry.sw<=geometry.vw&&geometry.sh<=geometry.vh,JSON.stringify(geometry));
  const s=await state();for(const control of s.controls){assert.ok(control.x>=-1&&control.y>=-1&&control.x+control.w<=s.width+1&&control.y+control.h<=s.height+1,'control outside: '+control.id);}
 }
+async function checkOverlay(){
+ const ok=await page.evaluate(()=>{
+  const controls=window.__linkGame.controls,nodes=document.querySelectorAll('#controls button');
+  return controls.length===nodes.length&&controls.every((c,i)=>{
+   const node=nodes[i];
+   return node.id===c.id&&node.textContent===c.label&&node.disabled===!!c.disabled&&
+    node.getAttribute('aria-pressed')===(c.pressed===undefined?null:String(c.pressed))&&
+    ['left','top','width','height'].every((k,j)=>Math.abs(parseFloat(node.style[k])-[c.x,c.y,c.w,c.h][j])<.01);
+  });
+ });
+ assert.ok(ok,'buttons must match the visible board in order, position and state');
+}
 async function choose(id){await tap('levels');
  const chapter=Math.floor((Number(id)-1)/12);
  let current=Math.floor((Number((await state()).controls.find(c=>c.id.startsWith('level:')).id.slice(6))-1)/12);
@@ -66,17 +78,44 @@ async function replay(){
  }
  throw Error('bounded replay exceeded');
 }
+
+async function verifyCatMilestones(){
+ for(const [level,owned,newCat] of [[20,[0],1],[40,[0,1],2],[60,[0,1,2],3]]){
+  const progress=freshProgress();
+  progress.growth.cleared=level-1;progress.growth.tickets=4;progress.owned=owned;
+  await start(390,844,progress);
+  await tap('cats');await tap('recruit');
+  assert.equal(await page.locator('#use-ticket').isDisabled(),true);
+  await tap('recruit-back');await tap('back');await tap('start');
+  assert.equal((await replay()).progress.growth.cleared,level);
+  if(level===20){
+   assert.equal((await state()).gift,true);
+   await shot('first-gift-390');await tap('next');
+   assert.equal((await state()).progress.companion,newCat);
+  }else{
+   await tap('home');await tap('cats');await tap('recruit');
+   await page.evaluate(()=>{Math.random=()=>.99;});
+   await tap('use-ticket');
+   assert.ok((await state()).progress.owned.includes(newCat));
+   await shot('recruit-after-'+level+'-390');
+  }
+  await context.close();
+ }
+ report.checks.push({catMilestones:[20,40,60],firstGift:20});
+}
 try{
+ if(process.argv.includes('--growth-only'))await verifyCatMilestones();
+ else {
  if(!process.argv.includes('--home-only')){
   const roster=freshProgress();roster.owned=[0,1,2,3,4,5,6,7];
   await start(390,844,roster);
   await page.evaluate(()=>{
    const draw=CanvasRenderingContext2D.prototype.drawImage;
    CanvasRenderingContext2D.prototype.drawImage=function(image,...coords){
-    if(image.src?.endsWith('/a1-home-cats.webp')){
+    if(image.src?.endsWith('/a1-home-cats-s.webp')){
      const cell=image.naturalWidth/4;
      window.__coverCat=Math.round(coords[0]/cell)+Math.round(coords[1]/cell)*4;
-    }else if(image.src?.endsWith('/a1-orange-front.webp'))window.__coverCat=0;
+    }else if(image.src?.endsWith('/a1-orange-front-s.webp'))window.__coverCat=0;
     return draw.call(this,image,...coords);
    };
   });
@@ -103,6 +142,7 @@ try{
    if(level<3)await tap('next');
   }
   await checkBounds();await shot('a1-result-390');await tap('curtain-room');
+  await page.locator('#room-curtain').waitFor();
   assert.match(await page.locator('#status').innerText(),/阳光窗台.*已摆 1/);
   await tap('room-curtain');await page.waitForTimeout(490);
   assert.equal(await page.locator('#room-curtain').getAttribute('aria-pressed'),'true');
@@ -113,6 +153,7 @@ try{
   for(const cleared of [0,3,6,9,12,72]){
    const progress=freshProgress();progress.growth.cleared=cleared;
    await start(390,844,progress);await tap('room');await checkBounds();
+   if(cleared>0)await page.locator(cleared===72?'#room-star':'#room-curtain').waitFor();
    assert.match(await page.locator('#status').innerText(),new RegExp('已摆 '+Math.min(4,Math.floor(cleared/3))+' / 4 件'));
    if(cleared<3)assert.equal(await page.locator('#room-curtain').count(),0);
    if(cleared<6)assert.equal(await page.locator('#room-plant').count(),0);
@@ -158,14 +199,20 @@ try{
    if(cleared===12){
     const pixels=()=>page.evaluate(()=>{
      const {x,y,w,h}=window.__linkGame.controls.find(c=>c.id==='room-chime');
+     const pet=window.__linkGame.controls.find(c=>c.id==='pet');
      const ctx=document.querySelector('canvas').getContext('2d');
      function region(...rect){
       const data=ctx.getImageData(...rect).data;
       return data.reduce((hash,byte)=>Math.imul(hash^byte,16777619)>>>0,2166136261);
      }
-     return [region(x-22,y,w+44,h),region(x-145,y+h*.82,125,h*1.1)];
+     // Sample the actual cat and bell separately. The empty window between them has moving dust.
+     return [region(x-22,y,w+44,h),region(pet.x,pet.y,pet.w,pet.h*.62)];
     });
+    // 入场的光点会落在风铃上。先检查它会消退，再用静止的画面检查风铃与猫的复位。
+    const onEntry=await pixels();
+    await page.waitForTimeout(3300);
     const before=await pixels();
+    assert.notEqual(onEntry[0],before[0],'风铃入口的金光需在停留后消退');
     await tap('room-chime');
     assert.match(await page.locator('#status').innerText(),/抬头听风铃/);
     await page.waitForTimeout(220);
@@ -173,7 +220,8 @@ try{
     assert.notEqual(moving[0],before[0]);assert.notEqual(moving[1],before[1]);
     await shot('chime-ringing-390');
     await page.waitForFunction(()=>!document.querySelector('#status').textContent.includes('抬头听风铃'));
-    assert.deepEqual(await pixels(),before);
+    await page.waitForTimeout(550); // 错开抬头结束后第一次眨眼。
+    assert.deepEqual(await pixels(),before,'风铃和抬头的猫都要回到静止姿势');
     await tap('room-chime');assert.match(await page.locator('#status').innerText(),/抬头听风铃/);
    }
    await tap('room-back');assert.equal((await state()).screen,'home');
@@ -210,7 +258,7 @@ try{
   await context.close();
   for(const [w,h] of [[320,568],[390,844],[1440,900]]){
    const desk=freshProgress();desk.growth.cleared=15;desk.reducedMotion=w===1440;
-   await start(w,h,desk);await tap('room');await checkBounds();
+   await start(w,h,desk);await tap('room');await page.locator('#room-pencil').waitFor();await checkBounds();
    assert.match(await page.locator('#status').innerText(),/手作书桌.*已摆 1/);
    const deskPixels=()=>page.evaluate(()=>{
     const {x,y,w,h}=window.__linkGame.controls.find(c=>c.id==='room-pencil');
@@ -223,6 +271,7 @@ try{
     await page.locator('#room-pencil').focus();
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
    }
+   await page.waitForTimeout(3300); // 同样等笔筒入场的光点退场，再对比拨笔前后。
    const before=await deskPixels();
    if(w===1440)await page.keyboard.press('Enter');
    else await tap('room-pencil');
@@ -342,7 +391,25 @@ try{
   report.checks.push({viewport:[w,h],mutedBlockedFeedback:true,reducedMotionRoute:true});
   await tap('pause');await tap('home');await choose('69');await shot('dense-'+w);await checkBounds();
   const denseState=await state(),dense=denseState.controls.filter(c=>c.id.startsWith('tile-'));assert.equal(dense.length,tileCount(denseState.run.board));assert.ok(dense.length>48 && dense.some(c=>c.disabled));assert.ok(dense.every(c=>c.w>=44&&c.h>=44));
-  await tap('pause');await tap('cats');await shot('cats-'+w);await checkBounds();
+  const pair=legalPairs(denseState.run.board)[0];
+  const kept=await page.locator('#controls button').elementHandles();
+  async function playTile(i){
+   if(w<768)return tap('tile-'+i);
+   await page.locator('#tile-'+i).focus();await page.keyboard.press('Enter');
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+  }
+  await playTile(pair.a);await checkOverlay();
+  assert.equal((await state()).run.selected,pair.a);
+  assert.equal(await page.locator('#tile-'+pair.a).getAttribute('aria-pressed'),'true');
+  if(w>=768)assert.equal(await page.evaluate(()=>document.activeElement.id),'tile-'+pair.a);
+  await shot('dense-selected-'+w);
+  await playTile(pair.b);await checkOverlay();
+  assert.equal((await state()).run.matchCount,1);
+  const survivors=await page.evaluate(nodes=>nodes.filter(n=>n.isConnected).length,kept);
+  assert.equal(survivors,kept.length-2);
+  if(w>=768)assert.ok(await page.evaluate(()=>document.activeElement.matches('#controls button[id^="tile-"]:enabled')));
+  report.checks.push({viewport:[w,h],reusedButtons:survivors,keyboardAfterMatch:w>=768});
+  await tap('pause');await checkOverlay();await tap('cats');await shot('cats-'+w);await checkBounds();
   await tap('recruit');await shot('recruit-'+w);await checkBounds();await tap('recruit-back');await tap('back');await tap('settings');await shot('settings-'+w);await checkBounds();
   assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
   assert.equal(await page.locator('#motion').getAttribute('aria-pressed'),'true');
@@ -359,8 +426,8 @@ try{
  const rectangle=await page.locator('canvas').boundingBox(),x=rectangle.x+control.x+control.w/2,y=rectangle.y+control.y+control.h/2;
  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+20,y);await page.mouse.move(x,y);await page.mouse.up();
  assert.equal((await state()).run.selected,before.selected);report.checks.push({dragOutAndBackIgnored:true});
- await replay();assert.ok((await state()).progress.owned.includes(1));await shot('first-gift-390');
- await tap('next');assert.equal((await state()).progress.companion,1);
+ await replay();assert.deepEqual((await state()).progress.owned,[0]);
+ await tap('next');assert.equal((await state()).progress.companion,0);
  await tap('pause');await tap('home');
  for(const level of campaignLevels.slice(0,3)){
   await choose(level.id);if(level.id==='3')await shot('outside-390');
@@ -370,7 +437,7 @@ try{
   report.levels.push({id:level.id,stages:level.stages.length,matchedPairs:done.run.matchCount,score:done.run.score,shuffles:done.run.shuffleCount});
   await tap('home');console.log('浏览器通关 '+level.id);
  }
- await tap('cats');await tap('recruit');await tap('use-ticket');assert.ok((await state()).progress.owned.includes(2));
+ await tap('cats');await tap('recruit');assert.equal(await page.locator('#use-ticket').isDisabled(),true);
  await tap('recruit-back');await tap('back');await choose('4');await shot('first-piles-390');
  const [lid,otherLid]=getLevel('4').stages[0].witness[0],beforePeel=(await state()).run.board;
  assert.ok(beforePeel.layout[lid].z>0 || beforePeel.layout[otherLid].z>0);
@@ -406,15 +473,15 @@ try{
    const draw=CanvasRenderingContext2D.prototype.drawImage;
    window.__companionDraws=[];
    CanvasRenderingContext2D.prototype.drawImage=function(image,...coords){
-    if(image.src?.endsWith('/a1-home-cats.webp'))window.__companionDraws.push(coords);
+    if(image.src?.endsWith('/a1-home-cats-s.webp'))window.__companionDraws.push(coords);
     return draw.call(this,image,...coords);
    };
   });
   await tap('start');
-  await page.waitForFunction(()=>window.__companionDraws.some(coords=>coords[0]===420&&[49,63].includes(coords[6])));
+  await page.waitForFunction(()=>window.__companionDraws.some(coords=>coords[0]===360&&[49,63].includes(coords[6])));
   if(w===320)await shot('a1-play-companion-320');
   await page.waitForFunction(()=>window.__linkGame?.run.phase==='timeout');
-  await page.waitForFunction(()=>window.__companionDraws.some(coords=>coords[0]===420&&coords[6]===76));
+  await page.waitForFunction(()=>window.__companionDraws.some(coords=>coords[0]===360&&coords[6]===76));
   await checkBounds();
   assert.equal(await page.locator('#continue').textContent(),'再给我两分钟');
   assert.equal(await page.locator('#restart').textContent(),'重来');
@@ -435,7 +502,8 @@ try{
  const protectedRaw=await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY);await tap('retry-read');assert.equal(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY),protectedRaw);
  await shot('version-fixture-390');report.checks.push({fixture:'future save',originalNotOverwritten:true});await context.close();
  }
+ }
  assert.deepEqual(report.errors,[]);report.passed=true;
 }catch(error){report.passed=false;report.failure=error.stack;console.error(error);if(page)await page.screenshot({path:resolve(out,'browser-failure.png')}).catch(()=>{});process.exitCode=1;}
-finally{await browser.close();await writeFile(resolve(out,process.argv.includes('--home-only')?'home-checks.json':process.argv.includes('--visual-only')?'visual-checks.json':'browser-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,viewports:3,completedSamples:report.levels.length,screenshots:report.screenshots.length,errors:report.errors}));}
+finally{await browser.close();await writeFile(resolve(out,process.argv.includes('--growth-only')?'growth-checks.json':process.argv.includes('--home-only')?'home-checks.json':process.argv.includes('--visual-only')?'visual-checks.json':'browser-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,viewports:process.argv.includes('--growth-only')?1:3,completedSamples:report.levels.length,screenshots:report.screenshots.length,errors:report.errors}));}
 

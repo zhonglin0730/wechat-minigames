@@ -2,7 +2,13 @@ export type CatId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type ToolKind = 'bomb' | 'cat-clear';
 export interface Point { row: number; col: number }
 export interface TilePlacement { x: number; y: number; z: number }
+export interface Puzzle {
+  kind:'yarn'|'bag'|'sleep'|'relay';
+  /** The first slot is affected. The rest are the removable fasteners or neighbours. */
+  groups:number[][];
+}
 export interface Board {
+  puzzle?:Puzzle;
   cols: number; rows: number; cells: (CatId | null)[];
   /** One hidden stack per cell, ordered bottom to top; the next tile is pop(). */
   hidden?: CatId[][];
@@ -13,6 +19,8 @@ export interface LinkPath { points: Point[]; turns: number; length: number }
 export interface LegalPair { a: number; b: number; path: LinkPath }
 export interface StageGoal {
   kind: 'reveal' | 'collect' | 'dismantle';
+  /** Visual identity only; progression follows kind. */
+  theme?: 'lamp';
   tiles: number[];
   /** Tile IDs in the original goal, used to resume runs saved before revision 1. */
   previousTiles?: number[];
@@ -44,9 +52,15 @@ export interface RunState {
   goalRevision?: 1;
   /** The shared board-tool charge has been spent in this run. */
   toolUsed?: true;
+  toolSchedule?:1;
+  paw?:true;
+  edges?:number;
   /** Opened through Today's Review after completing the main campaign. */
   dailyReview?: true;
+  /** Companion captured when starting; absent in older runs. */
+  companionAtStart?: CatId;
   /** The platform chooses the matching historical flat level for this run. */
+  originalClock?: true;
   legacyFlat?: true;
   /** The platform supplies the historical same-cell stack level for this run. */
   legacyPile?: true;

@@ -1,8 +1,8 @@
+import {matchPitch,paperNote} from './paper-sound.ts';
 import type { SoundName } from '../render/types.ts';
 
 export function createWechatSound(makeContext?: () => AudioContext) {
   const buffers = new Map<string, AudioBuffer>();
-  const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
   const fixed = { tap: 392, reveal: 460, bell:1318.51, invalid: 185, stage: 523.25, win: 659.25, timeout: 246.94 };
   let context: AudioContext | undefined;
   let unavailable = false;
@@ -12,11 +12,14 @@ export function createWechatSound(makeContext?: () => AudioContext) {
       try {
         context ??= makeContext();
         if (context.state === 'suspended') void context.resume()?.catch(() => {});
-        const frequency = name === 'match' ? notes[Math.min(5, Math.max(0, combo - 1))] : fixed[name];
+        const frequency = name === 'match' ? matchPitch(combo) : fixed[name];
         const key = name + frequency;
         let buffer = buffers.get(key);
-        if (!buffer) {
-          const duration = name === 'bell' ? .43 : name === 'win' ? .36 : name === 'reveal' ? .19 : name === 'match' ? .13 : .09;
+        if (!buffer && name==='match') {
+          buffer=paperNote(context,frequency);
+          buffers.set(key,buffer);
+        } else if (!buffer) {
+          const duration = name === 'bell' ? .43 : name === 'win' ? .36 : name === 'reveal' ? .19 : .09;
           const sampleRate = 22050;
           buffer = context.createBuffer(1, Math.ceil(sampleRate * duration), sampleRate);
           const samples = buffer.getChannelData(0);

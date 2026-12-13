@@ -20,7 +20,11 @@ async function fixture(width,height,url,progress){
     const draw=CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
       if(image.src?.endsWith('/ch2-6-room-props-atlas.webp')&&args.length===8){
-        window.propDraws[args[0]+':'+args[1]]=args;
+        const key=args[0]+':'+args[1],p=this.getTransform().transformPoint({x:args[4]+args[6]/2,y:args[5]+args[7]/2});
+        const group=window.propDraws[key]??={};
+        const point={x:p.x,y:p.y,args};
+        if(!group.scene||point.y<group.scene.y)group.scene=point;
+        if(!group.button||point.y>group.button.y)group.button=point;
       }
       return draw.call(this,image,...args);
     };
@@ -52,12 +56,18 @@ try{
     for(let chapter=6;chapter>=2;chapter--){
       await f.waitForStatus(titles[chapter-1]);
       const sy=(chapter-2)*128;
-      await f.page.waitForFunction(y=>Object.values(window.propDraws).filter(args=>args[1]===y).length===4,sy);
-      const row=await f.page.evaluate(y=>Object.values(window.propDraws).filter(args=>args[1]===y),sy);
-      assert.deepEqual(row.map(args=>args[0]).sort((a,b)=>a-b),[0,200,400,600]);
-      for(const [, ,sw,sh, , ,dw,dh] of row){
-        assert.equal(sw,200);assert.equal(sh,128);
-        assert.ok(Math.abs(dw/dh-200/128)<.001);
+      await f.page.waitForFunction(y=>Object.values(window.propDraws).filter(d=>d.scene.args[1]===y).length===4,sy);
+      const row=await f.page.evaluate(y=>Object.values(window.propDraws).filter(d=>d.scene.args[1]===y),sy);
+      const items=await f.page.evaluate(()=>window.__linkGame.controls.filter(c=>c.id.startsWith('room-item-')));
+      assert.deepEqual(row.map(d=>d.scene.args[0]).sort((a,b)=>a-b),[0,200,400,600]);
+      for(const {scene,button} of row){
+        const item=items[scene.args[0]/200];
+        assert.ok(scene.y<item.y,'摆件必须在场景内');
+        assert.ok(button.y>=item.y&&button.y<=item.y+item.h&&button.x>=item.x&&button.x<=item.x+item.w,'缩略图必须落在本摆件按钮内');
+        for(const {args:[, ,sw,sh, , ,dw,dh]} of [scene,button]){
+          assert.equal(sw,200);assert.equal(sh,128);
+          assert.ok(Math.abs(dw/dh-200/128)<.001);
+        }
       }
       await f.shot('room-'+chapter);
       rooms.push({chapter,viewport:[width,height],props:row.length});

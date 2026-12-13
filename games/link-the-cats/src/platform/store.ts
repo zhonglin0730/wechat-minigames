@@ -1,13 +1,17 @@
-import { newGrowth, type Growth } from '../core/growth.ts';
-import { beforeCampaignBalancingLevels, beforeShapeRefinementLevels, campaignLevels, flatCampaignLevels, legacyBellLevel, legacyRhythmLevel, legacyPileCampaignLevels, legacyOffsetCampaignLevels, legacyBalancedCampaignLevels, sampleLevels, getLevel } from '../content/levels.ts';
+import {pawTask} from '../core/paw.ts';
+import { frameGoals,goldCount,photoLevels,type Photos } from '../core/collection.ts';
+import { newGrowth, totalCleared, type Growth } from '../core/growth.ts';
+import { classicRoutes, lightLevel, memoryRoutes, type Memories } from '../core/memories.ts';
+import {beforePaceJourney} from '../content/journey-levels.ts';
+import { beforePaceLevels, beforeCampaignBalancingLevels, beforeShapeRefinementLevels, campaignLevels, flatCampaignLevels, legacyBellLevel, legacyRhythmLevel, legacyPileCampaignLevels, legacyOffsetCampaignLevels, legacyBalancedCampaignLevels, sampleLevels, getLevel } from '../content/levels.ts';
 import { isExposed, tileCount } from '../core/board.ts';
-import { createGame, hasBoardTools } from '../core/game.ts';
+import { createGame, toolsInRun } from '../core/game.ts';
 import type { CatId, LevelDefinition, RunState } from '../core/types.ts';
 import { legacyPilotCampaignLevels } from '../content/legacy-pilot-campaign.ts';
 export const SAVE_KEY = 'link-the-cats:prototype:v1';
 export const RULES_VERSION = 'link-rules-1';
 function signature(levels: typeof sampleLevels) {
-const catalog = JSON.stringify(levels.map(l => [l.id, l.timeLimitMs, l.stages.map(s => s.board)]));
+const catalog = JSON.stringify(levels.map(l => [l.id, l.timeLimitMs, l.stages.map(({board:{puzzle,...board}}) => board)]));
 let hash = 2166136261;
 for (let i = 0; i < catalog.length; i++) hash = Math.imul(hash ^ catalog.charCodeAt(i), 16777619) >>> 0;
 return hash.toString(16);
@@ -20,12 +24,12 @@ const previousPilotSignature = 'd34a565d';
 const previousSingleBoardSignature = 'a7655296';
 const previousReviewSignature = 'd0d4ee98';
 const historyMarkers = ['legacyFlat','legacyPile','legacyBell','legacyRhythm','legacyOffset','legacyBalanced'] as const;
-export interface LevelRecord { score: number; stars: number; clears: number; lastRunId: string }
+export interface LevelRecord { paw?:true; score: number; stars: number; clears: number; lastRunId: string }
 export interface Progress {
   version: 4; growth: Growth; rulesVersion: string; contentSignature: string; sequence: number;
   records: Record<string, LevelRecord>; owned: CatId[]; companion: CatId;
-  firstContinueUsed: boolean; emergencyDay: string | null; sound: boolean; reducedMotion: boolean;
-  lastSampleId: string; active?: RunState;
+  firstContinueUsed: boolean; emergencyDay: string | null; sound: boolean; music?:boolean; reducedMotion: boolean;
+  lastSampleId: string; active?: RunState; memories?: Memories; roomLight?: number; skin?: number; photos?: Photos; lantern?: boolean;
 }
 export interface StoragePort { read(): string | null; write(value: string): void }
 export type LoadResult = { ok: true; progress: Progress } | { ok: false; reason: 'read' | 'version' | 'invalid' };
@@ -39,13 +43,14 @@ function finite(value: unknown): value is number { return typeof value === 'numb
 function cat(value: unknown): value is CatId { return integer(value) && value < 8; }
 function object(value: unknown): value is Record<string, any> { return !!value && typeof value === 'object' && !Array.isArray(value); }
 function assert(condition: unknown): asserts condition { if (!condition) throw Error('invalid'); }
-export function levelForRun(run: Pick<RunState,'levelId'|'legacyFlat'|'legacyPile'|'legacyBell'|'legacyRhythm'|'legacyOffset'|'legacyBalanced'>) {
+export function levelForRun(run: Pick<RunState,'levelId'|'originalClock'|'legacyFlat'|'legacyPile'|'legacyBell'|'legacyRhythm'|'legacyOffset'|'legacyBalanced'>) {
   if(run.legacyFlat)return flatCampaignLevels.find(level=>level.id===run.levelId);
   if(run.legacyPile)return legacyPileCampaignLevels.find(level=>level.id===run.levelId);
   if(run.legacyBell)return legacyBellLevel;
   if(run.legacyRhythm)return legacyRhythmLevel;
   if(run.legacyOffset)return legacyOffsetCampaignLevels.find(level=>level.id===run.levelId);
   if(run.legacyBalanced)return legacyBalancedCampaignLevels.find(level=>level.id===run.levelId);
+  if(run.originalClock)return beforePaceLevels.find(l=>l.id===run.levelId);
   return getLevel(run.levelId);
 }
 export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunState {
@@ -53,12 +58,15 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
   const s = value;
   assert(typeof s.levelId==='string' && (s.legacyFlat===undefined || s.legacyFlat===true));
   assert(s.dailyReview===undefined || s.dailyReview===true);
+  assert(s.companionAtStart===undefined || cat(s.companionAtStart));
   assert((s.legacyPile===undefined || s.legacyPile===true) && !(s.legacyFlat && s.legacyPile));
   assert(s.legacyBell===undefined || (s.legacyBell===true && s.levelId==='12' && !s.legacyFlat && !s.legacyPile));
   assert(s.legacyRhythm===undefined || (s.legacyRhythm===true && s.levelId==='8' && !s.legacyFlat && !s.legacyPile && !s.legacyBell));
   assert(s.legacyOffset===undefined || (s.legacyOffset===true && !s.legacyFlat && !s.legacyPile && !s.legacyBell && !s.legacyRhythm));
   assert(s.legacyBalanced===undefined || (s.legacyBalanced===true && !s.legacyFlat && !s.legacyPile && !s.legacyBell && !s.legacyRhythm && !s.legacyOffset));
-  const level = savedLevel ?? levelForRun({levelId:s.levelId,legacyFlat:s.legacyFlat,legacyPile:s.legacyPile,legacyBell:s.legacyBell,legacyRhythm:s.legacyRhythm,legacyOffset:s.legacyOffset,legacyBalanced:s.legacyBalanced});
+  assert(s.originalClock===undefined || (s.originalClock===true && Number(s.levelId)>=4 && Number(s.levelId)<=23 &&
+    !historyMarkers.some(marker=>s[marker])));
+  const level = savedLevel ?? levelForRun({levelId:s.levelId,originalClock:s.originalClock,legacyFlat:s.legacyFlat,legacyPile:s.legacyPile,legacyBell:s.legacyBell,legacyRhythm:s.legacyRhythm,legacyOffset:s.legacyOffset,legacyBalanced:s.legacyBalanced});
   assert(level?.id === s.levelId && s.version === 1 && typeof s.runId === 'string' && /^ltc-\d+$/.test(s.runId));
   assert(integer(s.stageIndex) && s.stageIndex < level.stages.length);
   const {board:initial,goal}=level.stages[s.stageIndex];
@@ -67,6 +75,13 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
   assert(s.goalMask===undefined || (goalTiles && integer(s.goalMask) && s.goalMask<2**goalTiles.length));
   assert(object(s.board) && s.board.cols === initial.cols && s.board.rows === initial.rows);
   assert(Array.isArray(s.board.cells) && s.board.cells.length === initial.cells.length);
+  // An older in-progress board has no puzzle. Only fresh runs opt in.
+  if(s.board.puzzle!==undefined){
+    const puzzle=s.board.puzzle;
+    assert(initial.puzzle&&object(puzzle)&&puzzle.kind===initial.puzzle.kind&&
+      JSON.stringify(puzzle.groups)===JSON.stringify(initial.puzzle.groups));
+    s.board.puzzle=initial.puzzle;
+  }
   if(initial.layout){
     const saved=s.board.layout;
     assert(Array.isArray(saved) && saved.length===initial.layout.length && initial.layout.every((p,i)=>
@@ -98,7 +113,10 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
     finite(s.remainingMs) && s.remainingMs <= level.timeLimitMs + (s.continued ? 120000 : 0));
   for (const key of ['elapsedMs', 'transitionRemainingMs']) assert(finite(s[key]));
   for (const key of ['score', 'combo', 'shuffleCount', 'matchCount', 'revision']) assert(integer(s[key]));
-  assert(s.toolUsed===undefined || (s.toolUsed===true && s.matchCount>0 && hasBoardTools(level)));
+  assert(s.toolSchedule===undefined||s.toolSchedule===1&&level.number>=73);
+  assert(s.edges===undefined||pawTask(level)==='edge'&&integer(s.edges)&&s.edges<=Math.min(4,s.matchCount));
+  assert(s.paw===undefined||s.paw===true&&s.matchCount>0&&pawTask(level));
+  assert(s.toolUsed===undefined || (s.toolUsed===true && s.matchCount>0 && toolsInRun(level,s as RunState)));
   assert(s.bestReveal===undefined || (integer(s.bestReveal) && s.bestReveal<=Math.max(...level.stages.map(stage=>tileCount(stage.board))) && (s.bestReveal===0||s.matchCount>0)));
   const previousPairs=level.stages.slice(0,s.stageIndex).reduce((n,stage)=>n+stage.witness.length,0);
   assert(s.matchCount===previousPairs+(tileCount(initial)-counts.reduce((a,b)=>a+b,0))/2);
@@ -135,16 +153,38 @@ export function loadProgress(storage: StoragePort): LoadResult {
     const previousReviewSave=p.version===4 && p.contentSignature===previousReviewSignature && p.contentSignature!==CONTENT_SIGNATURE;
     const previousCatalog=previousReviewSave?beforeCampaignBalancingLevels:
       previousSingleBoardSave?beforeShapeRefinementLevels:previousPilotSave?legacyPilotCampaignLevels:undefined;
-    const migrating=legacy || flatSave || pileSave || offsetSave || bellSave || previousOffsetSave || previousBalancedSave || previousCatalog!==undefined;
+    const previousPace=p.version===4 && p.contentSignature==='f242138e';
+    const migrating=previousPace || legacy || flatSave || pileSave || offsetSave || bellSave || previousOffsetSave || previousBalancedSave || previousCatalog!==undefined;
     if ((!migrating && (p.version!==4 || p.contentSignature!==CONTENT_SIGNATURE)) || p.rulesVersion!==RULES_VERSION) {
       return { ok: false, reason: 'version' };
     }
     assert(integer(p.sequence) && object(p.records) && Array.isArray(p.owned) && p.owned.every(cat));
     assert(new Set(p.owned).size === p.owned.length && p.owned.includes(0) && cat(p.companion) && p.owned.includes(p.companion));
     assert(typeof p.firstContinueUsed === 'boolean' && (p.emergencyDay === null || /^\d{4}-\d{2}-\d{2}$/.test(p.emergencyDay)));
+    assert(p.music===undefined || typeof p.music==='boolean');
     assert(typeof p.sound === 'boolean' && typeof p.reducedMotion === 'boolean' && getLevel(p.lastSampleId));
     for (const [id, record] of Object.entries(p.records)) {
-      assert(getLevel(id) && object(record) && integer(record.score) && integer(record.stars) && record.stars >= 1 && record.stars <= 3 && integer(record.clears) && record.clears > 0 && /^ltc-\d+$/.test(record.lastRunId));
+      assert(getLevel(id) && object(record) && (record.paw===undefined||record.paw===true&&pawTask(getLevel(id)!)) && integer(record.score) && integer(record.stars) && record.stars >= 1 && record.stars <= 3 && integer(record.clears) && record.clears > 0 && /^ltc-\d+$/.test(record.lastRunId));
+    }
+    if(p.memories!==undefined){
+      assert(object(p.memories));
+      for(const [key, entry] of Object.entries(p.memories)){
+        assert(/^[0-7]$/.test(key) && p.owned.includes(Number(key) as CatId) && object(entry));
+        assert(integer(entry.readyMask) && entry.readyMask<=7 && integer(entry.savedMask) && entry.savedMask<=7);
+        assert((entry.savedMask & entry.readyMask)===entry.savedMask);
+        if(entry.at!==undefined){
+          assert(object(entry.at));
+          for(const slot of Object.keys(entry.at))assert(/^[0-2]$/.test(slot) && (entry.readyMask & (1<<Number(slot))));
+        }
+        const cat=Number(key);
+        memoryRoutes[cat].forEach((r,i)=>{
+          const bit=1<<i,n=entry.at?.[i];
+          if(!(entry.readyMask&bit))return;
+          if(n===undefined)assert(p.records[classicRoutes[cat][i].levelId]?.clears>0);
+          else if(r.home)assert(n===0 && totalCleared(p.growth)>=r.level && (entry.savedMask&bit));
+          else assert(integer(n) && n>=r.level && n<=140 && p.records[n<=72?String(n):'journey-'+(n-72)]?.clears>0);
+        });
+      }
     }
     if (p.active !== undefined) {
       const historical=legacyPileCampaignLevels.find(level=>level.id===p.active.levelId);
@@ -164,15 +204,23 @@ export function loadProgress(storage: StoragePort): LoadResult {
         p.active.legacyBalanced=true;
       }
       const archived=historyMarkers.some(marker=>p.active[marker]!==undefined);
-      const priorLevel=archived?undefined:previousCatalog?.find(level=>level.id===p.active.levelId);
+      const priorLevel=archived?undefined:previousPace?
+        (beforePaceLevels.find(l=>l.id===p.active.levelId)??beforePaceJourney.find(l=>l.id===p.active.levelId)):
+        previousCatalog?.find(level=>level.id===p.active.levelId);
       const active=validateRun(p.active,priorLevel);
+      assert(active.companionAtStart===undefined || p.owned.includes(active.companionAtStart));
       assert(Number(active.runId.slice(4))<=p.sequence);
       p.active=active;
       const current=getLevel(active.levelId)!;
-      if((priorLevel||archived) && /^[1-9]\d*$/.test(current.id)){
+      // Pair exchanges preserve every slot and cat count. Continue the actual saved board.
+      if(previousPace&&priorLevel){
+        if(priorLevel.timeLimitMs!==current.timeLimitMs)active.originalClock=true;
+      }else if((priorLevel||archived) && /^[1-9]\d*$/.test(current.id)){
         const old=priorLevel??levelForRun(active)!;
-        if(sameSingleBoard(old,current)){
+        const published=beforePaceLevels[current.number-1];
+        if(published&&sameSingleBoard(old,published)){
           for(const marker of historyMarkers)delete active[marker];
+          if(published.timeLimitMs!==current.timeLimitMs)active.originalClock=true;
         }else if(active.phase==='won'){
           // The result and reward were saved in the same commit. Start follows the retained progress.
           delete p.active;
@@ -181,6 +229,7 @@ export function loadProgress(storage: StoragePort): LoadResult {
           assert(integer(p.sequence));
           const replacement=createGame(current,'ltc-'+p.sequence).snapshot();
           if(active.dailyReview)replacement.dailyReview=true;
+          if(active.companionAtStart!==undefined)replacement.companionAtStart=active.companionAtStart;
           p.active=replacement;
           p.lastSampleId=current.id;
         }
@@ -196,9 +245,23 @@ export function loadProgress(storage: StoragePort): LoadResult {
     const g=p.growth;
     assert(object(g) && ['cleared','tickets','paws','repeats','continueViews','recruitViews'].every(key=>integer(g[key])));
     assert(g.cleared<=72 && g.repeats<=2 && g.continueViews<=3 && g.recruitViews<=2);
+    assert(g.journeyCleared===undefined || (integer(g.journeyCleared) && g.journeyCleared<=68 && (g.journeyCleared===0 || g.cleared===72)));
+    assert(p.lantern===undefined||typeof p.lantern==='boolean');
+    if(p.skin!==undefined)assert(integer(p.skin) && frameGoals[p.skin]<=goldCount(p.records));
+    if(p.photos!==undefined){
+      assert(object(p.photos));
+      for(const [key,pair] of Object.entries(p.photos)){
+        assert(/^[0-5]$/.test(key)&&photoLevels[Number(key)]<=totalCleared(p.growth));
+        assert(Array.isArray(pair)&&pair.length===2&&pair[0]!==pair[1]&&pair.every(c=>p.owned.includes(c)));
+      }
+    }
+    if(p.roomLight!==undefined){
+      assert(integer(p.roomLight)&&p.roomLight<64);
+      for(let i=0;i<6;i++)if(p.roomLight&(1<<i))assert(totalCleared(p.growth)>=lightLevel(i));
+    }
     assert(g.day==='' || /^\d{4}-\d{2}-\d{2}$/.test(g.day));
     assert(Array.isArray(g.dailyLevels) && g.dailyLevels.length<=2 && new Set(g.dailyLevels).size===g.dailyLevels.length);
-    assert(g.dailyLevels.every((n:unknown)=>integer(n) && n>=1 && n<=72) && g.dailyGranted===(g.dailyLevels.length===2));
+    assert(g.dailyLevels.every((n:unknown)=>integer(n) && n>=1 && (n<=72 || (g.cleared===72 && n<=72+(g.journeyCleared??0)))) && g.dailyGranted===(g.dailyLevels.length===2));
     assert(Array.isArray(g.shown) && g.shown.length<=2 && g.shown.every(finite));
     assert(g.cancelledRun===null || (typeof g.cancelledRun==='string' && /^ltc-\d+$/.test(g.cancelledRun)));
     return { ok: true, progress: p as Progress };

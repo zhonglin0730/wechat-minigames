@@ -4,6 +4,10 @@
 
 参考图 `artifacts/style-options/A1-film-courtyard.png`。
 
+旅行册双构图、图标和分享卡的提示词与复用方式见[原画说明](../concepts/production-v1/a1-souvenir/原画说明.md)。
+
+棋盘上的炸弹、同款清除与提示图标见[三件小玩具原画说明](../concepts/production-v1/a1-play/原画说明.md)。
+
 ## 首页底图
 
 `public/assets/paper/a1-courtyard.webp`
@@ -33,6 +37,40 @@ Transparent production sprite: reproduce the approved orange tabby 小橘 in the
 `public/assets/paper/a1-wordmark.webp`、`public/assets/paper/a1-start-lettering.webp`。从同一张透明原图中拆成两个字样。
 
 Create a transparent production lettering sheet for the APPROVED A1 cat game, matching the title and start button brush lettering in the LEFT screen of the reference. Use the same exact visual character: warm ivory hand-painted brush strokes, artist-made directional variation, dry-brush hairlines on the ends, warm cream opaque strokes, high legibility, a lively but balanced almost-horizontal rhythm. The sheet has TWO DISTINCT and very well separated rows, both centered horizontally, with lots of transparent space between the rows and 8% clean margin on all edges. TOP row y12%–39%: exactly four simplified Chinese characters “连个猫猫” in that order, on one line, with ONE thin brush underline below the title like the approved A1 reference. BOTTOM row y65%–88%: exactly four simplified Chinese characters “开始游戏” in that order, on one line, legible regularly sized brush calligraphy, without flourish beneath. The title row is somewhat larger and bolder than the start label. Glyphs accurate, sculptural and smoothly clean at mobile viewing sizes. No background or button shape, no texture outside the strokes, no shadow box, no gold foil, no extra symbols, no English, no grid, no border, no watermark. Render on real transparent alpha. This image will be split into the two separate UI slices using the transparent gap.
+
+## A1 首页与猫屋精修
+
+这三张透明母版由 ImageGen 参考本作 A1 原画生成。运行时用 `scripts/pack-room-art.mjs --details` 生成的独立图集。原首页题字继续使用，旧的单行开局字样只留作参考。下列英文为生成时使用的原始指令。
+
+### 听铃坐姿与长帘
+
+`concepts/production-v1/a1-polish/window-cat-curtain.png`
+
+Create ONE high-quality transparent production sprite sheet, for the original Chinese narrative cat game in my 2 reference images. Draw exactly TWO full separate game sprites on clean true alpha, no other elements. Use the RIGHT-hand illustration of reference 1 as the approved design of the two objects. Reference 2 defines the precise orange cat identity, its coat and brush rendering. Paint a pose change.
+Canvas layout square. On the left 26% width alone: ONE very tall and narrow sheer gauze window curtain, LEFT HAND curtain like the right-hand scene of reference 1. A warm ivory butter-silk fabric with soft gray-blue shaded pleats, honey sun transmitted through the right edge, faint large-scale muted golden check weave and a few delicate ivory five-petal osmanthus blossoms with sage stems printed on it. Gather it with one tied narrow burnished gold rope at the LEFT a little more than halfway down. Right edge sweeps gently inwards toward left at the rope then flares back out to a loose rounded hem. About 4.5 times taller than it is wide, with its top edge horizontal across the top, to hang from a wooden beam. Show entire fabric. No curtain rod, no window, no background. Include subtle realistic fabric folds, translucent flowing outer edge.
+Right two thirds: ONE beautiful full-body sitting 小橘, an expressive round little orange tabby, from the right-hand reference, sitting upright facing to screen right, head tipped up, big luminous honey-gold eyes with dark pupils looking VERY CLEARLY UP AND TO THE RIGHT, tracking a wind chime HIGH OVERHEAD that is NOT pictured. Pink nose, soft ivory cheek, cream white central blaze and fluff on chest, forelegs straight, both cream mittens resting together horizontally, tail curling around to viewer-left on the ground. Same kitten proportions, burnt sienna stripes on tangerine orange fur, left ear blazing in late-afternoon honey rim light. Paint this singular cat just like the upright seated cat of reference 1: painterly, tactile soft warm gouache touches, golden fur strokes, delicate warm whiskers, full body, complete feet ears tail. No visible floor or shadow below paws. Don't draw a wind chime.
+Absolutely no other objects, lettering, markings, contact shadows, halo or ground. Each sprite fits fully inside its part with breathing space at all edges and a clear transparent vertical gutter between sprites. Transparent background only, no white outlines, no checkerboard. Keep silhouettes crisp for layering into a live mobile game.
+
+### 首页按钮与手写字
+
+`concepts/production-v1/a1-polish/home-controls.png`
+
+One production UI atlas, real transparency, for our original Chinese hand-painted cat game. Use reference 1's left screen as art direction and reference 2 for exact calligraphic lettering style. A square sprite sheet intended to be sliced directly into the game. Four isolated HORIZONTAL ROWS separated by ample complete transparent gutters. Each item is absolutely level, straight-on view, centered in its own row. Only the items specified.
+ROW 1 (top quarter): ONE single beautiful EMPTY very wide horizontal long indigo painted game button PLATE, no text, as in the bottom of reference 1. Like a very elongated capsule with gently curved rounded ends, about 5.4:1 width to height ratio, dark Prussian indigo-blue fibrous painted paper face with subtle dramatic lighter dusty blue brush grain, a broken hand-brushed fine gold leaf foil rim, small cluster of gorgeous leaf and osmanthus flower silhouettes in partly worn matte gold pigment woven into just the far left 15% of face. A quiet clean navy center and right for text that I will add later. No external shadow. This plate occupies 90% of sheet width x 17% of sheet height.
+ROW 2 (center at 37.5% height): just the four simplified Chinese characters “开始游戏” as isolated warm cream brush lettering, WITHOUT any button shape, written horizontally left to right, exquisite bold legible lively Chinese semi-cursive brush in reference 2, calligraphic lively strokes, thick brush, warm pale ivory color. Very exact character shapes. 4 characters total here.
+ROW 3 (center at 62.5% height): “继续游戏” 4 isolated simplified Chinese characters exactly, same ivory calligraphic lettering as row 2.
+ROW 4 (center at 87.5% height): “今日重温” 4 isolated simplified Chinese characters exactly, same ivory calligraphic lettering as row 2.
+All three lines each same letter height about 15% of full canvas height; no quotes, no backgrounds beneath ANY lettering, no other decoration under or above, no dividers, no other objects, no icons, no other words or title, no cats, no Latin letters, numbers or watermark, no shadows or extraneous marks. The entire sheet is completely TRANSPARENT outside the four distinct components. Make every glyph perfectly accurate so it is ready to use in-game. All items fully visible, edges uncropped.
+
+### 六间猫屋的手写房名
+
+`concepts/production-v1/a1-polish/room-titles.png`
+
+Design ONE transparent game lettering sheet in a 2-column x 3-row grid. Exactly six different Chinese brush-calligraphy room headings for the original game shown in reference 1. Match the brush quality of the title 阳光窗台 in the top of the RIGHT-hand part of reference 1, and the warm cream-ivory color of the calligraphy in reference 2. Only lettering, no scene. Wide landscape rectangular canvas, approximately 2.2:1 aspect ratio. Precisely two equal columns and three equally spaced rows. Use exactly these simplified Chinese characters:
+top left: 阳光窗台       top right: 手作书桌
+middle left: 软垫客厅    middle right: 绿植阳台
+bottom left: 暖灯茶室    bottom right: 屋顶星夜
+All six labels should have four correctly written, highly legible simplified Chinese characters each. Write horizontally, exact characters, NO reordering. Bold, elegant, fluid Chinese hand-brushed calligraphy with dynamic strokes and dry sweeping edges. Readable and friendly, not an ordinary typeface. Make the six groups tightly matched in character height, stroke weight and total width. Matte solid warm, nearly white ivory for the glyphs. For each group add a short restrained curved dry ink underscore below the last two characters in the same cream color, ending in two tiny golden osmanthus petals. Keep plenty of clear transparent space between the groups vertically and horizontally, min 5% of the sheet width clear column gutter. No other text, no background, no solid blocks, no visible grid, no cats, no decorations other than those six fine underline accents. True transparent alpha, clean, flat game production assets for compositing on a dark backdrop.
 
 ## 七只陪伴猫的首页立绘
 

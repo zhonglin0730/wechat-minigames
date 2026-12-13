@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>迁移进度 · 连个猫猫</title>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#1b2837;color:#fff0d0;font:16px system-ui,sans-serif}
+main{padding:24px;box-sizing:border-box;width:min(100%,410px)}
+h1{font-size:26px;margin:0 0 16px}
+p{line-height:1.65;margin:0 0 24px}
+button,a{display:block;box-sizing:border-box;width:100%;padding:12px;color:inherit;text-align:center;font:inherit}
+button{background:#37526a;border:1px solid #e5c68a;border-radius:6px;cursor:pointer}
+a{margin-top:10px}
+[hidden]{display:none}
+</style>
+<body data-destination="DESTINATION_URL">
+<main>
+<h1>迁移进度</h1>
+<p id="status" role="status">正在读取进度…</p>
+<button id="move" type="button" hidden></button>
+<a id="home" href="/">打开固定试玩</a>
+</main>
+<script type="module" src="./transfer.js"></script>
+</body>
+</html>

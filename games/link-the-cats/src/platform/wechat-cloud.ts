@@ -15,7 +15,7 @@ export function createBackup(remote: Remote, options: BackupOptions) {
   const { local } = options;
   let base: Snapshot | null = null;
   let ready = false;
-  let syncing = false;
+  let syncing: Promise<void> | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const valid = (raw: string) => !!raw && loadProgress({read: () => raw, write() {}}).ok;
   function adopt(next: Snapshot) {
@@ -27,11 +27,16 @@ export function createBackup(remote: Remote, options: BackupOptions) {
     if (!ready || timer) return;
     timer = setTimeout(() => { timer = undefined; void flush(); }, 30000);
   }
-  async function flush() {
+  function flush(): Promise<void> {
     if (timer) clearTimeout(timer);
     timer = undefined;
-    if (!ready || !base || syncing) return;
-    syncing = true;
+    // A hide event can arrive during autosave. Read the latest local save after its revision is known.
+    if (syncing) return syncing.then(flush);
+    syncing = save().finally(() => { syncing = undefined; });
+    return syncing;
+  }
+  async function save() {
+    if (!ready || !base) return;
     try {
       const raw = local.read();
       if (!raw || raw === base.raw || !valid(raw)) return;
@@ -44,7 +49,6 @@ export function createBackup(remote: Remote, options: BackupOptions) {
         if (local.read() !== raw) queue();
       }
     } catch { /* 本地写入已完成，下一次写入或隐藏时再备份。 */ }
-    finally { syncing = false; }
   }
   async function initialize() {
     try {
@@ -54,6 +58,12 @@ export function createBackup(remote: Remote, options: BackupOptions) {
       const localRaw = local.read();
       if (localRaw && !valid(localRaw)) return;
       const last = options.readBase();
+      // 同一个云端版本只对应一份内容。版本回退或同号异档时暂停同步，避免任一端被覆盖。
+      if (last && (server.revision < last.revision ||
+          (server.revision === last.revision && server.raw !== last.raw))) {
+        options.warnConflict();
+        return;
+      }
       if (server.raw && localRaw && localRaw !== server.raw && last?.raw !== localRaw &&
           (last?.revision !== server.revision || last.raw !== server.raw)) {
         if (!options.restoreConflict || !await options.restoreConflict()) {

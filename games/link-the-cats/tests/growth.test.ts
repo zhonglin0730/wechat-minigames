@@ -13,7 +13,7 @@ test('72 sequential clears award 24 distinct decorations, six chapter tickets, o
   }
   assert.equal(g.cleared,72);assert.equal(g.tickets,7);
   assert.equal(new Set(rewards.filter(label=>!label.includes('券'))).size,24);
-  assert.deepEqual(availableCats(g),[2,3,4,5,6,7]);
+  assert.deepEqual(availableCats(g),[2,3]);
   assert.deepEqual(completeLevel(g,72,'2026-11-19').growth,g);
   let next=completeLevel(g,1,'2026-11-20').growth;
   assert.equal(completeLevel(next,1,'2026-11-20').growth.tickets,7);
@@ -27,8 +27,12 @@ test('draws preserve tickets on empty pool, guarantee a new cat after two repeat
   const r=recruit(g,owned,'video',()=>0)!;
   assert.equal(r.cat,3);assert.equal(r.growth.tickets,3);assert.equal(r.growth.repeats,0);
   assert.equal(redeem(g,owned,2),undefined);
-  const exchanged=redeem(g,owned,7)!;assert.ok(exchanged.owned.includes(7));assert.equal(exchanged.growth.paws,0);
-  assert.equal(recruit(newGrowth(3),[0,1,2],'video'),undefined);
+  const exchanged=redeem(g,owned,3)!;assert.ok(exchanged.owned.includes(3));assert.equal(exchanged.growth.paws,0);
+  assert.equal(redeem(g,owned,7),undefined);
+  assert.deepEqual([19,20,39,40,59,60,72].map(cleared=>availableCats(newGrowth(cleared))),[[],[],[],[2],[2],[2,3],[2,3]]);
+  assert.equal(recruit(newGrowth(39),[0,1],'video'),undefined);
+  assert.equal(recruit(newGrowth(40),[0,1],'ticket',()=>0)?.cat,2);
+  assert.equal(redeem({...newGrowth(59),paws:3},[0,1,2],3),undefined);
 });
 test('impression intervals and ten-minute window carry across midnight while daily caps reset',()=>{
   let g=todayGrowth(newGrowth(),'2026-11-19');

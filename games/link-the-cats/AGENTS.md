@@ -1,6 +1,6 @@
 # 《连个猫猫》项目规则
 
-- 当前维护六章 72 关主线、成长奖励与微信账号服务。美术后补，生产配置和发布单独处理。
+- 当前维护六章 72 关初遇篇、常驻再访篇 68 关（累计 73—140）、成长奖励与微信账号服务。两篇共用六处猫屋，原主线存档身份保持；生产配置和发布单独处理。
 - 修改前读 DESIGN.md、GAMEPLAY.md、HANDOFF.md。以本会话 72 关评审为当前实现基线，旧 120 关稿在 docs/archive。
 - Gemini 沟通只在本作 COLLAB.md 和 collab/。Gemini 只写 concepts/production-v1 与 collab/replies；Codex 负责代码、测试、构建、集成和汇总。不要修改原作沟通文件。
 - src/core 是纯 TypeScript，不引用 DOM、Canvas、微信 API。Web 与微信使用独立适配器，均运行 Canvas 2D。
