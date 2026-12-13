@@ -2,6 +2,9 @@ import type {ChallengeSnapshot} from './snapshot';
 import type {RecruitmentData} from './recruitment';
 import type {StorageEvent} from './storage-game';
 import {LOCAL_ACCOUNT_ID} from './permanent-rewards';
+import {windmillDeals} from '../content/windmill-deals';
+import {relayDeals} from '../content/relay-deals';
+import {PAPER_COLOR_COUNT} from './game';
 
 export const DAILY_TICKET_RULE={tickets:1,requiredDistinct:2,maxClaimsPerDay:1,unlocksAfterMainLevel:8} as const;
 export const FEATURED_LIST_VERSION='featured-fixture-list-v1';
@@ -11,7 +14,9 @@ const previousFeaturedTrayLevels=[9,15,6,16,7,12,14,10,17,11] as const;
 export const FEATURED_TRAY_LIST_VERSION='featured-tray-list-v3';
 export const PREVIOUS_WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v1';
 export const FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v2';
-export const WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v3';
+export const EXIT_RULE_WINDMILL_VERSION='featured-tray-windmill-v3';
+export const FIXED_GOAL_WINDMILL_VERSION='featured-tray-windmill-v4';
+export const WINDMILL_TRAY_LIST_VERSION='featured-tray-windmill-v5';
 const previousWindmillTrayLevels=[7,9,12,11,17,16,8] as const;
 const windmillTrayLevels=[
  10,22,13,29,17,16,8,
@@ -26,11 +31,17 @@ const featuredTrayLevels=[
  12,29,18,42,23,54,15,
  7,33,20,45,26,60,8,
 ] as const;
-type FeaturedTrayVersion=typeof PREVIOUS_FEATURED_TRAY_VERSION|typeof FEATURED_TRAY_LIST_VERSION|typeof WINDMILL_TRAY_LIST_VERSION|typeof FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION|typeof PREVIOUS_WINDMILL_TRAY_LIST_VERSION;
+const windmillVersions=[PREVIOUS_WINDMILL_TRAY_LIST_VERSION,FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION,EXIT_RULE_WINDMILL_VERSION,FIXED_GOAL_WINDMILL_VERSION,WINDMILL_TRAY_LIST_VERSION] as const;
+type FeaturedTrayVersion=typeof PREVIOUS_FEATURED_TRAY_VERSION|typeof FEATURED_TRAY_LIST_VERSION|typeof windmillVersions[number];
 type FeaturedTrayLevelNumber=(typeof featuredTrayLevels|typeof previousFeaturedTrayLevels)[number];
 export interface FeaturedTrayQuestion {questionDate:string;listVersion:FeaturedTrayVersion;questionId:`main-${FeaturedTrayLevelNumber}`;}
 export type FeaturedQuestion=LegacyFeaturedQuestion|FeaturedTrayQuestion;
-export interface FeaturedTrayRun {events:StorageEvent[];elapsedMs:number;hint?:string;}
+export interface FeaturedTrayRun {liftFromEvent?:number;events:StorageEvent[];elapsedMs:number;hint?:string;}
+export interface BundleRelay {
+ deal:number;
+ colors:[number,number];
+ run?:{choice:0|1;challengeId:string;tray:FeaturedTrayRun};
+}
 export interface CompletionEvent {
  type:'level_completed';eventId:string;challengeId:string;canonicalIdentity:string;
  entryMode:'main'|'replay'|'daily_featured';questionDate:string|null;
@@ -43,6 +54,7 @@ export interface DailyData {
  featuredRecords:Record<string,number>;active:{question:FeaturedQuestion;challengeId:string;snapshot:ChallengeSnapshot|null;tray?:FeaturedTrayRun}|null;
  featuredCraftGoals?:Record<string,true>;
  featuredCraftBests?:Record<string,number>;
+ relay?:BundleRelay;
 }
 export function emptyDailyData():DailyData {return {version:1,accountId:LOCAL_ACCOUNT_ID,pending:[],accepted:[],ticketGrants:[],featuredRecords:{},active:null};}
 function monthLengths(year:number){return [31,year%4===0&&(year%100!==0||year%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];}
@@ -61,14 +73,30 @@ export function featuredQuestion(day:string):LegacyFeaturedQuestion {
  if(!isDay(day))throw Error('invalid-featured-day');
  return {questionDate:day,listVersion:FEATURED_LIST_VERSION,questionId:'placeholder-main-1'};
 }
-export function featuredTrayQuestion(day:string,listVersion:FeaturedTrayVersion=FEATURED_TRAY_LIST_VERSION):FeaturedTrayQuestion {
+function dayNumber(day:string){
  if(!isDay(day))throw Error('invalid-featured-day');
  const [year,month,date]=day.split('-').map(Number),pastYears=year-1;
  // 719162 is the number of days from 0001-01-01 to 1970-01-01.
- const index=pastYears*365+Math.floor(pastYears/4)-Math.floor(pastYears/100)+Math.floor(pastYears/400)
+ return pastYears*365+Math.floor(pastYears/4)-Math.floor(pastYears/100)+Math.floor(pastYears/400)
   +monthLengths(year).slice(0,month-1).reduce((sum,days)=>sum+days,0)+date-1-719162;
+}
+// 旧日题按当时的题表回放。新日题的目标和纸色始终来自同一行、同一轮。
+const rotationStart=dayNumber('2026-11-19');
+function rotation(day:string){
+ const days=windmillDeals.length,period=days*3;
+ const n=((dayNumber(day)-rotationStart)%period+period)%period;
+ const row=windmillDeals[n%days];
+ return {level:row[0],deal:row[n<days?1:n<days*2?2:3]};
+}
+export function windmillDeal(question:FeaturedTrayQuestion){
+ if(question.listVersion===WINDMILL_TRAY_LIST_VERSION)return rotation(question.questionDate).deal;
+}
+export function featuredTrayQuestion(day:string,listVersion:FeaturedTrayVersion=FEATURED_TRAY_LIST_VERSION):FeaturedTrayQuestion {
+ if(listVersion===WINDMILL_TRAY_LIST_VERSION)return {questionDate:day,listVersion,questionId:`main-${rotation(day).level}`};
+ const index=dayNumber(day);
  const decks={
-  [WINDMILL_TRAY_LIST_VERSION]:windmillTrayLevels,
+  [FIXED_GOAL_WINDMILL_VERSION]:windmillTrayLevels,
+  [EXIT_RULE_WINDMILL_VERSION]:windmillTrayLevels,
   [FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION]:windmillTrayLevels,
   [PREVIOUS_WINDMILL_TRAY_LIST_VERSION]:previousWindmillTrayLevels,
   [PREVIOUS_FEATURED_TRAY_VERSION]:previousFeaturedTrayLevels,
@@ -78,14 +106,22 @@ export function featuredTrayQuestion(day:string,listVersion:FeaturedTrayVersion=
  const level=deck[(index%deck.length+deck.length)%deck.length];
  return {questionDate:day,listVersion,questionId:`main-${level}`};
 }
-export function isWindmillVersion(version:unknown){
- return version===WINDMILL_TRAY_LIST_VERSION||version===FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION||version===PREVIOUS_WINDMILL_TRAY_LIST_VERSION;
+export function isWindmillVersion(version:unknown):version is typeof windmillVersions[number]{
+ return windmillVersions.some(v=>v===version);
 }
 export function completedWindmillQuestion(records:DailyData['featuredRecords'],day:string){
- for(const version of [PREVIOUS_WINDMILL_TRAY_LIST_VERSION,FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION,WINDMILL_TRAY_LIST_VERSION] as const){
+ for(const version of windmillVersions){
   const question=featuredTrayQuestion(day,version);
   if(records[featuredRecordKey(question)]!==undefined)return question;
  }
+}
+export function tomorrowWindmillQuestion(data:DailyData,day:string){
+ if(day==='9999-12-31')return;
+ const [year,month,date]=day.split('-').map(Number);
+ const end=date===monthLengths(year)[month-1];
+ const next=end&&month===12?`${String(year+1).padStart(4,'0')}-01-01`:
+  end?`${day.slice(0,4)}-${String(month+1).padStart(2,'0')}-01`:`${day.slice(0,8)}${String(date+1).padStart(2,'0')}`;
+ return scheduledWindmillQuestion(data,next);
 }
 export function scheduledWindmillQuestion(data:DailyData,day:string){
  const active=data.active?.question;
@@ -134,7 +170,10 @@ function validFeaturedActive(value:unknown){
  if(value.snapshot!==null)return false;
  const tray=value.tray;
  if(tray===undefined)return true;
- const ribbon=new RegExp(`^m${value.question.questionId.slice(5)}-[1-9]\\d*$`);
+ return validTray(tray,Number(value.question.questionId.slice(5)));
+}
+function validTray(tray:unknown,level:number){
+ const ribbon=new RegExp(`^m${level}-[1-9]\\d*$`);
  return object(tray)&&typeof tray.elapsedMs==='number'&&Number.isFinite(tray.elapsedMs)&&tray.elapsedMs>=0&&
   (tray.hint===undefined||typeof tray.hint==='string'&&ribbon.test(tray.hint))&&Array.isArray(tray.events)&&tray.events.length<=20000&&tray.events.every(event=>{
    if(!object(event))return false;
@@ -142,12 +181,20 @@ function validFeaturedActive(value:unknown){
    return ['undo','expand','shuffle'].includes(String(event.kind))&&event.id===undefined;
   });
 }
+function validRelay(value:unknown){
+ if(!object(value)||typeof value.deal!=='number'||!Number.isInteger(value.deal)||!relayDeals[value.deal]
+  ||!Array.isArray(value.colors)||value.colors.length!==2||value.colors[0]===value.colors[1]
+  ||!value.colors.every(c=>Number.isInteger(c)&&c>=0&&c<PAPER_COLOR_COUNT))return false;
+ const run=value.run;
+ return run===undefined||object(run)&&(run.choice===0||run.choice===1)&&challenge(run.challengeId)&&validTray(run.tray,relayDeals[value.deal][0]);
+}
 export function parseDailyData(value:unknown):DailyData {
  if(!object(value)||value.version!==1||value.accountId!==LOCAL_ACCOUNT_ID)throw Error('unsupported-daily-data');
  if(!Array.isArray(value.pending)||!value.pending.every(validEvent)||!Array.isArray(value.accepted)||!value.accepted.every(row=>object(row)&&validEvent(row.event)&&isDay(row.completionDay)&&typeof row.taskUnlocked==='boolean')
   ||!Array.isArray(value.ticketGrants)||!value.ticketGrants.every(k=>typeof k==='string')||!object(value.featuredRecords)
   ||!Object.entries(value.featuredRecords).every(([key,n])=>{try{const q=JSON.parse(key);return Array.isArray(q)&&validQuestion({questionDate:q[0],listVersion:q[1],questionId:q[2]})&&q.length===3&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n%100===0;}catch{return false;}})
-  ||value.active!==null&&!validFeaturedActive(value.active))throw Error('invalid-daily-data');
+  ||value.active!==null&&!validFeaturedActive(value.active)
+  ||value.relay!==undefined&&!validRelay(value.relay))throw Error('invalid-daily-data');
  const data=clone(value) as unknown as DailyData,ids=[...data.pending.map(e=>e.eventId),...data.accepted.map(r=>r.event.eventId)];
  if(data.featuredCraftGoals!==undefined&&(!object(data.featuredCraftGoals)||Object.entries(data.featuredCraftGoals).some(([key,won])=>
   won!==true||!Object.hasOwn(data.featuredRecords,key)||!isWindmillVersion(JSON.parse(key)[1]))))throw Error('invalid-featured-craft-goals');

@@ -137,7 +137,7 @@ export function createCatPerformance(){
  const counts:Partial<Record<CatMoment,number>>={};
  function react(id:CatId,next:CatMoment,now:number){
   if(id!==cat){cat=id;at=-Infinity;}
-  if(next==='pet'&&moment==='pet'&&now-at<700)return false;
+  if(next==='pet'&&moment==='pet'&&now-at<320)return false;
   if(!['win','greeting','pet','hint','catch'].includes(next)&&moment!=='greeting'&&now-at<6000)return false;
   cat=id;moment=next;at=now;serial++;
   const lines=next==='catch'?catCatchCopy[id]:next==='pet'||next==='hint'?catInteractionCopy[id][next]:catPersonalityCopy[id][next],count=counts[next]??0;line=lines[count%lines.length];counts[next]=count+1;return true;

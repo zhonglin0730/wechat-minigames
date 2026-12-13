@@ -6,6 +6,10 @@ const {assets}=JSON.parse(readFileSync('assets/paper/manifest.json','utf8'));
 const data=Object.fromEntries(assets.map(({file})=>[file,`data:image/${file.endsWith('.webp')?'webp':'png'};base64,${readFileSync('public/assets/paper/'+file).toString('base64')}`]));
 const musicData=Object.fromEntries(readMusicAssets().map(({track,data})=>[track,`data:audio/mpeg;base64,${data.toString('base64')}`]));
 const kraft=process.argv.includes('--kraft');
+const liftControl=process.argv.includes('--lift-control');
+const liftIndex=process.argv.indexOf(liftControl?'--lift-control':'--lift-preview');
+const liftLevel=liftIndex<0?undefined:Number(process.argv[liftIndex+1]);
+if(liftIndex>=0&&![4,19,81].includes(liftLevel))throw Error('单关对照仅支持第 4、19 或 81 关');
 const windmill=process.argv.includes('--windmill');
 const windmillDemo=process.argv.includes('--windmill-demo');
 const plugins=kraft?[{name:'kraft-playtest',setup(builder){
@@ -22,6 +26,17 @@ const plugins=kraft?[{name:'kraft-playtest',setup(builder){
     .replaceAll('roll-it-clean:', 'roll-it-clean:kraft-preview:'),loader:'ts'};
  });
 }}]:[];
+if(liftLevel)plugins.push({name:'lift-preview',setup(builder){
+ builder.onLoad({filter:/[\\/]platform[\\/]web[\\/]index\.ts$/},({path})=>{
+  const source=readFileSync(path,'utf8');
+  const launch='function launch(',loaded='const wholeStorage=';
+  if(!source.includes(launch)||!source.includes(loaded))throw Error('抬卷试玩入口已变化');
+  return {loader:'ts',contents:source
+   .replace(launch,liftControl||liftLevel===19?launch:`defaultLevels[${liftLevel-1}]={...defaultLevels[${liftLevel-1}],liftAfterRoll:true};\n${launch}`)
+   .replace('roll-it-clean:save:v3',`roll-it-clean:${liftControl?'lift-control':'lift-preview'}-${liftLevel}:save:v3`)
+   .replace(loaded,`if(!whole&&levels===defaultLevels){progress.currentLevel=${liftLevel};progress.unlockedLevel=Math.max(${liftLevel},progress.unlockedLevel);progress.tutorialDone=true;}\n${loaded}`)};
+ });
+}});
 const bundle=await build({entryPoints:['src/platform/web/index.ts'],bundle:true,write:false,minify:true,format:'iife',define:{__PAPER_DATA__:JSON.stringify(data),__PAPER_MUSIC__:JSON.stringify(musicData),__WINDMILL_PREVIEW__:String(windmill),__WINDMILL_DEMO__:String(windmillDemo)},plugins});
 let html=readFileSync('index.html','utf8');
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js'))??bundle.outputFiles[0];
@@ -46,5 +61,5 @@ if(windmillDemo){
   document.querySelector('[data-demo-day="'+(${JSON.stringify(days.map(String))}.includes(day)?day:'1')+'"]').setAttribute('aria-current','page');
  </script>`);
 }
-const output=process.argv.slice(2).find(arg=>!['--kraft','--windmill','--windmill-demo'].includes(arg))??(windmillDemo?'artifacts/paper-v1/windmill-trial/demo.html':windmill?'artifacts/paper-v1/windmill-trial/play.html':kraft?'artifacts/paper-v1/kraft-reveal/play.html':'artifacts/paper-v1/play.html');mkdirSync(dirname(output),{recursive:true});writeFileSync(output,html);
+const output=process.argv.slice(2).filter((_,i)=>liftIndex<0||i+2!==liftIndex&&i+2!==liftIndex+1).find(arg=>!['--kraft','--windmill','--windmill-demo'].includes(arg))??(windmillDemo?'artifacts/paper-v1/windmill-trial/demo.html':windmill?'artifacts/paper-v1/windmill-trial/play.html':kraft?'artifacts/paper-v1/kraft-reveal/play.html':'artifacts/paper-v1/play.html');mkdirSync(dirname(output),{recursive:true});writeFileSync(output,html);
 console.log('纸艺试玩单文件',output,'字节数',Buffer.byteLength(html));

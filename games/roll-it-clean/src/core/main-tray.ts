@@ -2,13 +2,14 @@ import {PAPER_COLOR_COUNT,clipPairs,type Level} from './game';
 import {before81TrayMainLevels,beforeOpeningTrayMainLevels,beforeVaseTrayMainLevels,beforeWindowTrayMainLevels,beforeDifficultyTrayMainLevels,beforeHardeningTrayMainLevels,beforeSixthRetuneTrayMainLevels,beforeCurveRetuneTrayMainLevels,beforeChapterTrayMainLevels,trayMainLevels} from '../content/tray-main';
 import {TRAY_MAIN_EXTENSION_SECONDS} from '../content/tray-main-extension';
 import {campaignRounds} from '../content/campaign-rounds';
+import type {CampaignRevision} from '../content/campaign-palette';
 import {chapterBreathingMs} from '../content/paper-chapters';
 import {replayStorage,storageClear,type Capacity,type StorageEvent} from './storage-game';
 import {strategyIdentity} from './strategy-session';
-export interface MainTrayRun {campaignPalette?:1;palette81?:7|8;roundIndex?:number;completedScore?:number;completedPacks?:number;completedBundleColors?:number[];completedMaxCombo?:number;completedPeakSlots?:number;usedShuffle?:true;usedUndo?:true;usedHint?:true;assisted?:true;level:number;challengeId:string;initialCapacity:Capacity;slotTarget?:number;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;beforeSixthRetune?:true;beforeCurveRetune?:true;beforeChapter?:true;}
+export interface MainTrayRun {campaignPalette?:CampaignRevision;palette81?:7|8;roundIndex?:number;completedScore?:number;completedPacks?:number;completedBundleColors?:number[];completedMaxCombo?:number;completedPeakSlots?:number;usedShuffle?:true;usedUndo?:true;usedHint?:true;assisted?:true;level:number;challengeId:string;initialCapacity:Capacity;slotTarget?:number;events:StorageEvent[];elapsedMs:number;hint?:string;previousPalette?:true;beforeClip?:true;beforeOpening?:true;before81?:true;beforeVase?:true;beforeWindow?:true;beforeDifficulty?:true;beforeHardening?:true;beforeSixthRetune?:true;beforeCurveRetune?:true;beforeChapter?:true;}
 export function roundsForRun(run: MainTrayRun) {
-  const current = run.campaignPalette === 1;
-  return campaignRounds(run.level, run.palette81 ?? (current ? 8 : 6), current);
+  const current = run.campaignPalette === 1 || run.campaignPalette === 2 || run.campaignPalette === 3 || run.campaignPalette === 4 || run.campaignPalette === 5;
+  return campaignRounds(run.level, run.palette81 ?? (current ? 8 : 6), current, run.campaignPalette);
 }
 
 export interface MainTrayData {multiRoundRecords?:true;version:1;content:string;current:MainTrayRun|null;expandedLevels:number[];bestTimes:Record<number,number>;bestSevenSlots?:Record<number,number>;}

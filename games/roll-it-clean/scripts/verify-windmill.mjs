@@ -7,6 +7,7 @@ import {chromium} from '@playwright/test';
 
 const directory=resolve(process.env.PAPER_WINDMILL_OUT??'artifacts/paper-v1/windmill-trial');
 const demo=process.argv.includes('--demo');
+const regular=process.argv.includes('--regular');
 const play=pathToFileURL(resolve(directory,demo?'demo.html':'play.html'));
 const {outputFiles:[rules]}=await build({stdin:{contents:`
  export {featuredTrayLevel} from './src/content/featured-tray';
@@ -16,16 +17,23 @@ const {outputFiles:[rules]}=await build({stdin:{contents:`
  export {createHitMap} from './src/render/hit';
 `,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'});
 const {featuredTrayLevel,createStorageSolver,replayStorage,createHitMap,dailyCraftGoal,dailyCraftMeasure,completesDailyCraftGoal,featuredRecordKey}=await import('data:text/javascript;base64,'+Buffer.from(rules.text).toString('base64'));
-const browser=await chromium.launch({channel:'chrome',args:['--no-proxy-server']});
+const browser=await chromium.launch({channel:'chrome',args:['--no-proxy-server','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const checks=[];
 
 async function verify(width,height){
  const mobile=width<600,reducedMotion=width===390?'no-preference':'reduce';
  const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion});
+ await page.addInitScript(()=>{
+  window.addEventListener('pointerup',e=>{window.__lastDailyPointer={x:e.clientX,y:e.clientY,target:e.target.id};},true);
+ });
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const open=async day=>{
-  if(!demo)await page.goto(`${play.href}?windmill=demo&day=${day}`);
-  else if(page.url()==='about:blank')await page.goto(play.href);
+  if(regular){
+   const date=['2026-11-23','2026-11-25','2026-11-26','2026-11-27'][day-1];
+   await page.clock.setFixedTime(new Date(date+'T12:00:00+08:00'));
+   await page.goto(play.href,{waitUntil:'domcontentloaded',timeout:90000});
+  }else if(!demo)await page.goto(`${play.href}?windmill=demo&day=${day}`);
+  else if(page.url()==='about:blank')await page.goto(play.href,{waitUntil:'domcontentloaded',timeout:90000});
   else {
    const link=page.locator(`[data-demo-day="${day}"]`);
    if(await link.getAttribute('aria-current')==='page')await page.reload();
@@ -60,12 +68,25 @@ async function verify(width,height){
   assert.deepEqual(problems,[],name);
  };
  async function take(id){
-  await page.waitForFunction(()=>window.__game.rolling.length===0);
+  await page.waitForFunction(()=>window.__game.rolling.length===0&&!window.__game.mainTray.motion.busy);
   const s=await state(),p=createHitMap(s.ribbons,new Set(s.removed),44/s.layout.boardScale).point(id);
   assert(p,id);
   const box=await page.locator('#game').boundingBox(),x=box.x+s.layout.boardX+p.x*s.layout.boardScale,y=box.y+s.layout.boardY+p.y*s.layout.boardScale;
   if(mobile)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
-  assert((await state()).removed.includes(id),id);
+  try{
+   await page.waitForFunction(id=>window.__game.removed.includes(id)||window.__game.screen!=='playing',id,{timeout:5000});
+   assert((await state()).removed.includes(id),id);
+  }catch(cause){
+   const actual=await page.evaluate(()=>{
+    const s=window.__game;
+    return {screen:s.screen,remainingMs:s.remainingMs,removed:s.removed,available:s.available,tray:s.mainTray.tray,
+     motion:s.mainTray.motion,feedback:s.feedback,lastPointer:window.__lastDailyPointer,visible:document.visibilityState};
+   });
+   const problem={question:s.daily.question,id,x,y,removedBefore:s.removed,remainingBefore:s.remainingMs,actual};
+   await writeFile(resolve(directory,`${demo?'demo':'regular'}-tap-error-${width}.json`),JSON.stringify(problem,null,2));
+   await page.screenshot({path:resolve(directory,`${demo?'demo':'regular'}-tap-error-${width}.png`)});
+   throw new Error('Daily tap failed: '+JSON.stringify(problem),{cause});
+  }
  }
  try{
   const boards=[];
@@ -75,8 +96,9 @@ async function verify(width,height){
    assert.equal((await state()).progress.windmillData?.leaves.length??0,day-1);
    if(day===1||day===2)await capture(`home-day-${day}`);
    await tap('windmill-open');await screen('playing');
+   assert.equal((await state()).levelLabel,`今日风车 · 第 ${day} 片`);
    if(demo&&day===1&&width===320){
-    for(const number of [7,9,4,14,15,1,11,3,10,13])await take(`m17-${number}`);
+    for(const number of [7,9,4,1,3,13,11])await take(`m17-${number}`);
     await screen('deadlock');
     assert.equal((await state()).controls.find(control=>control.primary)?.id,'expand');
     await capture('day-1-rescue');
@@ -112,22 +134,45 @@ async function verify(width,height){
   await open(3);assert((await state()).progress.windmillData.placed);
   await tap('memorial');await screen('memorial');assert(await page.locator('#room-windmill').isVisible());
   let goalOnDayFour;
-  if(demo){
+  if(demo||regular){
    await open(4);await capture('day-4-home');await tap('windmill-open');await screen('playing');
    const s=await state(),question=s.daily.question,level=featuredTrayLevel(question),goal=dailyCraftGoal(question);
    const ids=createStorageSolver(level).solve(),events=ids.map(id=>({kind:'take',id}));
+   assert.equal((await state()).levelLabel,'今日巧卷');
    await capture('day-4-board');
    for(const id of ids)await take(id);
    await screen('win');await capture('day-4-result');
    const board=replayStorage(level,events),expected={achieved:completesDailyCraftGoal(goal,board,events),best:dailyCraftMeasure(goal,board)};
-   const recorded=()=>page.evaluate(key=>{
-    const data=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(key=>key.includes('windmill-demo')))).dailyData;
+   const recorded=()=>page.evaluate(({key,regular})=>{
+    const data=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(key=>regular?key==='roll-it-clean:save:v3:paper-v4':key.includes('windmill-demo')))).dailyData;
     return {achieved:data.featuredCraftGoals?.[key]===true,best:data.featuredCraftBests?.[key]};
-   },featuredRecordKey(question));
+   },{key:featuredRecordKey(question),regular});
    assert.deepEqual(await recorded(),expected);
+   await tap('windmill-week');await screen('windmill');await capture('week-record');
    await page.reload();await screen('home');assert.deepEqual(await recorded(),expected);
-   await tap('windmill-open');await screen('windmill');await capture('week-record');
+   await tap('windmill-open');
+   if(expected.achieved){await screen('windmill');await tap('windmill-start');}
+   await screen('playing');assert.equal((await state()).removed.length,0);
    goalOnDayFour={...goal,recorded:expected.achieved,best:expected.best};
+   if(regular){
+    const opening=[10,11,14].map(n=>`m27-${n}`);
+    for(const id of opening)await take(id);
+    assert.equal((await state()).mainTray.packed,1);
+    for(const id of createStorageSolver(level).solve((await state()).removed))await take(id);
+    await screen('win');assert.deepEqual(await recorded(),{achieved:true,best:3});
+    assert.equal((await state()).controls.find(c=>c.primary)?.id,'windmill-week');
+    await capture('day-4-improved');goalOnDayFour.replayBest=3;
+    await tap('daily-home');await screen('home');
+    assert.equal((await state()).controls.find(c=>c.id==='windmill-open')?.label,'巧卷已达成');
+    await tap('windmill-open');await screen('windmill');await capture('day-4-already-done');
+    await tap('windmill-start');await take(opening[0]);await tap('exit');await screen('home');
+    assert.equal((await state()).controls.find(c=>c.id==='windmill-open')?.label,'继续今日盘');
+    await tap('windmill-open');await screen('playing');assert.deepEqual((await state()).removed,[opening[0]]);
+    await tap('exit');await page.clock.setFixedTime(new Date('2026-11-28T12:00:00+08:00'));await page.reload();await screen('home');
+    assert.equal((await state()).controls.find(c=>c.id==='windmill-open')?.label,'今日巧卷');
+    await tap('windmill-open');await screen('playing');assert.deepEqual((await state()).removed,[]);
+    assert.equal((await state()).daily.question.questionDate,'2026-11-28');
+   }
   }
   assert.deepEqual(errors,[]);
   return {width,height,reducedMotion,boards,refresh:true,placed:true,spinControl:true,goalOnDayFour};
@@ -135,7 +180,7 @@ async function verify(width,height){
 }
 
 try{
- checks.push(...await Promise.all([[320,568],[390,844],[1440,900]].map(([w,h])=>verify(w,h))));
+ for(const [width,height] of [[320,568],[390,844],[1440,900]])checks.push(await verify(width,height));
  console.log('风车试玩 Chrome 检查通过',checks);
 }finally{
  await browser.close();

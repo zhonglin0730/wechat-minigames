@@ -84,7 +84,8 @@ try{
 
   const all=seed(20,true);Object.assign(all.recruitmentData.collection,{freeTickets:9,duplicateMarks:4,consecutiveDuplicates:2});
   handle=await open(viewport,all);page=handle.page;await action(page,'recruitment');const original=await page.evaluate(()=>localStorage.getItem('roll-it-clean:save:v3'));
-  for(const id of ['ticket-draw','recruitment-video','exchange'])assert(await page.locator(`#${id}`).isDisabled());
+  for(const id of ['ticket-draw','exchange'])assert(await page.locator(`#${id}`).isDisabled());
+  assert.equal(await page.locator('#recruitment-video').count(),0);
   await capture(page,'all-current-owned',viewport);assert.equal(await page.evaluate(()=>localStorage.getItem('roll-it-clean:save:v3')),original);await handle.close();
 
   handle=await open(viewport,seed(100,true));page=handle.page;await action(page,'recruitment');await capture(page,'all-collected',viewport);await handle.close();

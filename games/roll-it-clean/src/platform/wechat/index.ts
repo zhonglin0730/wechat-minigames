@@ -1,3 +1,4 @@
+import { installWxBootErrorGuard, patchCanvas2DCompat, readWechatViewport } from '../../../../../shared/wechat-compat';
 import { localServerDay,createLocalServerAccept } from '../day';
 import { loadProgress,saveProgress } from '../progress';
 import { createRecordStorage } from './records';
@@ -15,11 +16,12 @@ import type { CanvasContext } from '../../render/types';
 declare const wx:any;
 declare const __WECHAT_WINDMILL_TRIAL__:boolean;
 declare function requestAnimationFrame(callback:(time:number)=>void):number;
+const bootGuard=installWxBootErrorGuard(wx,'卷个干净启动诊断');
 if (wx.onShareAppMessage) {
  wx.onShareAppMessage(() => shareCard);
  wx.showShareMenu?.({menus:['shareAppMessage']});
 }
-const canvas=wx.createCanvas(),ctx=canvas.getContext('2d');
+const canvas=wx.createCanvas(),ctx=patchCanvas2DCompat(canvas.getContext('2d'));
 const windmillTrial=typeof __WECHAT_WINDMILL_TRIAL__!=='undefined'&&__WECHAT_WINDMILL_TRIAL__?'craft':undefined;
 const storage=createRecordStorage('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX+(windmillTrial?':wechat-windmill-v1':''));
 let online=false,syncedServerDay:string|undefined,pulledCloud=false;
@@ -47,8 +49,14 @@ function bootApp(progress:Progress){
   art,progress,
   save:p=>{const ok=saveProgress(storage,p);if(ok){latestDurableProgress=p;cloud.schedulePush(p);}return ok;},
   now:()=>Date.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>online),
-  random:()=>Math.random(),sound,music,windmillTrial,assistAd,recruitmentVideo,hideUnintegratedVideo:true,showHealthAdvice:true,
-  createSurface(w,h){const image=wx.createCanvas();image.width=Math.ceil(w);image.height=Math.ceil(h);return {image,ctx:image.getContext('2d')};},
+  random:()=>Math.random(),sound,music,windmillTrial:'craft',assistAd,recruitmentVideo,hideUnintegratedVideo:true,showHealthAdvice:true,
+  createSurface(w,h,sharp){
+   const image=wx.createCanvas(),dpr=sharp?currentDpr:1;
+   image.width=Math.ceil(w*dpr);image.height=Math.ceil(h*dpr);
+   const pen=patchCanvas2DCompat(image.getContext('2d'));
+   if(dpr!==1)pen.scale(dpr,dpr);
+   return {image,ctx:pen,dpr};
+  },
  },levels);
 }
 app=bootApp(initialProgress);
@@ -60,11 +68,9 @@ function syncWhenOnline(){
 wx.getNetworkType?.({success:(info:{networkType:string})=>{online=info.networkType!=='none';if(online)syncWhenOnline();}});
 wx.onNetworkStatusChange?.((info:{isConnected:boolean})=>{online=info.isConnected;if(online)syncWhenOnline();});
 let currentDpr=1;
-function resize(){const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();
- const width=info.windowWidth,height=info.windowHeight,menu=wx.getMenuButtonBoundingClientRect?.();
- const top=Math.max(info.safeArea?.top??8,menu?menu.bottom+8:8),bottom=Math.max(8,height-(info.safeArea?.bottom??height));
- if(!app.resize(width,height,top,bottom))return;
- currentDpr=Math.min(info.pixelRatio||1,2);canvas.width=Math.round(width*currentDpr);canvas.height=Math.round(height*currentDpr);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);
+function resize(){const vp=readWechatViewport(wx,{minTop:8,minBottom:8,capsuleGap:8});
+ if(!vp.valid||!app.resize(vp.width,vp.height,vp.top,vp.bottom))return;
+ currentDpr=vp.dpr;canvas.width=Math.round(vp.width*currentDpr);canvas.height=Math.round(vp.height*currentDpr);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);
 }
 interface Touch {identifier:number;clientX:number;clientY:number;}
 interface TouchEvent {changedTouches:Touch[];}
@@ -73,5 +79,5 @@ wx.onTouchMove((event:TouchEvent)=>{for(const p of event.changedTouches)app.poin
 wx.onTouchEnd((event:TouchEvent)=>{for(const p of event.changedTouches)app.pointerUp(p.identifier,p.clientX,p.clientY);if(event.changedTouches.length){music.unlock();void cloud.resumeRestore();}});
 wx.onTouchCancel((event:TouchEvent)=>{for(const p of event.changedTouches)app.pointerCancel(p.identifier);});
 wx.onWindowResize?.(resize);wx.onShow?.(()=>{music.setVisible(true);resize();});wx.onHide?.(()=>{music.setVisible(false);app.pause();void cloud.flush();});
-function frame(){requestAnimationFrame(frame);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);app.draw(Date.now());}
+function frame(){requestAnimationFrame(frame);ctx.setTransform(currentDpr,0,0,currentDpr,0,0);app.draw(Date.now());bootGuard.markBootOk();}
 resize();requestAnimationFrame(frame);

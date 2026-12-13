@@ -14,10 +14,26 @@ export const rooftopCrafts = [
 ] as const;
 export type RooftopCraftId=(typeof rooftopCrafts)[number]['id'];
 export const rooftopCraft=(id:RooftopCraftId)=>rooftopCrafts.find(craft=>craft.id===id)!;
-const boards=rooftopCrafts.map(craft=>craft.parts.map(part=>{
+const originalBoards=rooftopCrafts.map(craft=>craft.parts.map(part=>{
  const source=trayMainLevels[part.level-1];
  const material=source.ribbons[0].color;
  // 互换颜色保留盘面的全部同色关系。
- return {...source,ribbons:source.ribbons.map(ribbon=>({...ribbon,color:ribbon.color===material?part.color:ribbon.color===part.color?material:ribbon.color}))};
+ return {...source,liftAfterRoll:true as const,ribbons:source.ribbons.map(ribbon=>({...ribbon,color:ribbon.color===material?part.color:ribbon.color===part.color?material:ribbon.color}))};
 }));
-export const rooftopBoard=(id:RooftopCraftId,step:number)=>boards[rooftopCrafts.findIndex(craft=>craft.id===id)][step];
+
+// 开路只看纸面相压以后，给挂星留出一组米白纸，另外三盘各对调两卷。
+const workshopColors:Readonly<Partial<Record<string,number>>>={
+ 'm16-10':4, 'm16-13':2,
+ 'm31-2':4, 'm31-4':4, 'm31-13':4,
+ 'm42-7':5, 'm42-13':4,
+ 'm81-10':3, 'm81-18':1,
+};
+const boards=originalBoards.map(parts=>parts.map(board=>({...board,ribbons:board.ribbons.map(ribbon=>{
+ const color=workshopColors[ribbon.id];
+ return color===undefined?ribbon:{...ribbon,color};
+})})));
+
+export function rooftopBoard(id:RooftopCraftId,step:number,colorVersion:1|2=2){
+ const craftIndex=rooftopCrafts.findIndex(craft=>craft.id===id);
+ return (colorVersion===1?originalBoards:boards)[craftIndex][step];
+}

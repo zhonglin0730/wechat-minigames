@@ -9,16 +9,17 @@ function fixture(){const p={...m.parseProgress(undefined,Object.fromEntries(Arra
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']}),checks=[],errors=[];
 const state=p=>p.evaluate(()=>window.__game);
 async function open(width,height,data=fixture(),query='',key='roll-it-clean:save:v3:paper-v4'){
- const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});p.on('pageerror',e=>errors.push(e.message));
+ const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:width===390?'no-preference':'reduce'});p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(({data,key})=>{
   if(data)localStorage.setItem(key,JSON.stringify(data));Math.random=()=>0;window.__denyWrites=false;
   const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.__denyWrites)throw Error('test storage unavailable');return original.call(this,k,v);};
   const fill=CanvasRenderingContext2D.prototype.fillText,clear=CanvasRenderingContext2D.prototype.clearRect;
-  window.__drawnText=[];CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id==='game')window.__drawnText=[];return clear.apply(this,args);};
-  CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...args){if(this.canvas.id==='game'){const m=this.measureText(text),t=this.getTransform(),dpr=this.canvas.width/this.canvas.getBoundingClientRect().width;const p=t.transformPoint({x:x-m.actualBoundingBoxLeft,y:y-m.actualBoundingBoxAscent}),q=t.transformPoint({x:x+m.actualBoundingBoxRight,y:y+m.actualBoundingBoxDescent});window.__drawnText.push({text,x:p.x/dpr,y:p.y/dpr,right:q.x/dpr,bottom:q.y/dpr});}return fill.call(this,text,x,y,...args);};
- },{data,key});await p.goto(url+query);await p.waitForFunction(()=>window.__game?.art.status==='ready');return p;
+  window.__drawnText=[];CanvasRenderingContext2D.prototype.clearRect=function(...args){if(window.__measureCanvasText&&this.canvas.id==='game')window.__drawnText=[];return clear.apply(this,args);};
+  CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...args){if(window.__measureCanvasText&&this.canvas.id==='game'){const m=this.measureText(text),t=this.getTransform(),dpr=this.canvas.width/this.canvas.getBoundingClientRect().width;const p=t.transformPoint({x:x-m.actualBoundingBoxLeft,y:y-m.actualBoundingBoxAscent}),q=t.transformPoint({x:x+m.actualBoundingBoxRight,y:y+m.actualBoundingBoxDescent});window.__drawnText.push({text,x:p.x/dpr,y:p.y/dpr,right:q.x/dpr,bottom:q.y/dpr});}return fill.call(this,text,x,y,...args);};
+ },{data,key});await p.goto(url+query,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.__game?.art.status==='ready');return p;
 }
-async function shot(p,name){await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const s=await state(p),viewport=p.viewportSize();
+async function shot(p,name){await p.evaluate(async()=>{window.__measureCanvasText=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.__measureCanvasText=false;});const s=await state(p),viewport=p.viewportSize();
+ if(s.screen==='recruitment'&&s.collection.video!=='available')assert(!s.controls.some(c=>c.id==='recruitment-video'),`${name}: 招募页仍显示不可用的视频入口`);
  for(const c of s.controls){assert(c.x>=0&&c.x+c.w<=360,`${name}: ${c.id} horizontal`);assert(c.y*s.viewport.unit>=7,`${name}: ${c.id} above`);assert((c.y+c.h)*s.viewport.unit<=s.viewport.canvasHeight-7,`${name}: ${c.id} below`);}
  assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight));
  const text=await p.evaluate(()=>window.__drawnText),outside=text.filter(t=>t.x<-.5||t.right>s.viewport.width+.5||t.y<-.5||t.bottom>s.viewport.canvasHeight+.5);assert.deepEqual(outside,[],`${name} text clipped`);
@@ -82,13 +83,19 @@ async function playRooftop(width,height){
     await clearTray(p,board);await click('daily-home');
     assert.equal((await state(p)).screen,'home');
     assert.deepEqual((await state(p)).rooftop.parts,{tent:3,lamp:3});
+    const home=await state(p);
+    assert.equal(home.controls.find(c=>c.primary)?.id,'windmill-open');
+    assert.equal(home.controls.filter(c=>c.id==='windmill-open').length,1);
+    await shot(p,'home-after-rooftop');
+    await click('roof-table');assert.equal((await state(p)).screen,'workbench');
    }
   }
  }finally{await p.close();}
 }
 async function checkBlockedTag(p){
  const s=await state(p),removed=new Set(s.removed);
- const blocked=s.blockers.find(r=>r.by.length&&m.visibleEndPoint(s.ribbons,removed,r.id));assert(blocked);
+ const visible=m.createHitMap(s.ribbons,removed).targets.filter(t=>t.exposed.length).map(t=>t.ribbon.id);
+ const blocked=s.blockers.find(r=>r.by.length&&visible.includes(r.id));assert(blocked);
  const r=s.ribbons.find(r=>r.id===blocked.id),head=m.paperPoint(r,r.from==='start'?3:r.length-3,r.width/2);
  const x=s.layout.boardX+head.x*s.layout.boardScale,y=s.layout.boardY+head.y*s.layout.boardScale;
  await tap(p,r.id);
@@ -115,44 +122,76 @@ try{
   await p.reload();await p.waitForFunction(()=>window.__game?.art.status==='ready');
   await p.locator('#recruitment').click();await p.locator('#ticket-draw').click();await shot(p,'recruitment-duplicate');assert.equal((await state(p)).recruitmentResult.request.reward,'duplicate-mark');
   for(let i=0;i<3&&(await state(p)).recruitmentResult.request.reward!=='new-cat';i++){await p.locator('#recruitment').click();await p.locator('#ticket-draw').click();}assert.equal((await state(p)).recruitmentResult.request.reward,'new-cat');await shot(p,'recruitment-new');await p.locator('#cats').click();await p.locator('#recruitment').click();await shot(p,'recruitment-all-owned');
-  await p.locator('#cats').click();await p.locator('#collection-home').click();await p.locator('#daily-ticket').click();await shot(p,'daily');await p.locator('#featured').click();await shot(p,'featured');await p.locator('#daily-home').click();assert.equal((await state(p)).screen,'daily-ticket');
-  await p.locator('#featured').click();await p.locator('#featured-start').click();await shot(p,'featured-playing');
+  await p.locator('#cats').click();await p.locator('#collection-home').click();
+  await p.locator('#windmill-open').click();await shot(p,'featured-playing');
   const featured=await state(p),firstRibbon=featured.available[0];
   await tap(p,firstRibbon);
   assert((await state(p)).removed.includes(firstRibbon));
-  await p.locator('#pause').click();await p.locator('#home').click();
-  await p.locator('#daily-ticket').click();await p.locator('#featured').click();await p.locator('#featured-start').click();
-  assert((await state(p)).removed.includes(firstRibbon),'每日精选应继续原盘');
+  await p.locator('#exit').click();
+  await p.locator('#windmill-open').click();
+  assert((await state(p)).removed.includes(firstRibbon),'daily must resume the same board');
   await clearTray(p,m.featuredTrayLevel(featured.daily.question));await shot(p,'featured-win');
-  assert((await state(p)).daily.completed);await p.locator('#daily-home').click();
+  assert((await state(p)).daily.completed);assert.equal(await p.locator('#daily-ticket').count(),0);
+  await p.locator('#daily-home').click();
   await p.locator('#levels').click();await shot(p,'levels');await p.locator('#level-12').click();await shot(p,'playing');
   const before=(await state(p)).remainingMs;await p.waitForTimeout(1100);assert((await state(p)).remainingMs<before-900);
   const blockedLabel=await checkBlockedTag(p);
   await p.locator('#pause').click();await shot(p,'pause');
   assert(!await p.evaluate(label=>window.__drawnText.some(t=>t.text===label),blockedLabel),'暂停卡片下不能漏出挡路提示');
   const paused=(await state(p)).remainingMs;await p.waitForTimeout(250);assert.equal((await state(p)).remainingMs,paused);
-  await p.locator('#resume').click();await p.locator('#expand').click();await shot(p,'expand');await p.locator('#assist-confirm').click();assert.equal((await state(p)).mainTray.capacity,8);const route=m.createStorageSolver(m.trayMainLevels[11]).solve([],8);await tap(p,route[0]);await p.waitForFunction(()=>!window.__game.mainTray.motion.busy);await shot(p,'roll-in-rack');await p.locator('#undo').click();await shot(p,'undo');await p.locator('#assist-confirm').click();assert.deepEqual((await state(p)).removed,[]);
+  await p.locator('#resume').click();await p.locator('#expand').click();await shot(p,'expand');await p.locator('#assist-confirm').click();assert.equal((await state(p)).mainTray.capacity,8);const route=m.createStorageSolver(m.campaignRounds(12)[0]).solve([],8);await tap(p,route[0]);await p.waitForFunction(()=>!window.__game.mainTray.motion.busy);await shot(p,'roll-in-rack');await p.locator('#undo').click();await shot(p,'undo');await p.locator('#assist-confirm').click();assert.deepEqual((await state(p)).removed,[]);
   await p.locator('#shuffle').click();await shot(p,'shuffle');await p.locator('#assist-cancel').click();
   await p.locator('#pause').click();await p.evaluate(()=>window.__denyWrites=true);await p.locator('#home').click();await shot(p,'save-error');await p.evaluate(()=>window.__denyWrites=false);await p.locator('#retry-save').click();assert.equal((await state(p)).screen,'home');await p.close();
   const fresh=await open(width,height,null);
   await fresh.bringToFront();await fresh.locator('#start').click();
   assert.equal((await state(fresh)).screen,'playing');
-  for(let i=0;i<3;i++)await tap(fresh,(await state(fresh)).available[0]);
+  await clearTray(fresh,m.trayMainLevels[0]);
   await fresh.waitForFunction(()=>window.__game.screen==='win');await fresh.waitForTimeout(350);await shot(fresh,'fresh-win');await fresh.close();
   const pending=await open(width,height);await pending.locator('#recruitment').click();await pending.evaluate(()=>window.__denyWrites=true);await pending.locator('#ticket-draw').click();await shot(pending,'recruitment-pending');assert.equal((await state(pending)).recruitmentResult.request?.catId,undefined);await pending.evaluate(()=>window.__denyWrites=false);await pending.locator('#draw-retry').click();assert.equal((await state(pending)).screen,'recruitment-result');await pending.close();
-  const clockPage=await open(width,height);await clockPage.locator('#start').click();await clockPage.locator('#pause').click();const expired=await clockPage.evaluate(()=>JSON.parse(localStorage.getItem('roll-it-clean:save:v3:paper-v4')));await clockPage.close();expired.mainTray.current.elapsedMs=m.mainTimeLimitMs(12)-500;
-  const timeout=await open(width,height,expired);await timeout.locator('#start').click();try{await timeout.waitForFunction(()=>window.__game.screen==='timeout');}catch(error){await timeout.screenshot({path:`${out}/timeout-failure-${width}.png`});await writeFile(`${out}/timeout-failure-${width}.json`,JSON.stringify({input:expired,state:await state(timeout),visibility:await timeout.evaluate(()=>document.visibilityState)},null,2));throw error;}await shot(timeout,'timeout');assert.equal((await state(timeout)).remainingMs,0);assert.equal(await timeout.locator('#undo').count(),0);await timeout.locator('#restart').click();assert((await state(timeout)).remainingMs>m.mainTimeLimitMs(12)-1000);await timeout.close();
+  const clockPage=await open(width,height);await clockPage.locator('#start').click();await clockPage.locator('#pause').click();const expired=await clockPage.evaluate(()=>JSON.parse(localStorage.getItem('roll-it-clean:save:v3:paper-v4')));await clockPage.close();expired.mainTray.current.elapsedMs=m.campaignTimeLimitMs(12)-500;
+  const timeout=await open(width,height,expired);await timeout.locator('#start').click();try{await timeout.waitForFunction(()=>window.__game.screen==='timeout');}catch(error){await timeout.screenshot({path:`${out}/timeout-failure-${width}.png`});await writeFile(`${out}/timeout-failure-${width}.json`,JSON.stringify({input:expired,state:await state(timeout),visibility:await timeout.evaluate(()=>document.visibilityState)},null,2));throw error;}await shot(timeout,'timeout');assert.equal((await state(timeout)).remainingMs,0);assert.equal(await timeout.locator('#undo').count(),0);await timeout.locator('#restart').click();assert((await state(timeout)).remainingMs>m.campaignTimeLimitMs(12)-1000);await timeout.close();
   const bad=await open(width,height,{...fixture(),mainTray:{version:999}});await bad.locator('#cats').click();await shot(bad,'storage-notice');await bad.close();
-  const empty=await open(width,height,null);await empty.locator('#recruitment').click();await shot(empty,'recruitment-locked');await empty.locator('#cats').click();assert.equal((await state(empty)).screen,'home');await empty.locator('#cats').click();await empty.locator('#memorial').click();await shot(empty,'memorial-new');await empty.locator('#cats').click();await empty.locator('#collection-home').click();await empty.locator('#daily-ticket').click();await shot(empty,'daily-locked');await empty.close();
-  const noTickets=fixture();noTickets.recruitmentData.collection.freeTickets=0;const noTicket=await open(width,height,noTickets);await noTicket.locator('#recruitment').click();assert(await noTicket.locator('#ticket-draw').isDisabled());await shot(noTicket,'recruitment-no-tickets');await noTicket.close();
+  const empty=await open(width,height,null);await empty.locator('#recruitment').click();await shot(empty,'recruitment-locked');await empty.locator('#cats').click();assert.equal((await state(empty)).screen,'home');await empty.locator('#cats').click();await empty.locator('#memorial').click();await shot(empty,'memorial-new');await empty.locator('#cats').click();await empty.locator('#collection-home').click();await empty.locator('#windmill-open').click();await clearTray(empty,m.featuredTrayLevel((await state(empty)).daily.question));
+  assert.equal((await state(empty)).daily.unlocked,false);assert.equal(await empty.locator('#daily-ticket').count(),0);
+  await empty.locator('#windmill-finish').click();await shot(empty,'first-windmill-leaf');await empty.close();
+  const noTickets=fixture();noTickets.recruitmentData.collection.freeTickets=0;const noTicket=await open(width,height,noTickets);await noTicket.locator('#recruitment').click();assert(await noTicket.locator('#ticket-draw').isDisabled());await shot(noTicket,'recruitment-no-tickets');
+  await noTicket.locator('#cats').click();await noTicket.locator('#windmill-open').click();
+  await clearTray(noTicket,m.featuredTrayLevel((await state(noTicket)).daily.question));
+  await noTicket.locator('#daily-ticket').click();await shot(noTicket,'daily');
+  await noTicket.locator('#featured').click();
+  const replayText=(await shot(noTicket,'featured')).map(t=>t.text);
+  assert(replayText.includes('今日风车 · 重玩')&&replayText.includes('叶片已备好，回首页选色贴上。'));
+  assert(!replayText.includes('清盘拿叶片，巧卷是额外目标。'));
+  await noTicket.locator('#daily-home').click();
+  assert.equal((await state(noTicket)).screen,'daily-ticket');await noTicket.close();
   // 对照稿使用与 pages-before 完全相同的解锁、余额、陪伴猫和场景。
   const baseline={...fixture(),permanentData:undefined};baseline.recruitmentData=m.emptyRecruitmentData(m.CAT_COLLECTION_V2);Object.assign(baseline.recruitmentData.collection,{highestMainLevelCleared:20,ownedCats:['orange','calico','black'],freeTickets:5,duplicateMarks:3});baseline.recruitmentData.firstRecruitmentTicketGranted=true;
   const compare=await open(width,height,baseline);await compare.locator('#recruitment').click();await shot(compare,'compare-recruitment');await compare.locator('#cats').click();await compare.locator('#start').click();await shot(compare,'compare-playing');await compare.close();
   console.log(`all pages ${width}×${height} passed`);
  }
  // 当前第 8 关可打到七格满架，再扩格清盘。
+ const eighth=m.campaignRounds(8)[0],solver=m.createStorageSolver(eighth),visited=new Set();
+ function pathToRescuableFull(board,path=[]){
+  if(m.storageFull(board))return solver.solve(board.removed,8)?path:undefined;
+  const key=board.removed.slice().sort().join(',');
+  if(visited.has(key))return;
+  visited.add(key);
+  for(const {id} of m.storageAvailable(eighth,board.removed)){
+   const result=pathToRescuableFull(m.storageStep(eighth,board,{kind:'take',id}),[...path,id]);
+   if(result)return result;
+  }
+ }
+ const toFull=pathToRescuableFull(m.emptyStorageBoard());assert(toFull);
  const late=await open(390,844,{...fixture(),currentLevel:8});await late.locator('#start').click();
- for(const n of [4,1,2,8,11,9,15,7,12,14])await tap(late,`m8-${n}`);
+ for(const id of toFull){
+  try{
+   await tap(late,id);
+   await late.waitForFunction(id=>window.__game.removed.includes(id),id);
+  }catch(error){
+   const s=await state(late);
+   throw new Error(`第 8 关满架复验，卷 ${id} 时停在 ${s.screen}，还剩 ${s.remainingMs}ms，已卷 ${s.removed.join(',')}，当前架 ${s.mainTray?.tray.join(',')}`,{cause:error});
+  }
+ }
  const stuck=await state(late);assert.equal(stuck.mainTray.tray.length,7);assert.equal(stuck.screen,'deadlock');
  await late.waitForFunction(()=>!window.__game.mainTray.motion.busy);
  for(const [width,height] of [[390,844],[320,568],[1280,600]]){
@@ -166,7 +205,7 @@ try{
  const beforeCalico=m.parseProgress(undefined,Object.fromEntries(Array.from({length:19},(_,i)=>[i+1,600])),'off',m.trayMainLevels.length);
  const last=await open(390,844,{...beforeCalico,currentLevel:20,tutorialDone:true});
  await last.locator('#start').click();
- for(const id of m.createStorageSolver(m.trayMainLevels[19]).solve([],7))await tap(last,id);
+ await clearTray(last,m.trayMainLevels[19]);
  await last.waitForFunction(()=>window.__game.screen==='win');await last.locator('#next').click();
  const after=await state(last);assert.equal(after.screen,'playing');assert.equal(after.level,21);assert.equal(after.companionCat,'calico');
  await shot(last,'level-21-with-calico');await last.close();

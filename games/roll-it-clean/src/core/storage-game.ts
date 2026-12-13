@@ -89,6 +89,27 @@ export function storageTakeSteps(level:Level,s:StorageBoard,id:string){
 }
 export function replayStorage(level:Level,events:readonly StorageEvent[],capacity:Capacity=7){return events.reduce((s,e)=>storageStep(level,s,e),emptyStorageBoard(capacity));}
 
+// 只在放不下时找最近的可解点。保留玩家这一手前后的真实盘面，不把解法交给回看界面。
+export function findRecovery(level:Level,board:StorageBoard,solver:ReturnType<typeof createStorageSolver>){
+ let after=board;
+ for(let steps=1;after.undo;steps++){
+  const before=storageStep(level,after,{kind:'undo'});
+  if(solver.solve(before.removed,before.capacity))return {steps,before,after};
+  after=before;
+ }
+}
+
+// 整盘无解时仍有可能凑出一包。只检查末两格，按真实入架顺序处理整夹。
+export function canPackInLastSlots(level:Level,board:StorageBoard):boolean|undefined{
+ if(board.capacity-board.tray.length>2)return;
+ if(storageFull(board))return false;
+ return storageAvailable(level,board.removed).some(r=>{
+  if(!storageTakeFits(level,board,r.id))return false;
+  const next=storageTakeSteps(level,board,r.id).at(-1)!.board;
+  return next.packed>board.packed||canPackInLastSlots(level,next);
+ });
+}
+
 /** 几何阻挡单调；颜色余数由已移除集合确定。记忆完整集合，不能用贪心合法步骤冒充安全提示。 */
 export function createStorageSolver(level:Level){
  const rs=level.ribbons,index=new Map(rs.map((r,i)=>[r.id,i]));

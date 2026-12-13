@@ -1,6 +1,123 @@
 # 交接
 
+## 主线的开路和留格
+
+- 看“通关最少要几格”用 `node scripts/report-mainline-difficulty.mjs` 输出的顶层 `minimumSlots`。穷举每条可通关路径，占格包含打包前的第三卷，双卷夹优先算可立刻成包的一端。`rounds[0].minPeak` 保留旧诊断口径，小盘只看动作结束后的架子，超过 21 卷又只抽样，都会与实盘有差异。第 15、19 关实玩分别用五格、四格就能通。用 `tests/campaign-rounds.test.ts` 将百关穷举值与实盘逐卷搜索、关卡目标三者交叉核对。
+- 原三种策略逐关变难时，习惯快满才找第三卷的玩家仍可能遇到明显回落。运行 `node scripts/report-mainline-difficulty.mjs` 对照 `lateReserve`（临满留格）与 `earlyReserve`（提前留格）。按正式取卷规则算整夹和成包，预判前过滤仍被牛皮纸包住或卷头完全不可见的目标，禁止用求解结果给策略选路。数据是七格无辅助、同分等概率的模拟，不能当作真人通过率。
+- `npm test -- reserve-strategies.test.ts` 检查两类需复看的关卡。凑色不足 50% 而临满留格至少 90%，或临满留格比上一关高至少 25 个百分点。两者是排查阈值。现有例外按原因分别记录，修完一关就移除对应例外。调盘时要看真正改变后续选择的那一步，只多收一包也可能让临满留格通过率完全不变。
+
+- 只看凑色清盘率会漏掉一种问题。前面一步已决定输赢，后面十几步随便点都能过。运行 `node scripts/report-mainline-difficulty.mjs` 同时看两个值。按凑色成功的路线加权，`matchingForkSteps` 统计有可解和无解两种合法选择的步数，连续几步可能属于同一次判断。`matchingSafeTail` 统计随便怎么点都能过的末尾步数。两项都是模型结果。
+- 第 5–8 关在 5/7 时都要能看清压纸和下方可收的第三卷。第 6 关两条绿纸的作用不同，第 7 关一条竖纸能放开两色，第 8 关可分别从两头开包。第 8 关先收黄包后错取紫纸要能退回两步，避免放开另一条橘纸提前打包而锁死撤回。运行 `npm test -- early-crossings.test.ts campaign-rounds.test.ts main-tray.test.ts`。
+- 第 7、12、15、95 关新局使用第 5 版。首章第 10、11、17、19 关仍用第 4 版，第 2、3、5、6、8、9、13、14、16、18、20 关仍用第 3 版。续局按开盘版本恢复配色、交叠和卷头朝向。历史盘面共用的生成逻辑不能直接改。
+- 第 7、12、15 关保留省格解，另有先攒三对再依次收走的走法。用 `tests/early-crossings.test.ts` 检查同一盘从四格到五、六、四、二、零格，三包收完至少还有六次可卷。五个关键卷头在选择前都要露出八成以上，露出不等于已经能取。不能靠最后三包必然清盘来验证中途选择。
+- 第 7 关原来的首包引导会在停手后指出一条成包纸，玩家照着点就看不到留格的选择。现在等纸落架，只在同时可打包、可再凑一对且能留出打包格时才问。首包前用 `9、20、19、23、21` 到五格，取 22 直接收米白，改取 24 可再攒蓝对，接着取 `8、22、11` 依次收三包。三对已齐时不再只标一对。第 15 关停手只提醒有压纸，具体卷头留给玩家。回归在 `tests/main-tray.test.ts`，另核对主动问猫仍能提供提示。
+- 第 7 关先收蓝包也能通关。实玩在第 14 手先凑紫对后才失去七格解，当时黄纸两端各压一卷，需要为两张压纸和黄纸共留三格。用 `tests/early-crossings.test.ts` 复核两种开路顺序和三步回退。回退要还原纸架顺序、包数、分数和连击，保留本盘实际占格峰值。实录见 `artifacts/paper-v1/paper-touch-dec12/finaltake/film/7-rewind.mp4`。
+- 第 10 关的两条米白在 3/7 时就决定后路。第 11 关的两处米白都能起手，第 12 关的紫包和蓝包可以交换次序。验收要覆盖走错后退回原选择，以及另一条路从 6/7 连收至 2/7。策略同分时还应分别试先短和先长，一次固定顺序的结果不能代表玩家通过率。
+- 第 17、19 关的两条开路纸如果只压到下层一角，求解正确，画面却像能直接卷。验收时同时检查关键卷头露出超过八成、卷心能点中、每一处交叠面积超过两纸宽度乘积的八成。第 17 关要能从两侧接绿包，第 19 关可连收三包清空六格。
+- 百关穷举要定期让出事件循环。连续同步执行可能导致 Vitest 的 `onTaskUpdate` 回传超时，即使所有断言通过也会异常退出。保留关卡间的异步让步，验收同时检查退出码和未处理错误。
+
+### 夹子盘
+
+- 第 24、28、30、45、58、60、67、80、95 关从第 3 版起调整取夹顺序。夹子画在最上层，纸条本身仍可能遮住卷头。开局检查两端露出超过八成，走到分叉时再检查被压的目标卷头与交叠面积。只翻转卷头也可能影响按可见颜色计算的留格概率。
+- 第 95 关只整理了构图。第 5 版与第 3 版的 60 条纸逐对比较，1,770 对遮挡关系、卷向和颜色都要一致。用 `tests/campaign-rounds.test.ts` 验证至少 44 个卷头露出超过 95%，其中包括两枚夹子的四端。
+- 用 `npm test -- chapter-clips.test.ts campaign-rounds.test.ts main-tray.test.ts` 检查两端点按、满架后回退和新旧盘回放。同色夹恰好能打包时，先卷的那端随包离架，剩下的卷号会不同。两种点击要比较架上各色数量、已移除的纸、包数和分数。存档仍按实际点击顺序记录。
+- 重新排盘时用七格求解重新核对最低占格数。第 24、30 关旧盘可挑战六格，新盘最低七格。旧挑战续玩保留目标，主动重开使用新版盘面，不能再沿用过低的目标。第 6 关保留为临满留格练习。
+
+## 主线满架恢复与手作反馈
+
+- 第 95 关的细纸最容易看见靛蓝四角星的尖角穿出卷边。绘制时闭合星形路径，仅给该图案的阴影和高光设置圆接，避免缩小所有色标。用 `tests/motion.test.ts` 复查，并看窄屏实际卷口。密盘的离屏底图只保留连续静止的纸，揭开封套、抽走底层或变更画布尺寸后都要检查残影。
+
+- 游玩页第八格信封由纸架绘制，按下和松手都通过 `controlAt` 命中原「加一格」按钮。保留确认和广告条件，已扩格、弹窗或相邻格不触发。回归见 `tests/main-tray.test.ts` 的短屏和长屏触控用例。
+- 第 19 关节奏试玩用 `node scripts/build-standalone.mjs --lift-preview 19 artifacts/paper-v1/rhythm-dec13/play.html`，沿用正式盘面。两次有效点击间隔超过 480ms、误点压纸或暂停时重起乐句，整夹只起一拍。只加快入架后的扎带演出，分数、容量和连收规则不跟速度走。对照快慢收蓝绿黄，检查猫爪和纸包不遮撤回按钮。
+- 连击按成功卷纸计，连收按实际连续成包计。扎带用连击音阶会在首包前封顶，直接读最终纸架又会让连点时的格数提前归零。写档成功后按入架顺序记连收，常规动态按各包扎带时刻更新，减少动态时整夹合并音效。第 19 关从六格连续收蓝、绿、黄，检查 6→4→2→0 和三次升音。第 38 关另验整夹两包，见 `tests/main-tray.test.ts` 和 `tests/bundle-pile.test.ts`。
+
+- 能放下纸时，即使已无法清盘也不停表。只剩一格且能卷的全是装不下的双卷时才提前按放不下处理。整盘无解时仍可能先凑一包。仅在剩一两格时按真实取卷规则检查能否成包，整夹要先收能凑包的一端。第 44 关先卷 20、21 后，卷 19 满架，卷 32 仍能成包，不能笼统说「凑不成包」。
+- 放不下时沿撤回链找最近的可解位置，整夹算一步，不能越过打包或打乱。「看刚才」按这个位置还原盘面和纸架，只圈出当时实际拿走的纸。回看停表，不接受取卷、不改存档。确认退回才逐步记撤回事件，整次只校验一次辅助资格、保存一次。退回后去掉虚线，下一次取卷前不自动指出解法。
+- 第 4 关 5/7 时先取 9、7 会满架，退两步再取 7、6 能开出绿卷并回到 4/7。第 14 关覆盖不能跨包撤回，第 26 关覆盖整夹撤回。运行 `npm test -- main-tray.test.ts early-crossings.test.ts clip.test.ts`。
+- 局内开路反馈与每日耗卷数等纸包扎好才出现。后四章的工序按房间和摆件槽位取文案，主线首通结算与招募券并排时用紧凑进度条。换摆件顺序时同步核对 `paperWorkSteps`，用第 8、20、100 关复核双卡和点击范围。
+
+小屋首次摆件提示曾在微信真机上超出纸签。纸签按当前 Canvas 字体测量整句再加左右内边距，避免固定宽度依赖单个平台的中文字体。复核时从第 5 关结算进入小屋，直接打开小屋首页不会出现这句提示。
+
+## 解压顺势连收 · A/B 单盘验证（独立目录 · 零破坏主线）
+
+- 自动交接状态：已验收（独立 A/B 试玩已通过技术与视觉复核，待真人盲测反馈）
+- **试玩与复验**　双击[单盘试玩](artifacts/paper-v1/auto-chain-ab/play.html)，顶部 A、B 可重开同一盘。两位试玩者可分别先开 `?variant=a` 和 `?variant=b`，让各自先试一次，再交换。观察第一次连收后能否自己解释原因、中段是否主动蓄对，以及结算后是否自行重玩。首次体验前请勿展示求解路线或演示录像。
+- **规则证据**　[七格求解报告](artifacts/paper-v1/auto-chain-ab/solver-report.json)记录了同一盘 24 卷、8 包的两条最短解，A 手点 24 次，B 手点 16 次。B 的两层连锁已从真实交叉关系复现。一次取纸可以同时释放多个卷头，纸签按该手实际收好的包数计数。运行游戏目录下的 `node artifacts/paper-v1/auto-chain-ab/verify.mjs` 可复核。
+- **运行实拍**　[390×844 有声整盘](artifacts/paper-v1/auto-chain-ab/play-390.mp4)、[320×568 双连收](artifacts/paper-v1/auto-chain-ab/04-chain-x2-320.png)及[六组浏览器验证](artifacts/paper-v1/auto-chain-ab/browser-check.json)。录屏来自 Chrome 手机视口。重做时先运行同目录的 `pack.mjs` 打包网页，再运行 `capture.mjs` 抓图录屏；验证记录里的 SHA-256 对应实拍的 `play.html`。
+- **Gemini 复核结论（2026-12-03）**：已逐帧核对 `01-primed-390.png`、`02-held-390.png`、`03-spring-390.png`、`04-chain-x2-{390,320}.png`、`04-last-chain-x3-390.png`、`05-result-{390,320}.png`、`desktop-1440.png` 与 `solver-report.json`、`browser-check.json`：
+  - 蓄能呼吸微光、按住压纸呼应、`70ms` 弹起（`springMs: 70`）与 `顺势连收!` / `连收 ×2!` / `连收 ×3!` 纸签及小橘接包在 390×844 / 320×568 / 1440×900 均清晰无裁切。
+  - 全状态空间求解与 6 组浏览器回归全过（0 报错、0 外链、`reducedMotion` 降级为 `springMs: 0`、按住撤回与连收中重开均稳定，`play-390.mp4` 音频峰值 `0.2416`）。
+  - 非阻塞备注：本独立试玩的第 8 格仍沿用旧绿信封图标（主线已换暖木 `+1` 隔板），不影响 A/B 玩法盲测，无需返工；若盲测通过并合入主线，沿用主线架子样式即可。
+- **背景与定案（2026-12-01）**：上一轮「掀板揭画 + 固定拉链」切片实玩偏干、像预设脚本；经结合 Codex 对标《Knit Out》与《Pixel Flow!》的核心洞察，确立以**「解压顺势连收」**做 1 盘 A/B 盲测（同一盘正式纸艺画面，对比 A 普通收卷 vs B 解压顺势连收），验证玩家是否会主动在 7 格架里“蓄对做局”。
+- **完整规格书**：请直接按 [concepts-cats/paper/auto-chain-ab/SPEC.md](concepts-cats/paper/auto-chain-ab/SPEC.md) 实现，核心要点如下：
+  1. **严格隔离**：产物全部落在 `artifacts/paper-v1/auto-chain-ab/`（单文件可玩 `play.html` 支持 `?variant=a` / `?variant=b` 与页内切换 + `solver-report.json` + `verify.mjs` + 手机实拍），**不修改 `src/` 主线代码、`dist-wechat/` 与正式存档**。
+  2. **核心规则（B 版）**：玩家抽走压纸后，刚被解放的新卷若与架上已有 2 卷同色（净释放 2 格、零副作用），则自动弹起疾卷凑三成包；**支持连环触发（`顺势 ×2 / ×3`）**，其他被解放的异色卷留在桌上仍由玩家决定。
+  3. **三项必做手感细节**：① 架上已有 2 卷且桌面同色卷只差 1 条压纸时，该卷头泛呼吸微光，按住压纸时同步轻颤呼应（点前蓄能预期）；② 触发时先做 `70ms` 弹簧弹起再比普通卷快 25% 疾卷成包，音效升阶叠清脆高音 + 纸屑微震 + `顺势连收！` / `连收 ×2！` 轻纸签；③ 兼容 `reducedMotion`。
+  4. **单盘结构与验收**：24–30 卷正式纸艺斜交盘面，A/B 两版均 100% 七格无辅助可解；前 5 步提供一眼看懂的首处顺势机会，中段提供不提示的二次自主做局与 `×2` 机会；回传 `play.html`、`solver-report.json` 与 390×844 / 320×568 关键帧实拍供复验与真人盲测。
+
+## 正式版可玩性复核
+
+- 主线改盘时同时看相邻关难度和连续盘型。第 32、47、91 关分别以斜阶、菱形交编、三簇纸堆切开重复段。新局记录盘面版本，旧局用原布局和配色重放。第 32 关验收看架上五卷时两种合法点法能否走出不同结果。卷头、成包和剩余容量必须在手机上都能看清。
+- 第 72 关用相同点击顺序做改前、改后复验。六条成功路线中，原来最后 17–20 下任意合法点法都能赢，改后是 5–8 下。收尾要测多条路线，同时比较成功凑色路线的加权分布。只看开盘通关率会漏掉这个问题。[第 72 关收尾记录](artifacts/paper-v1/playability-pass/mainline-72-tail.json)
+- [正式百关报告](artifacts/paper-v1/playability-pass/mainline-after.json)给每关选一条可解路线，统计从哪一步起任意合法点法都能赢。这组路线里还有 17 关末尾至少 10 次点击都稳过，第 38、54 关各 14 次。和玩家讨论重复感时应让他们实际玩到收尾。
+- 屋顶每个部件沿用实际压叠规则。旧局按存档中记录的分界重放旧操作，从下一手起使用新规则。调整部件配色只影响新开的盘。专项回归在 `tests/rooftop-crafts.test.ts`，覆盖六盘七格解、同色开路选择和旧局打乱后的冷恢复。
+- 架满前提醒剩余容量。普通关让玩家自己判断哪一对能接上，首包教学、求助和满架打乱后的救场按各自时机显示。飞入架、捆扎的文字只在首次学收第一包时出现。
+- 每日入口按真实进度显示待贴叶片、待摆作品、续盘或今日巧卷。风车摆好后，当日达标回首页先看近七天记录，玩家可主动重卷，隔天直接开新盘。招募池仍有可抽猫时才在每日结算显示券入口，券余额继续保存在招募页。屋顶两件都做好并摆上后，首页主按钮直接进入每日，旁边可回手作桌，有未完主线时优先续主线。
+- 招募开放前的预告从首通奖励配置读取关数和张数。第 8 关实际发 1 张券，锁池页此前写成 3 张，容易让玩家误以为少领了两张。正式网页和微信仅在视频招募可用时展示这个入口。
+- 风车日题 v5 用 28 副布局轮换三轮，每轮重排同色组合、改考首包、两包或留格。改题先跑 `tests/windmill-rotation.test.ts`，每盘须存在七格无辅助达标路线、清盘却错过目标的路线，且至少有一条达标路线在下一轮同布局中失效。全局替换色号不能改变同色组合。题日和题表版本共同决定配色与目标，旧版当天在途或完成后不能套用新版，避免卷序、叶片和最好成绩错位。调整已发题表需另起版本。
+- 只查整盘可解，会把最后一格选错就满架也算作需要思考。巧卷每周至少六盘须在架上还有三格或更多时出现两个都能清盘的单卷选择，只有一个方向能保住目标。每周至少一次，凑对子会错过目标，收另一色还能达标。用 `scripts/audit-daily-craft.ts` 的 `hasEarlyFork` 和 `hasPairTrap` 检查，抢包题要求做完选择距目标至少还有两卷。
+- 风车桌跟随当前陪伴猫。预告只读下一题的可取卷与目标，不写入进行中的盘。用屋顶两件已摆好、风车已放、猫已齐的存档，核对今日达标、回首页、跨日、重开和续盘。模拟解能检查选择是否改变，持续回访要单独观察。
+
+正式网页回归从首页进入，卷纸按实际可见触点取卷。全页面抓图和百关求解同时运行可能拖过测试时限，需记录当时屏幕、剩余时间与触点，再独立复跑。
+
+### 卷纸、连收与手作结算
+
+- 松开压纸后，下层卷头等上层卷到交叠处再弹起。动画只影响绘制，连点仍按原命中和七格规则结算。回形针按实际入架次序处理。三次连续入架都成包才显示「一气呵成」和对应的三包，误点或入架一卷散纸就断开。普通结算再按最省格数或用到末格区分。新猫到家优先，不改分数、奖励和存档。微信验收按实际触摸序列重算印章，不能固定查「收好了」。
+- 纸条密集时，每帧重复画交叠阴影和卷口会拖慢按压反馈。剩余至少 20 条时只复用连续静止的底层，最多增加一张 4 MiB 的画布，超出则直接绘制。按住、抖动、回弹、揭纸和提示从对应层开始实时画。下层纸没换也可能因上方移开而拆封，复用前要核对封套、材质和夜景边色，调整屏幕尺寸后重建。运行 `npm test -- motion.test.ts`，再用第 95 关连续取卷，核对卷口、夹脚和重开后的遮挡。浏览器测得的下一帧时间不代表手机触控延迟。
+- 牛皮纸揭开时，旋转裁剪后再画一遍含阴影的整卷，会在接力首卷出现明显停顿。卷口露出后只补封套剩下的部分，纹理沿原纸身取样，先铺牛皮纸底色，避免拼缝透出下层颜色。用 `tests/motion.test.ts` 核对揭开前后的问号、纸尾与减少动态，再看 Chrome 逐帧实拍 `artifacts/paper-v1/paper-touch-dec12/wrap/peel-frames.png`。不要把飘分的绘字命令当成问号。
+- 手作动作从结算露出时开始计时。若从清盘写档计时，动作会被最后一次接包盖掉。第 5 关小橘按杯垫、第 20 关花花踩毯躺下、屋顶月亮纸夜灯完成时银豆抬头，沿用已有动作图集，减少动态直接显示落定姿势。运行 `npm test -- motion.test.ts bundle-pile.test.ts craft-moments.test.ts main-tray.test.ts`。实拍与触摸音轨在 `artifacts/paper-v1/paper-touch-dec12/optimized/review-video/`，为 Chrome 触屏模拟。
+
+### 每日入口与进度文案
+
+- 风车标题按已贴叶片数显示下一片。同一题日清盘后即显示重玩，待贴时提示回首页选色，贴满三片就不再报片数。题日只用于选盘、存档和去重，日期需要展示时写明月、日。清盘给叶片，巧卷单独判定，结算须保留差距和个人最好成绩。
+- 微信桩验收每日结算时等选色或本周记录按钮出现，局内和结算可能共用标题。用 `tests/main-tray.test.ts` 和 `scripts/verify-windmill.mjs --regular` 核对首盘、重玩、漏日续做和第四天。
+
+### 纸包接力
+
+- 正式版招募池里的墨墨和团团都到家后，首页和图鉴从招募切到接力。主线或每日清盘留下实际最先收成的两种不同颜色，各一包。为攒券再卷免费盘时，不能覆盖已经留好的选项。接力清盘才用这局的两种包换下一副盘，13 副轮换。早期的[纸铃邀请](docs/playtest/cat-invitations.md)已搁置。
+- 切换两包看盘不扣券。开局时把扣一张券和 `dailyData.relay.run` 放在同一次存档写入，写失败不进盘。不借用 `dailyData.active`，否则新题日会覆盖接力。重来只清事件和计时，不清所选纸包或重新扣券。保留概率页与真实余额。普通每日免费，接力不记作每日清盘、巧卷或主线首通。
+- 短屏把「招募概率」和开盘放在同一行。360×665 和 360×720、上下各留 8 像素时，分别验证结算入口与用券按钮错开、重叠。点「纸包接力」120 毫秒后在原位附近再点，仍应在选包页且余额不变。重复抬指也要测。换包后可立即开局。未开局的选择在本次游戏内保留，去攒券再返回不重置，接力通关换盘时才重置。
+- 选包和续局都画真实纸架，后者按在途事件还原。满架时先看能撤回的选择。若错误早于上次成包，回放要从带来的两卷起算，分数、纸包摞和架宽都跟着切换。「看刚才」只作对照，不能跨包撤回。打乱前的旧配色不能拿来解释新盘。
+- 接力开局已占两格，第五次连击可能刚好放满。满架或超时弹窗出现时，猫的气泡优先提示重来不扣券，避免残留的连击台词误导玩家。若存档写失败，仍优先显示保存错误。
+- 检查跨盘选择时，分别看带哪包会改变本盘解法，以及本盘走法能否改变下一盘的候选。只统计七格无辅助可清盘的路线，取最先打包的两种不同颜色，交换两包顺序只算一组。当前 26 种开局里有 6 种可留下不同组合。下盘布局按盘号轮换，单换纸色不会改变压纸关系。
+- 验收用 `npm test -- bundle-relay.test.ts main-tray.test.ts --maxWorkers=1 --testTimeout=90000`。接力以初始两卷回放，不能拿主线第一关的旧出口规则代替。首盘两包都有 3 个相同起手，分别只有 m10-11 和 m10-2 能七格无辅助通关。改题保证两包互有一条能改变后路的起手，检查第三卷的卷头露出和实际可点。正式微信包运行 `node scripts/verify-wechat.mjs --regular-daily`，覆盖重复触摸、隔日续盘和免费进度保留。玩家是否愿意回来攒券须另做真人观察。
+
 屋顶收尾要分别检查「已制成」和「已摆放」。两件都摆好后，手作桌提供每日精选和访问小屋；有成品尚未摆放时保留摆放入口。用 `node scripts/verify-pages-browser.mjs --roof` 验收第 100 关、六个部件、摆放和从手作桌进入每日的连续操作。
+
+提审草稿由 `scripts/build-wechat.mjs` 生成，改源文件后重建 `dist-wechat/`，不要只改生成的 `WECHAT_SUBMISSION_DRAFT.md`。常规微信百关与 `--regular-daily` 都会写 `wechat-result.json`，须分别设置 `ROLL_IT_CLEAN_WECHAT_OUT` 保存证据，两个流程共用同一份正式 `game.js`。试验目录的包不会自动更新开发者工具导入的正式目录。
+
+提审材料以本次正式构建的广告配置和关卡奖励为准。当前广告位留空，第 8 关首通发 1 张招募券。网页主线验收须用 campaignRounds 的当前盘和首页实际入口；历史题库的卷号和旧每日入口会导致脚本误报。微信开发者工具导入正式 dist-wechat 后，使用普通预览码复核首屏、续盘与声音。
+
+每日七格盘与主线统一按纸身实际叠压判断可卷性。维护每日题目时统一使用 `featuredTrayLevel`，原始题库存有旧出口规则，仅供升级前的操作回放。旧存档首次续玩时固定新旧事件分界，保留已经发生的受阻点击及打乱结果。修改遮挡规则后还需复核整轮巧卷目标，避免原来的目标变成顺手必达。
+
+正式 Web、微信的主线首页已接入每日纸风车。风车沿用正式存档键，带日期按钮的网页演示使用独立存档。已领纸未贴叶、已做完未摆放时，首页入口先恢复手作；其他时候直接进今日盘。三次不同题日的叶片可隔天累积。摆放后的目标在首页提前显示，本周记录可从每日结算打开。
+
+主线第 7、61–63、99–100 关使用第二版配色。玩家已经点过的旧盘按开局版本恢复，重开使用新版。调留格分叉时，从真实点击前缀分别试“先凑对子”和“先收压纸”，核验露出的第三卷、两步后的占格和后续可解性。夹子两端在点击记录中只记一次。百关概率校验之外，另用未参与选盘的点选种子复玩，保留结果在 `artifacts/paper-v1/fork-progression/`。
+
+第 7、12、81 关的卷头可读性回归使用真实点击后的分叉盘面。调整交叉角、纸长或卷头朝向时，应同时核对当前被压的颜色、卷头实际露出面积及整盘每一对遮挡关系。第 81 关旧配色用的卷头方向保留，当前盘的 26、27 号卷头朝外。改前后同走法的证据在 `artifacts/paper-v1/readable-crossings/`。
+
+## 2.0 核心玩法单屏玩具切片（掀板揭画 + 拉链连锁 · 独立目录验证）
+
+- 自动交接状态：已放弃（实玩偏干、像预设脚本，已改由顶部「解压顺势连收 · A/B 单盘验证」替代）
+- **背景与决策（2026-11-27 `/grill-me` 共识）**：真人试玩反馈当前版本低龄/爱猫用户认可度高，但大众/中年用户觉得前 10 关「太简单、无聊、缺玩下去的钩子」。经讨论决定**暂缓微信提审、不动现有 100 关主线代码**，先在独立目录制作 **1 关单屏玩具切片（Toy Slice v2）** 验证全新核心爽点，跑通真人试玩上头度后再决定重构主线或作为新游立项。
+- **完整规格书**：请直接按 [concepts-cats/paper/toy-slice-v2/SPEC.md](concepts-cats/paper/toy-slice-v2/SPEC.md) 实现，核心要点如下：
+  1. **严格隔离**：全部产物落在 `artifacts/paper-v1/toy-slice-v2/`（独立可玩 `play.html` + `verify.mjs` + `solver-report.json` + 实拍截图），**不修改 `src/` 主线代码、`dist-wechat/` 及现有存档**。
+  2. **三层爽感链（1 句话规则）**：「卷走压板彩纸、掀飞纸板，把底下的画完整揭出来！」
+     - **A 主骨架（物理坍塌）**：5 块分层厚剪纸板（2–3 层）覆盖盘面，每块被 2–3 条彩纸压住；压纸全卷走且上方无遮压时，整块纸板带旋转抛物线「啪嗒弹飞」+ 纸屑微震，立刻解锁下层彩纸；
+     - **B 视觉钩子（零成本揭画）**：纸板底下铺设完整立体衍纸《星月夜》（直接复用 `concepts-cats/paper/quilling-starry-night/` 五层成品与暖木挂绳外框），每掀飞一块板就露出一大片星夜，清盘自动装裱；
+     - **C 高潮爆发（拉链引信）**：中后段埋 2 条带金色虚线缝与拉环标的「拉链引信纸带」，解开压纸后一点“刷啦啦”连锁抽卷同组 2–3 条彩纸、直接爆包并掀飞大板。
+  3. **三段式心跳曲线（须过七格求解器校验）**：总计 27–33 卷、100% 七格无辅助可解；开局 10 秒轻松掀飞第 1 块板 → 中段制造 5/7–6/7 槽位悬崖（随机清盘率 `5%–18%`、优先凑色 `35%–60%`、看一步 `≥ 80%`）→ 后段拉链连锁掀板收官。
+  4. **验收回传**：请 Codex 完成后回传可玩 `play.html`、`solver-report.json` 及 390×844 / 320×568 关键帧实拍（开局、纸板弹飞瞬间、中段紧张态、拉链触发、装裱结算）供 Gemini 复验与真人试玩。
 
 ## 百关加色与旧盘续玩
 
@@ -45,7 +162,14 @@
   1. **微信端隐藏未接入的视频招募占位按钮**：[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 新增 `ProductHost.hideUnintegratedVideo?: boolean`，[src/platform/wechat/index.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/platform/wechat/index.ts) 启用该开关——在广告位留空（`adUnitIds.recruitment` 未配置）时隐藏「视频招募 · 筹备中」置灰按钮，避免提审被判功能未完成；待配好真实激励视频广告位后自动恢复显示；Web 与 P2-B 既有契约单测保持兼容。
   2. **微信端首页补齐健康游戏忠告**：[src/copy.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/copy.ts) 新增标准 2 行「健康游戏忠告」，[src/render/layout.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/layout.ts) 为 `trayHomeLayout` 增加 `reserveFooter` 预留位，[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 与 [src/platform/wechat/index.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/platform/wechat/index.ts) 通过 `showHealthAdvice: true` 仅在微信首页安全区底部排版渲染，不与「选择关卡 | 每日」重叠。
 - **小游戏 Logo**：定稿采用方案 E（彩虹丝带旋风卷：深湖蓝同心波纹底 + 彩虹大纸带卷成饱满大螺旋卷 + 开心大笑小橘，已无白边满幅处理），已导出至 [assets/wechat/logo.png](file:///d:/workspace/wechat-minigames/games/roll-it-clean/assets/wechat/logo.png)（1024×1024，用于微信公众平台后台上传）与 [assets/wechat/logo-144.png](file:///d:/workspace/wechat-minigames/games/roll-it-clean/assets/wechat/logo-144.png)（144×144）；全部 6 款候选 Logo（方案 A–F）均以 1024×1024 PNG 归档保存在 `assets/wechat/logos/`。分享图 [assets/wechat/share-card.jpg](file:///d:/workspace/wechat-minigames/games/roll-it-clean/assets/wechat/share-card.jpg) 已复核可用。
-- **验收**：`npm run check`、定向单测（59/59 通过）、`npm run build`、`npm run build:wechat`、`npm run test:wechat`（5 组微信 API 桩百关流程通过，`realDevice: false`）全部通过。当前微信包体：主包 `479,839` 字节（上限 `4,194,304` 字节，`game.js` `435,190` 字节），总包 `7,684,341` 字节。导入微信开发者工具用 `dist-wechat/` 做 3 分钟真机扫码预览后即可上传提审。
+- **四页面猫猫交互动画补齐（含真多帧身形切换）**：[src/render/cat-personality.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/cat-personality.ts) 将摸猫连点冷却由 `700ms` 调顺至 `320ms`；[src/render/room-cat-actions.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/room-cat-actions.ts) 将纪念屋点击动效升级为 `300ms` 挤压回弹+小跳+歪头并暴露 3 连击 `combo`；[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 新增 `drawCatActionPose`（将已内置的 8 猫 4 帧动作表 `roomCat-*` 与 `paperCatch` 接包欢呼帧打通到游玩页与过关页：摸猫按次数轮换「蹭脸撒娇 → 躺倒翻肚皮露肉垫 → 撅屁股大伸懒腰」真实身形姿态，过关页入场自动播放「举爪欢呼 → 眯眼开心笑」），并配合共用纸艺特效 `drawPetBurst`（暖色纸圈涟漪 + 3–5 颗剪纸爱心/猫爪/星光飘升）与弹性气泡 `drawPopTag`，完整覆盖首页、游玩页、过关页与纪念屋四处且兼容 `reducedMotion`。
+- **验收**：`npm run check`、定向单测（`paper-cats` / `paper-feedback` / `room-life` 42/42 及先前 `main-tray` 198/198 全部通过）、`npm run build`、`npm run build:wechat`、`npm run test:wechat`（5 组微信 API 桩百关流程通过，`realDevice: false`）全部通过。当前微信包体：主包 `1,441,471` 字节（上限 `4,194,304` 字节，`game.js` `439,282` 字节），总包 `8,645,973` 字节。
+
+- **百关主线升级为「一关一盘 · 多层厚叠」与辅助弹窗去“免费”文案**：
+  1. [src/core/storage-game.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/core/storage-game.ts) 将 `createStorageSolver` 升级为 `BigInt` 位掩码（支持最多 72 卷大盘七格求解），[scripts/minimum-seven-slots.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/scripts/minimum-seven-slots.ts) 与 [scripts/mainline-difficulty.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/scripts/mainline-difficulty.ts) 同步支持大盘评估。
+  2. 新增 [src/content/single-board-generator.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/content/single-board-generator.ts) 与经 [scripts/calibrate-single-boards.mjs](file:///d:/workspace/wechat-minigames/games/roll-it-clean/scripts/calibrate-single-boards.mjs) / [scripts/polish-single-boards.mjs](file:///d:/workspace/wechat-minigames/games/roll-it-clean/scripts/polish-single-boards.mjs) 校准的 [src/content/single-board-specs.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/content/single-board-specs.ts)，[src/content/campaign-rounds.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/content/campaign-rounds.ts) 改为每关返回 1 盘多层厚叠大盘（Lv1 12 卷 3 色 → Lv100 60 卷 6 色，100% 七格可解，卷数 0 回落，五章首过率逐章递进），[src/render/product.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/render/product.ts) 在单盘模式下直接显示「第 N 关」不显示多余「1/1 盘」。
+  3. [src/copy.ts](file:///d:/workspace/wechat-minigames/games/roll-it-clean/src/copy.ts) 将打乱弹窗按钮「免费打乱」改为「重新打乱」，未接入广告位时隐藏「本局免费可用」文案，接入激励视频后首撤提示改为「本关首次直接可用」。
+  4. **验收**：`npm run check`、核心回归套件（`tests/main-tray.test.ts` 198/198、`tests/campaign-rounds.test.ts` 2/2、`tests/wechat-ads.test.ts` 5/5、`tests/wechat-cloud.test.ts` 10/10、`tests/merge-cloud-progress.test.ts` 3/3，合计 **5 文件 218/218 用例 100% 通过**）、百关难度报表 `artifacts/paper-v1/single-board-v1/difficulty.json`、`npm run build`、`npm run build:wechat`（主包 `1,452,247` 字节 / 上限 `4,194,304` 字节，`game.js` `449,945` 字节，总包 `8,656,749` 字节）与 `npm run test:wechat`（5 组微信 API 桩百关实点流程全绿，`realDevice: false`）全部通过。
 
 ## 2026-11-26 方案 B 严格逐关递增与微信广告 / 云开发修复
 

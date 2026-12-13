@@ -165,9 +165,9 @@ describe('P2-E 六场景与24固定槽合同',()=>{
 
 describe('P2-E 持久化、占位与既有合同共存',()=>{
  it('缺图及加载失败画开发占位，刷新不丢所有权和槽选择',()=>{
-  const t=boot();t.memorial();t.app.activate('decor-decor_c1_1');t.tick();expect(t.texts).toContain('图稿暂不可用');
+  const t=boot();t.memorial();t.app.activate('decor-decor_c1_1');t.tick();expect(t.texts).toContain('摆件图片暂未加载');
   const saved=t.durable(),cold=boot(saved);cold.memorial();expect(cold.durable()).toEqual(saved);expect(cold.app.state().sceneDisplay!.scenes[0].slots[0]).toMatchObject({owned:true,enabled:true,placeholder:true});
-  expect(cold.texts).toContain('猫爪杯垫');expect(cold.texts).toContain('图稿暂不可用');expect(cold.save).not.toHaveBeenCalled();
+  expect(cold.texts).toContain('猫爪杯垫');expect(cold.texts).toContain('摆件图片暂未加载');expect(cold.save).not.toHaveBeenCalled();
  });
  it('拒写不生效、不改最近全档，重试同次保存且冷恢复保留',()=>{
   const t=boot();t.memorial();const before=t.durable();t.allow(false);t.app.activate('decor-decor_c1_1');t.tick();

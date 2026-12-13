@@ -10,7 +10,7 @@ import { createMistakes } from '../core/mistakes';
 import { fitBoard } from './layout';
 import { ribbonColors,ribbonMaterial } from './paper';
 import {paperEmboss,paperMark} from './storage-art';
-import { rollDuration, rollPose } from './motion';
+import { releaseDelay, releaseLift, releaseLiftMs, rollDuration, rollPose } from './motion';
 import { blockedCopy } from '../copy';
 import { paperFont } from './typography';
 import {kraftColor,kraftTone,kraftGrain,kraftMark,kraftPeel,peelMs} from './kraft';
@@ -18,7 +18,7 @@ import type { CanvasContext, GameHost } from './types';
 import type { ChallengeSnapshot } from '../core/snapshot';
 export type GameSnapshot=Pick<ChallengeSnapshot,'opportunities'|'totalErrors'|'continue'|'hint'|'score'|'combo'|'maxCombo'|'remaining'|'whole'>;
 interface NightSkyEdge {fadeFrom:number;fadeTo:number;}
-export interface BoardGuide {head?:string;path?:string;pressed?:string;ring?:string;kraft?:{id:string;opacity:number};}
+export interface BoardGuide {head?:string;path?:string;pressed?:string;ring?:string;kraft?:{id:string;opacity:number};pastTake?:readonly string[];}
 export function createGame(ctx:CanvasContext,host:GameHost,levels:Level[]=defaultLevels){
 let won=false,stageCleared=false,chainSoundAt=Infinity;
 let mistakes=createMistakes(host.ruleLevel??host.staged?.ruleLevel??levels[0].id),continueHint:string|undefined,hintUsed=false,hintTarget:string|undefined;
@@ -42,7 +42,7 @@ let width=360,height=620,layout=fitBoard(levels[0].ribbons,width,height,host.boa
 let tutorial=false;
 function setTutorial(value:boolean){tutorial=value;}
 // 只重建盘面和瞬态；跨幕时沿用同一计分/误卷实例。
-function setBoard(n:number,remaining?:string[]){index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();afterimages.clear();hitCache=undefined;highlights.clear();unlockedAt.clear();pathHint=undefined;blockedFeedback=undefined;blockedTag=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height,host.boardPadding);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));covers.clear();reveals.clear();for(const r of ordered)if(r.kraft)covers.set(r.id,kraftCovers(levels[n],r));}
+function setBoard(n:number,remaining?:string[]){painted=[];index=n;stageCleared=false;removed=new Set(remaining?levels[n].ribbons.filter(r=>!remaining.includes(r.id)).map(r=>r.id):[]);rolls.clear();afterimages.clear();hitCache=undefined;highlights.clear();unlockedAt.clear();pathHint=undefined;blockedFeedback=undefined;blockedTag=undefined;continueHint=undefined;effects.clear();won=false;winAt=Infinity;chainSoundAt=Infinity;shake.time=-9999;layout=fitBoard(levels[n].ribbons,width,height,host.boardPadding);ordered=[...levels[n].ribbons].sort((a,b)=>a.z-b.z);contacts=new Map(ordered.map(r=>[r.id,ordered.filter(b=>b.z<r.z&&overlaps(r,b))]));covers.clear();reveals.clear();for(const r of ordered)if(r.kraft)covers.set(r.id,kraftCovers(levels[n],r));}
 function start(n:number,snapshot?:GameSnapshot){mistakes=createMistakes(host.ruleLevel??host.staged?.ruleLevel??levels[n].id,snapshot);hintUsed=snapshot?.hint.used??false;delta=0;newRecord=false;scoring=createScore(snapshot);setBoard(n,snapshot?.remaining);continueHint=snapshot?.continue.target;hintTarget=snapshot?.hint.target;if(snapshot?.whole){stageCleared=!snapshot.remaining.length;if(snapshot.whole.phase==='completed'){mistakes.complete();won=true;}}host.update();}
 function advanceStage(){if(!host.staged||!stageCleared||index+1>=levels.length||mistakes.state().failed)return false;setBoard(index+1);mistakes.changed();hintTarget=undefined;host.update();return true;}
 function rollsFinishAt(){return host.reducedMotion?host.now():Math.max(...ordered.filter(r=>rolls.has(r.id)).map(r=>rolls.get(r.id)!+rollDuration(r.length)));}
@@ -68,7 +68,11 @@ function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,remo
  blockedFeedback=undefined;mistakes.changed();continueHint=undefined;hintTarget=undefined;
  const taken=partner?[r.id,partner]:[r.id];for(const id of taken){scoring.success();highlights.delete(id);unlockedAt.delete(id);reveals.delete(id);if(!host.reducedMotion)rolls.set(id,now);}
  const combo=scoring.state().combo,b=bounds(r);effects.success(combo,b.x+b.w/2,b.y+b.h/2,now);removed=result.removed;
- if(!host.reducedMotion)for(const id of result.unlocked)unlockedAt.set(id,now);
+ if(!host.reducedMotion)for(const id of result.unlocked){
+  const lower=ordered.find(strip=>strip.id===id)!;
+  const delay=Math.max(...taken.map(key=>releaseDelay(ordered.find(strip=>strip.id===key)!,lower)));
+  unlockedAt.set(id,now+delay);
+ }
  let peeled=false;
  for(const [id,cover] of covers){
   if(removed.has(id)||!cover.some(p=>taken.includes(p.id))||covered(id,removed))continue;
@@ -82,19 +86,40 @@ function tap(r:Ribbon,now:number){const result=tryRemove(levels[index],r.id,remo
   if(blockedTag?.reason==='exit'||blockedTag?.reason==='both')blockedTag=undefined;
   pathHint=undefined;
  }
- host.sound.play('roll',combo);if(combo%5===0)host.sound.play('milestone',combo);if(result.unlocked.length>=2){chainSoundAt=now+320;}host.update();if(removed.size===levels[index].ribbons.length){stageCleared=true;if(host.staged){if(index===levels.length-1){mistakes.complete();winAt=rollsFinishAt();}host.staged.onStageComplete(index);}else{mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=rollsFinishAt();}host.update();}return true;}
+ const note=host.rollRhythm?.note()??combo,beat=host.rollRhythm?.beat()??0;
+ host.sound.play('roll',note);
+ if(beat>=3){
+  chainSoundAt=Infinity;
+  if(beat%2===1)host.sound.play('chain',note);
+ }else{
+  if(combo%5===0)host.sound.play('milestone',combo);
+  if(result.unlocked.length>=2)chainSoundAt=now+320;
+ }
+ host.update();if(removed.size===levels[index].ribbons.length){stageCleared=true;if(host.staged){if(index===levels.length-1){mistakes.complete();winAt=rollsFinishAt();}host.staged.onStageComplete(index);}else{mistakes.complete();const result=mergeBest(bests,index+1,scoring.state().score);bests=result.bests;delta=result.delta;newRecord=result.newRecord;if(delta)storageSaved=host.saveRecords?.(bests)??true;host.onComplete?.(bests);winAt=rollsFinishAt();}host.update();}return true;}
 // 使用基础路径而非较新的 roundRect，保持小游戏 Canvas 兼容。
-function roundedRect(x:number,y:number,w:number,h:number,r:number){
+function roundedRect(ctx:CanvasContext,x:number,y:number,w:number,h:number,r:number){
  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
 }
-function ribbon(r:Ribbon,now:number,pressed=false,night?:NightSkyEdge){const pose=rolls.has(r.id)?rollPose(r.length,now-rolls.get(r.id)!,host.paperTap):undefined;if(pose&&pose.t>=1){rolls.delete(r.id);afterimages.delete(r.id);return;}const move=pose?.move??0,radius=pose?.radius??(pressed?ROLL_RADIUS*.91:ROLL_RADIUS),length=r.length-move;
+function ribbon(ctx:CanvasContext,r:Ribbon,now:number,pressed=false,night?:NightSkyEdge){
+ const pose=rolls.has(r.id)?rollPose(r.length,now-rolls.get(r.id)!,host.paperTap):undefined;
+ if(pose&&pose.t>=1){rolls.delete(r.id);afterimages.delete(r.id);return;}
+ const move=pose?.move??0,length=r.length-move;
+ const lift=pressed||pose?0:releaseLift(now-(unlockedAt.get(r.id)??-Infinity));
+ const press=pressed&&!host.reducedMotion?1:0;
+ const radius=pose?.radius??ROLL_RADIUS*(1-.12*press+.085*lift);
  const f=frame(r);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(r.from==='end'){ctx.translate(r.length,r.width);ctx.rotate(Math.PI);}const dt=now-shake.time;if(!host.reducedMotion&&dt<350&&(r.id===shake.id||clipPartner(levels[index],r.id)===shake.id))ctx.translate(Math.sin(dt*.075)*3*(1-dt/350),0);
  if(pose&&pose.t>.76){ctx.translate(pose.exitX,pose.exitY);ctx.globalAlpha=pose.alpha;}
- const cx=move+3;
- function paint(concealed:boolean){
+ if(lift){
+  // 以纸尾为轴，窄纸和长纸的卷口都只偏移几像素。命中轮廓保持原位。
+  ctx.translate(r.length,0);ctx.rotate(lift*3.4/r.length);ctx.translate(-r.length,0);
+ }
+ const cx=move+3+1.35*press-.85*lift;
+ const peel=r.kraft?Math.max(0,now-(reveals.get(r.id)??-Infinity))/peelMs:Infinity;
+ const seam=peel<1?-radius+(r.length+radius)*peel:r.length;
+ const concealed=!!r.kraft&&(peel<1?seam<=cx+radius:covered(r.id,removed));
  const pale=!concealed&&r.color===4;
  const dark=!concealed&&(r.color===2||r.color===3);
  let edge:unknown=pale?'#92785cce':'#fff0cb80';
@@ -120,8 +145,23 @@ function ribbon(r:Ribbon,now:number,pressed=false,night?:NightSkyEdge){const pos
   ctx.fillStyle=tone.shade;ctx.fillRect(move,r.width,length,PAPER_THICKNESS);
   material({x:move,y:0,w:length,h:r.width});
   const shade=ctx.createLinearGradient(0,0,0,r.width);shade.addColorStop(0,'#fff9e714');shade.addColorStop(.2,'#fff9de00');shade.addColorStop(.75,'#fff9de00');shade.addColorStop(1,'#49321b12');ctx.fillStyle=shade;ctx.fillRect(move,0,length,r.width);
-  if(!(dark&&night)||edge){ctx.fillStyle=dark&&night?edge:'#fff6dc60';ctx.fillRect(move,0,length,.55);}
+  if(!(dark&&night)||edge){
+   ctx.fillStyle=dark&&night?edge:'#fff6dc80';ctx.fillRect(move,0,length,.75);
+   ctx.fillStyle=tone.shade;ctx.fillRect(r.length-.8,0,Math.min(.8,length),r.width);
+   ctx.fillStyle='#fff0cc44';ctx.fillRect(move,r.width-1,length,.5);
+  }
   if((pale||dark)&&edge&&length>2){ctx.strokeStyle=edge;ctx.lineWidth=pale?1.15:1.35;ctx.strokeRect(move+.65,.65,length-1.3,r.width-1.3);}
+  // 封套脱离卷口后只补还盖着的纸尾，避免在裁剪层里重复绘制整卷和阴影。
+  if(peel<1&&!concealed){
+   const w=r.length-seam;
+   ctx.fillStyle=kraftColor;ctx.fillRect(seam,0,w,r.width);
+   ctx.fillStyle=kraftTone.shade;ctx.fillRect(seam,r.width,w,PAPER_THICKNESS);
+   kraftGrain(ctx,host.art,{x:seam,y:0,w,h:r.width},seam);
+   ctx.fillStyle=shade;ctx.fillRect(seam,0,w,r.width);
+   ctx.fillStyle='#fff6dc80';ctx.fillRect(seam,0,w,.75);
+   ctx.fillStyle=kraftTone.shade;ctx.fillRect(r.length-Math.min(.8,w),0,Math.min(.8,w),r.width);
+   ctx.fillStyle='#fff0cc44';ctx.fillRect(seam,r.width-1,w,.5);
+  }
   // 卷根从贴桌的纸面弯到卷口，弧面阴影沿收卷进度走。
   const join=Math.min(length,3+radius*2.7);
   if(join>radius+4){
@@ -131,40 +171,33 @@ function ribbon(r:Ribbon,now:number,pressed=false,night?:NightSkyEdge){const pos
   }
  }
  // 纸卷横截面随着收纸增厚；阴影、纸芯和两道弧线表达实体厚度。
- ctx.shadowColor='#302b2255';ctx.shadowBlur=7*layout.boardScale*pixelScale;ctx.shadowOffsetX=4;ctx.shadowOffsetY=5;ctx.fillStyle=color;ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
- ctx.save();ctx.beginPath();roundedRect(cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.clip();material({x:cx-radius,y:-1,w:radius*2,h:r.width+4});
+ ctx.shadowColor='#302b2266';ctx.shadowBlur=(6-3*press+3*lift)*layout.boardScale*pixelScale;
+ ctx.shadowOffsetX=3-press;ctx.shadowOffsetY=5-3*press+3*lift;
+ ctx.fillStyle=color;ctx.beginPath();roundedRect(ctx,cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
+ ctx.save();ctx.beginPath();roundedRect(ctx,cx-radius,-1,radius*2,r.width+4,radius*.6);ctx.clip();material({x:cx-radius,y:-1,w:radius*2,h:r.width+4});
  const g=ctx.createLinearGradient(cx-radius,0,cx+radius,0);g.addColorStop(0,'#14291e75');g.addColorStop(.27,'#ffffff00');g.addColorStop(.52,'#fff7da28');g.addColorStop(.78,'#ffffff00');g.addColorStop(1,'#14291e60');ctx.fillStyle=g;ctx.fillRect(cx-radius,-1,radius*2,r.width+4);ctx.restore();
  if(concealed)kraftMark(ctx,cx,r.width*.45,r.width);else paperMark(ctx,r.color,cx,r.width*.45,Math.min(6,r.width*.19));
- if(pale||dark&&edge){ctx.strokeStyle=pale?'#806749':edge;ctx.lineWidth=1.1;ctx.beginPath();roundedRect(cx-radius+.5,-.5,radius*2-1,r.width+3,radius*.6);ctx.stroke();}
+ if(pale||dark&&edge){ctx.strokeStyle=pale?'#806749':edge;ctx.lineWidth=1.1;ctx.beginPath();roundedRect(ctx,cx-radius+.5,-.5,radius*2-1,r.width+3,radius*.6);ctx.stroke();}
  // 薄纸松卷：大面积中空卷口与一层纸缘，去掉旧卷轴的实心纸芯和螺旋端盖。
- const depth=radius*ROLL_DEPTH_RATIO;
+ const depth=radius*ROLL_DEPTH_RATIO*(1-.16*press+.06*lift);
  ctx.fillStyle=tone.light;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius,depth,0,0,Math.PI*2);ctx.fill();
  if(pale){ctx.strokeStyle='#806749';ctx.lineWidth=.9;ctx.stroke();}
- const inside=ctx.createLinearGradient(cx-radius,r.width-depth,cx+radius,r.width+depth);inside.addColorStop(0,tone.shade);inside.addColorStop(.55,concealed?'#56402b':'#26382adb');inside.addColorStop(1,color);ctx.fillStyle=inside;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius-1.3,Math.max(1,depth-1.3),0,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#fff4d780';ctx.lineWidth=.65;ctx.beginPath();ctx.ellipse(cx+.7,r.width+1,radius-2.1,Math.max(1,depth-2),0,.2,Math.PI*1.5);ctx.stroke();
- if(host.paperTap&&!pose&&!concealed){ctx.beginPath();ctx.moveTo(23,r.width/2-4);ctx.lineTo(28,r.width/2);ctx.lineTo(23,r.width/2+4);paperEmboss(ctx,r.color,1.35);}
- }
- const conceal=r.kraft&&covered(r.id,removed);
- paint(!!conceal);
- const age=now-(reveals.get(r.id)??-Infinity);
- if(age<peelMs){
-  const t=age/peelMs,edge=-radius+(r.length+radius)*t;
-  ctx.save();ctx.beginPath();ctx.moveTo(edge,-16);ctx.lineTo(r.length+16,-16);
-  ctx.lineTo(r.length+16,r.width+20);ctx.lineTo(edge,r.width+20);ctx.closePath();ctx.clip();
-  paint(true);ctx.restore();
-  kraftPeel(ctx,host.art,{x:-radius,y:0,w:r.length+radius,h:r.width},t);
- }
+ const inside=ctx.createLinearGradient(cx-radius*.45,r.width-depth,cx+radius*.5,r.width+depth);
+ inside.addColorStop(0,concealed?'#49301d':'#281f1c');inside.addColorStop(.42,pale?'#786047':'#271e1bd8');inside.addColorStop(1,tone.shade);
+ ctx.fillStyle=inside;ctx.beginPath();ctx.ellipse(cx,r.width+1,radius-1.2,Math.max(1,depth-1.15),0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#fff4d796';ctx.lineWidth=.65;ctx.beginPath();ctx.ellipse(cx+.4,r.width+1,radius-2.2,Math.max(1,depth-2.1),0,.2,Math.PI*1.51);ctx.stroke();
+ if(host.paperTap&&!pose&&!concealed&&(peel>=1||seam>28)){ctx.beginPath();ctx.moveTo(23,r.width/2-4);ctx.lineTo(28,r.width/2);ctx.lineTo(23,r.width/2+4);paperEmboss(ctx,r.color,1.35);}
+ if(peel<1)kraftPeel(ctx,host.art,{x:-radius,y:0,w:r.length+radius,h:r.width},peel);
  ctx.restore();
- const hinted=r.id===continueHint||r.id===hintTarget,marked=highlights.get(r.id),unlocked=unlockedAt.get(r.id);
+ const hinted=r.id===continueHint||r.id===hintTarget,marked=highlights.get(r.id);
  const opacity=hinted?1:marked===undefined?0:warningOpacity(now-marked);
- const unlockGlow=unlocked!==undefined&&now-unlocked<320?Math.sin(((now-unlocked)/320)*Math.PI)*.45:0;
- if(opacity>0||unlockGlow>0){
+ if(opacity>0){
   const points=paperPolygon(r);ctx.save();
-  ctx.globalAlpha=Math.max(opacity,unlockGlow);
-  ctx.strokeStyle=opacity>0?'#fff7cf':'#fff5cf';
-  ctx.shadowColor=opacity>0?'#73492c':'#e8be6a';
-  ctx.shadowBlur=opacity>0?3:5;
-  ctx.lineWidth=opacity>0?4:2.5;
+  ctx.globalAlpha=opacity;
+  ctx.strokeStyle='#fff7cf';
+  ctx.shadowColor='#73492c';
+  ctx.shadowBlur=3;
+  ctx.lineWidth=4;
   ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();
  }}
 function headPoint(r:Ribbon){return paperPoint(r,r.from==='start'?3:r.length-3,r.width/2);}
@@ -259,12 +292,13 @@ function guideRings(now:number,guide?:BoardGuide){
  ctx.globalAlpha*=.58+pulse*.42;ctx.stroke();ctx.restore();
 }
 function hand(now:number,guide?:string){if(!tutorial&&!guide)return;const r=guide?ordered.find(r=>r.id===guide):available(levels[index],removed)[0];if(!r)return;const p=headPoint(r),pulse=host.reducedMotion?0:(Math.sin(now/380)+1)/2;ctx.save();ctx.translate(p.x+5,p.y+15+pulse*5);ctx.rotate(-.3);ctx.fillStyle='#fff8e8';ctx.strokeStyle='#8d7960';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(-5,-12);ctx.quadraticCurveTo(0,-19,5,-12);ctx.lineTo(5,0);ctx.bezierCurveTo(18,-5,23,5,19,17);ctx.lineTo(14,27);ctx.lineTo(0,27);ctx.lineTo(-11,16);ctx.quadraticCurveTo(-15,8,-9,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
-function paperPath(r:Ribbon){paperPolygon(r).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();}
-function contactShadow(r:Ribbon){
+function paperPath(ctx:CanvasContext,r:Ribbon){paperPolygon(r).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();}
+function contactShadow(ctx:CanvasContext,r:Ribbon){
  const lower=contacts.get(r.id)!.filter(b=>!removed.has(b.id));if(!lower.length)return;
  // 阴影只落在实际相交的下层纸面，不能把出口阻挡或邻近空白画成压叠。
- ctx.save();ctx.beginPath();for(const b of lower)paperPath(b);ctx.clip();ctx.beginPath();paperPath(r);
- ctx.strokeStyle='#49312416';ctx.lineWidth=12;ctx.stroke();ctx.strokeStyle='#49312438';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#39291f80';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ ctx.save();ctx.beginPath();for(const b of lower)paperPath(ctx,b);ctx.clip();
+ ctx.translate(.7,1.25);ctx.beginPath();paperPath(ctx,r);
+ ctx.strokeStyle='#49312420';ctx.lineWidth=10;ctx.stroke();ctx.strokeStyle='#49312442';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#39291f80';ctx.lineWidth=2;ctx.stroke();ctx.restore();
 }
 function visibleBlockedTag(now:number){return blockedTag&&now-blockedTag.time<blockedGuideMs?blockedTag:undefined;}
 function drawBlockedTag(now:number){
@@ -282,10 +316,41 @@ function drawBlockedTag(now:number){
  ctx.save();
  ctx.strokeStyle='#5a2617';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(leaderX,edge);ctx.stroke();
  if(!route){ctx.fillStyle='#5a2617';ctx.beginPath();ctx.ellipse(x,y,3,3,0,0,Math.PI*2);ctx.fill();}
- ctx.beginPath();roundedRect(left,top,w,h,6);ctx.fillStyle='#73311f';ctx.shadowColor='#2a160f44';ctx.shadowBlur=5;ctx.shadowOffsetY=2;ctx.fill();
+ ctx.beginPath();roundedRect(ctx,left,top,w,h,6);ctx.fillStyle='#73311f';ctx.shadowColor='#2a160f44';ctx.shadowBlur=5;ctx.shadowOffsetY=2;ctx.fill();
  ctx.shadowColor='transparent';ctx.strokeStyle='#f7e5cc66';ctx.lineWidth=.8;ctx.stroke();
  ctx.fillStyle='#fff6e8';ctx.font=paperFont(font);ctx.textAlign='center';ctx.fillText(label,left+w/2,top+16);
  ctx.restore();
+}
+// 只缓存连续的静止底层。最上面几条常被点到，留在实时层，卷动的残影仍画在底层之下。
+let base:ReturnType<NonNullable<GameHost['createPaperLayer']>>;
+let painted:{r:Ribbon;sealed:boolean}[]=[],fiber=host.art?.images.materials,kraft=host.art?.images.kraftPaper,sky:NightSkyEdge|undefined;
+function drawBase(list:Ribbon[],now:number,pressed:string|undefined,night?:NightSkyEdge){
+ if(!host.createPaperLayer||ctx.globalAlpha!==1||list.length<20)return 0;
+ let count=list.length-5;
+ for(let i=0;i<count;i++){
+  const id=list[i].id;
+  const shaking=now-shake.time<350&&(id===shake.id||clipPartner(levels[index],id)===shake.id);
+  if(shaking||id===pressed||id===hintTarget||id===continueHint||now-(highlights.get(id)??-Infinity)<blockedGuideMs||
+     now-(reveals.get(id)??-Infinity)<peelMs||now-(unlockedAt.get(id)??-Infinity)<releaseLiftMs){count=i;break;}
+ }
+ if(count<10)return 0;
+ base??=host.createPaperLayer();
+ if(!base)return 0;
+ // 即使纸条没变，上层被抽走后封套也可能消失。已缓存的前缀只要仍相同就能继续用。
+ if(!painted.length||painted.length>count||painted.length<count-8||
+    fiber!==host.art?.images.materials||kraft!==host.art?.images.kraftPaper||
+    sky?.fadeFrom!==night?.fadeFrom||sky?.fadeTo!==night?.fadeTo||
+    painted.some(({r,sealed},i)=>list[i]!==r||r.kraft&&sealed!==covered(r.id,removed))){
+  const c=base.ctx;
+  c.save();c.clearRect(base.x,base.y,base.w,base.h);c.translate(layout.boardX,layout.boardY);c.scale(layout.boardScale,layout.boardScale);
+  painted=list.slice(0,count).map(r=>({r,sealed:covered(r.id,removed)}));
+  fiber=host.art?.images.materials;kraft=host.art?.images.kraftPaper;sky=night;
+  for(const {r} of painted){contactShadow(c,r);ribbon(c,r,now,false,night);}
+  c.restore();
+ }
+ const {boardX,boardY,boardScale:s}=layout;
+ ctx.drawImage(base.image,(base.x-boardX)/s,(base.y-boardY)/s,base.w/s,base.h/s);
+ return painted.length;
 }
 function draw(now:number,showBlockedTag:boolean,guide?:BoardGuide,showEffects=true,nightSky?:NightSkyEdge){
  const night=nightSky&&{fadeFrom:(nightSky.fadeFrom-layout.boardY)/layout.boardScale,fadeTo:(nightSky.fadeTo-layout.boardY)/layout.boardScale};
@@ -293,9 +358,20 @@ function draw(now:number,showBlockedTag:boolean,guide?:BoardGuide,showEffects=tr
  const path=guide?.path&&ordered.find(r=>r.id===guide.path);
  if(path){const points=pathPolygon(path);ctx.save();ctx.globalAlpha=.58;ctx.strokeStyle='#a86c2c';ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.restore();}
  // removed立即退出在场层；收卷残影单独放底层，下一条当帧露出且可操作。
- for(const r of ordered)if(rolls.has(r.id))ribbon(r,now,false,night);
- for(const r of ordered)if(!removed.has(r.id)){contactShadow(r);ribbon(r,now,guide?.pressed===r.id,night);}
+ for(const r of ordered)if(rolls.has(r.id))ribbon(ctx,r,now,false,night);
+ const list=ordered.filter(r=>!removed.has(r.id));
+ for(let i=drawBase(list,now,guide?.pressed,night);i<list.length;i++){const r=list[i];contactShadow(ctx,r);ribbon(ctx,r,now,guide?.pressed===r.id,night);}
  for(const pair of clipPairs(levels[index]))drawClip(now,pair);
+ // 只在停表回看时沿旧纸边缝一圈虚线，和可操作盘面的提示区分开。
+ if(guide?.pastTake){
+  ctx.save();
+  for(const r of ordered)if(guide.pastTake.includes(r.id)){
+   ctx.beginPath();paperPolygon(r).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+   ctx.strokeStyle='#71371f';ctx.lineWidth=4;ctx.stroke();
+   ctx.setLineDash([7,5]);ctx.strokeStyle='#fff4ce';ctx.lineWidth=2.5;ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.restore();
+ }
  if(showBlockedTag)drawExitWarning(now);
  if(showEffects){effects.advance(now);drawPaperEffects(ctx,effects.state(),now,host.reducedMotion);}
  if(showBlockedTag){guideRings(now,guide);if(!guide?.ring&&!guide?.kraft)hand(now,blockedTag&&now-blockedTag.time<900?undefined:guide?.head);}
@@ -303,7 +379,7 @@ function draw(now:number,showBlockedTag:boolean,guide?:BoardGuide,showEffects=tr
  if(showBlockedTag)drawBlockedTag(now);
  if(now>winAt){winAt=Infinity;won=true;host.update();}
 }
-function resize(w:number,h:number,unit=1){pixelScale=unit;width=w;height=h;layout=fitBoard(levels[index].ribbons,w,h,host.boardPadding);}
+function resize(w:number,h:number,unit=1){painted=[];base=undefined;pixelScale=unit;width=w;height=h;layout=fitBoard(levels[index].ribbons,w,h,host.boardPadding);}
 function targetAt(x:number,y:number){
  if(host.canInput?.()===false||won||mistakes.state().failed||removed.size===levels[index].ribbons.length)return;
  const now=host.now();

@@ -66,9 +66,14 @@ describe('P2-B 两套概率与图鉴视图', () => {
     expect(t.app.state().collection!.cats.filter(cat => cat.status === 'locked')).toHaveLength(7);
     expect(t.texts).toContain(copy.unlock(20)); expect(t.texts).toContain('小橘');
     expect(t.texts.some(text => text.includes('%'))).toBe(false);
-    expect(t.app.state().controls.filter(c => c.id.startsWith('companion-')).map(c => c.id)).toEqual(['companion-orange']); expect(t.images).toHaveLength(4);expect(t.texts).not.toContain(copy.placeholder);
+    expect(t.app.state().controls.filter(c => c.id.startsWith('companion-')).map(c => c.id)).toEqual(['companion-orange']); expect(t.images).toHaveLength(4);expect(t.texts).not.toContain('开发占位');
     t.app.activate('cats-next');t.tick();expect(t.images).toHaveLength(3);expect(t.texts).toContain('后续章节 · 第 100 关');expect(t.texts).toContain(longlineCopy.hidden);expect(t.app.state().controls.some(c=>c.id.startsWith('companion-'))).toBe(false);
     t.app.activate('cats-prev');t.tick();expect(t.app.state().controls.some(c=>c.id==='companion-orange')).toBe(true);
+  });
+  it('达到招募门槛后，图鉴展示可以招募，不再提示解锁关卡',()=>{
+    const t=boot(fixture());t.app.activate('cats');t.app.activate('cats-next');t.tick();
+    expect(t.texts).toContain(copy.unowned);
+    expect(t.texts).not.toContain(copy.recruitmentUnlock(8));
   });
   it('两套概率分别展示，无券禁用并说明来源，视频禁用且标明本地开发边界', () => {
     const data = fixture(); data.collection.freeTickets = 0; const t = boot(data); t.app.activate('recruitment'); t.tick();
@@ -77,11 +82,15 @@ describe('P2-B 两套概率与图鉴视图', () => {
     expect(t.app.state().controls.find(c => c.id === 'recruitment-video')!.disabled).toBe(true);
     t.app.activate('ticket-draw'); t.app.activate('recruitment-video'); expect(t.save).not.toHaveBeenCalled(); expect(t.random).not.toHaveBeenCalled();
     t.app.activate('recruitment-probability'); t.tick(); expect(t.texts).toContain(copy.normalDetail); t.app.activate('probability-pity'); t.tick(); expect(t.texts).toContain(copy.pityDetail); expect(t.texts).toContain('100.00%');
-    expect(t.texts).toContain(copy.localRandom); expect(t.texts).not.toContain(copy.formalOwner);
+    expect(t.texts).toContain(copy.localRandom); expect(t.texts).not.toContainEqual(expect.stringMatching(/D06|P3-D/));
   });
 });
 
 describe('P2-B 券招募与兑换界面合同', () => {
+  it('招募开放前只显示一次第八关实际可得的一张券', () => {
+    const t=boot();t.app.activate('recruitment');t.tick();
+    expect(t.texts.filter(line=>line.includes('首通'))).toEqual(['第 8 关首通，领 1 张招募券邀请猫咪']);
+  });
   it('公开结果是独立只读视图，修改调试快照不能改变私有结果或所有权', () => {
     const t=boot(fixture());t.app.activate('recruitment');t.app.activate('ticket-draw');
     const view=t.app.state();if(view.recruitmentResult?.request?.phase==='granted')view.recruitmentResult.request.catId='ragdoll';
@@ -124,7 +133,7 @@ describe('P2-B 券招募与兑换界面合同', () => {
     const data = fixture(level, cats); data.collection.consecutiveDuplicates = 2; const t = boot(data); t.app.activate('recruitment'); t.tick(); const before = t.durable(), view = t.app.state().collection!;
     for (const id of ['ticket-draw', 'recruitment-video', 'exchange']) {expect(t.app.state().controls.find(c => c.id === id)!.disabled).toBe(true); t.app.activate(id);}
     expect(t.durable()).toEqual(before); expect(t.save).not.toHaveBeenCalled(); expect(t.random).not.toHaveBeenCalled();
-    expect(view).toMatchObject({draw_tickets: 5, duplicateMarks: 3, consecutiveDuplicates: 2}); expect(t.texts).toContain(copy.allOwned);
+    expect(view).toMatchObject({draw_tickets: 5, duplicateMarks: 3, consecutiveDuplicates: 2}); expect(t.texts).toContain(copy.pityRetained(2,rules.duplicateThreshold));
     expect(t.texts).toContain(view.nextAchievement ? copy.nextGoal(view.nextAchievement.name, view.nextAchievement.unlockMainLevel) : copy.allCollected);
   });
 });
@@ -172,7 +181,7 @@ describe('P2-B 陪伴校验、兼容与真实绘制', () => {
     const t = boot(fixture(8), 'black'); t.app.activate('start'); t.app.activate('skip'); t.tick();
     expect(t.app.state().displayedCats).toEqual(['black']); expect(t.images).toEqual([t.art.images.cats]);
     t.finish(); t.tick(); expect(t.app.state().displayedCats).toEqual(['black']);
-    expect(t.images).toEqual([t.art.images.cats]); expect(t.texts).not.toContain(copy.placeholder);
+    expect(t.images).toEqual([t.art.images.cats]); expect(t.texts).not.toContain('开发占位');
     for (const cat of rules.cats.filter(cat => !t.app.state().displayedCats.includes(cat.id))) expect(t.texts).not.toContain(cat.name);
   });
   it('打开页面/切换概率不取随机也不写存储，所有控件处于三尺寸画布内', () => {

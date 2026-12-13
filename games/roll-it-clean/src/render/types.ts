@@ -4,7 +4,7 @@ export interface CanvasGradient { addColorStop(offset:number,color:string):void;
 export interface CanvasContext {
  fillStyle: unknown; strokeStyle: unknown;
  shadowColor:string; shadowBlur:number; shadowOffsetX:number; shadowOffsetY:number;
- globalAlpha:number; globalCompositeOperation:string; lineWidth:number; font:string; textAlign:string;
+ globalAlpha:number; globalCompositeOperation:string; lineWidth:number; lineJoin:string; font:string; textAlign:string;
  save():void; restore():void; translate(x:number,y:number):void;
  rotate(angle:number):void; scale(x:number,y:number):void;
  fillRect(x:number,y:number,w:number,h:number):void;
@@ -38,4 +38,4 @@ export interface MusicPlayback {
 }
 import type { Records } from '../core/records';
 import type {blockedCopy} from '../copy';
-export interface GameHost {paperTap?:boolean;boardPadding?:number;ruleLevel?:number;canInput?():boolean;canFit?(id:string):boolean;chooseHint?():string|undefined;onMove?(id:string,legal:boolean,reason?:keyof typeof blockedCopy):boolean;art?:ArtAssets;reducedMotion?:boolean;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}
+export interface GameHost {createPaperLayer?():{image:unknown;ctx:CanvasContext;x:number;y:number;w:number;h:number}|undefined;paperTap?:boolean;rollRhythm?:{beat():number;note():number};boardPadding?:number;ruleLevel?:number;canInput?():boolean;canFit?(id:string):boolean;chooseHint?():string|undefined;onMove?(id:string,legal:boolean,reason?:keyof typeof blockedCopy):boolean;art?:ArtAssets;reducedMotion?:boolean;records?:Records;saveRecords?(records:Records):boolean;onComplete?(records:Records):void;staged?:{ruleLevel:number;onStageComplete(index:number):void;};now():number;sound:GameAudio;update():void;}

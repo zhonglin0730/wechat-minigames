@@ -1,8 +1,29 @@
 import {expect,it} from 'vitest';
 import {trayPlayLayout,productLayout} from '../src/render/layout';
-import {packedColors,pileSlot,drawBundlePile,pileSettledAfter} from '../src/render/bundle-pile';
+import {catchLift,clearMoment,packedColors,pileSlot,drawBundlePile,pileSettledAfter} from '../src/render/bundle-pile';
+import {campaignRounds} from '../src/content/campaign-rounds';
+import {emptyStorageBoard,storageStep,type StorageEvent} from '../src/core/storage-game';
 import {trayMainLevels} from '../src/content/tray-main';
 import type {ArtAssets,CanvasContext} from '../src/render/types';
+
+it('连收印章按成包顺序保留三色，点到被压的纸会中断连收',()=>{
+ const level=campaignRounds(7)[0];
+ const events:StorageEvent[]=[9,21,23,24,22,11,8,13,15].map(i=>({kind:'take',id:level.ribbons[i-1].id}));
+ const play=()=>events.reduce((b,event)=>storageStep(level,b,event),emptyStorageBoard());
+ const three=play();
+ expect(three.tray).toHaveLength(0);
+ expect(clearMoment(level,three,events,6)).toEqual({kind:'streak',colors:packedColors(level,three.removed)});
+ events.splice(7,0,{kind:'blocked',id:level.ribbons[0].id});
+ expect(clearMoment(level,play(),events,6)).toEqual({kind:'rescue'});
+});
+
+it('连收接包先压爪再弹起，第三包更高，归位后不影响下一次接包',()=>{
+ expect(catchLift(175,1)).toBe(0);
+ expect(catchLift(40,2)).toBeLessThan(0);
+ expect(catchLift(175,2)).toBeGreaterThan(0);
+ expect(catchLift(175,3)).toBeGreaterThan(catchLift(175,2));
+ expect(catchLift(270,3)).toBe(0);
+});
 
 it.each([[320,568],[390,844],[1440,900]])('两摞各四包，停在猫脚边，不挤到收纳架与操作区 %i×%i',(w,h)=>{
  const v=productLayout(w,h),layout=trayPlayLayout(v.height,v.top,v.bottom);

@@ -1,7 +1,3 @@
 node_modules/
 dist/
 .playwright/
-cocos/library/
-cocos/temp/
-cocos/local/
-cocos/build/

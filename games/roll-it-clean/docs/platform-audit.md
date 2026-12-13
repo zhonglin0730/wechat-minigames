@@ -1,5 +1,7 @@
 # 平台依赖审计
 
+> **状态说明（2026-11-23）**：本审计写于原 10 关重构时（2026-11-06）。“`src/core/` 不依赖平台”的分层原则仍有效，并由 `npm run check` 自动检查；具体文件已有变化，当前 Web 与微信适配见 `src/platform/web/`、`src/platform/wechat/`。
+
 范围：原 `src/main.ts`、`src/audio.ts`、`src/style.css`、`index.html` 与重构后全部 `src/`。保留原 10 关；`src/core/` 无浏览器专属依赖，未修改规则或关卡。`cocos/` 是停止维护的历史目录，本次保持不动。
 
 下表“原”指重构前位置，“现”指当前文件。测试与开发工具可以使用浏览器/Node API，不能进入微信运行包。

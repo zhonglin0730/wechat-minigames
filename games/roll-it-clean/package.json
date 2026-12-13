@@ -6,13 +6,14 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run",
+    "test": "vitest run --dir tests",
     "check:levels": "vitest run tests/core.test.ts tests/geometry.test.ts tests/metrics.test.ts tests/difficulty.test.ts tests/content.test.ts tests/whole-run.test.ts tests/whole-snapshot.test.ts tests/end-fairness.test.ts tests/tutorial-samples.test.ts tests/regular-samples.test.ts tests/midgame-samples.test.ts tests/challenge-samples.test.ts tests/calm-samples.test.ts",
     "test:browser": "node scripts/test-browser.mjs",
     "build:wechat": "node scripts/build-wechat.mjs",
     "test:wechat": "node scripts/verify-wechat.mjs",
     "wechat:preview": "node scripts/wechat-preview.mjs preview",
-    "wechat:upload": "node scripts/wechat-preview.mjs upload",
+    "wechat:upload": "node ../../shared/wechat-upload.mjs --project dist-wechat --title 卷个干净 --main-budget 4194304 --subpackage-budget 4194304",
+    "verify:wechat-capsule": "node ../../shared/wechat-browser-sim.mjs --serve-dir dist --out artifacts/wechat-capsule-390.png --controls-expr \"Array.from(document.querySelectorAll('#controls button')).map(b=>{const r=b.getBoundingClientRect();return {id:b.id,label:b.textContent,x:r.x,y:r.y,w:r.width,h:r.height}})\"",
     "check": "node scripts/check-architecture.mjs && tsc -p tsconfig.shared.json && node scripts/test-budget.mjs",
     "report:levels": "node scripts/report-levels.mjs",
     "report:prototype": "node scripts/report-prototype.mjs"

@@ -1,4 +1,4 @@
-import {completedWindmillQuestion,featuredRecordKey,isDay,isFeaturedTrayQuestion,isWindmillVersion,previousDay,WINDMILL_TRAY_LIST_VERSION,type DailyData,type FeaturedQuestion,type FeaturedTrayQuestion} from './daily';
+import {completedWindmillQuestion,featuredRecordKey,isDay,isFeaturedTrayQuestion,isWindmillVersion,previousDay,windmillDeal,EXIT_RULE_WINDMILL_VERSION,FIXED_GOAL_WINDMILL_VERSION,type DailyData,type FeaturedQuestion,type FeaturedTrayQuestion} from './daily';
 import {featuredTrayLevel} from '../content/featured-tray';
 import type {StorageBoard,StorageEvent} from './storage-game';
 
@@ -17,8 +17,14 @@ const revisedGoals:Partial<Record<number,DailyCraftGoal>>={
 };
 export function dailyCraftGoal(question:FeaturedQuestion){
  if(!isFeaturedTrayQuestion(question)||!isWindmillVersion(question.listVersion))return;
+ const deal=windmillDeal(question);
+ if(deal)return {kind:deal.kind,limit:deal.limit};
  const id=featuredTrayLevel(question).id;
- return (question.listVersion===WINDMILL_TRAY_LIST_VERSION?revisedGoals[id]:undefined)??dailyCraftGoals[id];
+ if(question.listVersion===FIXED_GOAL_WINDMILL_VERSION){
+  if(id===16)return {kind:'firstPack' as const,limit:4};
+  if(id===27)return {kind:'firstPack' as const,limit:3};
+ }
+ return (question.listVersion===FIXED_GOAL_WINDMILL_VERSION||question.listVersion===EXIT_RULE_WINDMILL_VERSION?revisedGoals[id]:undefined)??dailyCraftGoals[id];
 }
 export function dailyCraftMeasure(goal:DailyCraftGoal,board:StorageBoard){
  if(goal.kind==='slots')return board.peakSlots;

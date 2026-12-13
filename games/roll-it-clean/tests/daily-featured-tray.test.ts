@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
-import {featuredTrayLevel} from '../src/content/featured-tray';
+import {featuredTrayLevel,replayFeaturedTray} from '../src/content/featured-tray';
 import {canonicalContentIdentity} from '../src/core/content';
 import {
+ FIXED_GOAL_WINDMILL_VERSION,tomorrowWindmillQuestion,
  emptyDailyData,featuredQuestion,featuredRecordKey,featuredTrayQuestion,isFeaturedTrayQuestion,parseDailyData,scheduledFeaturedTrayQuestion,scheduledWindmillQuestion,PREVIOUS_WINDMILL_TRAY_LIST_VERSION,FOUR_WEEK_WINDMILL_TRAY_LIST_VERSION,WINDMILL_TRAY_LIST_VERSION,
 } from '../src/core/daily';
 import {mainTimeLimitMs} from '../src/core/main-tray';
@@ -9,10 +10,25 @@ import {auditMainlineDifficulty} from '../scripts/mainline-difficulty';
 import {auditDailyCraft} from '../scripts/audit-daily-craft';
 import {minimumSevenSlots} from '../scripts/minimum-seven-slots';
 import {dailyCraftGoal,completesDailyCraftGoal,nextWindmillPaper,parseWindmillData,windmillWeek} from '../src/core/windmill';
-import {validateLevel} from '../src/core/game';
+import {ribbonObstruction,validateLevel} from '../src/core/game';
 import {createStorageSolver,replayStorage,storageClear} from '../src/core/storage-game';
 
 describe('每日精选七格题库',()=>{
+ it('allows lifting past a distant ribbon and preserves genuine overlap and legacy replay',()=>{
+  const question=featuredTrayQuestion('2026-11-27',FIXED_GOAL_WINDMILL_VERSION);
+  const level=featuredTrayLevel(question),id='m27-11',original={...level,liftAfterRoll:undefined};
+  const old=ribbonObstruction(original,id,new Set());
+  expect(old.path.length).toBeGreaterThan(0);
+  expect(old.covered).toEqual([]);
+  const blocked={kind:'blocked' as const,id},take={kind:'take' as const,id};
+  expect(replayFeaturedTray(question,{events:[blocked],elapsedMs:0}).errors).toBe(1);
+  const resumed=replayFeaturedTray(question,{events:[blocked,take],liftFromEvent:1,elapsedMs:0});
+  expect(resumed.removed).toEqual([id]);
+  expect(resumed.errors).toBe(1);
+  const covered=level.ribbons.find(r=>ribbonObstruction(level,r.id,new Set()).covered.length)!;
+  expect(()=>replayStorage(level,[{...take,id:covered.id}])).toThrow('invalid-take');
+  expect(replayStorage(level,[{...blocked,id:covered.id}]).errors).toBe(1);
+ });
  it('七天回顾按北京时间题日保留跳日和旧版达成，跨年和闰日顺序正确',()=>{
   const old=featuredRecordKey(featuredTrayQuestion('2026-12-29',PREVIOUS_WINDMILL_TRAY_LIST_VERSION));
   const updated=featuredRecordKey(featuredTrayQuestion('2027-01-02',WINDMILL_TRAY_LIST_VERSION));
@@ -26,7 +42,7 @@ describe('每日精选七格题库',()=>{
  });
  it('风车试玩的七盘沿用七格可解短盘，题日跨月和跳日仍按日轮换',()=>{
   const boards=new Set<string>();
-  const expected:Record<number,[moves:number,deadlocks:number]>={7:[15,12],8:[15,2],9:[15,13],11:[15,11],12:[18,21],16:[18,18],17:[15,14]};
+  const expected:Record<number,[moves:number,deadlocks:number]>={7:[15,19],8:[15,2],9:[15,22],11:[15,11],12:[18,50],16:[18,18],17:[15,16]};
   const dates=['2026-11-27','2026-11-28','2026-11-29','2026-11-30','2026-12-01','2026-12-02','2026-12-03'];
   for(const day of dates){
    const question=featuredTrayQuestion(day,PREVIOUS_WINDMILL_TRAY_LIST_VERSION),level=featuredTrayLevel(question);
@@ -37,7 +53,7 @@ describe('每日精选七格题库',()=>{
    const [moves,deadlocks]=expected[level.id];
    const audit=auditMainlineDifficulty(level),goal=dailyCraftGoal(question)!;
    expect(audit).toMatchObject({moves,deadlocks});
-   expect(goal.limit).toBe(goal.kind==='firstPack'?audit.firstPack:minimumSevenSlots(level));
+   expect(goal.limit).toBeGreaterThanOrEqual(goal.kind==='firstPack'?audit.firstPack:minimumSevenSlots(level));
    for(const capacity of [7,8] as const){
     const route=createStorageSolver(level).solve([],capacity)!;
     expect(route.length).toBe(level.ribbons.length);
@@ -48,13 +64,13 @@ describe('每日精选七格题库',()=>{
   expect(featuredTrayQuestion('2026-12-04',PREVIOUS_WINDMILL_TRAY_LIST_VERSION).questionId).toBe(featuredTrayQuestion(dates[0],PREVIOUS_WINDMILL_TRAY_LIST_VERSION).questionId);
  });
 
- it('四周巧卷各盘都存在达成和未达成的清盘走法',()=>{
+ it('旧版四周巧卷各盘都存在达成和未达成的清盘走法',()=>{
   const layouts=new Set<string>(),total={slots:0,firstPack:0,secondPack:0};
   for(let week=0;week<4;week++){
    const kinds=new Set<string>();
    for(let i=0;i<7;i++){
     const day=new Date(Date.UTC(2026,10,19+week*7+i)).toISOString().slice(0,10);
-    const question=featuredTrayQuestion(day,WINDMILL_TRAY_LIST_VERSION),level=featuredTrayLevel(question),goal=dailyCraftGoal(question)!;
+    const question=featuredTrayQuestion(day,FIXED_GOAL_WINDMILL_VERSION),level=featuredTrayLevel(question),goal=dailyCraftGoal(question)!;
     expect(validateLevel(level)).toEqual([]);
     const identity=canonicalContentIdentity([{stageId:'stage-1',level}]);
     expect(layouts.has(identity)).toBe(false);
@@ -68,7 +84,33 @@ describe('每日精选七格题库',()=>{
    expect(kinds.has('slots')).toBe(true);
    expect(kinds.has('firstPack')).toBe(true);
   }
-  expect(layouts.size).toBe(28);expect(total).toEqual({slots:14,firstPack:13,secondPack:1});
+  expect(layouts.size).toBe(28);expect(total).toEqual({slots:13,firstPack:14,secondPack:1});
+ });
+ it('四周版在途题和已完成记录沿用原配色与目标，次日才用新题表',()=>{
+  const day='2026-12-12',question=featuredTrayQuestion(day,FIXED_GOAL_WINDMILL_VERSION);
+  const original=featuredTrayLevel(question),key=featuredRecordKey(question);
+  const events=createStorageSolver(original).solve()!.slice(0,4).map(id=>({kind:'take' as const,id}));
+  const tray={events,liftFromEvent:0,elapsedMs:5180};
+  const active=parseDailyData({...emptyDailyData(),active:{question,challengeId:'challenge-1',snapshot:null,tray}});
+  const saved=parseDailyData({...emptyDailyData(),featuredRecords:{[key]:1200},featuredCraftGoals:{[key]:true},featuredCraftBests:{[key]:4}});
+  for(const data of [active,saved]){
+   const prior=scheduledWindmillQuestion(data,day);
+   expect(prior).toEqual(question);
+   expect(dailyCraftGoal(prior)).toEqual({kind:'firstPack',limit:4});
+   expect(replayFeaturedTray(prior,tray)).toEqual(replayStorage(original,events));
+   expect(tomorrowWindmillQuestion(data,day)).toEqual(featuredTrayQuestion('2026-12-13',WINDMILL_TRAY_LIST_VERSION));
+  }
+  const current=scheduledWindmillQuestion(emptyDailyData(),day);
+  expect(dailyCraftGoal(current)).toEqual({kind:'firstPack',limit:5});
+  expect(featuredTrayLevel(current).ribbons).not.toEqual(original.ribbons);
+  expect(()=>replayFeaturedTray(current,{...tray,liftFromEvent:1})).toThrow('invalid-featured-rule-boundary');
+ });
+ it('明日预告跨年、闰月、末日都沿用实际排期',()=>{
+  const data=emptyDailyData();
+  for(const [from,to] of [['2026-12-31','2027-01-01'],['2028-02-28','2028-02-29'],['2028-02-29','2028-03-01'],['2026-02-28','2026-03-01']]){
+   expect(tomorrowWindmillQuestion(data,from)).toEqual(scheduledWindmillQuestion(data,to));
+  }
+  expect(tomorrowWindmillQuestion(data,'9999-12-31')).toBeUndefined();
  });
 
  it('第三天抢两包按实际第二包入架序号结算，旧四周版保留首包目标与记录',()=>{

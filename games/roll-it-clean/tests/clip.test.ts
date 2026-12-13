@@ -2,7 +2,7 @@ import {expect,it} from 'vitest';
 import {trayMainLevels} from '../src/content/tray-main';
 import {auditOrders,blockers,clipFor,clipPairs,ribbonObstruction,solve,tryRemove,validateLevel} from '../src/core/game';
 import {beforeClipLevel,parseMainTray} from '../src/core/main-tray';
-import {createStorageSolver,emptyStorageBoard,replayStorage,storageTakeFits,storageTakeSteps,storageStep} from '../src/core/storage-game';
+import {canPackInLastSlots,createStorageSolver,emptyStorageBoard,replayStorage,storageTakeFits,storageTakeSteps,storageStep} from '../src/core/storage-game';
 
 const trials=trayMainLevels.filter(l=>l.clip);
 const [tutorial,blockedTrial,rescueTrial]=trials;
@@ -64,6 +64,7 @@ it('可达末格两端任点都先救回，同一操作打包后不可撤回',()
  const ids=[4,15,18,19,21,13].map(n=>'m81-'+n);
  const board=replayStorage(rescueTrial,ids.map(take));
  expect(board.tray).toHaveLength(6);
+ expect(canPackInLastSlots(rescueTrial,board)).toBe(true);
  const steps=rescueTrial.clip!.map(id=>storageTakeSteps(rescueTrial,board,id));
  expect(steps[0].map(s=>s.id)).toEqual(steps[1].map(s=>s.id));
  expect(steps[0][0].board.packed).toBe(board.packed+1);

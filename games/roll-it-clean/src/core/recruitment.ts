@@ -206,7 +206,17 @@ export function createRecruitmentLedger(initial: unknown, host: RecruitmentHost,
     completionIntents.add(mainLevel);
     return flush() ? 'ok' : 'write-failed';
   }
-  return {beginDraw, resolveDraw, exchange, completeMainLevel, flush,
+  function relayUnlocked() {
+    return data.firstRecruitmentTicketGranted && !pending() && rules.cats.every(cat =>
+      cat.acquisition !== 'achievement_unlocked_recruitment_pool' || data.collection.ownedCats.includes(cat.id));
+  }
+  return {beginDraw, resolveDraw, exchange, completeMainLevel, flush, relayUnlocked,
+    startRelay() {
+      if (!relayUnlocked() || data.collection.freeTickets < 1 || completionIntents.size) return false;
+      const next = clone(data);
+      next.collection.freeTickets--;
+      return write(next);
+    },
     state: (): {data: RecruitmentView; saved: boolean; pendingMainLevels: number[]} => ({
       data: {...clone(data), draws: Object.fromEntries(Object.entries(data.draws).map(([id, request]) => [id, view(request)]))},
       saved, pendingMainLevels: [...new Set([...data.pendingMainLevels, ...completionIntents])],

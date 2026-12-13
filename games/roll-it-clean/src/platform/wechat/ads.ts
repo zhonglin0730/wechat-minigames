@@ -1,3 +1,4 @@
+import { createSharedRewardedAd } from '../../../../../shared/wechat-rewarded-ad';
 import { createContinue, type RewardedResult } from '../ads';
 import type { RecruitmentVideoHost } from '../../core/recruitment-video';
 
@@ -22,56 +23,27 @@ interface RewardedVideoSlot {
   show(): Promise<RewardedResult>;
 }
 
-const slotCache = new Map<string, RewardedVideoSlot>();
-
-/** 创建按 adUnitId 复用的微信激励视频单例（符合微信官方防回调叠加规范）。 */
+/** 创建按 adUnitId 复用的微信激励视频单例（委托 shared/wechat-rewarded-ad 实现防重入与单实例复用）。 */
 export function createWechatRewardedVideo(adUnitId: string, hooks: WechatAdHooks = {}): RewardedVideoSlot {
   const api = hooks.wxApi ?? (typeof wx !== 'undefined' ? wx : undefined);
-  const useCache = !hooks.wxApi && !!adUnitId;
-  if (useCache && slotCache.has(adUnitId)) return slotCache.get(adUnitId)!;
+  const sharedSlot = createSharedRewardedAd({
+    adUnitId,
+    wxApi: api,
+    noAdFallbackMode: 'unavailable',
+    fallbackOnLoadError: false,
+    onOpen: hooks.onOpen,
+    onClose: hooks.onClose,
+    useGlobalCache: !hooks.wxApi && !!adUnitId,
+  });
 
-  let instance: any = null;
-  let pending: ((result: RewardedResult) => void) | null = null;
-
-  function settle(result: RewardedResult) {
-    const resolve = pending;
-    if (!resolve) return;
-    pending = null;
-    hooks.onClose?.();
-    resolve(result);
-  }
-
-  function ensureAd() {
-    if (instance) return instance;
-    if (!adUnitId || !api || typeof api.createRewardedVideoAd !== 'function') return null;
-    instance = api.createRewardedVideoAd({ adUnitId });
-    instance.onClose?.((res?: { isEnded?: boolean }) => {
-      // 微信基础库 < 2.1.0 时 res 为 undefined，按完整观看处理；>= 2.1.0 必须判断 isEnded === true
-      settle(res === undefined || res.isEnded === true ? 'rewarded' : 'dismissed');
-    });
-    instance.onError?.(() => {
-      settle('unavailable');
-    });
-    return instance;
-  }
-
-  const slot: RewardedVideoSlot = {
+  return {
     async show(): Promise<RewardedResult> {
-      if (pending) return 'unavailable';
-      const ad = ensureAd();
-      if (!ad) return 'unavailable';
-      return new Promise<RewardedResult>(resolve => {
-        pending = resolve;
-        hooks.onOpen?.();
-        Promise.resolve(ad.show()).catch(() =>
-          Promise.resolve(ad.load?.()).then(() => ad.show()).catch(() => settle('unavailable'))
-        );
-      });
+      const outcome = await sharedSlot.show();
+      if (outcome === 'completed' || outcome === 'free') return 'rewarded';
+      if (outcome === 'dismissed') return 'dismissed';
+      return 'unavailable';
     },
   };
-
-  if (useCache) slotCache.set(adUnitId, slot);
-  return slot;
 }
 
 /** 构造局内救援（撤回 / 加一格 / 打乱）激励视频宿主；未填 adUnitId 时自动退回体验免广模式。 */

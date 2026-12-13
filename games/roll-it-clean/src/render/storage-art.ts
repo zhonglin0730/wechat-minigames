@@ -16,7 +16,14 @@ export function paperMark(c:CanvasContext,color:number,x:number,y:number,size:nu
   c.quadraticCurveTo(size*.28,-size,size*.64,-size*.73);
   c.bezierCurveTo(size*1.25,-size*.25,size*.55,size*.33,0,size*.86);c.closePath();
  }
- else {c.moveTo(0,-size);c.quadraticCurveTo(size*.1,-size*.1,size,0);c.quadraticCurveTo(size*.1,size*.1,0,size);c.quadraticCurveTo(-size*.1,size*.1,-size,0);c.quadraticCurveTo(-size*.1,-size*.1,0,-size);}
+ else {
+  // 四个尖角用圆接，避免深色底线在小号卷头上伸出纸面。
+  c.lineJoin='round';c.moveTo(0,-size);
+  c.quadraticCurveTo(size*.1,-size*.1,size,0);
+  c.quadraticCurveTo(size*.1,size*.1,0,size);
+  c.quadraticCurveTo(-size*.1,size*.1,-size,0);
+  c.quadraticCurveTo(-size*.1,-size*.1,0,-size);c.closePath();
+ }
  paperEmboss(c,color,Math.max(1,size*.15));c.restore();
 }
 // Paired strokes give the mark a shadowed cut and a warmer reflected lip.
@@ -26,22 +33,31 @@ export function paperEmboss(c:CanvasContext,color:number,width:number){
 }
 
 export function smallPaperRoll(c:CanvasContext,art:ArtAssets,color:number,r:Rect){
- c.save();const cx=r.x+r.w*.34,cy=r.y+r.h*.55,rx=r.w*.31,ry=r.h*.36;
+ c.save();const cx=r.x+r.w*.30,cy=r.y+r.h*.55,rx=r.w*.27,ry=Math.min(r.h*.39,r.w*.49);
  const y=cy-ry,edge=r.x+r.w*.85;
  c.save();c.beginPath();c.moveTo(cx,y);c.lineTo(edge,y);c.bezierCurveTo(edge+r.w*.2,y,edge+r.w*.2,cy+ry,edge,cy+ry);c.lineTo(cx,cy+ry);c.closePath();
  c.shadowColor='#55351f45';c.shadowBlur=4;c.shadowOffsetY=3;c.fillStyle=ribbonColors[color];c.fill();c.shadowColor='transparent';c.clip();
- ribbonMaterial(c,art,color,{x:cx,y,w:r.w*.66,h:ry*2});
- const shade=c.createLinearGradient(0,y,0,cy+ry);shade.addColorStop(0,'#fff6d66c');shade.addColorStop(.44,'#ffffff05');shade.addColorStop(1,'#2b211c77');c.fillStyle=shade;c.fillRect(cx,y,r.w*.66,ry*2);c.restore();
- c.fillStyle=ribbonColors[color];c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill();c.strokeStyle='#fff5db88';c.lineWidth=.8;c.stroke();
- c.fillStyle='#2c251ac2';c.beginPath();c.ellipse(cx,cy,rx*.34,ry*.34,0,0,Math.PI*2);c.fill();
- const lip=c.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);lip.addColorStop(0,'#fff0ccac');lip.addColorStop(1,'#3a241e9a');c.strokeStyle=lip;c.lineWidth=.85;
- for(const n of [.44,.64,.83]){c.beginPath();c.ellipse(cx,cy,rx*n,ry*n,0,.15,Math.PI*1.96);c.stroke();}
+ ribbonMaterial(c,art,color,{x:cx,y,w:r.w*.7,h:ry*2});
+ const shade=c.createLinearGradient(0,y,0,cy+ry);
+ shade.addColorStop(0,'#fff6df28');shade.addColorStop(.23,'#fff1d245');shade.addColorStop(.5,'#ffffff00');shade.addColorStop(1,'#321d167e');
+ c.fillStyle=shade;c.fillRect(cx,y,r.w*.7,ry*2);c.restore();
+ // 和桌上卷头一样，外缘只留薄薄的几层纸，弧线在纸边接缝处错开。
+ c.fillStyle=ribbonColors[color];c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill();
+ const lip=c.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);
+ lip.addColorStop(0,'#fff0ccdc');lip.addColorStop(.52,'#fff3d6a8');lip.addColorStop(1,'#3a241ea0');
+ c.strokeStyle=lip;c.lineWidth=Math.min(.95,r.w*.03);c.stroke();
+ const inside=c.createLinearGradient(cx-rx,cy-ry,cx+rx*.5,cy+ry);
+ inside.addColorStop(0,'#25160eff');inside.addColorStop(.46,'#26160fd9');inside.addColorStop(1,'#3e241937');
+ c.fillStyle=inside;c.beginPath();c.ellipse(cx,cy,rx*.69,ry*.74,0,0,Math.PI*2);c.fill();
+ c.beginPath();c.ellipse(cx,cy,rx*.68,ry*.74,0,.9,Math.PI*1.91);c.stroke();
+ c.beginPath();c.ellipse(cx+.35,cy,rx*.84,ry*.87,0,-.36,Math.PI*1.5);c.stroke();
  paperMark(c,color,r.x+r.w*.72,cy,r.w*.16);c.restore();
 }
+export const rackCellWidth=(r:Rect)=>(r.w-12)/8;
 export function storageRack(c:CanvasContext,art:ArtAssets,r:Rect,colors:number[],capacity:7|8){
  c.save();c.shadowColor='#68452a30';c.shadowBlur=7;c.shadowOffsetY=4;c.fillStyle='#e3cba4';c.fillRect(r.x,r.y,r.w,r.h);c.shadowColor='transparent';
  c.fillStyle='#fcf2dc';c.fillRect(r.x+1,r.y+1,r.w-2,3);
- const cell=(r.w-12)/8;
+ const cell=rackCellWidth(r);
  for(let i=0;i<8;i++){
   const x=r.x+6+i*cell,y=r.y+5,w=cell-2,h=r.h-10;
   const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#a98b6680');g.addColorStop(.35,'#dac5a3');g.addColorStop(1,'#eddfc2');c.fillStyle=g;c.fillRect(x,y,w,h);
@@ -99,13 +115,14 @@ export function paperBundle(c:CanvasContext,art:ArtAssets,color:number,r:Rect,ti
  if(tie<=0)return;
  // 温润双股亚麻绳 + 饱满蝴蝶结与圆润绳结
  c.save();
- c.globalAlpha=tie;
+ c.globalAlpha*=Math.min(1,tie*3);
  c.translate(r.x+r.w*.66,r.y+r.h*.32);
  c.scale(r.w/62,r.h/44);
  const drawStrands=(ox:number,oy:number,stroke:string,w:number)=>{
   c.strokeStyle=stroke;c.lineWidth=w;c.beginPath();
-  c.moveTo(-5+ox,-11+oy);c.bezierCurveTo(3+ox,-5+oy,5+ox,11+oy,-1+ox,24+oy);
-  c.moveTo(-1+ox,-11+oy);c.bezierCurveTo(7+ox,-5+oy,9+ox,11+oy,3+ox,24+oy);
+  const loose=10*(1-tie);
+  c.moveTo(-5+ox-loose,-11+oy);c.bezierCurveTo(3+ox-loose,-5+oy,5+ox-loose,11+oy,-1+ox,24+oy);
+  c.moveTo(-1+ox+loose,-11+oy);c.bezierCurveTo(7+ox+loose,-5+oy,9+ox+loose,11+oy,3+ox,24+oy);
   c.stroke();
  };
  // 麻绳在纸卷上的柔和投影 + 主体 + 浅高光

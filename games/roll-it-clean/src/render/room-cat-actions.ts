@@ -12,23 +12,24 @@ export function roomCatAtlas(art:ArtAssets,cat:CatId){
 
 export function createRoomCatActions(){
  let lastActivity=0,lastTap=-Infinity,count=0;
- let reaction:{frame:RoomCatFrame;at:number;touched:boolean}|undefined;
+ let reaction:{frame:RoomCatFrame;at:number;touched:boolean;combo?:boolean}|undefined;
  return {
   reset(at:number){lastActivity=at;lastTap=-Infinity;count=0;reaction=undefined;},
   tap(area:RoomCatTouch,at:number){
-   count=at-lastTap<=380?count+1:1;
+   count=at-lastTap<=450?count+1:1;
    lastTap=lastActivity=at;
-   const frame=count===3?2:area;
-   if(count===3)count=0;
-   reaction={frame,at,touched:true};
+   const combo=count===3;
+   const frame=combo?2:area;
+   if(combo)count=0;
+   reaction={frame,at,touched:true,combo};
   },
   prop(frame:2|3,at:number){
    lastActivity=at;lastTap=-Infinity;count=0;
-   reaction={frame,at,touched:false};
+   reaction={frame,at,touched:false,combo:false};
   },
   view(cat:CatId,at:number){
    if(reaction&&at-reaction.at<1700)return {...reaction,age:at-reaction.at};
-   if(at-lastActivity>=idleMs[cat])return {frame:3 as const,age:Infinity,touched:false};
+   if(at-lastActivity>=idleMs[cat])return {frame:3 as const,age:Infinity,touched:false,combo:false};
   },
  };
 }
@@ -37,9 +38,23 @@ export function drawRoomCatFrame(c:CanvasContext,art:ArtAssets,cat:CatId,stage:R
  const image=roomCatAtlas(art,cat);
  if(!image)return false;
  const size=Math.min(stage.w,stage.h*1.08);
- const bounce=!reduced&&age>=0&&age<140?Math.sin(Math.PI*age/140)*Math.min(5,size*.024):0;
  // The lowest opaque pixel of every delivered frame is aligned at y=229.
  const bottom=stage.y+stage.h;
- c.drawImage(image,frame*240,0,240,240,stage.x+(stage.w-size)/2,bottom-size*230/240-bounce,size,size);
+ const cx=stage.x+stage.w/2;
+ if(!reduced&&age>=0&&age<300){
+  const t=age/300;
+  const wave=Math.sin(Math.PI*t)*(1-t*.35);
+  const bounce=wave*Math.min(11,size*.052);
+  const squash=Math.sin(Math.PI*2*t)*Math.exp(-t*2.4)*.085;
+  const tilt=(frame===0?-.05:frame===1?.045:.06)*wave;
+  c.save();
+  c.translate(cx,bottom-bounce);
+  c.rotate(tilt);
+  c.scale(1+squash,1-squash);
+  c.drawImage(image,frame*240,0,240,240,-size/2,-size*230/240,size,size);
+  c.restore();
+  return true;
+ }
+ c.drawImage(image,frame*240,0,240,240,stage.x+(stage.w-size)/2,bottom-size*230/240,size,size);
  return true;
 }

@@ -9,12 +9,13 @@ const peelCell=96;
 // 前四格的纸边贴合揭开线，后两格保留画稿本身向右脱离的位移。
 const peelAnchors=[11,12,18,31,31,31];
 
-export function kraftGrain(c:CanvasContext,art:ArtAssets|undefined,r:Rect){
+export function kraftGrain(c:CanvasContext,art:ArtAssets|undefined,r:Rect,offset=0){
  const texture=art?.images.kraftPaper;
  if(texture){
-  for(let x=0;x<r.w;x+=96){
-   const w=Math.min(96,r.w-x);
-   c.drawImage(texture,0,0,texture.width*w/96,texture.height*Math.min(1,r.h/96),r.x+x,r.y,w,r.h);
+  // 纹路锚在纸身，揭开时首块只取剩下的纹理，后面的纹理保持原位。
+  for(let origin=-(offset%96);origin<r.w;origin+=96){
+   const x=Math.max(0,origin),w=Math.min(r.w,origin+96)-x;
+   c.drawImage(texture,texture.width*(x-origin)/96,0,texture.width*w/96,texture.height*Math.min(1,r.h/96),r.x+x,r.y,w,r.h);
   }
  }else{
   const light=c.createLinearGradient(r.x,r.y,r.x,r.y+r.h);

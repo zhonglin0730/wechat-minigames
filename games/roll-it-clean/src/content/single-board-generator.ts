@@ -1,4 +1,6 @@
 import {blockers,overlaps,type ClipPair,type Level,type Ribbon} from '../core/game';
+import { adjustEarlyCrossings } from './early-crossings';
+import { adjustMidCrossings } from './mid-crossings';
 
 export interface SingleBoardSpec {
   level: number;
@@ -263,7 +265,9 @@ export function buildSingleBoard(spec: SingleBoardSpec, deal81: 6 | 7 | 8 = 8): 
     Object.assign(ribbons[47], {x: 112, y: 219, from: 'end'});
     Object.assign(ribbons[48], {x: 131, y: 268, from: 'end'});
     Object.assign(ribbons[49], {x: 155.2, y: 321.6, angle: -51.2, length: 161.9});
+    if (deal81 === 8) adjustMidCrossings(ribbons);
   }
+  if (level === 7 || level === 12) adjustEarlyCrossings(level, ribbons);
 
   // 每次从已露出的最高三条中抽一条。ribbons 已按 z 从低到高排列。
   const layout: Level = { id: level, ribbons, liftAfterRoll: true };

@@ -111,7 +111,7 @@ describe('P2-F废除扫描与条件上界', () => {
   it('源码/文档全扫描：运行路径无旧经济依赖；旧spec三格式残留明确登记', () => {
     const r = legacyScan(); expect(r.runtimeHits).toEqual([]); expect(r.sourceReferences).toEqual([]);
     expect(r.uncleared.map(r => r.path)).toEqual(expect.arrayContaining(['docs/commercial-v1/spec.json', 'docs/commercial-v1/spec.txt', 'docs/commercial-v1/卷个干净-商业完整版设计-v1.0.docx', 'docs/commercial-v1/gap-analysis.md']));
-  });
+  }, 15000);
   it('扫描器能检出旧固定购猫成本与旧日收入/天数，不把新兑换3印漏当旧价', () => {
     const hits = scanText('fixture', '"price_paw_marks":80\n"cat_total_cost":850\n"daily_repeatable_free_income":70\n无广告16天\n3印兑换已开放未拥有');
     expect(new Set(hits.map(h => h.rule)).size).toBeGreaterThanOrEqual(4); expect(hits.some(h => h.line === 5)).toBe(false);

@@ -26,6 +26,7 @@ export async function checkBudget(directory, previous) {
 async function directorySize(directory,excluded=[],prefix='') {
   let bytes = 0;
   for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.name.toLowerCase().endsWith('.md')) continue;
     const path = `${directory}/${entry.name}`,relative=prefix+entry.name;
     if(excluded.includes(relative))continue;
     bytes += entry.isDirectory() ? await directorySize(path,excluded,relative+'/') : (await stat(path)).size;

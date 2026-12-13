@@ -1,5 +1,7 @@
 # 20关难度与可解性
 
+> **状态说明（2026-11-23）**：本表是 2026-11-06 旧二十关（误卷上限规则）的指标，不对应当前主线。当前百关指标由 `node scripts/report-mainline-difficulty.mjs` 生成，最近一份验收结果见 `artifacts/paper-v1/five-chapters/difficulty.json`。
+
 第1–10关几何、id、最佳分口径保持第4步原样；第11–20关新增固定编织图纸。基线十关仍可用 ?levels=baseline。
 
 | 关 | 条数 | 最长依赖链（边） | 平均可选数 | 模拟受阻均值 / P95 | 估时（秒） | 误卷上限 | 可达状态 / 死局 | 同处层数 |

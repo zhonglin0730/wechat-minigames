@@ -1,5 +1,7 @@
 # 《卷个干净》猫咪收集系统方案
 
+> **状态说明（2026-11-23）**：本文写于 2026-11-04，部分内容已被后续决定覆盖（见 [rewarded-ads-plan.md](rewarded-ads-plan.md) 与 [commercial-v1/decisions-v1.1.md](commercial-v1/decisions-v1.1.md)）。当前收集与招募的实际规则以 `src/core/cat-collection.ts`、`src/core/recruitment.ts` 和 [HANDOFF.md](../HANDOFF.md) 为准。
+
 **建议首发 8 只猫：幼态橘猫开局拥有，三花首关赠送，其余 6 只由成就解锁候选池，通过免费券或自愿观看激励视频抽取；连续两次重复后，下一抽必出尚未拥有的候选猫。猫以陪伴和外观为主，不加分、不升级。**
 
 状态：待确认，2026-11-04。本次只编写此方案，不修改代码、资源、其他文档，不执行 Git 操作。以下规则和开发量均为建议，不代表功能已经实现。
