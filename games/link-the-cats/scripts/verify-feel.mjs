@@ -12,7 +12,8 @@ await mkdir(dir,{recursive:true});
 const baseline=process.argv.includes('--before');
 const bytes=await readFile(resolve(import.meta.dirname,'../dist/game.js'));
 assert.ok(Buffer.from(await (await fetch(new URL('/game.js',url))).arrayBuffer()).equals(bytes));
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  args:process.argv.includes('--software')?['--disable-gpu']:[]});
 const errors=[],pictures=[];
 const report={sha256:createHash('sha256').update(bytes).digest('hex'),errors,pictures};
 async function tap(page,id){
@@ -41,18 +42,25 @@ async function speed(){
   });
   await page.goto(new URL('/?level=140',url).href);
   await page.waitForFunction(()=>window.__linkGame?.controls.length);
-  const moves=getLevel('journey-68').stages[0].witness.slice(0,12);
-  for(const [i,pair] of moves.entries()){
+  const moves=getLevel('journey-68').stages[0].witness;
+  let manual=0;
+  for(const pair of moves){
+    if(manual===12)break;
+    if((await state(page)).run.board.cells[pair[0]]===null)continue;
+    const i=manual++;
     for(const id of pair){
       await tap(page,'tile-'+id);
       await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
     }
-    assert.equal((await state(page)).run.matchCount,i+1);
+    const run=(await state(page)).run;
+    assert.equal(run.combo,i+1);
+    assert.equal(run.matchCount,i+1+(run.rush?.total??0));
   }
   const ms=await page.evaluate(()=>window.delay);
-  assert.equal(ms.length,moves.length*2);
+  assert.equal(manual,12);
+  assert.equal(ms.length,manual*2);
   const sorted=[...ms].sort((a,b)=>a-b);
-  report.input={method:'Chrome 390 × 844，CPU 减速 4 倍，触摸抬起事件至下一次 Canvas 绘制结束，不含屏幕扫描',pairs:moves.length,ms,p95:sorted[Math.ceil(ms.length*.95)-1],max:sorted.at(-1)};
+  report.input={method:'Chrome 390 × 844，CPU 减速 4 倍，触摸抬起事件至下一次 Canvas 绘制结束，不含屏幕扫描',pairs:manual,ms,p95:sorted[Math.ceil(ms.length*.95)-1],max:sorted.at(-1)};
   await page.close();
   assert.ok(report.input.max<100);
 }
@@ -62,6 +70,8 @@ async function scenes(width,height){
   // Pin only presentation time for repeatable mid-animation screenshots. The timing sample uses real rAF.
   await page.addInitScript(()=>{
     window.testAt=1000;
+    window.vibrations=[];
+    Object.defineProperty(navigator,'vibrate',{value:ms=>{window.vibrations.push(ms);return true}});
     const raf=requestAnimationFrame.bind(window);
     window.requestAnimationFrame=cb=>raf(()=>cb(window.testAt));
     performance.now=()=>window.testAt;
@@ -81,16 +91,33 @@ async function scenes(width,height){
     await page.screenshot({path:resolve(dir,file)});
     pictures.push(file);
   };
+  if(width===390)for(const [b,count] of [[5,4],[19,8]]){
+    await page.goto(new URL('/?level=2',url).href);
+    await page.waitForFunction(()=>window.__linkGame?.controls.length);
+    for(const i of [18,b]){await tap(page,'tile-'+i);await step(20)}
+    assert.equal((await state(page)).run.bestReveal,count);
+    assert.equal((await state(page)).run.peakReveal,count);
+    assert.deepEqual(await page.evaluate(()=>window.vibrations),count===8?[12]:[]);
+    for(const t of [40,120,210]){await step(t);await capture('peel-'+count+'-'+(t===40?60:t===120?180:390))}
+  }
   for(const n of width===320?[4,67,140,12,24]:[4]){
     await page.goto(new URL('/?level='+n,url).href);
     await page.waitForFunction(()=>window.__linkGame?.controls.length);
     const level=getLevel(n===140?'journey-68':String(n));
     const moves=level.stages[0].witness;
-    for(const [i,pair] of moves.entries()){
+    let manual=0;
+    for(const pair of moves){
+      // Aim can commit while the player is looking for the next pair.
       await step(550);
+      const before=(await state(page)).run;
+      if(before.board.cells[pair[0]]===null){
+        assert.equal(before.board.cells[pair[1]],null);
+        continue;
+      }
+      const i=manual++;
       for(const id of pair){await tap(page,'tile-'+id);await step(24);}
       const current=await state(page);
-      assert.equal(current.run.matchCount,i+1);
+      assert.equal(current.run.matchCount,i+1+(current.run.rush?.total??0));
       assert.equal(current.run.combo,i+1);
       if(i===0&&n===4){
         assert.equal(current.run.bestReveal,6);
@@ -108,11 +135,17 @@ async function scenes(width,height){
         await step(106);await capture('tenth');
         if(width===390){await step(160);await capture('tenth-290ms');}
         assert.equal(current.run.combo,10);
-        assert.ok(current.controls.some(c=>c.id==='tile-'+moves[10][0]&&!c.disabled));
+        const next=moves.find(([a])=>current.run.board.cells[a]!==null);
+        assert.ok(next&&current.controls.some(c=>c.id==='tile-'+next[0]&&!c.disabled));
       }
       if(i===5){
         const pitch=await page.evaluate(()=>window.notes);
-        assert.equal(pitch.length,6);assert.ok(pitch.every((p,i)=>!i||p>pitch[i-1]));
+        if(current.run.rush){
+          assert.ok(pitch.length>=8);
+          assert.ok(pitch.some(p=>Math.abs(p-784/392)<.001));
+        }else{
+          assert.equal(pitch.length,6);assert.ok(pitch.every((p,i)=>!i||p>pitch[i-1]));
+        }
         assert.ok(await page.evaluate(()=>window.audible));
         if(n===4&&width===390){
           await capture('sixth-24ms');
@@ -120,21 +153,27 @@ async function scenes(width,height){
         }else await step(128);
         await capture('sixth-'+n);
       }
-      if(n>=67&&i===5)break;
-      if(n===4&&i===moves.length-3&&width===320)await capture('last-two');
+      if(n===140&&[19,29].includes(i)){
+        assert.equal(current.run.peakCombo,i+1);
+        await step(56);await capture('combo-'+(i+1));
+      }
+      if(n===67&&i===5||n===140&&i===29)break;
+      if(n===4&&current.run.board.cells.filter(x=>x!==null).length===4&&width===320)await capture('last-two');
     }
     if(n===12||n===24){
       assert.equal((await state(page)).screen,'result');
       await capture('reward-'+n);
       await step(140);await capture('reward-mid-'+n);
+      await step(1300);await capture('reward-end-'+n);
     }
     if(n===4){
       const win=await state(page);
       assert.equal(win.screen,'result');assert.equal(win.progress.records['4'].clears,1);
       assert.ok(win.controls.some(c=>c.id==='next'&&!c.disabled));
+      assert.equal(win.run.peakCombo,manual);
       await step(125);await capture('gather');
       if(width!==320){
-        await step(420);await capture('pounce');
+        await step(210);await capture('catch');await step(210);await capture('pounce');
         await step(1400);await capture('settled');
       }
       await tap(page,'next');await step(16);

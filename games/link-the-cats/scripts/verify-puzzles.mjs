@@ -89,12 +89,19 @@ async function play(level){
   }
   const changes=[];
   let previous=starting.split('，')[0];
+  let manual=0;
   for(const [i,[a,b]] of witness.entries()){
+    const before=(await info()).run;
+    if(before.board.cells[a]===null){
+      assert.equal(before.board.cells[b],null);
+      assert.ok(before.rush.total);
+      continue;
+    }
     await tile(a);await tile(b);
     const state=await info();
-    assert.equal(state.run.matchCount,i+1,'第 '+n+' 关第 '+(i+1)+' 对');
+    assert.equal(state.run.matchCount,++manual+state.run.rush.total,'第 '+n+' 关第 '+(i+1)+' 对');
     assert.equal(state.run.shuffleCount,0);
-    if(i+1===witness.length)break;
+    if(state.screen==='result')break;
     for(const [slot] of groups){
       if(state.run.board.cells[slot]!==null)assert.equal(!control(state,slot).disabled,isExposed(state.run.board,slot));
     }
@@ -148,7 +155,8 @@ async function playFromLabels(n){
     const [pair]=legalPairs(board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length);
     assert.ok(pair,'纸袋未翻开时仍可按所见信息找到路线');
     await tile(pair.a);await tile(pair.b);
-    assert.equal((await info()).run.matchCount,++pairs);
+    const run=(await info()).run;
+    assert.equal(run.matchCount,++pairs+run.rush.total);
   }
   assert.ok(looks>=4);
   return {n,pairs,looks,shuffles};

@@ -95,6 +95,7 @@ async function load(){
       storage:backup?.storage??local,
       ...(video?{rewardedVideo:video}:{}),
       wallTime:()=>Date.now(),sound:sound.play,music:wx.createInnerAudioContext?music.select:undefined,
+      haptic:()=>{wx.vibrateShort?.({type:'light'})},
       makeSurface(w,h){const image=wx.createCanvas();image.width=w;image.height=h;return {image,ctx:patchCanvas2DCompat(image.getContext('2d'))};},
     });resize();
   }catch(error){console.error('猫片加载失败',error);failed=true;dirty=true;}finally{loading=false;}

@@ -89,6 +89,7 @@ function drawnFixture(progress:Progress,video?:Host['rewardedVideo'],now=()=>0){
   const noop=()=>{};
   const ctx=new Proxy({stroke(this:CanvasRenderingContext2D){if(this.strokeStyle===threadColor)paintedThreads++;},
     fillText:(s:string)=>captions.push(s),
+    measureText:(s:string)=>({width:s.length*12}),
     createRadialGradient:()=>{gradients++;return {addColorStop:noop};},createLinearGradient:()=>({addColorStop:noop})}, {
     get:(target,key)=>Reflect.get(target,key)??noop,
   }) as unknown as CanvasRenderingContext2D;

@@ -1,4 +1,4 @@
-import {matchPitch,paperNote} from './paper-sound.ts';
+import {matchPitch,paperNote,rushNotes,playRush,dashSound} from './paper-sound.ts';
 import {createMusic} from './music.ts';
 import { createProduct } from '../render/product.ts';
 import { courtyardTitle } from '../render/courtyard.ts';
@@ -21,6 +21,7 @@ const images=new Map<ArtKey,HTMLImageElement>();
 const critical=['heads','materials'] as const;
 let audio:AudioContext|undefined;
 let paper:AudioBuffer|undefined;
+let impact:AudioBuffer|undefined;
 const params=new URLSearchParams(location.search);
 const previewName=params.get('preview'),requestedLevel=params.get('level');
 const requestedNumber=requestedLevel&&/^[1-9]\d{0,2}$/.test(requestedLevel)?Number(requestedLevel):0;
@@ -43,6 +44,11 @@ function webStorage():StoragePort {
     progress.sequence=1;progress.lastSampleId=level.id;progress.growth.cleared=Math.min(72,level.number-1);
     if(level.number>72){progress.growth.journeyCleared=level.number-73;progress.owned=[0,1];}
     progress.active=createGame(level,'ltc-1').snapshot();
+    const cat=Number(params.get('cat'));
+    if(params.has('cat')&&Number.isInteger(cat)&&cat>=0&&cat<8){
+      progress.owned=[0,1,2,3,4,5,6,7];
+      progress.companion=progress.active.companionAtStart=progress.owned[cat];
+    }
   }else if(rosterPreview||rooms){
     progress.owned=[0,1,2,3,4,5,6,7];
     if(albumPreview){
@@ -63,6 +69,9 @@ function webStorage():StoragePort {
 function sound(name:SoundName,combo:number){
   const Audio=(window as any).AudioContext??(window as any).webkitAudioContext;if(!Audio)return;
   audio??=new Audio();if(!audio)return;void audio.resume();
+  if(dashSound(audio,name,combo))return;
+  const chord=rushNotes(name,combo);
+  if(chord)return playRush(audio,impact??=paperNote(audio,392,true),chord);
   if(name==='match'){
     const source=audio.createBufferSource();
     paper??=paperNote(audio,matchPitch(1));
@@ -264,7 +273,13 @@ async function loadArt(){
       art,scenery:loadScenery(art),
       storage:webStorage(),
       wallTime:()=>Date.now(),sound,music:music.select,
-      makeSurface(w,h){const image=document.createElement('canvas');image.width=w;image.height=h;return {image,ctx:image.getContext('2d')!};},
+      haptic:()=>{navigator.vibrate?.(12)},
+      makeSurface(w,h){
+        const image=document.createElement('canvas');
+        image.width=w;image.height=h;
+        image.addEventListener('contextrestored',restoreSurfaces);
+        return {image,ctx:image.getContext('2d')!};
+      },
     });
     if(preview){document.title=preview.title+' · 连个猫猫';app.activate('start');}
     if(rosterPreview)document.title='八猫试玩 · 连个猫猫';
@@ -315,6 +330,9 @@ window.addEventListener('pagehide',()=>{music.background(true);app?.pause();void
 window.addEventListener('pageshow',()=>{music.background(document.hidden);app?.resetClock();resize();});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(root);
 window.addEventListener('resize',resize);
+// Restored canvases are blank even when their dimensions and art keys match.
+function restoreSurfaces(){app?.invalidateSurfaces()}
+canvas.addEventListener('contextrestored',restoreSurfaces);
 function frame(now:number){
   requestAnimationFrame(frame);c.setTransform(dpr,0,0,dpr,0,0);
   app?.draw(now);update();

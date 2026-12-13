@@ -216,7 +216,12 @@ export function gather(c:Brush,art:Art,tray:Surface|undefined,cat:CatId|undefine
   c.globalAlpha=.6*bloom;
   halo(c,x,y-r.w*.1,r.w*.8,'#ffbd6d');
   c.globalAlpha=1;
-  confetti(c,x,y-r.w*.12,r.w*.91,age/820,32);
+  confetti(c,x,y-r.w*.12,r.w*.87,age/820,24);
+  if(age>=300){
+    const impact=(age-300)/520;
+    burstRing(c,x,y,r.w*.48,impact);
+    confetti(c,x,y,r.w*1.22,impact,44);
+  }
   for(let i=0;i<9;i++){
     const a=i*Math.PI/8,dx=x+Math.cos(a)*r.w*.61,dy=y-Math.sin(a)*r.w*.58;
     glint(c,dx,dy,(i%2?4:7)*bloom);

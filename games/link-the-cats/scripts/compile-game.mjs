@@ -7,7 +7,7 @@ export async function compileGame(mode,config) {
   const {outputFiles}=await build({
     write:false,plugins:[packedCatalog],entryPoints:[resolve(import.meta.dirname,'../src/platform/'+mode+'.ts')],
     bundle:true,format:mode==='web'?'esm':'iife',target:'es2020',charset:'utf8',minify:true,platform:'browser',
-    define:{__LINK_CATS_CONFIG__:JSON.stringify(config)},
+    define:{__LINK_CATS_CONFIG__:JSON.stringify(config),__PAPER_DASH__:String(mode==='wechat')},
   });
   return shareStrings(outputFiles[0].text);
 }

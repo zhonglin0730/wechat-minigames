@@ -1,4 +1,5 @@
 import {pawTask,trackPaw} from './paw.ts';
+import {finishPairs} from './finisher.ts';
 import type { ActionResult, Board, CatId, LegalPair, LevelDefinition, LinkGame, LinkPath, RunState, StageGoal, ToolKind } from './types.ts';
 import { copyBoard, findPath, hasLegalPair, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
 
@@ -6,9 +7,89 @@ export const STAGE_TRANSITION_MS = 800;
 export const RESHUFFLE_MS = 500;
 export const CONTINUE_MS = 120_000;
 export const COMBO_WINDOW_MS = 5_000;
+export const RUSH_START_MS=8000;
+export const RUSH_ROUNDS=2;
+export function rushRules(level:LevelDefinition,rounds=0){
+  const n=level.number,pairs=level.stages[0].witness.length;
+  return {
+    charge:n===1?2:n===2?5:n===3?6:n===4?10:rounds&&pairs>=30?6:pairs<32?12:14,
+    finish:n===1?0:n<=3?8:n===4?12:14,
+    power:n===1?0:pairs<30?2:3,
+    limit:n===1?0:Math.min(Math.floor(pairs/4),pairs<20?3:pairs<30?5:pairs<40?8:11),
+  };
+}
+
+// Times mark the start of the warning, never the removal itself.
+const waves=[[180,3300],[180,2140,4030]];
+// The player owns the last three pairs, marked cards and every goal reveal.
+function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|null,focus?:CatId){
+  if(tileCount(board)<=6)return;
+  const {witness,goal,bellCat}=level.stages[0];
+  const protectedIds=new Set(board.puzzle?.groups.flat());
+  for(const id of goal?.tiles??[])protectedIds.add(id);
+  if(bellCat!==undefined)board.cells.forEach((cat,id)=>{if(cat===bellCat)protectedIds.add(id)});
+  const pairs=legalPairs(board);
+  if(pairs.length<2)return;
+  // Prefer a pair from the original solution, keeping the rest of that route intact.
+  const intact=witness.every(([a,b])=>board.cells[a]===board.cells[b]);
+  // A fully exposed kind has no buried partner that might need this face.
+  const buried=new Set(board.cells.filter((cat,i)=>cat!==null&&!isExposed(board,i)));
+  const radius=(i:number)=>{
+    const {x,y}=board.layout![i];
+    return Math.hypot(x+.5-board.cols/2,y+.5-board.rows/2);
+  };
+  const counts=Array(8).fill(0);
+  if(cat===7)for(const {a} of pairs)counts[board.cells[a]!]++;
+  const rank=({a,b,path}:LegalPair)=>{
+    const u=board.layout![a],v=board.layout![b];
+    switch(cat){
+      case 1:return Math.max(radius(a),radius(b));
+      case 2:return -path.turns;
+      case 3:return -Math.abs(u.x-v.x)*2-Math.abs(u.y-v.y);
+      case 4:return 20*path.turns-Math.abs(u.x-v.x)-Math.abs(u.y-v.y);
+      case 5:return -Math.max(u.y,v.y)*2-Math.abs(u.y-v.y);
+      case 6:return -u.z-v.z;
+      case 7:return board.cells[a]===focus?-1000:-counts[board.cells[a]!];
+      default:return Number(buried.has(board.cells[a]))*3+path.turns;
+    }
+  };
+  pairs.sort((a,b)=>rank(a)-rank(b));
+  const candidates:{a:number;b:number}[]=pairs.slice();
+  if(cat===2){
+    // Shadow can cross obstacles, but not pry up a buried or locked tile.
+    const exposed=board.cells.flatMap((v,i)=>v!==null&&isExposed(board,i)?[i]:[]);
+    for(const a of exposed)for(const b of exposed){
+      if(a<b&&board.cells[a]===board.cells[b]&&!pairs.some(p=>p.a===a&&p.b===b))candidates.unshift({a,b});
+    }
+  }
+  const covered=board.cells.flatMap((v,i)=>v!==null&&!isExposed(board,i)?[i]:[]);
+  let best,bestPeel=-1;
+  for(const pair of candidates){
+    const {a,b}=pair;
+    if(selected!==null&&board.cells[selected]===board.cells[a])continue;
+    if(intact&&!witness.some(([x,y])=>x===a&&y===b||x===b&&y===a))continue;
+    if(protectedIds.has(a)||protectedIds.has(b))continue;
+    const after={...board,cells:board.cells.slice()};
+    removePair(after,a,b);
+    // Leave big peels and puzzle openings to the player.
+    let peeled=0,opensTarget=false;
+    for(const i of covered){
+      if(isExposed(after,i)){
+        if(protectedIds.has(i)){opensTarget=true;break}
+        if(++peeled>=3)break;
+      }
+    }
+    if(!opensTarget&&peeled<3&&peeled>bestPeel&&hasLegalPair(after)){
+      if(cat!==6||peeled===2)return pair;
+      best=pair;bestPeel=peeled;
+    }
+  }
+  return best;
+}
 
 function clone(state: RunState): RunState {
-  return { ...state, board: copyBoard(state.board), hintsUsed: [...state.hintsUsed] };
+  return { ...state, board: copyBoard(state.board), hintsUsed: [...state.hintsUsed],
+    ...(state.rush?{rush:{...state.rush}}:{}) };
 }
 function runSeed(runId: string, stage: number, count: number): number {
   let hash = 2166136261;
@@ -125,7 +206,19 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     shuffleCount: 0, selected: null, matchCount: 0, transitionRemainingMs: 0, revision: 0,
   };
   if(!snapshot&&level.number>=73)state.toolSchedule=1;
+  if(state.bestReveal)state.peakReveal??=state.bestReveal;
+  if(state.combo)state.peakCombo??=state.combo;
   const toolsAvailable=toolsInRun(level,state);
+  const rules=rushRules(level);
+  const rush=level.stages.length===1&&state.board.layout&&!state.board.hidden
+    ?state.rush??{charge:0,until:0,cap:0,steps:0,assists:0}:undefined;
+  if(rush&&rush.total===undefined)rush.total=Math.min(rules.limit,rush.assists);
+  // Older saves used a 15 s extension cap and a different step counter.
+  if(rush&&rush.rounds===undefined&&rush.cap){
+    rush.cap=rush.until=Math.min(rush.until,state.elapsedMs+RUSH_START_MS);
+    rush.rounds=1;
+    rush.steps=0;
+  }
   const goal = level.stages[state.stageIndex].goal;
   if (goal?.previousTiles && state.goalRevision === undefined) {
     let migrated = 0;
@@ -161,6 +254,10 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   function coveredTiles(board: Board) {
     return board.layout ? board.cells.flatMap((cat, id) => cat !== null && !isExposed(board, id) ? [id] : []) : [];
   }
+  // 结算统计最终显示的揭牌，金爪章仍按 settleRemoval 原判定。
+  function recordReveal(tiles?:number[]){
+    if(tiles&&tiles.length>(state.peakReveal??0))state.peakReveal=tiles.length;
+  }
   function settleRemoval(covered: number[],path?:LinkPath) {
     const priorGoal = state.goalMask;
     // A fallback shuffle can repopulate a slot that was just cleared.
@@ -174,6 +271,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     if (revealed.length > (state.bestReveal ?? 0)) state.bestReveal = revealed.length;
     changed();
     trackPaw(level,state,path);
+    if(!path)recordReveal(revealed);
     return { shuffled, ...(revealed.length ? { revealed } : {}),
       ...(state.goalMask !== priorGoal ? { goalAdvanced: true as const } : {}) };
   }
@@ -186,9 +284,55 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       ? board.cells.flatMap((cat, id) => cat === board.cells[index] ? [id] : [])
       : bombTargets(board, index, bellCat);
   }
+  let retryAt=0;
+  let aim:{a:number;b:number;at:number;cat:CatId}|undefined;
+  function catchPair(pair:{a:number;b:number},companion:CatId){
+    const board=state.board;
+    if(!rush)return;
+    const {a,b}=pair,cat=board.cells[a]!,under=coveredTiles(board);
+    removePair(board,a,b);
+    state.matchCount++;state.score+=100;
+    if(companion===7)rush.focus=cat;
+    rush.assists++;
+    rush.total=(rush.total??0)+1;
+    return {assist:{a,b,cat},revealed:under.filter(i=>isExposed(board,i))};
+  }
   return {
     get state() { return state; },
-    select(index: number): ActionResult {
+    rush,
+    get aim(){return aim},
+    assist(companion=state.companionAtStart??0){
+      const now=state.elapsedMs;
+      if(!rush||state.phase!=='playing'||now>=rush.until){aim=undefined;return}
+      if(now<retryAt||aim&&now<aim.at+320)return;
+      // During a chain, give the next tap priority. A held selection
+      // already reserves its entire kind, so other pairs can still fire.
+      if(aim&&state.selected===null&&state.lastMatchAt!==null&&now-state.lastMatchAt<380)return;
+      const left=rules.limit-(rush.total??0);
+      // Save the second ordinary strike for the comet / constellation burst.
+      if(rush.rounds===2&&companion>=6&&rush.assists>=1){aim=undefined;return}
+      const power=rush.rounds===2?2:rules.power;
+      const need=rush.need??5;
+      if(left<=0||rush.steps>=need||rush.assists>=power)return;
+      // Leave room for the remaining touches, at least one impact and the last three.
+      if(rush.assists&&tileCount(state.board)/2<=4+need-rush.steps){aim=undefined;return}
+      const due=waves[power-2][rush.assists];
+      if(now<rush.until-RUSH_START_MS+due)return;
+      const pair=helpPair(state.board,level,companion,state.selected,rush.focus);
+      if(!pair){aim=undefined;retryAt=now+160;return}
+      const {a,b}=pair,cat=state.board.cells[a]!;
+      if(!aim||aim.a!==a||aim.b!==b||aim.cat!==cat){
+        aim={a,b,cat,at:now};
+        return;
+      }
+      aim=undefined;
+      retryAt=now+360;
+      const hit=catchPair(pair,companion);
+      recordReveal(hit?.revealed);
+      changed();
+      return hit;
+    },
+    select(index: number,withRush=false,companion=state.companionAtStart??0): ActionResult {
       if (state.phase !== 'playing') return { kind: 'ignored' };
       if (index < 0 || index >= state.board.cells.length || state.board.cells[index] === null) {
         if (state.selected === null) return { kind: 'ignored' };
@@ -196,6 +340,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       }
       if (!isExposed(state.board, index)) return { kind: 'ignored' };
       const cat = state.board.cells[index]!;
+      if(aim?.cat===cat)aim=undefined;
       if (state.selected === index) {
         state.selected = null; changed(); return { kind: 'deselected' };
       }
@@ -209,18 +354,58 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const bellFound = level.stages[state.stageIndex].bellCat === cat;
       removePair(board, a, index);
       state.selected = null;
-      state.combo = state.lastMatchAt !== null && state.elapsedMs - state.lastMatchAt <= COMBO_WINDOW_MS
+      const hot=withRush&&rush&&rush.until>state.elapsedMs;
+      state.combo = state.lastMatchAt !== null && (hot||state.elapsedMs - state.lastMatchAt <= COMBO_WINDOW_MS)
         ? state.combo + 1 : 1;
+      state.peakCombo=Math.max(state.peakCombo??0,state.combo);
       state.lastMatchAt = state.elapsedMs;
-      state.score += 100 * state.combo;
+      state.score += (hot?200:100) * state.combo;
       state.matchCount++;
-      return {
-        kind: 'matched', a, b: index, cat, path, ...settleRemoval(covered,path),
-        ...(bellFound ? { bellFound: true } : {}),
-      };
+      const settled=settleRemoval(covered,path);
+      const result:ActionResult={kind:'matched',a,b:index,cat,path,...settled,...(bellFound?{bellFound:true}:{})};
+      // Only live touches build energy. Solvers and replay witnesses stay manual.
+      if(!withRush||!rush){recordReveal(result.revealed);return result}
+      state.rush=rush;
+      const now=state.elapsedMs;
+      const need=rush.need??5;
+      if(hot&&rules.limit&&rush.steps<need&&++rush.steps===need){
+        result.blast=true;
+        state.score+=500;
+        aim=undefined;
+        if(!settled.shuffled&&state.phase==='playing'){
+          const under=coveredTiles(board);
+          const reserve=rush.rounds===1&&rules.power===3?Math.floor(rules.limit/2):0;
+          const quota=rules.limit-reserve-(rush.total??0);
+          const surge=rush.rounds===2&&companion>=6;
+          const cap=surge?Math.min(3,4-rush.assists):4;
+          const batch=finishPairs(board,level,companion,Math.min(quota,need<=3?2:cap),surge);
+          result.finishes=batch;
+          state.finalPairs=(state.finalPairs??0)+batch.length;
+          rush.total=(rush.total??0)+batch.length;
+          state.matchCount+=batch.length;state.score+=100*batch.length;
+          result.revealed=[...(result.revealed??[]),...under.filter(i=>isExposed(board,i))].filter(i=>board.cells[i]!==null);
+        }
+      }
+      recordReveal(result.revealed);
+      if(settled.shuffled||!remaining(board)||rules.limit>0&&(rush.total??0)>=rules.limit)return result;
+      if(!hot){
+        // Leave room for a protected goal to delay the first assist by a move.
+        if((rush.rounds??0)>=RUSH_ROUNDS||tileCount(board)<=rules.finish)return result;
+        rush.charge+=1+Number((settled.revealed?.length??0)>=3);
+        if(rush.charge>=rushRules(level,rush.rounds).charge){
+          rush.charge=rush.steps=rush.assists=0;
+          rush.need=Math.max(2,Math.min(5,tileCount(board)/2-7));
+          aim=undefined;retryAt=0;
+          delete rush.focus;
+          rush.rounds=(rush.rounds??0)+1;
+          rush.cap=rush.until=now+RUSH_START_MS;result.frenzy=true;
+        }
+      }
+      return result;
     },
     toolTargets,
     useTool(tool: ToolKind, index: number): ActionResult {
+      aim=undefined;
       const removed = toolTargets(tool, index);
       if (!removed.length) return { kind: 'ignored' };
       const { board } = state;
@@ -253,11 +438,16 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
         return; // Frame remainder never charges time while switching boards.
       }
       if (state.phase !== 'playing') return;
-      const elapsed = state.remainingMs === null ? deltaMs : Math.min(state.remainingMs, deltaMs);
+      const frozen=Math.min(deltaMs,Math.max(0,(rush?.until??0)-state.elapsedMs));
+      const elapsed = state.remainingMs === null ? deltaMs : Math.min(state.remainingMs+frozen, deltaMs);
       state.elapsedMs += elapsed;
-      if(state.lastMatchAt!==null&&state.elapsedMs-state.lastMatchAt>COMBO_WINDOW_MS)clearCombo();
+      // The late three-match cast replaces the full cast, never stacks with it.
+      if(rush&&rush.steps<3&&(rush.need??5)>3&&rush.until>state.elapsedMs&&rush.until-state.elapsedMs<=3200){
+        rush.need=3;
+      }
+      if(state.elapsedMs>=(rush?.until??0)&&state.lastMatchAt!==null&&state.elapsedMs-state.lastMatchAt>COMBO_WINDOW_MS)clearCombo();
       if (state.remainingMs !== null) {
-        state.remainingMs = Math.max(0, state.remainingMs - elapsed);
+        state.remainingMs = Math.max(0, state.remainingMs - (elapsed-frozen));
         if (state.remainingMs === 0) {
           state.phase = 'timeout'; state.selected = null; clearCombo(); changed();
         }
@@ -277,9 +467,12 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       return { kind: 'hint', a: pair.a, b: pair.b, path: pair.path };
     },
     pause(): void {
+      aim=undefined;
       if (state.phase !== 'playing' && state.phase !== 'transition' && state.phase !== 'reshuffling') return;
       state.pausedFrom = state.phase;
-      state.phase = 'paused'; state.selected = null; clearCombo(); changed();
+      state.phase = 'paused'; state.selected = null;
+      if((rush?.until??0)<=state.elapsedMs)clearCombo();
+      changed();
     },
     resume(): void {
       if (state.phase !== 'paused') return;

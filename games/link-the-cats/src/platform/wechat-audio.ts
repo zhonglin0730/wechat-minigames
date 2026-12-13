@@ -1,4 +1,4 @@
-import {matchPitch,paperNote} from './paper-sound.ts';
+import {matchPitch,paperNote,rushNotes,playRush,dashSound} from './paper-sound.ts';
 import type { SoundName } from '../render/types.ts';
 
 export function createWechatSound(makeContext?: () => AudioContext) {
@@ -12,7 +12,14 @@ export function createWechatSound(makeContext?: () => AudioContext) {
       try {
         context ??= makeContext();
         if (context.state === 'suspended') void context.resume()?.catch(() => {});
-        const frequency = name === 'match' ? matchPitch(combo) : fixed[name];
+        if(dashSound(context,name,combo))return;
+        const chord=rushNotes(name,combo);
+        if(chord){
+          const note=buffers.get('impact')??paperNote(context,392,true);
+          buffers.set('impact',note);
+          return playRush(context,note,chord);
+        }
+        const frequency = name === 'match' ? matchPitch(combo) : fixed[name as keyof typeof fixed];
         const key = name + frequency;
         let buffer = buffers.get(key);
         if (!buffer && name==='match') {

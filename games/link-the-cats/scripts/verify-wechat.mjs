@@ -10,6 +10,7 @@ import {checkServices} from './verify-wechat-services.mjs';
 import {compileGame} from './compile-game.mjs';
 const root=resolve(import.meta.dirname,'..'),bundle=await readFile(resolve(root,'dist-wechat/game.js'),'utf8');
 const manifest=JSON.parse(await readFile(resolve(root,'assets/manifest.json'),'utf8'));
+const paper=await readFile(resolve(root,'dist-wechat/paper/game.js'),'utf8');
 const artSizes=new Map(manifest.assets.map(({file,width,height})=>[file,{width,height}]));
 async function fixture(raw,failLoad=false,configured){
  const handlers={},data=new Map(raw?[[SAVE_KEY,JSON.stringify(raw)]]:[]),text=[],images=[],errors=[];
@@ -18,6 +19,7 @@ async function fixture(raw,failLoad=false,configured){
   get(target,key){if(key in target)return target[key];
    if(key==='createLinearGradient'||key==='createRadialGradient')return(...values)=>{assert.ok(values.every(Number.isFinite));return{addColorStop(){}};};
    if(key==='fillText')return(value)=>text.push(value);
+   if(key==='measureText')return(value)=>({width:value.length*12});
    if(key==='drawImage')return(image,...coords)=>{assert.ok(coords.every(Number.isFinite));if(image.file)images.push(image.file);};
    return()=>{};
   },set(target,key,value){target[key]=value;return true;}
@@ -42,6 +44,12 @@ async function fixture(raw,failLoad=false,configured){
  };
  if(configured) Object.assign(wx,configured.wx);
  const context=vm.createContext({wx,console:{log(){},warn(){},error(...args){errors.push(String(args[0]));}},Date,Math,Promise,setTimeout:configured?.timer??setTimeout,clearTimeout,requestAnimationFrame:f=>{frame=f;return 1;}});
+ context.GameGlobal={};
+ const loadPaper=wx.loadSubpackage;
+ wx.loadSubpackage=options=>loadPaper({...options,success(){
+   if(!context.GameGlobal.linkCatsDash)vm.runInContext(paper,context);
+   options.success();
+ }});
  vm.runInContext(configured?.bundle??bundle,context,{timeout:5000});await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));
  const tick=(ms=16)=>{clock+=ms;text.length=0;images.length=0;const run=frame;frame=undefined;run?.(clock);};
  const read=()=>data.has(SAVE_KEY)?JSON.parse(data.get(SAVE_KEY)):undefined;
@@ -49,6 +57,22 @@ async function fixture(raw,failLoad=false,configured){
  tick();return {handlers,data,read,tap,tick,text,images,errors,get loads(){return loads;},canvases};
 }
 const checks=[];
+for(const cat of [3,4,5,6,7]){
+ const p=freshProgress();p.growth.cleared=66;p.sequence=1;p.lastSampleId='67';
+ p.owned=[0,1,2,3,4,5,6,7];p.companion=cat;
+ const g=createGame(getLevel('67'),'ltc-1');
+ while(!g.rush.until){
+   const {a,b}=legalPairs(g.state.board)[0];
+   g.select(a,true,cat);g.select(b,true,cat);
+ }
+ g.state.companionAtStart=cat;p.active=g.snapshot();
+ const f=await fixture(p);f.tap(195,739);
+ for(let i=0;i<55;i++)f.tick(20);
+ assert.equal(f.read().active.rush.total,1);
+ assert.equal(f.read().active.remainingMs,p.active.remainingMs);
+ assert.deepEqual(f.errors,[]);
+}
+checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立出招且保持停表',passed:true});
 {
  const p=freshProgress();p.growth.cleared=3;p.sequence=1;p.lastSampleId='4';
  p.active=createGame(getLevel('4'),'ltc-1').snapshot();

@@ -64,7 +64,9 @@ try{
           onHide:f=>events.hide=f,onShow:f=>events.show=f,onWindowResize(){},
         };
       },[top,bottom,SAVE_KEY,seed]);
+      await page.evaluate(()=>window.GameGlobal={});
       await page.addScriptTag({content:bundle.toString()});
+      await page.addScriptTag({content:await readFile(resolve(pkg,'paper/game.js'),'utf8')});
     }
     await boot();
     const read=()=>page.evaluate(key=>JSON.parse(sim.data.get(key)),SAVE_KEY);
@@ -103,7 +105,7 @@ try{
     await page.waitForFunction(()=>sim.art.some(src=>src.endsWith('a1-home-ink.webp')),null,{timeout:10000});
     await page.touchscreen.tap(width/2,height-bottom-90);await frames();
     assert.equal((await read()).active.levelId,'journey-68');
-    await shot('dense');await page.touchscreen.tap(59,height-bottom-31);await frames();
+    await shot('dense');await page.touchscreen.tap(110,height-bottom-31);await frames();
     assert.ok(await page.evaluate(()=>sim.text.includes('确认清除')));
     await shot('aim');
     const layoutCheck=await page.evaluate(()=>[sim.captionY,sim.trayBottom]);

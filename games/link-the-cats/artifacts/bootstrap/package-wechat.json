@@ -1,15 +1,15 @@
 {
   "mode": "wechat",
-  "mainBytes": 246493,
-  "artBytes": 2035113,
-  "totalBytes": 2281606,
+  "mainBytes": 258793,
+  "artBytes": 2056025,
+  "totalBytes": 2314818,
   "budget": {
     "mainBytes": 262144,
     "artBytes": 2097152
   },
   "delta": {
-    "mainBytes": -43,
+    "mainBytes": 13,
     "artBytes": 0,
-    "totalBytes": -43
+    "totalBytes": 13
   }
 }

@@ -124,8 +124,19 @@ async function toolFrames(tool){
 async function winners(n){
   const {state,tap,shot,step,close}=await fixture(320,568,progressAt(n-1));
   await tap('start');
-  for(const pair of getLevel(String(n)).stages[0].witness)for(const i of pair)await tap('tile-'+i);
+  let skipped=0;
+  for(const pair of getLevel(String(n)).stages[0].witness){
+    const {board,rush}=(await state()).run;
+    if(board.cells[pair[0]]===null){
+      // 新一轮会重置 assists，整盘跳过的配对还包括前一轮终结技。
+      assert.ok(++skipped<=(rush?.total??0));
+      assert.equal(board.cells[pair[1]],null);
+      continue;
+    }
+    for(const i of pair)await tap('tile-'+i);
+  }
   const win=await state();assert.equal(win.screen,'result');
+  assert.equal(skipped,win.run.rush?.total??0);
   if(n===20)assert.ok(win.gift&&win.progress.owned.includes(1));
   let age=17;
   for(const time of [17,170,500,920,1420,2100]){

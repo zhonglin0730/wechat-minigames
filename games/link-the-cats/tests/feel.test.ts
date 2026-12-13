@@ -5,12 +5,21 @@ import {beforePaceLevels,campaignLevels,getLevel,journeyLevels} from '../src/con
 import {hasLegalPair,legalPairs,removePair,solve,verifyWitness} from '../src/core/board.ts';
 import {COMBO_WINDOW_MS,createGame,stars} from '../src/core/game.ts';
 import {CONTENT_SIGNATURE,freshProgress,levelForRun,loadProgress,saveProgress} from '../src/platform/store.ts';
-import {matchPitch,paperNote} from '../src/platform/paper-sound.ts';
+import {matchPitch,paperNote,rushNotes} from '../src/platform/paper-sound.ts';
+import {comboTier,revealTier} from '../src/core/tempo.ts';
 import {blink} from '../src/render/eyelids.ts';
 import {coverIdle} from '../src/render/cover-idle.ts';
 import {threadPoint} from '../src/render/match-feel.ts';
 import {faceColumn} from '../src/render/paint.ts';
 import {nextMilestone} from '../src/render/milestone.ts';
+
+test('五档连击与四档揭牌共用音画分界，胜利乐句独立',()=>{
+  assert.deepEqual([1,4,5,9,10,19,20,29,30,100].map(comboTier),[0,0,1,1,2,2,3,3,4,4]);
+  assert.deepEqual([1,2,3,4,5,7,8].map(revealTier),[0,0,1,1,2,2,3]);
+  assert.deepEqual([1,5,10,20,30].map(n=>rushNotes('snap',n)!.length),[1,2,2,3,4]);
+  assert.deepEqual([3,5,8].map(n=>rushNotes('unfold',n)!.length),[3,4,5]);
+  assert.equal(rushNotes('win',1)!.length,7);
+});
 
 test('金线按实际距离拐弯，能沿边框经过零长段并停在末端',()=>{
   const path=[{x:10,y:20},{x:10,y:20},{x:-5,y:20},{x:-5,y:60},{x:15,y:60},{x:15,y:60}];

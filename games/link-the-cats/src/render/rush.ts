@@ -1,0 +1,71 @@
+import type {CatId,Rush} from '../core/types.ts';
+import {RUSH_START_MS} from '../core/game.ts';
+import type {Art} from './types.ts';
+import {catFace,cut,text} from './paint.ts';
+import {actionCat} from './cat-acting.ts';
+import {glint,halo} from './room-life.ts';
+import {paw} from './match-feel.ts';
+
+type C=CanvasRenderingContext2D;
+export const finals=['千爪连击','花海回旋','月影十字斩','三影围猎','滚滚震地','泡泡连爆','彗星坠击','星阵共鸣'];
+type Tray={x:number;y:number;w:number;h:number;cell:number};
+export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];
+export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,wide:boolean,still:boolean,closing:boolean,charge:number,spent:boolean,running:false|'top'|'bottom'){
+  const left=rush.until-elapsed,hot=left>0&&!closing,x=r.x+r.w/2,y=r.y-(running==='top'?69:44);
+  const pulse=still?0:Math.sin(elapsed/130);
+  c.save();
+  if(hot||combo>=8){
+    cut(c,{x:r.x-12,y:r.y-12,w:r.w+24,h:r.h+24},10);
+    c.strokeStyle=hot?'#ffd067':'#ffe392';c.lineWidth=hot?3+pulse:1.5;c.stroke();
+    for(const side of [-1,1]){
+      const u=still?.5:(elapsed%1650)/1650;
+      glint(c,x+side*(r.w/2+12),r.y+r.h*(side>0?u:1-u),hot?8:4);
+    }
+  }
+  if(wide){
+    c.translate(x,y);
+    const panel={x:-105,y:-17,w:210,h:35};
+    cut(c,panel,9);
+    const ink=c.createLinearGradient(0,-17,0,18);
+    ink.addColorStop(0,hot?'#cf542a':'#525362');ink.addColorStop(1,hot?'#86263a':'#192538');
+    c.fillStyle=ink;c.fill();c.lineWidth=1.6;c.strokeStyle=hot?'#ffe795':'#bc9765';c.stroke();
+    if(!running&&(hot||combo>=5)){
+      const drew=actionCat(c,art,id,{x:-116,y:-22,w:50,h:40},still?.5:(elapsed%1100)/1100,still);
+      if(!drew)catFace(c,art,id,{x:-103,y:-15,w:31,h:31});
+    }else paw(c,-86,0,10);
+    const label=hot?(skills[id]??'猫猫暴走')+' ×2':spent?'接力完成':closing?'最后几对':rush.charge?'猫爪 '+rush.charge+'/'+charge:'攒满暴走';
+    const rhythm=hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):combo?combo+' 连击':closing?'交给你啦':'揭牌加速';
+    text(c,label,-29,closing?0:-4,13,'#fff3c8','center',750);
+    text(c,rhythm,55,closing?0:-4,13,'#ffdc90','center',700);
+  }else c.translate(x,r.y-17);
+  const width=wide?156:r.w*.7;
+  const slots=hot?10:charge;
+  for(let i=0;!closing&&i<slots;i++){
+    const px=-width/2+i*width/slots;
+    c.fillStyle='#382025';c.fillRect(px,7,width/slots-2,4);
+    const fill=hot?Math.min(1,Math.max(0,left*slots/RUSH_START_MS-i)):Number(i<rush.charge);
+    if(fill){c.fillStyle=hot?'#fff4aa':'#ffbb48';c.fillRect(px,7,(width/slots-2)*fill,4);}
+  }
+  c.restore();
+}
+
+// A short paper snap confined to the disappearing card. Never owns a hit area.
+export function snap(c:C,art:Art,id:CatId,x:number,y:number,s:number,t:number,side:number){
+  if(t>=1)return;
+  c.save();c.translate(x+side*s*.14*t,y-s*.17*Math.sin(t*Math.PI));
+  c.rotate(side*.36*t);c.globalAlpha*=1-t*t;
+  const k=s*.91*(1-t*t);
+  const w=k*(1+.12*Math.sin(t*6)),h=k*(1-.22*Math.sin(t*6));
+  cut(c,{x:-w/2,y:-h/2,w,h},Math.min(5,k*.15));
+  c.fillStyle='#fff1cb';c.fill();c.strokeStyle='#fbb752';c.lineWidth=2;c.stroke();
+  catFace(c,art,id,{x:-k/2,y:-k/2,w:k,h:k});
+  c.restore();
+}
+export function pawStrike(c:C,x:number,y:number,size:number,t:number){
+  if(t>=1)return;
+  c.save();c.globalAlpha*=1-t*t;
+  c.translate(x,y-size*.28*t);c.rotate(-.25);
+  halo(c,0,0,size*.72,'#ffbf32');
+  c.fillStyle='#9d3920';c.beginPath();c.arc(0,0,size*.31,0,Math.PI*2);c.fill();
+  paw(c,0,0,size*(.29+.08*Math.sin(t*5)));c.restore();
+}

@@ -1,0 +1,198 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createGame} from '../src/core/game.ts';
+import {finishPairs} from '../src/core/finisher.ts';
+import {getLevel} from '../src/content/levels.ts';
+import {findPath,legalPairs,isExposed} from '../src/core/board.ts';
+import type {CatId} from '../src/core/types.ts';
+
+test('第20关终结技合并揭牌计入结算，金爪章保持原口径',()=>{
+  const level=getLevel('20')!;
+  const g=createGame(level,'ltc-1');
+  for(let i=1;i<=18;i++){
+    const p=legalPairs(g.state.board)[0];
+    g.select(p.a,true);
+    const r=g.select(p.b,true);
+    if(i===18)assert.equal(r.revealed?.length,6);
+  }
+  const saved=g.snapshot();
+  assert.equal(saved.bestReveal,3);
+  assert.equal(createGame(level,'ltc-1',saved).state.peakReveal,6);
+  delete saved.peakReveal;
+  assert.equal(createGame(level,'ltc-1',saved).state.peakReveal,3);
+});
+
+test('第67关团团遇到仅有星牌或死局的残局时保留玩家路线',()=>{
+  const level=getLevel('67')!;
+  const board=createGame(level,'ltc-1').state.board;
+  board.cells.fill(null);
+  for(const [i,cat] of [[1,2],[5,7],[13,4],[14,1],[15,2],[17,3],[21,7],[22,7],
+    [24,0],[30,3],[42,1],[45,6],[51,4],[59,0],[64,6],[75,7]] as const)board.cells[i]=cat;
+  const before=board.cells.slice();
+  assert.ok(level.stages[0].goal!.tiles.includes(75));
+  assert.deepEqual(legalPairs(board).map(({a,b})=>[a,b]),[[5,21],[5,75],[21,75]]);
+  assert.deepEqual(finishPairs(board,level,4,3),[]);
+  assert.deepEqual(board.cells,before);
+  board.cells[5]=board.cells[21]=null;
+  assert.equal(legalPairs(board).length,0);
+});
+
+function active(cat:CatId){
+  const g=createGame(getLevel('67')!,'ltc-1');
+  g.state.companionAtStart=cat;
+  for(let i=0;i<14&&!g.rush!.until;i++){
+    const p=legalPairs(g.state.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+    g.select(p.a,true);g.select(p.b,true);
+  }
+  return g;
+}
+test('同局同手消触发八组不同终结落点，逻辑牌即时消失且重进不重复奖励',()=>{
+  const sets=new Set<string>();
+  for(const cat of [0,1,2,3,4,5,6,7] as const){
+    const g=active(cat);
+    for(let step=1;step<=5;step++){
+      const board=g.snapshot().board;
+      const p=legalPairs(board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+      const count=g.state.matchCount;
+      g.select(p.a,true);
+      const r=g.select(p.b,true);
+      if(step<5){assert.equal(r.finishes,undefined);continue}
+      const batch=r.finishes!;
+      assert.ok(batch.length>=2);
+      assert.equal(g.state.matchCount-count,batch.length+1);
+      assert.equal(g.rush!.total,batch.length);
+      if(cat===7)assert.equal(new Set(batch.map(p=>p.cat)).size,1);
+      board.cells[p.a]=board.cells[p.b]=null;
+      for(const {a,b,cat:kind} of batch){
+        assert.ok(isExposed(board,a)&&isExposed(board,b));
+        assert.equal(board.cells[a],kind);assert.equal(board.cells[b],kind);
+        board.cells[a]=board.cells[b]=null;
+      }
+      assert.deepEqual(board.cells,g.state.board.cells);
+      sets.add(batch.flatMap(x=>[x.a,x.b]).sort().join(','));
+      const restore=createGame(getLevel('67')!,'ltc-1',g.snapshot());
+      assert.equal(restore.state.finalPairs,batch.length);
+      assert.equal(restore.state.peakCombo,g.state.combo);
+      restore.advance(1200);assert.equal(restore.assist(),undefined);
+      assert.equal(restore.state.score,g.state.score);
+    }
+  }
+  assert.equal(sets.size,8);
+});
+test('慢速第三对触发小招，之后不叠加第五对奖励',()=>{
+  const g=active(5);
+  for(let i=1;i<=5;i++){
+    g.advance(i<=3?1750:450);
+    const p=legalPairs(g.state.board)[0];
+    g.select(p.a,true);
+    const r=g.select(p.b,true);
+    assert.equal(!!r.blast,i===3);
+    if(i===3)assert.equal(r.finishes!.length,2);
+  }
+  assert.equal(g.rush!.steps,3);
+});
+test('八猫在同一盘自主出手，普通攻击只有墨墨能穿越障碍',()=>{
+  const paths=[];
+  for(const cat of [0,1,2,3,4,5,6,7] as const){
+    const g=active(cat),snapshot=g.snapshot(),ids=[];
+    g.advance(179);assert.equal(g.assist(),undefined);
+    for(const delay of [1,1640,1570]){
+      g.advance(delay);assert.equal(g.assist(),undefined);assert.ok(g.aim);
+      g.advance(320);
+      const board=g.snapshot().board;
+      const {a,b}=g.assist()!.assist!;
+      ids.push([a,b]);
+      assert.ok(isExposed(board,a)&&isExposed(board,b));
+      assert.equal(board.cells[a],board.cells[b]);
+      if(cat!==2)assert.ok(findPath(board,a,b));
+      assert.equal(g.assist(),undefined);
+    }
+    paths.push(ids);
+    assert.equal(g.state.matchCount,snapshot.matchCount+3);
+    assert.equal(g.state.score,snapshot.score+300);
+    assert.equal(g.state.combo,snapshot.combo);
+    assert.equal(g.state.remainingMs,snapshot.remainingMs);
+    assert.equal(g.rush!.steps,0);
+    const resumed=createGame(getLevel('67')!,'ltc-1',g.snapshot());
+    resumed.advance(1000);assert.equal(resumed.assist(),undefined);
+  }
+  assert.notDeepEqual(paths[0],paths[1]);
+  assert.equal(new Set(paths.slice(3).map(path=>JSON.stringify(path))).size,5);
+  const b=active(2).state.board;
+  assert.equal(findPath(b,paths[2][0][0],paths[2][0][1]),null);
+  const [a,z]=paths[3][0];
+  assert.ok(Math.abs(b.layout![a].x-b.layout![z].x)>=4);
+  assert.equal(findPath(b,paths[4][0][0],paths[4][0][1])!.turns,0);
+  assert.ok(Math.max(...paths[5][0].map(i=>b.layout![i].y))>=b.rows-1.5);
+  const silver=active(6);silver.advance(180);silver.assist();silver.advance(320);
+  assert.ok(silver.assist()!.revealed!.length>0);
+  assert.equal(new Set(paths[7].slice(0,3).map(([i])=>b.cells[i])).size,1);
+});
+test('选中首张后等待落爪，玩家配对仍可立即完成，暂停不出手',()=>{
+  for(const cat of [0,1,2,3,4,5,6,7] as const){
+    const g=active(cat);
+    g.pause();g.advance(30000);assert.equal(g.assist(),undefined);g.resume();
+    const {a,b}=legalPairs(g.state.board)[0];
+    g.select(a,true);
+    g.advance(380);g.assist();
+    assert.equal(g.state.selected,a);
+    assert.equal(g.select(b,true).kind,'matched');
+    assert.equal(g.rush!.steps,1);
+  }
+});
+
+test('银豆在两次连消之间不会抢先移走整对牌，选定首张后可另找目标',()=>{
+  const g=active(6);
+  g.advance(180);g.assist();g.advance(320);assert.ok(g.assist());
+  g.advance(650);
+  const first=legalPairs(g.state.board)[0];
+  g.select(first.a,true);g.select(first.b,true);
+  g.advance(990);
+  const next=legalPairs(g.state.board)[0];
+  assert.equal(g.assist(),undefined);
+  g.select(next.a,true);
+  g.assist();g.advance(320);
+  assert.ok(g.assist());
+  assert.equal(g.select(next.b,true).kind,'matched');
+});
+test('预警中玩家优先，撤回瞄准后须重新预警',()=>{
+  for(const cat of [0,1,2,3,4,5,6,7] as const){
+    const g=active(cat);
+    g.advance(180);g.assist();
+    const {a,b}=g.aim!;
+    g.advance(319);g.select(a,true);
+    assert.equal(g.aim,undefined);
+    g.advance(1);assert.equal(g.assist(),undefined);
+    g.advance(320);g.assist();
+    assert.equal(g.state.selected,a);
+    assert.notEqual(g.state.board.cells[b],null);
+  }
+});
+
+test('糯糯在上一对刚消失时让出连点间隙，第二轮只出手一次再蓄力',()=>{
+  const g=active(7);
+  const play=()=>{
+    const p=legalPairs(g.state.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+    g.select(p.a,true);return g.select(p.b,true);
+  };
+  g.advance(180);g.assist();
+  g.advance(300);play();
+  g.advance(100);assert.equal(g.assist(),undefined);
+  for(let i=0;i<73;i++){
+    g.advance(100);g.assist();
+    if(i===9||i===21||i===34||i===47)play();
+  }
+  assert.equal(g.rush!.steps,5);
+  assert.ok(g.rush!.total!>3&&g.rush!.total!<=6);
+  const first=g.rush!.total!;
+  g.advance(200);
+  for(let i=0;i<10&&g.rush!.rounds===1;i++)play();
+  assert.equal(g.rush!.rounds,2);
+  for(let i=0;i<79;i++){
+    g.advance(100);g.assist();
+    if([10,23,37,50,64].includes(i))play();
+  }
+  assert.equal(g.rush!.steps,5);
+  assert.equal(g.rush!.assists,1);
+  assert.ok(g.rush!.total!>first+2&&g.rush!.total!<=11);
+});

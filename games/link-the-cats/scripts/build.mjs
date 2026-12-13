@@ -1,4 +1,5 @@
 import {compileGame} from './compile-game.mjs';
+import {build} from 'esbuild';
 import {mkdir,readFile,writeFile,cp,readdir,stat,unlink} from 'node:fs/promises';
 import {resolve,relative,isAbsolute} from 'node:path';
 import {ASSET_FILES,MUSIC_FILES} from '../src/platform/assets.ts';
@@ -20,7 +21,8 @@ for(const file of await readdir(artDir)){
 for(const file of files)await cp(resolve(root,'public/assets/paper',file),resolve(artDir,file));
 if(mode==='web')await cp(resolve(root,'index.html'),resolve(out,'index.html'));
 else{
- await writeFile(resolve(artDir,'game.js'),'// 本作纸艺资源分包。\n');
+ await build({entryPoints:[resolve(root,'src/platform/paper.ts')],outfile:resolve(artDir,'game.js'),
+   bundle:true,format:'iife',target:'es2020',minify:true,charset:'utf8'});
  await writeFile(resolve(out,'game.json'),JSON.stringify({deviceOrientation:'portrait',subpackages:[{name:'paper',root:'paper/'}]},null,2));
  await writeFile(resolve(out,'project.config.json'),JSON.stringify({appid:config.appId,projectname:'link-the-cats',compileType:'game',miniprogramRoot:'./',setting:{es6:true,minified:true},packOptions:{ignore:[{type:'glob',value:'**/*.md'}]}},null,2));
 }

@@ -13,5 +13,5 @@ export interface Art {
 }
 export interface Surface { image: CanvasImageSource; ctx: CanvasRenderingContext2D }
 export type MakeSurface = (width: number, height: number) => Surface;
-export type SoundName = 'tap' | 'match' | 'reveal' | 'bell' | 'invalid' | 'stage' | 'win' | 'timeout';
+export type SoundName = 'tap' | 'match' | 'reveal' | 'bell' | 'invalid' | 'stage' | 'win' | 'timeout' | 'snap' | 'rush' | 'assist' | 'unfold' | 'scratch' | 'beat';
 

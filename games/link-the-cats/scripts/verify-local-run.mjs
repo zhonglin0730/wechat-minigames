@@ -51,7 +51,8 @@ async function play(n){
   assert.equal(s.screen,'game');assert.equal(s.run.levelId,idFor(n));
   const cards=tileCount(s.run.board);
   if([4,12,67,73,84,140].includes(n))await shot('begin-'+n);
-  for(let i=0;i<cards/2;i++){
+  for(let i=0;i<cards/2&&s.run.phase!=='won';i++){
+    const before=s.run.matchCount;
     if(s.run.phase==='reshuffling'){
       await page.waitForFunction(()=>window.__linkGame.run.phase==='playing');
       s=await info();
@@ -66,8 +67,10 @@ async function play(n){
       await page.touchscreen.tap(c.x+c.w/2,c.y+c.h/2);
     }
     await frame();s=await info();
-    assert.equal(s.run.matchCount,i+1,'第 '+n+' 关配对计数');
+    const delta=s.run.matchCount-before;
+    assert.ok(delta===1||delta===2&&s.run.rush?.total>0,'第 '+n+' 关配对计数');
   }
+  assert.equal(s.run.matchCount,cards/2);
   assert.equal(s.screen,'result');assert.equal(s.run.phase,'won');
   assert.equal(s.progress.growth.cleared,Math.min(n,72));
   assert.equal(s.progress.growth.journeyCleared??0,Math.max(n-72,0));

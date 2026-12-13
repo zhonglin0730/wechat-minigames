@@ -1,5 +1,39 @@
 # 交接
 
+## 连消与清盘反馈
+
+第 20 关按 legalPairs 首对连续手消 18 次，终结技合并后揭 6 张，原判章统计只记 3 张。结算 peakReveal 取每次最终展示的牌数（含帮消、终结技、道具），金爪章继续用 bestReveal。恢复旧局仅在有历史记录时补值，避免写入多余的零值和 undefined 破坏存档往返。回归见 tests/skills.test.ts 和 scripts/verify-waves.mjs。
+
+配对即时生效，动画只读取消除前的位置和路径。微信通过纸艺分包注入 paperFeel，新增表现优先放在分包。结算先量整行再逐项显示，避免文字跳动。模拟 Canvas 要提供 measureText，音频模拟需保留 playbackRate 和调度时间。
+
+构建 Web 后运行 node scripts/verify-feel.mjs http://127.0.0.1:16723/ --software（先在对应端口启动本地预览），核对第 2 关同盘揭 4 张和 8 张、第 140 关快点、窄屏奖励及立即下一关。连续配对要取当前仍在场的可连对。脚本测的是抬手到下一绘制帧，音频调度和振动调用不能代替手机实测。
+
+## 140 关猫猫暴走
+
+第 67 关用 scripts/verify-waves.mjs 加 --serial --software 可逐猫核对标准节奏。多页抢帧时出手时间不同，团团第二轮曾走到只剩 5、21、75 三张同款可连，75 是星牌，抓 5 和 21 会死局。此时按原规则留牌加分，不能为满足固定节奏断言放开目标保护。对应残局单测见 tests/skills.test.ts。
+
+多页面同时暴走时，Chrome 曾对背景、牌桌和猫脸图集的离屏画布连续发出 contextlost 与 contextrestored。恢复后缓存尺寸不变、像素却丢失，表现为牌面消失而特效和计分正常。Web 主画布及离屏画布恢复时必须一起作废三层缓存，下一帧按当前盘面重绘。scripts/verify-waves.mjs 会主动清空这三层并模拟恢复，检查每轮截图时的暖白牌面像素和手消计数。外网脚本记录第一下按下前的实际盘面，仅在目标已消失时重新找牌，按下之后仍严格检查配对。
+
+外网自动找牌在第一下触摸前复查 matchCount。普通攻击在预警后由 assist 结算，终结技在手消达标的 select 内即时成批结算。手消数用 matchCount 减 rush.total，普通攻击单独记 rush.assists。终结技只结算一次，重进不补发。旧档没有 need 时按五对处理。暴走剩 3.2 秒时还没手消三对，可把门槛降至三对，同轮不再给第二次奖励。
+
+第 118 关银豆、第 140 关糯糯都出现过连点间隙抢牌。猫出手前先预警 320 毫秒，刚完成配对且未选下一张时保留 380 毫秒保护。选中同款即撤销瞄准，真正出手前重新检查盘面。暂停、用道具和读档都不继承旧瞄准。见 tests/skills.test.ts。
+
+用 node scripts/verify-waves.mjs 加试玩根地址，在第 67 关用八只猫各打两轮。按住第一张后核对同款仍在，最后一次点击前后对比盘面，去掉手消两张再核对净消牌数。首轮普通攻击三对、第二轮最多两对。银豆、糯糯的第二轮曾因普通攻击提前拆层、同款牌耗尽而只抓一对。现在只先抓一对，糯糯第二轮在同款耗尽后可以重新锁定。加 --surge --software 可顺序复测这两只猫，避开并发时显卡重置。固定节奏下应各抓三对，实际盘面受目标保护和收尾限制。用 node scripts/check-rush-balance.mjs 732 -surge 和 node scripts/check-rush-balance.mjs 732 -surge-fast --sprint 复查四档。4480 局模拟中，两猫第二轮达标 468 次，其中 456 次消至少两对。模拟只反映指定选牌策略。
+
+八猫必杀技版本中，产品每帧先 advance，再按当前陪伴猫调用 assist。普通帮消可以独立于点按增加 matchCount，回放要在等待后重新读盘，手动数等于 matchCount 减 rush.total。按下期间不出手，选中后避开该猫种。关卡试玩链接可加 `&cat=0` 至 `&cat=7`，在独立内存档启用整套图鉴。运行 `node --test tests/skills.test.ts` 和 `node scripts/verify-dash.mjs http://127.0.0.1:5264/` 检查停手、连点、换猫及落爪。平衡脚本的每个速度档按八只猫各跑一个种子。
+
+带道具的盘面曾只在提示按钮的短暂动作里画猫，现与常规盘共用左下陪伴猫入口。微信构建把动画绘制放到已有纸艺分包，分包入口先注册 GameGlobal.linkCatsDash，再创建游戏。模拟加载必须执行 paper/game.js，不能只调用 success。用 `npm run test:wechat` 和 `node scripts/verify-wechat-canvas.mjs` 检查分包重试、出招和底栏。
+
+八秒版只冻结关卡剩余时间，局内时间仍推进，跨结束帧只扣超出的部分。旧档没有 rounds，恢复时已有暴走记作第一轮，剩余时间最多八秒。用 `node scripts/check-rush-balance.mjs 732 -skills` 复查 140 关三档速度。第 35 关末段可能只剩唯一可行配对，此时猫咪保留路线，双倍分、保连和停表照常生效。
+
+暴走时跑动和扑击由 `src/render/dash.ts` 绘制。帮消当帧移除逻辑牌，退场牌只画在可点牌下方。连续两次帮消只排队播放动作，不延后结算。用 `node scripts/verify-dash.mjs http://127.0.0.1:5249/` 对本地 Web 构建采集第 4、67 关逐帧画面及 Web Audio 调用时刻，检查 160 和 335 毫秒两次落爪。真实速度触控另跑 `scripts/verify-rush.mjs`。
+
+旧版九秒内要完成三对才帮消，快速回放会掩盖找牌慢时整轮跑空的问题。当前规则见 GAMEPLAY.md。运行 `node scripts/verify-rush-pace.mjs model` 对代表关按三档节奏各跑 50 局。再运行 `node scripts/verify-rush-pace.mjs live https://link-the-cats-play.zhonglin0730.workers.dev/` 用实际等待时间触摸四个独立预览。检查各轮剩余对数、持续秒数和出手偏移秒数，记录在 `artifacts/rush/pace-live/report.json`。它是程序找牌加等待，不能推断真人平均速度。
+
+全关产品点牌走 `select(index,true)`，离线求解仍按纯手动路径。帮消会令 `matchCount` 一次增加两对，手动连击只增加一。自动试玩需按当前盘面取牌，按总牌数验证，不要把输入次数等同于消除对数。固定链接带 `?level=4` 等参数使用内存试玩档，正式进度走无参数首页。
+
+运行 `node --test tests/rush.test.ts` 检查全关、目标保护、最后三对、续玩和计时。原有解法仍完整时，帮消要按原解中成对的牌选，否则会拆散后续路线。运行 `node scripts/check-rush-balance.mjs 732 -f` 和 `node scripts/check-rush-balance.mjs 81971 -f2`，对照启用和关闭帮消时的重排数、限时结果和手动配对占比。每档三个种子，结果在 `artifacts/rush/balance-f.json` 和 `balance-f2.json`。构建后运行 `node scripts/verify-rush.mjs http://127.0.0.1:5238/` 检查代表关触屏帮消。报告写在 `artifacts/rush/local/`，外网模式写在 `artifacts/rush/public/`。声音记录为 Web Audio 调度，不代表真机扬声器延迟。
+
 [本地运行](README.md) · [验收命令](docs/verification.md) · [微信接入](cloudfunctions/README.md)
 
 ## 更新时容易漏的地方

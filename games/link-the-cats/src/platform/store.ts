@@ -5,7 +5,7 @@ import { classicRoutes, lightLevel, memoryRoutes, type Memories } from '../core/
 import {beforePaceJourney} from '../content/journey-levels.ts';
 import { beforePaceLevels, beforeCampaignBalancingLevels, beforeShapeRefinementLevels, campaignLevels, flatCampaignLevels, legacyBellLevel, legacyRhythmLevel, legacyPileCampaignLevels, legacyOffsetCampaignLevels, legacyBalancedCampaignLevels, sampleLevels, getLevel } from '../content/levels.ts';
 import { isExposed, tileCount } from '../core/board.ts';
-import { createGame, toolsInRun } from '../core/game.ts';
+import { createGame, toolsInRun, rushRules, RUSH_ROUNDS, RUSH_START_MS } from '../core/game.ts';
 import type { CatId, LevelDefinition, RunState } from '../core/types.ts';
 import { legacyPilotCampaignLevels } from '../content/legacy-pilot-campaign.ts';
 export const SAVE_KEY = 'link-the-cats:prototype:v1';
@@ -113,11 +113,25 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
     finite(s.remainingMs) && s.remainingMs <= level.timeLimitMs + (s.continued ? 120000 : 0));
   for (const key of ['elapsedMs', 'transitionRemainingMs']) assert(finite(s[key]));
   for (const key of ['score', 'combo', 'shuffleCount', 'matchCount', 'revision']) assert(integer(s[key]));
+  if(s.rush!==undefined){
+    const r=s.rush;
+    const rules=rushRules(level);
+    assert(r&&initial.layout&&level.stages.length===1&&integer(r.charge)&&r.charge<rules.charge&&
+      (r.total===undefined||integer(r.total)&&r.total<=rules.limit&&r.total<=s.matchCount)&&
+      integer(r.steps)&&r.steps<=5&&integer(r.assists)&&r.assists<=6&&
+      (r.need===undefined||integer(r.need)&&r.need>=2&&r.need<=5&&r.steps<=r.need)&&
+      (r.focus===undefined||cat(r.focus))&&
+      (r.rounds===undefined||integer(r.rounds)&&r.rounds<=RUSH_ROUNDS&&r.cap===r.until&&r.cap<=s.elapsedMs+RUSH_START_MS)&&
+      finite(r.until)&&finite(r.cap)&&r.until<=r.cap&&r.cap<=s.elapsedMs+15000);
+  }
   assert(s.toolSchedule===undefined||s.toolSchedule===1&&level.number>=73);
   assert(s.edges===undefined||pawTask(level)==='edge'&&integer(s.edges)&&s.edges<=Math.min(4,s.matchCount));
   assert(s.paw===undefined||s.paw===true&&s.matchCount>0&&pawTask(level));
   assert(s.toolUsed===undefined || (s.toolUsed===true && s.matchCount>0 && toolsInRun(level,s as RunState)));
   assert(s.bestReveal===undefined || (integer(s.bestReveal) && s.bestReveal<=Math.max(...level.stages.map(stage=>tileCount(stage.board))) && (s.bestReveal===0||s.matchCount>0)));
+  assert(s.peakReveal===undefined||integer(s.peakReveal)&&s.peakReveal<=Math.max(...level.stages.map(stage=>tileCount(stage.board))));
+  assert(s.peakCombo===undefined||integer(s.peakCombo)&&s.peakCombo<=s.matchCount);
+  assert(s.finalPairs===undefined||integer(s.finalPairs)&&s.finalPairs<=(s.rush?.total??0));
   const previousPairs=level.stages.slice(0,s.stageIndex).reduce((n,stage)=>n+stage.witness.length,0);
   assert(s.matchCount===previousPairs+(tileCount(initial)-counts.reduce((a,b)=>a+b,0))/2);
   assert(s.lastMatchAt === null || (finite(s.lastMatchAt) && s.lastMatchAt <= s.elapsedMs));

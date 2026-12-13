@@ -82,11 +82,16 @@ export async function checkServices() {
   backup=createBackup(async()=>{throw Error('offline');},opts);await backup.initialize();assert.equal(localRaw,'{"version":999}');
   checks.push('空机恢复、离线保存、分歧保留、确认恢复、未来版本保护');
   let played=0,created=0,paused=false;
-  const audio=createWechatSound(()=>({state:'running',destination:{},suspend:async()=>{paused=true;},
+  const starts=[];
+  const audio=createWechatSound(()=>({state:'running',currentTime:0,destination:{},suspend:async()=>{paused=true;},
     createBuffer(_,len){created++;return {getChannelData:()=>new Float32Array(len)};},
-    createBufferSource(){return {connect(){},disconnect(){},start(){played++;this.onended();}};}}));
+    createBufferSource(){return {playbackRate:{value:1},connect(){},disconnect(){},start(at=0){starts.push(at);played++;this.onended();}};}}));
   for(const name of ['tap','invalid','stage','win','timeout','match','match'])audio.play(name,1);
-  assert.equal(played,7);assert.equal(created,6);audio.pause();assert.equal(paused,true);
+  assert.equal(played,13);assert.equal(created,6);
+  assert.deepEqual(starts.slice(3,10),Array.from({length:7},(_,i)=>i*.047));
+  audio.play('snap',30);audio.play('snap',40);
+  assert.equal(played,23);assert.equal(created,7);
+  audio.pause();assert.equal(paused,true);
   checks.push('微信音效合成、复用、播放与切后台停止');
   assert.throws(()=>wechatConfig({LINK_CATS_AD_UNIT_ID:'adunit-abc'}));
   assert.equal(wechatConfig({}).appId,'touristappid');

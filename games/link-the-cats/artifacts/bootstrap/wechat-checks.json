@@ -7,6 +7,10 @@
   "passed": true,
   "checks": [
     {
+      "name": "纸艺分包加载后，五只新猫在无人点牌时独立出招且保持停表",
+      "passed": true
+    },
+    {
       "name": "连续暂停和恢复，60 次各模拟后台一分钟，倒计时只扣前台时间",
       "surfaces": 4,
       "elapsed": 15960,
@@ -62,7 +66,7 @@
     },
     {
       "name": "带云环境及广告位的模拟配置经过完整打包",
-      "configuredBytes": 246121,
+      "configuredBytes": 258421,
       "passed": true
     },
     {

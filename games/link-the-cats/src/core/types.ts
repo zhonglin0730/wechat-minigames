@@ -45,8 +45,12 @@ export interface RunState {
   lastMatchAt: number | null; hintsUsed: boolean[]; continued: boolean;
   shuffleCount: number; selected: number | null; matchCount: number;
   transitionRemainingMs: number; revision: number;
+  rush?: Rush;
   /** Largest number of tiles unlocked by a single move in this run. */
   bestReveal?: number;
+  peakReveal?: number;
+  peakCombo?: number;
+  finalPairs?: number;
   /** Achieved targets, one bit per position in the current stage goal. */
   goalMask?: number;
   goalRevision?: 1;
@@ -80,10 +84,18 @@ export interface ActionResult {
   removed?: number[];
   bellFound?: boolean;
   goalAdvanced?: true;
+  assist?: {a:number;b:number;cat:CatId};
+  blast?: boolean;
+  finishes?: {a:number;b:number;cat:CatId}[];
+  frenzy?: boolean;
 }
+export interface Rush { charge:number; until:number; cap:number; steps:number; need?:number; assists:number; total?:number; rounds?:number; focus?:CatId }
 export interface LinkGame {
   readonly state: RunState;
-  select(index: number): ActionResult;
+  readonly rush?: Rush;
+  readonly aim?: {a:number;b:number;at:number;cat:CatId};
+  select(index: number, withRush?:boolean, companion?:CatId): ActionResult;
+  assist(companion?:CatId): Pick<ActionResult,'assist'|'revealed'>|undefined;
   toolTargets(tool: ToolKind, index: number): number[];
   useTool(tool: ToolKind, index: number): ActionResult;
   advance(deltaMs: number): void;

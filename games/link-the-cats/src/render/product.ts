@@ -1,10 +1,15 @@
 import {blink} from './eyelids.ts';
+import {rushRail,pawStrike,skills,finals} from './rush.ts';
+import {paperFeel as webFeel} from './paper-feel.ts';
+import {drawDash as webDash,rushLight as webLight,hits,returnAt} from './dash.ts';
+declare const __PAPER_DASH__:boolean;
+declare const GameGlobal:{linkCatsDash:{drawDash:typeof webDash;rushLight:typeof webLight;feel:typeof webFeel}};
 import {milestoneAt,milestoneIcon,nextMilestone} from './milestone.ts';
 import {levelPaper,portrait,settingsMark} from './collection-book.ts';
 import {actionCat,catActs,companionCues} from './cat-acting.ts';
 import {contact,roomAir} from './room-air.ts';
 import {badge,releaseBadge,describePuzzle,hideInBag,puzzleNames,type Badge} from './board-puzzles.ts';
-import {burstRing,confetti,gather,hop,paperLift,paw,pawLift,revealLift,ribbon,runner,scoreSlip,streak,threadPoint} from './match-feel.ts';
+import {burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak} from './match-feel.ts';
 import {pawHint,pawTask} from '../core/paw.ts';
 import {glint,teaNote,teaNoteBounds,laterMessage,motion,petPose,petDetail,afterProps,catLines,halo,propVerbs,yarnX} from './room-life.ts';
 import {paintPrize,paintLevelProp,propRect} from './room-decor.ts';
@@ -20,7 +25,7 @@ import { makeGameTable, threadColor, trayMargin, lacquer,foil, toolButton } from
 import { coverButton, coverCompanion, coverText, coverWordmark, sceneArt, courtyardBackdrop, courtyardButton, courtyardCat, courtyardInk, courtyardPanel, courtyardSwitch, courtyardTitle, stageFrame } from './courtyard.ts';
 import type { CourtyardScene } from './courtyard.ts';
 import { bellSeal, toolTileEdge, goalSeal, paperEdge, revealDuration } from './reveal.ts';
-import { COMBO_WINDOW_MS, createGame, toolsInRun, stars, teachesRoute } from '../core/game.ts';
+import { COMBO_WINDOW_MS, createGame, toolsInRun, stars, teachesRoute, RUSH_START_MS, RUSH_ROUNDS, rushRules } from '../core/game.ts';
 import { chapterMastery, personalBest, starTarget } from '../core/mastery.ts';
 import { alternateLight, atmosphere, cushion, memoryPrint } from './revisit.ts';
 import { lightLevel, routesFor, readyBits, roomPropActions, memoryRoutes, earnMemory, saveMemory, countMemories, type MemoryAction } from '../core/memories.ts';
@@ -63,11 +68,14 @@ function goalStatus(goal:StageGoal,mask:number,bomb:boolean){
 export interface Host {
   scenery?:{missing:ReadonlySet<keyof Art>;retry():void};
   music?(tier:number):void;
+  haptic?():void;
   rewardedVideo?(placement:Placement,onShown:()=>void,control:VideoControl):Promise<VideoOutcome>;
   art: Art; storage: StoragePort; makeSurface: MakeSurface;
   sound(name: SoundName, combo: number): void; wallTime(): number;
 }
 export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
+  const {drawDash,rushLight,feel}=typeof __PAPER_DASH__!=='undefined'&&__PAPER_DASH__
+    ?GameGlobal.linkCatsDash:{drawDash:webDash,rushLight:webLight,feel:webFeel};
   let progress: Progress, load = loadProgress(host.storage);
   let screen: Screen = load.ok ? 'home' : 'read-error';
   if(load.ok) progress=load.progress;
@@ -106,11 +114,18 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   let effect:{result:ActionResult;until:number;tool?:ToolKind}|undefined;
   let toolAim:{kind:ToolKind;pivot?:number;tiles:number[];reveals?:number;shuffles?:boolean}|undefined;
   const matchThreads:{result:ActionResult;until:number;combo:number}[]=[];
-  let celebration:{at:number;index:number;stamp:boolean}|undefined;
+  type Catch=NonNullable<ActionResult['assist']>;
+  let strike:{at:number;pair:Catch;next:Catch[]}|undefined;
+  function strikePair(pair:Catch){
+    if(strike&&clock-strike.at<returnAt&&!progress.reducedMotion)strike.next.push(pair);
+    else strike={at:clock,pair,next:[]};
+  }
+  let pressedAt=-Infinity;
+  let celebration:{at:number;index:number;stamp:boolean;blast?:boolean;batch?:Catch[]}|undefined;
   const cues=companionCues();
   let finishAt=-Infinity,finalCat:CatId|undefined;
   let goalUntil=0;
-  const revealedAt=new Map<number,{at:number;big:boolean;release?:boolean}>();
+  const revealedAt=new Map<number,{at:number;count:number;release?:boolean}>();
   let reveal:{count:number;at:number}|undefined;
   let coverNoticeUntil=0,lockedSlot=-1;
   let puzzleBoard:Board|undefined,puzzleMatches=-1,puzzleView:ReturnType<typeof describePuzzle>|undefined;
@@ -134,13 +149,18 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const offer=game?.state.phase==='timeout'?controls.find(c=>c.id==='continue')?.label:undefined;
     return [screen,game?.state.runId,game?.state.stageIndex,game?.state.phase,toolAim?.kind,toolAim?.pivot,offer].join(':');
   }
-  function clearBoardFeedback(){cues.reset();coverNoticeUntil=0;effect=undefined;toolAim=undefined;matchThreads.length=0;revealedAt.clear();reveal=undefined;celebration=undefined;finishAt=-Infinity;goalUntil=0;}
+  function clearBoardFeedback(){strike=undefined;pressedAt=-Infinity;cues.reset();coverNoticeUntil=0;effect=undefined;toolAim=undefined;matchThreads.length=0;revealedAt.clear();reveal=undefined;celebration=undefined;finishAt=-Infinity;goalUntil=0;}
   function showRevealed(tiles?:number[]){
     if(!tiles?.length)return;
     reveal={count:tiles.length,at:clock};
-    const big=tiles.length>=5;
+    const count=tiles.length;
+    if(count>=5&&!progress.reducedMotion){
+      try{host.haptic?.()}catch{/* Some webviews disable haptic feedback. */}
+    }
     const puzzle=game!.state.board.puzzle;
-    tiles.forEach((tile,order)=>revealedAt.set(tile,{big,release:puzzle&&puzzle.kind!=='bag'&&puzzle.groups.some(([id])=>id===tile),at:clock+(progress.reducedMotion?0:Math.min(190,order*(big?32:18)))}));
+    const layout=game!.state.board.layout;
+    const wave=layout&&count>=3?tiles.slice().sort((a,b)=>layout[a].x+layout[a].y-layout[b].x-layout[b].y):tiles;
+    wave.forEach((tile,order)=>revealedAt.set(tile,{count,release:puzzle&&puzzle.kind!=='bag'&&puzzle.groups.some(([id])=>id===tile),at:clock+(progress.reducedMotion?0:Math.min(210,order*34))}));
   }
   function commit(value:Progress,after:Screen,done?:()=>void):boolean {
     if(screen==='read-error')return false;
@@ -375,23 +395,31 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         toolAim={kind,pivot:index,tiles,reveals,shuffles};
         playSound('tap');return;
       }
-      const result=game.select(index);
+      const result=game.select(index,true,progress.companion);
       cues.signal(progress.companion,state,result);
       if(result.kind==='matched'){
         if(!lessonSeen&&result.path)lessonSeen=teachesRoute(result.path,state.board,levelForRun(state)?.tutorial);
         const combo=game.state.combo;
         if(result.bellFound)playSound('bell');
         else if(game.state.phase!=='won'){
-          playSound('match',combo);
-          if(result.goalAdvanced||(result.revealed?.length??0)>=5||
+          if(game.rush){
+            playSound(result.frenzy?'rush':result.assist&&progress.reducedMotion?'assist':'snap',combo);
+            if(!result.frenzy&&!result.blast&&(result.revealed?.length??0)>=3)playSound('unfold',result.revealed!.length);
+          }else playSound('match',combo);
+          if(result.goalAdvanced||(!game.rush&&(result.revealed?.length??0)>=5)||
             state.board.puzzle?.groups.some(([i])=>state.board.puzzle!.kind!=='bag'&&result.revealed?.includes(i)))playSound('reveal');
         }
         effect=undefined;guideSuppressed=true;
         if(result.shuffled)clearBoardFeedback();
         else{
           if(matchThreads.length===maxMatchThreads)matchThreads.shift();
-          matchThreads.push({result,until:clock+matchThreadMs,combo});
-          if(combo%6===0||combo%10===0)celebration={at:clock,index,stamp:combo%10===0};
+          if(game.rush&&matchThreads.length)matchThreads.splice(0,matchThreads.length-1);
+          matchThreads.push({result,until:clock+(game.rush?210:matchThreadMs),combo});
+          if(result.assist)strikePair(result.assist);
+          if(result.blast||!celebration?.blast&&(combo%6===0||combo%10===0||(result.revealed?.length??0)>=8)){
+            celebration={at:clock,index,stamp:combo%10===0||!!result.blast||(result.revealed?.length??0)>=8,blast:result.blast,batch:result.finishes};
+            if(result.blast)playSound('unfold');
+          }
           if(result.goalAdvanced)goalUntil=clock+1050;
           showRevealed(result.revealed);
           if(result.bellFound)reveal=undefined;
@@ -401,7 +429,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         playSound('invalid');
         effect={result,until:clock+1500};
       }else if(result.kind==='selected'||result.kind==='deselected'){
-        if(result.kind==='selected')playSound('tap');
+        if(result.kind==='selected'){pressedAt=clock;playSound('tap');}
         if(effect?.result.kind!=='hint' || (result.a!==effect.result.a && result.a!==effect.result.b))effect=undefined;
       }
       if(game.state.phase==='won')finish(result.cat);else if(result.kind!=='ignored')persist('game');
@@ -628,17 +656,44 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(screen==='game'&&game&&!busy){
       const old=game.state.phase,stage=game.state.stageIndex;
       game.advance(delta);
+      const s=game.state,rush=s.rush;
+      const hit=!toolAim&&!pointers.size&&!effect&&game.assist(progress.companion);
+      if(hit&&hit.assist){
+        strikePair(hit.assist);
+        showRevealed(hit.revealed);
+        if(progress.reducedMotion)playSound('assist');
+      }
+      if(rush?.cap&&s.phase==='playing'&&!toolAim&&!progress.reducedMotion){
+        const age=s.elapsedMs-rush.cap+RUSH_START_MS;
+        if(progress.music!==false&&age>0&&delta<180&&s.elapsedMs<rush.until&&
+          Math.floor(age/290)!==Math.floor((age-delta)/290))playSound('beat',Math.floor(age/290)%4);
+        if(strike&&delta<180)for(const h of hits){
+          if(previousClock<strike.at+h&&clock>=strike.at+h)playSound('scratch',progress.companion*2+(h===hits[0]?1:2));
+        }
+      }
+      if(s.phase==='playing'&&s.matchCount&&progress.music!==false&&progress.sound&&
+        !(rush&&rush.until>s.elapsedMs)&&delta<140){
+        const n=tileCount(s.board);
+        if(n<=10){
+          const beat=390+n*26;
+          if(Math.floor(s.elapsedMs/beat)!==Math.floor((s.elapsedMs-delta)/beat))playSound('beat',Math.floor(s.elapsedMs/beat)%2);
+        }
+      }
       if(progress.companion===1&&game.state.phase==='playing'&&!effect&&!toolAim)cues.look(game.state);
       if(game.state.phase!=='playing')toolAim=undefined;
       if(game.state.stageIndex!==stage){clearBoardFeedback();guideSuppressed=false;pointers.clear();playSound('stage');}
       if(game.state.phase==='timeout'&&old!=='timeout'){pointers.clear();clearBoardFeedback();playSound('timeout');}
       if(game.state.phase==='won')finish();
-      else if(old!==game.state.phase||clock-lastSave>5000)persist('game');
+      else if(hit||old!==game.state.phase||clock-lastSave>5000)persist('game');
     }
     if(effect&&clock>effect.until)effect=undefined;
     while(matchThreads.length&&clock>=matchThreads[0].until)matchThreads.shift();
     for(const [tile,{at}] of revealedAt)if(clock>=at+560)revealedAt.delete(tile);
     if(celebration&&clock>=celebration.at+600)celebration=undefined;
+    if(strike?.next.length&&clock>=strike.at+returnAt){
+      strike.at+=returnAt;strike.pair=strike.next.shift()!;
+    }
+    if(strike&&clock>=strike.at+returnAt+430)strike=undefined;
     if(reveal&&clock>=reveal.at+revealDuration)reveal=undefined;
   }
   function add(id:string,label:string,r:Rect,primary=false,disabled=false,size=18,tool=false){
@@ -949,22 +1004,13 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       moveEndpoint(points[0],firstNeighbor,limit);
       moveEndpoint(points[last],lastNeighbor,limit);
     }
-    const moving=!hint&&!progress.reducedMotion;
-    let distance=0;
-    if(moving)for(let i=1;i<points.length;i++)
-      distance+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
-    // 第一帧保留完整路线，再沿路线收线。提示虚线与减动模式始终显示全线。
-    const start=threadPoint(points,distance*Math.max(0,(t-.34)/.66)**2);
+    if(!hint)return feel.link(ctx,host.art,result.cat!,points,r,combo,t,progress.reducedMotion,game!.state.selected!==null||pointers.size>0);
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
-    ctx.beginPath();ctx.moveTo(start.x,start.y);
-    for(let i=start.next;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
-    if(hint)ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+    for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
+    ctx.setLineDash([5,4]);
     ctx.strokeStyle='#291e17cc';ctx.lineWidth=5;ctx.stroke();
-    if(combo>=3){
-      ctx.strokeStyle='#ffbd56';ctx.lineWidth=3.6;ctx.stroke();
-    }
-    ctx.strokeStyle=combo>=3?'#fff8d2':threadColor;ctx.lineWidth=hint?2:2.3;ctx.stroke();
-    if(combo>=3&&moving)runner(ctx,points,t,combo,distance);
+    ctx.strokeStyle=threadColor;ctx.lineWidth=2;ctx.stroke();
     ctx.restore();
   }
   function boardFeedback(bellCat:CatId|undefined,goal?:StageGoal) {
@@ -997,7 +1043,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(puzzle.help&&game!.state.board.puzzle?.kind==='bag'&&game!.state.selected!==null&&puzzle.marks.has(game!.state.selected))return '找到'+catNames[game!.state.board.cells[game!.state.selected]!]+ '了，连一张同款';
       if(puzzle.help)return puzzle.help;
     }
-    if(reveal && game!.state.phase==='playing')return '揭开 '+reveal.count+' 张猫片';
+    if(reveal && game!.state.phase==='playing')return (progress.reducedMotion?'揭开 ':reveal.count>=8?'一口气揭开 ':reveal.count>=5?'漂亮！揭开 ':'揭开 ')+reveal.count+' 张猫片';
     if(bellCat!==undefined)return game!.state.board.cells.includes(bellCat)?'连起两张铃印猫片':'风铃找回来了，收好剩余猫片';
   }
 
@@ -1028,7 +1074,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     link('pause','Ⅱ',{x:width-55,y:top+(r.compact?0:4),w:44,h:44},false,'暂停游戏');
     const remaining=state.remainingMs===null?null:Math.max(0,Math.ceil(state.remainingMs/1000));
     const time=remaining===null?words.slow:String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
-    const timeColor=remaining!==null&&remaining<30?courtyardInk.alert:courtyardInk.cream;
+    const hot=!!game.rush&&game.rush.until>state.elapsedMs;
+    const timeColor=hot?'#86f4ee':remaining!==null&&remaining<30?courtyardInk.alert:courtyardInk.cream;
     text(ctx,time,width-93,top+(r.compact?12:24),r.compact?16:remaining===null?15:22,timeColor,'center',750);
     const ratio=state.remainingMs===null?1:Math.min(1,state.remainingMs/level.timeLimitMs!);
     if(remaining!==null&&!r.compact){
@@ -1036,18 +1083,33 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       ctx.fillStyle=timeColor;ctx.fillRect(width-122,top+44,58*ratio,3);
     }
     const remainingTiles=tileCount(state.board);
-    const finalPairs=remainingTiles<=6&&state.matchCount>0&&level.stages.length===1;
+    const finalPairs=remainingTiles<=10&&state.matchCount>0&&level.stages.length===1;
     text(ctx,finalPairs?'还剩 '+remainingTiles/2+' 对':'剩 '+remainingTiles+' 张',20,statsY,12,finalPairs?courtyardInk.gold:courtyardInk.dim,'left',600);
     const chain=state.combo>=3&&state.lastMatchAt!==null?1-(state.elapsedMs-state.lastMatchAt)/COMBO_WINDOW_MS:0;
     const task=pawTask(level),hint=pawHint(level,state);
     const roomForRibbon=r.y-trayMargin-statsY>=58;
+    const rush=game.rush,rules=rushRules(level,rush?.rounds),guide=rush&&rules.limit===0;
+    const spent=!!rush&&((rush.rounds??0)>=RUSH_ROUNDS||!guide&&(rush.total??0)>=rules.limit);
+    const closing=(spent||remainingTiles<=rules.finish)&&!hot;
+    const age=strike?clock-strike.at:Infinity;
+    const born=rush?.cap?rush.cap-RUSH_START_MS:Infinity;
+    const elapsed=state.elapsedMs-born;
+    const end=rush?Math.max(rush.until-born,strike?elapsed-age+returnAt:0):0;
+    const dash=!!rush?.cap&&elapsed>=0&&elapsed<end+430&&!progress.reducedMotion&&!toolAim&&state.phase==='playing';
+    const narrow=r.y-statsY<97;
+    if(dash){
+      ctx.save();ctx.fillStyle='#100919';ctx.globalAlpha=(.17+.24*Math.max(0,1-elapsed/400))*Math.min(1,(end+430-elapsed)/430);
+      ctx.fillRect(0,statsY+10,width,height-statsY);ctx.restore();
+    }
     const inScore=chain>0&&!roomForRibbon&&((task&&!(task==='combo'&&!state.paw))||objective||puzzle||level.stages.length>1);
     const score=inScore?state.combo+(r.compact?'连 ':'连 · ')+state.score:r.compact?state.score+' 分':words.score+' '+state.score;
-    text(ctx,score,width-(r.compact?61:20),statsY,12,inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
-    if(chain>0&&roomForRibbon){
+    const mini=rush&&!roomForRibbon;
+    const compactLabel=mini?hot?(skills[progress.companion]??'暴走')+' ×2 · '+Math.ceil((rush.until-state.elapsedMs)/1000)+'秒':(state.combo?state.combo+'连 · ':'')+(closing?state.score+'分':'猫爪 '+rush.charge+'/'+rules.charge):score;
+    text(ctx,compactLabel,width-(r.compact?(mini?12:61):20),statsY,12,mini||inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
+    if(!rush&&chain>0&&roomForRibbon){
       const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,5):0;
       ribbon(ctx,host.art,progress.companion,width/2,r.y-trayMargin-28,state.combo,chain,progress.reducedMotion,bounce);
-    }else if(chain>0&&!inScore&&(!task||state.paw))streak(ctx,width/2-(r.compact?21:0),statsY,state.combo,chain,progress.reducedMotion);
+    }else if(!rush&&chain>0&&!inScore&&(!task||state.paw))streak(ctx,width/2-(r.compact?21:0),statsY,state.combo,chain,progress.reducedMotion);
     if(puzzle)text(ctx,puzzle.count,width/2-(r.compact?26:0),statsY,12,courtyardInk.gold,'center',650);
     else if(objective){
       const center=width/2-(r.compact?21:0);
@@ -1068,6 +1130,26 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       tableKey=newTableKey;
     }
     ctx.drawImage(table.image,r.x-trayMargin,r.y-trayMargin);
+    if(rush){
+      if(dash)rushLight(ctx,r,elapsed,progress.companion,rush.rounds===2);
+      rushRail(ctx,host.art,progress.companion,r,rush,state.elapsedMs,state.combo,roomForRibbon,progress.reducedMotion,closing,rules.charge,spent,dash&&(narrow?'bottom':'top'));
+      if(!blocked&&!effect&&!toolAim&&coverNoticeUntil<=clock&&state.phase==='playing'){
+        if(celebration?.blast){
+          const n=celebration.batch?.length??0;
+          instruction=(n?finals[progress.companion]+' · 消掉 '+n+' 对':'留牌给你 · 连击奖励')+'  +'+(500+100*n);
+        }
+        else if(hot){
+          const perk=remaining===null?'双倍保连':'停表保连';
+          const need=(rush.need??5)-rush.steps;
+          const prompt=need>0&&need*2<=remainingTiles?'再消 '+need+' 对放'+((rush.need??5)<=3?'小招':'终结技'):state.combo+' 连击';
+          const action=(goalUntil>clock||reveal&&reveal.count>=5)&&feedback?feedback:elapsed>=6080?perk:
+            rush.rounds===2&&progress.companion>=6&&rush.assists&&need>0?
+              (progress.companion===6?'彗星蓄力':'星阵蓄力'):
+            (rush.rounds===2?'再燃':'暴走')+' · 第'+(rush.rounds===2||rules.power===2?(elapsed<3300?1:2):(elapsed<2140?1:elapsed<4030?2:3))+'波';
+          instruction=guide?perk+' · 跟着猫咪连':action+' · '+prompt;
+        }
+      }
+    }
     if(state.phase==='transition'){
       const nextStage=level.stages[state.stageIndex+1]?.label;
       text(ctx,nextStage??words.transition,width/2,r.y+r.h/2,22,'#fff2d4','center',650);
@@ -1108,14 +1190,48 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         const p=boardPoint(celebration.index,r);
         pawLift(ctx,p.x,p.y,r.cell*.33,(clock-celebration.at)/600);
       }
+      // The departing cards are painted underneath live tiles and never receive input.
+      if(dash&&celebration?.batch){
+        const t=clock-celebration.at;
+        ctx.save();
+        celebration.batch.forEach(({a,b,cat},j)=>{
+          const u=Math.min(1,t/(185+j*72));
+          if(u>=1)return;
+          const w=r.cell*(.9-.6*u*u);
+          ctx.globalAlpha=(state.selected===null?.95:.3)*(1-u*u);
+          for(const i of [a,b]){
+            const p=boardPoint(i,r);
+            tile(ctx,host.art,cat,{x:p.x-w/2,y:p.y-w/2,w,h:w},true);
+          }
+        });
+        ctx.restore();
+      }
+      if(dash&&strike&&age<hits[1]){
+        const pair=strike.pair;
+        [pair.a,pair.b].forEach((id,i)=>{
+          if(age>=hits[i])return;
+          const {x,y}=boardPoint(id,r),w=r.cell*(.88-.25*age/hits[i]);
+          ctx.save();ctx.globalAlpha=state.selected===null?.82:.32;
+          tile(ctx,host.art,pair.cat,{x:x-w/2,y:y-w/2,w,h:w},true);
+          ctx.restore();
+        });
+      }
       const selectedCover=level.number===4&&state.selected!==null?layout?.[state.selected]:undefined;
+      const down=pointers.values().next().value?.id;
       for(let i=0;i<state.board.cells.length;i++){
         const value=state.board.cells[i];if(value===null)continue;
         const position=layout?.[i],x=r.x+(position?.x??i%r.cols)*r.cell,y=r.y+(position?.y??Math.floor(i/r.cols))*r.cell;
         if(position){
           const selected=(toolAim?toolAim.pivot:state.selected)===i;
           const edge=revealedAt.get(i),age=edge?clock-edge.at:-1;
-          const lift=edge?.big&&!selected&&!progress.reducedMotion?revealLift(age):0;
+          const lift=edge&&!selected&&!progress.reducedMotion?revealLift(age)*(edge.count>=8?2.8:edge.count>=5?2.2:edge.count>=3?1.5:.6):0;
+          const holding=down==='tile-'+i&&!toolAim;
+          const press=!progress.reducedMotion&&(holding||selected&&clock-pressedAt<150);
+          if(press){
+            const u=(clock-pressedAt)/150,k=holding?.78:Math.sin(u*2*Math.PI)*(1-u);
+            const cx=x+r.cell/2,cy=y+r.cell/2;
+            ctx.save();ctx.translate(cx,cy);ctx.scale(1+.05*k,1-.13*k);ctx.translate(-cx,-cy);
+          }
           if(lift>0){
             ctx.save();ctx.translate(0,-lift);
             halo(ctx,x+r.cell/2,y+r.cell/2,r.cell*(.72+age/440),'#ffd276');
@@ -1126,6 +1242,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
           if(mark?.kind==='bag'&&!peek)hideInBag(ctx,host.art,x,y,r.cell,!face.exposed);
           else{
             drawFace!(ctx,value,x,y,position.z,face.exposed,selected);
+            if(edge&&!selected&&!progress.reducedMotion)feel.peel(ctx,x,y,r.cell,age,edge.count);
             if(mark&&mark.kind!=='bag')badge(ctx,mark,x,y,r.cell,face.exposed&&mark.group===focus?.group);
           }
           if(value===bellCat)bellSeal(ctx,x+r.cell-18,y+3);
@@ -1139,13 +1256,9 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
             const fade=progress.reducedMotion ? .85 : age<0 ? .42 : Math.max(.18,1-age/560);
             paperEdge(ctx,card,fade);
             if(edge.release&&!progress.reducedMotion)releaseBadge(ctx,state.board.puzzle!.kind,x,y,r.cell,age/530);
-            if(lift>0){
-              ctx.strokeStyle='#e8a644';ctx.lineWidth=1.4;
-              ctx.strokeRect(x+3,y+3,r.cell-6,r.cell-6);
-              glint(ctx,x+5,y+6,lift*2.2);
-            }
           }
           if(lift>0)ctx.restore();
+          if(press)ctx.restore();
           controls.push({id:face.id,label:peek?catNames[value]+'，'+face.label:face.label,pressed:selected,disabled:state.phase!=='playing'||!face.exposed,x,y,w:r.cell,h:r.cell});
           continue;
         }
@@ -1182,13 +1295,15 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       }
       for(const thread of matchThreads){
         ctx.save();
-        const t=1-(thread.until-clock)/matchThreadMs;
+        const t=1-(thread.until-clock)/(rush?210:matchThreadMs);
         if(!progress.reducedMotion)ctx.globalAlpha=Math.min(1,(thread.until-clock)/95);
-        path(thread.result,r,false,thread.combo,t);
+        const newest=thread===matchThreads[matchThreads.length-1];
+        if(rush&&!newest)ctx.globalAlpha*=.20;
+        path(thread.result,r,false,thread.combo,Math.max(0,t));
         if(!progress.reducedMotion){
           for(const id of [thread.result.a!,thread.result.b!]){
             const p=boardPoint(id,r);
-            paperLift(ctx,p.x,p.y,t,id===thread.result.a?-1:1,thread.combo);
+            feel.paperLift(ctx,p.x,p.y,t,id===thread.result.a?-1:1,thread.combo);
           }
         }
         ctx.restore();
@@ -1213,8 +1328,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         const route=findPath(state.board,a,b);
         if(route)path({kind:'hint',path:route},r,true);
       }
-      if(level.tutorial&&!lessonSeen&&!effect&&state.phase==='playing'){
-        const pair=legalPairs(state.board).find(p=>teachesRoute(p.path,state.board,level.tutorial));
+      if(level.tutorial&&(!lessonSeen||guide&&hot)&&!effect&&state.phase==='playing'){
+        const pair=legalPairs(state.board).find(p=>guide&&hot||teachesRoute(p.path,state.board,level.tutorial));
         if(pair){path({kind:'hint',path:pair.path},r,true);
           for(const index of [pair.a,pair.b]){const p=boardPoint(index,r);ctx.save();ctx.strokeStyle=color.ochre;ctx.lineWidth=2;ctx.strokeRect(p.x-r.cell/2+1,p.y-r.cell/2+1,r.cell-2,r.cell-2);ctx.restore();}
         }
@@ -1222,13 +1337,35 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       }
       if(layout && level.number===4 && state.matchCount===0)
         instruction??='先连露出来的猫';
+      const targets=strike?[strike.pair.a,strike.pair.b].map(i=>boardPoint(i,r)):[];
+      if(hot&&game.aim&&!toolAim&&!effect){
+        ctx.save();
+        const side=r.cell*.91;
+        for(const i of [game.aim.a,game.aim.b]){
+          const p=boardPoint(i,r);
+          ctx.strokeStyle='#8f482b';ctx.lineWidth=4;
+          ctx.strokeRect(p.x-side/2,p.y-side/2,side,side);
+          ctx.strokeStyle='#ffef88';ctx.lineWidth=2;
+          ctx.strokeRect(p.x-side/2,p.y-side/2,side,side);
+          pawStrike(ctx,p.x+side*.32,p.y-side*.32,r.cell*.33,.4);
+        }
+        ctx.restore();
+      }
+      if(dash){
+        drawDash(ctx,host.art,progress.companion,r,elapsed,narrow,end,age,targets,
+          state.selected!==null||!!strike&&age>75&&matchThreads.some(m=>m.until-210>strike!.at),
+          celebration?.blast?{...boardPoint(celebration.index,r),u:(clock-celebration.at)/600,again:rush?.rounds===2,
+            points:celebration.batch?.flatMap(({a,b})=>[boardPoint(a,r),boardPoint(b,r)])??[]}:undefined);
+      }else if(age<420&&!toolAim&&progress.reducedMotion){
+        for(const p of targets)pawStrike(ctx,p.x,p.y,r.cell,.45);
+      }
       if(state.phase==='reshuffling'){
         ctx.fillStyle='#101827a6';ctx.fillRect(r.x,r.y,r.w,r.h);
         const message={x:r.x+12,y:r.y+r.h/2-23,w:r.w-24,h:46};
         courtyardPanel(ctx,message);
         text(ctx,words.shuffle,width/2,r.y+r.h/2,17,courtyardInk.cream,'center',650);
       }else if(instruction){
-        const y=Math.min(r.y+r.h+33,height-bottom-(height<650?66:82));
+        const y=Math.min(r.y+r.h+(dash&&narrow?37:33),height-bottom-(height<650?63:82));
         text(ctx,instruction,width/2,y,14,blocked||coverNoticeUntil>clock?courtyardInk.alert:courtyardInk.cream,'center',650);
       }
     }
@@ -1237,32 +1374,36 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const id=progress.companion;
     const leap=playing&&celebration?.stamp&&!progress.reducedMotion?
       {t:(clock-celebration.at)/600,aim:boardPoint(celebration.index,r).x/width}:undefined;
-    const cue=playing?leap??cues.pose(id,state):undefined;
+    const cue=playing&&!dash?leap??cues.pose(id,state):undefined;
+    function companion(w:number){
+      const r={x:tools?9:18,y:footer,w,h:46};
+      courtyardPanel(ctx,r);
+      const size=Math.min(w,height<650?50:63);
+      const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,height<650?5:9):0;
+      const spot={x:r.x+(tools?(w-size)/2:0),y:footer+44-size-bounce,w:size,h:size};
+      if(playing&&finalPairs&&remainingTiles<=6&&!dash&&!progress.reducedMotion){
+        feel.ready(ctx,spot,remainingTiles/2,clock);
+        const crouch=5+2*Math.sin(clock/170);
+        spot.y+=crouch;spot.h-=crouch;
+      }
+      if(!cue||!actionCat(ctx,host.art,id,spot,cue.t,progress.reducedMotion,cue.aim,currentStage))
+        courtyardCat(ctx,host.art,id,spot);
+      if(!tools)text(ctx,'猫咪',106,footer+23,15,courtyardInk.cream,'center',650);
+      controls.push({id:'cats',label:'猫咪',...r,disabled:!playing});
+    }
     if(toolAim){
       const w=(width-46)/2;
       add('tool-cancel','取消',{x:18,y:footer,w,h:46},false,false,16);
       add('tool-confirm','确认清除',{x:28+w,y:footer,w,h:46},true,!toolAim.tiles.length,16);
     }else if(tools){
-      const w=(width-56)/3,disabled=!playing||!!state.toolUsed;
-      add('tool-bomb','炸弹',{x:18,y:footer,w,h:46},false,disabled,15,true);
-      add('tool-cat-clear','同款清除',{x:28+w,y:footer,w,h:46},false,disabled,15,true);
-      const r={x:38+2*w,y:footer,w,h:46},label=used?'提示已用':words.hint;
-      if(cue&&host.art.actions){
-        courtyardButton(ctx,r,'',15,used);
-        const size=Math.min(48,(w-43)/(id===5||id===0?1.25:1));
-        actionCat(ctx,host.art,id,{x:r.x+3,y:footer+42-size,w:size,h:size},cue.t,progress.reducedMotion,cue.aim,currentStage);
-        text(ctx,used?'已用':words.hint,r.x+w-23,footer+23,15,courtyardInk.cream,'center',650);
-        controls.push({id:'hint',label,...r,disabled:used});
-      }else add('hint',label,r,true,used||!playing,15);
+      const catW=Math.min(72,width*.175),w=(width-36-catW)/3,disabled=!playing||!!state.toolUsed;
+      companion(catW);
+      const button=(i:number)=>({x:15+catW+(w+6)*i,y:footer,w,h:46});
+      add('tool-bomb','炸弹',button(0),false,disabled,14,true);
+      add('tool-cat-clear','同款清除',button(1),false,disabled,14,true);
+      add('hint',used?'提示已用':words.hint,button(2),true,used||!playing,14);
     }else{
-      const catSize=height<650?49:63;
-      courtyardPanel(ctx,{x:18,y:footer,w:126,h:46});
-      const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,height<650?6:10):0;
-      const spot={x:18,y:footer+44-catSize,w:catSize,h:catSize};
-      if(!cue||!actionCat(ctx,host.art,id,spot,cue.t,progress.reducedMotion,cue.aim,currentStage))
-        courtyardCat(ctx,host.art,id,{...spot,x:18+bounce*.55,y:spot.y-bounce});
-      text(ctx,'猫咪',106,footer+23,15,courtyardInk.cream,'center',650);
-      controls.push({id:'cats',label:'猫咪',x:18,y:footer,w:126,h:46});
+      companion(126);
       add('hint',used?'提示已用':words.hint,{x:width-137,y:footer,w:119,h:46},true,used||!playing,17);
     }
     if(state.phase==='timeout')timeout();
@@ -1416,14 +1557,14 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(level.number===140&&!game.state.dailyReview){finaleScreen(false);return;}
     drawCourtyard('result',level.chapter);
     const {bellCat,goal}=level.stages[game.state.stageIndex],foundBell=bellCat!==undefined;
-    const bestReveal=game.state.bestReveal??0;
+    const bestReveal=game.state.peakReveal??0;
     const cat=game.state.companionAtStart;
     const due=pendingMemory(cat),light=lightingAt(level.number);
     const memory=due?.level!==level.number && (light>=0||gift||foundBell||[6,9,15,24,35,50].includes(level.number)||goal?.kind==='dismantle'||recruitMilestones.includes(level.number))?undefined:due;
     const award=pageFor(level.number),age=clock-finishAt,still=progress.reducedMotion;
     if(award!==undefined&&!still&&host.art[roomKeys[award]])roomAir(ctx,award+1,width,height,age,false);
     courtyardTitle(ctx,gift?words.gifted:level.number===140?'再访篇完成':foundBell?'风铃找回来了':goal?copyForGoal(goal).done:words.win,width/2,top+43,Math.min(width*.094,39));
-    text(ctx,'第 '+level.number+' 关完成',width/2,top+82,14,courtyardInk.dim);
+    feel.victory(ctx,width,top+82,level.number,game.state,still?999:age,award!==undefined||!!pawTask(level));
     for(let i=0;i<3;i++){
       const earned=i<rating,x=width/2+(i-1)*35;
       const pop=still||!earned?0:hop(age-180-i*110,3);
@@ -1455,7 +1596,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const hero={x:(width-size)/2-(roomReward?size*.14:0),y:catY,w:size,h:size};
     contact(ctx,hero.x+size/2,catY+size-3,size*.47,size*.058);
     if(!progress.reducedMotion&&age<820){
-      gather(ctx,host.art,table,finalCat,hero,age,roomReward);
+      feel.gather(ctx,host.art,table,finalCat,hero,age,roomReward);
     }
     const actAge=Math.min(age,clock-encoreAt);
     const bounds={...hero};
@@ -1463,15 +1604,18 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const leap=winner===0||winner===5;
     const actSize=size*(leap?.87:winner===7?.94:.98);
     const pose={x:hero.x+(size-actSize)/2-(roomReward&&leap?size*.07:0),y:hero.y+size-actSize,w:actSize,h:actSize};
+    ctx.save();
+    if(!still&&age<560&&finalCat!==undefined)feel.pounce(ctx,hero,age);
     if(still&&winner!==7||!actionCat(ctx,host.art,winner,pose,actAge/(winner===7?1560:1160),still,.74)){
       if(!still)hero.y-=hop(actAge-(host.art.actions?1160:60),6);
       // The atlas leaves a strip of clear paper below the toes. The orange side pose does not.
       if(winner&&host.art.courtyardCats)hero.y+=size*.076;
       courtyardCat(ctx,host.art,winner,hero,still?0:blink(winner,age));
     }
+    ctx.restore();
     if(!still&&encoreAt>=0)petDetail(ctx,winner,clock-encoreAt,width/2-size*.38,catY+size*.36,false);
     if(roomReward)paintPrize(ctx,host.art,width/2+size*.42,catY+size,size,foundBell,goal);
-    scoreSlip(ctx,host.art,finalCat,width/2,sy,age,still);
+    feel.scoreSlip(ctx,host.art,finalCat,width/2,sy,age,still);
     text(ctx,words.score+'  '+game.state.score,width/2,sy,23,courtyardInk.cream,'center',650);
     const nextBasket=level.number===8&&progress.growth.cleared===8?'再过一关，给猫摆上'+decorations[2]:'';
     const resultLine=(level.number===9&&!progress.owned.includes(1)?'睡篮已摆好 · 第 20 关花花来作伴':rewardText==='日券 ×1'&&progress.growth.cleared<40?'招募券已存好，第 40 关可用':rewardText.includes('章券')&&progress.growth.cleared<40?
@@ -1489,7 +1633,6 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     else if(bestMessage&&rewardText)text(ctx,bestMessage,width/2,sy+48,12,courtyardInk.gold);
     else if(starTarget(level,rating))text(ctx,starTarget(level,rating),width/2,sy+48,12,courtyardInk.gold);
     else if(nextBasket&&rewardText)text(ctx,nextBasket,width/2,sy+48,12,courtyardInk.gold);
-    else if(bestReveal)text(ctx,'一次最多揭开 '+bestReveal+' 张',width/2,sy+(resultLine?48:29),12,courtyardInk.gold);
     const nextLabel=game.state.dailyReview?(growthToday().dailyGranted?words.home:'再重温一关'):
       gift?'和花花一起连':level.number===72?!rewardRoomVisited?'去屋顶看星星':'开启再访篇':level.number===140?'回猫屋看看':words.next;
     const roomFirst=!rewardRoomVisited&&!game.state.dailyReview&&(foundBell||level.number===24);
@@ -1568,7 +1711,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   function catsScreen(){
     drawMenu();
     const bound=game?.state.phase!=='won'?game?.state.companionAtStart:undefined;
-    heading(words.cats,bound!==undefined&&bound!==progress.companion?'本局回忆记给'+catNames[bound]+'，新局跟随选中猫':catNames[progress.companion]+' · '+catActs[progress.companion]);
+    const skill=skills[progress.companion];
+    heading(words.cats,bound!==undefined&&bound!==progress.companion?skill+' · 本局回忆记给'+catNames[bound]:skill+' · '+catActs[progress.companion]);
     link('album','旅行册 ›',{x:width-91,y:top+11,w:83,h:44});
     const gap=10,w=(width-54)/2,h=Math.min(163,(height-top-bottom-184)/4),start=top+92;
     const upcoming=catNames.findIndex((_,i)=>!progress.owned.includes(i as CatId));
@@ -1582,7 +1726,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const next=index===upcoming;
       const memories=countMemories(progress.memories,id);
       portrait(ctx,host.art,r,id,owned,next,current,name,label,memories);
-      controls.push({id:'cat:'+id,label:name+' '+label+(owned?'，回忆 '+memories+'/3，'+catActs[id]:''),...r,disabled:!owned,pressed:current});
+      controls.push({id:'cat:'+id,label:name+' '+label+(owned?'，'+skills[id]+'，回忆 '+memories+'/3，'+catActs[id]:''),...r,disabled:!owned,pressed:current});
     });
     const slot=(width-44)/3;
     link('back','返回',{x:22,y:height-bottom-53,w:slot,h:44});
@@ -1970,6 +2114,9 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const before=context();
       advance(now);
       if(before===context() && controls.some(c=>c.id===id&&!c.disabled))activate(id);
+    },
+    invalidateSurfaces(){
+      backdrop=undefined;table=undefined;drawFace=undefined;
     },
     resize(w:number,h:number,safeTop=12,safeBottom=12){
       if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return false;
