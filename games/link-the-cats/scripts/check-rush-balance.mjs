@@ -21,7 +21,7 @@ function trial(l,seed,speed,on,cat){
     assert.ok(!reserved.has(a)&&!reserved.has(b)&&before.cells[a]!==bellCat);
     for(const i of reserved)assert.equal(isExposed(before,i),isExposed(s.board,i));
     if(goal)assert.equal(visibleGoalMask(before,goal),visibleGoalMask(s.board,goal));
-    assert.ok(tileCount(s.board)>=6&&legalPairs(s.board).length);
+    assert.ok(tileCount(s.board)>=(l.number===1?4:6)&&legalPairs(s.board).length);
     assert.equal(s.rush.total,help);
   }
   while(s.phase!=='won'&&s.phase!=='timeout'){

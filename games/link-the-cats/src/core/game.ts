@@ -13,17 +13,17 @@ export function rushRules(level:LevelDefinition,rounds=0){
   const n=level.number,pairs=level.stages[0].witness.length;
   return {
     charge:n===1?2:n===2?5:n===3?6:n===4?10:rounds&&pairs>=30?6:pairs<32?12:14,
-    finish:n===1?0:n<=3?8:n===4?12:14,
-    power:n===1?0:pairs<30?2:3,
-    limit:n===1?0:Math.min(Math.floor(pairs/4),pairs<20?3:pairs<30?5:pairs<40?8:11),
+    finish:n===1?4:n<=3?8:n===4?12:14,
+    power:n===1?1:pairs<30?2:3,
+    limit:Math.min(Math.floor(pairs/4),pairs<20?3:pairs<30?5:pairs<40?8:11),
   };
 }
 
 // Times mark the start of the warning, never the removal itself.
 const waves=[[180,3300],[180,2140,4030]];
-// The player owns the last three pairs, marked cards and every goal reveal.
+// The four-pair tutorial reserves two pairs. Other boards reserve three.
 function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|null,focus?:CatId){
-  if(tileCount(board)<=6)return;
+  if(tileCount(board)<=(level.number===1?4:6))return;
   const {witness,goal,bellCat}=level.stages[0];
   const protectedIds=new Set(board.puzzle?.groups.flat());
   for(const id of goal?.tiles??[])protectedIds.add(id);
@@ -316,7 +316,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if(left<=0||rush.steps>=need||rush.assists>=power)return;
       // Leave room for the remaining touches, at least one impact and the last three.
       if(rush.assists&&tileCount(state.board)/2<=4+need-rush.steps){aim=undefined;return}
-      const due=waves[power-2][rush.assists];
+      const due=power===1?180:waves[power-2][rush.assists];
       if(now<rush.until-RUSH_START_MS+due)return;
       const pair=helpPair(state.board,level,companion,state.selected,rush.focus);
       if(!pair){aim=undefined;retryAt=now+160;return}
@@ -368,7 +368,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       state.rush=rush;
       const now=state.elapsedMs;
       const need=rush.need??5;
-      if(hot&&rules.limit&&rush.steps<need&&++rush.steps===need){
+      if(hot&&rules.power>1&&rush.steps<need&&++rush.steps===need){
         result.blast=true;
         state.score+=500;
         aim=undefined;

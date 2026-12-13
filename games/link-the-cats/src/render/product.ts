@@ -1088,8 +1088,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const chain=state.combo>=3&&state.lastMatchAt!==null?1-(state.elapsedMs-state.lastMatchAt)/COMBO_WINDOW_MS:0;
     const task=pawTask(level),hint=pawHint(level,state);
     const roomForRibbon=r.y-trayMargin-statsY>=58;
-    const rush=game.rush,rules=rushRules(level,rush?.rounds),guide=rush&&rules.limit===0;
-    const spent=!!rush&&((rush.rounds??0)>=RUSH_ROUNDS||!guide&&(rush.total??0)>=rules.limit);
+    const rush=game.rush,rules=rushRules(level,rush?.rounds),guide=level.number===1;
+    const spent=!!rush&&((rush.rounds??0)>=RUSH_ROUNDS||(rush.total??0)>=rules.limit);
     const closing=(spent||remainingTiles<=rules.finish)&&!hot;
     const age=strike?clock-strike.at:Infinity;
     const born=rush?.cap?rush.cap-RUSH_START_MS:Infinity;
@@ -1146,7 +1146,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
             rush.rounds===2&&progress.companion>=6&&rush.assists&&need>0?
               (progress.companion===6?'彗星蓄力':'星阵蓄力'):
             (rush.rounds===2?'再燃':'暴走')+' · 第'+(rush.rounds===2||rules.power===2?(elapsed<3300?1:2):(elapsed<2140?1:elapsed<4030?2:3))+'波';
-          instruction=guide?perk+' · 跟着猫咪连':action+' · '+prompt;
+          instruction=guide?(rush.assists?'猫咪帮消 1 对 · '+perk:remainingTiles>4?'猫咪出爪 · 你接着连':perk+' · 跟着猫咪连'):action+' · '+prompt;
         }
       }
     }
@@ -1328,7 +1328,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         const route=findPath(state.board,a,b);
         if(route)path({kind:'hint',path:route},r,true);
       }
-      if(level.tutorial&&(!lessonSeen||guide&&hot)&&!effect&&state.phase==='playing'){
+      if(level.tutorial&&(!lessonSeen||guide&&hot&&remainingTiles<=4)&&!effect&&state.phase==='playing'){
         const pair=legalPairs(state.board).find(p=>guide&&hot||teachesRoute(p.path,state.board,level.tutorial));
         if(pair){path({kind:'hint',path:pair.path},r,true);
           for(const index of [pair.a,pair.b]){const p=boardPoint(index,r);ctx.save();ctx.strokeStyle=color.ochre;ctx.lineWidth=2;ctx.strokeRect(p.x-r.cell/2+1,p.y-r.cell/2+1,r.cell-2,r.cell-2);ctx.restore();}

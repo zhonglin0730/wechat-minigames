@@ -91,6 +91,20 @@ async function scenes(width,height){
     await page.screenshot({path:resolve(dir,file)});
     pictures.push(file);
   };
+  if(width<=390){
+    await page.goto(new URL('/?level=1',url).href);
+    await page.waitForFunction(()=>window.__linkGame?.controls.length);
+    for(const i of [6,7]){await tap(page,'tile-'+i);await step(20)}
+    for(let i=1;i<=14;i++){
+      await step(50);
+      if(i===5||i===13)await capture('first-rush-'+(20+i*50));
+    }
+    const run=(await state(page)).run;
+    assert.equal(run.rush.total,1);
+    assert.equal(run.matchCount,2);
+    assert.equal(run.board.cells.filter(x=>x!==null).length,4);
+    assert.equal(run.combo,1);
+  }
   if(width===390)for(const [b,count] of [[5,4],[19,8]]){
     await page.goto(new URL('/?level=2',url).href);
     await page.waitForFunction(()=>window.__linkGame?.controls.length);

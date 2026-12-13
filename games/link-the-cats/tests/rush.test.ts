@@ -5,7 +5,29 @@ import {legalPairs,randomFrom,tileCount,isExposed} from '../src/core/board.ts';
 import {createGame,visibleGoalMask,rushRules} from '../src/core/game.ts';
 import {freshProgress,loadProgress} from '../src/platform/store.ts';
 
-test('140 关均可攒爪，首关只引导，至少 75% 亲手消，重新进入不重置',()=>{
+test('首关只抓一次，预警时让出玩家点中的同款，快手先消则保留最后两对',()=>{
+  for(const quick of [false,true]){
+    const game=createGame(getLevel('1')!,'ltc-1');
+    game.select(6,true);
+    assert.equal(game.select(7,true).frenzy,true);
+    game.advance(180);game.assist();
+    const {a,b}=game.aim!;
+    game.select(a,true);
+    if(quick)game.select(b,true);
+    game.advance(320);assert.equal(game.assist(),undefined);
+    game.advance(400);
+    const hit=game.assist();
+    assert.equal(!!hit,!quick);
+    if(!quick){
+      assert.equal(game.state.selected,a);
+      assert.notEqual(game.state.board.cells[b],null);
+    }
+    assert.equal(tileCount(game.state.board),4);
+    game.advance(1200);assert.equal(game.assist(),undefined);
+  }
+});
+
+test('140 关均可攒爪，首关示范一次帮消，至少 75% 亲手消，重新进入不重置',()=>{
   const levels=[...campaignLevels,...journeyLevels];
   assert.equal(levels.length,140);
   for(const level of levels){
@@ -36,7 +58,7 @@ test('140 关均可攒爪，首关只引导，至少 75% 亲手消，重新进�
     assert.ok(g.rush!.rounds!<=2);
     assert.equal(g.state.phase,'won',level.id);
     assert.ok(helped<=rules.limit);
-    if(level.number===1)assert.equal(helped,0);
+    if(level.number===1)assert.equal(helped,1);
   }
 });
 
