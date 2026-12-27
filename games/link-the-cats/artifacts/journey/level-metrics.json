@@ -1,0 +1,2195 @@
+{
+  "kind": "journey-offline-witness-and-playout",
+  "seed": 4281123,
+  "passed": true,
+  "levels": 68,
+  "scope": "完整清盘见证与每关50种独立确定种子随机策略、短路线、读序策略；非所有可达状态穷举，不测量真人时长。",
+  "completedRuns": 3536,
+  "uniqueNewShapes": 68,
+  "mirroredRepeats": 0,
+  "longestRepeatedShapeRun": 1,
+  "limits": {
+    "maximumSampledDeadlockRate": 0.3,
+    "maximumAdjacentDeadlockRateChange": 0.25
+  },
+  "maximumSampledDeadlockRate": 0.28846153846153844,
+  "maximumAdjacentDeadlockRateChange": 0.17307692307692307,
+  "rows": [
+    {
+      "id": "journey-1",
+      "number": 73,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 281600,
+      "secondsPerPair": 6.4,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "d52081e80dbc7e3ec1d2a33858bcf76d9de59b2b17af0fe0ab60deb4c36652ae",
+      "contentHash": "945148df8d8c3a7f07768be8b25b19ea54c15cb1cdd2acce52f9362f2cb4399a",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-2",
+      "number": 74,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 281400,
+      "secondsPerPair": 6.395454545454545,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 67,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "c3d501467904e81a066b0dfe195c40575d0368763f32ecbc5bb5473ee6d4e328",
+      "contentHash": "a0b6574b8d265694326c52039699486c3f178a002878cac7a2b7c8b956f018f0",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 15,
+      "deadlocks": 16,
+      "sampledDeadlockRate": 0.28846153846153844
+    },
+    {
+      "id": "journey-3",
+      "number": 75,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 281100,
+      "secondsPerPair": 6.388636363636365,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "0f264cf601ae3829adb71a1e450bf20233e64396d03672bf1e4c2e4cbf6f374c",
+      "contentHash": "9f19ddb3a23bbcdeeb2d697f169615c5fd103de111366f4c969969ea78de4f98",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 13,
+      "deadlocks": 13,
+      "sampledDeadlockRate": 0.25
+    },
+    {
+      "id": "journey-4",
+      "number": 76,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 280900,
+      "secondsPerPair": 6.384090909090909,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 66,
+      "goal": {
+        "kind": "reveal",
+        "tiles": [
+          0,
+          10,
+          16
+        ]
+      },
+      "goalMoments": [
+        5,
+        13,
+        19
+      ],
+      "geometryHash": "3597ad5d3df609661d9a7505799a0a7b5584ac85ad10d3e7305038f7e250fc9e",
+      "contentHash": "a7a17e8d0eb5d3728560c027d65bf88a6d9b24e98fcf370d7bd14633daea5d27",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-5",
+      "number": 77,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 280700,
+      "secondsPerPair": 6.379545454545454,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "f3f498720642a59e39f167846bb5bb830c3fa2c542bdf98fc7be99246fa97c37",
+      "contentHash": "f1625f575b55b6762e19937ab4a67776cee614ad0c7c74b8b3cef5c19ecc0704",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-6",
+      "number": 78,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 280500,
+      "secondsPerPair": 6.375,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "16ab5e559e5f719321504daae6593c0d76e685ba94dd427d56dd06b4852703b5",
+      "contentHash": "13e0e1ced39b11eeee31543c4e379d442b0a056406dba90f09ed97c0a03b0bf7",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 7,
+      "deadlocks": 7,
+      "sampledDeadlockRate": 0.1346153846153846
+    },
+    {
+      "id": "journey-7",
+      "number": 79,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 280200,
+      "secondsPerPair": 6.368181818181818,
+      "openingPairs": 5,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "badb6afe8931f26efa138a347ef33905f0cebe3f7014a873f9fc41332eb472b5",
+      "contentHash": "3e03be8c08bee792318b3d0b065122c7966f2a4419cb33bb61e7999233de880d",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-8",
+      "number": 80,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 280000,
+      "secondsPerPair": 6.363636363636363,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": {
+        "kind": "collect",
+        "tiles": [
+          0,
+          27
+        ]
+      },
+      "goalMoments": [
+        18,
+        27
+      ],
+      "geometryHash": "046e272bf6faae213a46ab2df70d869adb2f94b83415f82241d17a43b3e364f5",
+      "contentHash": "462a7bfe92da80572ea473e87df3855cc2431ce72ddb26a5c884ec60a86aeac0",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 12,
+      "deadlocks": 12,
+      "sampledDeadlockRate": 0.23076923076923078
+    },
+    {
+      "id": "journey-9",
+      "number": 81,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 279800,
+      "secondsPerPair": 6.359090909090909,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "5833ae173de551c72c7af9699dcb08a3151bcddfd5e5ee3f5148c4be4abcb7f9",
+      "contentHash": "7acf88e67dd17094784ae32bd3d5bae578c3190a5cbb94c93af9dce730451693",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-10",
+      "number": 82,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 279500,
+      "secondsPerPair": 6.3522727272727275,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "17b732a5d2da61a95133cc1cb2f6e45cf17c69d9dda913b48c8d64a50a75ce1a",
+      "contentHash": "a50f673103ae0f1258288927232a8e1767f80e075df0c1cb08ba23fc8b35e18c",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-11",
+      "number": 83,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 279300,
+      "secondsPerPair": 6.347727272727273,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "7d9a87d70f1327bffb9cde4090225e28808626ad9dc7556b00c88550fdb43c1f",
+      "contentHash": "02ea87912007c66e5ff0f8d6488a2dbbded3e925be34a765c1b3c8bca7976949",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-12",
+      "number": 84,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 279100,
+      "secondsPerPair": 6.343181818181819,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": {
+        "kind": "dismantle",
+        "tiles": [
+          0,
+          3,
+          33,
+          36,
+          16,
+          18
+        ]
+      },
+      "goalMoments": [
+        7,
+        16,
+        19,
+        29,
+        37,
+        39
+      ],
+      "geometryHash": "ce268ce908f9c1374b91f1d8fd38a0baac51d2e8d960aade24183dd9a7b99e74",
+      "contentHash": "177681aa8b9e006c56c0da7523eaa26847ab683964db8442e71ae79ac722b139",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-13",
+      "number": 85,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 278800,
+      "secondsPerPair": 6.336363636363637,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "58d3da5d9e508948876a99e83134e6718effff8b2318b75c181d2a81ec385e18",
+      "contentHash": "1cbd89b3c65bc419efecd55d8f550e3e52f36febc3b1bd9f71fa658d35fd9e34",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 4,
+      "deadlocks": 4,
+      "sampledDeadlockRate": 0.07692307692307693
+    },
+    {
+      "id": "journey-14",
+      "number": 86,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 278600,
+      "secondsPerPair": 6.331818181818182,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 65,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "5099a2060389bb8e0fc63b7f2badbff03fe2de905855b4a35a3980d2815a7e24",
+      "contentHash": "e9a90dc176996c4173b7b70073131ceb05393cfa5ebb550546083bda6781d448",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 7,
+      "deadlocks": 7,
+      "sampledDeadlockRate": 0.1346153846153846
+    },
+    {
+      "id": "journey-15",
+      "number": 87,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 278400,
+      "secondsPerPair": 6.327272727272727,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "e20822e1d6e4bafa9d599ce6f8786bd23605550449e724da69618fbb049eac1f",
+      "contentHash": "b32e446774479c9b201e0199c11a5eb3c97e807436280adb2b8294ad9b1340fd",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-16",
+      "number": 88,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 278200,
+      "secondsPerPair": 6.322727272727272,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": {
+        "kind": "reveal",
+        "tiles": [
+          4,
+          7,
+          17
+        ]
+      },
+      "goalMoments": [
+        7,
+        14,
+        24
+      ],
+      "geometryHash": "b15e36edfa0b50e30e2b1504fa1f58fc403fba4cb4856acf17b3fa8bc2fb941f",
+      "contentHash": "ae04269103f99832fcd9470613681cb85485c31a61688b6a487ea3ff556eb055",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 3,
+      "deadlocks": 3,
+      "sampledDeadlockRate": 0.057692307692307696
+    },
+    {
+      "id": "journey-17",
+      "number": 89,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 277900,
+      "secondsPerPair": 6.3159090909090905,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 67,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "b87b702fbcc36266153f235e0c2b77d3af9eac073f064464f40d0f630116fb22",
+      "contentHash": "bbc0b111786667fc98738ceb1d3ddb86fe68e40df0d0272e603152290ce9a1d6",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-18",
+      "number": 90,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 277700,
+      "secondsPerPair": 6.3113636363636365,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "be0f2087801996a61899b4d81570494f953f8c012add5268f966426ae0b76241",
+      "contentHash": "e17af1bfc51c9099e2734fa5b6682049216cdfe3a8db05eeeac982877929f867",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-19",
+      "number": 91,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 277500,
+      "secondsPerPair": 6.306818181818182,
+      "openingPairs": 10,
+      "longestSameRun": 2,
+      "covered": 68,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "a4bbbc3555308125b62cd3810459c71ea8b06685e5befabccbe82fd3705d9be0",
+      "contentHash": "af5db7ceff0c1da49ef6f7ac3f943a7f7710d5c7fc1d6dcb787228b48c769ac3",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-20",
+      "number": 92,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 277200,
+      "secondsPerPair": 6.3,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 65,
+      "goal": {
+        "kind": "collect",
+        "tiles": [
+          6,
+          11
+        ]
+      },
+      "goalMoments": [
+        11,
+        28
+      ],
+      "geometryHash": "9efee57336de1b783e0e012e7bbb5bb0b69a82a59bd7e1fadd9ddd25d0f84bb0",
+      "contentHash": "8e02c171470cba956acac0c8c2df66f8a8e951557e5eacbd830866428ee1d5d4",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 2,
+      "deadlocks": 2,
+      "sampledDeadlockRate": 0.038461538461538464
+    },
+    {
+      "id": "journey-21",
+      "number": 93,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 277000,
+      "secondsPerPair": 6.295454545454546,
+      "openingPairs": 5,
+      "longestSameRun": 2,
+      "covered": 68,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "30833b90796874d50b95c50c6f509efb1e912bd0df085f6d018673848cc644fb",
+      "contentHash": "b5e4ba392c2757aa33b03e39c23a9279dfbe0eb61c4f66b2d4841abdc19177b0",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-22",
+      "number": 94,
+      "cards": 88,
+      "minimumMatches": 44,
+      "layers": [
+        44,
+        28,
+        16
+      ],
+      "timeLimitMs": 276800,
+      "secondsPerPair": 6.290909090909091,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "47193c127f7c7c43cd217da54bfb180fd25d437e35b3ddd5ca9ed52e6294dc00",
+      "contentHash": "d0d7aa9d6e151630b26ce14ddb93288a74f900eb15e9d0504190970ddbd87033",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-23",
+      "number": 95,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 282800,
+      "secondsPerPair": 6.2844444444444445,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "e289a8d40ef07a212be093d92376edb1ca697bffaa79f60c1bce0dd5a54e2396",
+      "contentHash": "3dcaa3cc5940290ebad17b343162b14d8883d6bb1b4ca0641df3863923d912a6",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-24",
+      "number": 96,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 282600,
+      "secondsPerPair": 6.28,
+      "openingPairs": 5,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": {
+        "kind": "dismantle",
+        "tiles": [
+          6,
+          14,
+          36,
+          28,
+          23,
+          45
+        ]
+      },
+      "goalMoments": [
+        14,
+        16,
+        25,
+        32,
+        38,
+        40
+      ],
+      "geometryHash": "4b9089d2bddb8abca65a3c759c0876716c8bb76d5fd145a109c5e0b67eb085d3",
+      "contentHash": "3a710cc0eba9d94c67556ed46866671bdc6aedd1903add5646eed6e315223853",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-25",
+      "number": 97,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 282400,
+      "secondsPerPair": 6.275555555555555,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "50698ed2e4a8a6b80633d922382463977be487e3f7b6cfe2f6d89e669f09a959",
+      "contentHash": "b98c91696d6ad4a69ce54b30ab09f690995938a9150c12499bcf51e1339a3443",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-26",
+      "number": 98,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 282100,
+      "secondsPerPair": 6.268888888888889,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "2f6091070113eb479e47c0dcd22fe3966b9569a1249df0872517514d9dd2aa23",
+      "contentHash": "a333d280dae3d18258e545733ad341276a02309a1a6f2bce3933f2c3c25936d9",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-27",
+      "number": 99,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 281900,
+      "secondsPerPair": 6.264444444444444,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "97a3c1c90d559aebbbff1d00109dca9a663a121e1269cdae8842f9dddd2133c3",
+      "contentHash": "e40aae41007a0812bd4b64aca3a34cf21f012bb1102e4a25da172f2fe9665492",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-28",
+      "number": 100,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 281700,
+      "secondsPerPair": 6.26,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": {
+        "kind": "reveal",
+        "tiles": [
+          17,
+          6,
+          42
+        ]
+      },
+      "goalMoments": [
+        4,
+        21,
+        24
+      ],
+      "geometryHash": "ad52a333f2bbb728d69755080c10cb9f113a89d0212b3c28d353cf2ee9fbd909",
+      "contentHash": "f8b50fe6c80dca8d7d219ccd03d4965555a9bf4fa3efe4d409a926399b3993d0",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-29",
+      "number": 101,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 281400,
+      "secondsPerPair": 6.253333333333333,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "d54bc59bc26cb7ad3f81895aada73763719a1b68d48c9dcbd40cb822e22d098f",
+      "contentHash": "23fe8632f60b2bfbe5d75a0f29cb646edf455e11cd1ec1f540e0403725ecdbcf",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-30",
+      "number": 102,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 281200,
+      "secondsPerPair": 6.248888888888889,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 75,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "85c90fe92ee97f2bbec69228b291bc85c65866be227cf2c98e030266eb76ee47",
+      "contentHash": "418eef6802a47a99bdde31f3e06c480c27679338de951f904a74f09c21a3022e",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-31",
+      "number": 103,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 280900,
+      "secondsPerPair": 6.242222222222222,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "10aad39cb1a1484fc6d7b60f93f5d0eb7815f61c840a0d1b28648d2af638f874",
+      "contentHash": "c1130bfe4c4f89f787b1794712caaa3c52f18dcac9ccde328d7a8bf14d373d60",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 12,
+      "deadlocks": 12,
+      "sampledDeadlockRate": 0.23076923076923078
+    },
+    {
+      "id": "journey-32",
+      "number": 104,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 280700,
+      "secondsPerPair": 6.237777777777778,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 68,
+      "goal": {
+        "kind": "collect",
+        "tiles": [
+          12,
+          39
+        ]
+      },
+      "goalMoments": [
+        19,
+        21
+      ],
+      "geometryHash": "27f90f588f8f1bedd9ebcb5b192b20076301294d09d09ed1cf6b32670dad9424",
+      "contentHash": "8eae0faf5da2e05279ceda326054e4026bc0c3e3525304cdb9dcded1f22aea78",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-33",
+      "number": 105,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 280500,
+      "secondsPerPair": 6.233333333333333,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "54b48e1dd64ae7b5be403b987f0e47343f6f08e164fabdf559ddf7917bc5bf34",
+      "contentHash": "345b12177d1ffdef9aa0d8c89dd820598858e27a517c4310a9d1f6ce627c6d02",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-34",
+      "number": 106,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 280200,
+      "secondsPerPair": 6.226666666666667,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "65548e3101a234bc747a8b4a301501d70bd94854274b72eda2edcfe2f9da9ea8",
+      "contentHash": "32a584ec508eff711f3810e142fef9a1a1d45d12b9b623ef65982c6044c97fac",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-35",
+      "number": 107,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 280000,
+      "secondsPerPair": 6.222222222222222,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "4b7ab1abacb76eff2e343b50d0558cc4a81cd9fa3b942331aab7847b1b8699ca",
+      "contentHash": "17bc9edfccbbe463a6f9a8ae4838f9b27d1c699b90aa7c0d818aa21515cf7e96",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-36",
+      "number": 108,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 279800,
+      "secondsPerPair": 6.217777777777778,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": {
+        "kind": "dismantle",
+        "tiles": [
+          44,
+          23,
+          4,
+          13,
+          22,
+          0
+        ]
+      },
+      "goalMoments": [
+        7,
+        14,
+        27,
+        30,
+        37
+      ],
+      "geometryHash": "3336a099d4f82df7c9c1defb1384fc7081011908e9da4b11dbefae21656ad558",
+      "contentHash": "916b4e77ee21d9f1e2730a73a36c710489c3fdd35f5a9e2412b4120a65e86ef9",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 3,
+      "deadlocks": 4,
+      "sampledDeadlockRate": 0.057692307692307696
+    },
+    {
+      "id": "journey-37",
+      "number": 109,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 279500,
+      "secondsPerPair": 6.211111111111111,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "96083479f32ff55a4a36662dadc453099c27ffb53fc600b7e490feac0b290aac",
+      "contentHash": "5dd9bed8701286925cf8dab0c53f8f95ce4e13626671846d4011479203c5ac63",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-38",
+      "number": 110,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 279300,
+      "secondsPerPair": 6.206666666666667,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "bfa7352897a56a9702f498a49b5afe960acb86a3a3b065c03c7dcd7ab709ce9f",
+      "contentHash": "772e51f8c12860d6390868b4f5e0ad900262e1b9df03145f139530992bae68b3",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-39",
+      "number": 111,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 279100,
+      "secondsPerPair": 6.202222222222223,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "676d284ab32459e9443b7de5f75c547806f61b1583a469840e846cd353b0fced",
+      "contentHash": "7f84c0536eea6d910fe79614f37d4a31b1ec5524160b8497ebd07f40e2761a44",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-40",
+      "number": 112,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 278800,
+      "secondsPerPair": 6.195555555555556,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": {
+        "kind": "reveal",
+        "tiles": [
+          11,
+          29,
+          44
+        ]
+      },
+      "goalMoments": [
+        6,
+        16,
+        27
+      ],
+      "geometryHash": "28e9a3b0d6ec58c637e7b213e71053f3bf751025f096ddfa2c7f023bf6d81a89",
+      "contentHash": "5828d4eb9fb9782276b3af3d2fe23749ed035ac591c14d1cabcffa08408ddb50",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-41",
+      "number": 113,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 278600,
+      "secondsPerPair": 6.191111111111112,
+      "openingPairs": 10,
+      "longestSameRun": 2,
+      "covered": 69,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "2ed06b78060033f7e1679f10deb8ff04879e381b4ebe60e01957590b121a671b",
+      "contentHash": "377fe9a305e8aab07e69919a40e1d0dee2486c2ec3978df01580c356fd8f107e",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 12,
+      "deadlocks": 12,
+      "sampledDeadlockRate": 0.23076923076923078
+    },
+    {
+      "id": "journey-42",
+      "number": 114,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 278400,
+      "secondsPerPair": 6.1866666666666665,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "660a42cbb647c963e177461beb84dcad67dd9f45ec997603391e495b3f5cb945",
+      "contentHash": "3ef566722d08edd72f8b80e16cc2d2ce48b3129415d46232999b07cc8bf2fe36",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-43",
+      "number": 115,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 278100,
+      "secondsPerPair": 6.180000000000001,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 68,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "93e02c60a077fbc8079c2c0fee8c85f7c16b7b43a0a543c1dc0c9d1bf445ae8a",
+      "contentHash": "3226af2b837f363a93981fea5a808fb8cb586ea60438cb809112c15f3e668701",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-44",
+      "number": 116,
+      "cards": 90,
+      "minimumMatches": 45,
+      "layers": [
+        46,
+        28,
+        16
+      ],
+      "timeLimitMs": 277900,
+      "secondsPerPair": 6.1755555555555555,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": {
+        "kind": "collect",
+        "tiles": [
+          6,
+          3
+        ]
+      },
+      "goalMoments": [
+        22,
+        29
+      ],
+      "geometryHash": "21e6083d9217785a2f80a2887b0e4753a553db0d381e933144161c45599da802",
+      "contentHash": "741af9e31f8c55fc7baf91f54cf272dfedcb2fa044cf8a7ea961032a7d0abec5",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 6,
+      "deadlocks": 6,
+      "sampledDeadlockRate": 0.11538461538461539
+    },
+    {
+      "id": "journey-45",
+      "number": 117,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 283800,
+      "secondsPerPair": 6.1695652173913045,
+      "openingPairs": 5,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "3eec9bd1e44ff018b63a7a258f04e643bcdcbceb00a653937ef2b5f6ede4cdf2",
+      "contentHash": "9dddbbc971b7093e1d9a85fab2c5eb986484e99203762ca68fe8492992cc0c98",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-46",
+      "number": 118,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 283600,
+      "secondsPerPair": 6.165217391304348,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "64d824d031ad39fcb7809ea80b166156d6a3bbaed678afcf9834c4e5d51a90a9",
+      "contentHash": "3a0e6909dae439e84a873a8153715fd4a19c95ac7bab3c9072d2c12141daf062",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 6,
+      "deadlocks": 6,
+      "sampledDeadlockRate": 0.11538461538461539
+    },
+    {
+      "id": "journey-47",
+      "number": 119,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 283300,
+      "secondsPerPair": 6.158695652173913,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "cf2bfaf49ed6e354fd282cadcd18790375dbd8c43fc9521dd56f2035c7cbeae9",
+      "contentHash": "0f170675a7ada996f11be51d5071e5065f6c8ceb46d7290d1eb76f8befd512c4",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-48",
+      "number": 120,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 283100,
+      "secondsPerPair": 6.154347826086957,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": {
+        "kind": "dismantle",
+        "tiles": [
+          40,
+          5,
+          45,
+          7,
+          23,
+          21
+        ]
+      },
+      "goalMoments": [
+        15,
+        16,
+        17,
+        23,
+        36,
+        39
+      ],
+      "geometryHash": "f42bccecd5f03e02e14dc480766c846e1e96f5c4dce1efb4320a8256cb6673a4",
+      "contentHash": "1ba26708dc2dddaf6831d0476b453de254fde76c6eb0139140b3e6019ab8266d",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 14,
+      "deadlocks": 14,
+      "sampledDeadlockRate": 0.2692307692307692
+    },
+    {
+      "id": "journey-49",
+      "number": 121,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 282900,
+      "secondsPerPair": 6.1499999999999995,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 71,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "ae6671d8d0e248cc36a8a5e01cd0d8d54aaa81c3248f15812e0238d5cec96c72",
+      "contentHash": "358412d9dcaa5a2ec74f26a73fbb750c0434eff0dc115187015a85647dd64224",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-50",
+      "number": 122,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 282600,
+      "secondsPerPair": 6.143478260869566,
+      "openingPairs": 5,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "17f9127fea2a9fc9d0df65afbe6377a31123c6ee6d317b6c1e7a19eb96751b22",
+      "contentHash": "4df63723f4f589ead3a4d39bc69d2f1c3b93b5d49870c47497d90742f401195f",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-51",
+      "number": 123,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 282400,
+      "secondsPerPair": 6.139130434782608,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "f8234f4975dab04086723af9fd9c6d5b6a6481561b7df5e1bb8c7b8b5cc426af",
+      "contentHash": "bcd106ea3759450960552682c84630b3819e1c23f083f038fe85c6a17e5c3ee9",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 1,
+      "deadlocks": 1,
+      "sampledDeadlockRate": 0.019230769230769232
+    },
+    {
+      "id": "journey-52",
+      "number": 124,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 282100,
+      "secondsPerPair": 6.132608695652174,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": {
+        "kind": "reveal",
+        "tiles": [
+          5,
+          11,
+          22
+        ]
+      },
+      "goalMoments": [
+        6,
+        17,
+        26
+      ],
+      "geometryHash": "c433deb41b40d041600a7dede8253fe850cff416c785dc0b102e951f94f2a525",
+      "contentHash": "537067d9781ba6add76bc242a8090644999189b618cf5eb3d7000645f6ec4870",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-53",
+      "number": 125,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 281900,
+      "secondsPerPair": 6.128260869565217,
+      "openingPairs": 5,
+      "longestSameRun": 2,
+      "covered": 75,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "82d86666a275c41d71c2f237829b3d81aacd8c9c1102d1eb731e6a3a51cae0d5",
+      "contentHash": "9b94b3ab6183c7bc0349ddd4d1019a26a5b85106ace3e47a8b3cf4fd2457a1f7",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-54",
+      "number": 126,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 281700,
+      "secondsPerPair": 6.123913043478261,
+      "openingPairs": 10,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "d8ca5f68104fe8b580675341a9ae5753688185e3cdaa452b9541fb777fe8ba4b",
+      "contentHash": "dfa90a72d50f38e6f600b5f7ff758fa8fed9d0645d2429ef837483dbdc7208ee",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-55",
+      "number": 127,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 281400,
+      "secondsPerPair": 6.117391304347826,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "dcaf4924a64712de23ef107208c6e53b4c09b59e04f1ddff0b3366fd21fadd48",
+      "contentHash": "79a2f81c02624310e8e09c1aaa0d4d004f8ebc7513b4016f3b0d850f19973513",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 6,
+      "deadlocks": 6,
+      "sampledDeadlockRate": 0.11538461538461539
+    },
+    {
+      "id": "journey-56",
+      "number": 128,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 281200,
+      "secondsPerPair": 6.113043478260869,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": {
+        "kind": "collect",
+        "tiles": [
+          5,
+          38
+        ]
+      },
+      "goalMoments": [
+        11,
+        21
+      ],
+      "geometryHash": "bdad542318b242980e111069e27fa4ba9b4f31615717fbc2f1c080ed4d17a6de",
+      "contentHash": "826aea6054943b4fee591ee0e02ddd2601b6c95ad04c88fd4130d7d537187940",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 6,
+      "deadlocks": 6,
+      "sampledDeadlockRate": 0.11538461538461539
+    },
+    {
+      "id": "journey-57",
+      "number": 129,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 280900,
+      "secondsPerPair": 6.106521739130434,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "2be3b6ead681b2c9edab793c9fa610f41d0be1dc811cc39f99c3ad7ea7041b57",
+      "contentHash": "ec0026120cd643bb4bda05964920fd34b24a48d8fa69ce2aad5a0ccf8eea3c1b",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-58",
+      "number": 130,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 280700,
+      "secondsPerPair": 6.102173913043478,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "f3fe2f51181f1441c08d02f6904abc2867d38ee0782c2c7154ab2e43bbd83b17",
+      "contentHash": "1c3962a9c4aa833588fcae11b1c22c07e72879b49b6dc95fb995fc4e0c0e5660",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    },
+    {
+      "id": "journey-59",
+      "number": 131,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 280500,
+      "secondsPerPair": 6.0978260869565215,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 70,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "cac08e727af3f3f0635d51b53705e188a15b4f0feebee74e2a872ccfdaa390ce",
+      "contentHash": "af94565725e81f36b396e8acbbfd5d135d82af6f1421c21559e9b75984a0f5cb",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 14,
+      "deadlocks": 14,
+      "sampledDeadlockRate": 0.2692307692307692
+    },
+    {
+      "id": "journey-60",
+      "number": 132,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 280200,
+      "secondsPerPair": 6.091304347826087,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 75,
+      "goal": {
+        "kind": "dismantle",
+        "tiles": [
+          39,
+          0,
+          41,
+          3,
+          22,
+          24
+        ]
+      },
+      "goalMoments": [
+        13,
+        18,
+        21,
+        24,
+        28,
+        35
+      ],
+      "geometryHash": "95aa40ff1de310f1a3afcbb9189a7645474c8fc7977a157d47e89cf3ff5d751b",
+      "contentHash": "38e9cd3dbf6f24f4d06331d823160f762fbfd695c4402d986830d1e949d15451",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 12,
+      "deadlocks": 12,
+      "sampledDeadlockRate": 0.23076923076923078
+    },
+    {
+      "id": "journey-61",
+      "number": 133,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 280000,
+      "secondsPerPair": 6.086956521739131,
+      "openingPairs": 4,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "6bab7602adc124911106fe4f55043ef799778ca0d6ee3ea083fcce86b658a49e",
+      "contentHash": "4e3729538651a92f350e94309900198d0755b4337bb9710c4d20a8feb97551bd",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-62",
+      "number": 134,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 279700,
+      "secondsPerPair": 6.0804347826086955,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 75,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "5339df8ef59fe97b9cd9ad13de3ab5ca28c8a584843314ad14cf2a5ad4b6283f",
+      "contentHash": "a5e6ba593afa4adfa922ad43d07513cf1fead4c3f86bfcde6bdaad2c4623204f",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 14,
+      "deadlocks": 14,
+      "sampledDeadlockRate": 0.2692307692307692
+    },
+    {
+      "id": "journey-63",
+      "number": 135,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 279500,
+      "secondsPerPair": 6.076086956521739,
+      "openingPairs": 9,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "f5c26c71555caf859b7d9d480b7b72f5c884738c0869040db54e525614b6952a",
+      "contentHash": "b06462e219e6679cbb9371fe5e4cf132672d2f2709df86dcaf70b99435c7386a",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 10,
+      "deadlocks": 10,
+      "sampledDeadlockRate": 0.19230769230769232
+    },
+    {
+      "id": "journey-64",
+      "number": 136,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 279300,
+      "secondsPerPair": 6.071739130434783,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 73,
+      "goal": {
+        "kind": "reveal",
+        "tiles": [
+          29,
+          10,
+          28
+        ]
+      },
+      "goalMoments": [
+        9,
+        16,
+        28
+      ],
+      "geometryHash": "55bd6ac50035c52dc70eff0edba23c7acdac9f86c2b7c8b599d88cc7338aaa4a",
+      "contentHash": "fe809b9ad07821401f5dc97f9d7b75e09c22bb35076f99d83922972f96173c3e",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 5,
+      "deadlocks": 5,
+      "sampledDeadlockRate": 0.09615384615384616
+    },
+    {
+      "id": "journey-65",
+      "number": 137,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 279000,
+      "secondsPerPair": 6.065217391304348,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "ae0bdecf2407037abf4d129f651f499a61b5f0f20b43aa68d41262acf22f0def",
+      "contentHash": "ee7e1f7cf05785162b020680c097832c372470d3fb704baec34f7c6da50c67ac",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 7,
+      "deadlocks": 7,
+      "sampledDeadlockRate": 0.1346153846153846
+    },
+    {
+      "id": "journey-66",
+      "number": 138,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 278800,
+      "secondsPerPair": 6.060869565217391,
+      "openingPairs": 7,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "2871fa2eae36d85fa11461bfcba7924b38af5fcf17406e67cb73f725407495a5",
+      "contentHash": "25fa884e1ae48adfe1dd47cd7e9a95faecc5ff83291dac46d552e180f1dbf214",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 9,
+      "deadlocks": 9,
+      "sampledDeadlockRate": 0.17307692307692307
+    },
+    {
+      "id": "journey-67",
+      "number": 139,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 278500,
+      "secondsPerPair": 6.054347826086956,
+      "openingPairs": 6,
+      "longestSameRun": 2,
+      "covered": 72,
+      "goal": null,
+      "goalMoments": [],
+      "geometryHash": "0e2c103228b2b0b3c06ef4757e1e45802cc8c215c57a5d7e47be1d339bced49c",
+      "contentHash": "ee2f2bf3194ef680f43f2cbcfca34f7b090b68f39d55634d61a6a65baee24211",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 8,
+      "deadlocks": 8,
+      "sampledDeadlockRate": 0.15384615384615385
+    },
+    {
+      "id": "journey-68",
+      "number": 140,
+      "cards": 92,
+      "minimumMatches": 46,
+      "layers": [
+        46,
+        30,
+        16
+      ],
+      "timeLimitMs": 278300,
+      "secondsPerPair": 6.05,
+      "openingPairs": 8,
+      "longestSameRun": 2,
+      "covered": 74,
+      "goal": {
+        "kind": "collect",
+        "tiles": [
+          43,
+          33
+        ]
+      },
+      "goalMoments": [
+        14,
+        32
+      ],
+      "geometryHash": "d867b1381bc522c6ed1b5e7ba750ee5a076c4d04a6313688912b294fcf8659d6",
+      "contentHash": "bef30baaef94a8b765bf4ef5c591137480478130a3b4c740f19685f56fdc25f5",
+      "strategies": {
+        "random": 50,
+        "shortest": 1,
+        "reading": 1
+      },
+      "completed": 52,
+      "runsNeedingReshuffle": 11,
+      "deadlocks": 11,
+      "sampledDeadlockRate": 0.21153846153846154
+    }
+  ]
+}
