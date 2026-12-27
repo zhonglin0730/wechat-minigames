@@ -1,10 +1,138 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createGame,lastChance} from '../src/core/game.ts';
-import {finishPairs} from '../src/core/finisher.ts';
-import {getLevel} from '../src/content/levels.ts';
-import {findPath,legalPairs,isExposed} from '../src/core/board.ts';
+import {assistCheck,finishPairs} from '../src/core/finisher.ts';
+import {campaignLevels,getLevel,journeyLevels} from '../src/content/levels.ts';
+import {canUnstack,findPath,legalPairs,isExposed,quickRoute,removePair,solve,tileCount} from '../src/core/board.ts';
 import type {CatId} from '../src/core/types.ts';
+
+test('第7关小橘第二扑避开眼前可连、随后必须重排的组合',()=>{
+  const g=createGame(getLevel('7')!,'ltc-7');
+  for(const [a,b] of [[36,37],[9,38],[0,43],[18,39],[13,34],[20,42],[35,41],[15,28],[12,40],[26,31],[4,30],[14,24]]){
+    g.advance(4700);g.select(a,true,0);g.advance(100);
+    assert.equal(g.select(b,true,0).kind,'matched');
+  }
+  let hits=0;
+  for(let i=0;i<32;i++){
+    g.advance(140);
+    const hit=g.assist(0);
+    if(!hit)continue;
+    if(++hits===1){
+      const bad=g.snapshot().board;
+      assert.ok(findPath(bad,3,6));removePair(bad,3,6);
+      assert.ok(legalPairs(bad).length>0);
+      assert.equal(solve(bad).status,'unsolvable');
+      assert.equal(canUnstack(bad),false);
+    }
+  }
+  assert.equal(hits,2);
+  assert.equal(solve(g.state.board).status,'solved');
+});
+
+test('第17关同一种猫可以换个抓法，第一对会死局，第二对能继续清盘',()=>{
+  const board=createGame(getLevel('17')!,'ltc-1').state.board;
+  const remaining=[6,7,8,15,17,18,21,24,27,31,32,33,34,35,37,38,39,40,41,42,43,46,47,52,53,55,56,57,62,63,65,67];
+  board.cells=board.cells.map((v,i)=>remaining.includes(i)?v:null);
+  const safe=assistCheck(board,false);
+  for(const other of [24,63]){
+    const next={...board,cells:board.cells.slice()};
+    assert.ok(findPath(next,7,other));
+    removePair(next,7,other);
+    const before=next.cells.slice();
+    assert.equal(safe(next,7),other===63);
+    assert.deepEqual(next.cells,before);
+    assert.equal(solve(next).status,other===63?'solved':'unsolvable');
+  }
+});
+
+test('第19、23关中盘的帮消即使能留下多对可连，也要排除叠压死局',()=>{
+  for(const [id,remaining,a,b] of [
+    ['19',[5,6,8,9,10,13,14,16,18,24,25,26,27,28,29,30,32,33,34,35,45,47,49,50,51,52],5,10],
+    ['23',[4,11,12,13,15,16,17,19,20,22,24,25,26,27,28,29,30,31,32,33,39,42,44,45,48,49,52,53],25,49],
+  ] as [string,number[],number,number][]){
+    const board=createGame(getLevel(id)!,'ltc-1').state.board;
+    board.cells=board.cells.map((v,i)=>remaining.includes(i)?v:null);
+    assert.ok(canUnstack(board));
+    assert.ok(findPath(board,a,b));
+    removePair(board,a,b);
+    assert.ok(legalPairs(board).length>=2);
+    assert.equal(solve(board).status,'unsolvable');
+    assert.equal(canUnstack(board),false);
+  }
+});
+
+test('全部 140 关有通关路线的每一步都不能被误判成死局',()=>{
+  for(const level of [...campaignLevels,...journeyLevels]){
+    const board=createGame(level,'ltc-1').state.board;
+    for(const [a,b] of level.stages[0].witness){
+      assert.ok(canUnstack(board),level.id+' '+a+' '+b);
+      assert.ok(findPath(board,a,b));
+      removePair(board,a,b);
+    }
+  }
+});
+
+test('第130关终结技逐对复查，绕开陷阱后仍能消两对',()=>{
+  const level=getLevel('journey-58')!;
+  const board=createGame(level,'ltc-1').state.board;
+  const remaining=[0,1,3,6,7,20,24,26,27,29,30,31,34,35,36,37,40,41,42,66,67,71,72,90];
+  board.cells=board.cells.map((v,i)=>remaining.includes(i)?v:null);
+  const trap={...board,cells:board.cells.slice()};
+  removePair(trap,26,27);
+  assert.ok(legalPairs(trap).length);
+  assert.equal(solve(trap).status,'unsolvable');
+  assert.equal(finishPairs(board,level,5,2,true).length,2);
+  assert.equal(solve(board).status,'solved');
+});
+
+test('第105、131、136关还剩25至27对时，普通扑抓和终结技都不能留下同款互压的死局',()=>{
+  // Replay only player input. All intervening strikes must come from the cat.
+  for(const [n,cat,pace,taps] of [
+    [105,7,4800,[[79,85],[46,80],[78,89],[75,84],[53,74],[15,48],[49,83],[16,60],[8,77],[21,55],[76,88],[72,73],[2,58],[20,45],[13,51],[12,19],[43,86]]],
+    [131,5,1350,[[62,80],[72,81],[58,86],[0,87],[77,90],[71,82],[53,78],[73,88],[48,54],[1,11],[63,91],[49,76],[68,74],[52,85],[35,84],[17,28]]],
+    [136,1,1350,[[45,84],[89,90],[81,87],[77,83],[80,85],[57,79],[59,72],[16,78],[39,86],[58,62],[63,82],[53,67],[19,91],[50,55],[60,64],[22,76]]],
+  ] as const){
+    const g=createGame(getLevel('journey-'+(n-72))!,'ltc-'+n);
+    let attacks=0,final=0;
+    function think(){
+      let ms=pace-100;
+      while(ms>0&&g.rush!.until>g.state.elapsedMs){
+        const dt=Math.min(140,ms);
+        g.advance(dt);ms-=dt;
+        if(g.assist(cat))attacks++;
+      }
+      if(ms)g.advance(ms);
+    }
+    for(const [a,b] of taps){
+      think();
+      g.select(a,true,cat);g.advance(100);
+      const result=g.select(b,true,cat);
+      assert.equal(result.kind,'matched');
+      final+=result.finishes?.length??0;
+    }
+    if(n===105)think();
+    assert.equal(attacks,n===105?4:3);
+    assert.equal(final,n===105?0:3);
+    assert.equal(tileCount(g.state.board),48);
+    const cells=g.state.board.cells.slice();
+    assert.ok(quickRoute(g.state.board),'第 '+n+' 关需要保留一条能连到底的路径');
+    assert.deepEqual(g.state.board.cells,cells);
+  }
+});
+
+test('第44关的提示避开一手之后的死局',()=>{
+  const g=createGame(getLevel('44')!,'ltc-2');
+  const board=g.state.board;
+  const remaining=[12,15,17,20,21,24,26,27,29,31,33,34,36,40,41,44,46,51,56,57,63,65,70,73];
+  board.cells=board.cells.map((v,i)=>remaining.includes(i)?v:null);
+  const trap=g.snapshot().board;
+  removePair(trap,21,51);
+  assert.equal(solve(trap).status,'unsolvable');
+  const hint=g.hint();
+  assert.equal(hint.kind,'hint');
+  g.select(hint.a!);g.select(hint.b!);
+  assert.equal(solve(board).status,'solved');
+});
 
 test('第20关终结技合并揭牌计入结算，金爪章保持原口径',()=>{
   const level=getLevel('20')!;
@@ -204,6 +332,45 @@ test('预警中玩家优先，撤回瞄准后须重新预警',()=>{
     g.advance(320);g.assist();
     assert.equal(g.state.selected,a);
     assert.notEqual(g.state.board.cells[b],null);
+  }
+});
+
+test('第67关团团第二轮遇到玩家先点中预警牌，留住下一手和终结技，不能代拆星牌',()=>{
+  for(const gap of [200,340,520]){
+    const g=active(4);
+    const stars=getLevel('67')!.stages[0].goal!.tiles;
+    const first=()=>legalPairs(g.state.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+    function wait(until:number){
+      while(g.state.elapsedMs<until){
+        g.advance(Math.min(20,until-g.state.elapsedMs));
+        const hit=g.assist()?.assist;
+        if(hit)assert.ok(!stars.includes(hit.a)&&!stars.includes(hit.b));
+      }
+    }
+    for(const round of [1,2]){
+      for(let i=0;i<10&&g.rush!.rounds!==round;i++){
+        const {a,b}=first();g.select(a,true);g.select(b,true);
+      }
+      assert.equal(g.rush!.rounds,round);
+      const start=g.rush!.until-8000;
+      for(const t of [800,2160,3500,4850,6290]){
+        wait(start+t);
+        const {a,b}=first(),race=round===2&&t===3500;
+        if(race)assert.deepEqual([g.aim?.a,g.aim?.b],[a,b]);
+        g.select(a,true);
+        wait(start+t+(race?gap:300));
+        if(race)assert.equal(g.rush!.assists,1);
+        const r=g.select(b,true);
+        assert.equal(r.kind,'matched');
+        if(t===6290){
+          assert.equal(r.finishes?.length,3);
+          assert.ok(r.finishes!.every(({a,b})=>!stars.includes(a)&&!stars.includes(b)));
+        }
+      }
+      wait(start+8200);
+    }
+    assert.equal(g.rush!.total,11);
+    assert.equal(solve(g.state.board).status,'solved');
   }
 });
 

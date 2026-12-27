@@ -10,13 +10,22 @@ export function pawTask(level:LevelDefinition){
 }
 // Final star stack opens later than the earlier formations.
 const earlyTarget=(level:LevelDefinition)=>level.number===132?20:24;
-export function pawHint(level:LevelDefinition,s:RunState){
+export function pawHint(level:LevelDefinition,s:RunState,remaining?:number){
   if(s.paw)return '已收下金爪章';
-  switch(pawTask(level)){
-    case 'early':return tileCount(s.board)>=earlyTarget(level)?'剩至少'+earlyTarget(level)+'张时集齐，得金爪章':'';
-    case 'edge':return '外圈连线 '+(s.edges??0)+' / 4';
-    case 'peel':return '一次揭开 5 张';
-    case 'combo':return '连续配对 '+s.combo+' / 6';
+  const task=pawTask(level);
+  if(!task)return;
+  const left=remaining??tileCount(s.board);
+  switch(task){
+    case 'early':{
+      // The award is checked after removal. A reveal can expose several
+      // targets at once, while a collection must remove every marked tile.
+      const goal=level.stages[0].goal!,limit=earlyTarget(level);
+      const pending=goal.kind==='reveal'?0:goal.tiles.reduce((n,_,i)=>n+Number(!((s.goalMask??0)&(1<<i))),0);
+      return left>=limit+Math.max(2,pending)?'剩至少'+limit+'张时集齐，得金爪章':'';
+    }
+    case 'edge':return left>=2*(4-(s.edges??0))?'外圈连线 '+(s.edges??0)+' / 4':'';
+    case 'peel':return left>=8?'一次揭开 5 张':'';
+    case 'combo':return left>=2*(6-s.combo)?'连续配对 '+s.combo+' / 6':'';
   }
 }
 export function trackPaw(level:LevelDefinition,s:RunState,path?:LinkPath){

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {campaignLevels,journeyLevels,getLevel} from '../src/content/levels.ts';
 import {createGame,hasBoardTools,toolsInRun,RESHUFFLE_MS} from '../src/core/game.ts';
 import {legalPairs,tileCount} from '../src/core/board.ts';
-import {pawTask} from '../src/core/paw.ts';
+import {pawHint,pawTask,trackPaw} from '../src/core/paw.ts';
 import {validateRun} from '../src/platform/store.ts';
 import type {LevelDefinition} from '../src/core/types.ts';
 
@@ -31,6 +31,41 @@ test('every optional paw is obtainable without tools and survives a valid snapsh
   assert.equal(levels.length,53);
   for(const l of levels){
     assert.ok(play(l,'witness')||l.stages[0].goal&&play(l,'target'),l.number+' needs an attainable paw');
+  }
+});
+test('金爪章按消牌后的余量判断，刚好赶上的一手仍提示，已经太迟时收起',()=>{
+  for(const [id,limit] of [['67',24],['journey-60',20]] as const){
+    const level=getLevel(id)!,s=createGame(level,'ltc-1').state;
+    const goal=level.stages[0].goal!;
+    const ids=s.board.cells.map((_,i)=>i).filter(i=>!goal.tiles.includes(i));
+    const full=(1<<goal.tiles.length)-1;
+    const keep=ids.slice(0,limit);
+    s.board.cells=s.board.cells.map((cat,i)=>keep.includes(i)||goal.tiles.includes(i)?cat:null);
+    assert.ok(pawHint(level,s)?.includes(limit+'张'));
+    for(const slot of goal.tiles.slice(2))s.board.cells[slot]=null;
+    s.goalMask=full^3;
+    assert.equal(tileCount(s.board),limit+2);
+    assert.ok(pawHint(level,s)?.includes(limit+'张'));
+    const onTime=createGame(level,'ltc-2',s).state;
+    for(const slot of goal.tiles.slice(0,2))onTime.board.cells[slot]=null;
+    onTime.goalMask=full;trackPaw(level,onTime);
+    assert.equal(pawHint(level,onTime),'已收下金爪章');
+    for(const i of keep.slice(0,2))s.board.cells[i]=null;
+    assert.equal(tileCount(s.board),limit);
+    assert.ok(!pawHint(level,s));
+    assert.equal(s.paw,undefined);
+  }
+});
+test('绕行、揭牌和连击只在剩余张数还够时提示，已获得的爪章保留',()=>{
+  for(const [id,required] of [['journey-3',6],['journey-5',8],['journey-7',10]] as const){
+    const level=getLevel(id)!,s=createGame(level,'ltc-1').state;
+    s.combo=1;s.edges=1;
+    s.board.cells.fill(null,required);
+    assert.equal(tileCount(s.board),required);
+    assert.ok(pawHint(level,s));
+    s.board.cells.fill(null,required-2);
+    assert.ok(!pawHint(level,s));
+    s.paw=true;assert.equal(pawHint(level,s),'已收下金爪章');
   }
 });
 test('84 rewards target-first play but ignoring stars still clears the board',()=>{

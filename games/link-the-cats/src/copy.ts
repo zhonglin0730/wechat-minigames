@@ -4,7 +4,7 @@ export const words = {
   title: '连个猫猫', start: '开始游戏', resume: '继续游戏', levels: '选择关卡',
   cats: '猫咪图鉴', settings: '设置', home: '返回首页', pause: '歇一会儿',
   restart: '重来', hint: '提示', hintReady: '本关可用一次', hintUsed: '本关已用',
-  match: '连在一起，收个干净', win: '连得真整齐', next: '下一关',
+  match: '连在一起，收个干净', firstWin: '第一盘清空啦', win: '连得真整齐', next: '下一关',
   timeout: '时间用完啦', continueLabel: '再给我两分钟', videoContinue: '看视频续玩',
   continueDetail: '增加 120 秒，保留当前局面',
   noContinue: '这次已经续玩过了', unavailable: '暂时无法续玩',

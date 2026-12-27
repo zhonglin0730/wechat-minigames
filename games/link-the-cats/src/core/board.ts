@@ -135,23 +135,6 @@ function layoutSegmentChecker(board: Board, a: number, b: number, context: Route
     return count === 0;
   };
 }
-const equal = (a: Point, b: Point) => a.row === b.row && a.col === b.col;
-
-function simplify(points: Point[]): Point[] {
-  const result: Point[] = [];
-  for (const point of points) {
-    if (result.length && equal(result[result.length - 1], point)) continue;
-    result.push(point);
-    while (result.length >= 3) {
-      const [a, b, c] = result.slice(-3);
-      if ((a.row === b.row && b.row === c.row) || (a.col === b.col && b.col === c.col)) {
-        result.splice(result.length - 2, 1);
-      } else break;
-    }
-  }
-  return result;
-}
-
 function clearSegment(board: Board, a: Point, b: Point, start: Point, end: Point): boolean {
   if (a.row !== b.row && a.col !== b.col) return false;
   const dr = Math.sign(b.row - a.row), dc = Math.sign(b.col - a.col);
@@ -175,14 +158,14 @@ function compare(a: LinkPath, b: LinkPath): number {
   return 0;
 }
 
-function route(board: Board, a: number, b: number, context?: RouteContext): LinkPath | null {
+function route(board: Board, a: number, b: number, context?: RouteContext, firstOnly=false): LinkPath | null {
   const start = pointAt(board, a), end = pointAt(board, b);
+  const sameRow=start.row===end.row,sameCol=start.col===end.col;
+  if(sameRow&&sameCol)return null;
   const clear = context ? layoutSegmentChecker(board, a, b, context)
     : (from: Point, to: Point) => clearSegment(board, from, to, start, end);
   let best: LinkPath | null = null;
-  const inspect = (raw: Point[]) => {
-    const points = simplify(raw);
-    if (points.length < 2 || points.length > 4) return;
+  const inspect = (points: Point[]) => {
     let length = 0;
     for (let i = 1; i < points.length; i++) {
       if (!clear(points[i - 1], points[i])) return;
@@ -191,19 +174,25 @@ function route(board: Board, a: number, b: number, context?: RouteContext): Link
     const path = { points, turns: points.length - 2, length };
     if (!best || compare(path, best) < 0) best = path;
   };
-  if (start.row === end.row || start.col === end.col) {
+  if (sameRow || sameCol) {
     inspect([start, end]);
-    if (best) return best;
+  } else {
+    inspect([start, { row: start.row, col: end.col }, end]);
+    inspect([start, { row: end.row, col: start.col }, end]);
   }
-  inspect([start, { row: start.row, col: end.col }, end]);
-  inspect([start, { row: end.row, col: start.col }, end]);
-  if (best) return best; // One bend is always a shortest Manhattan route.
+  if (best) return best;
+  // A zero-length leg reduces to a route we already tried. Only construct
+  // genuine two-bend paths. Solvability probes don't need the shortest one.
   const step = context ? .25 : 1;
-  for (let col = -1; col <= board.cols; col += step) {
+  if(!sameRow)for (let col = -1; col <= board.cols; col += step) {
+    if(col===start.col||col===end.col)continue;
     inspect([start, { row: start.row, col }, { row: end.row, col }, end]);
+    if(firstOnly&&best)return best;
   }
-  for (let row = -1; row <= board.rows; row += step) {
+  if(!sameCol)for (let row = -1; row <= board.rows; row += step) {
+    if(row===start.row||row===end.row)continue;
     inspect([start, { row, col: start.col }, { row, col: end.col }, end]);
+    if(firstOnly&&best)return best;
   }
   return best;
 }
@@ -222,7 +211,7 @@ function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false): LegalPair
   const context = board.layout ? contextFor(board) : undefined;
   const pairs: LegalPair[] = [];
   for (const group of groups) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
-    const path = route(board, group[i], group[j], context);
+    const path = route(board, group[i], group[j], context,firstOnly);
     if (path) {
       pairs.push({ a: group[i], b: group[j], path });
       if(firstOnly)return pairs;
@@ -233,11 +222,72 @@ function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false): LegalPair
 
 export function hasLegalPair(board: Board): boolean { return pairsFor(board,false,true).length>0; }
 export function legalPairs(board: Board): LegalPair[] { return pairsFor(board, false); }
+
+// Once we see a pair, optimistically release all current and future faces
+// of that kind. Deep in the stack we even ignore routes. Stalling despite
+// those shortcuts proves a trap. A search timeout by itself proves nothing.
+export function canUnstack(board:Board){
+  if(!board.layout||board.hidden)return true;
+  const left=tileCount(board);
+  if(left<=22){
+    const {status}=solve(board,56);
+    if(status!=='budget-exhausted')return status==='solved';
+  }
+  const test={...board,cells:board.cells.slice()},routes=left<=32;
+  const first=Array<number>(8).fill(-1); // -1 unseen, -2 released
+  let changed;
+  do{
+    changed=false;
+    if(routes)for(const {a} of legalPairs(test))first[test.cells[a]!]=-2;
+    for(let i=test.cells.length-1;i>=0;i--){
+      const cat=test.cells[i];
+      if(cat===null||first[cat]===i||!isExposed(test,i))continue;
+      if(first[cat]===-1){if(!routes)first[cat]=i;continue;}
+      if(first[cat]>=0){test.cells[first[cat]]=null;first[cat]=-2;}
+      test.cells[i]=null;changed=true;
+    }
+  }while(changed);
+  return test.cells.every(c=>c===null);
+}
+
+// A short search for live assists. Try the topmost tiles in reverse paint
+// order, then the other way around within each layer. Success is a complete
+// route. Failure only means we could not certify the choice in time.
+export function quickRoute(input:Board){
+  const board={...input,cells:input.cells.slice()};
+  const order=board.cells.flatMap((v,i)=>v===null?[]:[i]).reverse();
+  let budget=Math.max(32,order.length/2+3);
+  function visit(left:number):boolean{
+    if(!left)return true;
+    if(--budget<0)return false;
+    const groups:number[][]=Array.from({length:8},()=>[]);
+    const ctx=contextFor(board);
+    for(const i of order){
+      const cat=board.cells[i];
+      if(cat===null||!isExposed(board,i))continue;
+      for(const j of groups[cat]){
+        if(!route(board,i,j,ctx,true))continue;
+        board.cells[i]=board.cells[j]=null;
+        if(visit(left-2))return true;
+        board.cells[i]=board.cells[j]=cat;
+        if(budget<=0)return false;
+      }
+      groups[cat].push(i);
+    }
+    return false;
+  }
+  if(visit(order.length))return true;
+  budget=order.length/2+2;
+  order.sort((i,j)=>board.layout![j].z-board.layout![i].z||i-j);
+  return visit(order.length);
+}
+
 /** Geometry-only pairs for content construction; cat identities are ignored. */
 export function geometryPairs(board: Board): LegalPair[] { return pairsFor(board, true); }
 
 export function solve(input: Board, budget = 20_000): SolveResult {
-  const board = copyBoard(input);
+  // Search mutates only occupancy and hidden stacks. Keep the layout's cover cache.
+  const board = input.hidden ? copyBoard(input) : {...input,cells:input.cells.slice()};
   const visited = new Set<bigint | string>();
   let statesExplored = 0, exhausted = false;
   const moves: [number, number][] = [];

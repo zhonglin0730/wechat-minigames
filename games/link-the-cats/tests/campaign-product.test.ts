@@ -375,6 +375,30 @@ test('纸花只在最后一折联动当前陪伴猫，减动和暂停恢复都�
   }
 });
 
+test('短视窗满盘保留 44 像素热区，茶笺提示、炸弹瞄准和按钮都不压底排',()=>{
+  const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=67;
+  const {app,ctx}=drawnFixture(p);
+  const labels=new Map<string,number>();
+  ctx.fillText=(s,_x,y)=>{labels.set(s,y);};
+  app.activate('level:journey-68');
+  for(const [h,top,bottom] of [[500,12,12],[520,12,12],[568,64,12],[568,48,8],[568,12,12]]){
+    app.resize(320,h,top,bottom);
+    for(const tool of [false,true]){
+      if(tool)app.activate('tool-bomb');
+      labels.clear();app.draw(0);
+      const controls=app.ui().controls;
+      const board=controls.filter(c=>c.id.startsWith('tile-'));
+      assert.ok(board.length>0&&board.every(c=>c.w>=44&&c.h>=44));
+      const a=Math.min(...board.map(c=>c.y)),b=Math.max(...board.map(c=>c.y+c.h));
+      const note=labels.get(tool?'点选中心，优先拆开盖牌':'揭开笺印猫牌，配对后才收下');
+      const button=controls.find(c=>c.id===(tool?'tool-cancel':'hint'))!;
+      assert.ok(button.y>=b+10&&button.y+button.h<=h-bottom);
+      assert.ok(note!==undefined&&(note<a-14&&note>=top+36||note>b+23&&note<=button.y-10));
+      if(tool)app.activate('tool-cancel');
+    }
+  }
+});
+
 test('回甘茶完成后可以立刻开炸弹预览，退出瞄准不改牌面与挑战分',()=>{
   const p=freshProgress();p.growth.cleared=51;
   const {app,captions}=drawnFixture(p);
@@ -383,6 +407,7 @@ test('回甘茶完成后可以立刻开炸弹预览，退出瞄准不改牌面�
   app.draw(260);
   const board=app.state().run!.board;
   assert.ok(captions.some(t=>t.includes('回甘茶泡好')));
+  assert.equal(captions.filter(t=>t.includes('+300')).length,1);
   captions.length=0;app.activate('tool-bomb');app.draw(300);
   assert.ok(app.ui().controls.some(c=>c.id==='tool-cancel'));
   assert.ok(!captions.some(t=>t.includes('回甘茶泡好')));
@@ -400,6 +425,32 @@ test('late frame timestamps do not charge time twice after a fast tap',()=>{
   app.pointerDown(1,x,y);app.pointerUp(1,x,y,1025);
   app.draw(1014);app.draw(1040);
   assert.equal(app.state().run?.elapsedMs,40);
+});
+
+test('落指时牌面内反复两像素抖动仍能点选，拖出再返回和按钮抖动照常取消',()=>{
+  const progress=freshProgress();progress.growth.cleared=3;
+  const {app}=drawnFixture(progress);
+  app.activate('level:4');app.draw(0);
+  const [a,b]=getLevel('4')!.stages[0].witness[0];
+  let now=0;
+  const press=(id:string,moves:number[],end=0)=>{
+    const c=app.ui().controls.find(c=>c.id===id)!;
+    const x=c.x+c.w/2,y=c.y+c.h/2;
+    app.pointerDown(1,x,y);
+    for(const dx of moves)app.pointerMove(1,x+dx,y);
+    app.pointerUp(1,x+end,y,now+=20);
+  };
+  const tremor=[2,-2,2,-2,0];
+  press('pause',tremor);
+  assert.equal(app.state().screen,'game');
+  for(const moves of [[9,0],[8,0],[1,2,3,4,5,6,7,8,9,0],[20,0]]){
+    press('tile-'+a,moves);
+    assert.equal(app.state().run?.selected,null);
+  }
+  press('tile-'+a,tremor);
+  assert.equal(app.state().run?.selected,a);
+  press('tile-'+b,tremor,8);
+  assert.equal(app.state().run?.matchCount,1);
 });
 
 test('quick tile selections keep both completed match threads visible on the next frame',()=>{
@@ -444,6 +495,177 @@ test('高层配对提示在虚线出现期间解释为什么能越过低牌',()=
   assert.ok(captions.some(c=>c.includes('高层能跨过低层')));
   captions.length=0;app.draw(1600);
   assert.ok(!captions.some(c=>c.includes('高层能跨过低层')));
+});
+
+test('一次提示的虚线收起后只留牌边，慢点第二张或改选都不再扣提示',()=>{
+  for(const act of ['match','switch','wait']){
+    const p=freshProgress();p.growth.cleared=3;
+    const {app,ctx,paintedThreads}=drawnFixture(p);
+    let outlines=0;
+    const stroke=ctx.stroke.bind(ctx);
+    ctx.stroke=()=>{if(ctx.strokeStyle==='#ffce51')outlines++;stroke();};
+    app.activate('level:4');app.draw(0);
+    const {a,b}=createGame(getLevel('4')!,'ltc-1').hint();
+    app.activate('hint');app.draw(100);
+    assert.equal(outlines,2);
+    const lines=paintedThreads();
+    if(act!=='wait')app.activate('tile-'+a);
+    outlines=0;app.draw(1850);
+    assert.equal(outlines,act==='wait'?2:1);
+    assert.equal(paintedThreads(),lines);
+    if(act==='match'){
+      app.activate('tile-'+b);
+      assert.equal(app.state().run!.matchCount,1);
+    }else if(act==='switch'){
+      app.activate('board-blank');
+      assert.equal(app.state().run!.selected,null);
+    }
+    outlines=0;app.draw(act==='wait'?3100:2000);
+    assert.equal(outlines,0);
+    assert.deepEqual(app.state().run!.hintsUsed,[true]);
+  }
+});
+
+test('首关小橘瞄准中点提示，金边这对留给玩家，另一对重新预警再扑',()=>{
+  for(const reducedMotion of [false,true]){
+    const {app,ctx,captions}=drawnFixture({...freshProgress(),reducedMotion});
+    let outlines=0;
+    const stroke=ctx.stroke.bind(ctx);
+    ctx.stroke=()=>{if(ctx.strokeStyle==='#ffce51')outlines++;stroke();};
+    app.activate('start');app.draw(0);
+    const tap=(i:number)=>app.activate('tile-'+i);
+    tap(6);tap(7);app.draw(190);
+    app.activate('hint');app.draw(240);
+    assert.ok(captions.includes('金边这对留给你'));
+    outlines=0;app.draw(1600);
+    assert.equal(outlines,2);
+    app.draw(1919);
+    assert.equal(app.state().run!.matchCount,1);
+    app.draw(1920);
+    const run=app.state().run!;
+    assert.equal(run.rush?.total,1);
+    assert.equal(run.board.cells[0],null);assert.equal(run.board.cells[2],null);
+    assert.equal(run.board.cells[3],0);assert.equal(run.board.cells[4],0);
+    tap(3);app.draw(3180);tap(4);
+    assert.equal(app.state().run!.combo,2);
+    assert.equal(app.state().run!.matchCount,3);
+  }
+});
+
+test('第 67 关星牌露出后区分能连和堵住，自动重排后重新找搭档',()=>{
+  const p=freshProgress();p.growth.cleared=66;p.sequence=1;
+  const s=p.active=createGame(getLevel('67')!,'ltc-1').snapshot();
+  // 第 67 关实玩残局。5 和 21 都能连 46，先把这两张连掉就会压住最后的搭档。
+  const left=[2,4,5,8,21,23,24,26,33,34,35,39,41,44,45,46,47,48];
+  s.board.cells=s.board.cells.map((cat,i)=>left.includes(i)?cat:null);
+  s.toolUsed=true;s.goalMask=15;s.matchCount=(s.board.cells.length-left.length)/2;
+  const {app,captions}=drawnFixture(p);
+  app.resize(360,740);app.activate('start');app.draw(0);
+  const check=(t:number,line:string)=>{
+    captions.length=0;app.draw(t);
+    assert.ok(captions.includes(line),captions.join('/'));
+    assert.ok(app.ui().feedback?.includes(line));
+  };
+  const pair=(a:number,b:number)=>{app.activate('tile-'+a);app.activate('tile-'+b);};
+  check(1,'先给带星的猫配对');
+  app.activate('tile-5');check(85,'这只猫能连到星牌');
+  app.activate('tile-21');check(1400,'先清几对，给星牌让路');
+  pair(35,45);pair(39,41);pair(2,47);pair(8,23);
+  assert.equal(app.state().run!.phase,'reshuffling');
+  app.draw(2000);check(3300,'先给带星的猫配对');
+  app.activate('tile-46');check(3400,'再点同款，收下星牌');
+  app.activate('tile-48');assert.equal(app.state().run!.goalMask,63);
+  check(4700,'星垛拆开了，继续清盘');
+});
+
+test('第 11 关同一只月牙猫露出时按眼前路线提示，不能把露出当成可配对',()=>{
+  for(const [a,tip] of [[30,'给月牙猫配一对，叫它起床'],[56,'先清几对，给月牙猫让路']] as const){
+    const p=freshProgress();p.growth.cleared=10;
+    const {app,captions}=drawnFixture(p);
+    app.activate('level:11');app.draw(0);
+    app.activate('tile-'+a);app.activate('tile-58');
+    captions.length=0;app.draw(1250);
+    assert.ok(captions.includes(tip),captions.join('/'));
+    assert.equal(app.state().run?.goalMask,undefined);
+  }
+});
+
+test('小招结束后本关帮消数同时算普通扑抓和小招，连击只算手消',()=>{
+  for(const reducedMotion of [false,true]){
+    const p=freshProgress();p.growth.cleared=1;p.reducedMotion=reducedMotion;
+    const {app,captions}=drawnFixture(p);
+    app.resize(320,568);app.activate('level:2');app.draw(0);
+    const pair=(a:number,b:number)=>{app.activate('tile-'+a);app.activate('tile-'+b);};
+    pair(5,18);app.draw(620);pair(1,6);
+    app.draw(860);app.draw(1190);
+    assert.equal(app.state().run!.rush?.assists,1);
+    app.draw(2140);pair(16,19);app.draw(3850);pair(8,13);
+    const run=app.state().run!;
+    assert.equal(run.finalPairs,1);assert.equal(run.rush?.total,2);
+    captions.length=0;app.draw(4050);
+    assert.ok(captions.includes('小招 · 消掉 1 对  +600'),captions.join('/'));
+    captions.length=0;app.draw(5100);
+    assert.ok(captions.includes('本关帮消 2 对 · 4 连击'),captions.join('/'));
+  }
+});
+
+test('第 140 关糯糯第二轮，同盘接得快放星阵三对，过八秒补扑一对，两种都能继续连',()=>{
+  for(const late of [true,false]){
+    const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=68;
+    p.owned=[0,1,2,3,4,5,6,7];p.companion=7;
+    const {app,captions}=drawnFixture(p);
+    app.resize(360,740);app.activate('level:journey-68');app.draw(0);
+    let now=0;
+    const advance=(ms:number)=>{
+      while(ms>0){
+        const dt=Math.min(ms,110);now+=dt;ms-=dt;
+        app.advance(now);
+      }
+    };
+    const tap=(...ids:number[])=>{for(const id of ids){app.activate('tile-'+id);advance(36);}};
+    // Follow the same upper-layer choices, including the two marked notes.
+    tap(80,84,83,91,82,90);advance(9000);
+    tap(57,62,81,89,85,74);advance(9000);
+    tap(43,88,75,64,60,79);advance(9000);
+    tap(22,40,72,44,56,77,86,67);advance(8600);
+    tap(33,73);advance(9000);
+    tap(34,42,48,78,61,87,28,63);
+    const run=()=>app.state().run!;
+    assert.equal(run().goalMask,3);
+    assert.equal(run().rush?.rounds,2);
+    assert.equal(run().rush?.steps,1);
+    advance(late?8300:1900);
+    const before=run().remainingMs!;
+    tap(21,26,53,54,76,50,18,49);
+    advance(145);captions.length=0;app.draw(now);
+    const label=late?'糯糯补扑 · 消掉 1 对  +600':'星阵共鸣 · 消掉 3 对  +800';
+    assert.ok(captions.includes(label),captions.join('/'));
+    assert.equal(run().finalPairs,late?1:3);
+    assert.equal(before-run().remainingMs!,late?433:0);
+    const count=run().matchCount;
+    tap(19,46);
+    assert.equal(run().matchCount,count+1);
+    assert.equal(run().shuffleCount,0);
+  }
+});
+
+test('取消炸弹预览后重新显示猫爪预警，不补抓遮住期间瞄准的牌',()=>{
+  const progress=freshProgress();progress.growth.cleared=24;
+  const {app}=drawnFixture(progress);
+  app.activate('start');app.draw(0);
+  for(const [a,b] of getLevel('25')!.stages[0].witness){
+    app.activate('tile-'+a);app.activate('tile-'+b);
+    if(app.state().run!.rush?.until)break;
+  }
+  app.draw(220);
+  const before=app.state().run!;
+  app.activate('tool-bomb');app.draw(1400);
+  assert.ok(app.ui().controls.some(c=>c.id==='tool-cancel'));
+  app.activate('tool-cancel');app.draw(1450);app.draw(1769);
+  assert.deepEqual(app.state().run!.board,before.board);
+  app.draw(1770);
+  assert.equal(app.state().run!.matchCount,before.matchCount+1);
+  assert.ok(!app.state().run!.toolUsed);
 });
 
 test('reopening a hinted challenge keeps the board and a cancelled level switch keeps its hint use',()=>{

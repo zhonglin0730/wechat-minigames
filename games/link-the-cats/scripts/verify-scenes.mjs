@@ -244,6 +244,14 @@ async function checkCats(w,h){
         assert.equal(s.run.toolUsed,p.active.toolUsed);
       }
       await shot('act-'+i);
+      if(i===4){
+        assert.equal(s.run.selected,taps[2]);
+        const next=legalPairs(s.run.board).find(({a,b})=>a===taps[2]||b===taps[2]);
+        assert.ok(next);
+        await tap('tile-'+(next.a===taps[2]?next.b:next.a));
+        assert.equal((await state()).run.matchCount,s.run.matchCount+1);
+        await step(95);await shot('act-4-next');
+      }
       await step(2000);await pose(-1);
       report.reactions.push([w,i,catNames[i],n,taps]);
     }

@@ -89,7 +89,27 @@ for(const [width,height] of [[390,844],[320,568],[1440,900]]){
    await shot('board-'+n);
    if(n===67&&width===390){
      const route=getLevel('67').stages[0].witness;
-     for(const [a,b] of route){await tap('tile-'+a);await tap('tile-'+b)}
+     let hand=0,skipped=0;
+     for(const [a,b] of route){
+       const {board,rush}=(await state()).run;
+       // On this fixed route pounces and finishers can only take whole later pairs.
+       if(board.cells[a]===null){
+         assert.equal(board.cells[b],null);
+         assert.ok(++skipped<=(rush?.total??0));
+         continue;
+       }
+       await tap('tile-'+a);
+       const held=(await state()).run;
+       assert.equal(held.selected,a);
+       assert.notEqual(held.board.cells[b],null);
+       await tap('tile-'+b);
+       const after=(await state()).run;
+       assert.equal(after.matchCount-(after.rush?.total??0),++hand);
+       assert.equal(after.shuffleCount,0);
+     }
+     assert.equal(skipped,(await state()).run.rush.total);
+     assert.equal(hand+skipped,route.length);
+     report.starRoute={hand,skipped};
      assert.equal((await state()).progress.records['67'].paw,true);await shot('paw');
      await tap('reward-play');assert.match(await status(),/追着星光/);await p.waitForTimeout(860);await shot('earned-night');
    }

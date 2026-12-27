@@ -9,6 +9,24 @@ type C=CanvasRenderingContext2D;
 export const craftNames=['','推开双窗','折纸花','绕线球','接露水','回甘茶','连成星座'];
 export const craftWins=['','两扇窗都亮啦','纸花折好啦','线球绕好啦','吊兰喝饱啦','回甘茶泡好啦','星座点亮啦'];
 
+// Only describe what the highlighted pair actually does. The next tile may
+// change when the player picks a different pair.
+export function craftTip(k:number,marks:number,next:NonNullable<RunState['craft']>,names:readonly string[]){
+  const gained=next.marks&~marks;
+  if(k===1&&gained)return '连这对，左右两边都会翻开';
+  if(k===2&&gained)return gained===1?'直连这对，折出第一瓣':gained===2?'转一个弯，折出第二瓣':'转两个弯，折好纸花';
+  if(k===3&&gained)return gained===3?'跨层又绕外圈，一手绕好线球':gained===1?'连这对，跨层穿线':'沿外圈绕过去，收好线';
+  if(k===4&&gained)return '连水滴猫，揭牌浇吊兰';
+  if(k===4&&next.dew?.length)return '连这对，翻出带水滴的猫';
+  if(k===5){
+    if(gained)return '连回第一种猫，泡好回甘茶';
+    if(next.tea?.length===2)return '换种猫，下一对连回'+names[next.tea[0]];
+    if(next.tea?.length)return '先连一对'+names[next.tea[0]]+'，再换种猫';
+  }
+  if(k===6&&gained)return '连这对，点亮'+(gained===1?'横星':gained===2?'竖星':'斜星');
+  return '先连虚线这对，腾出空位';
+}
+
 export function craftHint(k:number,s:RunState,names:readonly string[]){
   const m=s.craft?.marks??0;
   if(!k||completed(k,m))return '';
@@ -21,7 +39,8 @@ export function craftHint(k:number,s:RunState,names:readonly string[]){
       const q=s.craft?.tea;
       return q?.length===2?'再连一对'+names[q[0]]+'，泡出回甘':q?.length?'换种猫，再连回'+names[q[0]]:'连三对，中间换种猫，最后连回第一种';
     }
-    case 6:return !(m&1)?'横星 · 左右隔至少 3 格，上下不到 3 格':!(m&2)?'竖星 · 上下隔至少 3 格，左右不到 3 格':'斜星 · 横竖都相距至少 3 格';
+    case 6:return !m?'横、竖、斜各连一次，跨度至少 3 格':
+      !(m&1)?'横星 · 左右隔至少 3 格，上下不到 3 格':!(m&2)?'竖星 · 上下隔至少 3 格，左右不到 3 格':'斜星 · 横竖都相距至少 3 格';
   }
   return '';
 }
@@ -39,17 +58,18 @@ export function dewDrop(c:C,x:number,y:number,full=true){
 }
 
 const gold='#ffe19b',muted='#96aabd';
-export function craftMeter(c:C,art:Art,k:number,s:RunState,x:number,y:number,age:number){
+export function craftMeter(c:C,art:Art,k:number,s:RunState,x:number,y:number,age:number,tight=false){
   const m=s.craft?.marks??0,done=completed(k,m);
   const t=age<700?Math.sin(age/700*Math.PI):0;
   c.save();c.translate(x,y);
   if(t)halo(c,0,0,24*t+9);
   if(done){
-    charm(c,art,k-1,-22,0,22+3*t,true);
+    charm(c,art,k-1,-22,0,tight?16:22+3*t,true);
     text(c,'+'+CRAFT_SCORE,11,0,14,gold,'center',750);
     glint(c,36,-3,4+4*t);
     c.restore();return;
   }
+  if(tight&&k!==3)c.scale(.8,.8);
   if(k===1){
     for(const i of [0,1]){
       const lit=m>i,x=i?4:-22;
@@ -109,6 +129,6 @@ export function craftMeter(c:C,art:Art,k:number,s:RunState,x:number,y:number,age
   c.restore();
 }
 
-export function craftToast(k:number){
-  return craftWins[k]+'  +'+CRAFT_SCORE;
+export function craftToast(k:number,withScore=false){
+  return craftWins[k]+(withScore?'  +'+CRAFT_SCORE:'');
 }

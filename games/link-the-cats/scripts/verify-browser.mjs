@@ -377,14 +377,25 @@ try{
   await tap('hint');assert.equal((await state()).run.hintsUsed[0],true);await shot('hint-'+w);
   const match=legalPairs(board)[0];
   // Inspect the actual route painted after a match with motion disabled.
-  await page.evaluate(threadColor=>{
+  await page.evaluate(({threadColor,ends})=>{
     const ctx=document.querySelector('canvas').getContext('2d'),original=ctx.stroke;
     window.__routePainted=false;
     ctx.stroke=function(...args){
-      if(Math.abs(this.lineWidth-2.3)<0.001&&this.strokeStyle===threadColor)window.__routePainted=true;
+      // A solid match must reach both tile centers. A dashed hint and a
+      // decorative stroke elsewhere on the board must not satisfy this check.
+      if(this.strokeStyle===threadColor&&this.globalAlpha>0&&!this.getLineDash().length&&ends.every(p=>{
+        const {x,y}=this.getTransform().transformPoint(p);
+        return this.isPointInStroke(x,y);
+      })){
+        window.__routePainted=true;
+        ctx.stroke=original;
+      }
       return original.apply(this,args);
     };
-  },threadColor);
+  },{threadColor,ends:[match.a,match.b].map(i=>{
+    const c=tiles.find(t=>t.id==='tile-'+i);
+    return {x:c.x+c.w/2,y:c.y+c.h/2};
+  })});
   await tap('tile-'+match.a);await tap('tile-'+match.b);
   await page.waitForFunction(()=>window.__routePainted,null,{timeout:1500});
   assert.equal((await state()).run.matchCount,1);
@@ -473,15 +484,24 @@ try{
    const draw=CanvasRenderingContext2D.prototype.drawImage;
    window.__companionDraws=[];
    CanvasRenderingContext2D.prototype.drawImage=function(image,...coords){
-    if(image.src?.endsWith('/a1-home-cats-s.webp'))window.__companionDraws.push(coords);
+    if(this.canvas.id==='game'&&image.src?.endsWith('/a1-home-cats-s.webp')&&
+      coords[0]===image.width/4&&coords[1]===0)window.__companionDraws.push(coords.slice(4));
     return draw.call(this,image,...coords);
    };
   });
   await tap('start');
-  await page.waitForFunction(()=>window.__companionDraws.some(coords=>coords[0]===360&&[49,63].includes(coords[6])));
+  await page.waitForFunction(()=>{
+    const c=window.__linkGame.controls.find(c=>c.id==='cats');
+    return c&&window.__companionDraws.some(([x,y,w,h])=>
+      w===h&&w>=44&&x>=c.x&&x+w<=c.x+c.w&&y+h>c.y&&y+h<=c.y+c.h);
+  });
   if(w===320)await shot('a1-play-companion-320');
   await page.waitForFunction(()=>window.__linkGame?.run.phase==='timeout');
-  await page.waitForFunction(()=>window.__companionDraws.some(coords=>coords[0]===360&&coords[6]===76));
+  await page.waitForFunction(()=>{
+    const c=window.__linkGame.controls.find(c=>c.id==='continue');
+    return c&&window.__companionDraws.some(([x,y,w,h])=>
+      w===h&&w>=64&&Math.abs(x+w/2-(c.x+c.w/2))<1&&y+h<=c.y&&c.y-y-h<45);
+  });
   await checkBounds();
   assert.equal(await page.locator('#continue').textContent(),'再给我两分钟');
   assert.equal(await page.locator('#restart').textContent(),'重来');

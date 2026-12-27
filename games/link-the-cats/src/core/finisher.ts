@@ -1,5 +1,21 @@
-import {hasLegalPair,isExposed,legalPairs,removePair,tileCount} from './board.ts';
+import {canUnstack,hasLegalPair,isExposed,legalPairs,quickRoute,removePair,tileCount} from './board.ts';
 import type {Board,CatId,LevelDefinition} from './types.ts';
+
+// Losing the last two copies cannot break a solution. For ambiguous removals,
+// check at most two full routes per strike at any depth. Already stuck
+// deals still get help, as long as the next manual move remains playable.
+export function assistCheck(board:Board,intact:boolean){
+  if(intact||!board.layout||board.hidden)return hasLegalPair;
+  let alreadyStuck:boolean|undefined;
+  let trials=0;
+  return (after:Board,a:number)=>{
+    if(!hasLegalPair(after))return false;
+    if(alreadyStuck||!after.cells.includes(board.cells[a]))return true;
+    if(trials++<2&&quickRoute(after))return true;
+    alreadyStuck??=!canUnstack(board);
+    return alreadyStuck;
+  };
+}
 
 // Resolve the whole cast on the qualifying match. No delayed attacks against a
 // board the player may already have changed.
@@ -58,11 +74,12 @@ export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:num
       }
       picks.push({a,b,score});
     }
+    const safe=assistCheck(board,intact);
     const pick=picks.sort((a,b)=>b.score-a.score).find(({a,b})=>{
       const next={...board,cells:cells.slice()};
       removePair(next,a,b);
       for(const i of locked)if(isExposed(board,i)!==isExposed(next,i))return false;
-      return hasLegalPair(next);
+      return safe(next,a);
     });
     if(!pick)break;
     const {a,b}=pick;

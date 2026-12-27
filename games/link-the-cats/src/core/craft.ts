@@ -1,4 +1,4 @@
-import type {ActionResult,CatId,LevelDefinition,RunState} from './types.ts';
+import type {ActionResult,Board,CatId,LevelDefinition,RunState} from './types.ts';
 
 export const CRAFT_SCORE=300;
 const stages=[[10,74,82],[14,19,90],[26,31,106],[38,43,114],[52,58,122],[63,69,138]];
@@ -10,12 +10,12 @@ export function craftFor(level:LevelDefinition){
 export function completed(k:number,m:number){
   return m===[0,2,7,3,2,1,7][k]&&!!k;
 }
-// Only take measurements of the player's two cards, before any finisher.
-export function playCraft(k:number,s:RunState,r:ActionResult){
-  const {board}=s,layout=board.layout!;
-  const craft=s.craft??={marks:0};
+// Preview and actual play use the same post-removal board, before any finisher.
+export function nextCraft(k:number,prior:RunState['craft'],board:Board,
+  r:Pick<ActionResult,'a'|'b'|'cat'|'path'|'revealed'>){
+  const layout=board.layout!;
+  const craft=prior?{...prior}:{marks:0};
   const old=craft.marks;
-  if(completed(k,old))return;
   const a=r.a!,b=r.b!,path=r.path!,cat=r.cat!;
   switch(k){
     case 1:{
@@ -52,6 +52,12 @@ export function playCraft(k:number,s:RunState,r:ActionResult){
       break;
     }
   }
+  return craft;
+}
+export function playCraft(k:number,s:RunState,r:ActionResult){
+  const old=s.craft?.marks??0;
+  if(completed(k,old))return;
+  const craft=s.craft=nextCraft(k,s.craft,s.board,r);
   if(old<craft.marks)r.craftStep=true;
   if(completed(k,craft.marks)){
     s.score+=CRAFT_SCORE;r.crafted=true;

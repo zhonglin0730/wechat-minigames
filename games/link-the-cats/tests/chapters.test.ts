@@ -65,6 +65,26 @@ test('护连爪等补扑窗口结束，补扑消牌或普通帮消有收益后�
   assert.ok(regular.rush!.assists);assert.equal(regular.rush!.guard,undefined);
 });
 
+test('六章提示能推进时优先推进，预测不代打、不扣牌、不提前发奖',()=>{
+  const cases:[number,number[],number][]=[
+    [10,[50,52,40,53],2],[14,[],1],[14,[55,59],3],[19,[56,60],1],[31,[],3],
+    [38,[39,40],1],[52,[9,72,10,47,8,59],1],[63,[1,85],2],
+  ];
+  for(const [n,taps,expected] of cases){
+    const g=createGame(getLevel(String(n))!,'ltc-1');
+    for(const tap of taps)g.select(tap,true);
+    const before=g.snapshot(),h=g.hint();
+    assert.equal(h.kind,'hint');assert.ok(h.hintCraft);
+    assert.deepEqual(g.state.board,before.board);assert.equal(g.state.score,before.score);
+    assert.deepEqual(g.state.craft,before.craft);
+    assert.equal(g.hint().kind,'ignored');
+    g.select(h.a!,true);const pair=g.select(h.b!,true);
+    assert.ok(pair.craftStep,'第 '+n+' 关');assert.equal(pair.shuffled,false);
+    assert.deepEqual(g.state.craft,h.hintCraft);
+    assert.equal(g.state.craft!.marks,expected);
+  }
+});
+
 test('章节只占用空白关，手消只领一次，旧档、道具和猫咪都不能代做，受保护目标保持可点',()=>{
   const list=[...campaignLevels,...journeyLevels].filter(craftFor);
   assert.equal(list.length,18);

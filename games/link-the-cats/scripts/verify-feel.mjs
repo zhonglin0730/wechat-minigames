@@ -65,6 +65,53 @@ async function speed(){
   await page.close();
   assert.ok(report.input.max<100);
 }
+async function density(){
+  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{
+    const raf=requestAnimationFrame.bind(window);
+    let last,tick=1000;
+    window.gaps=[];
+    window.requestAnimationFrame=fn=>raf(now=>{
+      if(last!==now){last=now;tick+=window.gaps.shift()??16;}
+      fn(tick);
+    });
+    performance.now=()=>tick;
+  });
+  await page.goto(new URL('/?level=140',url).href);
+  await page.waitForFunction(()=>window.__linkGame?.controls.length);
+  const frames=async gaps=>{
+    await page.evaluate(gaps=>{window.gaps=gaps},gaps);
+    await page.waitForFunction(()=>!window.gaps.length);
+  };
+  const canvas=page.locator('#game');
+  const pixels=()=>canvas.evaluate(c=>c.width);
+  const box=await canvas.boundingBox();
+  // A suspension, a few isolated stalls and steady 30 fps must all keep full resolution.
+  await frames([...Array(15).fill(33),650,...Array(7).fill(80),...Array(8).fill(16)]);
+  const initial=await pixels();
+  assert.equal(initial,780);
+  const [a,b]=getLevel('journey-68').stages[0].witness[0];
+  const target=async()=>(await state(page)).controls.find(c=>c.id==='tile-'+a&&!c.disabled);
+  const tile=await target();
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+tile.x+tile.w/2,y:box.y+tile.y+tile.h/2}]});
+  await frames(Array(14).fill(80));
+  const reduced=await pixels();
+  assert.equal(reduced,488);
+  assert.deepEqual(await canvas.boundingBox(),box);
+  assert.deepEqual(await target(),tile);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await frames([16]);
+  assert.equal((await state(page)).run.selected,a);
+  await tap(page,'tile-'+b);await frames([16]);
+  assert.equal((await state(page)).run.matchCount,1);
+  await page.setViewportSize({width:360,height:740});
+  await page.waitForFunction(()=>document.querySelector('#game').width===720&&window.__linkGame.width===360);
+  assert.equal((await state(page)).run.matchCount,1);
+  report.density={initial,reduced,restored:await pixels(),heldPair:[a,b]};
+  await page.close();
+}
 async function scenes(width,height){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true});
   page.on('pageerror',e=>errors.push(e.message));
@@ -105,6 +152,58 @@ async function scenes(width,height){
     assert.equal(run.matchCount,2);
     assert.equal(run.board.cells.filter(x=>x!==null).length,4);
     assert.equal(run.combo,1);
+    // The cat and the hint both prefer 3–4. Let the old aim mature behind
+    // the hint, then verify that a different strike gets a full warning.
+    await page.goto(new URL('/?level=1',url).href);
+    await page.waitForFunction(()=>window.__linkGame?.controls.length);
+    for(const i of [6,7]){await tap(page,'tile-'+i);await step(20)}
+    await step(190);await tap(page,'hint');await step(90);
+    await capture('hint-line');
+    await step(1320);await capture('hint-reaim');
+    await step(319);assert.equal((await state(page)).run.matchCount,1);
+    await step(1);await step(150);await capture('hint-strike');
+    const after=(await state(page)).run;
+    assert.equal(after.rush.total,1);
+    assert.equal(after.board.cells[3],0);assert.equal(after.board.cells[4],0);
+    for(const i of [3,4]){await tap(page,'tile-'+i);await step(85)}
+    assert.equal((await state(page)).run.combo,2);
+
+    // Play through the first finisher, then tap the next pair during its animation.
+    await page.goto(new URL('/?level=2',url).href);
+    await page.waitForFunction(()=>window.__linkGame?.controls.length);
+    const pair=async(a,b)=>{for(const i of [a,b]){await tap(page,'tile-'+i);await step(80)}};
+    await pair(5,18);await step(460);await pair(1,6);
+    await step(160);await step(330);await step(140);
+    const first=(await state(page)).run;
+    assert.equal(first.rush.assists,1);
+    assert.equal(first.combo,2);
+    await capture('lesson-pounce');
+    await step(650);await pair(16,19);await step(1550);await pair(8,13);
+    const finisher=(await state(page)).run;
+    assert.equal(finisher.finalPairs,1);
+    assert.equal(finisher.rush.total,2);
+    assert.equal(finisher.board.cells.filter(x=>x!==null).length,8);
+    await step(75);await capture('lesson-finish');
+    await pair(15,17);await capture('lesson-follow');
+    const follow=(await state(page)).run;
+    assert.equal(follow.matchCount,7);assert.equal(follow.combo,5);
+    await step(1100);await capture('lesson-total');
+
+    for(const [a,tip] of [[30,'给月牙猫配一对'],[56,'给月牙猫让路']]){
+      await page.goto(new URL('/?level=11',url).href);
+      await page.waitForFunction(()=>window.__linkGame?.controls.length);
+      await pair(a,58);await step(1250);
+      assert.ok((await page.locator('#status').innerText()).includes(tip));
+      await capture('nap-route-'+a);
+    }
+    await page.goto(new URL('/?level=50',url).href);
+    await page.waitForFunction(()=>window.__linkGame?.controls.length);
+    await pair(79,80);await pair(51,58);await pair(61,66);await step(1000);
+    await tap(page,'tile-15');await step(135);
+    assert.match(await page.locator('#status').innerText(),/这只猫能连到茶笺/);
+    await capture('tea-route');
+    await tap(page,'tile-38');await step(135);
+    assert.ok((await state(page)).run.goalMask);
   }
   for(const [b,count] of [[12,2],[40,4]]){
     await page.goto(new URL('/?level=7',url).href);
@@ -215,7 +314,10 @@ async function scenes(width,height){
 }
 try{
   await speed();
-  if(!baseline&&!inputOnly)for(const [w,h] of [[320,568],[390,844],[1440,900]])await scenes(w,h);
+  if(!baseline&&!inputOnly){
+    await density();
+    for(const [w,h] of [[320,568],[390,844],[1440,900]])await scenes(w,h);
+  }
   assert.deepEqual(errors,[]);
   report.passed=true;
 }finally{

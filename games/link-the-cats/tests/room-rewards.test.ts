@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getLevel } from '../src/content/levels.ts';
-import { freshProgress, loadProgress, type Progress } from '../src/platform/store.ts';
+import { freshProgress, loadProgress, localDay, type Progress } from '../src/platform/store.ts';
 import { createProduct, type Host } from '../src/render/product.ts';
 import type { SoundName } from '../src/render/types.ts';
 
@@ -27,6 +27,44 @@ function fixture(progress: Progress) {
   } as unknown as Host;
   return { app: createProduct(ctx, host), port, sounds, painted };
 }
+
+test('第 9 关睡篮预告花花，不提前送猫，旧档已经有花花就不再预告',()=>{
+  for(const owned of [false,true]){
+    const p=freshProgress();p.growth.cleared=8;
+    if(owned)p.owned.push(1);
+    const {app,painted}=fixture(p);
+    app.resize(320,568);app.activate('start');
+    for(const pair of getLevel('9')!.stages[0].witness)for(const i of pair)app.activate('tile-'+i);
+    app.draw(1000);
+    assert.equal(app.state().screen,'result');
+    assert.equal(app.state().progress!.owned.includes(1),owned);
+    assert.equal(painted.some(s=>s.includes('第 20 关花花来作伴')),!owned);
+    assert.equal(app.ui().feedback?.includes('第 20 关花花来作伴'),!owned);
+    assert.ok(app.ui().controls.some(c=>c.id==='basket-room'));
+  }
+});
+
+test('同天第 2 关碰上章末时招募券合并显示，入账与存档相符',()=>{
+  for(const [n,count] of [[9,1],[12,2],[24,2],[36,2],[48,2],[84,3],[140,2]]){
+    const p=freshProgress();
+    p.growth.cleared=Math.min(n-1,72);p.growth.journeyCleared=Math.max(0,n-73);
+    p.growth.day=localDay(1770000000000);p.growth.dailyLevels=[1];
+    if(n>20)p.owned.push(1);
+    const {app,painted,port}=fixture(p);
+    app.resize(320,568);app.activate('start');
+    for(const pair of getLevel(app.state().run!.levelId)!.stages[0].witness)for(const i of pair)app.activate('tile-'+i);
+    app.draw(1000);
+    assert.equal(app.state().screen,'result');
+    const lines=painted.filter(s=>s.includes('券'));
+    assert.equal(lines.length,1,lines.join('/'));
+    assert.equal(lines[0].split('招募券').length,2);
+    assert.ok(lines[0].includes('招募券 +'+count),lines[0]);
+    assert.equal(lines[0].includes('过第 40 关可用'),n>=12&&n<40);
+    if(n===9)assert.ok(lines[0].includes('第 20 关花花来作伴'));
+    const saved=loadProgress(port);assert.ok(saved.ok);
+    assert.equal(saved.progress.growth.tickets,count);
+  }
+});
 
 test('bell and lamp results lead to their room, then the next level without granting the reward twice', () => {
   for (const [number, entry, prop, scene] of [

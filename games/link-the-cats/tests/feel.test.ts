@@ -12,6 +12,7 @@ import {coverIdle} from '../src/render/cover-idle.ts';
 import {threadPoint} from '../src/render/match-feel.ts';
 import {faceColumn} from '../src/render/paint.ts';
 import {nextMilestone} from '../src/render/milestone.ts';
+import {sealCorner} from '../src/render/reveal.ts';
 
 test('第 7 关同一只小橘可以揭两张或四张，两个开局都可解，读档保留最高揭牌数',()=>{
   const l=getLevel('7')!;
@@ -212,6 +213,28 @@ test('the short-path strategy never needs two consecutive forced shuffles',()=>{
     previous=dead;
   }
   assert.ok(affected<=14,'short-route reshuffles: '+affected);
+});
+
+test('角标放在实际露出的牌角，全压住才隐藏，拆开盖牌后能重新出现',()=>{
+  for(const l of [...campaignLevels,...journeyLevels]){
+    const {board,goal,bellCat,witness}=l.stages[0];
+    if(!goal&&bellCat===undefined)continue;
+    const ids=goal?.tiles??board.cells.flatMap((v,i)=>v===bellCat?[i]:[]);
+    const b={...board,cells:board.cells.slice()},layout=b.layout!;
+    for(const [a,d] of witness){
+      for(const i of ids){
+        if(b.cells[i]===null)continue;
+        const t=layout[i],seal=sealCorner(b,i);
+        const open=[0,1,2,3].filter(j=>{
+          const left=t.x+(j%2)*.5,top=t.y+Math.floor(j/2)*.5;
+          return !layout.some((q,index)=>b.cells[index]!==null&&q.z>t.z&&q.x<left+.5&&q.x+1>left&&q.y<top+.5&&q.y+1>top);
+        });
+        if(seal)assert.ok(open.includes(seal.y*2+seal.x),l.id+' #'+i);
+        else assert.equal(open.length,0,l.id+' #'+i);
+      }
+      removePair(b,a,d);
+    }
+  }
 });
 
 test('a hint works towards the stars, then checks the last five pairs for a complete continuation',()=>{

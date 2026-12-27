@@ -1,9 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dashPose,hits,returnAt} from '../src/render/dash.ts';
+import {dashPose,drawDash,hits,returnAt} from '../src/render/dash.ts';
+import type {Art} from '../src/render/types.ts';
 
 const tray={x:24,y:100,w:270,h:360,cell:45};
 const cards=[{x:46,y:124},{x:271,y:437}];
+
+test('阿狸分身数跟随实际消牌，活动猫脸留空，画完后跑道仍然可见',()=>{
+  const pairs=[...cards,{x:90,y:200},{x:135,y:200},{x:240,y:350},{x:285,y:350}];
+  const art={heads:{width:512,height:256}} as Art;
+  for(let n=0;n<=3;n++){
+    const stack:boolean[]=[],holes:number[][]=[];
+    let masked=false,shadows=0,main=0;
+    const ctx=new Proxy({
+      globalAlpha:1,save(){stack.push(masked);},restore(){masked=stack.pop()!;},
+      beginPath(){if(!masked)holes.length=0;},
+      rect(x:number,y:number,w:number,h:number){if(w<0)holes.push([x+w/2,y+h/2]);},
+      clip(){assert.deepEqual(holes,[[150,300],[220,300]]);masked=true;},
+      drawImage(){if(masked)shadows++;else main++;},
+      createRadialGradient:()=>({addColorStop(){}}),
+    },{get:(t,k)=>Reflect.get(t,k)??(()=>{})}) as unknown as CanvasRenderingContext2D;
+    drawDash(ctx,art,3,tray,2500,true,8000,Infinity,[],false,
+      {...cards[0],u:290/600,again:false,small:n<=2,points:pairs.slice(0,n*2),faces:[{x:150,y:300},{x:220,y:300}]});
+    assert.equal(shadows,n);
+    assert.equal(main,1);
+    assert.equal(stack.length,0);
+  }
+});
+test('短窗的暴走沿着最后一排和按钮之间跑，扑牌仍是原来的大小',()=>{
+  const rail={...tray,footer:tray.y+tray.h+17};
+  for(let t=600;t<2500;t+=10){
+    const p=dashPose(rail,t,true,8000,Infinity,[]);
+    assert.ok(p.y>tray.y+tray.h&&p.y+18*p.size<=rail.footer);
+  }
+  for(const age of hits)assert.deepEqual(dashPose(rail,900+age,true,8000,age,cards),dashPose(tray,900+age,true,8000,age,cards));
+});
 for(const narrow of [false,true]){
   test('暴走沿边跑动，左右扑击爪尖落在牌心并回到跑道 '+narrow,()=>{
     const pose=(age:number)=>dashPose(tray,900+age,narrow,12000,age,cards);

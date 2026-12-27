@@ -369,6 +369,12 @@ test('tutorial hints show the intended route and a later hint helps uncover the 
   const result=match(bell,hint.a!,hint.b!);
   assert.ok(result.revealed?.length);
   assert.ok(result.revealed.every(id=>!exposedBefore[id]&&isExposed(bell.state.board,id)));
+  const {bellCat}=getLevel('12')!.stages[0];
+  const {cells,layout}=bell.state.board;
+  assert.ok(result.revealed.some(id=>layout!.some((seal,i)=>{
+    const top=layout![id];
+    return cells[i]===bellCat&&top.z>seal.z&&Math.abs(top.x-seal.x)<1&&Math.abs(top.y-seal.y)<1;
+  })),'揭开的牌中要有能直接拆向铃印的盖牌');
   assert.equal(bell.state.shuffleCount,0);
 });
 

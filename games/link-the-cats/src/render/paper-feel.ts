@@ -78,7 +78,7 @@ function victory(c:C,width:number,y:number,level:number,state:RunState,age:numbe
   const x=(width-(reserved?104:0))/2;
   const parts=['第 '+level+' 关','最高 '+(state.peakCombo??state.combo)+' 连'];
   if(state.peakReveal)parts.push('揭 '+state.peakReveal+' 张');
-  if(state.finalPairs)parts.push('必杀 '+state.finalPairs+' 对');
+  if(state.finalPairs)parts.push('收招 '+state.finalPairs+' 对');
   c.save();
   c.font='650 14px "Microsoft YaHei","PingFang SC",sans-serif';
   const compact=reserved&&width<380;

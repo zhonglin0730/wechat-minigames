@@ -7,7 +7,8 @@ import {craftProp} from './craft-show.ts';
 
 type C=CanvasRenderingContext2D;
 type Point={x:number;y:number};
-type Lane=Point&{w:number;h:number;cell:number};
+type Lane=Point&{w:number;h:number;cell:number;footer?:number};
+type Finale=Point&{u:number;again:boolean;small:boolean;points:Point[];faces:Point[]};
 export const hits=[160,335],returnAt=590;
 const tau=Math.PI*2;
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
@@ -55,12 +56,14 @@ function kitten(c:C,art:Art,id:CatId,phase:number,dive:number,brake:number){
 
 type Pose=Point&{dir:number;size:number;tilt:number;dive:number;brake:number};
 function run(r:Lane,t:number,narrow:boolean):Pose{
-  const s=narrow?.79:1.12;
+  // Keep the running paws above the buttons even in a short WebView. The leap is full size.
+  const room=narrow&&r.footer!==undefined?Math.max(.53,Math.min(1,(r.footer-r.y-r.h)/32)):1;
+  const s=narrow?.79*room:1.12;
   const leg=narrow?790:950;
   const a=Math.max(0,t-350)/leg,u=a%1,dir=Math.floor(a)%2?-1:1;
   const turn=clamp(1-Math.min(u,1-u)*10);
   const x=r.x+45+(r.w-90)*(dir===1?u:1-u);
-  const y=(narrow?r.y+r.h+14:r.y-24)-3*Math.cos(t/260*tau);
+  const y=(narrow?r.y+r.h+14*room:r.y-24)-3*room*Math.cos(t/260*tau);
   return {x,y,dir,size:s,tilt:0,dive:0,brake:turn};
 }
 function hop(a:Pose,b:Pose,t:number,arc:number):Pose{
@@ -243,15 +246,18 @@ function signature(c:C,art:Art,id:CatId,r:Lane,start:Pose,exit:Pose,t:number,a:n
   }
 }
 
-function finish(c:C,art:Art,id:CatId,r:Lane,f:Point&{u:number},busy:boolean){
+const impactTime=(ms:number,index:number)=>(ms-72*Math.floor(index/2))/185;
+function finish(c:C,art:Art,id:CatId,r:Lane,f:Finale,busy:boolean){
   const u=f.u,k=1-(1-u)**3,d=r.cell*1.48,ink=light[id];
   const origin={x:0,y:0};
   const orbit=(a:number,length:number)=>({x:Math.cos(a)*length,y:Math.sin(a)*length});
   const streak=(a:Point,b:Point,w:number)=>{
     line(c,a,b,ink,w);line(c,a,b,'#fff6c1',w*.36);
   };
-  c.save();c.beginPath();c.rect(r.x-8,r.y-8,r.w+16,r.h+16);c.clip();
+  c.save();
   c.translate(f.x,f.y);c.globalAlpha*=(busy?.35:.94)*Math.min(1,3*(1-u));
+  // Scale only the central motif. The shadows still land on the actual cards.
+  if(f.small&&id!==3)c.scale(.64,.64);
   c.lineCap='round';
   if(id===0){
     for(let j=0;j<3;j++){
@@ -272,10 +278,18 @@ function finish(c:C,art:Art,id:CatId,r:Lane,f:Point&{u:number},busy:boolean){
     }
     ring(c,origin,d*k*.78,'#abfaff',4);
   }else if(id===3){
-    for(let i=0;i<3;i++){
-      const a=tau*i/3-.5,p=orbit(a,d*(1.4-2.6*u));
-      streak(orbit(a,d*1.4),p,6);
-      actor(c,art,id,{...p,dir:p.x>0?-1:1,size:.76,dive:1,tilt:a,brake:0},u*600);
+    // Send one shadow to each pair from inside the tray, even at an edge.
+    if(!f.points.length)paw(c,0,0,18*k);
+    for(let i=0;i<f.points.length;i+=2){
+      const t=impactTime(u*600,i);
+      if(t<=0||t>=2.3)continue;
+      const p=f.points[i],dir=p.x<r.x+r.w/2?-1:1;
+      const v=clamp(t),size=Math.min(.8,r.cell/76);
+      const x=p.x-f.x-dir*(size*2+r.cell*(1-v));
+      const y=Math.max(r.y+r.cell*.43,p.y+size*6-r.cell*.32*Math.sin(v*Math.PI))-f.y;
+      c.save();c.globalAlpha*=Math.min(1,t*3,2.3-t);
+      actor(c,art,id,{x,y,dir,size,dive:1,tilt:v*.38-.22,brake:0},u*600-i*36);
+      c.restore();
     }
   }else if(id===4){
     const h=Math.max(0,1-u*3)**2;
@@ -309,11 +323,8 @@ function finish(c:C,art:Art,id:CatId,r:Lane,f:Point&{u:number},busy:boolean){
 function impacts(c:C,id:CatId,r:Lane,origin:Point&{again:boolean},points:Point[],ms:number,busy:boolean){
   c.save();c.lineCap='round';
   const surge=origin.again&&id>=6&&points.length>=4;
-  if(surge){
-    c.beginPath();c.rect(r.x-6,r.y-6,r.w+12,r.h+12);c.clip();
-  }
   points.forEach((p,i)=>{
-    const t=(ms-72*Math.floor(i/2))/185;
+    const t=impactTime(ms,i);
     if(t<0||t>2.05)return;
     const a=id===6?{x:p.x+32,y:p.y-110}:id===2?{x:p.x,y:origin.y}:
       id===3?{x:r.x+(i%2)*r.w,y:r.y+Math.floor(i/2)*r.h/3}:
@@ -348,14 +359,23 @@ function impacts(c:C,id:CatId,r:Lane,origin:Point&{again:boolean},points:Point[]
   });
   c.restore();
 }
-export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end:number,age:number,targets:Point[],busy:boolean,finale?:Point&{u:number;again:boolean;points:Point[]},show?:{craft:number;craftAge:number}){
+export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end:number,age:number,targets:Point[],busy:boolean,finale?:Finale,show?:{craft:number;craftAge:number}){
   if(finale){
-    if(finale.again&&!busy){
+    // Exposed tiles cannot overlap. Reverse winding keeps their faces clear
+    // while petals, trails and sparks can still fill the gaps and the rim.
+    c.save();c.beginPath();
+    c.rect(r.x-8,r.y-8,r.w+16,r.h+16);
+    const w=r.cell*.87;
+    for(const p of finale.faces)c.rect(p.x+w/2,p.y-w/2,-w,w);
+    c.clip();
+    if(finale.again&&!finale.small&&!busy){
       burstRing(c,finale.x,finale.y,r.cell*1.85,finale.u);
       confetti(c,finale.x,finale.y,r.cell*1.75,finale.u,20);
     }
-    finish(c,art,id,r,finale,busy);
+    if(id!==3)finish(c,art,id,r,finale,busy);
     impacts(c,id,r,finale,finale.points,finale.u*600,busy);
+    if(id===3)finish(c,art,id,r,finale,busy);
+    c.restore();
   }
   const flying=targets.length>0&&age>=0&&age<returnAt;
   const flower=id===1,shadow=id===2;

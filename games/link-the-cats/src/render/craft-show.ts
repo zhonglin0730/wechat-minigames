@@ -233,10 +233,12 @@ export function craftProp(c:C,art:Art,k:number,ms:number,x:number,y:number,scale
 // The animation lives outside the board and has no control or input state.
 export function craftDuet(c:C,art:Art,k:number,id:CatId,ms:number,home:Rect,trayBottom:number,footer:number){
   const come=ease(ramp(ms,0,380)),go=ease(ramp(ms,1430,craftDuration)),stay=come*(1-go);
-  const gap=footer-trayBottom;
-  const scale=Math.max(.52,Math.min(1.18,(gap-11)/60));
+  const gap=footer-trayBottom,atHome=gap<24;
+  const scale=atHome?.44:Math.max(.49,Math.min(1.18,(gap-11)/60));
   const hx=home.x+home.w/2,hy=home.y+home.h;
-  const x=40+60*scale,y=footer-gap*.46;
+  // A shallow tray leaves no landing space. Bring the prop to the cat's button instead.
+  const x=atHome?home.x+home.w-7:40+60*scale;
+  const y=atHome?footer+22:Math.max(trayBottom+22,footer-gap*.46);
   const attack=k===2?pulse(ms,160,690):k===3?pulse(ms,270,860):k===4?pulse(ms,160,650):k===6?pulse(ms,230,840):0;
   const smell=k===5?pulse(ms,200,1320):0;
   const bask=k===1?pulse(ms,305,1570):0;
@@ -249,7 +251,7 @@ export function craftDuet(c:C,art:Art,k:number,id:CatId,ms:number,home:Rect,tray
   c.save();
   // Never let a leaping pose overlap a live face on short screens.
   c.beginPath();c.rect(0,trayBottom-14,200,gap+78);c.clip();
-  if(stay>.5)paw(c,hx,hy-19,10,true);
+  if(stay>.5&&!atHome)paw(c,hx,hy-19,10,true);
   craftProp(c,art,k,ms,x,y,scale);
   c.translate(cx,base);c.rotate(tilt);
   const atlas=art.actions;

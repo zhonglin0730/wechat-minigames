@@ -9,9 +9,10 @@ type Brush=CanvasRenderingContext2D;
 export const catActs=['每连击三次就扑向金线','等一会儿，会抬头帮你找猫','揭开猫牌时会悄悄探头','绕外圈连上时会伸爪击掌','连着两次没连通就翻个肚皮','连得快时会追着线跑','找到藏品时会叼来宝贝','过关时会扑进你怀里'];
 const duration=[770,1580,1080,1040,1350,820,1450,1560];
 const arc=(t:number)=>4*t*(1-t);
+const missed=(result:ActionResult)=>result.kind==='blocked'||result.switchedAfterBlock===true;
 
 export function reactionTrigger(cat:CatId,result:ActionResult,state:RunState,misses:number,gap:number){
-  if(cat===4)return result.kind==='blocked'&&misses>=2;
+  if(cat===4)return missed(result)&&misses>=2;
   if(result.kind!=='matched'&&result.kind!=='tool')return false;
   switch(cat){
     case 0:return result.kind==='matched'&&state.combo>0&&state.combo%3===0;
@@ -34,7 +35,7 @@ export function companionCues(){
   function reset(){cat=undefined;start=prev=-Infinity;idle=0;misses=0;}
   function signal(id:CatId,s:RunState,result:ActionResult){
     const now=s.elapsedMs;
-    if(result.kind==='blocked')misses++;
+    if(missed(result))misses++;
     if(result.kind==='matched'||result.kind==='tool'){
       misses=0;idle=now+9000;
       if(cat===1)cat=undefined;

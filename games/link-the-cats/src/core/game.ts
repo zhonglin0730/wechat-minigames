@@ -1,8 +1,8 @@
 import {pawTask,trackPaw} from './paw.ts';
-import {craftFor,playCraft,protectedCraftTiles} from './craft.ts';
-import {finishPairs} from './finisher.ts';
+import {completed,craftFor,nextCraft,playCraft,protectedCraftTiles} from './craft.ts';
+import {assistCheck,finishPairs} from './finisher.ts';
 import type { ActionResult, Board, CatId, LegalPair, LevelDefinition, LinkGame, LinkPath, RunState, StageGoal, ToolKind } from './types.ts';
-import { copyBoard, findPath, hasLegalPair, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
+import { canUnstack, copyBoard, findPath, hasLegalPair, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
 
 export const STAGE_TRANSITION_MS = 800;
 export const RESHUFFLE_MS = 500;
@@ -21,6 +21,7 @@ export function rushRules(level:LevelDefinition,rounds=0){
   const n=level.number,pairs=level.stages[0].witness.length;
   return {
     charge:n===1?2:n===2?5:n===3?6:n===4?10:rounds&&pairs>=30?6:pairs<32?12:14,
+    perMatch:n===2?2:1,
     finish:n===1?4:n<=3?8:n===4?12:14,
     power:n===1?1:pairs<30?2:3,
     limit:Math.min(Math.floor(pairs/4),pairs<20?3:pairs<30?5:pairs<40?8:11),
@@ -30,7 +31,7 @@ export function rushRules(level:LevelDefinition,rounds=0){
 // Times mark the start of the warning, never the removal itself.
 const waves=[[180,3300],[180,2140,4030]];
 // The four-pair tutorial reserves two pairs. Other boards reserve three.
-function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|null,focus:CatId|undefined,reserved:number[]){
+function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|null,focus:CatId|undefined,reserved:number[],keepNext:boolean){
   if(tileCount(board)<=(level.number===1?4:6))return;
   const {witness,goal,bellCat}=level.stages[0];
   const protectedIds=new Set(board.puzzle?.groups.flat());
@@ -38,8 +39,18 @@ function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|nu
   if(bellCat!==undefined)board.cells.forEach((cat,id)=>{if(cat===bellCat)protectedIds.add(id)});
   const pairs=legalPairs(board);
   if(pairs.length<2)return;
+  const free=({a,b}:{a:number;b:number})=>
+    (selected===null||board.cells[selected]!==board.cells[a])&&
+    !protectedIds.has(a)&&!protectedIds.has(b)&&!reserved.includes(a)&&!reserved.includes(b);
+  // After the first pounce, leave a follow-up while the player holds a tile.
+  // Several links of the same kind can all disappear in a single strike.
+  if(keepNext){
+    const other=pairs.find(free);
+    if(!other||!pairs.some(p=>board.cells[p.a]!==board.cells[other.a]&&free(p)))return;
+  }
   // Prefer a pair from the original solution, keeping the rest of that route intact.
   const intact=witness.every(([a,b])=>board.cells[a]===board.cells[b]);
+  const safe=assistCheck(board,intact);
   // A fully exposed kind has no buried partner that might need this face.
   const buried=new Set(board.cells.filter((cat,i)=>cat!==null&&!isExposed(board,i)));
   const radius=(i:number)=>{
@@ -74,9 +85,8 @@ function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|nu
   let best,bestPeel=-1;
   for(const pair of candidates){
     const {a,b}=pair;
-    if(selected!==null&&board.cells[selected]===board.cells[a])continue;
+    if(!free(pair))continue;
     if(intact&&!witness.some(([x,y])=>x===a&&y===b||x===b&&y===a))continue;
-    if(protectedIds.has(a)||protectedIds.has(b)||reserved.includes(a)||reserved.includes(b))continue;
     const after={...board,cells:board.cells.slice()};
     removePair(after,a,b);
     // Leave big peels and puzzle openings to the player.
@@ -87,7 +97,7 @@ function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|nu
         if(++peeled>=3)break;
       }
     }
-    if(!opensTarget&&peeled<3&&peeled>bestPeel&&hasLegalPair(after)){
+    if(!opensTarget&&peeled<3&&peeled>bestPeel&&safe(after,a)){
       if(cat!==6||peeled===2)return pair;
       best=pair;bestPeel=peeled;
     }
@@ -175,9 +185,11 @@ function preferredHint(level:LevelDefinition,state:RunState,pairs:LegalPair[]) {
   const {board}=state;
   const covered=board.layout?board.cells.flatMap((cat,id)=>cat!==null&&!isExposed(board,id)?[id]:[]):[];
   const {bellCat:target,goal}=level.stages[state.stageIndex];
+  const k=craftFor(level),marks=state.craft?.marks??0;
   const targets=puzzleTargets(board);
   const outside=!state.paw&&pawTask(level)==='edge';
-  const pending=goal?.tiles.filter((_,i)=>!((state.goalMask??0)&(1<<i)))??[];
+  const pending=target!==undefined?board.cells.flatMap((cat,i)=>cat===target?[i]:[]):
+    goal?.tiles.filter((_,i)=>!((state.goalMask??0)&(1<<i)))??[];
   const goalWeight=(i:number)=>pending.reduce((sum,id)=>{
     if(id===i)return sum+10;
     const top=board.layout?.[i],lower=board.layout?.[id];
@@ -189,22 +201,32 @@ function preferredHint(level:LevelDefinition,state:RunState,pairs:LegalPair[]) {
     removePair(next,a,b);
     const safe=!remaining(next)||hasLegalPair(next);
     const teaches=teachesRoute(path,board,level.tutorial);
-    const revealed=covered.filter(id=>isExposed(next,id)).length;
-    const advance=Number(targets.has(a))+Number(targets.has(b))+goalWeight(a)+goalWeight(b)+Number(outside&&teachesRoute(path,board,'outside'));
-    return {pair,safe,bell:board.cells[a]===target,teaches,advance,revealed};
+    const revealed=covered.filter(id=>isExposed(next,id));
+    const hintCraft=k&&!completed(k,marks)&&safe
+      ?nextCraft(k,state.craft,next,{...pair,cat:board.cells[a]!,revealed}):undefined;
+    const progress=!hintCraft?0:completed(k,hintCraft.marks)?4:hintCraft.marks>marks?3:
+      hintCraft.tea?.length||Number(!!hintCraft.dew?.length);
+    // Uncovering a new route to a seal matters too. For example, on the
+    // windowsill one cover can be removed directly, another revealed in a peel.
+    const advance=Number(targets.has(a))+Number(targets.has(b))+goalWeight(a)+goalWeight(b)+
+      revealed.reduce((sum,i)=>sum+(pending.includes(i)?4:goalWeight(i)),0)+
+      Number(outside&&teachesRoute(path,board,'outside'));
+    return {pair,safe,bell:board.cells[a]===target,teaches,advance,progress,hintCraft,revealed:revealed.length};
   });
   ranked.sort((a,b)=>Number(b.safe)-Number(a.safe)||Number(b.bell)-Number(a.bell)||
-    Number(b.teaches)-Number(a.teaches)||b.advance-a.advance||b.revealed-a.revealed);
-  // In a small layered endgame prefer a verified route over one that only lasts one move.
-  if(board.layout&&tileCount(board)<=10){
-    for(const {pair,safe} of ranked){
-      if(!safe)break;
+    Number(b.teaches)-Number(a.teaches)||b.advance-a.advance||b.progress-a.progress||b.revealed-a.revealed);
+  // Check ranked candidates lazily. Prefer an actual solution in the last five pairs.
+  if(board.layout&&ranked.length>1){
+    const endgame=tileCount(board)<=10;
+    for(const move of ranked){
+      if(!move.safe)break;
+      const {pair}=move;
       const after={...board,cells:board.cells.slice()};
       removePair(after,pair.a,pair.b);
-      if(solve(after,24).status==='solved')return pair;
+      if(endgame?solve(after,24).status==='solved':canUnstack(after))return move;
     }
   }
-  return ranked[0].pair;
+  return ranked[0];
 }
 
 /** Snapshots have already been validated at the platform storage boundary. */
@@ -318,7 +340,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     get state() { return state; },
     rush,
     get aim(){return aim},
-    assist(companion=state.companionAtStart??0){
+    cancelAim(){aim=undefined;},
+    assist(companion=state.companionAtStart??0,suggested?:number){
       const now=state.elapsedMs;
       if(!rush||state.phase!=='playing'||now>=rush.until){aim=undefined;return}
       if(now<retryAt||aim&&now<aim.at+320)return;
@@ -328,7 +351,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const left=rules.limit-(rush.total??0);
       // Save the second ordinary strike for the comet / constellation burst.
       if(rush.rounds===2&&companion>=6&&rush.assists>=1){aim=undefined;return}
-      const power=rush.rounds===2?2:rules.power;
+      // With ten pairs, reserve the second catch for the player's first finisher.
+      const power=level.number===2?1:rush.rounds===2?2:rules.power;
       const need=rush.need??5;
       if(left<=0||rush.steps>=need||rush.assists>=power)return;
       // A slow first link saves the final wave for the player's finishing move.
@@ -337,7 +361,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if(rush.assists&&tileCount(state.board)/2<=4+need-rush.steps){aim=undefined;return}
       const due=power===1?180:waves[power-2][rush.assists];
       if(now<rush.until-RUSH_START_MS+due)return;
-      const pair=helpPair(state.board,level,companion,state.selected,rush.focus,protectedCraftTiles(state));
+      const keepNext=rush.assists>0&&state.selected!==null;
+      const pair=helpPair(state.board,level,companion,state.selected??suggested??null,rush.focus,protectedCraftTiles(state),keepNext);
       if(!pair){aim=undefined;retryAt=now+160;return}
       const {a,b}=pair,cat=state.board.cells[a]!;
       if(!aim||aim.a!==a||aim.b!==b||aim.cat!==cat){
@@ -368,11 +393,12 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       }
       const a = state.selected, path = findPath(state.board, a, index);
       if (!path) {
+        aim=undefined;
         // Keep the first choice for a retry. A second blocked attempt starts
         // a new pair at the last tap, even if all four faces are identical.
         if(blockedAnchor===a){
           state.selected=index;changed();
-          return {kind:'selected',a:index};
+          return {kind:'selected',a:index,switchedAfterBlock:true};
         }
         blockedAnchor=a;
         return {kind:'blocked',a,b:index};
@@ -427,7 +453,9 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if(!hot&&!late){
         // Leave room for a protected goal to delay the first assist by a move.
         if((rush.rounds??0)>=RUSH_ROUNDS||tileCount(board)<=rules.finish)return result;
-        rush.charge+=1+Number((settled.revealed?.length??0)>=3);
+        // Keep the five-paw threshold (including saves at four). A peel in
+        // the second lesson now leaves room for a pounce and a finisher.
+        rush.charge+=rules.perMatch+Number((settled.revealed?.length??0)>=3);
         const opening=!rush.rounds&&level.number>=4&&level.number<=6&&tileCount(board)<=18;
         if(opening||rush.charge>=rushRules(level,rush.rounds).charge){
           rush.charge=rush.steps=rush.assists=0;
@@ -506,11 +534,13 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
         if(reshuffleIfNeeded())changed();
         return {kind:'ignored'};
       }
-      const pair=preferredHint(level,state,pairs);
+      const {pair,hintCraft}=preferredHint(level,state,pairs);
+      // The hint hides any old warning. Require a fresh one before striking.
+      aim=undefined;
       state.hintsUsed[state.stageIndex] = true;
       state.selected = null;
       changed();
-      return { kind: 'hint', a: pair.a, b: pair.b, path: pair.path };
+      return {kind:'hint',...pair,...(hintCraft?{hintCraft}:{})};
     },
     pause(): void {
       aim=undefined;

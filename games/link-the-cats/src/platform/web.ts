@@ -137,22 +137,35 @@ function syncButtons(controls:Control[]){
     target?.focus({preventScroll:true});
   }
 }
-// 将首次解析中文字体的开销分到空闲帧，避免挤在最后一对或「重看烟花」的点击里。
-let finalePrepared=false;
-function prepareFinale(){
-  finalePrepared=true;
+// 把中文字体的首次解析分到空闲帧。进关和结算都不等预热。
+let boardPrepared=false,resultPrepared=false,finalePrepared=false;
+function prepareFonts(scene:'board'|'result'|'finale',title:string){
   if(typeof requestIdleCallback!=='function')return;
   const sample=document.createElement('canvas').getContext('2d');
   if(!sample)return;
-  const lines=[
+  const lines=scene==='board'?[
+    ()=>text(sample,title,0,30,12,undefined,'left',650),
+    ()=>text(sample,words.score+' 0',0,30,12,undefined,'left'),
+  ]:scene==='finale'?[
     ()=>text(sample,'回到旅行册',0,30,18,undefined,'left',750),
-    ()=>courtyardTitle(sample,'一路有你',150,50,Math.min(53,canvas.width/dpr*.128)),
+    ()=>courtyardTitle(sample,title,150,50,Math.min(53,canvas.width/dpr*.128)),
     ()=>text(sample,'第 140 关   ·   再访篇完成',150,30,14,undefined,'center',650),
     ()=>text(sample,'从第一扇窗，到今晚的屋顶',150,30,15),
     ()=>text(sample,'点夜空，放一朵猫爪烟花',150,30,13),
+  ]:[
+    ()=>courtyardTitle(sample,title,150,50,Math.min(39,canvas.width/dpr*.094)),
+    ()=>text(sample,words.score+'  100',150,30,23,undefined,'center',650),
+    ()=>text(sample,words.next,150,30,18,undefined,'center',750),
+    ()=>text(sample,words.home,150,30,15),
+    ()=>text(sample,words.levels,150,30,15),
   ];
-  function next(){
-    lines.shift()!();
+  // The first idle window after the home screen is often shorter than a
+  // text draw. Allow a few later frames, without polling all game long.
+  let skips=0;
+  function next(deadline:IdleDeadline){
+    if(scene==='board'&&!buttons.has('start'))return;
+    if(scene==='finale'||deadline.timeRemaining()>=4)lines.shift()!();
+    else if(++skips>=8)return;
     if(lines.length)requestAnimationFrame(()=>requestIdleCallback(next));
   }
   requestIdleCallback(next);
@@ -160,16 +173,31 @@ function prepareFinale(){
 function update(){
   if(!app)return;const s=app.ui();
   syncButtons(s.controls);
-  if(!finalePrepared&&(s.levelId==='journey-68'||buttons.has('album-finale')))prepareFinale();
-  const label=s.feedback ?? (s.levelId?'第 '+s.levelId+' 关，本关分 '+s.score:words.title);
+  if(!boardPrepared&&buttons.has('start')){
+    boardPrepared=true;
+    prepareFonts('board','第 1 关');
+  }else if(!finalePrepared&&(s.levelId==='journey-68'||buttons.has('album-finale'))){
+    finalePrepared=true;
+    prepareFonts('finale','一路有你');
+  }else if(!resultPrepared&&s.levelId&&s.levelId!=='journey-68'&&buttons.has('hint')){
+    resultPrepared=true;
+    prepareFonts('result',s.levelId==='1'?words.firstWin:words.win);
+  }
+  const label=s.feedback ?? (s.levelId?'第 '+(getLevel(s.levelId)?.number??s.levelId)+' 关，本关分 '+s.score:words.title);
   if(status.textContent!==label)status.textContent=label;
+}
+let slowFrames=0,lastFrame=0;
+function setPixels(rect:DOMRect,ratio:number){
+  dpr=ratio;
+  canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+  c.setTransform(dpr,0,0,dpr,0,0);
+  slowFrames=lastFrame=0;
 }
 function resize(){
   const rect=canvas.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return;
   const style=getComputedStyle(document.documentElement);
   if(app&&!app.resize(rect.width,rect.height,Math.max(12,parseFloat(style.getPropertyValue('--safe-top'))||0),Math.max(12,parseFloat(style.getPropertyValue('--safe-bottom'))||0)))return;
-  dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
-  c.setTransform(dpr,0,0,dpr,0,0);
+  setPixels(rect,Math.min(devicePixelRatio||1,2));
 }
 function loadImage(key:ArtKey,blocking:boolean,attempt:number):Promise<HTMLImageElement>{
   const cached=images.get(key);
@@ -334,7 +362,19 @@ window.addEventListener('resize',resize);
 function restoreSurfaces(){app?.invalidateSurfaces()}
 canvas.addEventListener('contextrestored',restoreSurfaces);
 function frame(now:number){
-  requestAnimationFrame(frame);c.setTransform(dpr,0,0,dpr,0,0);
+  requestAnimationFrame(frame);
+  // A slow software renderer can spend most of the paw warning drawing a
+  // single high-density frame. Keep CSS coordinates and active touches intact.
+  if(dpr>1.25){
+    const gap=lastFrame?now-lastFrame:0;
+    lastFrame=now;
+    slowFrames=document.hidden||gap>200?0:gap>=60?slowFrames+1:Math.max(0,slowFrames-2);
+    if(slowFrames>=12){
+      const rect=canvas.getBoundingClientRect();
+      if(rect.width>0&&rect.height>0)setPixels(rect,1.25);
+    }
+  }
+  c.setTransform(dpr,0,0,dpr,0,0);
   app?.draw(now);update();
   if(!boot.hidden&&overlay.childElementCount)boot.hidden=true;
 }

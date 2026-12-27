@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {chromium} from '@playwright/test';
 import {legalPairs,tileCount} from '../src/core/board.ts';
 import {getLevel} from '../src/content/levels.ts';
-import {freshProgress,SAVE_KEY} from '../src/platform/store.ts';
+import {freshProgress,localDay,SAVE_KEY} from '../src/platform/store.ts';
 
 const origin=new URL(process.argv[2]??'http://127.0.0.1:5191').origin;
 const output=resolve(import.meta.dirname,'../artifacts/room-rewards');
@@ -134,13 +134,21 @@ async function teaLoop(width,height){
 }
 
 async function rewardLoop(number,width,height){
-  const f=await fixture(width,height,progressAt(number-1));
+  const start=progressAt(number-1);
+  const double=number===12&&width===320;
+  if(double){start.growth.day=localDay(Date.now());start.growth.dailyLevels=[11];}
+  const f=await fixture(width,height,start);
   try{
     await f.tap('start');
     await f.shot('level-'+number+'-begin');
     const snapshots=await clearLevel(f,number);
     const won=await f.state();
     assert.equal(won.progress.growth.cleared,number);
+    const tickets=double?2:1;
+    assert.equal(won.progress.growth.tickets,tickets);
+    const ticketLine=new RegExp('招募券 [+]'+tickets+'，过第 40 关可用');
+    assert.ok(await f.textSeen(ticketLine));
+    assert.match(await f.caption(),ticketLine);
     const roomId=number===12?'bell-room':'lamp-room';
     const roomControl=won.controls.find(c=>c.id===roomId);
     assert.ok(roomControl&&!roomControl.disabled);
@@ -190,9 +198,10 @@ async function rewardLoop(number,width,height){
     await f.reload();
     const restored=await f.state();
     assert.equal(restored.progress.growth.cleared,number);
+    assert.equal(restored.progress.growth.tickets,tickets);
     assert.equal(restored.run.levelId,String(number+1));
     assert.equal(restored.run.phase,'paused');
-    report.checks.push({number,viewport:[width,height],goalProgress:snapshots,roomRoundTrip:true,nextLevelRetained:true});
+    report.checks.push({number,viewport:[width,height],goalProgress:snapshots,roomRoundTrip:true,nextLevelRetained:true,tickets});
     console.log('verified reward loop',number,width,height);
   }finally{await f.close();}
 }
@@ -202,8 +211,8 @@ try{
   try{
     await early.tap('start');await clearLevel(early,9);
     assert.equal((await early.state()).progress.owned.includes(1),false);
-    assert.ok(await early.textSeen(/花花/),'basket result should foreshadow the next cat');
-    assert.ok(await early.textSeen(/20/),'arrival must retain the level-20 milestone');
+    assert.ok(await early.textSeen(/第 20 关花花来作伴/),'basket result should foreshadow the next cat');
+    assert.match(await early.caption(),/第 20 关花花来作伴/);
     await early.shot('basket-flower-foreshadow');
     report.checks.push({number:9,flowerForeshadow:true,flowerNotGranted:true});
   }finally{await early.close();}

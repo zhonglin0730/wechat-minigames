@@ -56,44 +56,56 @@ export function createLayerFaces(make: MakeSurface, art: Art, cell: number) {
   const pad=7, stride=cell+2*pad, scale=2;
   const surface=make(stride*5*scale,stride*8*scale), c=surface.ctx;
   c.scale(scale,scale);
-  for(let id=0;id<8;id++)for(let variant=0;variant<5;variant++){
+  // All eight cats share one paper blank for each state. Stamp it into
+  // the atlas before adding the faces so the shadows are drawn five times.
+  const paperTile=make(stride*scale,stride*scale),base=paperTile.ctx;
+  base.scale(scale,scale);
+  for(let variant=0;variant<5;variant++){
     const covered=variant<2,raised=variant===1||variant>=3,selected=variant===4;
     const thick=raised?3.2:2,edge=cell<50?5:6;
-    const r={x:variant*stride+pad+1.6,y:id*stride+pad+1-(selected?2:0),w:cell-3.2,h:cell-3.4-thick};
+    const r={x:pad+1.6,y:pad+1-(selected?2:0),w:cell-3.2,h:cell-3.4-thick};
     const {x,y,w,h}=r;
-    c.save();
-    c.beginPath();c.rect(x-pad,y-pad,stride-2,stride);c.clip();
-    cut(c,{...r,y:y+thick},edge);
-    c.shadowColor=selected?'#ffc244':raised?'#160f21cf':'#12102673';
-    c.shadowBlur=raised?7:3;c.shadowOffsetY=raised?5:2;
-    const side=c.createLinearGradient(x,0,x+w,0);
+    base.clearRect(0,0,stride,stride);
+    base.save();
+    base.beginPath();base.rect(x-pad,y-pad,stride-2,stride);base.clip();
+    cut(base,{...r,y:y+thick},edge);
+    base.shadowColor=selected?'#ffc244':raised?'#160f21cf':'#12102673';
+    base.shadowBlur=raised?7:3;base.shadowOffsetY=raised?5:2;
+    const side=base.createLinearGradient(x,0,x+w,0);
     side.addColorStop(0,covered?'#435064':'#99512c');
     side.addColorStop(.14,covered?'#677789':'#edb670');
     side.addColorStop(.77,covered?'#526071':'#c48649');
     side.addColorStop(1,covered?'#374053':'#874426');
-    c.fillStyle=side;c.fill();c.shadowColor='transparent';
-    c.lineWidth=.9;c.strokeStyle=covered?'#293349':'#673c2e';c.stroke();
-    const paper=c.createLinearGradient(x,y,x+w*.45,y+h);
+    base.fillStyle=side;base.fill();base.shadowColor='transparent';
+    base.lineWidth=.9;base.strokeStyle=covered?'#293349':'#673c2e';base.stroke();
+    const paper=base.createLinearGradient(x,y,x+w*.45,y+h);
     paper.addColorStop(0,covered?raised?'#d8dce1':'#bfc9d1':selected?'#fff6ae':'#fffef5');
     paper.addColorStop(1,covered?raised?'#a0a9b9':'#818da1':selected?'#ffb543':raised?'#ffdea2':'#ffe9bf');
-    cut(c,r,edge);c.fillStyle=paper;c.fill();
-    c.strokeStyle=selected?'#ffb12d':covered?'#596378':raised?'#ffc468':'#f1cb97';
-    c.lineWidth=selected?3:1;c.stroke();c.clip();
-    material(c,art,r,6,.33);
-    // 牌底比头像多留一道反光边，轮廓和胡须不染色。
-    c.globalAlpha=covered?.48:1;
-    catFace(c,art,id as CatId,{x:x+.6,y:y+.5,w:w-1.2,h:h-1});
-    c.globalAlpha=1;
-    if(covered){
-      c.fillStyle=raised?'#25325036':'#1d2a4a49';c.fillRect(x,y,w,h);
-    }else if(selected){
-      cut(c,{x:x+1.6,y:y+1.6,w:w-3.2,h:h-3.2},edge-1);
-      c.strokeStyle='#99471b';c.lineWidth=1.7;c.stroke();
+    cut(base,r,edge);base.fillStyle=paper;base.fill();
+    base.strokeStyle=selected?'#ffb12d':covered?'#596378':raised?'#ffc468':'#f1cb97';
+    base.lineWidth=selected?3:1;base.stroke();base.clip();
+    material(base,art,r,6,.33);
+    base.restore();
+    for(let id=0;id<8;id++){
+      c.save();
+      c.translate(variant*stride,id*stride);
+      c.drawImage(paperTile.image,0,0,stride,stride);
+      cut(c,r,edge);c.clip();
+      // 牌底比头像多留一道反光边，轮廓和胡须不染色。
+      c.globalAlpha=covered?.48:1;
+      catFace(c,art,id as CatId,{x:x+.6,y:y+.5,w:w-1.2,h:h-1});
+      c.globalAlpha=1;
+      if(covered){
+        c.fillStyle=raised?'#25325036':'#1d2a4a49';c.fillRect(x,y,w,h);
+      }else if(selected){
+        cut(c,{x:x+1.6,y:y+1.6,w:w-3.2,h:h-3.2},edge-1);
+        c.strokeStyle='#99471b';c.lineWidth=1.7;c.stroke();
+      }
+      c.strokeStyle=covered?'#e3f0ff56':'#ffffffed';c.lineWidth=covered?.9:1.45;
+      c.beginPath();c.moveTo(x+1,y+h-edge);c.lineTo(x+1,y+edge);
+      c.lineTo(x+edge,y+1);c.lineTo(x+w-edge,y+1);c.stroke();
+      c.restore();
     }
-    c.strokeStyle=covered?'#e3f0ff56':'#ffffffed';c.lineWidth=covered?.9:1.45;
-    c.beginPath();c.moveTo(x+1,y+h-edge);c.lineTo(x+1,y+edge);
-    c.lineTo(x+edge,y+1);c.lineTo(x+w-edge,y+1);c.stroke();
-    c.restore();
   }
   return (target: CanvasRenderingContext2D,id: CatId,x:number,y:number,z:number,exposed:boolean,selected:boolean)=>{
     const variant=faceColumn(z,exposed,selected);

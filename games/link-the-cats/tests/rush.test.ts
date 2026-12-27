@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {getLevel,campaignLevels,journeyLevels} from '../src/content/levels.ts';
 import {legalPairs,randomFrom,tileCount,isExposed} from '../src/core/board.ts';
-import {createGame,visibleGoalMask,rushRules} from '../src/core/game.ts';
+import {createGame,GUARD_SCORE,visibleGoalMask,rushRules} from '../src/core/game.ts';
 import {freshProgress,loadProgress} from '../src/platform/store.ts';
 
 test('首关只抓一次，预警时让出玩家点中的同款，快手先消则保留最后两对',()=>{
@@ -25,6 +25,44 @@ test('首关只抓一次，预警时让出玩家点中的同款，快手先消�
     assert.equal(tileCount(game.state.board),4);
     game.advance(1200);assert.equal(game.assist(),undefined);
   }
+});
+
+test('第 2 关揭牌后先扑一次，再亲手连两对可发动一次有余量的小招',()=>{
+  const level=getLevel('2')!,g=createGame(level,'ltc-1');
+  const pair=(a:number,b:number)=>{g.select(a,true);return g.select(b,true)};
+  assert.ok(!pair(5,18).frenzy);
+  assert.equal(g.rush!.charge,3);
+  assert.ok(pair(1,6).frenzy);
+  g.advance(180);g.assist();
+  g.advance(320);assert.ok(g.assist()?.assist);
+  g.advance(3000);g.assist();
+  g.advance(400);assert.equal(g.assist(),undefined);
+  assert.equal(g.rush!.assists,1);
+  assert.ok(!pair(16,19).blast);
+  const r=pair(8,13);
+  assert.ok(r.blast);
+  assert.equal(r.finishes?.length,1);
+  assert.equal(g.rush!.total,2);
+  assert.equal(tileCount(g.state.board),8);
+});
+
+test('第 2 关先连两对平层牌还能续存四格猫爪，下一手正常发动',()=>{
+  const level=getLevel('2')!,g=createGame(level,'ltc-1');
+  for(const [a,b] of [[0,4],[1,10]]){
+    g.select(a,true);
+    assert.ok(!g.select(b,true).frenzy);
+  }
+  assert.equal(g.rush!.charge,4);
+  g.pause();
+  const saved=freshProgress();
+  saved.growth.cleared=1;saved.sequence=1;saved.active=g.snapshot();
+  const read=loadProgress({read:()=>JSON.stringify(saved),write(){}});
+  assert.ok(read.ok);
+  const restored=createGame(level,'ltc-1',read.progress.active);
+  restored.resume();
+  const {a,b}=legalPairs(restored.state.board)[0];
+  restored.select(a,true);
+  assert.ok(restored.select(b,true).frenzy);
 });
 
 test('140 关均可攒爪，首关示范一次帮消，至少 75% 亲手消，重新进入不重置',()=>{
@@ -100,7 +138,11 @@ for(const id of ['2','3','4','7','11','12','27','33','35','39','46','50','67','j
         assert.equal(state.combo,manual);
         assert.equal(state.matchCount,before.matchCount+1+(result.finishes?.length??0));
         const hot=(before.rush?.until??0)>before.elapsedMs;
-        assert.equal(state.score-before.score,manual*(hot?200:100)+100*(result.finishes?.length??0)+(result.blast?500:0));
+        const guarded=before.rush?.guard==='ready';
+        assert.equal(!!result.guarded,guarded);
+        if(guarded)assert.notEqual(state.rush?.guard,'ready');
+        assert.equal(state.score-before.score,manual*(hot?200:100)+100*(result.finishes?.length??0)+
+          (result.blast?500:0)+(guarded?GUARD_SCORE:0));
 
         assert.equal(tileCount(state.board)+2*state.matchCount,initial);
         assert.ok(manual<=initial/2);

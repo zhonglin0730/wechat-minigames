@@ -80,6 +80,7 @@ export interface RunState {
 }
 export interface ActionResult {
   kind: 'selected' | 'deselected' | 'blocked' | 'matched' | 'hint' | 'tool' | 'ignored';
+  switchedAfterBlock?: true;
   a?: number; b?: number; cat?: CatId; path?: LinkPath; shuffled?: boolean;
   revealed?: number[];
   removed?: number[];
@@ -91,6 +92,7 @@ export interface ActionResult {
   frenzy?: boolean;
   guarded?: true;
   craftStep?: true;
+  hintCraft?: RunState['craft'];
   crafted?: true;
 }
 export interface Rush { charge:number; until:number; cap:number; steps:number; need?:number; assists:number; total?:number; rounds?:number; focus?:CatId; guard?:'waiting'|'ready' }
@@ -99,7 +101,8 @@ export interface LinkGame {
   readonly rush?: Rush;
   readonly aim?: {a:number;b:number;at:number;cat:CatId};
   select(index: number, withRush?:boolean, companion?:CatId): ActionResult;
-  assist(companion?:CatId): Pick<ActionResult,'assist'|'revealed'>|undefined;
+  assist(companion?:CatId, suggested?:number): Pick<ActionResult,'assist'|'revealed'>|undefined;
+  cancelAim(): void;
   toolTargets(tool: ToolKind, index: number): number[];
   useTool(tool: ToolKind, index: number): ActionResult;
   advance(deltaMs: number): void;

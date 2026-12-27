@@ -8,7 +8,7 @@ import {getLevel} from '../src/content/levels.ts';
 const origin=new URL(process.argv[2]??'http://127.0.0.1:5190').origin;
 const output=resolve(import.meta.dirname,'../artifacts/stage-goals');
 await mkdir(output,{recursive:true});
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const browser=await chromium.launch({args:process.argv.includes('--software')?['--disable-gpu']:[],executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const checks=[],errors=[];
 const explore=process.argv.includes('--explore');
 
@@ -16,6 +16,15 @@ async function play({number,width,height,mark,done,bomb}){
   const context=await browser.newContext({viewport:{width,height},hasTouch:width<768});
   const page=await context.newPage();
   page.on('pageerror',error=>errors.push(error.message));
+  await page.addInitScript(()=>{
+    const raf=requestAnimationFrame.bind(window);
+    window.at=1000;
+    window.requestAnimationFrame=cb=>raf(()=>cb(window.at));
+    performance.now=()=>window.at;
+  });
+  const frame=ms=>page.evaluate(ms=>new Promise(done=>{
+    window.at+=ms;requestAnimationFrame(()=>done());
+  }),ms);
   assert.equal((await page.goto(origin+'/?level='+number)).status(),200);
   const level=getLevel(String(number)),stage=level.stages[0],goal=stage.goal;
   const total=goal.tiles.length,full=(1<<total)-1;
@@ -27,7 +36,7 @@ async function play({number,width,height,mark,done,bomb}){
     const c=(await state()).controls.find(c=>c.id===id);
     const x=canvas.x+c.x+c.w/2,y=canvas.y+c.y+c.h/2;
     if(width<768)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+    await frame(130);
   }
   const shot=name=>page.screenshot({path:resolve(output,number+'-'+width+'-'+name+'.png')});
   const initial=await state();
@@ -51,18 +60,29 @@ async function play({number,width,height,mark,done,bomb}){
     bombStars=2;
     await shot('bomb-open');
   }
+  const hand=run=>run.matchCount-(run.rush?.total??0);
   for(let step=0;;step++){
     let current=await state();
     if(current.run.phase==='won')break;
+    assert.ok(step<stage.witness.length,'手消次数不应超过整盘对数');
     if(current.run.phase==='reshuffling'){
-      await page.waitForFunction(()=>window.__linkGame.run.phase==='playing');
-      current=await state();
+      await frame(550);
     }
-    const pair=(bomb||explore)?legalPairs(current.run.board)
-      .sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0]:undefined;
-    const [a,b]=pair?[pair.a,pair.b]:stage.witness[step];
-    await tap('tile-'+a);await tap('tile-'+b);
+    // Rush strikes and finishers can consume a future move in the original solution.
+    await frame(480);await frame(380);current=await state();
+    assert.equal(current.run.phase,'playing');
+    const pairs=legalPairs(current.run.board);
+    const planned=!bomb&&!explore&&stage.witness.find(([a,b])=>
+      pairs.some(p=>p.a===a&&p.b===b||p.a===b&&p.b===a));
+    const pair=pairs.sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+    const [a,b]=planned||[pair.a,pair.b];
+    await tap('tile-'+a);
+    const held=(await state()).run;
+    assert.equal(held.selected,a);
+    assert.notEqual(held.board.cells[b],null);
+    await tap('tile-'+b);
     const after=(await state()).run;
+    assert.equal(hand(after),hand(current.run)+1);
     assert.equal((after.goalMask??0)&(current.run.goalMask??0),current.run.goalMask??0);
     if(after.goalMask&&!firstMark&&!bomb){firstMark=after.matchCount;await shot('first-mark');}
     if(after.goalMask===full&&completedWith===undefined&&after.phase==='playing'){
@@ -77,7 +97,8 @@ async function play({number,width,height,mark,done,bomb}){
   assert.ok((await caption()).includes(done));
   assert.ok(completedWith>0);
   await shot('result');
-  checks.push({number,viewport:[width,height],marked:total,firstMark,bombStars,completedWith,usedBomb:!!bomb});
+  checks.push({number,viewport:[width,height],marked:total,firstMark,bombStars,completedWith,usedBomb:!!bomb,
+    assisted:end.run.rush?.total??0,shuffles:end.run.shuffleCount});
   await context.close();
 }
 

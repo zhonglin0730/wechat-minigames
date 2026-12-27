@@ -40,6 +40,25 @@ test('a second failed route gets one reaction and resuming clears the counter',(
   miss();assert.equal(c.pose(4,state)?.t,0);
   c.reset();assert.equal(c.pose(4,state),undefined);
 });
+test('第 4 关同款连挡两次，团团翻肚皮，改选的牌仍可立即连通',()=>{
+  const {game,state}=fixture(),c=companionCues();
+  function tap(i:number){
+    const result=game.select(i,true,4);
+    c.signal(4,state,result);
+    game.advance(91);
+    return result.kind;
+  }
+  assert.equal(tap(0),'selected');
+  assert.equal(tap(26),'blocked');
+  assert.equal(c.pose(4,state),undefined);
+  assert.equal(tap(26),'selected');
+  assert.equal(state.selected,26);
+  assert.ok(c.pose(4,state));
+  assert.equal(tap(24),'matched');
+  assert.equal(state.matchCount,1);
+  assert.equal(state.combo,1);
+  assert.equal(state.hintsUsed[0],false);
+});
 test('flower waits for active play, looks towards an exposed pair, spends no hint and does not auto-play',()=>{
   const {state,game,pair}=fixture(8),c=companionCues();
   c.look(state);game.advance(8999);c.look(state);

@@ -1,8 +1,19 @@
 import { cut, star } from './paint.ts';
-import type { StageGoal } from '../core/types.ts';
+import type { Board,StageGoal } from '../core/types.ts';
 import type { Rect } from './types.ts';
 
 export const revealDuration = 740;
+
+// Half-cell offsets mean each quarter is either completely covered or open.
+// Prefer the usual upper right. A completely buried seal stays hidden.
+export function sealCorner(board:Board,index:number){
+  const layout=board.layout!,p=layout[index];
+  for(const [x,y] of [[1,0],[0,0],[1,1],[0,1]]){
+    const cx=p.x+(x?0.25:-0.25),cy=p.y+(y?0.25:-0.25);
+    if(!layout.some((q,i)=>q.z>p.z&&board.cells[i]!==null&&
+      Math.abs(q.x-cx)<.5&&Math.abs(q.y-cy)<.5))return {x,y};
+  }
+}
 
 export function paperEdge(ctx:CanvasRenderingContext2D, rect:Rect, opacity:number, covered=false) {
   ctx.save();
@@ -11,10 +22,14 @@ export function paperEdge(ctx:CanvasRenderingContext2D, rect:Rect, opacity:numbe
   ctx.lineWidth=covered?1.5:2.4;
   if(covered)ctx.setLineDash([3,2]);
   cut(ctx,{x:rect.x+2,y:rect.y+2,w:rect.w-4,h:rect.h-4},4);
+  if(covered){
+    ctx.strokeStyle='#73380e';ctx.lineWidth=3;ctx.stroke();
+    ctx.strokeStyle='#ffdc82';ctx.lineWidth=1.5;
+  }
   ctx.stroke();ctx.restore();
 }
 
-export function toolTileEdge(ctx:CanvasRenderingContext2D,rect:Rect,target:boolean,matching:boolean) {
+export function tileFocus(ctx:CanvasRenderingContext2D,rect:Rect,target:boolean,matching:boolean) {
   ctx.save();
   cut(ctx,{x:rect.x+2,y:rect.y+2,w:rect.w-4,h:rect.h-4},4);
   ctx.fillStyle=!target?'#17182a50':matching?'#a2ffe822':'#ffd77a32';ctx.fill();

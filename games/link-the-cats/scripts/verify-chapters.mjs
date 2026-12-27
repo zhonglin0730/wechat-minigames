@@ -127,7 +127,7 @@ try{
       assert.equal(current.score,50*route.length*(route.length+1)+300);
       assert.equal(current.matchCount,route.length);
       const labels=await page.evaluate(()=>[...window.labels]);
-      assert.ok(labels.some(t=>String(t).includes('+300')),n+' '+labels.join('/'));
+      assert.equal(labels.filter(t=>String(t).includes('+300')).length,1,n+' '+labels.join('/'));
       await shot(n+'-earned');
       const item={n,width,cat:width===320?i%8:0,score:current.score,marks:current.craft.marks};
       report.cases.push(item);
@@ -140,13 +140,29 @@ try{
       }else if(width===320){
         const controls=()=>page.evaluate(()=>window.__linkGame.controls.filter(c=>!c.id.startsWith('tile-')&&c.id!=='board-blank').map(({id,x,y,w,h})=>[id,x,y,w,h]));
         const buttons=await controls();
+        const resize=async h=>{
+          await page.setViewportSize({width,height:h});
+          await step(0);await step(0);
+          assert.equal(await page.evaluate(()=>window.__linkGame.height),h);
+        };
         let rapid=0;
         for(;rapid<4;rapid++){
           const before=await run();
           if(before.phase!=='playing')break;
           const pair=legalPairs(before.board)[0];
           assert.ok(pair);
-          await link(pair.a,pair.b,40);
+          if(!rapid&&i===routes.findIndex(r=>r.chapter===chapter)){
+            // Mobile browser chrome can change the available height between the two taps.
+            await tap('tile-'+pair.a,40);await resize(500);
+            assert.equal((await run()).selected,pair.a);
+            const all=await page.evaluate(()=>window.__linkGame.controls);
+            const tiles=all.filter(c=>c.id.startsWith('tile-'));
+            assert.ok(tiles.length&&tiles.every(t=>t.w>=44&&t.h>=44));
+            assert.ok(Math.max(...tiles.map(t=>t.y+t.h))+10<=all.find(c=>c.id==='hint').y);
+            await shot(n+'-height-500');
+            await tap('tile-'+pair.b,70);await resize(height);
+            item.resized=true;
+          }else await link(pair.a,pair.b,40);
           const after=await run();
           assert.equal(after.matchCount-(after.rush.total??0),before.matchCount-(before.rush.total??0)+1);
           assert.equal(after.selected,null);

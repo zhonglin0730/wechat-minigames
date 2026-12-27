@@ -16,6 +16,11 @@ async function play(cat){
   page.on('console',m=>{if(m.text().startsWith('canvas:'))console.log(cat,m.text())});
   await page.addInitScript(()=>{
     const create=document.createElement.bind(document);
+    const text=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(label,...args){
+      if(typeof label==='string'&&label.startsWith('本关帮消 '))window.helpLabel=label;
+      return text.call(this,label,...args);
+    };
     window.layers=[];
     document.createElement=(tag,...args)=>{
       const el=create(tag,...args);
@@ -82,10 +87,13 @@ async function play(cat){
     for(const round of [1,2]){
       while(((await read()).run.rush?.rounds??0)<round)await match(0);
       const init=(await read()).run;
+      await page.evaluate(()=>{window.helpLabel=undefined});
       const wait=t=>page.waitForFunction(at=>window.__linkGame.run.elapsedMs>=at,init.rush.until-8000+t);
       let removed;
       for(const t of [800,2160,3500,4850,6290]){
-        await wait(t);removed=await match(280);
+        await wait(t);
+        if(t===800)assert.equal(await page.evaluate(()=>window.helpLabel),undefined,'蓄力时不能提前报出上一轮累计');
+        removed=await match(280);
       }
       await page.waitForTimeout(180);
       await page.screenshot({path:folder+cat+'-'+round+'.jpg',quality:90});
@@ -111,6 +119,8 @@ async function play(cat){
       if(round===2)assert.ok(auto>=3);
       assert.ok(Math.abs(init.remainingMs-end.remainingMs-Math.max(0,end.elapsedMs-init.rush.until))<.01);
       await wait(8200);assert.ok((await read()).run.remainingMs<end.remainingMs);
+      report.label=await page.evaluate(()=>window.helpLabel);
+      assert.ok(report.label?.startsWith('本关帮消 '+end.rush.total+' 对'),JSON.stringify(report));
     }
     assert.deepEqual(errors,[]);
   }finally{await page.close()}

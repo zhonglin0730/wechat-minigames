@@ -3,25 +3,41 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {legalPairs,tileCount} from '../src/core/board.ts';
+import {isExposed,legalPairs,randomFrom,removePair,tileCount} from '../src/core/board.ts';
 import {getLevel} from '../src/content/levels.ts';
-import {craftFor,completed} from '../src/core/craft.ts';
+import {craftFor,completed,nextCraft} from '../src/core/craft.ts';
 
 const url=new URL(process.argv[2]??'http://127.0.0.1:5190/');
 assert.ok(['127.0.0.1','localhost'].includes(url.hostname)&&url.pathname==='/'&&!url.search,'本地首页起步');
-const out=resolve(import.meta.dirname,'../artifacts/local-run');
+const paced=process.argv.includes('--paced');
+const out=resolve(import.meta.dirname,paced?'../artifacts/local-paced':'../artifacts/local-run');
 await mkdir(out,{recursive:true});
 const bytes=await readFile(resolve(import.meta.dirname,'../dist/game.js'));
 const hash=createHash('sha256').update(bytes).digest('hex');
 const report={sha256:hash,viewport:[320,568],kind:'本地 Chrome 触屏模拟，同一空档连续通关，不用道具或提示',passed:false,levels:[],album:[],rooms:[],cats:[],restores:[],errors:[]};
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
-const page=await browser.newPage({viewport:{width:320,height:568},hasTouch:true});
+if(paced){
+  report.viewport=[390,844];
+  report.kind='本地 Chrome 触屏模拟，模拟找牌时钟，优先章挑战，同一空档，不用道具或提示';
+}
+const browser=await chromium.launch({args:process.argv.includes('--software')?['--disable-gpu']:[],executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const [width,height]=report.viewport;
+const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:paced});
+if(paced)await page.addInitScript(()=>{
+  const raf=requestAnimationFrame.bind(window);
+  window.at=1000;
+  window.requestAnimationFrame=cb=>raf(()=>cb(window.at));
+  performance.now=()=>window.at;
+});
 await page.addInitScript(()=>addEventListener('pointerdown',()=>{
   window.atPress=window.__linkGame?.run?.board.cells.slice();
 },true));
 page.on('pageerror',e=>report.errors.push(e.message));
 const info=()=>page.evaluate(()=>window.__linkGame);
-const frame=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
+const frame=(ms=0)=>page.evaluate(ms=>new Promise(r=>{
+  if(ms)window.at+=ms;
+  requestAnimationFrame(()=>r());
+}),ms);
+const rest=ms=>paced?frame(ms):page.waitForTimeout(ms);
 const shot=name=>page.screenshot({path:resolve(out,name+'.png')});
 async function open(){
   const script=page.waitForResponse(r=>r.url()===url.origin+'/game.js');
@@ -55,26 +71,60 @@ async function resume(n,run){
   assert.deepEqual(active.board,run.board);
   report.restores.push(n);
 }
+// Choose only from currently playable pairs. In paced mode vary the route,
+// with a preference for the visible chapter objective and fresh reveals.
+function choose(run,craft,random){
+  const {board}=run;
+  const pairs=legalPairs(board);
+  if(!paced)return pairs.sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+  const before=run.craft?.marks??0;
+  const chase=craft&&!completed(craft,before);
+  const covered=chase?board.cells.flatMap((v,i)=>v!==null&&!isExposed(board,i)?[i]:[]):[];
+  const scored=pairs.map(p=>{
+    let score=random()*4-p.path.turns-.16*p.path.length;
+    if(chase){
+      const next={...board,cells:board.cells.slice()};
+      removePair(next,p.a,p.b);
+      const revealed=covered.filter(i=>isExposed(next,i));
+      const c=nextCraft(craft,run.craft,next,{...p,revealed,cat:board.cells[p.a]});
+      score+=completed(craft,c.marks)?50:c.marks>before?30:c.tea?.length?7*c.tea.length:revealed.length;
+    }
+    return {p,score};
+  });
+  return scored.sort((a,b)=>b.score-a.score)[0]?.p;
+}
 async function play(n){
   let s=await info();
   assert.equal(s.screen,'game');assert.equal(s.run.levelId,idFor(n));
   const cards=tileCount(s.run.board);
   const craft=craftFor(getLevel(idFor(n)));
+  const random=randomFrom(7351+n);
   if(craft||[4,12,67,73,84,140].includes(n))await shot('begin-'+n);
   turns:for(let i=0;i<cards/2&&s.run.phase!=='won';i++){
     const before=s.run.matchCount-(s.run.rush?.total??0);
     if(s.run.phase==='reshuffling'){
+      if(paced)await frame(520);
       await page.waitForFunction(()=>window.__linkGame.run.phase==='playing');
       s=await info();
     }
     if(i===3&&checkpoints.has(n)){await resume(n,s.run);s=await info();}
     assert.equal(s.run.phase,'playing');
-    const pair=legalPairs(s.run.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+    if(paced){
+      let thinking=1150+Math.floor(random()*3100);
+      // Give telegraphs, lunges and rebounds their own frames.
+      while(thinking>0){
+        const ms=s.run.rush?.until>s.run.elapsedMs?Math.min(225,thinking):thinking;
+        await frame(ms);thinking-=ms;s=await info();
+      }
+      assert.equal(s.run.phase,'playing','找牌后仍可操作，第 '+n+' 关');
+    }
+    const pair=choose(s.run,craft,random);
     assert.ok(pair,'第 '+n+' 关没有合法配对');
     for(const j of [pair.a,pair.b]){
       const c=s.controls.find(c=>c.id==='tile-'+j);
       assert.ok(c&&!c.disabled);
       await page.touchscreen.tap(c.x+c.w/2,c.y+c.h/2);
+      if(paced&&j===pair.a)await frame(140+Math.floor(random()*180));
       if(j===pair.a&&s.run.rush?.until>s.run.elapsedMs){
         const press=await page.evaluate(()=>window.atPress);
         if(press[pair.a]===null||press[pair.b]===null){
@@ -94,7 +144,7 @@ async function play(n){
         assert.notEqual(held.run.board.cells[pair.b],null);
       }
     }
-    await frame();s=await info();
+    await frame(paced?95:0);s=await info();
     assert.equal(s.run.matchCount-(s.run.rush?.total??0),before+1,'第 '+n+' 关手消计数');
   }
   assert.equal(s.run.matchCount,cards/2);
@@ -104,9 +154,11 @@ async function play(n){
   assert.equal(s.progress.records[idFor(n)].clears,1);
   assert.equal(s.progress.owned.length,n<20?1:n<40?2:Math.floor((n-1)/20)+1);
   report.levels.push({n,cards,pairs:s.run.matchCount,shuffles:s.run.shuffleCount,paw:!!s.run.paw,
+    hand:s.run.matchCount-(s.run.rush?.total??0),assists:s.run.rush?.total??0,rounds:s.run.rush?.rounds??0,
+    elapsed:s.run.elapsedMs,remaining:s.run.remainingMs,
     ...(craft?{craft,marks:s.run.craft?.marks,done:completed(craft,s.run.craft?.marks)}:{})});
   if(craft)assert.ok(s.run.craft,'章节玩法未启动 '+n);
-  if(n===140)await page.waitForTimeout(1300);
+  if(n===140)await rest(1300);
   if([12,20,35,50,67,72,84,120,140].includes(n))await shot('result-'+n);
   const milestone=[12,24,36,48,60,72,84,96,108,120,132,140].indexOf(n);
   if(milestone>=0){
@@ -146,7 +198,7 @@ async function play(n){
     108:['result-memory','room-water'],116:['result-memory','room-nest'],128:['result-memory','room-glow'],
     136:['result-memory','room-blanket'],140:['next','room-star']}[n]??(n>=78&&(n-78)%12===0?['visit-light']:null);
   if(visit){
-    if(visit[0]==='result-prop'){await page.waitForTimeout(1300);await shot('prize-'+n);}
+    if(visit[0]==='result-prop'){await rest(1300);await shot('prize-'+n);}
     await tap(visit[0]);assert.equal((await info()).screen,'room');
     if(visit[1]){
       if(visit[0]==='result-memory')assert.ok((await info()).controls.some(c=>c.id===visit[1].replace('room-','room-item-')&&c.label.includes('留下回忆')),'应在屋内标明可留回忆的摆件');
@@ -156,7 +208,7 @@ async function play(n){
       assert.match(await page.locator('#status').textContent(),/墨墨追着茶笺看/);
       await tap('room-note');
     }
-    await page.waitForTimeout(380);await shot('room-'+n);await tap('room-back');
+    await rest(380);await shot('room-'+n);await tap('room-back');
     const back=await info();assert.equal(back.screen,'result');
     if(n===3)assert.equal(back.progress.memories[0].savedMask,1);
     if(n===35)assert.ok(back.progress.memories[1].savedMask&4);
@@ -208,7 +260,7 @@ try{
   assert.equal(end.lantern,true);
   assert.deepEqual(end.photos[0],report.pair);assert.equal(end.skin,report.skin);
   await tap('cats');await tap('album');await tap('album-finale');
-  await page.waitForTimeout(1250);await shot('replay-eight');await tap('finale-back');
+  await rest(1250);await shot('replay-eight');await tap('finale-back');
   assert.deepEqual((await info()).progress,end);
   await tap('album-back');await tap('recruit');
   assert.equal((await info()).controls.filter(c=>c.id.startsWith('portrait:')).length,8);

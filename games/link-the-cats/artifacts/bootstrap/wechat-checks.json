@@ -16,7 +16,7 @@
     },
     {
       "name": "连续暂停和恢复，60 次各模拟后台一分钟，倒计时只扣前台时间",
-      "surfaces": 4,
+      "surfaces": 5,
       "elapsed": 15960,
       "passed": true
     },
@@ -74,7 +74,7 @@
     },
     {
       "name": "带云环境及广告位的模拟配置经过完整打包",
-      "configuredBytes": 248173,
+      "configuredBytes": 252665,
       "passed": true
     },
     {
