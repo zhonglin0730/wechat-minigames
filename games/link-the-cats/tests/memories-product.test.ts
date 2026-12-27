@@ -85,6 +85,45 @@ test('switching cat during play cannot give the same win to another cat, and old
   const p=allCats();p.sequence=1;p.active=createGame(getLevel('4')!,'ltc-1').snapshot();
   const old=fixture(p).app;old.activate('start');clear(old,'4');assert.equal(old.state().progress!.memories,undefined);
 });
+test('中途换猫，结算回猫屋只请开局的猫来留回忆，读档和下一关仍按玩家选择',()=>{
+  const p=allCats();p.companion=1;
+  const f=fixture(p),a=f.app;
+  a.activate('level:46');
+  for(const id of ['cats','cat:6','back','resume'])a.activate(id);
+  clear(a,'46');
+  assert.equal(a.state().progress!.memories?.[1]?.readyMask,2);
+  assert.equal(a.state().progress!.companion,6);
+  a.activate('result-memory');
+  assert.equal(a.state().screen,'room');
+  assert.equal(a.state().progress!.companion,6);
+  a.activate('room-prev');a.activate('room-next');
+  f.deny(true);a.activate('room-pad');
+  assert.equal(a.state().screen,'save-error');
+  f.deny(false);a.activate('retry-save');
+  assert.equal(a.state().screen,'room');
+  const loaded=loadProgress(f.port);assert.ok(loaded.ok);
+  assert.equal(loaded.progress.companion,6);
+  assert.equal(loaded.progress.memories?.[1]?.savedMask,2);
+  assert.equal(loaded.progress.memories?.[6],undefined);
+  a.activate('room-back');a.activate('next');
+  assert.equal(a.state().run!.levelId,'47');
+  assert.equal(a.state().run!.companionAtStart,6);
+});
+
+test('回忆册回看其他猫的摆件，不改变陪伴猫或当前牌局',()=>{
+  const p=allCats();p.companion=1;
+  const f=fixture(p),a=f.app;
+  a.activate('level:28');clear(a,'28');
+  for(const id of ['result-memory','room-pad','room-back','home','cats','cat:0','back'])a.activate(id);
+  assert.equal(a.state().progress!.memories?.[1]?.savedMask,2);
+  a.activate('level:39');a.activate('cats');
+  const before=f.port.read();
+  a.activate('memories');a.activate('memory-next');a.activate('memory:1');
+  assert.equal(a.state().screen,'room');
+  a.activate('room-back');a.activate('memories-back');a.activate('back');
+  assert.equal(a.state().progress!.companion,0);
+  assert.equal(f.port.read(),before);
+});
 test('memory room writes are atomic, retryable and do not reward unrelated interactions',()=>{
   const f=fixture(allCats());f.app.activate('level:4');clear(f.app,'4');f.app.activate('result-memory');
   assert.equal(f.app.state().screen,'room');f.app.activate('room-plant');assert.equal(countMemories(f.app.state().progress!.memories),0);

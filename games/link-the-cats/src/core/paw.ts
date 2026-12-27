@@ -10,6 +10,14 @@ export function pawTask(level:LevelDefinition){
 }
 // Final star stack opens later than the earlier formations.
 const earlyTarget=(level:LevelDefinition)=>level.number===132?20:24;
+export function pawRetry(level:LevelDefinition,s:RunState){
+  switch(pawTask(level)){
+    case 'edge':return '外圈连线 '+(s.edges??0)+'/4';
+    case 'combo':return '最高 '+(s.peakCombo??0)+'/6 连';
+    case 'peel':return '一次揭开 5 张';
+    case 'early':return '剩至少 '+earlyTarget(level)+' 张时集齐';
+  }
+}
 export function pawHint(level:LevelDefinition,s:RunState,remaining?:number){
   if(s.paw)return '已收下金爪章';
   const task=pawTask(level);
@@ -23,7 +31,8 @@ export function pawHint(level:LevelDefinition,s:RunState,remaining?:number){
       const pending=goal.kind==='reveal'?0:goal.tiles.reduce((n,_,i)=>n+Number(!((s.goalMask??0)&(1<<i))),0);
       return left>=limit+Math.max(2,pending)?'剩至少'+limit+'张时集齐，得金爪章':'';
     }
-    case 'edge':return left>=2*(4-(s.edges??0))?'外圈连线 '+(s.edges??0)+' / 4':'';
+    // 最后一对没有挡路的牌，只会直连或拐一次，不能再贡献外圈连线。
+    case 'edge':return left>2*(4-(s.edges??0))?'外圈连线 '+(s.edges??0)+' / 4':'';
     case 'peel':return left>=8?'一次揭开 5 张':'';
     case 'combo':return left>=2*(6-s.combo)?'连续配对 '+s.combo+' / 6':'';
   }

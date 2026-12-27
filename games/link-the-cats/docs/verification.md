@@ -6,6 +6,16 @@
 
 ## 每次改动
 
+### 续玩、连点与回忆
+
+1. 运行 `node --test tests/campaign-product.test.ts tests/memories-product.test.ts`。同帧连点、键盘重复激活和跨帧连点各自只扣一张券，稍后仍能继续。短屏六个兑换入口互不遮挡，开关视频都可返回。同盘快速配对、提示和揭牌仍能连着点。
+2. 让 `LINK_THE_CATS_URL` 指向本地 Web 构建首页，运行 `node scripts/verify-browser.mjs`。同一个浏览器上下文开两个页面，分别测试收到更新、延迟通知和先切后台。旧页不能覆盖已消牌的存档，点「读取新进度」后核对挑战号、分数、棋盘和消除数。独立试玩第 67 关不能改正式进度。
+3. 第 12 关从两张铃印均已露出、暂时不通的盘面开始，清路后连起两张，铃声只触发一次，标题显示时下一对仍能消。普通和减少动态两种状态都测。第 46 关中途换猫，结算去留回忆后回到下一关。回忆属于开局的猫，陪伴猫保留玩家最新的选择。
+4. 运行 `node scripts/verify-life.mjs <试玩首页>` 与 `node scripts/verify-memories.mjs <试玩首页>`。绿植阳台先点藤架，猫躲到叶片后再探头，点薄荷时脸在叶片前面。八只猫的朝向和前后遮挡另由第 1 步的画布测试覆盖。
+5. 在 320 × 480 的第 140 关和 375 × 480 的第 67 关点第 40、32 张牌下沿最后一像素。只能选牌，不能进图鉴或用提示。再用炸弹瞄准角落，换到可炸位置后确认。运行 `node --test tests/dash.test.ts tests/campaign-product.test.ts`。第 100 关花花连扑时，画面从 354 × 662 切到 320 × 480、390 × 844，提示行应避开花瓣和跑动。
+6. 接着用第 2 步的地址运行 `node scripts/playtest-experience.mjs`。检查第 3 关结算进猫屋再返回、第 12 关铃印状态和各章末关。报告中手消、猫咪帮消分开计数，只有按下前就被猫带走的对子可以改选。
+7. 运行 `node --test tests/paws.test.ts tests/collection.test.ts tests/campaign-product.test.ts`。第 117 关五对残局分别先连小橘和糯糯，前者达到 4 次外圈、后者 3 次，两种次序都能清盘。错过后结算进入旅行册应能重玩第 117 关。已拿章再玩、普通首通、已拥有银豆、已过第 120 关四种进度要分开测。
+
 ### 微信本地发布前检查
 
 先执行 `npm run check:types`、`npm run check:isolation` 和 `npm test`，再构建 Web 与微信包。普通本机验证用 `npm run build:wechat`，完整广告版另用 `npm run build:wechat:release`，缺配置时不能拿上次生成的旧包代替。检查构建输出的主包和分包大小及本作提交说明。

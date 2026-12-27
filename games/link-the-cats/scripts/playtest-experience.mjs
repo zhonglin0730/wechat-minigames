@@ -3,6 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {chromium} from '@playwright/test';
 import {isExposed,legalPairs,tileCount} from '../src/core/board.ts';
+import {byHand,pairPlayer} from './replay-pair.mjs';
 
 const url=process.env.LINK_THE_CATS_URL??'http://127.0.0.1:5190/';
 const output=resolve(import.meta.dirname,'../artifacts/experience-review');
@@ -43,18 +44,19 @@ async function shot(name){
 async function play(level){
   let frame=await state();
   const initial=frame.run;
-  const canvas=await page.locator('canvas').boundingBox();
+  const playPair=await pairPlayer(page);
   assert.equal(initial.levelId,String(level));
-  let fewOptions=0,farTurns=0,reshuffleSeen=false,bellSeen=false;
+  let fewOptions=0,farTurns=0,reshuffleSeen=false,bellSeen=false,replanned=0;
   const choices=[],revealSteps=[],reshuffleSteps=[];
   const cards=tileCount(initial.board);
   const began=Date.now();
-  for(let move=0;move<cards/2;move++){
+  for(let attempt=0;attempt<cards/2&&frame.run.phase!=='won';attempt++){
     if(frame.run.phase!=='playing'){
-      await page.waitForFunction(()=>window.__linkGame.run.phase==='playing');
+      assert.equal(frame.run.phase,'reshuffling');
+      await page.waitForFunction(()=>window.__linkGame.run.phase==='playing',undefined,{timeout:4000});
       frame=await state();
     }
-    const {run,controls}=frame;
+    const {run}=frame;
     // Neither strategy consults the authored clear order.
     const position=id=>run.board.layout[id].y*run.board.cols+run.board.layout[id].x;
     const order=({a,b})=>Math.min(position(a),position(b));
@@ -62,21 +64,17 @@ async function play(level){
       a.path.turns-b.path.turns||a.path.length-b.path.length||a.a-b.a);
     const [choice]=pairs;
     assert.ok(choice,'A playable board has a legal pair');
+    const result=await playPair(frame,choice);
+    frame=result.frame;
+    if(result.replan){replanned++;continue;}
     choices.push(pairs.length);
     if(pairs.length<=2&&tileCount(run.board)>8)fewOptions++;
     if(choice.path.turns===2)farTurns++;
-    for(const tile of [choice.a,choice.b]){
-      const c=controls.find(c=>c.id==='tile-'+tile&&!c.disabled);
-      assert.ok(c,'Pair endpoint must be available to touch');
-      await page.touchscreen.tap(canvas.x+c.x+c.w/2,canvas.y+c.y+c.h/2);
-    }
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
-    frame=await state();
     const after=frame.run;
-    assert.equal(after.matchCount,move+1);
-    if(after.shuffleCount>run.shuffleCount)reshuffleSteps.push(move+1);
+    assert.equal(byHand(after),choices.length);
+    if(after.shuffleCount>run.shuffleCount)reshuffleSteps.push(choices.length);
     if(after.phase==='playing'&&run.board.cells.some((cat,id)=>
-      cat!==null&&after.board.cells[id]!==null&&!isExposed(run.board,id)&&isExposed(after.board,id)))revealSteps.push(move+1);
+      cat!==null&&after.board.cells[id]!==null&&!isExposed(run.board,id)&&isExposed(after.board,id)))revealSteps.push(choices.length);
     if(!reshuffleSeen&&after.phase==='reshuffling'){
       reshuffleSeen=true;
       if(label==='after'){
@@ -97,7 +95,10 @@ async function play(level){
   }
   const done=frame;
   assert.equal(done.screen,'result');
-  results.push({level,cards,fewOptions,farTurns,choices,revealSteps,reshuffleSteps,reshuffles:done.run.shuffleCount,
+  assert.equal(done.run.matchCount,cards/2);
+  assert.equal(tileCount(done.run.board),0);
+  results.push({level,cards,manual:choices.length,assists:done.run.rush?.total??0,replanned,
+    fewOptions,farTurns,choices,revealSteps,reshuffleSteps,reshuffles:done.run.shuffleCount,
     score:done.run.score,elapsedBrowserMs:Date.now()-began,bellSeen});
   if(!chosenLevels||screenshotLevels.has(level))await shot('level-'+level+'-result');
 }
@@ -128,9 +129,12 @@ try{
     }
   }
   assert.deepEqual(errors,[]);
+}catch(error){
+  if(!errors.length)errors.push(String(error));
+  throw error;
 }finally{
   const selection=readingOrder?'优先从画面上方开始，再选短路线。':'优先少转弯，其次短路线。';
-  const report={url,viewport:[320,568],selection:selection+'通过真实 Chrome 触控，无清盘路线回放。',results,screenshots,errors};
+  const report={passed:!errors.length,url,viewport:[320,568],selection:selection+'通过真实 Chrome 触控，无清盘路线回放。',results,screenshots,errors};
   await writeFile(resolve(output,outputName+'.json'),JSON.stringify(report,null,2)+'\n');
   await browser.close();
   console.log(JSON.stringify({levels:results.filter(row=>row.level).length,screenshots:screenshots.length,errors,report:outputName+'.json'}));

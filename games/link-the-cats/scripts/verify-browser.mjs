@@ -1,4 +1,5 @@
 import {chromium} from '@playwright/test';
+import {pairPlayer} from './replay-pair.mjs';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
@@ -26,6 +27,66 @@ async function tap(id){
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
 }
 async function shot(name){await page.screenshot({path:resolve(out,name+'.png')});report.screenshots.push(name+'.png');}
+async function verifySharedSave(){
+ await start(360,740);
+ const old=page;
+ const stored=()=>page.evaluate(key=>localStorage.getItem(key),SAVE_KEY);
+ async function second(entry='',skipEvent=false){
+  page=await context.newPage();
+  page.on('pageerror',error=>report.errors.push(error.message));
+  if(skipEvent)await page.addInitScript(()=>addEventListener('storage',e=>e.stopImmediatePropagation(),true));
+  await page.goto(url+entry);
+  await page.waitForFunction(()=>window.__linkGame?.controls.length>0);
+  return page;
+ }
+ // Simulate a WebView receiving pagehide before its pending storage event.
+ const sleeper=await second('',true);
+ await tap('start');
+ const first=await second();
+ await tap('start');
+ const delayed=await second('',true);
+ page=first;
+ await tap('tile-6');await tap('tile-7');
+ await tap('pause');
+ const current=(await state()).run;
+ assert.equal(current.matchCount,1);
+ const stable=await stored();
+ page=sleeper;
+ const sleeping=await state();
+ assert.equal(sleeping.screen,'game');
+ assert.equal(sleeping.run.runId,current.runId);
+ assert.equal(sleeping.run.matchCount,0);
+ await page.evaluate(()=>dispatchEvent(new Event('pagehide')));
+ await page.waitForFunction(()=>window.__linkGame.screen==='read-error');
+ assert.equal(await stored(),stable);
+ // Force the write guard to run even without a storage event.
+ page=delayed;
+ assert.equal((await state()).screen,'home');
+ await tap('start');
+ assert.equal((await state()).screen,'read-error');
+ assert.deepEqual(JSON.parse(await stored()).active.board,current.board);
+ await second('?level=67');
+ assert.equal((await state()).run.levelId,'67');
+ await tap('hint');
+ assert.equal((await state()).run.hintsUsed[0],true);
+ assert.equal(JSON.parse(await stored()).active.levelId,'1');
+ page=old;
+ assert.equal((await state()).screen,'read-error');
+ assert.equal(await page.locator('#retry-read').textContent(),'读取新进度');
+ await shot('newer-progress');
+ await page.evaluate(()=>dispatchEvent(new Event('pagehide')));
+ assert.equal(await stored(),stable);
+ await tap('retry-read');assert.equal((await state()).screen,'home');
+ await tap('start');
+ const resumed=(await state()).run,prior=JSON.parse(stable).active;
+ assert.equal(resumed.runId,prior.runId);
+ assert.equal(resumed.score,prior.score);
+ assert.deepEqual(resumed.board,prior.board);
+ assert.equal(resumed.matchCount,prior.matchCount);
+ assert.equal(resumed.phase,'playing');
+ report.checks.push({sameRunNewerBoard:true,lateStorageEvent:true,playingPageHidden:true,oldPageHidden:true,previewIsolated:true});
+ await context.close();
+}
 async function tapCoveredCorner(controls){
  const tiles=controls.filter(c=>c.id.startsWith('tile-')).reverse();
  const canvas=await page.locator('canvas').boundingBox();
@@ -66,6 +127,7 @@ async function choose(id){await tap('levels');
 async function replay(){
  const level=getLevel((await state()).run.levelId);
  const limit=level.stages.reduce((sum,s)=>sum+s.witness.length*2+1,2);
+ const playPair=await pairPlayer(page,width<768);
  for(let step=0;step<limit;step++){
   let s=await state();if(s.screen==='result')return s;
   assert.equal(s.screen,'game','unexpected screen');
@@ -74,7 +136,8 @@ async function replay(){
   }
   assert.equal(s.run.phase,'playing');
   const pair=legalPairs(s.run.board)[0];assert.ok(pair,'no legal pair without recovery');
-  await tap('tile-'+pair.a);await tap('tile-'+pair.b);
+  const {replan}=await playPair(s,pair);
+  if(replan)report.checks.push({level:level.number,replannedBeforePress:[pair.a,pair.b]});
  }
  throw Error('bounded replay exceeded');
 }
@@ -432,6 +495,7 @@ try{
   await context.close();
  }
  if(!process.argv.includes('--visual-only')&&!process.argv.includes('--home-only')){
+ await verifySharedSave();
  await start(390,844);await tap('levels');assert.equal((await state()).controls.find(c=>c.id==='level:2').disabled,true);await tap('back');await tap('start');
  const before=(await state()).run,control=(await state()).controls.find(c=>c.id.startsWith('tile-'));
  const rectangle=await page.locator('canvas').boundingBox(),x=rectangle.x+control.x+control.w/2,y=rectangle.y+control.y+control.h/2;

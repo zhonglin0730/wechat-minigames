@@ -36,7 +36,33 @@ const roomPreview=rooms||previewName==='roof'?72:previewName==='lamp'?24:preview
 const albumPreview=!preview&&(previewName==='album'||previewName==='finale');
 const rosterPreview=previewName==='roster'||previewName==='portrait'||albumPreview;
 function webStorage():StoragePort {
-  if(!preview&&!roomPreview&&!rosterPreview)return {read:()=>localStorage.getItem(SAVE_KEY),write:value=>localStorage.setItem(SAVE_KEY,value)};
+  if(!preview&&!roomPreview&&!rosterPreview){
+    // A second copy of the fixed link can finish a level while this page sleeps.
+    // Compare the exact stored text, including changes within the same run.
+    let saved:string|null;
+    const changed=()=>localStorage.getItem(SAVE_KEY)!==saved;
+    function refresh(){
+      try{if(!changed())return;}
+      catch{return;} // The normal read/write retry handles storage access errors.
+      app?.progressChanged();
+    }
+    window.addEventListener('storage',event=>{
+      if(event.key===SAVE_KEY||event.key===null)refresh();
+    });
+    window.addEventListener('pageshow',refresh);
+    return {
+      read(){return saved=localStorage.getItem(SAVE_KEY);},
+      write(value){
+        // A save on pagehide may run before the storage event is delivered.
+        if(changed()){
+          queueMicrotask(refresh);
+          throw Error('另一页已更新进度');
+        }
+        localStorage.setItem(SAVE_KEY,value);
+        saved=value;
+      }
+    };
+  }
   // Shareable excerpts use an in-memory save.
   const progress=freshProgress();
   if(preview){

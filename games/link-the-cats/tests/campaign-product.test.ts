@@ -4,6 +4,7 @@ import {createProduct, type Host} from '../src/render/product.ts';
 import {campaignLevels, getLevel} from '../src/content/levels.ts';
 import {freshProgress,loadProgress, type Progress} from '../src/platform/store.ts';
 import {createGame} from '../src/core/game.ts';
+import {legalPairs} from '../src/core/board.ts';
 import {threadColor} from '../src/render/game-table.ts';
 
 function fixture(progress=freshProgress(),video?:Host['rewardedVideo'],wallTime=1770000000000){
@@ -119,6 +120,92 @@ function drawnFixture(progress:Progress,video?:Host['rewardedVideo'],now=()=>0){
   return {app,ctx,art:host.art,paintedThreads:()=>paintedThreads,sounds,captions,gradients:()=>gradients};
 }
 
+test('短屏保留六个独立的爪印兑换热区，视频寻访、用券和返回不会挤在一起',()=>{
+  for(const [h,top,bottom] of [[480,12,12],[568,52,28],[560,32,20],[680,32,20]]){
+    for(const video of [undefined,async()=>'unavailable' as const]){
+      const p=freshProgress();
+      p.growth.cleared=72;p.growth.journeyCleared=68;p.growth.paws=3;p.growth.tickets=1;
+      p.owned=[0,1];
+      const {app}=drawnFixture(p,video);
+      app.resize(320,h,top,bottom);app.activate('cats');app.activate('recruit');app.draw(0);
+      const controls=app.ui().controls.filter(c=>!c.disabled);
+      assert.equal(controls.filter(c=>c.id.startsWith('redeem:')).length,6);
+      assert.equal(controls.length,video?9:8);
+      for(const [i,c] of controls.entries()){
+        assert.ok(c.h>=44&&c.w>=44&&c.y>=top&&c.y+c.h<=h-bottom,c.id);
+        for(const d of controls.slice(i+1))assert.ok(c.x+c.w<=d.x||d.x+d.w<=c.x||c.y+c.h<=d.y+.001||d.y+d.h<=c.y+.001,c.id+'/'+d.id);
+      }
+      const last=controls.find(c=>c.id==='redeem:7')!;
+      app.pointerDown(1,last.x+8,last.y+43);app.pointerUp(1,last.x+8,last.y+43,8);app.draw(16);
+      assert.deepEqual(app.state().progress!.owned,[0,1,7]);
+      assert.equal(app.state().progress!.growth.tickets,1);
+    }
+  }
+});
+
+test('一次寻访扣一张券，下一帧前的第二次落指和键盘激活不能再扣券',()=>{
+  const p=freshProgress();
+  p.growth.cleared=72;p.growth.journeyCleared=8;p.growth.tickets=5;
+  p.owned=[0,1];
+  const {app}=drawnFixture(p);
+  app.activate('cats');app.activate('recruit');app.draw(0);
+  const c=app.ui().controls.find(c=>c.id==='use-ticket')!;
+  const x=c.x+c.w/2,y=c.y+c.h/2;
+  app.pointerDown(1,x,y);app.pointerUp(1,x,y,10);
+  const got=app.state().progress!;
+  assert.equal(got.growth.tickets,4);
+  assert.equal(got.owned.length,3);
+  app.pointerDown(2,x,y);app.pointerUp(2,x,y,13);
+  app.activateControl('use-ticket',14);
+  assert.deepEqual(app.state().progress,got);
+  app.draw(16);
+  assert.ok(app.ui().controls.some(c=>c.id==='greet'));
+  assert.equal(app.ui().controls.some(c=>c.id==='use-ticket'),false);
+});
+
+test('用券后跨帧连点不会再扣券或跳过新猫初见，稍后可以主动继续',t=>{
+  t.mock.method(Math,'random',()=>0);
+  for(const duplicate of [false,true]){
+    const p=freshProgress();
+    p.growth.cleared=72;p.growth.tickets=5;p.owned=duplicate?[0,1,2]:[0,1];
+    const {app}=drawnFixture(p);
+    app.resize(320,480);app.activate('cats');app.activate('recruit');app.draw(0);
+    const c=app.ui().controls.find(c=>c.id==='use-ticket')!;
+    const x=c.x+c.w/2,y=c.y+c.h/2;
+    app.pointerDown(1,x,y);app.pointerUp(1,x,y,10);app.draw(150);
+    const one=app.state().progress!;
+    const next=duplicate?'use-ticket':'greet';
+    assert.equal(one.growth.tickets,4);assert.equal(one.growth.paws,Number(duplicate));
+    assert.match(app.ui().feedback!,/墨墨/);
+    app.pointerDown(2,x,y);app.pointerUp(2,x,y,170);
+    app.activateControl(next,190);app.draw(210);
+    assert.equal(app.state().screen,'recruit');assert.deepEqual(app.state().progress,one);
+    app.draw(480);app.activateControl(next,500);
+    const after=app.state();
+    assert.equal(after.screen,duplicate?'recruit':'room');
+    assert.equal(after.progress!.growth.tickets,duplicate?3:4);
+    assert.equal(after.progress!.growth.paws,duplicate?2:0);
+    assert.equal(after.progress!.companion,duplicate?0:2);
+  }
+});
+
+test('确认重开只换一次牌局，首帧内仍能连续点完一对，拿到提示后也能立刻接着点',()=>{
+  const {app}=drawnFixture(freshProgress());
+  app.activate('start');app.activate('pause');app.activate('restart');app.draw(0);
+  let t=0;
+  const tap=(id:string)=>{
+    const c=app.ui().controls.find(c=>c.id===id)!;
+    const x=c.x+c.w/2,y=c.y+c.h/2;
+    app.pointerDown(1,x,y);app.pointerUp(1,x,y,t+=2);
+  };
+  tap('confirm-restart');tap('confirm-restart');
+  assert.equal(app.state().run?.runId,'ltc-2');
+  app.draw(t+=16);
+  tap('hint');tap('tile-6');tap('tile-7');
+  assert.equal(app.state().run?.matchCount,1);
+  assert.equal(app.state().run?.hintsUsed[0],true);
+});
+
 test('旅行册按画框比例切换六幅构图，换猫和挂灯不串格，未解锁时不提前展示',()=>{
   const progress=freshProgress();
   progress.growth.cleared=72;progress.growth.journeyCleared=68;
@@ -207,6 +294,58 @@ test('第一章结算显示真实连击，只在还没拿到下一件摆件时�
   }
 });
 
+test('第 117 关结算能回到本关补章，重玩不预告已开放或已到家的银豆',()=>{
+  const level=getLevel('journey-45')!;
+  const game=createGame(level,'ltc-1');
+  for(let i=1;i<level.stages[0].witness.length;i++){
+    const [{a,b}]=legalPairs(game.state.board);
+    game.select(a);game.select(b);
+    if(game.state.phase==='reshuffling')game.advance(800);
+  }
+  assert.equal(game.state.edges,3);
+  const [{a,b}]=legalPairs(game.state.board);
+  for(const mode of ['first','owned','replay','earned']){
+    const p=freshProgress();p.sequence=1;p.active=game.snapshot();
+    p.growth.cleared=72;p.growth.journeyCleared=mode==='replay'||mode==='earned'?58:44;
+    p.owned=mode==='owned'?[0,1,2,3,4,5,6]:[0,1,2,3,4,5];
+    if(mode==='earned')p.records[level.id]={stars:3,score:120000,clears:1,paw:true,lastRunId:'ltc-0'};
+    const {app,captions}=drawnFixture(p);
+    app.activate('start');app.activate('tile-'+a);app.activate('tile-'+b);app.draw(750);
+    assert.equal(app.state().screen,'result');
+    for(const text of [captions.join(' '),app.ui().feedback??'']){
+      assert.equal(text.includes('可以寻访银豆'),mode==='first',mode+' '+text);
+      assert.equal(text.includes('外圈连线 3/4'),mode!=='earned',mode+' '+text);
+    }
+    const records=app.state().progress!.records;
+    app.activate('album');app.draw(900);
+    assert.ok(app.ui().controls.find(c=>c.id==='album-goal')?.label.includes(mode==='earned'?'35':'117'));
+    app.activate('album-goal');
+    assert.equal(app.state().run!.levelId,mode==='earned'?'35':level.id);
+    assert.equal(app.state().run!.matchCount,0);
+    assert.deepEqual(app.state().progress!.records,records);
+  }
+});
+
+test('重玩不把已有的台灯和月色说成新奖励，参观屋顶后能再进第 73 关',()=>{
+  for(const [id,notice] of [['23','给书桌添一盏灯'],['72','再访篇开启'],['journey-4','再过 2 关，解锁']] as const){
+    const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=12;
+    const {app,captions}=drawnFixture(p);
+    app.activate('level:'+id);
+    for(const [a,b] of getLevel(id)!.stages[0].witness){
+      app.activate('tile-'+a);app.activate('tile-'+b);
+    }
+    app.draw(500);assert.equal(app.state().screen,'result');
+    assert.ok(!captions.some(t=>t.includes(notice))&&!app.ui().feedback?.includes(notice));
+    if(id==='72'){
+      app.activate('next');app.activate('room-back');app.draw(600);
+      assert.equal(app.ui().controls.find(c=>c.id==='next')?.label,'去第 73 关');
+      app.activate('next');
+      assert.equal(app.state().run!.levelId,'journey-1');
+      assert.equal(app.state().progress!.growth.journeyCleared,12);
+    }
+  }
+});
+
 test('各章结算里的摆件与陪伴猫能分开点，长屏窗帘也不盖住猫脸',()=>{
   for(const n of [3,6,9,11,12,18,24,27,35,48,50,60,67,72]){
     const p=freshProgress();p.growth.cleared=n-1;
@@ -247,6 +386,30 @@ test('八猫结算第一帧可继续，摸猫会重演动作且不改分、不�
     assert.deepEqual(app.state().progress,earned);
     assert.equal(sounds.filter(s=>s==='win').length,1);
     app.activate('next');assert.equal(app.state().run?.levelId,'2');
+  }
+});
+
+test('藤架捉迷藏时叶片在猫前面，探头不会突然翻面，闻薄荷时藤架回到猫后面',()=>{
+  for(const cat of [0,1,2,3,4,5,6,7] as const){
+    const p=freshProgress();p.growth.cleared=48;p.owned=[0,1,2,3,4,5,6,7];p.companion=cat;
+    const {app,art,ctx}=drawnFixture(p);
+    const layers:string[]=[],stack:number[]=[];
+    let facing=1;
+    ctx.save=()=>{stack.push(facing);};
+    ctx.restore=()=>{facing=stack.pop()!;};
+    ctx.scale=x=>{facing*=Math.sign(x);};
+    ctx.drawImage=(image,sx,sy,...args:number[])=>{
+      if(image===art.laterRoomProps&&sx===600&&sy===256&&args[4]>100)layers.push('藤架');
+      if(image===(cat===0?art.windowOrange:art.courtyardCats))layers.push(facing===1?'原向':'翻转');
+    };
+    app.activate('room');app.draw(0);
+    app.activate('room-trellis');
+    for(const at of [555,1040,1065,1090]){
+      layers.length=0;app.draw(at);
+      assert.deepEqual(layers,[cat===4?'原向':'翻转','藤架'],cat+' / '+at);
+    }
+    app.activate('room-mint');layers.length=0;app.draw(1660);
+    assert.equal(layers[0],'藤架');
   }
 });
 
@@ -381,7 +544,7 @@ test('短视窗满盘保留 44 像素热区，茶笺提示、炸弹瞄准和按�
   const labels=new Map<string,number>();
   ctx.fillText=(s,_x,y)=>{labels.set(s,y);};
   app.activate('level:journey-68');
-  for(const [h,top,bottom] of [[500,12,12],[520,12,12],[568,64,12],[568,48,8],[568,12,12]]){
+  for(const [h,top,bottom] of [[480,12,12],[495,12,12],[500,12,12],[520,12,12],[568,64,12],[568,48,8],[568,12,12]]){
     app.resize(320,h,top,bottom);
     for(const tool of [false,true]){
       if(tool)app.activate('tool-bomb');
@@ -393,9 +556,50 @@ test('短视窗满盘保留 44 像素热区，茶笺提示、炸弹瞄准和按�
       const note=labels.get(tool?'点选中心，优先拆开盖牌':'揭开笺印猫牌，配对后才收下');
       const button=controls.find(c=>c.id===(tool?'tool-cancel':'hint'))!;
       assert.ok(button.y>=b+10&&button.y+button.h<=h-bottom);
-      assert.ok(note!==undefined&&(note<a-14&&note>=top+36||note>b+23&&note<=button.y-10));
+      const compressed=a===top+44;
+      assert.ok(note!==undefined&&(compressed?note<=a-11&&note>=top+33:note<a-14&&note>=top+36||note>b+23&&note<=button.y-10));
       if(tool)app.activate('tool-cancel');
     }
+  }
+});
+
+test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的连击提示',()=>{
+  const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=27;
+  p.owned=[0,1];p.companion=1;
+  const {app,ctx}=drawnFixture(p);
+  app.resize(354,662);app.activate('level:journey-28');app.draw(0);
+  for(const i of [74,76,75,79,83,86,80,87,81,82,78,85,84,88,77,89,60,63,57,68])app.activate('tile-'+i);
+  app.draw(200);app.draw(610);
+  assert.equal(app.state().run!.rush!.rounds,1);
+  for(const [w,h] of [[354,662],[320,480],[390,844]]){
+    app.resize(w,h);
+    const bounds:{top:number;bottom:number}[]=[];
+    let caption=NaN;
+    ctx.rect=(x,y,width,height)=>{
+      if(x===0&&width===w&&y>10&&height>230)bounds.push({top:y,bottom:y+height});
+    };
+    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.includes('再连'))caption=y;};
+    app.draw(885);
+    const area=bounds.at(-1);
+    assert.ok(area&&Number.isFinite(caption),w+'×'+h+' 应有暴走动作和连击提示');
+    assert.ok(caption+7<=area.top||caption-7>=area.bottom,w+'×'+h+' 连扑应避开文字');
+  }
+});
+
+test('短屏点到底排最后一个像素不打开图鉴，不消耗提示',()=>{
+  for(const [w,n,tile] of [[320,140,40],[375,67,32]]){
+    const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=67;
+    const {app}=drawnFixture(p);
+    app.resize(w,480);
+    app.activate('level:'+(n===140?'journey-68':'67'));app.draw(0);
+    const c=app.ui().controls.find(c=>c.id==='tile-'+tile)!;
+    assert.ok(!c.disabled&&c.h>=44);
+    const x=c.x+c.w/2,y=c.y+c.h-1;
+    app.pointerDown(1,x,y);app.pointerUp(1,x,y,32);app.draw(48);
+    const {run,screen}=app.state();
+    assert.equal(screen,'game');
+    assert.equal(run!.selected,tile);
+    assert.equal(run!.hintsUsed[0],false);
   }
 });
 
@@ -526,19 +730,56 @@ test('一次提示的虚线收起后只留牌边，慢点第二张或改选都�
   }
 });
 
+test('第 12 关两张铃印都露出后仍需通路，找回时只响一次并可立即续连',()=>{
+  for(const reducedMotion of [false,true]){
+    const p=freshProgress();p.growth.cleared=11;p.reducedMotion=reducedMotion;
+    const {app,captions,sounds}=drawnFixture(p);
+    app.resize(320,reducedMotion?480:640);app.activate('start');app.draw(0);
+    const play=(...tiles:number[])=>tiles.forEach(i=>app.activate('tile-'+i));
+    play(54,55,57,58,56,59,43,44,42,45);
+    app.draw(1300);
+    assert.match(app.ui().feedback!,/再揭开另一张/);
+    play(47,52);app.draw(2600);
+    assert.equal(app.ui().controls.filter(c=>!c.disabled&&c.label.includes('有铃印')).length,2);
+    assert.match(app.ui().feedback!,/给铃印猫让路/);
+    play(16,20);app.draw(2700);
+    assert.equal(app.state().run!.matchCount,6);
+    assert.match(app.ui().feedback!,/挡住/);
+    app.draw(4200);
+    assert.match(app.ui().feedback!,/给铃印猫让路/);
+    play(16,9,48,3,15,10,14);app.draw(5200);
+    assert.match(app.ui().feedback!,/连起两张铃印/);
+    play(16,20);app.draw(5216);
+    assert.equal(app.state().run!.matchCount,10);
+    assert.ok(captions.some(s=>s.endsWith('风铃找回来了')));
+    assert.ok(captions.some(s=>s.startsWith('清完这盘，去窗边挂风铃')));
+    assert.equal(sounds.filter(s=>s==='bell').length,1);
+    play(49,51);app.draw(5312);
+    assert.equal(app.state().run!.matchCount,11);
+    captions.length=0;app.draw(6600);
+    assert.ok(captions.some(s=>s.endsWith('收好猫片')));
+    assert.equal(sounds.filter(s=>s==='bell').length,1);
+  }
+});
+
 test('首关小橘瞄准中点提示，金边这对留给玩家，另一对重新预警再扑',()=>{
   for(const reducedMotion of [false,true]){
     const {app,ctx,captions}=drawnFixture({...freshProgress(),reducedMotion});
-    let outlines=0;
+    let outlines=0,previews=0;
     const stroke=ctx.stroke.bind(ctx);
-    ctx.stroke=()=>{if(ctx.strokeStyle==='#ffce51')outlines++;stroke();};
+    ctx.stroke=()=>{
+      if(ctx.strokeStyle==='#ffce51')outlines++;
+      if(ctx.strokeStyle==='#aaeeff')previews++;
+      stroke();
+    };
     app.activate('start');app.draw(0);
     const tap=(i:number)=>app.activate('tile-'+i);
     tap(6);tap(7);app.draw(190);
     app.activate('hint');app.draw(240);
     assert.ok(captions.includes('金边这对留给你'));
-    outlines=0;app.draw(1600);
+    outlines=previews=0;app.draw(1600);
     assert.equal(outlines,2);
+    assert.equal(previews,2);
     app.draw(1919);
     assert.equal(app.state().run!.matchCount,1);
     app.draw(1920);
@@ -651,17 +892,22 @@ test('第 140 关糯糯第二轮，同盘接得快放星阵三对，过八秒补
 
 test('取消炸弹预览后重新显示猫爪预警，不补抓遮住期间瞄准的牌',()=>{
   const progress=freshProgress();progress.growth.cleared=24;
-  const {app}=drawnFixture(progress);
+  const {app,ctx}=drawnFixture(progress);
+  let warnings=0;
+  ctx.stroke=()=>{if(ctx.strokeStyle==='#aaeeff')warnings++;};
   app.activate('start');app.draw(0);
   for(const [a,b] of getLevel('25')!.stages[0].witness){
     app.activate('tile-'+a);app.activate('tile-'+b);
     if(app.state().run!.rush?.until)break;
   }
   app.draw(220);
+  assert.equal(warnings,2);warnings=0;
   const before=app.state().run!;
   app.activate('tool-bomb');app.draw(1400);
+  assert.equal(warnings,0);
   assert.ok(app.ui().controls.some(c=>c.id==='tool-cancel'));
   app.activate('tool-cancel');app.draw(1450);app.draw(1769);
+  assert.equal(warnings,4);
   assert.deepEqual(app.state().run!.board,before.board);
   app.draw(1770);
   assert.equal(app.state().run!.matchCount,before.matchCount+1);
@@ -694,6 +940,7 @@ test('input crossing the timeout cannot open the old pause control',()=>{
     assert.equal(app.state().screen,'game');assert.equal(app.state().run!.phase,'timeout');
     app.draw(42);
     assert.ok(app.ui().controls.some(c=>c.id==='continue'));
+    assert.ok(app.ui().controls.find(c=>c.id==='home')!.h>=44);
   }
 });
 test('holding a direct continue button cannot consent to an ad when cooldown ends',async()=>{

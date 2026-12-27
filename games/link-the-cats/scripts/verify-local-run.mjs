@@ -219,7 +219,10 @@ async function play(n){
   if(n>=40&&n%20===0){
     await tap('reward-recruit');
     const before=s.progress.growth.tickets;
-    for(let count=0;count<3&&!(await info()).progress.owned.includes(n/20);count++)await tap('use-ticket');
+    for(let count=0;count<3&&!(await info()).progress.owned.includes(n/20);count++){
+      await tap('use-ticket');
+      await rest(450);
+    }
     const drawn=(await info()).progress;
     assert.ok(drawn.owned.includes(n/20));
     report.cats.push({n,used:before-drawn.growth.tickets,left:drawn.growth.tickets});

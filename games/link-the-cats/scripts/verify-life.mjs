@@ -58,6 +58,10 @@ for(const [width,height] of [[390,844],[320,568],[1440,900]]){
      if([3,4,5,6].includes(n)&&['room-yarn','room-water','room-tea','room-star'].includes(id)){
        await p.waitForTimeout(790);await shot(id);
      }
+     if(id==='room-trellis'){
+       await p.waitForTimeout(460);await shot('trellis-hide');
+       await p.waitForTimeout(430);await shot('trellis-peek');
+     }
      if(n===1&&id==='room-basket')await p.waitForTimeout(840);
    }
    const track=await p.evaluate(()=>window.tracks.map(a=>[a.src.split('/').at(-1),a.paused,a.readyState,a.currentTime]));

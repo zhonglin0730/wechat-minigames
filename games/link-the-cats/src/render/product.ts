@@ -9,9 +9,9 @@ import {milestoneAt,milestoneIcon,nextMilestone} from './milestone.ts';
 import {levelPaper,portrait,settingsMark} from './collection-book.ts';
 import {catActs,companionCues} from './cat-acting.ts';
 import {badge,releaseBadge,describePuzzle,hideInBag,puzzleNames,type Badge} from './board-puzzles.ts';
-import {pawHint,pawTask} from '../core/paw.ts';
+import {pawHint,pawTask,pawRetry} from '../core/paw.ts';
 import {completed,craftFor} from '../core/craft.ts';
-import {glint,teaNote,teaNoteBounds,laterMessage,motion,petPose,petDetail,afterProps,catLines,halo,propVerbs,yarnX} from './room-life.ts';
+import {glint,teaNote,teaNoteBounds,laterMessage,motion,trellisPose,petPose,petDetail,afterProps,catLines,halo,propVerbs,yarnX} from './room-life.ts';
 import {roomKeys,sceneTier} from '../platform/assets.ts';
 import type {VideoControl,VideoOutcome} from '../platform/wechat-ads.ts';
 import {lanternLevel,charms,photoLevels,frameGoals,frames,goldCount,photoPair,switchCat} from '../core/collection.ts';
@@ -109,6 +109,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     alternateLight,atmosphere,cushion,memoryPrint,
   }=scenes;
   let progress: Progress, load = loadProgress(host.storage);
+  let updatedElsewhere=false;
   let screen: Screen = load.ok ? 'home' : 'read-error';
   if(load.ok) progress=load.progress;
   else progress=undefined as unknown as Progress;
@@ -119,13 +120,13 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   const videos={continue:counts(),recruit:counts()};
   let journeyPage=false;
   let roomReturn:'home'|'result'|'memories'|'recruit'='home';
-  let memoryCat:CatId=0;
+  let memoryCat:CatId=0,roomCat:CatId=0;
   let albumReturn:'cats'|'result'|'recruit'='cats',page=0,albumGoal:LevelDefinition|undefined;
   let finaleAt=-Infinity,skyTap:{x:number;y:number;at:number}|undefined,skinReward='';
   let memoryMessage='',memoryMessageUntil=0;
   let recruitReturn:'cats'|'result'='cats';
   let arrival:CatId|undefined,portraitCat:CatId=0;
-  let arrivalAt=-Infinity,encoreAt=-Infinity;
+  let arrivalAt=-Infinity,encoreAt=-Infinity,ticketReadyAt=0;
   let petAt=-Infinity,lights=false;
   let basketAt:number|undefined;
   let curtain:{from:number;to:0|1;at:number}|undefined;
@@ -156,6 +157,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   let celebration:{at:number;index:number;stamp:boolean;blast?:'late'|'small'|'full';batch?:Catch[]}|undefined;
   const cues=companionCues();
   let finishAt=-Infinity,finalCat:CatId|undefined;
+  const goalHoldMs=1050;
   let goalUntil=0;
   let sunAt=-Infinity;
   let craftAt=-Infinity,guardAt=-Infinity;
@@ -181,12 +183,26 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
     return goalView;
   }
+  let bellBoard:Board|undefined,bellMatches=-1,bellCue='';
+  function bellFeedback(cat:CatId,{board,matchCount}:RunState){
+    if(bellBoard!==board||bellMatches!==matchCount){
+      const a=board.cells.indexOf(cat),b=board.cells.lastIndexOf(cat);
+      const exposed=Number(isExposed(board,a))+Number(isExposed(board,b));
+      bellCue=a<0?'风铃找回来了，收好剩余猫片':
+        !exposed?'先拆金边牌，找两张铃印猫片':
+        exposed===1?'再揭开另一张铃印猫片':
+        findPath(board,a,b)?'连起两张铃印猫片':'先清几对，给铃印猫让路';
+      bellBoard=board;bellMatches=matchCount;
+    }
+    return bellCue;
+  }
   let faceSize=0, drawFace:ReturnType<typeof createLayerFaces>|undefined;
   let table:Surface|undefined,tableKey='';
   let exposureBoard:Board|undefined, exposureMatches=-1,coveredCount=0;
   let faces:{id:string;label:string;exposed:boolean;corner?:{x:number;y:number};coversGoal:boolean;mark?:Badge}[]=[];
   let pending:{value:Progress;after:Screen;done?:()=>void}|undefined;
   const pointers=new Map<number,{x:number;y:number;distance:number;id:string;context:string}>();
+  let awaitingDraw=false;
   const clone = <T>(value:T):T => JSON.parse(JSON.stringify(value)) as T;
   const playSound=(name:SoundName,combo=1)=>{if(progress?.sound)host.sound(name,combo);};
   function context(){
@@ -325,6 +341,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const gift=source==='video'&&progress.lantern===undefined&&totalCleared(draw.growth)<lanternLevel;
     commit({...progress,growth:draw.growth,owned:draw.owned,...(gift?{lantern:true}:{})},'recruit',()=>{
       if(source==='video')videos.recruit.granted++;
+      // 抽到老朋友时按钮留在原地，短屏上新猫的进屋按钮也可能落在同一处。
+      ticketReadyAt=source==='ticket'?clock+360:0;
       paperGift=gift;
       arrival=draw.duplicate?undefined:draw.cat;
       arrivalAt=clock;
@@ -368,7 +386,19 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(busy){if(id==='video-cancel')busy.cancel?.();return;}
     coverNoticeUntil=0;
     if(id==='retry-art'&&screen==='room'){host.scenery?.retry();return;}
-    if(id==='retry-read'){load=loadProgress(host.storage);if(load.ok){progress=load.progress;game=progress.active?createGame(levelForRun(progress.active)!,progress.active.runId,progress.active):undefined;game?.pause();screen='home';}return;}
+    if(id==='retry-read'){
+      updatedElsewhere=false;
+      load=loadProgress(host.storage);
+      if(load.ok){
+        progress=load.progress;
+        game=progress.active?createGame(levelForRun(progress.active)!,progress.active.runId,progress.active):undefined;
+        game?.pause();
+        lessonSeen=(game?.state.matchCount??0)>0;
+        guideSuppressed=false;
+        screen='home';
+      }
+      return;
+    }
     if(id==='retry-save'){if(pending)commit(pending.value,pending.after,pending.done);return;}
     if(!progress)return;
     if(!id.startsWith('tile-'))petAt=-Infinity;
@@ -379,9 +409,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(id==='album'&&(screen==='cats'||screen==='result'||screen==='recruit'&&paperGift)){
       const n=totalCleared(progress.growth);
       albumReturn=screen;
-      const current=screen==='result'&&game?levelForRun(game.state)?.number:n;
-      page=pageFor(current??n)??Math.max(0,n>72?photoLevels.filter(v=>v<=n).length-1:Math.floor(n/12)-1);
-      albumGoal=[...campaignLevels,...journeyLevels].find(l=>l.number<=n+1&&pawTask(l)&&!progress.records[l.id]?.paw);
+      const current=screen==='result'&&game?levelForRun(game.state):undefined;
+      page=pageFor(current?.number??n)??Math.max(0,n>72?photoLevels.filter(v=>v<=n).length-1:Math.floor(n/12)-1);
+      const missing=(l:LevelDefinition)=>l.number<=n+1&&pawTask(l)&&!progress.records[l.id]?.paw;
+      albumGoal=current&&missing(current)?current:[...campaignLevels,...journeyLevels].find(missing);
       screen='album';return;
     }
     if(screen==='album'){
@@ -480,10 +511,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
             celebration={at:clock,index,stamp:combo%10===0||!!blast||(result.revealed?.length??0)>=8,blast,batch:result.finishes};
             if(result.blast)playSound('unfold');
           }
-          if(result.goalAdvanced)goalUntil=clock+1050;
           showRevealed(result.revealed);
           if(result.bellFound)reveal=undefined;
         }
+        if(result.goalAdvanced||result.bellFound)goalUntil=clock+goalHoldMs;
         if(result.craftStep)craftAt=clock;
         if(result.crafted)craftPair=[result.a!,result.b!];
         if(result.guarded)guardAt=clock;
@@ -524,7 +555,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       return;
     }
     if(screen==='room'&&id==='room-story'){
-      const route=waitingRoute();
+      const route=waitingRoute(roomCat);
       if(route)enterRoom(route.chapter,roomReturn,route.action);
       return;
     }
@@ -599,8 +630,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const level=getLevel(route.levelId)!;
       if(level.number>totalCleared(progress.growth)+(route.home?0:1))return;
       if(readyBits(progress.memories,memoryCat,totalCleared(progress.growth))&(1<<i)){
-        if(!commit({...progress,companion:memoryCat},'memories'))return;
-        enterRoom(route.chapter,'memories',route.action);
+        enterRoom(route.chapter,'memories',route.action,memoryCat);
         const saved=!!((progress.memories?.[memoryCat]?.savedMask??0)&(1<<i));
         if(saved){guidedAction=undefined;activate(route.action);}
         memoryMessage=saved?route.caption:memoryLabel(route.action)+'，留下这段回忆';memoryMessageUntil=clock+6000;
@@ -612,7 +642,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const cat=game.state.companionAtStart;
       if(cat===undefined)return;
       const route=pendingMemory(cat);
-      if(route&&commit({...progress,companion:cat},'result')){memoryCat=cat;enterRoom(route.chapter,'result',route.action);}
+      if(route)enterRoom(route.chapter,'result',route.action,cat);
     }
     else if(id==='start'){if(game&&game.state.phase!=='won')resume();else begin(String(suggestedLevel()),true,totalCleared(progress.growth)===140);}
     else if(id==='levels'){
@@ -632,8 +662,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const chapter=id==='pencil-room'||id==='lamp-room'?1:0;
       const cat=game?.state.companionAtStart;
       const route=pendingMemory(cat);
-      if(cat!==undefined&&route?.chapter===chapter)
-        commit({...progress,companion:cat},'room',()=>enterRoom(chapter,'result',route.action));
+      if(route?.chapter===chapter)enterRoom(chapter,'result',route.action,cat);
       else enterRoom(chapter,'result');
     }
     else if(id==='result-prop'&&screen==='result'&&game){
@@ -660,7 +689,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
     else if(id==='room-back')screen=roomReturn;
     else if(id==='recruit'||id==='reward-recruit'){
-      arrival=undefined;recruitReturn=id==='reward-recruit'?'result':'cats';notice='';paperGift=false;screen='recruit';
+      arrival=undefined;ticketReadyAt=0;recruitReturn=id==='reward-recruit'?'result':'cats';notice='';paperGift=false;screen='recruit';
     }
     else if(id==='pet-arrival'&&screen==='recruit'&&arrival!==undefined){arrivalAt=clock;playSound('tap');}
     else if(id==='pet-winner'&&screen==='result'){encoreAt=clock;playSound('tap');}
@@ -673,7 +702,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       });
     }
     else if(id==='recruit-back')screen=recruitReturn;
-    else if(id==='use-ticket')drawRecruit('ticket');
+    else if(id==='use-ticket'&&screen==='recruit'&&arrival===undefined)drawRecruit('ticket');
     else if(id==='recruit-video' && screen==='recruit' && arrival===undefined && availableCats(progress.growth).some(cat=>!progress.owned.includes(cat)))void watch('recruit');
     else if(id.startsWith('redeem:')){
       const cat=Number(id.slice(7)) as CatId;
@@ -848,12 +877,12 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const level=game&&levelForRun(game.state)?.number;
     return routesFor(progress.memories,cat).find((route,i)=>(entry.at?.[i]??route.level)===level&&(remaining&(1<<i)));
   }
-  function waitingRoute(cat=progress.companion,chapter?:number){
+  function waitingRoute(cat:CatId,chapter?:number){
     const bits=readyBits(progress.memories,cat,totalCleared(progress.growth))&~(progress.memories?.[cat]?.savedMask??0);
     if(bits)return routesFor(progress.memories,cat).find((r,i)=>(bits&(1<<i))&&(chapter===undefined||r.chapter===chapter));
   }
   function remember(action:MemoryAction){
-    const cat=progress.companion,memories=saveMemory(progress.memories,cat,action,totalCleared(progress.growth));
+    const cat=roomCat,memories=saveMemory(progress.memories,cat,action,totalCleared(progress.growth));
     if((memories[cat]?.savedMask??0)===(progress.memories?.[cat]?.savedMask??0))return;
     commit({...progress,memories},'room',()=>{
       const count=countMemories(memories,cat);
@@ -863,7 +892,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     });
   }
   let guidedAction:MemoryAction|undefined;
-  function enterRoom(index:number,returnTo:'home'|'result'|'memories'|'recruit'='home',guide?:MemoryAction){
+  // A memory invites its own cat for the whole room visit. Viewing the memory
+  // must not replace the companion the player picked for subsequent levels.
+  function enterRoom(index:number,returnTo:'home'|'result'|'memories'|'recruit'='home',guide?:MemoryAction,cat=screen==='room'?roomCat:progress.companion){
+    roomCat=cat;
     guidedAction=guide;
     if(returnTo==='result')rewardRoomVisited=true;
     roomReturn=returnTo;
@@ -884,8 +916,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   function isSniffing(){return sniffAt!==undefined&&clock-sniffAt<sniffMs;}
   function roomReaction(){
     if(clock<memoryMessageUntil)return memoryMessage;
-    const name=catNames[progress.companion];
-    if(clock-petAt<2300)return name+catLines[progress.companion];
+    const name=catNames[roomCat];
+    if(clock-petAt<2300)return name+catLines[roomCat];
     if(roomChapter&&roomCue&&clock-roomCue.at<2300){
       if(roomCue.id==='room-note')return name+'追着茶笺看';
       const slot=roomPropActions[roomChapter].findIndex(id=>id===roomCue!.id);
@@ -900,19 +932,29 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(roomCue?.id==='room-curtain'&&clock-roomCue.at<1000)return curtainText;
     if(roomCue?.id==='room-plant'&&isSniffing())return name+'凑过去闻花盆';
     if(roomCue?.id==='room-basket'&&basketProgress()<1)return name+'过去啦';
-    if(chimeAge()>=0&&chimeAge()<windChimeMs)return progress.companion===1?'花花竖起耳朵，追着铃声看':name+'抬头听风铃';
+    if(chimeAge()>=0&&chimeAge()<windChimeMs)return roomCat===1?'花花竖起耳朵，追着铃声看':name+'抬头听风铃';
     if(isSniffing())return name+'凑过去闻花盆';
     if(basketAt!==undefined)return basketProgress()===1?name+'窝进睡篮了':name+'过去啦';
     return curtain?curtainText:'';
   }
+  function nextRecruitLevel(){
+    const cleared=totalCleared(progress.growth);
+    return recruitMilestones.find((n,i)=>n>cleared&&!progress.owned.includes((i+2) as CatId));
+  }
+  function retryHint(level:LevelDefinition){
+    if(!game||progress.records[level.id]?.paw)return '';
+    const goal=pawRetry(level,game.state);
+    return goal?goal+(pageFor(level.number)===undefined?' · 去旅行册补章':' · 重玩可补章'):'';
+  }
   function keepsakeHint(level:number){
-    if(level===2&&progress.growth.cleared===2)return '再过一关，给小橘拉开窗帘';
-    if(level===5&&progress.growth.cleared===5)return '下一关带回小花盆，看看谁来闻花';
-    if(level===11&&progress.growth.cleared===11)return '下一关，连起两张铃印牌找回风铃';
-    if(level===12)return '挂到窗边，拨一下听听';
-    if(level===24)return '带回书桌，亲手点亮它';
+    if(level===12)return rewardRoomVisited?'风铃已经挂在窗边':'挂到窗边，拨一下听听';
+    if(level===24)return rewardRoomVisited?'台灯已经摆上书桌':'带回书桌，亲手点亮它';
     if(level===9&&!progress.owned.includes(1))return '回猫屋，试试新睡篮';
     if(gift)return '花花爱听铃声，带她回窗边试试';
+    if(level!==totalCleared(progress.growth))return '';
+    if(level===2)return '再过一关，给小橘拉开窗帘';
+    if(level===5)return '下一关带回小花盆，看看谁来闻花';
+    if(level===11)return '下一关，连起两张铃印牌找回风铃';
     if(level===23)return '再过一关，给书桌添一盏灯';
     if(level===72)return '再访篇开启，第 78 关去窗台看月色';
     if(level>72){
@@ -920,8 +962,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(next>=0)return '再过 '+(lightLevel(next)-level)+' 关，解锁'+alternateLight[next];
     }
     if(level===140)return '八只猫都已开放，随时回来作伴';
-    const nextCat=recruitMilestones.find(n=>n>level&&n-level<=3);
-    return nextCat?'再过 '+(nextCat-level)+' 关，可以寻访'+catNames[recruitMilestones.indexOf(nextCat)+2]:'';
+    const nextCat=nextRecruitLevel();
+    return nextCat&&nextCat-level<=3?'再过 '+(nextCat-level)+' 关，可以寻访'+catNames[recruitMilestones.indexOf(nextCat)+2]:'';
   }
   function drawRoomProps(chapter:number,shelf:number){
     const placed=placedDecor(chapter);
@@ -934,7 +976,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const desk=chapter===2&&placed>=1&&!!laterAtlas;
     const pencil=pencilTapPose(desk&&pencilAt!==undefined?clock-pencilAt:-1,progress.reducedMotion);
     const pose=windChimePose(firstRoom?chimeAge():-1,progress.reducedMotion);
-    if(progress.companion===1)pose.gaze*=1.35;
+    if(roomCat===1)pose.gaze*=1.35;
     const open=firstRoom?curtainProgress():0;
     const frame=stageFrame(width,height);
     const beam=Math.max(top+108,frame.y+frame.h*.174);
@@ -956,9 +998,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(!firstRoom&&laterAtlas)paintRoomDecor(ctx,laterAtlas,chapter,placed,false,hangerTop,pencil,m);
     if(atlas&&firstRoom&&placed===4)paintWindChime(ctx,atlas,layout.bell,pose.swing,pose.tailSwing,pose.glint);
     if(atlas&&hasBasket)paintSleepBasketBack(ctx,atlas);
-    const cat=progress.companion,pet=petPose(cat,clock-petAt,m.reduced);
+    const cat=roomCat,pet=petPose(cat,clock-petAt,m.reduced);
     const v=chapter>=3?motion(m.age,m.reduced):0;
-    const target=chapter===3?[124,198,162,135]:chapter===4?[120,181,207,148]:chapter===5?[159,167,204,217]:[175,118,198,216];
+    const hiding=chapter===4&&slot===3&&v>0?trellisPose(cat,m.age,v):undefined;
+    const target=chapter===3?[124,198,162,135]:chapter===4?[120,181,207,hiding?.x??198]:chapter===5?[159,167,204,217]:[175,118,198,216];
     const dx=(target[slot]-198||0)*v;
     const rest=firstRoom?basketProgress():0;
     const center=hasBasket?basketPosition(rest):desk?198+39*lampProgress()*(1-pencil.approach)-64*pencil.approach:!placed?180:firstRoom?202:198;
@@ -979,13 +1022,16 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       ctx.save();
       ctx.translate(198+dx+pet.x,250+pet.y-leap);
       ctx.rotate(pet.angle+(track?-.14:.035)*v);
-      const turn=chasing?yarnX(chapter,v)<poseX:v>.18&&lookAt<173&&!(chapter===6&&slot===0);
-      ctx.scale((turn?-1:1)*pet.size,pet.size*(1+(track?.07:-.06)*v));
+      // 探头时始终朝向藤架，团团的原画已朝左。
+      const faceLeft=hiding?cat!==4:lookAt<173&&!(chapter===6&&slot===0);
+      const turn=chasing?yarnX(chapter,v)<poseX:v>.18&&faceLeft;
+      const scale=pet.size*(hiding?.scale??1);
+      ctx.scale((turn?-1:1)*scale,scale*(hiding?.rise??(1+(track?.07:-.06)*v)));
       ctx.translate(-198,-250);
       const idle=clock-Math.max(petAt,basketAt??0,chimeAt??0,sniffAt??0,pencilAt??0);
       const lid=m.reduced||pose.gaze||sniff.reach||pencil.approach||v||rest>0&&rest<1?0:blink(cat,idle,rest===1);
       if(desk)paintDeskCompanion(ctx,host.art,cat,pencil.approach,pencil.reach,lampProgress(),lid);
-      else paintWindowCompanion(ctx,host.art,progress.companion,hasBasket,rest,pose.gaze,sniff.reach,sniff.dip,firstRoom,!placed,hasBasket&&placed===4,lid);
+      else paintWindowCompanion(ctx,host.art,cat,hasBasket,rest,pose.gaze,sniff.reach,sniff.dip,firstRoom,!placed,hasBasket&&placed===4,lid);
       ctx.restore();
     }
     if(!firstRoom&&laterAtlas){
@@ -997,7 +1043,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     if(atlas&&chapter===1&&placed>=2)paintWindowFlowerpot(ctx,atlas,sniff.lean-.18*sniff.reach,sniff.scent);
     if(atlas&&firstRoom&&placed>=1)paintWindowCurtain(ctx,atlas,host.art.windowPair,layout.curtain);
     ctx.restore();
-    return {x,y,scale,center,...layout};
+    return {x,y,scale,center:hiding?Math.max(162,poseX):center,...layout};
   }
   let homeProgress='';
   function home(){
@@ -1066,12 +1112,14 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     // Reserve a full line between the tray and the buttons, even below a WeChat capsule.
     const latestY=height-bottom-(height<650?98:114)-h;
     const compact=minimumY>latestY;
-    const y=compact?Math.max(top+61,latestY):
+    // 八排牌在 480 高的窗口里仍要各占 44，底排和道具行之间留出托盘边。
+    const tight=height-top-bottom-h<61+46+14;
+    const y=tight?top+44:compact?Math.max(top+61,latestY):
       Math.min(latestY,Math.max(minimumY,(minimumY+maximumBottom-h)/2-(caption?14:0)));
     // Tall insets or a short WebView can leave less than a line below an eight-row tray.
     const footer=height-bottom-(height<650?52:67);
     const insetLabel=footer-y-h<39;
-    return {x:(width-w)/2,y,w,h,cell,rows,cols,compact,insetLabel,footer:insetLabel?height-bottom-46:footer};
+    return {x:(width-w)/2,y,w,h,cell,rows,cols,compact,tight,insetLabel,footer:insetLabel?height-bottom-46:footer};
   }
   function boardPoint(index:number,r:ReturnType<typeof boardLayout>){
     const p=game!.state.board.layout?.[index];
@@ -1154,12 +1202,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         '连两张盖牌，试试一次揭开 4 张':'试试一次揭开 4 张，让阳光照进来';
     }
     if(reveal && game!.state.phase==='playing')return (progress.reducedMotion?'揭开 ':reveal.count>=8?'一口气揭开 ':reveal.count>=5?'漂亮！揭开 ':'揭开 ')+reveal.count+' 张猫片';
-    if(bellCat!==undefined){
-      const board=game!.state.board;
-      if(!board.cells.includes(bellCat))return '风铃找回来了，收好剩余猫片';
-      const free=faces.filter((f,i)=>f.exposed&&board.cells[i]===bellCat).length;
-      return free===2?'连起两张铃印猫片':free?'再揭开另一张铃印猫片':'先拆金边牌，找两张铃印猫片';
-    }
+    if(bellCat!==undefined)return bellFeedback(bellCat,game!.state);
   }
 
   function drawGame(){
@@ -1171,17 +1214,26 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const below=covered?.length?covered[covered.length-1]:undefined;
     const currentStage=level.stages[state.stageIndex],{bellCat,goal}=currentStage,goalMask=state.goalMask??0;
     const objective=goal&&objectiveFor(goal,level,state);
-    const r=boardLayout(),statsY=top+(r.insetLabel?26:r.compact?34:70),titleY=top+(r.insetLabel?9:12);
+    const r=boardLayout(),statsY=top+(r.tight?20:r.insetLabel?26:r.compact?34:70),titleY=top+(r.tight?7:r.insetLabel?9:12);
     const puzzle=puzzleInfo(),focus=coverNoticeUntil>clock?puzzle?.marks.get(lockedSlot):undefined;
     const craft=craftFor(level),crafted=completed(craft,state.craft?.marks??0);
-    const title=craft?craftNames[craft]:puzzle?.title??objective?.copy.title??(bellCat===undefined?(currentStage.label??level.label):state.board.cells.includes(bellCat)?'找风铃':'收好猫片');
-    if(r.compact)text(ctx,'第 '+level.number+' 关 · '+title,18,titleY,15,courtyardInk.cream,'left',750);
+    const ringing=bellCat!==undefined&&clock<goalUntil;
+    const titleInk=ringing?courtyardInk.gold:courtyardInk.cream;
+    const title=craft?craftNames[craft]:puzzle?.title??objective?.copy.title??(bellCat===undefined?(currentStage.label??level.label):
+      ringing?'风铃找回来了':state.board.cells.includes(bellCat)?'找风铃':'收好猫片');
+    if(r.compact)text(ctx,'第 '+level.number+' 关 · '+title,18,titleY,r.tight?14:15,titleInk,'left',750);
     else{
       text(ctx,sceneNames[level.chapter-1]+'  ·  第 '+level.number+' 关',20,top+15,12,courtyardInk.gold,'left',650);
-      text(ctx,title,20,top+45,23,courtyardInk.cream,'left',750);
+      text(ctx,title,20,top+45,23,titleInk,'left',750);
       const sealX=26+title.length*23;
       if(sealX+17<width-124){
-        if(bellCat!==undefined&&state.board.cells.includes(bellCat))bellSeal(ctx,sealX,top+38);
+        if(ringing){
+          const t=(goalUntil-clock)/goalHoldMs;
+          ctx.save();ctx.translate(sealX+8,top+34);
+          halo(ctx,0,11,20);
+          if(!progress.reducedMotion)ctx.rotate(Math.sin((1-t)*Math.PI*5)*.55*t);
+          bellSeal(ctx,-7.5,4);ctx.restore();
+        }else if(bellCat!==undefined&&state.board.cells.includes(bellCat))bellSeal(ctx,sealX,top+38);
         else if(goal&&!puzzle&&goalMask!==(1<<goal.tiles.length)-1)
           goalSeal(ctx,sealX,top+38,goal.kind,false,goal.theme,goal.tiles.findIndex((_,i)=>!(goalMask&(1<<i))));
       }
@@ -1196,7 +1248,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const time=remaining===null?words.slow:String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
     const hot=!!game.rush&&game.rush.until>state.elapsedMs;
     const timeColor=hot?'#86f4ee':remaining!==null&&remaining<30?courtyardInk.alert:courtyardInk.cream;
-    text(ctx,time,width-93,r.compact?titleY:top+24,r.compact?16:remaining===null?15:22,timeColor,'center',750);
+    text(ctx,time,width-93,r.compact?titleY:top+24,r.tight?14:r.compact?16:remaining===null?15:22,timeColor,'center',750);
     const ratio=state.remainingMs===null?1:Math.min(1,state.remainingMs/level.timeLimitMs!);
     if(remaining!==null&&!r.compact){
       ctx.fillStyle='#dec69750';ctx.fillRect(width-122,top+44,58,3);
@@ -1222,7 +1274,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       });
       exposureBoard=state.board;exposureMatches=state.matchCount;
     }
-    const feedback=boardFeedback(bellCat,goal)??(below!==undefined?'下面是'+catNames[below]:null);
+    const message=boardFeedback(bellCat,goal);
+    const feedback=ringing&&message===bellCue?'清完这盘，去窗边挂风铃':message??(below!==undefined?'下面是'+catNames[below]:null);
     const remainingTiles=tileCount(state.board);
     const finalPairs=remainingTiles<=10&&state.matchCount>0&&level.stages.length===1;
     text(ctx,finalPairs?'还剩 '+remainingTiles/2+' 对':'剩 '+remainingTiles+' 张',20,statsY,12,finalPairs?courtyardInk.gold:courtyardInk.dim,'left',600);
@@ -1509,30 +1562,31 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         instruction??='先连露出来的猫';
       const targets=strike?[strike.pair.a,strike.pair.b].map(i=>boardPoint(i,r)):[];
       if(hot&&game.aim&&!toolAim&&!tracing){
+        // 金色整框留给玩家选牌、提示。猫打算扑的牌只盖一枚蓝底爪印。
         ctx.save();
-        const side=r.cell*.91;
+        const radius=Math.min(11,r.cell*.19);
+        ctx.fillStyle='#223955';ctx.strokeStyle='#aaeeff';ctx.lineWidth=1.4;
         for(const i of [game.aim.a,game.aim.b]){
           const p=boardPoint(i,r);
-          if(tip){
-            // Only the player's pair gets a gold border.
-            pawStrike(ctx,p.x+side*.26,p.y-side*.26,r.cell*.56,.3);
-            continue;
-          }
-          ctx.strokeStyle='#8f482b';ctx.lineWidth=4;
-          ctx.strokeRect(p.x-side/2,p.y-side/2,side,side);
-          ctx.strokeStyle='#ffef88';ctx.lineWidth=2;
-          ctx.strokeRect(p.x-side/2,p.y-side/2,side,side);
-          pawStrike(ctx,p.x+side*.32,p.y-side*.32,r.cell*.33,.4);
+          const x=p.x+r.cell*.29,y=p.y-r.cell*.29;
+          ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+          paw(ctx,x,y,radius*.84);
         }
         ctx.restore();
       }
+      const captionY=Math.min(r.y+r.h+(dash&&narrow?40:33),height-bottom-(height<650?63:82));
       if(dash){
-        drawDash(ctx,host.art,progress.companion,r,elapsed,narrow,end,age,targets,
+        // 提示会随屏高移到棋盘上沿。给跑动留出盘外空间，但让花瓣、星环和分身避开文字。
+        const ceiling=r.insetLabel?r.y-(r.tight?4:9):roomForRibbon?r.y-(narrow?25:50):statsY+10;
+        const floor=instruction&&!r.insetLabel?captionY-9:footer;
+        ctx.save();ctx.beginPath();ctx.rect(0,ceiling,width,floor-ceiling);ctx.clip();
+        drawDash(ctx,host.art,progress.companion,narrow?{...r,footer:floor}:r,elapsed,narrow,end,age,targets,
           !!down||!!tracing||state.selected!==null||!!strike&&age>75&&matchThreads.some(m=>m.until-210>strike!.at),
           celebration?.blast&&!late&&celebration.batch?.length?{...boardPoint(celebration.index,r),u:(clock-celebration.at)/600,
             small:celebration.blast==='small',again:rush?.rounds===2,
             faces:faces.flatMap((face,i)=>face.exposed?[boardPoint(i,r)]:[]),
             points:celebration.batch.flatMap(({a,b})=>[boardPoint(a,r),boardPoint(b,r)])}:undefined,show?{craft,craftAge}:undefined);
+        ctx.restore();
       }else if(age<420&&!toolAim&&progress.reducedMotion){
         for(const p of targets)pawStrike(ctx,p.x,p.y,r.cell,.45);
       }
@@ -1542,14 +1596,13 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         courtyardPanel(ctx,message);
         text(ctx,words.shuffle,width/2,r.y+r.h/2,17,courtyardInk.cream,'center',650);
       }else if(r.insetLabel&&(duet||instruction)){
-        const y=r.y-19;
-        courtyardPanel(ctx,{x:r.x+1,y:y-8,w:r.w-2,h:17});
-        text(ctx,duet?craftToast(craft):instruction!,width/2,y+1,13,duet?courtyardInk.gold:blocked||coverNoticeUntil>clock?courtyardInk.alert:courtyardInk.cream,'center',650);
+        const y=r.y-(r.tight?12:19);
+        courtyardPanel(ctx,{x:r.x+1,y:y-(r.tight?6:8),w:r.w-2,h:r.tight?14:17});
+        text(ctx,duet?craftToast(craft):instruction!,width/2,y+1,r.tight?12:13,duet?courtyardInk.gold:blocked||coverNoticeUntil>clock?courtyardInk.alert:courtyardInk.cream,'center',650);
       }else if(duet){
         text(ctx,craftToast(craft),width*.65,(trayBottom+footer)/2,14,courtyardInk.gold,'center',700);
       }else if(instruction){
-        const y=Math.min(r.y+r.h+(dash&&narrow?40:33),height-bottom-(height<650?63:82));
-        text(ctx,instruction,width/2,y,14,blocked||coverNoticeUntil>clock?courtyardInk.alert:courtyardInk.cream,'center',650);
+        text(ctx,instruction,width/2,captionY,14,blocked||coverNoticeUntil>clock?courtyardInk.alert:courtyardInk.cream,'center',650);
       }
     }
 
@@ -1620,7 +1673,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(detail)text(ctx,detail,width/2,r.y+179,13,courtyardInk.gold);
       add('continue',mode==='video'?words.videoContinue:words.continueLabel,{x:r.x+18,y:r.y+176+detailHeight,w:r.w-36,h:50},true);
       add('restart',words.restart,{x:r.x+18,y:r.y+240+detailHeight,w:r.w-36,h:44});
-      link('home',words.home,{x:r.x+18,y:r.y+291+detailHeight,w:r.w-36,h:42});
+      link('home',words.home,{x:r.x+18,y:r.y+290+detailHeight,w:r.w-36,h:44});
     }else{
       add('restart',words.restart,{x:r.x+18,y:r.y+119,w:r.w-36,h:50},true);
       link('home',words.home,{x:r.x+18,y:r.y+186,w:r.w-36,h:44});
@@ -1844,8 +1897,9 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const nextBasket=level.number===8&&progress.growth.cleared===8?'再过一关，给猫摆上'+decorations[2]:'';
     const placement=prize&&!foundBell&&!goal
       ?sceneNames[Math.floor(slot/4)]+(rewardText===prize?' · 已摆 '+(slot%4+1)+' / 4 件':' '+(slot%4+1)+'/4'):'';
+    const retry=retryHint(level);
     const resultLine=(placement?rewardText.replace(prize,placement):rewardText)
-      || bestMessage || nextBasket || (bestReveal?'':game.state.continued?'这次有猫咪帮忙':'收得干干净净');
+      || bestMessage || nextBasket || retry || (bestReveal?'':game.state.continued?'这次有猫咪帮忙':'收得干干净净');
     if(resultLine)text(ctx,resultLine,width/2,sy+27,13,courtyardInk.dim);
     const keepsake=keepsakeHint(level.number);
     if(game.state.paw){
@@ -1853,15 +1907,22 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       halo(ctx,x,y,18);paw(ctx,x,y,10,true);
       petDetail(ctx,0,progress.reducedMotion?800:clock%2300,width/2+size*.4,catY+size*.24,progress.reducedMotion);
     }
-    if(memory)text(ctx,prize?memoryLabel(memory.action)+'，留下「'+memory.title+'」':'和'+catNames[cat!]+'回猫屋 · '+memoryLabel(memory.action),width/2,sy+48,12,courtyardInk.gold);
+    const switched=cat!==undefined&&cat!==progress.companion;
+    if(memory){
+      const line=switched?catNames[cat]+'陪你开局，回猫屋找'+decorations[roomPropActions.flat().indexOf(memory.action)]:
+        prize?memoryLabel(memory.action)+'，留下「'+memory.title+'」':'和'+catNames[cat!]+'回猫屋 · '+memoryLabel(memory.action);
+      text(ctx,line,width/2,sy+(resultLine?48:30),12,courtyardInk.gold);
+    }
     else if(game.state.paw&&!keepsake)text(ctx,'金爪章已收好',width/2,sy+48,13,courtyardInk.gold);
     else if(keepsake)text(ctx,keepsake,width/2,sy+48,12,courtyardInk.gold);
     else if(crafted)text(ctx,craftToast(craft,true),width/2,sy+48,13,courtyardInk.gold);
     else if(bestMessage&&rewardText)text(ctx,bestMessage,width/2,sy+48,12,courtyardInk.gold);
+    else if(retry&&resultLine!==retry)text(ctx,retry,width/2,sy+48,12,courtyardInk.gold);
     else if(starTarget(level,rating))text(ctx,starTarget(level,rating),width/2,sy+48,12,courtyardInk.gold);
     else if(nextBasket&&rewardText)text(ctx,nextBasket,width/2,sy+48,12,courtyardInk.gold);
     const nextLabel=game.state.dailyReview?(growthToday().dailyGranted?words.home:'再重温一关'):
-      gift?'和花花一起连':level.number===72?!rewardRoomVisited?'去屋顶看星星':'开启再访篇':level.number===140?'回猫屋看看':words.next;
+      gift?'和花花一起连':level.number===72?!rewardRoomVisited?'去屋顶看星星':progress.growth.journeyCleared?'去第 73 关':'开启再访篇':
+      level.number===140?'回猫屋看看':words.next;
     const roomFirst=!rewardRoomVisited&&!game.state.dailyReview&&(foundBell||level.number===24);
     add(roomFirst?(foundBell?'bell-room':'lamp-room'):'next',roomFirst?(foundBell?'把风铃挂到窗边':'把台灯带回书桌'):nextLabel,{x:22,y:primaryY,w:width-44,h:54},true);
     const footer=height-bottom-58;
@@ -1883,7 +1944,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       link(roomLink[0],roomLink[1],{x:width/2,y:footer,w:width/2-22,h:44});
     }else if(nextLabel!==words.home){
       link('home',words.home,{x:22,y:footer,w:width/2-22,h:44});
-      link(canMeet?'reward-recruit':memory?'result-memory':rating<3?'retry-stars':'levels',canMeet?'去寻访'+catNames[recruitCat]:memory?'去留下回忆':rating<3?'再试一次拿星':'选择关卡',{x:width/2,y:footer,w:width/2-22,h:44});
+      const visit=switched?'陪'+catNames[cat]+'留回忆':'去留下回忆';
+      link(canMeet?'reward-recruit':memory?'result-memory':rating<3?'retry-stars':'levels',canMeet?'去寻访'+catNames[recruitCat]:memory?visit:rating<3?'再试一次拿星':'选择关卡',{x:width/2,y:footer,w:width/2-22,h:44});
     }
   }
   function levelsScreen(){
@@ -2032,7 +2094,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       ctx.drawImage(titles,roomChapter%2*288,Math.floor(roomChapter/2)*88,288,88,cx-tw/2,top+35-th/2,tw,th);
       ctx.restore();
     }else courtyardTitle(ctx,sceneNames[roomChapter],cx,top+39,Math.min(width*.11,47));
-    const cat=progress.companion,waiting=waitingRoute(cat),here=waitingRoute(cat,roomChapter);
+    const cat=roomCat,waiting=waitingRoute(cat),here=waitingRoute(cat,roomChapter);
     const light=totalCleared(progress.growth)>=lightLevel(roomChapter),alt=!!((progress.roomLight??0)&(1<<roomChapter));
     if(light){
       const label=alt?'切回原景':alternateLight[roomChapter];
@@ -2051,34 +2113,34 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         y:scene.y+(bounds.y+bounds.h/2)*scene.scale-h/2,w,h});
     }
     const rx=scene.center;
-    if(!hasBasket||basketProgress()<1)propControl('pet','摸摸'+catNames[progress.companion],{x:rx-48,y:hasChime?98:150,w:100,h:hasChime?141:89});
-    if(!placed&&roomChapter<=1)text(ctx,roomReaction()||'摸摸'+catNames[progress.companion],width/2,captionY,13,courtyardInk.cream,'center',650);
+    if(!hasBasket||basketProgress()<1)propControl('pet','摸摸'+catNames[cat],{x:rx-48,y:hasChime?98:150,w:100,h:hasChime?141:89});
+    if(!placed&&roomChapter<=1)text(ctx,roomReaction()||'摸摸'+catNames[cat],width/2,captionY,13,courtyardInk.cream,'center',650);
     if(propsReady&&roomChapter===0&&placed>=1){
       const open=curtain?.to===1;
       propControl('room-curtain',open?'拉回窗帘':'拉开窗帘',scene.handle,open);
-      if(placed>=2)propControl('room-plant','小花盆，让'+catNames[progress.companion]+'闻一下',flowerpotBounds);
+      if(placed>=2)propControl('room-plant','小花盆，让'+catNames[cat]+'闻一下',flowerpotBounds);
       const message=roomReaction()||(roomReturn==='result'&&game?.state.levelId==='12'&&placed===4?'找回的风铃挂好了，点一下':
         placed===3&&!progress.owned.includes(1)?'第 20 关花花来作伴，先试试睡篮':
         placed===1?'点一下窗帘':placed===2?'点窗帘或花盆':'点窗台上的摆件');
       text(ctx,message,width/2,captionY,13,courtyardInk.cream,'center',650);
     }
     if(hasBasket){
-      const catName=catNames[progress.companion],done=basketProgress()===1;
+      const catName=catNames[cat],done=basketProgress()===1;
       const bounds=sleepBasketBounds;
       controls.push({id:'room-basket',label:done?catName+'已窝进藤编睡篮':'藤编睡篮，让'+catName+'进去',
         pressed:basketAt!==undefined,x:scene.x+bounds.x*scene.scale,y:scene.y+bounds.y*scene.scale,
         w:bounds.w*scene.scale,h:Math.max(44,bounds.h*scene.scale)});
     }
-    if(hasBasket&&basketProgress()===1)propControl('pet','摸摸'+catNames[progress.companion],{x:rx-35,y:141,w:70,h:66});
+    if(hasBasket&&basketProgress()===1)propControl('pet','摸摸'+catNames[cat],{x:rx-35,y:141,w:70,h:66});
     if(hasChime)propControl('room-chime','拨响风铃',scene.bell);
     if(propsReady&&roomChapter===1&&placed>=1){
-      propControl('room-pencil','笔筒，让'+catNames[progress.companion]+'拨一下笔',pencilPotBounds);
+      propControl('room-pencil','笔筒，让'+catNames[cat]+'拨一下笔',pencilPotBounds);
       if(placed===4)propControl('room-lamp',lamp?.to===1?'关掉小台灯':'点亮小台灯',deskLampBounds,lamp?.to===1);
       text(ctx,roomReaction()||(placed===4?'点一下台灯，让猫陪你坐坐':'点一下笔筒'),width/2,captionY,13,courtyardInk.cream,'center',650);
     }
     if(hasTeaNote()){
       propControl('room-note','拨一拨茶笺',teaNoteBounds);
-      text(ctx,roomReaction()||'点点茶笺，逗逗'+catNames[progress.companion],width/2,captionY,13,courtyardInk.cream,'center',650);
+      text(ctx,roomReaction()||'点点茶笺，逗逗'+catNames[cat],width/2,captionY,13,courtyardInk.cream,'center',650);
     }else if(propsReady&&roomChapter){
       for(let i=0;i<placed;i++){
         const action=roomPropActions[roomChapter][i];
@@ -2093,7 +2155,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         const h=Math.max(44/scene.scale,Math.min(51,r.h*.72));
         propControl(action,'点一下'+decorations[first+i],{x:cx-w/2,y:cy-h/2,w,h});
       }
-      if(roomChapter>1)text(ctx,roomReaction()||(placed?'点点摆件，逗逗'+catNames[progress.companion]:'摸摸'+catNames[progress.companion]),width/2,captionY,13,courtyardInk.cream,'center',650);
+      if(roomChapter>1)text(ctx,roomReaction()||(placed?'点点摆件，逗逗'+catNames[cat]:'摸摸'+catNames[cat]),width/2,captionY,13,courtyardInk.cream,'center',650);
     }
     if(placed&&!propsReady&&host.scenery){
       if(host.scenery.missing.has(atlasKey)){
@@ -2156,9 +2218,15 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     link('room-back',roomReturn==='result'?'返回结算':roomReturn==='memories'?'返回回忆册':roomReturn==='recruit'?'返回寻访':words.home,{x:margin+third,y:footer,w:third,h:44});
     link('room-next','下一处 ›',{x:margin+third*2,y:footer,w:third,h:44},roomChapter===5);
   }
-  function recruitBack(){
+  function recruitBack(inHeader=false){
+    const label=recruitReturn==='result'?'返回结算':'返回图鉴';
+    if(inHeader){
+      link('recruit-back',label,{x:8,y:top,w:86,h:44});
+      if(paperGift)link('album','看相纸 ›',{x:width-94,y:top,w:86,h:44},false,'看花灯相纸');
+      return;
+    }
     const y=height-bottom-54;
-    link('recruit-back',recruitReturn==='result'?'返回结算':'返回图鉴',{x:22,y,w:paperGift?width/2-22:width-44,h:44});
+    link('recruit-back',label,{x:22,y,w:paperGift?width/2-22:width-44,h:44});
     if(paperGift)link('album','看花灯相纸 ›',{x:width/2,y,w:width/2-22,h:44});
   }
   function recruitScreen(){
@@ -2207,7 +2275,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       controls.push({id:'pet-arrival',label:'摸摸'+name,...bounds});
       text(ctx,['','','墨墨探出头，悄悄看你','阿狸举起爪子，等你击掌','团团翻了个身，露出小肚皮','点点追着亮光跑过来','银豆叼来一颗小星星','糯糯张开爪子，要抱抱'][arrival],
         x,feet+35,15,courtyardInk.cream);
-      add('greet','带'+name+'去猫屋',{x:26,y:height-bottom-130,w:width-52,h:54},true);
+      add('greet','带'+name+'去猫屋',{x:26,y:height-bottom-130,w:width-52,h:54},true,clock<ticketReadyAt);
       recruitBack();
       return;
     }
@@ -2217,7 +2285,11 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       courtyardTitle(ctx,'寻访猫咪',width/2,top+22,27);
       text(ctx,summary,width/2,top+51,13,courtyardInk.gold);
     }else heading('寻访猫咪',summary);
-    const first=top+(compact?64:80),y=height-bottom-(compact?152:172);
+    const video=!!host.rewardedVideo&&missing.length>0;
+    // 六行兑换至少留 6×44，短屏有视频时把返回移到标题旁。
+    const first=top+(compact?62:80),backInHeader=video&&height-bottom-first<6*44+28+152;
+    const footer=compact&&(!video||backInHeader)?102:compact?152:172;
+    const y=height-bottom-footer;
     const row=Math.min(50,(y-first-28)/6);
     courtyardPanel(ctx,{x:22,y:first,w:width-44,h:row*6});
     for(let i=0;i<6;i++){
@@ -2230,16 +2302,17 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         recruitMilestones[i]?'第 '+recruitMilestones[i]+' 关开放':'后续开放',width-36,y+row/2,13,courtyardInk.dim,'right');
     }
     const space=y-first-6*row-44;
-    if(host.rewardedVideo&&missing.length&&space>=142&&(paperGift||progress.lantern===undefined&&totalCleared(g)<lanternLevel)){
+    if(video&&space>=142&&(paperGift||progress.lantern===undefined&&totalCleared(g)<lanternLevel)){
       const h=Math.min(215,space),w=Math.min(width-70,1.53*h);
       const chapter=Math.min(5,Math.floor(g.cleared/12)-1);
       postcard(ctx,host.art,{x:(width-w)/2,y:first+6*row+8+(space-h)/2,w,h},chapter,
         progress.skin??0,[progress.companion],(paperGift?'已收到花灯相纸':'花灯相纸预览')+' · '+sceneNames[chapter],true);
     }
-    const nextRecruit=recruitMilestones.find(level=>level>totalCleared(g));
+    const nextRecruit=nextRecruitLevel();
     text(ctx,notice || (missing.length&&g.repeats===2?'下次寻访一定遇到新猫':!missing.length?(nextRecruit?'完成第 '+nextRecruit+' 关后开放寻访':'当前开放的猫已集齐'):g.dailyGranted?'今日招募券已领取':'今天再完成 '+(2-g.dailyLevels.length)+' 道不同关卡得券'),width/2,y-16,13,courtyardInk.gold);
-    add('use-ticket','用一张券寻访',{x:26,y,w:width-52,h:46},true,!missing.length||!g.tickets);
-    if(host.rewardedVideo&&missing.length){
+    const receiving=clock<ticketReadyAt;
+    add('use-ticket',receiving?'收到 1 枚爪印':'用一张券寻访',{x:26,y,w:width-52,h:46},true,receiving||!missing.length||!g.tickets);
+    if(video){
       const wait=videoWait(g,'recruit',host.wallTime());
       const rect={x:26,y:y+54,w:width-52,h:44},tip='看完视频寻访一次，不扣券';
       if(!wait&&progress.lantern===undefined&&totalCleared(g)<lanternLevel){
@@ -2251,7 +2324,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       }else add('recruit-video',wait===Infinity?'今天的视频寻访已用完':wait?'再等 '+Math.ceil(wait/1000)+' 秒可看视频寻访':tip,
         rect,false,wait>0,15);
     }
-    recruitBack();
+    recruitBack(backInHeader);
   }
   function settingsScreen(){
     drawMenu();
@@ -2276,9 +2349,9 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     add('back','好了',{x:28,y:height-bottom-89,w:width-56,h:52},true);
   }
   function draw(now:number){
-    advance(now);controls=[];
+    advance(now);controls=[];awaitingDraw=false;
     const musicChapter=screen==='album'?page+1:screen==='finale'?6:screen==='room'?roomChapter+1:game?levelForRun(game.state)?.chapter??1:Math.min(6,1+Math.floor(((progress?.growth.cleared??0)%72)/12));
-    host.music?.(!busy&&progress?.sound&&progress.music!==false?sceneTier(musicChapter):-1);
+    host.music?.(!busy&&!updatedElsewhere&&progress?.sound&&progress.music!==false?sceneTier(musicChapter):-1);
     if(busy){
       const loading=!!busy.cancel;
       const r=card(loading?'正在准备视频':'正在播放视频',loading?'随时可取消，进度会保留':'看完视频才会获得奖励',loading?234:160);
@@ -2311,8 +2384,9 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       const r=card(words.saveError,'当前局面还在，请再试一次',240);
       add('retry-save',words.retrySave,{x:r.x+18,y:r.y+125,w:r.w-36,h:50},true);
     }else if(screen==='read-error'){
-      const r=card(!load.ok&&load.reason==='version'?words.incompatible:words.readError,words.readHelp,240);
-      add('retry-read',words.retryRead,{x:r.x+18,y:r.y+125,w:r.w-36,h:50},true);
+      const r=updatedElsewhere?card('另一页更新了进度','回到首页，接着上次的牌局玩',240):
+        card(!load.ok&&load.reason==='version'?words.incompatible:words.readError,words.readHelp,240);
+      add('retry-read',updatedElsewhere?'读取新进度':words.retryRead,{x:r.x+18,y:r.y+125,w:r.w-36,h:50},true);
     }
     const visible=host.rewardedVideo&&screen==='game'&&game?.state.phase==='timeout'&&controls.some(c=>c.id==='continue'&&c.label===words.videoContinue)?'continue':
       screen==='recruit'&&controls.some(c=>c.id==='recruit-video'&&!c.disabled)?'recruit':undefined;
@@ -2336,12 +2410,19 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(contains({x:r.x-10,y:r.y-10,w:r.w+20,h:r.h+20}))return 'board-blank';
     }
   }
+  // Menus still expose the old buttons until draw rebuilds them. Only normal
+  // play on the same board can accept a second tap using the previous layout.
+  function dispatch(id:string,point?:{x:number;y:number}){
+    const before=context();
+    activate(id,point);
+    awaitingDraw=screen!=='game'||context()!==before;
+  }
   return {
     draw, activate, advance,
     activateControl(id:string,now:number){
       const before=context();
       advance(now);
-      if(before===context() && controls.some(c=>c.id===id&&!c.disabled))activate(id);
+      if(!awaitingDraw&&before===context() && controls.some(c=>c.id===id&&!c.disabled))dispatch(id);
     },
     invalidateSurfaces(){
       backdrop=undefined;table=undefined;drawFace=undefined;
@@ -2350,7 +2431,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return false;
       width=w;height=h;top=Math.max(8,safeTop);bottom=Math.max(8,safeBottom);pointers.clear();return true;
     },
-    pointerDown(id:number,x:number,y:number){const target=hit(x,y);if(target)pointers.set(id,{x,y,distance:0,id:target,context:context()});},
+    pointerDown(id:number,x:number,y:number){if(awaitingDraw)return;const target=hit(x,y);if(target)pointers.set(id,{x,y,distance:0,id:target,context:context()});},
     pointerMove(id:number,x:number,y:number){
       const p=pointers.get(id);
       if(!p)return;
@@ -2363,19 +2444,27 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     pointerUp(id:number,x:number,y:number,now:number){
       advance(now);const p=pointers.get(id);pointers.delete(id);if(!p)return;
       p.distance+=Math.hypot(x-p.x,y-p.y);
-      if(p.distance<=8&&p.context===context()&&hit(x,y)===p.id)activate(p.id,{x,y});
+      if(!awaitingDraw&&p.distance<=8&&p.context===context()&&hit(x,y)===p.id)dispatch(p.id,{x,y});
     },
     pointerCancel(id:number){pointers.delete(id);},
     focus(id:string){focused=id;},
-    pause(){pointers.clear();clearBoardFeedback();if(game&&!busy&&screen!=='read-error'&&screen!=='save-error'){game.pause();persist(screen==='game'?'pause':screen);}lastFrame=undefined;},
+    progressChanged(){
+      if(updatedElsewhere)return;
+      pointers.clear();clearBoardFeedback();
+      game?.pause();pending=undefined;controls=[];gift=false;
+      updatedElsewhere=true;screen='read-error';
+    },
+    pause(){pointers.clear();clearBoardFeedback();if(game&&!busy&&screen==='game'){game.pause();persist('pause');}lastFrame=undefined;},
     resetClock(){lastFrame=undefined;},
     ui(){
+      if(updatedElsewhere)return {controls,feedback:'另一页更新了进度，请读取新进度'};
       if(busy)return {controls,feedback:busy.cancel?'正在准备视频，可以取消':'正在播放视频'};
       if(screen==='home')return {controls,feedback:homeProgress};
+      if(screen==='recruit'&&notice)return {controls,feedback:notice};
       const level=(screen==='game'||screen==='result')&&game?levelForRun(game.state):undefined;
       const stage=level?.stages[game!.state.stageIndex];
       if(screen==='result')return {controls,levelId:game?.state.levelId,score:game?.state.score,
-        feedback:[game!.state.paw?'金爪章已收好':'',gift?words.gifted:stage?.goal?copyForGoal(stage.goal).done:'',rewardText,bestMessage,keepsakeHint(level!.number),starTarget(level!,stars(level!,game!.state))].filter(Boolean).join('，')||undefined};
+        feedback:[game!.state.paw?'金爪章已收好':retryHint(level!),gift?words.gifted:stage?.goal?copyForGoal(stage.goal).done:'',rewardText,bestMessage,keepsakeHint(level!.number),starTarget(level!,stars(level!,game!.state))].filter(Boolean).join('，')||undefined};
       if(screen==='album')return {controls,feedback:sceneNames[page]+'，金爪章 '+goldCount(progress.records)+' 枚，当前棋盘 '+frames[progress.skin??0]};
       if(screen==='finale')return {controls,feedback:'一路有你，140 关通关纪念'};
       const objective=stage?.goal&&objectiveFor(stage.goal,level!,game!.state);

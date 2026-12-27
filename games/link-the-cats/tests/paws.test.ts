@@ -57,7 +57,7 @@ test('金爪章按消牌后的余量判断，刚好赶上的一手仍提示，�
   }
 });
 test('绕行、揭牌和连击只在剩余张数还够时提示，已获得的爪章保留',()=>{
-  for(const [id,required] of [['journey-3',6],['journey-5',8],['journey-7',10]] as const){
+  for(const [id,required] of [['journey-3',8],['journey-5',8],['journey-7',10]] as const){
     const level=getLevel(id)!,s=createGame(level,'ltc-1').state;
     s.combo=1;s.edges=1;
     s.board.cells.fill(null,required);
@@ -67,6 +67,39 @@ test('绕行、揭牌和连击只在剩余张数还够时提示，已获得的�
     assert.ok(!pawHint(level,s));
     s.paw=true;assert.equal(pawHint(level,s),'已收下金爪章');
   }
+});
+test('第 117 关还剩五对，提示指向能拿金爪章的路线，两种消法都能通关',()=>{
+  const level=getLevel('journey-45')!;
+  // 同一残局先消 34、36 就会打开内侧通道，31、41 不再需要绕到框外。
+  for(const outside of [false,true]){
+    const game=createGame(level,'ltc-1'),s=game.state;
+    const left=[12,13,31,34,35,36,37,41,42,43];
+    s.board.cells=s.board.cells.map((cat,i)=>left.includes(i)?cat:null);
+    s.edges=3;
+    const hint=game.hint();
+    assert.equal(hint.kind,'hint');
+    assert.deepEqual([hint.a,hint.b],[31,41]);
+    assert.ok(hint.path.points.some(p=>p.col<0));
+    const order=outside?[31,41,35,37,12,43,13,42,34,36]:[34,36,35,37,41,31,13,42,12,43];
+    for(const id of order)game.select(id);
+    assert.equal(s.phase,'won');
+    assert.equal(s.shuffleCount,0);
+    assert.equal(s.score,1500);
+    assert.equal(s.edges,outside?4:3);
+    assert.equal(!!s.paw,outside);
+  }
+});
+
+test('第 117 关最后一对无法再绕外圈，收起追章提示但保留 3 次记录',()=>{
+  const level=getLevel('journey-45')!,s=createGame(level,'ltc-1').state;
+  s.edges=3;
+  assert.ok(pawHint(level,s,4));
+  s.board.cells=s.board.cells.map((cat,i)=>i===12||i===43?cat:null);
+  const [pair]=legalPairs(s.board);
+  assert.equal(pair.path.turns,1);
+  assert.equal(pawHint(level,s),'');
+  trackPaw(level,s,pair.path);
+  assert.equal(s.edges,3);assert.equal(s.paw,undefined);
 });
 test('84 rewards target-first play but ignoring stars still clears the board',()=>{
   const level=getLevel('journey-12')!;

@@ -20,6 +20,18 @@ export function motion(age:number,reduced:boolean){
   if(reduced)return 0;
   return Math.sin(clamp(age/510)*pi/2)**2*Math.cos(clamp((age-1240)/1060)*pi/2)**2;
 }
+// 对齐每只猫的眼睛与藤架叶片。坐得高的猫先往架子后面退半步，再探头。
+export function trellisPose(cat:CatId,age:number,v:number){
+  const peek=age>640&&age<1490?Math.sin((age-640)*pi/850)**2:0;
+  const behind=[131,115,131,122,134,115,129,133][cat];
+  const tall=cat===1||cat===4||cat===5||cat===6;
+  const crouch=(1-peek)*v;
+  return {
+    x:behind+(tall?44:36)*peek,
+    scale:1-(tall?.14:.02)*crouch,
+    rise:1-.1*crouch+.05*peek*v
+  };
+}
 export function petPose(cat:CatId,age:number,reduced:boolean){
   const strength=motion(age,reduced),beat=strength?age/2300*pi:0;
   const sway=strength*Math.sin(beat*4);
@@ -95,6 +107,7 @@ export function beforeProp(c:Brush,r:Rect,ch:number,i:number,m:RoomMotion){
   if(!t||ch===6&&i===3)return;
   c.translate(x,y);
   if(ch===4&&i===1)c.translate(-7*t,-60*t);
+  if(ch===4&&i===3)c.scale(1+.21*t,1+.21*t);
   c.rotate(t*(ch===4&&i===1?-.57:(hanging?.24:.085)*Math.sin(m.age*.01)));
   if(ch===3&&i!==2||ch===6&&i===1)c.scale(1+t*.05,1-.14*t);
   c.translate(-x,-y);

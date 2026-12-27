@@ -207,7 +207,7 @@ export function paintPrintProp(c:Brush,atlas:Atlas,room:number,slot:number,front
 
 export function paintRoomDecor(c:Brush,atlas:Atlas,chapter:number,placed:number,
   foreground:boolean,hangerTop:number,pencil:{sway:number;accent:number},motion?:RoomMotion) {
-  const foregroundMask=foregroundMasks[chapter-2];
+  const foregroundMask=chapter===4&&motion?.slot===3?0b1001:foregroundMasks[chapter-2];
   for(let index=0;index<placed;index++){
     if(Boolean(foregroundMask&(1<<index))!==foreground)continue;
     const r=propRect(chapter,index);

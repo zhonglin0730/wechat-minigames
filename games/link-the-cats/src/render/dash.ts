@@ -63,7 +63,7 @@ function run(r:Lane,t:number,narrow:boolean):Pose{
   const a=Math.max(0,t-350)/leg,u=a%1,dir=Math.floor(a)%2?-1:1;
   const turn=clamp(1-Math.min(u,1-u)*10);
   const x=r.x+45+(r.w-90)*(dir===1?u:1-u);
-  const y=(narrow?r.y+r.h+14*room:r.y-24)-3*room*Math.cos(t/260*tau);
+  const y=(narrow?Math.min(r.y+r.h+14*room,(r.footer??Infinity)-18*room):r.y-24)-3*room*Math.cos(t/260*tau);
   return {x,y,dir,size:s,tilt:0,dive:0,brake:turn};
 }
 function hop(a:Pose,b:Pose,t:number,arc:number):Pose{
@@ -102,9 +102,12 @@ export function dashPose(r:Lane,t:number,narrow:boolean,end:number,age:number,ta
 }
 
 const light=['#ff9329','#fa6b99','#6765e9','#ee583c','#b587ed','#42caea','#538af1','#b46aff'];
+function clipTray(c:C,r:Lane){
+  cut(c,{x:r.x-6,y:r.y-6,w:r.w+12,h:r.h+12},9);c.clip();
+}
 export function rushLight(c:C,r:Lane,t:number,id:CatId,again=false){
   c.save();
-  cut(c,{x:r.x-6,y:r.y-6,w:r.w+12,h:r.h+12},9);c.clip();
+  clipTray(c,r);
   const g=c.createLinearGradient(0,r.y,0,r.y+r.h);
   const glow=light[id];
   g.addColorStop(0,glow+'9a');g.addColorStop(.48,glow+'21');g.addColorStop(1,glow+'91');
@@ -437,6 +440,9 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
   actor(c,art,id,p,t);
   }
   c.restore();
+  // 猫可以沿框外跑，起扑金圈和击中纸屑留在盘内，避开提示行。
+  if(t>=560&&(!targets.length||age>=hits[1]+310))return;
+  c.save();clipTray(c,r);
   if(t<560){
     const k=t/560;
     const x=r.x+38,y=narrow?r.y+r.h:r.y;
@@ -472,4 +478,5 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
     if(id!==4)burstRing(c,x,y,r.cell*.56,u);
     confetti(c,x,y,r.cell*.86,u,11);
   });
+  c.restore();
 }

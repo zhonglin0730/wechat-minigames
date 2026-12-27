@@ -8,7 +8,7 @@ import {paw} from './match-feel.ts';
 
 type C=CanvasRenderingContext2D;
 export const finals=['千爪连击','花海回旋','月影十字斩','三影围猎','滚滚震地','泡泡连爆','彗星坠击','星阵共鸣'];
-type Tray={x:number;y:number;w:number;h:number;cell:number};
+type Tray={x:number;y:number;w:number;h:number;cell:number;tight?:boolean};
 export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];
 export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,wide:boolean,still:boolean,closing:boolean,charge:number,finalPairs:boolean,running:false|'top'|'bottom',grace:number){
   const shield=rush.guard==='ready';
@@ -44,7 +44,7 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
     const rhythm=grace?'还差 1 对':hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):combo?combo+' 连击':closing?'交给你啦':'揭牌加速';
     text(c,label,-29,closing?0:-4,13,'#fff3c8','center',750);
     text(c,rhythm,55,closing?0:-4,13,'#ffdc90','center',700);
-  }else c.translate(x,r.y-17);
+  }else c.translate(x,r.y-(r.tight?11:17));
   const width=wide?156:r.w*.7;
   if(grace){
     c.fillStyle='#102c38';c.fillRect(-width/2,7,width,4);
