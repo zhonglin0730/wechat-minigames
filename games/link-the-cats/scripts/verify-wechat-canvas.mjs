@@ -13,7 +13,7 @@ const out=resolve(import.meta.dirname,'../artifacts/wechat-canvas');
 const bundle=await readFile(resolve(pkg,'game.js'));
 const report={scope:'Chrome 加载微信构建包，微信接口模拟，无真机',sha256:createHash('sha256').update(bundle).digest('hex'),checks:[],errors:[]};
 await mkdir(out,{recursive:true});
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const browser=await chromium.launch({args:['--disable-gpu','--no-proxy-server'],executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 try{
   for(const [width,height,top,bottom] of [[320,568,48,8],[390,844,91,34]]){
     const page=await browser.newPage({viewport:{width,height},hasTouch:true});
@@ -21,13 +21,13 @@ try{
     // Fulfil all requests locally, including the game's runtime assets.
     await page.route('**/*',route=>{
       const {origin,pathname}=new URL(route.request().url());
-      assert.equal(origin,'https://local.invalid');
+      assert.equal(origin,'http://127.0.0.1:17422');
       if(pathname==='/')return route.fulfill({contentType:'text/html',body:'<style>body{margin:0}canvas{width:100%;height:100%;display:block}</style>'});
       if(/^\/paper\/[a-z0-9.-]+\.(webp|mp3)$/.test(pathname))return route.fulfill({path:resolve(pkg,pathname.slice(1))});
       return route.fulfill({status:404});
     });
     async function boot(seed){
-      await page.goto('https://local.invalid/');
+      await page.goto('http://127.0.0.1:17422/');
       await page.evaluate(([top,bottom,key,seed])=>{
         const events={},data=new Map();
         if(seed)data.set(key,JSON.stringify(seed));
@@ -55,7 +55,11 @@ try{
           },
           createImage:()=>new Image(),
           createInnerAudioContext:()=>sim.track=new Audio(),
-          loadSubpackage(options){sim.load=options;return {onProgressUpdate(fn){sim.progress=fn;}};},
+          loadSubpackage(options){
+            if(options.name==='sound'){
+              sim.sound=options;queueMicrotask(()=>options.fail(Error('music offline')));return;
+            }
+            sim.load=options;return {onProgressUpdate(fn){sim.progress=fn;}};},
           getStorageSync:key=>data.get(key)??'',setStorageSync:(key,value)=>data.set(key,value),
           getWindowInfo:()=>({windowWidth:innerWidth,windowHeight:innerHeight,pixelRatio:2,safeArea:{top:20,bottom:innerHeight-bottom}}),
           getMenuButtonBoundingClientRect:()=>({x:innerWidth-95,left:innerWidth-95,right:innerWidth-8,bottom:top-8,top:top-40,width:87,height:32}),
@@ -105,6 +109,7 @@ try{
     await page.waitForFunction(()=>sim.art.some(src=>src.endsWith('a1-home-ink.webp')),null,{timeout:10000});
     await page.touchscreen.tap(width/2,height-bottom-90);await frames();
     assert.equal((await read()).active.levelId,'journey-68');
+    assert.ok(await page.evaluate(()=>sim.sound?.name==='sound'));
     await shot('dense');await page.touchscreen.tap(110,height-bottom-31);await frames();
     assert.ok(await page.evaluate(()=>sim.text.includes('确认清除')));
     await shot('aim');

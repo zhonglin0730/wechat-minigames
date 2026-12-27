@@ -13,7 +13,7 @@ export const words = {
   readError: '暂时无法读取进度', incompatible: '这份进度需要原来的版本',
   readHelp: '原记录已保留，可以稍后重试', retryRead: '重试读取',
   transition: '再来一桌', shuffle: '没路了，自动重排', slow: '慢慢来',
-  blocked: '路被挡住了，换一对试试',
+  blocked: '路被挡住了，最多拐两次，可绕外圈',
   lessonStraight: '依次点两只一样的猫', lessonBend: '连线也能拐个弯',
   lessonOutside: '试试从外边绕过去', gifted: '花花来啦',
   accompany: '来陪你玩', accompanyActive: '正在陪你', unowned: '还没相遇',

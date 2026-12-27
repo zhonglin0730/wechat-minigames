@@ -54,6 +54,23 @@ test('flower waits for active play, looks towards an exposed pair, spends no hin
   assert.equal(c.pose(1,state),undefined);
   game.advance(1);c.look(state);assert.equal(c.pose(1,state)?.t,0);
 });
+test('八只陪伴猫在等候时各自回应，不消牌、不扣提示，不把动作写入进度',()=>{
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    const {state,game}=fixture(8),c=companionCues();
+    c.look(state,id);game.advance(8999);c.look(state,id);
+    assert.equal(c.pose(id,state),undefined);
+    game.advance(1);
+    const before=game.snapshot();
+    c.look(state,id);
+    assert.equal(c.pose(id,state)?.t,0);
+    assert.deepEqual(game.snapshot(),before);
+    game.advance(13999);c.look(state,id);
+    assert.equal(c.pose(id,state),undefined);
+    game.advance(1);c.look(state,id);
+    assert.equal(c.pose(id,state)?.t,0);
+    c.reset();assert.equal(c.pose(id,state),undefined);
+  }
+});
 test('six stage illustrations crop without uncovered edges and have a stable paw line',()=>{
   const art=Object.fromEntries(roomKeys.map(key=>[key,{key}])) as unknown as Art;
   assert.equal(new Set(roomKeys).size,6);

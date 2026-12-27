@@ -14,6 +14,9 @@ const hash=createHash('sha256').update(bytes).digest('hex');
 const report={sha256:hash,viewport:[320,568],kind:'本地 Chrome 触屏模拟，同一空档连续通关，不用道具或提示',passed:false,levels:[],album:[],rooms:[],cats:[],restores:[],errors:[]};
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const page=await browser.newPage({viewport:{width:320,height:568},hasTouch:true});
+await page.addInitScript(()=>addEventListener('pointerdown',()=>{
+  window.atPress=window.__linkGame?.run?.board.cells.slice();
+},true));
 page.on('pageerror',e=>report.errors.push(e.message));
 const info=()=>page.evaluate(()=>window.__linkGame);
 const frame=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
@@ -21,7 +24,9 @@ const shot=name=>page.screenshot({path:resolve(out,name+'.png')});
 async function open(){
   const script=page.waitForResponse(r=>r.url()===url.origin+'/game.js');
   await page.goto(url.href);
-  assert.ok((await (await script).body()).equals(bytes),'浏览器构建与本地一致');
+  const response=await script;
+  if(response.status()===304)assert.ok(report.loaded,'仅允许复用已核实的脚本');
+  else {assert.ok((await response.body()).equals(bytes),'浏览器构建与本地一致');report.loaded=true;}
   await page.waitForFunction(()=>window.__linkGame?.controls.length);
   assert.equal((await info()).screen,'home');
 }
@@ -51,8 +56,8 @@ async function play(n){
   assert.equal(s.screen,'game');assert.equal(s.run.levelId,idFor(n));
   const cards=tileCount(s.run.board);
   if([4,12,67,73,84,140].includes(n))await shot('begin-'+n);
-  for(let i=0;i<cards/2&&s.run.phase!=='won';i++){
-    const before=s.run.matchCount;
+  turns:for(let i=0;i<cards/2&&s.run.phase!=='won';i++){
+    const before=s.run.matchCount-(s.run.rush?.total??0);
     if(s.run.phase==='reshuffling'){
       await page.waitForFunction(()=>window.__linkGame.run.phase==='playing');
       s=await info();
@@ -65,10 +70,27 @@ async function play(n){
       const c=s.controls.find(c=>c.id==='tile-'+j);
       assert.ok(c&&!c.disabled);
       await page.touchscreen.tap(c.x+c.w/2,c.y+c.h/2);
+      if(j===pair.a&&s.run.rush?.until>s.run.elapsedMs){
+        const press=await page.evaluate(()=>window.atPress);
+        if(press[pair.a]===null||press[pair.b]===null){
+          s=await info();
+          assert.equal(s.run.matchCount-(s.run.rush?.total??0),before);
+          if(s.run.selected!==null){
+            await tap('tile-'+s.run.selected);
+            s=await info();
+            assert.equal(s.run.selected,null);
+            assert.equal(s.run.matchCount-(s.run.rush?.total??0),before);
+          }
+          report.replanned=(report.replanned??0)+1;
+          i--;continue turns;
+        }
+        const held=await info();
+        assert.equal(held.run.selected,j,'首张落下后必须保留 '+n);
+        assert.notEqual(held.run.board.cells[pair.b],null);
+      }
     }
     await frame();s=await info();
-    const delta=s.run.matchCount-before;
-    assert.ok(delta===1||delta===2&&s.run.rush?.total>0,'第 '+n+' 关配对计数');
+    assert.equal(s.run.matchCount-(s.run.rush?.total??0),before+1,'第 '+n+' 关手消计数');
   }
   assert.equal(s.run.matchCount,cards/2);
   assert.equal(s.screen,'result');assert.equal(s.run.phase,'won');
@@ -107,14 +129,17 @@ async function play(n){
     for(const k of ['records','growth','companion','owned','memories'])assert.deepEqual(back.progress[k],s.progress[k]);
     report.album.push(n);
   }
-  const visit={4:['result-memory','room-curtain'],3:['curtain-room','room-curtain'],6:['plant-room','room-plant'],9:['basket-room','room-basket'],
-    12:['bell-room','room-chime'],15:['pencil-room','room-pencil'],20:['meet-flower'],24:['lamp-room','room-lamp'],
+  if(n===4)assert.ok(!s.controls.some(c=>c.id==='result-memory'));
+  if(n<=72&&n%3===0)assert.ok(s.controls.some(c=>c.id==='result-prop'),'第 '+n+' 关新摆件缺少入口');
+  const visit={3:['result-prop','room-curtain'],6:['result-prop','room-plant'],9:['result-prop','room-basket'],
+    12:['result-prop','room-chime'],15:['pencil-room','room-pencil'],18:['result-prop','room-blossom'],20:['meet-flower'],24:['result-prop','room-lamp'],
     28:['result-memory','room-pad'],35:['result-memory','room-yarn'],48:['result-memory','room-trellis'],
     50:['reward-play'],56:['result-memory','room-tea'],67:['result-memory','room-star'],72:['next','room-star'],
     76:['result-memory','room-spool'],88:['result-memory','room-rug'],96:['result-memory','room-moon'],
     108:['result-memory','room-water'],116:['result-memory','room-nest'],128:['result-memory','room-glow'],
     136:['result-memory','room-blanket'],140:['next','room-star']}[n]??(n>=78&&(n-78)%12===0?['visit-light']:null);
   if(visit){
+    if(visit[0]==='result-prop'){await page.waitForTimeout(1300);await shot('prize-'+n);}
     await tap(visit[0]);assert.equal((await info()).screen,'room');
     if(visit[1]){
       if(visit[0]==='result-memory')assert.ok((await info()).controls.some(c=>c.id===visit[1].replace('room-','room-item-')&&c.label.includes('留下回忆')),'应在屋内标明可留回忆的摆件');
@@ -126,6 +151,7 @@ async function play(n){
     }
     await page.waitForTimeout(380);await shot('room-'+n);await tap('room-back');
     const back=await info();assert.equal(back.screen,'result');
+    if(n===3)assert.equal(back.progress.memories[0].savedMask,1);
     if(n===35)assert.ok(back.progress.memories[1].savedMask&4);
     if(visit[0]==='visit-light')assert.equal(back.progress.roomLight,(1<<((n-78)/12+1))-1);
     assert.equal(back.run.runId,s.run.runId);

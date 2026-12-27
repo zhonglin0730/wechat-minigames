@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createGame} from '../src/core/game.ts';
+import {createGame,lastChance} from '../src/core/game.ts';
 import {finishPairs} from '../src/core/finisher.ts';
 import {getLevel} from '../src/content/levels.ts';
 import {findPath,legalPairs,isExposed} from '../src/core/board.ts';
@@ -46,6 +46,44 @@ function active(cat:CatId){
   }
   return g;
 }
+function nextHand(g:ReturnType<typeof active>,ms:number){
+  g.advance(ms);
+  const p=legalPairs(g.state.board)[0];
+  g.select(p.a,true);
+  return g.select(p.b,true);
+}
+test('慢速第二手可在读档后补一扑，只消一对，8 秒后不再停表或双倍',()=>{
+  const first=active(0),time=first.state.remainingMs;
+  assert.ok(!nextHand(first,4200).blast);
+  const g=createGame(getLevel('67')!,'ltc-1',first.snapshot());
+  g.advance(3800);
+  assert.equal(lastChance(g.state),true);
+  const before=g.state.score;
+  const r=nextHand(g,400);
+  assert.ok(r.blast);
+  assert.equal(r.finishes?.length,1);
+  assert.equal(g.state.remainingMs,time-400);
+  assert.equal(g.state.score-before,g.state.combo*100+600);
+  assert.ok(!nextHand(g,200).blast);
+  assert.equal(g.state.finalPairs,1);
+});
+test('超过补扑窗口和完全没有手消都不发终结技',()=>{
+  const g=active(0);
+  nextHand(g,4200);
+  assert.ok(!nextHand(g,5300).blast);
+  const late=active(0);
+  assert.ok(!nextHand(late,8050).blast);
+  assert.equal(lastChance(late.state),false);
+});
+test('临近收尾只降低未完成的目标，不重复出招',()=>{
+  for(const [count,ms] of [[2,2800],[3,1700],[4,1500]]){
+    const g=active(0);
+    for(let i=1;i<count;i++)assert.ok(!nextHand(g,ms).blast);
+    const r=nextHand(g,count===4?2100:ms);
+    assert.equal(r.finishes?.length,count===2?1:2);
+    assert.ok(!nextHand(g,1000).blast);
+  }
+});
 test('同局同手消触发八组不同终结落点，逻辑牌即时消失且重进不重复奖励',()=>{
   const sets=new Set<string>();
   for(const cat of [0,1,2,3,4,5,6,7] as const){

@@ -49,6 +49,22 @@ test('an early legacy companion stays owned and is not granted again at level 20
   assert.equal(app.state().gift,false);
 });
 
+test('第 3 关点新窗帘就能留下回忆，第 4 关不再要求重做',()=>{
+  const saved=freshProgress();saved.growth.cleared=2;
+  const {app,port}=fixture(saved);
+  app.activate('level:3');
+  for(const [a,b] of getLevel('3')!.stages[0].witness){app.activate('tile-'+a);app.activate('tile-'+b);}
+  assert.equal(app.state().progress!.memories?.[0]?.at?.[0],3);
+  app.activate('result-prop');
+  assert.equal(app.state().screen,'room');
+  app.activate('room-curtain');app.activate('room-back');
+  const loaded=loadProgress(port);assert.ok(loaded.ok);
+  assert.equal(loaded.progress.memories?.[0]?.savedMask,1);
+  app.activate('next');
+  for(const [a,b] of getLevel('4')!.stages[0].witness){app.activate('tile-'+a);app.activate('tile-'+b);}
+  assert.deepEqual(app.state().progress!.memories,loaded.progress.memories);
+  app.activate('result-memory');assert.equal(app.state().screen,'result');
+});
 test('visiting a room from a replay result returns to that result and its next level',()=>{
   const saved=freshProgress();saved.growth.cleared=28;
   const {app}=fixture(saved);
@@ -168,6 +184,47 @@ test('旅行册切到方窗再回到竖屏，合影与灯笼始终可画、可�
       if(id==='lantern')assert.equal(after.lantern,!before.lantern);
       else assert.notDeepEqual(after.photos,before.photos);
     }
+  }
+});
+
+test('第一章结算显示真实连击，只在还没拿到下一件摆件时预告',()=>{
+  for(const [n,prop] of [[5,'小花盆'],[11,'风铃']] as const)for(const replay of [false,true]){
+    const p=freshProgress();p.growth.cleared=replay?n+1:n-1;
+    const mask=n===5?1:3;
+    p.memories={0:{readyMask:mask,savedMask:mask,at:{0:3}}};
+    p.records['3']={stars:3,score:3200,clears:1,lastRunId:'ltc-1'};
+    if(n===11)p.records['9']={stars:3,score:5000,clears:1,lastRunId:'ltc-2'};
+    const {app,captions}=drawnFixture(p);
+    app.activate('level:'+n);
+    for(const [a,b] of getLevel(String(n))!.stages[0].witness){
+      app.activate('tile-'+a);app.activate('tile-'+b);
+    }
+    app.draw(1800);
+    const run=app.state().run!;
+    assert.equal(captions.some(s=>s.includes(prop)),!replay,n+' '+captions.join('/'));
+    assert.ok(captions.some(s=>s.includes('最高 '+run.peakCombo+' 连')));
+    assert.ok(captions.includes('一口气连了 '+run.peakCombo+' 对'));
+  }
+});
+
+test('各章结算里的摆件与陪伴猫能分开点，长屏窗帘也不盖住猫脸',()=>{
+  for(const n of [3,6,9,12,18,24,27,35,48,50,60,67,72]){
+    const p=freshProgress();p.growth.cleared=n-1;
+    const {app}=drawnFixture(p);
+    app.activate('level:'+n);
+    for(const [a,b] of getLevel(String(n))!.stages[0].witness){
+      app.activate('tile-'+a);app.activate('tile-'+b);
+    }
+    for(const [w,h] of [[320,568],[360,740],[390,844],[1440,900]]){
+      app.resize(w,h);app.draw(1800);
+      const buttons=app.ui().controls;
+      const pet=buttons.find(c=>c.id==='pet-winner')!,prop=buttons.find(c=>c.id==='result-prop');
+      assert.ok(prop&&pet&&pet.x+pet.w<=prop.x&&prop.x+prop.w<=w&&prop.w>=44,'第 '+n+' 关 '+w);
+    }
+    const c=app.ui().controls.find(v=>v.id==='result-prop')!;
+    const x=c.x+c.w/2,y=c.y+c.h/2;
+    app.pointerDown(1,x,y);app.pointerUp(1,x,y,1810);
+    assert.equal(app.state().screen,'room','第 '+n+' 关');
   }
 });
 
@@ -311,6 +368,15 @@ test('overlapping tile touches clear the top pair and can immediately target a n
   app.pointerDown(3,x,y);app.pointerUp(3,x,y,12);
   assert.equal(app.state().run?.selected,9);
 });
+test('高层配对提示在虚线出现期间解释为什么能越过低牌',()=>{
+  const p=freshProgress();p.growth.cleared=3;
+  const {app,captions}=drawnFixture(p);
+  app.resize(320,568);app.activate('level:4');app.draw(10);app.activate('hint');app.draw(40);
+  assert.ok(captions.some(c=>c.includes('高层能跨过低层')));
+  captions.length=0;app.draw(1600);
+  assert.ok(!captions.some(c=>c.includes('高层能跨过低层')));
+});
+
 test('reopening a hinted challenge keeps the board and a cancelled level switch keeps its hint use',()=>{
   const p=freshProgress();p.growth.cleared=4;
   const {app}=fixture(p);

@@ -8,6 +8,11 @@ export const RESHUFFLE_MS = 500;
 export const CONTINUE_MS = 120_000;
 export const COMBO_WINDOW_MS = 5_000;
 export const RUSH_START_MS=8000;
+// One final link can finish a slow cast. It never freezes the clock or doubles points.
+export function lastChance(s:RunState){
+  const r=s.rush;
+  return !!r&&r.steps===1&&s.elapsedMs>=r.until&&s.elapsedMs<r.until+1500&&r.until>0;
+}
 export const RUSH_ROUNDS=2;
 export function rushRules(level:LevelDefinition,rounds=0){
   const n=level.number,pairs=level.stages[0].witness.length;
@@ -238,7 +243,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     if (mask) state.goalMask = mask;
   }
   recordGoal();
-  const changed = () => { state.revision++; };
+  let blockedAnchor:number|null=null;
+  const changed = () => { state.revision++;blockedAnchor=null; };
   const clearCombo = () => { state.combo = 0; state.lastMatchAt = null; };
   function reshuffleIfNeeded(): boolean {
     if (!remaining(state.board) || hasLegalPair(state.board)) return false;
@@ -314,6 +320,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const power=rush.rounds===2?2:rules.power;
       const need=rush.need??5;
       if(left<=0||rush.steps>=need||rush.assists>=power)return;
+      // A slow first link saves the final wave for the player's finishing move.
+      if(rush.steps===1&&rush.assists>=2){aim=undefined;return}
       // Leave room for the remaining touches, at least one impact and the last three.
       if(rush.assists&&tileCount(state.board)/2<=4+need-rush.steps){aim=undefined;return}
       const due=power===1?180:waves[power-2][rush.assists];
@@ -348,7 +356,16 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
         state.selected = index; changed(); return { kind: 'selected', a: index };
       }
       const a = state.selected, path = findPath(state.board, a, index);
-      if (!path) return { kind: 'blocked', a, b: index };
+      if (!path) {
+        // Keep the first choice for a retry. A second blocked attempt starts
+        // a new pair at the last tap, even if all four faces are identical.
+        if(blockedAnchor===a){
+          state.selected=index;changed();
+          return {kind:'selected',a:index};
+        }
+        blockedAnchor=a;
+        return {kind:'blocked',a,b:index};
+      }
       const board = state.board;
       const covered = coveredTiles(board);
       const bellFound = level.stages[state.stageIndex].bellCat === cat;
@@ -367,8 +384,10 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if(!withRush||!rush){recordReveal(result.revealed);return result}
       state.rush=rush;
       const now=state.elapsedMs;
+      const late=lastChance(state);
+      if(late)rush.need=2;
       const need=rush.need??5;
-      if(hot&&rules.power>1&&rush.steps<need&&++rush.steps===need){
+      if((hot||late)&&rules.power>1&&rush.steps<need&&++rush.steps===need){
         result.blast=true;
         state.score+=500;
         aim=undefined;
@@ -378,7 +397,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
           const quota=rules.limit-reserve-(rush.total??0);
           const surge=rush.rounds===2&&companion>=6;
           const cap=surge?Math.min(3,4-rush.assists):4;
-          const batch=finishPairs(board,level,companion,Math.min(quota,need<=3?2:cap),surge);
+          const batch=finishPairs(board,level,companion,Math.min(quota,need===2?1:need<5?2:cap),surge);
           result.finishes=batch;
           state.finalPairs=(state.finalPairs??0)+batch.length;
           rush.total=(rush.total??0)+batch.length;
@@ -388,13 +407,14 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       }
       recordReveal(result.revealed);
       if(settled.shuffled||!remaining(board)||rules.limit>0&&(rush.total??0)>=rules.limit)return result;
-      if(!hot){
+      if(!hot&&!late){
         // Leave room for a protected goal to delay the first assist by a move.
         if((rush.rounds??0)>=RUSH_ROUNDS||tileCount(board)<=rules.finish)return result;
         rush.charge+=1+Number((settled.revealed?.length??0)>=3);
-        if(rush.charge>=rushRules(level,rush.rounds).charge){
+        const opening=!rush.rounds&&level.number>=4&&level.number<=6&&tileCount(board)<=18;
+        if(opening||rush.charge>=rushRules(level,rush.rounds).charge){
           rush.charge=rush.steps=rush.assists=0;
-          rush.need=Math.max(2,Math.min(5,tileCount(board)/2-7));
+          rush.need=level.number===4?3:Math.max(2,Math.min(5,tileCount(board)/2-7));
           aim=undefined;retryAt=0;
           delete rush.focus;
           rush.rounds=(rush.rounds??0)+1;
@@ -441,9 +461,11 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const frozen=Math.min(deltaMs,Math.max(0,(rush?.until??0)-state.elapsedMs));
       const elapsed = state.remainingMs === null ? deltaMs : Math.min(state.remainingMs+frozen, deltaMs);
       state.elapsedMs += elapsed;
-      // The late three-match cast replaces the full cast, never stacks with it.
-      if(rush&&rush.steps<3&&(rush.need??5)>3&&rush.until>state.elapsedMs&&rush.until-state.elapsedMs<=3200){
-        rush.need=3;
+      if(rush&&rush.until>state.elapsedMs&&rush.steps<(rush.need??5)){
+        const left=rush.until-state.elapsedMs;
+        if(left<=2600&&rush.steps<2)rush.need=2;
+        else if(left<=3200&&rush.steps<3)rush.need=Math.min(3,rush.need??5);
+        else if(left<=1500&&rush.steps===3)rush.need=Math.min(4,rush.need??5);
       }
       if(state.elapsedMs>=(rush?.until??0)&&state.lastMatchAt!==null&&state.elapsedMs-state.lastMatchAt>COMBO_WINDOW_MS)clearCombo();
       if (state.remainingMs !== null) {

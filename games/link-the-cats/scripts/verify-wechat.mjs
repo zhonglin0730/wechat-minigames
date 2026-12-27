@@ -1,4 +1,5 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+import {MUSIC_FILES,ASSET_FILES} from '../src/platform/assets.ts';
 import {resolve} from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
@@ -57,6 +58,20 @@ async function fixture(raw,failLoad=false,configured){
  tick();return {handlers,data,read,tap,tick,text,images,errors,get loads(){return loads;},canvases};
 }
 const checks=[];
+{
+ const config=JSON.parse(await readFile(resolve(root,'dist-wechat/game.json'),'utf8'));
+ for(const [name,files] of [['paper',[...Object.values(ASSET_FILES),MUSIC_FILES[0]]],['sound',MUSIC_FILES.slice(1)]]){
+   assert.ok(config.subpackages.some(pkg=>pkg.name===name&&pkg.root===name+'/'));
+   const dir=resolve(root,'dist-wechat',name);
+   const actual=(await readdir(dir)).filter(f=>/\.(mp3|webp)$/.test(f));
+   assert.deepEqual(actual.sort(),files.sort());
+   for(const file of files){
+     const original=await readFile(resolve(root,'public/assets/paper',file));
+     assert.ok(original.equals(await readFile(resolve(dir,file))),file);
+   }
+ }
+ checks.push({name:'首章与后续配乐不重复打包，全部运行图像和四首配乐逐字节一致',passed:true});
+}
 for(const cat of [3,4,5,6,7]){
  const p=freshProgress();p.growth.cleared=66;p.sequence=1;p.lastSampleId='67';
  p.owned=[0,1,2,3,4,5,6,7];p.companion=cat;
@@ -140,6 +155,24 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
  f.tap(195,739);assert.equal(starts,1);assert.ok(player.loop);assert.match(player.src,/paper\/bgm-tier1/);
  f.handlers.hide();assert.equal(stops,1);f.handlers.show();assert.equal(starts,2);
  checks.push({name:'分包等待可见画面，首次触摸播放，后台静音',passed:true});
+}
+{
+ const p=freshProgress();p.growth.cleared=12;
+ let later,starts=0,requests=0;
+ const player={src:'',play(){starts++;},pause(){}};
+ const f=await fixture(p,false,{wx:{
+   loadSubpackage(options){
+     if(options.name==='paper')options.success();
+     else{assert.equal(options.name,'sound');later=options;requests++;}
+   },
+   createInnerAudioContext:()=>player,
+ }});
+ f.tap(195,739);f.tick(200);
+ assert.ok(f.read().active);assert.equal(requests,1);assert.equal(starts,0);
+ f.handlers.hide();later.success();f.tick();assert.equal(starts,0);
+ f.handlers.show();f.tick();assert.equal(starts,1);assert.match(player.src,/sound\/bgm-tier2/);
+ assert.equal(requests,1);assert.deepEqual(f.errors,[]);
+ checks.push({name:'后续配乐等待中可开局，后台到达不偷播，回前台按当前章节播放',passed:true});
 }
 {
  let late,timeout,attempts=0;

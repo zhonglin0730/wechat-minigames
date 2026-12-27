@@ -1,6 +1,6 @@
 # 本地验收
 
-[本轮实录与验收结果](../artifacts/keepsakes/本地复核.md) 包含连击、道具、猫屋、补星换关和包体对照。
+[两轮打磨后的本地复核](../artifacts/review/本地复核.md)记录慢速出招、连续通关、分包和输入复测。[此前的实录与验收结果](../artifacts/keepsakes/本地复核.md) 包含连击、道具、猫屋、补星换关和包体对照。
 
 先构建再测。浏览器脚本要用独立的本地服务，命令中的 `<试玩首页>` 可换成 `http://127.0.0.1:5190/`。
 
@@ -18,9 +18,22 @@
 
 自动规则、存档和产品流程测试。包含叠层揭片、旧盘迁移和深堆重排。覆盖 72 关连续结算、权益保存重试、换关取消，以及触摸和键盘输入跨过超时边界
 
+### 慢速出招和连续闯关
+
+在游戏目录执行，浏览器脚本指向本地构建。试玩用全新浏览器上下文，不能指向玩家已有存档。
+
+| 命令 | 检查内容 |
+| --- | --- |
+| `node scripts/check-cast-pace.mjs` | 16 关、每关 40 条选牌路线、每对 2.2 秒和 4.2 秒。模拟触发、实际抓牌、终结技确实消牌分别记录，最多观察前 45 手。[记录](../artifacts/rush/cast-pace.json) |
+| `node scripts/check-rush-balance.mjs 732 -preflight` | 140 关 × 8 猫 × 3 档速度。相同起局和种子分别开启、关闭帮消，检查过关、目标保护和整局 25% 上限。[记录](../artifacts/rush/balance-preflight.json) |
+| `node scripts/verify-rush.mjs <本地首页>` | 320、390 宽各玩完 12 关，按下前记录目标，防止把猫已消掉的旧路线算成抢牌。[记录](../artifacts/rush/local/report.json) |
+| `node scripts/verify-waves.mjs <本地首页> --software` | 第 67 关八猫各打两轮。核对手动选牌、末击前后差异、连击分和停表恢复。[记录](../artifacts/waves/127.0.0.1/report.json) |
+| `node scripts/verify-local-run.mjs <本地首页>` | 320 × 568 从空存档连续通关，不用道具与提示。第 4、25、67、73、84、120、140 关重新载入并核对原盘。[记录](../artifacts/local-run/report.json) |
+| `node scripts/capture-review.mjs <本地首页>` | 更新六张展示图，三种尺寸核验第 4 关第 8.4 秒补扑、剩两对超时、原盘续玩、第二次超时、取消与确认重开。[记录](../artifacts/review/report.json) |
+
 ### `node scripts/verify-feel.mjs <本地首页>`
 
-Chrome 下用第 140 关连续触控 12 对，记录抬起事件到下一帧画布绘制后的耗时。四倍 CPU 减速，24 次均低于 100 毫秒才通过。计时不包含硬件触控和屏幕扫描。
+Chrome 下用第 140 关连续触控 12 对，记录抬起事件到下一帧画布绘制后的耗时。四倍 CPU 减速，24 次均低于 100 毫秒才通过。计时不包含硬件触控和屏幕扫描。加 `--input-only` 单测输入并单独保存结果，不覆盖原有对照样本。
 
 另用可控时钟截取第 4 关揭牌、三连、六连、十连和结算画面，覆盖 320、390 和桌面，并检查第 67、140 关满盘。390 宽时分别对照三连第 24、80、136 毫秒，六连第 24、80、152 毫秒和十连第 24、130、290 毫秒。小屏结算中点击下一关必须立即生效。截图与计时见[本地结果](../artifacts/feel/checks.json)。
 
@@ -38,11 +51,11 @@ Chrome 下用第 140 关连续触控 12 对，记录抬起事件到下一帧画�
 
 ### `npm run build:wechat`
 
-主包预算 256 KiB、美术分包预算 2 MiB，构建超限会失败。[最新包体](../artifacts/bootstrap/package-wechat.json)
+主包预算 256 KiB，纸艺与配乐分包各 2 MiB，任一超限构建都会失败。[最新包体](../artifacts/bootstrap/package-wechat.json)
 
 ### `npm run test:wechat`
 
-构建后执行，15 组微信模拟检查，覆盖加载重试、音效、广告、切后台补传与云存档冲突。[结果](../artifacts/bootstrap/wechat-checks.json)
+构建后执行，覆盖分包素材一致性、配乐迟到、加载重试、音效、广告、切后台补传与云存档冲突。[结果](../artifacts/bootstrap/wechat-checks.json)
 
 ### `node scripts/verify-video.mjs <本地首页>`
 
@@ -65,6 +78,8 @@ Chrome 下用第 140 关连续触控 12 对，记录抬起事件到下一帧画�
 ### `node scripts/verify-local-run.mjs <本地首页>`
 
 在 320 × 568 的独立 Chrome 会话里，从空档依次玩到 140 关。中途回屋、用券和刷新续局。检查 140 条记录各通关一次、12 次旅行册入口、八猫合照、24 段回忆和六间房的换景选择。第 84 关换猫，第 120 关挂上花灯，第 140 关换外观，刷新后重看烟花并核对存档。[逐关记录](../artifacts/local-run/report.json)
+
+首通检查初遇篇 24 件新摆件的画面入口。第 3、6、9、12、18、24 关分别点图进屋，检查拉窗帘、闻花、睡篮、风铃、剪纸花和台灯。第 3 关当场记录「第一束光」，第 4 关不再要求重复操作。`tests/campaign-product.test.ts` 另查 320、360、390 宽和桌面尺寸下猫与摆件能否分别点击。
 
 ### `npm run test:puzzles -- <本地首页>`
 

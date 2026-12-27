@@ -8,7 +8,7 @@
 
 在游戏目录执行 `npm run build:wechat`，把 `dist-wechat/` 作为小游戏导入。入口在 `src/platform/wechat.ts`。
 
-音乐随美术分包加载，第一次触摸后播放。音效由微信 Web Audio 合成。
+第一章配乐和画面一起从 `paper` 加载，首次触摸后播放。第二章起按需请求 `sound`，等候和失败均可正常点牌，15 秒超时后间隔 30 秒再试。微信 Web Audio 负责音效。
 
 ## 接入账号服务
 

@@ -35,7 +35,7 @@ function welcome(cat:number,level:number,slot=0):MemoryRoute {
   return route(level,action,title,caption,true);
 }
 export const memoryRoutes: readonly (readonly MemoryRoute[])[] = [
-  [classicRoutes[0][0],classicRoutes[0][1],route(15,'room-pencil','写给你的信','小橘拨了拨笔，信纸上多了两个点。')],
+  [{...classicRoutes[0][0],level:3,levelId:'3'},classicRoutes[0][1],route(15,'room-pencil','写给你的信','小橘拨了拨笔，信纸上多了两个点。')],
   [welcome(1,20),route(28,'room-pad','梅花印','花花踩过抱枕，留下了一朵小梅花。'),route(35,'room-yarn','线头在哪儿','毛线球滚回来，花花又扑了上去。')],
   [welcome(2,40),route(48,'room-trellis','躲猫猫','藤架下藏着一双金色的眼睛。'),route(56,'room-tea','一朵白云','墨墨望着茶杯，等一朵云飘起来。')],
   [welcome(3,60),route(67,'room-star','追星星','阿狸一伸爪，星星晃了半天。'),route(76,'room-spool','绕个圈','线轴转了一圈，阿狸的脑袋也跟着转。')],
@@ -62,7 +62,8 @@ export function earnMemory(memories: Memories | undefined, cat: CatId, levelId: 
   if(i<0)i=routes.findIndex(eligible);
   if(i<0 || n>140 || !Number.isInteger(n))return current;
   const next={...entry,readyMask:entry.readyMask|(1<<i)};
-  if(n!==routes[i].level || routes[i]!==classicRoutes[cat][i])next.at={...entry.at,[i]:n};
+  const original=classicRoutes[cat][i];
+  if(n!==original.level||routes[i].action!==original.action)next.at={...entry.at,[i]:n};
   return {...current,[cat]:next};
 }
 export function saveMemory(memories: Memories | undefined, cat: CatId, action: MemoryAction, cleared=0): Memories {

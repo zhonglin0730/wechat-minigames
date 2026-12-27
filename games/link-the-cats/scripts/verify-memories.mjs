@@ -134,7 +134,7 @@ async function memoryLoop(width,height,cat,index,{quiet=false}={}){
     await clear(f,number);await f.shot('ready-'+cat);
     assert.equal((await f.state()).progress.memories[cat].readyMask,1<<index);
     assert.equal(countMemories((await f.state()).progress.memories),0);
-    entrance=(await f.state()).controls.some(c=>c.id==='result-memory')?'result-memory':number===12?'bell-room':'lamp-room';
+    entrance=(await f.state()).controls.some(c=>c.id==='result-memory')?'result-memory':number===3?'curtain-room':number===12?'bell-room':'lamp-room';
     await f.tap(entrance);
     }else assert.equal((await f.state()).run,undefined);
     assert.equal(countMemories((await f.state()).progress.memories),0);

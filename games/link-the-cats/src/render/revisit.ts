@@ -1,4 +1,3 @@
-import { roomPropActions,type MemoryRoute } from '../core/memories.ts';
 import { paintPrintProp } from './room-decor.ts';
 import type { CatId } from '../core/types.ts';
 import type { Art, SceneImage } from './types.ts';
@@ -90,8 +89,7 @@ export function cushion(c:Brush,cat:CatId,x:number,y:number,scale=1){
   c.restore();
 }
 
-export function memoryPrint(c:Brush,art:Art,cat:CatId,route:MemoryRoute,x:number,y:number,size:number,saved:boolean){
-  const room=route.chapter,slot=roomPropActions[room].findIndex(a=>a===route.action);
+export function memoryPrint(c:Brush,art:Art,cat:CatId,room:number,slot:number,x:number,y:number,size:number,saved:boolean){
   const img=sceneArt(art,'room',room+1);
   c.save();c.translate(x+size/2,y+size/2);c.rotate((slot%2?1:-1)*.05);
   const a=-size/2;

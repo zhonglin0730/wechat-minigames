@@ -10,6 +10,7 @@ assert.ok(['127.0.0.1','localhost'].includes(url.hostname));
 const dir=resolve(import.meta.dirname,'../artifacts/feel');
 await mkdir(dir,{recursive:true});
 const baseline=process.argv.includes('--before');
+const inputOnly=process.argv.includes('--input-only');
 const bytes=await readFile(resolve(import.meta.dirname,'../dist/game.js'));
 assert.ok(Buffer.from(await (await fetch(new URL('/game.js',url))).arrayBuffer()).equals(bytes));
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -198,11 +199,11 @@ async function scenes(width,height){
 }
 try{
   await speed();
-  if(!baseline)for(const [w,h] of [[320,568],[390,844],[1440,900]])await scenes(w,h);
+  if(!baseline&&!inputOnly)for(const [w,h] of [[320,568],[390,844],[1440,900]])await scenes(w,h);
   assert.deepEqual(errors,[]);
   report.passed=true;
 }finally{
   await browser.close();
-  await writeFile(resolve(dir,baseline?'before.json':'checks.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(resolve(dir,inputOnly?'input-only.json':baseline?'before.json':'checks.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report));
 }

@@ -97,7 +97,7 @@ test('memory room writes are atomic, retryable and do not reward unrelated inter
 test('memory route refuses locked boards and confirms restarting a same-level run started with another cat',()=>{
   const locked=fixture(freshProgress()).app;locked.activate('cats');locked.activate('memories');locked.activate('memory:0');
   assert.equal(locked.state().run,undefined);
-  const p=allCats();p.companion=1;const f=fixture(p);f.app.activate('level:4');
+  const p=allCats();p.companion=1;const f=fixture(p);f.app.activate('level:3');
   f.app.activate('cats');f.app.activate('cat:0');f.app.activate('memories');f.app.activate('memory:0');
   assert.equal(f.app.state().screen,'confirm');f.app.activate('cancel');assert.equal(f.app.state().screen,'memories');
   assert.equal(f.app.state().run!.companionAtStart,1);

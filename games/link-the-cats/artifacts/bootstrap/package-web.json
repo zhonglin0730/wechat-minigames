@@ -1,8 +1,9 @@
 {
   "mode": "web",
-  "mainBytes": 276538,
+  "mainBytes": 280933,
   "artBytes": 2035082,
-  "totalBytes": 2311620,
+  "soundBytes": 0,
+  "totalBytes": 2316015,
   "budget": {
     "mainBytes": 262144,
     "artBytes": 2097152

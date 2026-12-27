@@ -47,10 +47,11 @@ export function companionCues(){
     aim=target===undefined?.5:column(s.board,target);
     if(id===5&&result.a!==undefined)aim=aim<column(s.board,result.a)?0:1;
   }
-  function look(s:RunState){
+  function look(s:RunState,id:CatId=1){
     if(!idle){idle=s.elapsedMs+9000;return;}
     if(s.elapsedMs<idle)return;
     idle=s.elapsedMs+14000;
+    if(id!==1){cat=id;start=s.elapsedMs;aim=.6;return;}
     const b=s.board,bags=b.puzzle?.kind==='bag'?b.puzzle.groups:undefined;
     const pair=legalPairs(b).find(p=>!bags?.some(([i])=>i===p.a||i===p.b));
     if(pair){

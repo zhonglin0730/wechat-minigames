@@ -40,7 +40,7 @@ async function play(width,levels){
         if(s.run.phase==='reshuffling'){
           await page.waitForFunction(()=>window.__linkGame.run.phase==='playing');s=await state();
         }
-        if(s.run.rush?.until-s.run.elapsedMs>=7900&&!auto)await page.waitForTimeout(670);
+        if((n===1&&manual===1&&!auto)||s.run.rush?.until-s.run.elapsedMs>=7900&&!auto)await page.waitForTimeout(670);
         else if(manual<12)await page.waitForTimeout(82);
         s=await state();
         const [pair]=legalPairs(s.run.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length);
@@ -60,11 +60,21 @@ async function play(width,levels){
             if(down.cells[pair.a]===null||down.cells[pair.b]===null){
               // Only a target already gone BEFORE pointerdown can be replanned.
               expired++;s=await state();
-              console.log({n,expired,planned:s.run.elapsedMs,down:down.time});
+              // The old coordinate can now hit a tile in the layer below.
+              assert.equal(down.selected,null);
+              assert.equal(s.run.matchCount-s.run.rush.total,manual);
+              if(s.run.selected!==null){
+                const held=s.controls.find(t=>t.id==='tile-'+s.run.selected&&!t.disabled);
+                assert.ok(held);
+                await page.touchscreen.tap(held.x+held.w/2,held.y+held.h/2);
+                s=await state();
+                assert.equal(s.run.selected,null);
+                assert.equal(s.run.matchCount-s.run.rush.total,manual);
+              }
               continue turns;
             }
             const held=await state();
-            assert.equal(held.run.selected,j,JSON.stringify({n,manual,pair,down:down.time}));
+            assert.equal(held.run.selected,j,JSON.stringify({n,manual,pair,down:down.time,previous:down.selected}));
             assert.notEqual(held.run.board.cells[pair.b],null);
           }
         }
@@ -76,13 +86,12 @@ async function play(width,levels){
           auto=s.run.rush.total;
         }
         if([1,8,10].includes(manual))await shot(manual);
-        if(width===320&&n!==4&&auto)break;
       }
-      if(s.run.phase==='won'){assert.equal(start/2,manual+auto);assert.equal(s.screen,'result')}
+      assert.equal(start/2,manual+auto);assert.equal(s.screen,'result');
       assert.ok(s.run.rush);
       assert.equal(s.run.rush.total,auto);
       assert.ok(auto<=Math.min(11,Math.floor(start/8)));
-      if(n===1)assert.equal(auto,0);
+      if(n===1)assert.equal(auto,1);
       else assert.ok(auto>0,'第 '+n+' 关未触发帮消');
       const data=await page.evaluate(()=>({taps,audioStarts}));
       assert.ok(data.audioStarts.length);

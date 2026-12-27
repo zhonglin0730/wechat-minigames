@@ -81,7 +81,7 @@ export function createLayerFaces(make: MakeSurface, art: Art, cell: number) {
     c.lineWidth=selected?3:1;c.stroke();c.clip();
     material(c,art,r,6,.33);
     // 牌底比头像多留一道反光边，轮廓和胡须不染色。
-    c.globalAlpha=covered?.65:1;
+    c.globalAlpha=covered?.48:1;
     catFace(c,art,id as CatId,{x:x+.6,y:y+.5,w:w-1.2,h:h-1});
     c.globalAlpha=1;
     if(covered){

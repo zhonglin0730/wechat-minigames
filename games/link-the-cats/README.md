@@ -36,7 +36,7 @@ npm run dev
 
 ## 开发与验收
 
-- [微信本地发布前检查](docs/verification.md#微信本地发布前检查) · [本作提交说明草稿](docs/微信提交说明.md)
+- [微信本地发布前检查](docs/verification.md#微信本地发布前检查) · [本作提交说明草稿](docs/微信提交说明.md) · [展示素材](assets/promo/README.md) · [隐私与提审核对](docs/隐私与提审核对.md)
 
 - [设计基线](DESIGN.md) · [玩法与存档](GAMEPLAY.md) · [长期游玩改造](docs/long-play-audit.md)
 - [本地验收命令](docs/verification.md) · [常见问题](HANDOFF.md) · [微信接入](cloudfunctions/README.md)

@@ -39,7 +39,7 @@ export function bellSeal(ctx:CanvasRenderingContext2D,x:number,y:number) {
 }
 
 export function goalSeal(ctx:CanvasRenderingContext2D,x:number,y:number,kind:StageGoal['kind'],covered:boolean,theme?:StageGoal['theme'],part=0) {
-  ctx.save();ctx.translate(x,y);ctx.globalAlpha=covered ? .92 : 1;
+  ctx.save();ctx.translate(x-2,y);ctx.scale(1.14,1.14);ctx.globalAlpha=covered ? .96 : 1;
   cut(ctx,{x:0,y:0,w:15,h:15},3);
   ctx.fillStyle=kind==='reveal'?'#794751':kind==='collect'?'#294f4e':'#3c435c';ctx.fill();
   ctx.strokeStyle='#ffebaf';ctx.lineWidth=1.35;ctx.stroke();

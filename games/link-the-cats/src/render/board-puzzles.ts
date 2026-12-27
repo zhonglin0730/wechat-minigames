@@ -78,7 +78,8 @@ export function badge(c:CanvasRenderingContext2D,b:Badge,x:number,y:number,s:num
       c.strokeStyle=color;c.lineWidth=d;c.beginPath();c.moveTo(3,34);c.lineTo(38,37);c.lineTo(39,3);c.stroke();
     }
   }
-  c.translate(36,35);
+  c.translate(35,34);
+  if(s<=46)c.scale(1.08,1.08);
   if(k==='first'||k==='second'||k==='lock')c.scale(1.12,1.12);
   disc(c,0,1,10.4,'#643323');disc(c,0,0,10.4,cream);disc(c,0,0,9.2,ink);
   c.strokeStyle=cream;c.lineWidth=1.6;

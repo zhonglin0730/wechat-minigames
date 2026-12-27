@@ -7,7 +7,7 @@ interface Player {
 }
 
 // A single lazy stream. Loading or autoplay failure must never suspend the game.
-export function createMusic(make:()=>Player,root:string){
+export function createMusic(make:()=>Player,root:string,laterRoot=root){
   let player:Player|undefined,track=-1,playing=false,hidden=false,unlocked=false;
   function stop(){
     if(!playing)return;
@@ -19,7 +19,7 @@ export function createMusic(make:()=>Player,root:string){
     try{
       player??=make();
       player.loop=true;player.volume=.16;
-      const src=root+MUSIC_FILES[track];
+      const src=(track>0?laterRoot:root)+MUSIC_FILES[track];
       if(!player.src?.endsWith(src))player.src=src;
       playing=true;
       const id=track;

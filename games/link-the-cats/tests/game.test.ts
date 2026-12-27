@@ -37,6 +37,30 @@ test('blocked same-cat pair keeps the original selection without penalties', () 
   assert.deepEqual(game.snapshot(), before);
 });
 
+test('两次被挡后可以直接改连另一对同款，第一次被挡仍能接着试原牌',()=>{
+  const board:Board={cols:3,rows:3,cells:[0,0,1,1,0,1,null,1,0]};
+  const start=()=>{
+    const l=level();l.stages[0].board=board;
+    const g=createGame(l,'blocked');
+    g.select(8);
+    assert.equal(g.select(4).kind,'blocked');
+    assert.equal(g.state.selected,8);
+    return g;
+  };
+  const g=start();
+  assert.equal(g.select(0).kind,'selected');
+  assert.equal(g.state.selected,0);
+  assert.equal(g.state.score,0);
+  assert.equal(g.select(1).kind,'matched');
+  assert.equal(g.state.matchCount,1);
+  const retry=level(1,60_000,[0,0,1,1,0,0]);
+  retry.stages[0].board.cols=3;retry.stages[0].board.rows=2;
+  const same=createGame(retry,'retry');
+  same.select(0);
+  assert.equal(same.select(5).kind,'blocked');
+  assert.equal(same.select(1).kind,'matched');
+  assert.equal(same.state.board.cells[0],null);
+});
 test('matched cells become empty immediately; subsequent matches never wait for animation', () => {
   const game = createGame(level(1, 60_000, [0, 0, 1, 1]), 'run');
   assert.equal(match(game).kind, 'matched');

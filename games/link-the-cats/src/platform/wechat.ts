@@ -11,7 +11,21 @@ import type { Art } from '../render/types.ts';
 declare const wx:any;
 declare const __LINK_CATS_CONFIG__: {adUnitId:string; cloudEnv:string};
 const config=__LINK_CATS_CONFIG__;
-const music=createMusic(()=>wx.createInnerAudioContext(),'paper/');
+const music=createMusic(()=>wx.createInnerAudioContext(),'paper/','sound/');
+let soundReady=false,soundPending=false,retrySoundAt=0;
+// 首章可直接播放。换景时才取其余曲目，回调仅标记就绪，下一帧仍以当前场景和静音设置为准。
+function selectMusic(id:number){
+  if(id<1||soundReady)return music.select(id);
+  music.select(-1);
+  if(soundPending||Date.now()<retrySoundAt)return;
+  soundPending=true;
+  const retry=()=>{soundPending=false;retrySoundAt=Date.now()+30000;};
+  const timer=setTimeout(retry,15000);
+  try{
+    wx.loadSubpackage({name:'sound',success(){clearTimeout(timer);soundReady=true;},
+      fail(){clearTimeout(timer);retry();}});
+  }catch{clearTimeout(timer);retry();}
+}
 const sound=createWechatSound(wx.createWebAudioContext ? () => wx.createWebAudioContext() : undefined);
 const local:StoragePort={
   read(){
@@ -94,7 +108,7 @@ async function load(){
       art:art as Art,
       storage:backup?.storage??local,
       ...(video?{rewardedVideo:video}:{}),
-      wallTime:()=>Date.now(),sound:sound.play,music:wx.createInnerAudioContext?music.select:undefined,
+      wallTime:()=>Date.now(),sound:sound.play,music:wx.createInnerAudioContext?selectMusic:undefined,
       haptic:()=>{wx.vibrateShort?.({type:'light'})},
       makeSurface(w,h){const image=wx.createCanvas();image.width=w;image.height=h;return {image,ctx:patchCanvas2DCompat(image.getContext('2d'))};},
     });resize();
