@@ -21,6 +21,11 @@ try{
   page.on('pageerror',e=>report.errors.push(e.message));
   await page.addInitScript(()=>{
     window.at=1000;
+    window.labels=new Set();
+    const draw=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(...args){
+      window.labels.add(args[0]);return draw.apply(this,args);
+    };
     const frame=requestAnimationFrame.bind(window);
     window.requestAnimationFrame=cb=>frame(()=>cb(window.at));
     performance.now=()=>window.at;
@@ -71,7 +76,14 @@ try{
     while(wait>0){await step(Math.min(wait,100));wait-=100;}
     const before=(await state()).run;
     const p=legalPairs(before.board)[0];
-    if(ms===8400)await shot('slow-ready');
+    if(ms===8400){
+      await page.evaluate(()=>window.labels.clear());
+      await step(0);
+      const labels=await page.evaluate(()=>[...window.labels]);
+      assert.ok(labels.includes('补扑机会')||labels.includes('补扑 · 1 对'),labels.join('/'));
+      assert.ok(!labels.includes('接力完成')&&!labels.includes('最后几对'));
+      await shot('slow-ready');
+    }
     await tap('tile-'+p.a,200);await tap('tile-'+p.b,0);
     const after=(await state()).run;
     assert.equal(after.elapsedMs-started,ms);

@@ -41,10 +41,14 @@ export function bellSeal(ctx:CanvasRenderingContext2D,x:number,y:number) {
 export function goalSeal(ctx:CanvasRenderingContext2D,x:number,y:number,kind:StageGoal['kind'],covered:boolean,theme?:StageGoal['theme'],part=0) {
   ctx.save();ctx.translate(x-2,y);ctx.scale(1.14,1.14);ctx.globalAlpha=covered ? .96 : 1;
   cut(ctx,{x:0,y:0,w:15,h:15},3);
-  ctx.fillStyle=kind==='reveal'?'#794751':kind==='collect'?'#294f4e':'#3c435c';ctx.fill();
+  ctx.fillStyle=theme==='nap'?'#35355e':kind==='reveal'?'#794751':kind==='collect'?'#294f4e':'#3c435c';ctx.fill();
   ctx.strokeStyle='#ffebaf';ctx.lineWidth=1.35;ctx.stroke();
   ctx.fillStyle='#ffeab7';
-  if(theme==='lamp'){
+  if(theme==='nap'){
+    ctx.beginPath();ctx.arc(7.6,7.6,5.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#35355e';ctx.beginPath();ctx.arc(10,5.8,4.4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff6d0';ctx.fillRect(9.3,4,1.5,4);ctx.fillRect(8,5.3,4,1.5);
+  }else if(theme==='lamp'){
     if(part===0){
       ctx.beginPath();ctx.moveTo(5,4);ctx.lineTo(10,4);ctx.lineTo(12,10);ctx.lineTo(3,10);ctx.closePath();ctx.fill();
     }else if(part===1){ctx.fillRect(6.5,3,2,9);ctx.fillRect(5,3,5,1.5);}

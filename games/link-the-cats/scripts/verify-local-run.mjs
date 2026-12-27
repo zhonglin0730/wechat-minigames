@@ -4,6 +4,8 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {legalPairs,tileCount} from '../src/core/board.ts';
+import {getLevel} from '../src/content/levels.ts';
+import {craftFor,completed} from '../src/core/craft.ts';
 
 const url=new URL(process.argv[2]??'http://127.0.0.1:5190/');
 assert.ok(['127.0.0.1','localhost'].includes(url.hostname)&&url.pathname==='/'&&!url.search,'本地首页起步');
@@ -38,7 +40,7 @@ async function tap(id){
   await frame();
 }
 const idFor=n=>n<=72?String(n):'journey-'+(n-72);
-const checkpoints=new Set([4,25,67,73,84,120,140]);
+const checkpoints=new Set([4,25,38,52,67,69,73,84,120,140]);
 async function resume(n,run){
   await tap('pause');assert.equal((await info()).screen,'pause');
   await tap('home');await open();
@@ -46,6 +48,8 @@ async function resume(n,run){
   assert.equal(saved.phase,'paused');assert.equal(saved.runId,run.runId);
   assert.deepEqual(saved.board,run.board);assert.equal(saved.score,run.score);
   assert.equal(saved.goalMask??0,run.goalMask??0);
+  assert.deepEqual(saved.craft,run.craft);
+  assert.equal(saved.rush?.guard,run.rush?.guard);
   await tap('start');const active=(await info()).run;
   assert.equal(active.phase,'playing');assert.equal(active.matchCount,run.matchCount);
   assert.deepEqual(active.board,run.board);
@@ -55,7 +59,8 @@ async function play(n){
   let s=await info();
   assert.equal(s.screen,'game');assert.equal(s.run.levelId,idFor(n));
   const cards=tileCount(s.run.board);
-  if([4,12,67,73,84,140].includes(n))await shot('begin-'+n);
+  const craft=craftFor(getLevel(idFor(n)));
+  if(craft||[4,12,67,73,84,140].includes(n))await shot('begin-'+n);
   turns:for(let i=0;i<cards/2&&s.run.phase!=='won';i++){
     const before=s.run.matchCount-(s.run.rush?.total??0);
     if(s.run.phase==='reshuffling'){
@@ -98,7 +103,9 @@ async function play(n){
   assert.equal(s.progress.growth.journeyCleared??0,Math.max(n-72,0));
   assert.equal(s.progress.records[idFor(n)].clears,1);
   assert.equal(s.progress.owned.length,n<20?1:n<40?2:Math.floor((n-1)/20)+1);
-  report.levels.push({n,cards,pairs:s.run.matchCount,shuffles:s.run.shuffleCount,paw:!!s.run.paw});
+  report.levels.push({n,cards,pairs:s.run.matchCount,shuffles:s.run.shuffleCount,paw:!!s.run.paw,
+    ...(craft?{craft,marks:s.run.craft?.marks,done:completed(craft,s.run.craft?.marks)}:{})});
+  if(craft)assert.ok(s.run.craft,'章节玩法未启动 '+n);
   if(n===140)await page.waitForTimeout(1300);
   if([12,20,35,50,67,72,84,120,140].includes(n))await shot('result-'+n);
   const milestone=[12,24,36,48,60,72,84,96,108,120,132,140].indexOf(n);

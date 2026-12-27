@@ -30,6 +30,7 @@ export const beforeCampaignBalancingLevels=beforeShapeRefinementLevels.map(level
   return refinement===undefined?level:{...level,stages:[decodeSingleBoard(level.number,refinement)]};
 });
 const goals:Partial<Record<number, StageGoal>>={
+  11:{kind:'collect',theme:'nap',tiles:[27,34]},
   24:{kind:'reveal',theme:'lamp',tiles:[39,24,21]},
   35:{kind:'reveal',tiles:[11,22,25]},
   50:{kind:'collect',tiles:[38,11],previousTiles:[11,14]},

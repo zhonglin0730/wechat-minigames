@@ -203,12 +203,12 @@ test('第一章结算显示真实连击，只在还没拿到下一件摆件时�
     const run=app.state().run!;
     assert.equal(captions.some(s=>s.includes(prop)),!replay,n+' '+captions.join('/'));
     assert.ok(captions.some(s=>s.includes('最高 '+run.peakCombo+' 连')));
-    assert.ok(captions.includes('一口气连了 '+run.peakCombo+' 对'));
+    assert.ok(captions.includes(n===11?'两只猫都醒啦':'一口气连了 '+run.peakCombo+' 对'));
   }
 });
 
 test('各章结算里的摆件与陪伴猫能分开点，长屏窗帘也不盖住猫脸',()=>{
-  for(const n of [3,6,9,12,18,24,27,35,48,50,60,67,72]){
+  for(const n of [3,6,9,11,12,18,24,27,35,48,50,60,67,72]){
     const p=freshProgress();p.growth.cleared=n-1;
     const {app}=drawnFixture(p);
     app.activate('level:'+n);
@@ -302,6 +302,32 @@ test('首页只在眨眼期间画眼睑，开启减少动态时不绘制',()=>{
   }
 });
 
+test('第 11 关叫醒反馈退场后只保留进度，倒数从最后五对开始',()=>{
+  const progress=freshProgress();progress.growth.cleared=10;
+  const {app,captions}=drawnFixture(progress);
+  app.resize(360,740);app.activate('start');app.draw(0);
+  for(const [a,b] of [[54,57],[27,56],[30,58],[15,34]]){
+    app.activate('tile-'+a);app.activate('tile-'+b);
+  }
+  app.draw(100);
+  assert.ok(captions.includes('两只猫都醒啦，继续清盘'));
+  captions.length=0;app.draw(1600);
+  assert.ok(captions.includes('叫醒 2 / 2'));
+  assert.ok(!captions.some(s=>s.includes('继续清盘')));
+  const replay=drawnFixture(progress);
+  replay.app.resize(360,740);replay.app.activate('start');replay.app.draw(0);
+  const moves=getLevel('11')!.stages[0].witness;
+  for(const [i,[a,b]] of moves.slice(0,-1).entries()){
+    replay.app.activate('tile-'+a);replay.app.activate('tile-'+b);
+    const now=replay.app.state().run!;
+    const next=Math.max(now.elapsedMs+150,now.rush?.until??0);
+    replay.captions.length=0;replay.app.draw(next);
+    const left=replay.app.state().run!.board.cells.filter(v=>v!==null).length;
+    assert.equal(left,(moves.length-i-1)*2);
+    assert.equal(replay.captions.includes('最后几对'),left<=10,replay.captions.join('/'));
+  }
+});
+
 test('muted reduced-motion matches keep the line and count without glow, delayed input or duplicate rewards',()=>{
   const progress=freshProgress();progress.growth.cleared=3;
   progress.reducedMotion=true;progress.sound=false;
@@ -320,6 +346,49 @@ test('muted reduced-motion matches keep the line and count without glow, delayed
   app.activate('next');app.draw(1000);
   assert.equal(app.state().run?.levelId,'5');
   assert.equal(app.state().progress?.records['4'].clears,1);
+});
+
+test('纸花只在最后一折联动当前陪伴猫，减动和暂停恢复都不会重演或重奖',()=>{
+  for(const reducedMotion of [false,true]){
+    const p=freshProgress();p.growth.cleared=13;p.reducedMotion=reducedMotion;
+    p.owned=[0,1,2,3];p.companion=3;
+    const {app,art,ctx,captions}=drawnFixture(p);
+    const actions={width:768,height:384};Object.assign(art,{actions});
+    let frame=-1;
+    Object.assign(ctx,{drawImage(img:unknown,x:number,y:number){if(img===actions)frame=(y*4+x)/192;}});
+    app.resize(320,568);app.activate('start');app.draw(0);
+    const link=(a:number,b:number)=>{app.activate('tile-'+a);app.activate('tile-'+b);};
+    link(55,59);link(56,57);app.draw(80);
+    assert.ok(!captions.some(t=>t.includes('纸花折好')));
+    const button=()=>app.ui().controls.find(c=>c.id==='cats');
+    const spot=button();
+    frame=-1;link(6,45);app.draw(580);
+    assert.equal(frame,reducedMotion?-1:3);
+    assert.ok(captions.some(t=>t.includes('纸花折好')));
+    assert.equal(app.state().run?.score,900);
+    assert.deepEqual(button(),spot);
+    app.activate('pause');app.activate('resume');
+    frame=-1;captions.length=0;app.draw(700);
+    assert.equal(frame,-1);assert.ok(!captions.some(t=>t.includes('纸花折好')));
+    assert.equal(app.state().run?.score,900);
+    assert.equal(app.state().run?.craft?.marks,7);
+  }
+});
+
+test('回甘茶完成后可以立刻开炸弹预览，退出瞄准不改牌面与挑战分',()=>{
+  const p=freshProgress();p.growth.cleared=51;
+  const {app,captions}=drawnFixture(p);
+  app.resize(390,844);app.activate('start');app.draw(0);
+  for(const i of [5,59,4,13,8,80])app.activate('tile-'+i);
+  app.draw(260);
+  const board=app.state().run!.board;
+  assert.ok(captions.some(t=>t.includes('回甘茶泡好')));
+  captions.length=0;app.activate('tool-bomb');app.draw(300);
+  assert.ok(app.ui().controls.some(c=>c.id==='tool-cancel'));
+  assert.ok(!captions.some(t=>t.includes('回甘茶泡好')));
+  app.activate('tool-cancel');app.draw(350);
+  assert.deepEqual(app.state().run?.board,board);
+  assert.equal(app.state().run?.score,900);
 });
 
 test('late frame timestamps do not charge time twice after a fast tap',()=>{

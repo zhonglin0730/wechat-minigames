@@ -63,7 +63,7 @@ try{
           getStorageSync:key=>data.get(key)??'',setStorageSync:(key,value)=>data.set(key,value),
           getWindowInfo:()=>({windowWidth:innerWidth,windowHeight:innerHeight,pixelRatio:2,safeArea:{top:20,bottom:innerHeight-bottom}}),
           getMenuButtonBoundingClientRect:()=>({x:innerWidth-95,left:innerWidth-95,right:innerWidth-8,bottom:top-8,top:top-40,width:87,height:32}),
-          getPerformance:()=>performance,
+          getPerformance:()=>sim.clock??performance,
           onTouchStart:f=>events.start=f,onTouchEnd:f=>events.end=f,onTouchMove(){},onTouchCancel(){},
           onHide:f=>events.hide=f,onShow:f=>events.show=f,onWindowResize(){},
         };
@@ -115,7 +115,31 @@ try{
     await shot('aim');
     const layoutCheck=await page.evaluate(()=>[sim.captionY,sim.trayBottom]);
     assert.ok(layoutCheck[0]-layoutCheck[1]>=7, 'instruction overlaps the tray: '+layoutCheck);
-    report.checks.push({width,height,firstPair:true,retry:true,hidePaused:true,originalBoard:true,level140Tools:true});
+    // Exercise the paper subpackage with the least room between the board and tools.
+    const tea=freshProgress();tea.growth.cleared=51;
+    await boot(tea);await page.evaluate(()=>sim.load.success());
+    await page.waitForFunction(()=>sim.art.some(src=>src.endsWith('a1-home-ink.webp')));
+    await page.evaluate(()=>{sim.at=performance.now();sim.clock={now:()=>sim.at};});
+    await page.touchscreen.tap(width/2,height-bottom-90);await frames();
+    const board=(await read()).active.board;
+    const d=Math.max(44,Math.min(56,Math.floor((width-48)/board.cols),Math.floor((height-top-bottom-193)/board.rows)));
+    const latest=height-bottom-(height<650?98:114)-d*board.rows;
+    const start=minY>latest?Math.max(top+61,latest):Math.min(latest,Math.max(minY,(minY+maxY-d*board.rows)/2-(height<650?14:0)));
+    async function touchTile(index){
+      const tile=board.layout[index];
+      await page.touchscreen.tap((width-d*board.cols)/2+(tile.x+.5)*d,start+(tile.y+.5)*d);
+      await page.evaluate(()=>sim.at+=90);await frames();
+    }
+    for(const index of [5,59,4,13,8,80])await touchTile(index);
+    await page.evaluate(()=>sim.at+=730);await frames();
+    const earned=(await read()).active;
+    assert.equal(earned.score,900);
+    assert.ok(await page.evaluate(()=>sim.text.some(t=>t.includes('回甘茶泡好'))));
+    await shot('tea');
+    const next=legalPairs(earned.board)[0];
+    await touchTile(next.a);await touchTile(next.b);
+    assert.equal((await read()).active.matchCount,4);
+    report.checks.push({width,height,firstPair:true,retry:true,hidePaused:true,originalBoard:true,level140Tools:true,teaAndNextMatch:true});
     await page.close();
   }
   assert.deepEqual(report.errors,[]);report.passed=true;

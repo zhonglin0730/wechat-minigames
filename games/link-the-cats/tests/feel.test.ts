@@ -13,6 +13,41 @@ import {threadPoint} from '../src/render/match-feel.ts';
 import {faceColumn} from '../src/render/paint.ts';
 import {nextMilestone} from '../src/render/milestone.ts';
 
+test('第 7 关同一只小橘可以揭两张或四张，两个开局都可解，读档保留最高揭牌数',()=>{
+  const l=getLevel('7')!;
+  for(const [b,count] of [[12,2],[40,4]]){
+    const g=createGame(l,'ltc-1');
+    assert.equal(g.state.board.cells[39],0);
+    g.select(39,true);
+    const move=g.select(b,true);
+    assert.equal(move.revealed?.length,count);
+    assert.equal(g.state.score,100);
+    assert.equal(g.state.paw,undefined);
+    const again=createGame(l,'ltc-1',g.snapshot());
+    assert.equal(again.state.peakReveal,count);
+    assert.equal(solve(again.state.board,5000).status,'solved');
+  }
+});
+
+test('第 11 关拆盖不等于叫醒，两条起手能分别先叫醒不同的猫，旧档按原盘继续',()=>{
+  const l=getLevel('11')!;
+  for(const [a,b,target,mate,bit] of [[54,57,27,56,1],[30,58,34,15,2]]){
+    const g=createGame(l,'ltc-1');
+    g.select(a);const cover=g.select(b);
+    assert.ok(cover.revealed?.includes(target));
+    assert.equal(g.state.goalMask,undefined);
+    g.select(target);assert.equal(g.select(mate).goalAdvanced,true);
+    assert.equal(g.state.goalMask,bit);
+    g.pause();
+    const old=g.snapshot();delete old.goalMask;
+    const restored=createGame(l,'ltc-1',old);
+    assert.equal(restored.state.goalMask,bit);
+    assert.deepEqual(restored.state.board,old.board);
+    assert.equal(restored.state.remainingMs,old.remainingMs);
+    assert.equal(solve(restored.state.board,5000).status,'solved');
+  }
+});
+
 test('五档连击与四档揭牌共用音画分界，胜利乐句独立',()=>{
   assert.deepEqual([1,4,5,9,10,19,20,29,30,100].map(comboTier),[0,0,1,1,2,2,3,3,4,4]);
   assert.deepEqual([1,2,3,4,5,7,8].map(revealTier),[0,0,1,1,2,2,3]);

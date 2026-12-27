@@ -3,7 +3,7 @@ import type {Board,CatId,LevelDefinition} from './types.ts';
 
 // Resolve the whole cast on the qualifying match. No delayed attacks against a
 // board the player may already have changed.
-export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:number,surge=false){
+export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:number,surge=false,reserved:number[]=[]){
   const hits:{a:number;b:number;cat:CatId}[]=[];
   const {witness,goal,bellCat}=level.stages[0],cells=board.cells,pos=board.layout!;
   const locked=new Set([...(board.puzzle?.groups.flat()??[]),...(goal?.tiles??[])]);
@@ -11,7 +11,7 @@ export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:num
   const intact=witness.every(([a,b])=>cells[a]===cells[b]);
   const dist=(i:number,j:number)=>Math.hypot(pos[i].x-pos[j].x,pos[i].y-pos[j].y);
   const axis=(i:number,j:number)=>Math.min(Math.abs(pos[i].x-pos[j].x),Math.abs(pos[i].y-pos[j].y));
-  const visible=()=>cells.flatMap((v,i)=>v!==null&&!locked.has(i)&&isExposed(board,i)?[i]:[]);
+  const visible=()=>cells.flatMap((v,i)=>v!==null&&!locked.has(i)&&!reserved.includes(i)&&isExposed(board,i)?[i]:[]);
   const start=visible();
   const depth=(i:number)=>cells.reduce<number>((v,c,j)=>v+Number(c!==null&&pos[j].z<pos[i].z&&dist(i,j)<1),0);
   const density=(i:number)=>start.reduce((n,j)=>n+Number(id===2?axis(i,j)<=.5:dist(i,j)<=1.8),0);

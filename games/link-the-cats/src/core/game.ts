@@ -1,4 +1,5 @@
 import {pawTask,trackPaw} from './paw.ts';
+import {craftFor,playCraft,protectedCraftTiles} from './craft.ts';
 import {finishPairs} from './finisher.ts';
 import type { ActionResult, Board, CatId, LegalPair, LevelDefinition, LinkGame, LinkPath, RunState, StageGoal, ToolKind } from './types.ts';
 import { copyBoard, findPath, hasLegalPair, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
@@ -8,10 +9,12 @@ export const RESHUFFLE_MS = 500;
 export const CONTINUE_MS = 120_000;
 export const COMBO_WINDOW_MS = 5_000;
 export const RUSH_START_MS=8000;
+export const EXTRA_POUNCE_MS=1500;
+export const GUARD_SCORE=200;
 // One final link can finish a slow cast. It never freezes the clock or doubles points.
 export function lastChance(s:RunState){
   const r=s.rush;
-  return !!r&&r.steps===1&&s.elapsedMs>=r.until&&s.elapsedMs<r.until+1500&&r.until>0;
+  return !!r&&r.steps===1&&s.elapsedMs>=r.until&&s.elapsedMs<r.until+EXTRA_POUNCE_MS&&r.until>0;
 }
 export const RUSH_ROUNDS=2;
 export function rushRules(level:LevelDefinition,rounds=0){
@@ -27,7 +30,7 @@ export function rushRules(level:LevelDefinition,rounds=0){
 // Times mark the start of the warning, never the removal itself.
 const waves=[[180,3300],[180,2140,4030]];
 // The four-pair tutorial reserves two pairs. Other boards reserve three.
-function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|null,focus?:CatId){
+function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|null,focus:CatId|undefined,reserved:number[]){
   if(tileCount(board)<=(level.number===1?4:6))return;
   const {witness,goal,bellCat}=level.stages[0];
   const protectedIds=new Set(board.puzzle?.groups.flat());
@@ -73,7 +76,7 @@ function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|nu
     const {a,b}=pair;
     if(selected!==null&&board.cells[selected]===board.cells[a])continue;
     if(intact&&!witness.some(([x,y])=>x===a&&y===b||x===b&&y===a))continue;
-    if(protectedIds.has(a)||protectedIds.has(b))continue;
+    if(protectedIds.has(a)||protectedIds.has(b)||reserved.includes(a)||reserved.includes(b))continue;
     const after={...board,cells:board.cells.slice()};
     removePair(after,a,b);
     // Leave big peels and puzzle openings to the player.
@@ -94,6 +97,8 @@ function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|nu
 
 function clone(state: RunState): RunState {
   return { ...state, board: copyBoard(state.board), hintsUsed: [...state.hintsUsed],
+    ...(state.craft?{craft:{...state.craft,...(state.craft.dew?{dew:state.craft.dew.slice()}:{}),
+      ...(state.craft.tea?{tea:state.craft.tea.slice()}:{})}}:{}),
     ...(state.rush?{rush:{...state.rush}}:{}) };
 }
 function runSeed(runId: string, stage: number, count: number): number {
@@ -214,6 +219,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   if(state.bestReveal)state.peakReveal??=state.bestReveal;
   if(state.combo)state.peakCombo??=state.combo;
   const toolsAvailable=toolsInRun(level,state);
+  const craft=craftFor(level);
   const rules=rushRules(level);
   const rush=level.stages.length===1&&state.board.layout&&!state.board.hidden
     ?state.rush??{charge:0,until:0,cap:0,steps:0,assists:0}:undefined;
@@ -246,6 +252,10 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   let blockedAnchor:number|null=null;
   const changed = () => { state.revision++;blockedAnchor=null; };
   const clearCombo = () => { state.combo = 0; state.lastMatchAt = null; };
+  // A missed wave and its late finisher share one guard. Never change the timer or the deal.
+  function settleGuard(){
+    if(rush?.guard==='waiting'&&state.elapsedMs>=rush.until&&!lastChance(state))rush.guard='ready';
+  }
   function reshuffleIfNeeded(): boolean {
     if (!remaining(state.board) || hasLegalPair(state.board)) return false;
     state.shuffleCount++;
@@ -300,6 +310,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     state.matchCount++;state.score+=100;
     if(companion===7)rush.focus=cat;
     rush.assists++;
+    delete rush.guard;
     rush.total=(rush.total??0)+1;
     return {assist:{a,b,cat},revealed:under.filter(i=>isExposed(board,i))};
   }
@@ -326,7 +337,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if(rush.assists&&tileCount(state.board)/2<=4+need-rush.steps){aim=undefined;return}
       const due=power===1?180:waves[power-2][rush.assists];
       if(now<rush.until-RUSH_START_MS+due)return;
-      const pair=helpPair(state.board,level,companion,state.selected,rush.focus);
+      const pair=helpPair(state.board,level,companion,state.selected,rush.focus,protectedCraftTiles(state));
       if(!pair){aim=undefined;retryAt=now+160;return}
       const {a,b}=pair,cat=state.board.cells[a]!;
       if(!aim||aim.a!==a||aim.b!==b||aim.cat!==cat){
@@ -372,7 +383,9 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       removePair(board, a, index);
       state.selected = null;
       const hot=withRush&&rush&&rush.until>state.elapsedMs;
-      state.combo = state.lastMatchAt !== null && (hot||state.elapsedMs - state.lastMatchAt <= COMBO_WINDOW_MS)
+      const guarded=rush?.guard==='ready';
+      if(guarded){state.score+=GUARD_SCORE;delete rush.guard;}
+      state.combo = state.lastMatchAt !== null && (hot||guarded||state.elapsedMs - state.lastMatchAt <= COMBO_WINDOW_MS)
         ? state.combo + 1 : 1;
       state.peakCombo=Math.max(state.peakCombo??0,state.combo);
       state.lastMatchAt = state.elapsedMs;
@@ -380,6 +393,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       state.matchCount++;
       const settled=settleRemoval(covered,path);
       const result:ActionResult={kind:'matched',a,b:index,cat,path,...settled,...(bellFound?{bellFound:true}:{})};
+      if(guarded)result.guarded=true;
+      if(craft)playCraft(craft,state,result);
       // Only live touches build energy. Solvers and replay witnesses stay manual.
       if(!withRush||!rush){recordReveal(result.revealed);return result}
       state.rush=rush;
@@ -397,7 +412,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
           const quota=rules.limit-reserve-(rush.total??0);
           const surge=rush.rounds===2&&companion>=6;
           const cap=surge?Math.min(3,4-rush.assists):4;
-          const batch=finishPairs(board,level,companion,Math.min(quota,need===2?1:need<5?2:cap),surge);
+          const batch=finishPairs(board,level,companion,Math.min(quota,need===2?1:need<5?2:cap),surge,protectedCraftTiles(state));
+          if(batch.length)delete rush.guard;
           result.finishes=batch;
           state.finalPairs=(state.finalPairs??0)+batch.length;
           rush.total=(rush.total??0)+batch.length;
@@ -405,6 +421,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
           result.revealed=[...(result.revealed??[]),...under.filter(i=>isExposed(board,i))].filter(i=>board.cells[i]!==null);
         }
       }
+      if(late)settleGuard();
       recordReveal(result.revealed);
       if(settled.shuffled||!remaining(board)||rules.limit>0&&(rush.total??0)>=rules.limit)return result;
       if(!hot&&!late){
@@ -418,6 +435,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
           aim=undefined;retryAt=0;
           delete rush.focus;
           rush.rounds=(rush.rounds??0)+1;
+          if(rules.power>1)rush.guard='waiting';
           rush.cap=rush.until=now+RUSH_START_MS;result.frenzy=true;
         }
       }
@@ -436,7 +454,12 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       state.selected = null;
       state.matchCount += removed.length / 2;
       state.score += removed.length * 50;
-      return { kind: 'tool', a: index, cat, removed, ...settleRemoval(covered) };
+      const settled=settleRemoval(covered);
+      if(state.craft){
+        if(state.craft.dew)state.craft.dew=settled.shuffled?[]:state.craft.dew.filter(i=>!removed.includes(i));
+        if(state.craft.tea)delete state.craft.tea;
+      }
+      return { kind: 'tool', a: index, cat, removed, ...settled };
     },
     advance(deltaMs: number): void {
       if (!Number.isFinite(deltaMs) || deltaMs <= 0) return;
@@ -467,7 +490,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
         else if(left<=3200&&rush.steps<3)rush.need=Math.min(3,rush.need??5);
         else if(left<=1500&&rush.steps===3)rush.need=Math.min(4,rush.need??5);
       }
-      if(state.elapsedMs>=(rush?.until??0)&&state.lastMatchAt!==null&&state.elapsedMs-state.lastMatchAt>COMBO_WINDOW_MS)clearCombo();
+      settleGuard();
+      if(!rush?.guard&&state.elapsedMs>=(rush?.until??0)&&state.lastMatchAt!==null&&state.elapsedMs-state.lastMatchAt>COMBO_WINDOW_MS)clearCombo();
       if (state.remainingMs !== null) {
         state.remainingMs = Math.max(0, state.remainingMs - (elapsed-frozen));
         if (state.remainingMs === 0) {
@@ -493,7 +517,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       if (state.phase !== 'playing' && state.phase !== 'transition' && state.phase !== 'reshuffling') return;
       state.pausedFrom = state.phase;
       state.phase = 'paused'; state.selected = null;
-      if((rush?.until??0)<=state.elapsedMs)clearCombo();
+      if(!rush?.guard&&(rush?.until??0)<=state.elapsedMs)clearCombo();
       changed();
     },
     resume(): void {

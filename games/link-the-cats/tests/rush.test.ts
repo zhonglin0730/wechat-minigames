@@ -62,7 +62,7 @@ test('140 关均可攒爪，首关示范一次帮消，至少 75% 亲手消，�
   }
 });
 
-for(const id of ['2','3','4','12','27','33','35','39','46','50','67','journey-1','journey-68']){
+for(const id of ['2','3','4','7','11','12','27','33','35','39','46','50','67','journey-1','journey-68']){
   test('暴走仅帮消普通牌，目标、连击、最后三对保留给玩家 '+id,()=>{
     const level=getLevel(id)!,goal=level.stages[0].goal;
     let helps=0;

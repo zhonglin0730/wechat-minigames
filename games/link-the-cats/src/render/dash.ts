@@ -3,6 +3,7 @@ import type {Art} from './types.ts';
 import {catFace,cut,star} from './paint.ts';
 import {burstRing,confetti,paw} from './match-feel.ts';
 import {glint,halo} from './room-life.ts';
+import {craftProp} from './craft-show.ts';
 
 type C=CanvasRenderingContext2D;
 type Point={x:number;y:number};
@@ -347,7 +348,7 @@ function impacts(c:C,id:CatId,r:Lane,origin:Point&{again:boolean},points:Point[]
   });
   c.restore();
 }
-export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end:number,age:number,targets:Point[],busy:boolean,finale?:Point&{u:number;again:boolean;points:Point[]}){
+export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end:number,age:number,targets:Point[],busy:boolean,finale?:Point&{u:number;again:boolean;points:Point[]},show?:{craft:number;craftAge:number}){
   if(finale){
     if(finale.again&&!busy){
       burstRing(c,finale.x,finale.y,r.cell*1.85,finale.u);
@@ -376,6 +377,7 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
   c.save();
   if(leaving)c.globalAlpha*=clamp(1-(t-end-280)/150);
   if(!flying&&!launch&&!leaving){
+    if(show)craftProp(c,art,show.craft,show.craftAge,p.x-p.dir*(narrow?35:48),narrow?r.y+r.h+12:r.y-24,narrow?.33:.46);
     for(let j=1;j<=4;j++){
       const q=pose(95*j);
       if(t-j*95<350)continue;

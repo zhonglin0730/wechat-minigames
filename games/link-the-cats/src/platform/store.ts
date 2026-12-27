@@ -1,4 +1,5 @@
 import {pawTask} from '../core/paw.ts';
+import {craftFor} from '../core/craft.ts';
 import { frameGoals,goldCount,photoLevels,type Photos } from '../core/collection.ts';
 import { newGrowth, totalCleared, type Growth } from '../core/growth.ts';
 import { classicRoutes, lightLevel, memoryRoutes, type Memories } from '../core/memories.ts';
@@ -121,10 +122,19 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
       integer(r.steps)&&r.steps<=5&&integer(r.assists)&&r.assists<=6&&
       (r.need===undefined||integer(r.need)&&r.need>=2&&r.need<=5&&r.steps<=r.need)&&
       (r.focus===undefined||cat(r.focus))&&
+      (r.guard===undefined||r.rounds>0&&r.assists===0&&rules.power>1&&
+        (r.guard==='waiting'||r.guard==='ready'&&s.elapsedMs>=r.until))&&
       (r.rounds===undefined||integer(r.rounds)&&r.rounds<=RUSH_ROUNDS&&r.cap===r.until&&r.cap<=s.elapsedMs+RUSH_START_MS)&&
       finite(r.until)&&finite(r.cap)&&r.until<=r.cap&&r.cap<=s.elapsedMs+15000);
   }
   assert(s.toolSchedule===undefined||s.toolSchedule===1&&level.number>=73);
+  if(s.craft!==undefined){
+    const k=craftFor(level),c=s.craft;
+    assert(k&&object(c)&&integer(c.marks)&&c.marks<=[0,2,7,3,2,1,7][k]&&(k!==2||[0,1,3,7].includes(c.marks)));
+    if(c.dew!==undefined)assert(k===4&&Array.isArray(c.dew)&&new Set(c.dew).size===c.dew.length&&
+      c.dew.every((i:unknown)=>integer(i)&&i<initial.cells.length&&isExposed(s.board as RunState['board'],i)));
+    if(c.tea!==undefined)assert(k===5&&Array.isArray(c.tea)&&c.tea.length<=2&&c.tea.every(cat)&&new Set(c.tea).size===c.tea.length);
+  }
   assert(s.edges===undefined||pawTask(level)==='edge'&&integer(s.edges)&&s.edges<=Math.min(4,s.matchCount));
   assert(s.paw===undefined||s.paw===true&&s.matchCount>0&&pawTask(level));
   assert(s.toolUsed===undefined || (s.toolUsed===true && s.matchCount>0 && toolsInRun(level,s as RunState)));

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {completed,craftFor,CRAFT_SCORE} from '../src/core/craft.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -108,9 +109,9 @@ test('the chapter one finale uncovers a unique bell pair within a single three-l
   assert.equal(game.state.phase, 'won');
 });
 
-test('the four chapter objectives are on authored piles and can finish before the last match',()=>{
-  assert.deepEqual(campaignLevels.filter(level=>level.stages[0].goal).map(level=>level.number),[24,35,50,67]);
-  for(const [number,kind,count] of [[24,'reveal',3],[35,'reveal',3],[50,'collect',2],[67,'dismantle',6]] as const){
+test('chapter objectives are on authored piles and can finish before the last match',()=>{
+  assert.deepEqual(campaignLevels.filter(level=>level.stages[0].goal).map(level=>level.number),[11,24,35,50,67]);
+  for(const [number,kind,count] of [[11,'collect',2],[24,'reveal',3],[35,'reveal',3],[50,'collect',2],[67,'dismantle',6]] as const){
     const level=getLevel(String(number))!,stage=level.stages[0],goal=stage.goal!;
     assert.equal(goal.kind,kind);
     assert.equal(new Set(goal.tiles).size,count);
@@ -260,7 +261,8 @@ test('all 72 challenges and both archived comparison variants replay through the
     }
     assert.equal(game.state.phase, 'won', level.id);
     assert.equal(game.state.matchCount, totalPairs);
-    assert.equal(game.state.score, 100 * totalPairs * (totalPairs + 1) / 2);
+    const bonus=completed(craftFor(level),game.state.craft?.marks??0)?CRAFT_SCORE:0;
+    assert.equal(game.state.score, 100 * totalPairs * (totalPairs + 1) / 2+bonus);
     assert.equal(game.state.shuffleCount, 0);
     assert.equal(stars(level, game.state), 3);
   }

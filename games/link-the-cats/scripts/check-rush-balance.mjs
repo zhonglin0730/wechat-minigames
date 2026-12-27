@@ -12,7 +12,7 @@ function trial(l,seed,speed,on,cat){
   const reserved=new Set([...(board.puzzle?.groups.flat()??[]),...(goal?.tiles??[])]);
   assert.ok(g.rush);
   const rounds=[0,0],finals=[null,null];
-  let manual=0,help=0,bursts=0,empty=0,assisted=false,forced=0;
+  let manual=0,help=0,bursts=0,empty=0,assisted=false,forced=0,guards=0;
   function check(before,{a,b}){
     assisted=true;help++;rounds[bursts-1]++;
     assert.equal(before.cells[a],before.cells[b]);
@@ -42,9 +42,17 @@ function trial(l,seed,speed,on,cat){
     if(g.state.phase==='timeout')break;
     const before=on?{...s.board,cells:s.board.cells.slice()}:null;
     const choice=s.board.cells[p.a]!==null&&s.board.cells[p.b]!==null?p:legalPairs(s.board)[0];
+    const guard=s.rush?.guard==='ready',combo=s.combo,priorScore=s.score;
     g.select(choice.a,on,cat);
     const result=g.select(choice.b,on,cat);manual++;
     assert.equal(result.kind,'matched');
+    assert.equal(!!result.guarded,guard);
+    if(guard){
+      assert.equal(s.combo,combo+1);
+      assert.equal(s.score-priorScore,s.combo*100+200+(result.crafted?300:0));
+      assert.equal(assisted,false);
+      guards++;
+    }
     if(result.frenzy){
       if(bursts&&!assisted)empty++;
       assisted=false;bursts++;
@@ -77,7 +85,7 @@ function trial(l,seed,speed,on,cat){
     if(goal)assert.equal(s.goalMask,(1<<goal.tiles.length)-1);
   }
   assert.ok(help<=rushRules(l).limit);
-  return {rounds,finals,won:s.phase==='won',seconds:Math.round(s.elapsedMs/1000),manual,help,bursts,empty,shuffles:s.shuffleCount,forced};
+  return {rounds,finals,won:s.phase==='won',seconds:Math.round(s.elapsedMs/1000),manual,help,bursts,empty,guards,marks:s.craft?.marks,shuffles:s.shuffleCount,forced};
 }
 for(const l of levels){
   const n=l.number,pairs=l.stages[0].witness.length;
@@ -94,6 +102,8 @@ for(const speed of pace){
 console.log('never trigger',levels.filter(l=>!rows.some(x=>x.n===l.number&&x.on.bursts)).map(l=>l.number));
 console.log('no assist',levels.filter(l=>!rows.some(x=>x.n===l.number&&x.on.help)).map(l=>l.number));
 console.log('max share',Math.max(...rows.map(x=>x.on.help/x.pairs)));
+console.log('guarded',rows.reduce((sum,x)=>sum+x.on.guards,0));
+assert.ok(rows.every(x=>x.on.guards<=x.on.empty),'帮消和护连不能在同一轮重复发放');
 await mkdir('artifacts/rush',{recursive:true});
 await writeFile('artifacts/rush/balance'+(process.argv[3]??'')+'.json',JSON.stringify(rows));
 assert.ok(rows.every(x=>x.on.help<=x.pairs/4&&x.on.won&&x.off.won));

@@ -9,10 +9,15 @@ import {charm,festival,postcard,roofStep} from './travel.ts';
 import { alternateLight, atmosphere, cushion, memoryPrint } from './revisit.ts';
 import {actionCat} from './cat-acting.ts';
 import {rushRail,pawStrike} from './rush.ts';
+import {sunbeam,sunMeter} from './sunlight.ts';
+import {craftNames,craftHint,craftToast,craftMeter,dewDrop} from './craft.ts';
+import {craftDuration,craftTrail,craftProp,craftDuet} from './craft-show.ts';
 import {burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak} from './match-feel.ts';
 export const scenes={
   rushRail,pawStrike,actionCat,burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak,
-  contact,roomAir,
+  contact,roomAir,sunbeam,sunMeter,
+  craftNames,craftHint,craftToast,craftMeter,dewDrop,
+  craftDuration,craftTrail,craftProp,craftDuet,
   paintPrize,paintLevelProp,propRect,
   basketPosition,basketTravelMs,curtainMs,paintWindowCompanion,paintWindowSunlight,plantSniffPose,sniffMs,windChimeMs,windChimePose,
   flowerpotBounds,paintRoomDecor,paintSleepBasketBack,paintSleepBasketFront,paintWindChime,paintWindowCurtain,paintWindowFlowerpot,sleepBasketBounds,windowLayout,

@@ -106,6 +106,22 @@ async function scenes(width,height){
     assert.equal(run.board.cells.filter(x=>x!==null).length,4);
     assert.equal(run.combo,1);
   }
+  for(const [b,count] of [[12,2],[40,4]]){
+    await page.goto(new URL('/?level=7',url).href);
+    await page.waitForFunction(()=>window.__linkGame?.controls.length);
+    for(const i of [39,b]){await tap(page,'tile-'+i);await step(20);}
+    assert.equal((await state(page)).run.peakReveal,count);
+    await step(420);await capture('sun-'+count);
+    if(count===4)assert.match(await page.locator('#status').innerText(),/阳光照进来啦/);
+  }
+  await page.goto(new URL('/?level=11',url).href);
+  await page.waitForFunction(()=>window.__linkGame?.controls.length);
+  await capture('nap-start');
+  for(const [a,b,mask] of [[54,57,0],[27,56,1],[30,58,1],[15,34,3]]){
+    for(const i of [a,b]){await tap(page,'tile-'+i);await step(30);}
+    assert.equal((await state(page)).run.goalMask??0,mask);
+    await step(90);await capture('nap-'+a);
+  }
   if(width===390)for(const [b,count] of [[5,4],[19,8]]){
     await page.goto(new URL('/?level=2',url).href);
     await page.waitForFunction(()=>window.__linkGame?.controls.length);

@@ -20,7 +20,7 @@ export interface LegalPair { a: number; b: number; path: LinkPath }
 export interface StageGoal {
   kind: 'reveal' | 'collect' | 'dismantle';
   /** Visual identity only; progression follows kind. */
-  theme?: 'lamp';
+  theme?: 'lamp' | 'nap';
   tiles: number[];
   /** Tile IDs in the original goal, used to resume runs saved before revision 1. */
   previousTiles?: number[];
@@ -46,6 +46,7 @@ export interface RunState {
   shuffleCount: number; selected: number | null; matchCount: number;
   transitionRemainingMs: number; revision: number;
   rush?: Rush;
+  craft?: {marks:number; dew?:number[]; tea?:CatId[]};
   /** Largest number of tiles unlocked by a single move in this run. */
   bestReveal?: number;
   peakReveal?: number;
@@ -88,8 +89,11 @@ export interface ActionResult {
   blast?: boolean;
   finishes?: {a:number;b:number;cat:CatId}[];
   frenzy?: boolean;
+  guarded?: true;
+  craftStep?: true;
+  crafted?: true;
 }
-export interface Rush { charge:number; until:number; cap:number; steps:number; need?:number; assists:number; total?:number; rounds?:number; focus?:CatId }
+export interface Rush { charge:number; until:number; cap:number; steps:number; need?:number; assists:number; total?:number; rounds?:number; focus?:CatId; guard?:'waiting'|'ready' }
 export interface LinkGame {
   readonly state: RunState;
   readonly rush?: Rush;
