@@ -491,6 +491,141 @@ test('第 11 关叫醒反馈退场后只保留进度，倒数从最后五对开�
   }
 });
 
+test('首页原画还没到时只画一对同款猫片，原画到达后原位就能开局',()=>{
+  for(const [w,h,id] of [[320,480,0],[390,844,6],[440,900,7]] as const){
+    const progress=freshProgress();
+    if(id){progress.growth.cleared=72;progress.growth.journeyCleared=68;progress.owned=[0,1,2,3,4,5,6,7];progress.companion=id;}
+    const {app,ctx,art}=drawnFixture(progress);
+    const portrait=id?art.courtyardCats:art.courtyardOrange;
+    delete art.courtyardOrange;delete art.courtyardCats;delete art.windowOrange;
+    const faces:number[][]=[];
+    let painted=0;
+    Object.assign(ctx,{drawImage(image:unknown,...args:number[]){
+      if(image===art.heads)faces.push(args);
+      if(image===portrait)painted++;
+    }});
+    app.resize(w,h);app.draw(0);
+    const start=app.ui().controls.find(c=>c.id==='start')!;
+    assert.equal(faces.length,2);
+    for(const [x,y,,,,,width] of faces){
+      assert.equal(x,128*(id%4));assert.equal(y,128*Math.floor(id/4));
+      assert.ok(width<w*.34);
+    }
+    app.pointerDown(7,start.x+20,start.y+20);
+    if(id)art.courtyardCats=portrait;else art.courtyardOrange=portrait;
+    app.draw(50);
+    assert.ok(painted);
+    assert.deepEqual(app.ui().controls.find(c=>c.id==='start'),start);
+    app.pointerUp(7,start.x+20,start.y+20,80);app.draw(100);
+    assert.equal(app.state().screen,'game');
+  }
+});
+
+test('第 4 关连续大揭牌也能看到绿角玩法，接上后不重复教学',()=>{
+  for(const reducedMotion of [false,true]){
+    const p=freshProgress();p.growth.cleared=3;p.reducedMotion=reducedMotion;
+    const {app}=drawnFixture(p);
+    app.resize(320,480);app.activate('start');app.draw(0);
+    const hand=(a:number,b:number)=>{app.activate('tile-'+a);app.activate('tile-'+b);};
+    hand(28,29);app.draw(150);assert.match(app.ui().feedback!,/揭开 6 张/);
+    app.draw(910);assert.match(app.ui().feedback!,/绿角牌限时 5 秒，接上加 100 分/);
+    const run=app.state().run!,pairs=legalPairs(run.board);
+    // 7 has no route yet. A green corner marks a new face, not a promised match.
+    for(const id of [7,14]){
+      assert.ok(run.relay?.tiles.includes(id));
+      assert.equal(pairs.some(p=>p.a===id||p.b===id),id===14);
+      app.activate('tile-'+id);
+      assert.match(app.ui().feedback!,/找能连的绿角牌，接力 \+100/);
+      app.activate('tile-'+id);
+    }
+    hand(30,31);app.draw(1060);assert.match(app.ui().feedback!,/揭开 8 张/);
+    hand(18,26);app.draw(2050);assert.equal(app.state().run!.relayPoints,100);
+    assert.doesNotMatch(app.ui().feedback??'',/绿角牌限时/);
+  }
+});
+
+test('首次在第 4 关带小橘回来，回忆邀请和接力明细各占一行',()=>{
+  const p=freshProgress();p.growth.cleared=3;
+  const {app,ctx}=drawnFixture(p);
+  app.resize(390,844);app.activate('start');app.draw(0);
+  const steps=[[28,29],[30,31],[18,26]];
+  while(app.state().screen==='game'){
+    const run=app.state().run!;
+    assert.equal(run.phase,'playing');
+    const next=legalPairs(run.board)[0];
+    const [a,b]=steps.shift()??[next.a,next.b];
+    app.activate('tile-'+a);app.activate('tile-'+b);
+    assert.ok(app.state().run!.matchCount>run.matchCount);
+  }
+  const rows=new Map<string,number>();
+  ctx.fillText=(value,x,y)=>{rows.set(value,y);};
+  app.draw(1500);
+  const y=[...rows].find(([s])=>s.includes('含翻牌接力'))?.[1];
+  const y2=[...rows].find(([s])=>s.includes('和小橘回猫屋'))?.[1];
+  assert.ok(y!==undefined&&y2!==undefined&&y2-y>=18,JSON.stringify([...rows]));
+  assert.match(app.ui().feedback!,/含翻牌接力 100 分/);
+});
+
+test('短屏五连和接力分并存，关掉声音和动态仍能看清分数',()=>{
+  for(const quiet of [false,true]){
+    const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=50;
+    p.reducedMotion=quiet;p.sound=!quiet;
+    const {app,captions,sounds}=drawnFixture(p);
+    app.resize(320,480);app.activate('level:journey-51');app.draw(0);
+    for(const [i,[a,b]] of [[50,62],[4,77],[49,76],[46,3],[5,83]].entries()){
+      app.activate('tile-'+a);app.activate('tile-'+b);
+      captions.length=0;app.draw((i+1)*640);
+    }
+    for(const label of ['5连','接力 +300'])assert.ok(captions.includes(label),captions.join('/'));
+    assert.equal(sounds.includes('relay'),!quiet);
+    captions.length=0;app.draw(8400);
+    assert.ok(!captions.some(t=>t==='5连'||t.includes('接力 +')));
+  }
+});
+
+test('第 6 关接力成功恰好重排，收起旧牌角，保留已到手的加分反馈',()=>{
+  const p=freshProgress();p.growth.cleared=5;p.sequence=1;
+  const s=p.active=createGame(getLevel('6')!,'ltc-1').snapshot();
+  const left=[7,11,19,21,22,23,26,27,28,29,30,31,34,37];
+  s.board.cells=s.board.cells.map((cat,i)=>left.includes(i)?cat:null);
+  s.matchCount=13;s.score=9500;
+  const {app,captions}=drawnFixture(p);
+  app.resize(390,844);app.activate('start');app.draw(0);
+  app.activate('tile-34');app.activate('tile-37');app.draw(300);
+  assert.ok(app.state().run!.relay?.tiles.includes(27));
+  app.activate('tile-23');app.activate('tile-27');
+  const now=app.state().run!;
+  assert.equal(now.phase,'reshuffling');assert.equal(now.relayPoints,100);assert.equal(now.relay,undefined);
+  captions.length=0;app.draw(1020);
+  assert.ok(captions.some(t=>/接力\s*\+100/.test(t)),captions.join('/'));
+});
+
+test('第 25 关暴走结束断连只交接一次，重排后同款清除收尾不冒领三连章',()=>{
+  const p=freshProgress();p.growth.cleared=24;p.sequence=1;
+  const s=p.active=createGame(getLevel('25')!,'ltc-1').snapshot();
+  // 花花第二轮结束时的 7 对残局，手动再消 3 对将触发重排。
+  const left=[0,8,10,14,22,23,27,29,35,39,48,51,56,57];
+  s.board.cells=s.board.cells.map((cat,i)=>left.includes(i)?cat:null);
+  s.matchCount=26;s.score=19600;s.relayPoints=500;s.elapsedMs=58460;s.remainingMs=199815;
+  s.rush={charge:0,until:56602,cap:56602,steps:1,assists:2,total:5,need:2,rounds:2};
+  const {app,captions}=drawnFixture(p);
+  app.resize(390,844);app.activate('start');app.draw(0);
+  assert.equal(captions.filter(t=>t==='交给你啦').length,1,captions.join('/'));
+  assert.ok(captions.includes('已帮消 5 对'));
+  const hand=(a:number,b:number)=>{app.activate('tile-'+a);app.activate('tile-'+b);};
+  hand(51,56);hand(0,35);hand(10,22);
+  assert.equal(app.state().run!.phase,'reshuffling');
+  app.draw(720);hand(48,57);hand(29,39);hand(8,14);
+  assert.deepEqual(app.state().run!.tail,[6,7]);
+  app.activate('tool-cat-clear');app.activate('tile-23');app.activate('tool-confirm');
+  captions.length=0;app.draw(2100);
+  assert.equal(app.state().screen,'result');
+  assert.equal(app.state().run!.score,21900);
+  assert.equal(app.state().run!.tail,undefined);
+  assert.ok(captions.includes('含翻牌接力 600 分'));
+  assert.ok(!captions.some(t=>t==='三连收尾'||t==='一连到底'));
+});
+
 test('muted reduced-motion matches keep the line and count without glow, delayed input or duplicate rewards',()=>{
   const progress=freshProgress();progress.growth.cleared=3;
   progress.reducedMotion=true;progress.sound=false;
@@ -601,6 +736,20 @@ test('短屏点到底排最后一个像素不打开图鉴，不消耗提示',()=
     assert.equal(run!.selected,tile);
     assert.equal(run!.hintsUsed[0],false);
   }
+});
+
+test('第 10 关只剩左边盖牌时，画布和读屏都不再要求同时翻开两边',()=>{
+  const p=freshProgress();p.growth.cleared=9;
+  const {app,captions}=drawnFixture(p);
+  app.resize(360,710);app.activate('start');app.draw(0);
+  assert.match(app.ui().feedback!,/同时揭开左右/);
+  for(const i of [42,51,43,13,31,54,50,52,49,53,41,55,45,47,28,35])app.activate('tile-'+i);
+  captions.length=0;app.draw(2000);
+  assert.equal(app.state().run!.craft?.marks,1);
+  assert.ok(captions.includes('右边已揭完，接着清盘'));
+  assert.equal(app.ui().feedback,'右边已揭完，接着清盘');
+  app.activate('pause');app.activate('restart');app.activate('confirm-restart');app.draw(2020);
+  assert.match(app.ui().feedback!,/同时揭开左右/);
 });
 
 test('回甘茶完成后可以立刻开炸弹预览，退出瞄准不改牌面与挑战分',()=>{

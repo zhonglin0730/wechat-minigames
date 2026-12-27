@@ -46,6 +46,11 @@ export interface RunState {
   shuffleCount: number; selected: number | null; matchCount: number;
   transitionRemainingMs: number; revision: number;
   rush?: Rush;
+  /** Only faces exposed by the previous hand, never a promise that a route exists. */
+  relay?: { tiles:number[]; chain:number };
+  relayPoints?: number;
+  /** Consecutive hand matches in the last three pairs, in play order. */
+  tail?: CatId[];
   craft?: {marks:number; dew?:number[]; tea?:CatId[]};
   /** Largest number of tiles unlocked by a single move in this run. */
   bestReveal?: number;
@@ -83,6 +88,7 @@ export interface ActionResult {
   switchedAfterBlock?: true;
   a?: number; b?: number; cat?: CatId; path?: LinkPath; shuffled?: boolean;
   revealed?: number[];
+  relay?: number;
   removed?: number[];
   bellFound?: boolean;
   goalAdvanced?: true;

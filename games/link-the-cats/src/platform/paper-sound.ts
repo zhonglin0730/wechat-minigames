@@ -4,7 +4,7 @@ const notes=[523.25,587.33,659.25,783.99,880,1046.5];
 const samples=new WeakMap<AudioContext,Map<string,AudioBuffer>>();
 export function dashSound(ctx:AudioContext,name:string,variant:number){
   if(name==='snap'&&variant>=30&&variant%10===0)name='chirp';
-  if(name!=='rush'&&name!=='scratch'&&name!=='beat'&&name!=='chirp')return false;
+  if(name!=='rush'&&name!=='scratch'&&name!=='beat'&&name!=='chirp'&&name!=='relay')return false;
   const bank=samples.get(ctx)??new Map<string,AudioBuffer>();
   samples.set(ctx,bank);
   let sample=bank.get(name);
@@ -15,6 +15,15 @@ export function dashSound(ctx:AudioContext,name:string,variant:number){
     let phase=0,last=0;
     for(let i=0;i<data.length;i++){
       const t=i/rate,u=t/duration;
+      if(name==='relay'){
+        // The raised corner clicks shut twice, after the main impact.
+        const v=t<.068?t-.02:t-.068;
+        if(v>0){
+          const a=2*Math.PI*(t<.068?730:1060)*v;
+          data[i]=.092*Math.min(1,v*900)*Math.exp(-116*v)*(Math.sin(a)+.48*Math.sin(a*2.83));
+        }
+        continue;
+      }
       const freq=name==='chirp'?500+410*Math.sin(Math.PI*u**.6)-95*u:name==='rush'?435+360*Math.sin(Math.PI*Math.pow(u,.63)):name==='beat'?97+135*Math.exp(-45*t):980-820*u;
       phase+=2*Math.PI*freq/rate;
       const noise=Math.random()-.5;
@@ -27,7 +36,8 @@ export function dashSound(ctx:AudioContext,name:string,variant:number){
   }
   const voice=ctx.createBufferSource();
   voice.buffer=sample;
-  voice.playbackRate.value=name==='beat'&&variant?1.7:name==='scratch'?[1,1.24,1.48,1.85,.68,.84,1.35,.94,.78,.59,1.62,2.12,1.8,.65,1.22,1.83][variant-1]??1:1;
+  voice.playbackRate.value=name==='relay'?.86+.14*Math.min(3,variant):
+    name==='beat'&&variant?1.7:name==='scratch'?[1,1.24,1.48,1.85,.68,.84,1.35,.94,.78,.59,1.62,2.12,1.8,.65,1.22,1.83][variant-1]??1:1;
   voice.connect(ctx.destination);voice.onended=()=>voice.disconnect();voice.start(ctx.currentTime);
   return name!=='rush'&&name!=='chirp';
 }

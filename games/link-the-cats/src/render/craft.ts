@@ -1,4 +1,5 @@
-import {completed,CRAFT_SCORE} from '../core/craft.ts';
+import {isExposed,tileCount} from '../core/board.ts';
+import {completed,CRAFT_SCORE,leftWindow,starMark} from '../core/craft.ts';
 import type {RunState} from '../core/types.ts';
 import {catFace,text} from './paint.ts';
 import {halo,glint} from './room-life.ts';
@@ -29,7 +30,16 @@ export function craftTip(k:number,marks:number,next:NonNullable<RunState['craft'
 
 export function craftHint(k:number,s:RunState,names:readonly string[]){
   const m=s.craft?.marks??0;
-  if(!k||completed(k,m))return '';
+  const {board}=s;
+  if(!k||completed(k,m)||tileCount(board)<=10)return '';
+  if(k===1||k===4){
+    let sides=0;
+    for(let i=0;i<board.cells.length&&sides!==3;i++){
+      if(board.cells[i]!==null&&!isExposed(board,i))sides|=leftWindow(board,i)?1:2;
+    }
+    if(!sides)return '';
+    if(k===1&&sides!==3)return (sides===1?'右':'左')+'边已揭完，接着清盘';
+  }
   switch(k){
     case 1:return (m?'再试一次，':'')+'一手同时揭开左右两边的牌';
     case 2:return m===3?'最后一折，连一对转两弯的猫':m?'第二折，让连线转一个弯':'先直连，再转一弯，最后转两弯';
@@ -39,8 +49,19 @@ export function craftHint(k:number,s:RunState,names:readonly string[]){
       const q=s.craft?.tea;
       return q?.length===2?'再连一对'+names[q[0]]+'，泡出回甘':q?.length?'换种猫，再连回'+names[q[0]]:'连三对，中间换种猫，最后连回第一种';
     }
-    case 6:return !m?'横、竖、斜各连一次，跨度至少 3 格':
-      !(m&1)?'横星 · 左右隔至少 3 格，上下不到 3 格':!(m&2)?'竖星 · 上下隔至少 3 格，左右不到 3 格':'斜星 · 横竖都相距至少 3 格';
+    case 6:{
+      // Buried pairs still count. A temporary blocker only postpones a star.
+      const {cells,layout}=board;
+      let spans=0;
+      for(let a=0;a<cells.length&&spans!==7;a++){
+        if(cells[a]===null)continue;
+        for(let b=0;b<a;b++)if(cells[a]===cells[b])spans|=starMark(layout![a],layout![b]);
+      }
+      const left=spans&~m;
+      if(!left)return '暂时连不出新星，接着清盘';
+      return left===7?'横、竖、斜各连一次，跨度至少 3 格':
+        (left&1)?'横星 · 左右隔至少 3 格，上下不到 3 格':(left&2)?'竖星 · 上下隔至少 3 格，左右不到 3 格':'斜星 · 横竖都相距至少 3 格';
+    }
   }
   return '';
 }

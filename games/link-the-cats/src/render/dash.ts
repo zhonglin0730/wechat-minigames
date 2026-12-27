@@ -74,15 +74,16 @@ function hop(a:Pose,b:Pose,t:number,arc:number):Pose{
     dive:mix(a.dive,b.dive),brake:mix(a.brake,b.brake)};
 }
 function patrol(r:Lane,t:number,narrow:boolean,end:number):Pose{
-  const p=run(r,t,narrow);
+  let p=run(r,t,narrow);
   const home={...p,x:narrow?r.x-26:r.x+39,y:r.y+r.h+(narrow?14:55),dir:1,size:.75,brake:1};
   const boost=narrow?.26:.55;
-  if(t<350)return hop(home,{...p,size:p.size+boost},t/350,narrow?13:45);
-  if(t<580)p.size+=boost*(580-t)/230;
-  if(t>end){
+  if(t<350)p=hop(home,{...p,size:p.size+boost},t/350,narrow?13:45);
+  else if(t<580)p.size+=boost*(580-t)/230;
+  else if(t>end){
     const from=run(r,end,narrow);
-    return hop({...from,brake:1},{...home,dir:-1},(t-end)/430,narrow?9:34);
+    p=hop({...from,brake:1},{...home,dir:-1},(t-end)/430,narrow?9:34);
   }
+  if(!narrow)p.y=Math.max(p.y,r.y-65+34*p.size);
   return p;
 }
 

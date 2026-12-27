@@ -73,6 +73,7 @@ async function density(){
     let last,tick=1000;
     window.gaps=[];
     window.requestAnimationFrame=fn=>raf(now=>{
+      if(window.freezePaint)return;
       if(last!==now){last=now;tick+=window.gaps.shift()??16;}
       fn(tick);
     });
@@ -106,10 +107,18 @@ async function density(){
   assert.equal((await state(page)).run.selected,a);
   await tap(page,'tile-'+b);await frames([16]);
   assert.equal((await state(page)).run.matchCount,1);
+  // A size notification may arrive just after a paint. Inspect the new canvas
+  // before the next rAF can hide a blank frame or rebuild the old hit areas.
+  await page.evaluate(()=>{window.freezePaint=true;});
   await page.setViewportSize({width:360,height:740});
-  await page.waitForFunction(()=>document.querySelector('#game').width===720&&window.__linkGame.width===360);
+  await page.waitForFunction(()=>document.querySelector('#game').width===720&&window.__linkGame.width===360,undefined,{polling:25});
+  const painted=await canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(c.width/2-32,c.height/2-32,64,64).data;
+    return bytes.some((v,i)=>i%4!==3&&v>50);
+  });
+  assert.ok(painted,'尺寸变化时立即重画，不能等下一帧');
   assert.equal((await state(page)).run.matchCount,1);
-  report.density={initial,reduced,restored:await pixels(),heldPair:[a,b]};
+  report.density={initial,reduced,restored:await pixels(),painted,heldPair:[a,b]};
   await page.close();
 }
 async function scenes(width,height){
@@ -139,6 +148,30 @@ async function scenes(width,height){
     await page.screenshot({path:resolve(dir,file)});
     pictures.push(file);
   };
+  await page.goto(new URL('/?level=123&cat=6',url).href);
+  await page.waitForFunction(()=>window.__linkGame?.controls.length);
+  const trail=[];
+  for(const [a,b,points] of [[50,62,100],[4,77,400],[49,76,900],[46,3,1600],[5,83,2400],[58,63,3300]]){
+    await tap(page,'tile-'+a);await step(190);
+    if(a===4){
+      assert.match(await page.locator('#status').innerText(),/找能连的绿角牌，接力 \+100/);
+      await capture('relay-find');
+    }
+    await tap(page,'tile-'+b);await step(135);
+    const {run}=await state(page);
+    assert.equal(run.score,points);
+    assert.equal(run.relay?.chain,trail.length);
+    assert.equal(run.matchCount,run.combo);
+    assert.equal(run.rush.total,0);
+    trail.push({combo:run.combo,points,relayPoints:run.relayPoints??0});
+    if(a===50||a===5)await capture('relay-'+run.combo);
+    await step(1150);
+  }
+  (report.relays??=[]).push({width,trail});
+  await step(4000);
+  const cooled=(await state(page)).run;
+  assert.equal(cooled.combo,0);assert.equal(cooled.relay,undefined);
+  assert.equal(cooled.relayPoints,1200);
   if(width<=390){
     await page.goto(new URL('/?level=1',url).href);
     await page.waitForFunction(()=>window.__linkGame?.controls.length);
@@ -236,6 +269,7 @@ async function scenes(width,height){
     const level=getLevel(n===140?'journey-68':String(n));
     const moves=level.stages[0].witness;
     let manual=0;
+    const handCats=[];
     for(const pair of moves){
       // Aim can commit while the player is looking for the next pair.
       await step(550);
@@ -245,6 +279,7 @@ async function scenes(width,height){
         continue;
       }
       const i=manual++;
+      handCats.push(before.board.cells[pair[0]]);
       for(const id of pair){await tap(page,'tile-'+id);await step(24);}
       const current=await state(page);
       assert.equal(current.run.matchCount,i+1+(current.run.rush?.total??0));
@@ -301,6 +336,8 @@ async function scenes(width,height){
       assert.equal(win.screen,'result');assert.equal(win.progress.records['4'].clears,1);
       assert.ok(win.controls.some(c=>c.id==='next'&&!c.disabled));
       assert.equal(win.run.peakCombo,manual);
+      assert.equal(win.run.tail?.length,3);
+      assert.deepEqual(win.run.tail,handCats.slice(-3));
       await step(125);await capture('gather');
       if(width!==320){
         await step(210);await capture('catch');await step(210);await capture('pounce');

@@ -1,5 +1,6 @@
 import type {CatId,Rush} from '../core/types.ts';
 import {RUSH_START_MS,EXTRA_POUNCE_MS} from '../core/game.ts';
+import {relayBonus} from '../core/tempo.ts';
 import type {Art} from './types.ts';
 import {catFace,cut,text} from './paint.ts';
 import {actionCat} from './cat-acting.ts';
@@ -10,9 +11,11 @@ type C=CanvasRenderingContext2D;
 export const finals=['千爪连击','花海回旋','月影十字斩','三影围猎','滚滚震地','泡泡连爆','彗星坠击','星阵共鸣'];
 type Tray={x:number;y:number;w:number;h:number;cell:number;tight?:boolean};
 export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];
-export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,wide:boolean,still:boolean,closing:boolean,charge:number,finalPairs:boolean,running:false|'top'|'bottom',grace:number){
+type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number};
+export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,
+  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom}:RailOptions){
   const shield=rush.guard==='ready';
-  const left=rush.until-elapsed,hot=left>0&&!closing,x=r.x+r.w/2,y=r.y-(running==='top'?69:44);
+  const left=rush.until-elapsed,hot=left>0&&!closing,x=r.x+r.w/2;
   const pulse=still?0:Math.sin(elapsed/130);
   c.save();
   if(hot||combo>=8){
@@ -23,8 +26,8 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
       glint(c,x+side*(r.w/2+12),r.y+r.h*(side>0?u:1-u),hot?8:4);
     }
   }
-  if(wide){
-    c.translate(x,y);
+  if(railY){
+    c.translate(x,railY);
     const panel={x:-105,y:-17,w:210,h:35};
     cut(c,panel,9);
     const ink=c.createLinearGradient(0,-17,0,18);
@@ -40,12 +43,26 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
       const drew=actionCat(c,art,id,{x:-116,y:-22,w:50,h:40},still?.5:(elapsed%1100)/1100,still);
       if(!drew)catFace(c,art,id,{x:-103,y:-15,w:31,h:31});
     }else paw(c,-86,0,10);
-    const label=grace?'补扑机会':hot?(skills[id]??'猫猫暴走')+' ×2':closing?(finalPairs?'最后几对':'接力完成'):rush.charge?'猫爪 '+rush.charge+'/'+charge:'攒满暴走';
+    const rest=finalPairs?'最后几对':rush.total?'已帮消 '+rush.total+' 对':'猫咪歇会儿';
+    const label=grace?'补扑机会':hot?(skills[id]??'猫猫暴走')+' ×2':closing?rest:rush.charge?'猫爪 '+rush.charge+'/'+charge:'攒满暴走';
     const rhythm=grace?'还差 1 对':hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):combo?combo+' 连击':closing?'交给你啦':'揭牌加速';
-    text(c,label,-29,closing?0:-4,13,'#fff3c8','center',750);
-    text(c,rhythm,55,closing?0:-4,13,'#ffdc90','center',700);
+    const high=bloom>=0&&bloom<760&&!grace;
+    const cy=closing?0:-4;
+    if(high){
+      cut(c,{x:17,y:cy-11,w:82,h:22},6);
+      c.fillStyle=combo>=20&&combo<30?'#14766d':'#a63c20';c.fill();
+      c.lineWidth=1.2;c.strokeStyle='#ffe492';c.stroke();
+    }
+    if(relay&&!hot&&!finalPairs)text(c,(relay===1?'接力':'接力'+relay)+'  +'+relayBonus(relay),-29,cy,13,'#98ffe0','center',750);
+    else text(c,label,-29,cy,13,'#fff3c8','center',750);
+    if(high&&!hot){
+      const scale=still||bloom>=340?1:1+.12*Math.sin(Math.PI*bloom/340);
+      c.save();c.translate(58,cy);c.scale(scale,scale);
+      text(c,rhythm,0,0,17,'#fffce4','center',750);
+      c.restore();
+    }else text(c,rhythm,58,cy,13,high?'#fffce4':'#ffdc90','center',700);
   }else c.translate(x,r.y-(r.tight?11:17));
-  const width=wide?156:r.w*.7;
+  const width=railY?156:r.w*.7;
   if(grace){
     c.fillStyle='#102c38';c.fillRect(-width/2,7,width,4);
     c.fillStyle='#9ef8cf';c.fillRect(-width/2,7,width*grace/EXTRA_POUNCE_MS,4);

@@ -127,6 +127,17 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
       (r.rounds===undefined||integer(r.rounds)&&r.rounds<=RUSH_ROUNDS&&r.cap===r.until&&r.cap<=s.elapsedMs+RUSH_START_MS)&&
       finite(r.until)&&finite(r.cap)&&r.until<=r.cap&&r.cap<=s.elapsedMs+15000);
   }
+  if(s.relay!==undefined){
+    const r=s.relay;
+    assert(s.rush&&level.number>=4&&s.phase==='playing'&&s.rush.until<=s.elapsedMs&&s.lastMatchAt!==null&&
+      object(r)&&integer(r.chain)&&r.chain<s.combo&&Array.isArray(r.tiles)&&r.tiles.length>0&&
+      new Set(r.tiles).size===r.tiles.length&&r.tiles.every((i:unknown)=>
+        integer(i)&&i<initial.cells.length&&isExposed(s.board as RunState['board'],i)));
+  }
+  if(s.tail!==undefined)assert(s.rush&&Array.isArray(s.tail)&&s.tail.every(cat)&&s.tail.length>0&&
+    s.tail.length<=s.combo&&s.tail.length*2+counts.reduce((a,b)=>a+b,0)<=6);
+  if(s.relayPoints!==undefined)assert(s.rush&&level.number>=4&&integer(s.relayPoints)&&
+    s.relayPoints%100===0&&s.relayPoints<=Math.min(s.score,300*(s.matchCount-1)));
   assert(s.toolSchedule===undefined||s.toolSchedule===1&&level.number>=73);
   if(s.craft!==undefined){
     const k=craftFor(level),c=s.craft;

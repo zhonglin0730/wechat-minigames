@@ -203,7 +203,7 @@ export function findPath(board: Board, a: number, b: number): LinkPath | null {
   return route(board, a, b, board.layout ? contextFor(board) : undefined);
 }
 
-function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false): LegalPair[] {
+function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false, touching?:readonly number[]): LegalPair[] {
   const groups: number[][] = Array.from({ length: 8 }, () => []);
   board.cells.forEach((cat, index) => {
     if (cat !== null && isExposed(board, index)) groups[ignoreCats ? 0 : cat].push(index);
@@ -211,6 +211,7 @@ function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false): LegalPair
   const context = board.layout ? contextFor(board) : undefined;
   const pairs: LegalPair[] = [];
   for (const group of groups) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
+    if(touching&&!touching.includes(group[i])&&!touching.includes(group[j]))continue;
     const path = route(board, group[i], group[j], context,firstOnly);
     if (path) {
       pairs.push({ a: group[i], b: group[j], path });
@@ -221,6 +222,9 @@ function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false): LegalPair
 }
 
 export function hasLegalPair(board: Board): boolean { return pairsFor(board,false,true).length>0; }
+export function hasLinkFrom(board: Board, touching:readonly number[]): boolean {
+  return pairsFor(board,false,true,touching).length>0;
+}
 export function legalPairs(board: Board): LegalPair[] { return pairsFor(board, false); }
 
 // Once we see a pair, optimistically release all current and future faces

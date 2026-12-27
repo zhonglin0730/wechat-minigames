@@ -1,7 +1,7 @@
 import {eyelids} from './eyelids.ts';
 import {livingCover} from './cover-idle.ts';
 import {actionCat} from './cat-acting.ts';
-import {halo,petPose} from './room-life.ts';
+import {glint,halo,petPose} from './room-life.ts';
 import {roomKeys} from '../platform/assets.ts';
 import { catFace, cut, material, text } from './paint.ts';
 import type { CatId } from '../core/types.ts';
@@ -191,6 +191,18 @@ function coverTile(c:Brush,art:Art,id:CatId,x:number,y:number,size:number,angle:
   c.restore();
 }
 
+// The same two cards stay on the sill once the full portrait arrives.
+function coverPair(c:Brush,art:Art,id:CatId,ax:number,ay:number,bx:number,by:number,size:number){
+  const bend=ax+(bx-ax)*.59;
+  c.save();
+  c.lineJoin='round';c.beginPath();c.moveTo(ax,ay);c.lineTo(bend,ay);
+  c.lineTo(bend,by);c.lineTo(bx,by);
+  c.shadowColor='#ffaa3c';c.shadowBlur=12;c.strokeStyle='#ffb351c7';c.lineWidth=6;c.stroke();
+  c.shadowBlur=0;c.strokeStyle='#fff2bb';c.lineWidth=2.8;c.stroke();c.restore();
+  coverTile(c,art,id,ax,ay,size*.90,-.08);
+  coverTile(c,art,id,bx,by,size,.085);
+}
+
 // Cat scale, centre, paw line and the point its eyes follow, in CatId order.
 const coverPoses=[
   [.88,.51,.90,0,0], [.87,.49,.89,.81,.76], [.90,.48,.89,.88,.43], [.88,.49,.89,.88,.5],
@@ -217,6 +229,32 @@ export function coverCompanion(c:Brush,art:Art,id:CatId,width:number,headY:numbe
   const size=Math.min(width*widthRatio,(sill-headY)*(id===0?1.15:1.28));
   const center=width*centerRatio;
   if(size<=0)return;
+  const portrait=id?art.courtyardCats:art.courtyardOrange;
+  const pet=petPose(id,age,still);
+  if(!portrait&&(id!==0||!art.windowOrange)){
+    // Only the board atlas is guaranteed at first paint. Give the faces a
+    // pair of real paper tiles instead of stretching a head into a body.
+    const r=Math.min(width*.39,(labelY-headY)*.42),t=still?0:clock/680;
+    c.save();c.translate(width/2,(headY+labelY)/2-5);
+    halo(c,0,0,r*1.45,'#bd733e');
+    c.save();
+    c.beginPath();c.arc(0,0,r,0,Math.PI*2);
+    const light=c.createLinearGradient(0,-r,0,r);
+    light.addColorStop(0,'#1b394f');light.addColorStop(.62,'#a46046');light.addColorStop(1,'#f9bb60');
+    c.fillStyle=light;c.fill();
+    c.strokeStyle='#ebbf7d';c.lineWidth=1.5;c.stroke();c.clip();
+    material(c,art,{x:-r,y:-r,w:r*2,h:r*2},1,.11);
+    halo(c,-r*.25,r*.54,r*.65);
+    c.restore();
+    c.beginPath();c.arc(0,0,r+5,0,Math.PI*2);c.strokeStyle='#edc18567';c.lineWidth=1;c.stroke();
+    for(const [x,y,d] of [[-.17,-.71,5],[.21,-.45,3],[-.62,.39,5],[.47,.76,6],[-.32,-.61,3]]){
+      glint(c,r*x,r*y,d+Math.sin(t+x*5));
+    }
+    butterfly(c,r*.57,r*-.55+3*Math.sin(t),t);
+    c.translate(pet.x*.4,pet.y*.4);c.rotate(pet.angle);c.scale(pet.size,pet.size);
+    coverPair(c,art,id,-r*.59,-r*.2,r*.57,r*.21,r*.84);
+    c.restore();return;
+  }
   c.save();
   const footprint=size*(id===1||id===5?.28:.39);
   const shadowY=id===0?sill-3:sill+size*(.91-feet);
@@ -224,28 +262,18 @@ export function coverCompanion(c:Brush,art:Art,id:CatId,width:number,headY:numbe
     c.beginPath();c.ellipse(center,shadowY,footprint*span,size*.045*span,0,0,Math.PI*2);
     c.fillStyle=ink;c.fill();
   }
-  const pet=petPose(id,age,still);
   c.translate(center+pet.x,sill+pet.y);c.rotate(pet.angle*.45);c.scale(pet.size,pet.size);c.translate(-center,-sill);
   c.shadowColor='#42240a90';c.shadowOffsetY=4;c.shadowBlur=7;
   const x=center-size/2,y=sill-size*feet;
   const reach=Math.min(sill-headY,width*.68)/(id===7?1.17:1);
   if(!actionCat(c,art,id,{x:center-reach/2,y:sill-reach,w:reach,h:reach},age/1680,still)){
-    const portrait=id?art.courtyardCats:art.courtyardOrange;
     if(portrait)livingCover(c,portrait,id,x,y,size,still||age<2300?0:clock);
     else courtyardCat(c,art,id,{x,y,w:size,h:size});
   }
   c.restore();
   const tileSize=Math.min(width*.181,76),drop=Math.min(width*.067,30,(labelY-sill)*.17);
-  const b={x:width*.735,y:Math.min(sill+width*.16,labelY-tileSize*.41-13)};
-  const a={x:width*.327,y:b.y-drop};
-  const bend=a.x+(b.x-a.x)*.59;
-  c.save();
-  c.lineJoin='round';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(bend,a.y);
-  c.lineTo(bend,b.y);c.lineTo(b.x,b.y);
-  c.shadowColor='#ffaa3c';c.shadowBlur=12;c.strokeStyle='#ffb351c7';c.lineWidth=6;c.stroke();
-  c.shadowBlur=0;c.strokeStyle='#fff2bb';c.lineWidth=2.8;c.stroke();c.restore();
-  coverTile(c,art,id,a.x,a.y,tileSize*.90,-.08);
-  coverTile(c,art,id,b.x,b.y,tileSize,.085);
+  const yPair=Math.min(sill+width*.16,labelY-tileSize*.41-13);
+  coverPair(c,art,id,width*.327,yPair-drop,width*.735,yPair,tileSize);
   if(id){
     const time=still?0:clock/410;
     const t=still||age>=1680?0:Math.sin(Math.PI*age/1680)**2;

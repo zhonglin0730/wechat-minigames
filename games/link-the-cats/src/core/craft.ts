@@ -1,4 +1,4 @@
-import type {ActionResult,Board,CatId,LevelDefinition,RunState} from './types.ts';
+import type {ActionResult,Board,CatId,LevelDefinition,RunState,TilePlacement} from './types.ts';
 
 export const CRAFT_SCORE=300;
 const stages=[[10,74,82],[14,19,90],[26,31,106],[38,43,114],[52,58,122],[63,69,138]];
@@ -10,6 +10,11 @@ export function craftFor(level:LevelDefinition){
 export function completed(k:number,m:number){
   return m===[0,2,7,3,2,1,7][k]&&!!k;
 }
+export const leftWindow=(board:Board,id:number)=>board.layout![id].x+.5<board.cols/2;
+export function starMark(a:TilePlacement,b:TilePlacement){
+  const x=Math.abs(a.x-b.x)>=3,y=Math.abs(a.y-b.y)>=3;
+  return x&&y?4:x?1:y?2:0;
+}
 // Preview and actual play use the same post-removal board, before any finisher.
 export function nextCraft(k:number,prior:RunState['craft'],board:Board,
   r:Pick<ActionResult,'a'|'b'|'cat'|'path'|'revealed'>){
@@ -19,7 +24,7 @@ export function nextCraft(k:number,prior:RunState['craft'],board:Board,
   const a=r.a!,b=r.b!,path=r.path!,cat=r.cat!;
   switch(k){
     case 1:{
-      const left=(r.revealed??[]).filter(i=>layout[i].x+.5<board.cols/2).length;
+      const left=(r.revealed??[]).filter(i=>leftWindow(board,i)).length;
       if(left>0&&left<r.revealed!.length)craft.marks++;
       break;
     }
@@ -44,13 +49,7 @@ export function nextCraft(k:number,prior:RunState['craft'],board:Board,
       craft.tea=last!==undefined&&last!==cat&&remains(last)?[last,cat]:remains(cat)?[cat]:[];
       break;
     }
-    case 6:{
-      const dx=Math.abs(layout[a].x-layout[b].x),dy=Math.abs(layout[a].y-layout[b].y);
-      if(dx>=3&&dy>=3)craft.marks|=4;
-      else if(dx>=3)craft.marks|=1;
-      else if(dy>=3)craft.marks|=2;
-      break;
-    }
+    case 6:craft.marks|=starMark(layout[a],layout[b]);break;
   }
   return craft;
 }

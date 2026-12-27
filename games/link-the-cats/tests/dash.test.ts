@@ -54,6 +54,12 @@ test('阿狸分身数跟随实际消牌，活动猫脸留空，画完后跑道�
     assert.equal(stack.length,0);
   }
 });
+test('上沿起跑、掉头和退场时，猫耳与翘尾留在连击栏下方',()=>{
+  for(let t=0;t<8430;t+=7){
+    const p=dashPose(tray,t,false,8000,Infinity,[]);
+    assert.ok(p.y-34*p.size>=tray.y-65-1e-6);
+  }
+});
 test('短窗的暴走沿着最后一排和按钮之间跑，扑牌仍是原来的大小',()=>{
   for(const gap of [14,17,33]){
     const rail={...tray,footer:tray.y+tray.h+gap};

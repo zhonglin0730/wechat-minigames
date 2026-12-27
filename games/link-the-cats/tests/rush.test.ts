@@ -141,7 +141,9 @@ for(const id of ['2','3','4','7','11','12','27','33','35','39','46','50','67','j
         const guarded=before.rush?.guard==='ready';
         assert.equal(!!result.guarded,guarded);
         if(guarded)assert.notEqual(state.rush?.guard,'ready');
-        assert.equal(state.score-before.score,manual*(hot?200:100)+100*(result.finishes?.length??0)+
+        const link=before.relay?.tiles.some(i=>i===pair.a||i===pair.b)?before.relay.chain+1:0;
+        assert.equal(result.relay??0,link);
+        assert.equal(state.score-before.score,100*Math.min(link,3)+manual*(hot?200:100)+100*(result.finishes?.length??0)+
           (result.blast?500:0)+(guarded?GUARD_SCORE:0));
 
         assert.equal(tileCount(state.board)+2*state.matchCount,initial);

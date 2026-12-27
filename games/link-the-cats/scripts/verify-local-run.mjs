@@ -9,15 +9,17 @@ import {craftFor,completed,nextCraft} from '../src/core/craft.ts';
 
 const url=new URL(process.argv[2]??'http://127.0.0.1:5190/');
 assert.ok(['127.0.0.1','localhost'].includes(url.hostname)&&url.pathname==='/'&&!url.search,'本地首页起步');
-const paced=process.argv.includes('--paced');
-const out=resolve(import.meta.dirname,paced?'../artifacts/local-paced':'../artifacts/local-run');
+const chaseRelay=process.argv.includes('--relay');
+const paced=chaseRelay||process.argv.includes('--paced');
+const out=resolve(import.meta.dirname,chaseRelay?'../artifacts/local-relay':paced?'../artifacts/local-paced':'../artifacts/local-run');
 await mkdir(out,{recursive:true});
 const bytes=await readFile(resolve(import.meta.dirname,'../dist/game.js'));
 const hash=createHash('sha256').update(bytes).digest('hex');
 const report={sha256:hash,viewport:[320,568],kind:'本地 Chrome 触屏模拟，同一空档连续通关，不用道具或提示',passed:false,levels:[],album:[],rooms:[],cats:[],restores:[],errors:[]};
 if(paced){
   report.viewport=[390,844];
-  report.kind='本地 Chrome 触屏模拟，模拟找牌时钟，优先章挑战，同一空档，不用道具或提示';
+  report.kind=chaseRelay?'本地 Chrome 触屏模拟，变速追绿角，同一空档，不用道具或提示':
+    '本地 Chrome 触屏模拟，模拟找牌时钟，优先章挑战，同一空档，不用道具或提示';
 }
 const browser=await chromium.launch({args:process.argv.includes('--software')?['--disable-gpu']:[],executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const [width,height]=report.viewport;
@@ -40,9 +42,10 @@ const frame=(ms=0)=>page.evaluate(ms=>new Promise(r=>{
 const rest=ms=>paced?frame(ms):page.waitForTimeout(ms);
 const shot=name=>page.screenshot({path:resolve(out,name+'.png')});
 async function open(){
-  const script=page.waitForResponse(r=>r.url()===url.origin+'/game.js');
-  await page.goto(url.href);
-  const response=await script;
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>r.url()===url.origin+'/game.js'),
+    page.goto(url.href)
+  ]);
   if(response.status()===304)assert.ok(report.loaded,'仅允许复用已核实的脚本');
   else {assert.ok((await response.body()).equals(bytes),'浏览器构建与本地一致');report.loaded=true;}
   await page.waitForFunction(()=>window.__linkGame?.controls.length);
@@ -63,6 +66,8 @@ async function resume(n,run){
   const saved=(await info()).run;
   assert.equal(saved.phase,'paused');assert.equal(saved.runId,run.runId);
   assert.deepEqual(saved.board,run.board);assert.equal(saved.score,run.score);
+  assert.equal(saved.relayPoints,run.relayPoints);
+  assert.equal(saved.relay,undefined,'暂停后不能复用旧牌角');
   assert.equal(saved.goalMask??0,run.goalMask??0);
   assert.deepEqual(saved.craft,run.craft);
   assert.equal(saved.rush?.guard,run.rush?.guard);
@@ -91,7 +96,14 @@ function choose(run,craft,random){
     }
     return {p,score};
   });
-  return scored.sort((a,b)=>b.score-a.score)[0]?.p;
+  scored.sort((a,b)=>b.score-a.score);
+  if(chaseRelay&&run.relay){
+    const {tiles}=run.relay;
+    const move=scored.find(({p})=>tiles.includes(p.a)||tiles.includes(p.b));
+    assert.ok(move,'第 '+run.levelId+' 关没有可连的绿角牌 '+tiles);
+    return move.p;
+  }
+  return scored[0]?.p;
 }
 async function play(n){
   let s=await info();
@@ -99,6 +111,7 @@ async function play(n){
   const cards=tileCount(s.run.board);
   const craft=craftFor(getLevel(idFor(n)));
   const random=randomFrom(7351+n);
+  let links=0,points=0,longest=0,streak=0;
   if(craft||[4,12,67,73,84,140].includes(n))await shot('begin-'+n);
   turns:for(let i=0;i<cards/2&&s.run.phase!=='won';i++){
     const before=s.run.matchCount-(s.run.rush?.total??0);
@@ -120,6 +133,7 @@ async function play(n){
     }
     const pair=choose(s.run,craft,random);
     assert.ok(pair,'第 '+n+' 关没有合法配对');
+    const relay=s.run.relay;
     for(const j of [pair.a,pair.b]){
       const c=s.controls.find(c=>c.id==='tile-'+j);
       assert.ok(c&&!c.disabled);
@@ -146,6 +160,16 @@ async function play(n){
     }
     await frame(paced?95:0);s=await info();
     assert.equal(s.run.matchCount-(s.run.rush?.total??0),before+1,'第 '+n+' 关手消计数');
+    if(chaseRelay){
+      if(relay){
+        assert.equal(relay.chain,streak,'第 '+n+' 关接力次数');
+        links++;
+        streak++;
+        longest=Math.max(longest,streak);
+        points+=Math.min(3,streak)*100;
+      }else streak=0;
+      assert.equal(s.run.relayPoints??0,points,'第 '+n+' 关第 '+(before+1)+' 手接力得分');
+    }
   }
   assert.equal(s.run.matchCount,cards/2);
   assert.equal(s.screen,'result');assert.equal(s.run.phase,'won');
@@ -155,6 +179,7 @@ async function play(n){
   assert.equal(s.progress.owned.length,n<20?1:n<40?2:Math.floor((n-1)/20)+1);
   report.levels.push({n,cards,pairs:s.run.matchCount,shuffles:s.run.shuffleCount,paw:!!s.run.paw,
     hand:s.run.matchCount-(s.run.rush?.total??0),assists:s.run.rush?.total??0,rounds:s.run.rush?.rounds??0,
+    ...(chaseRelay?{links,points,longest}:{}),
     elapsed:s.run.elapsedMs,remaining:s.run.remainingMs,
     ...(craft?{craft,marks:s.run.craft?.marks,done:completed(craft,s.run.craft?.marks)}:{})});
   if(craft)assert.ok(s.run.craft,'章节玩法未启动 '+n);
@@ -249,6 +274,10 @@ try{
     if(n%10===0||n===1||n===72)console.log('通关',n);
   }
   await tap('home');await open();
+  if(chaseRelay){
+    assert.ok(report.levels.slice(0,3).every(x=>x.links===0));
+    assert.ok(report.levels.some(x=>x.longest>=3),'未覆盖第三棒封顶');
+  }
   const end=(await info()).progress;
   assert.equal(end.owned.length,8);assert.equal(Object.keys(end.records).length,140);
   assert.equal(end.growth.journeyCleared,68);

@@ -51,11 +51,11 @@ function dot(c:Brush,x:number,y:number,r:number,color:string){
   c.beginPath();c.arc(x,y,r,0,2*pi);c.fillStyle=color;c.fill();
 }
 export function glint(c:Brush,x:number,y:number,r:number){
-  c.beginPath();
-  for(let i=0;i<8;i++){
-    const a=i*pi/4,d=i%2?r*.22:r;
-    c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d);
-  }
+  // Same four-point cutout at every size. Only the inset changes with r.
+  const d=.22*Math.SQRT1_2*r;
+  c.beginPath();c.moveTo(x+r,y);c.lineTo(x+d,y+d);
+  c.lineTo(x,y+r);c.lineTo(x-d,y+d);c.lineTo(x-r,y);
+  c.lineTo(x-d,y-d);c.lineTo(x,y-r);c.lineTo(x+d,y-d);
   c.fillStyle='#fff2bd';c.fill();
 }
 export function petDetail(c:Brush,cat:CatId,age:number,x:number,y:number,reduced:boolean){

@@ -1,8 +1,9 @@
 import {pawTask,trackPaw} from './paw.ts';
+import {relayBonus} from './tempo.ts';
 import {completed,craftFor,nextCraft,playCraft,protectedCraftTiles} from './craft.ts';
 import {assistCheck,finishPairs} from './finisher.ts';
 import type { ActionResult, Board, CatId, LegalPair, LevelDefinition, LinkGame, LinkPath, RunState, StageGoal, ToolKind } from './types.ts';
-import { canUnstack, copyBoard, findPath, hasLegalPair, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
+import { canUnstack, copyBoard, findPath, hasLegalPair, hasLinkFrom, isExposed, puzzleTargets, legalPairs, removePair, shuffleBoard, solve, tileCount } from './board.ts';
 
 export const STAGE_TRANSITION_MS = 800;
 export const RESHUFFLE_MS = 500;
@@ -107,6 +108,8 @@ function helpPair(board:Board,level:LevelDefinition,cat:CatId,selected:number|nu
 
 function clone(state: RunState): RunState {
   return { ...state, board: copyBoard(state.board), hintsUsed: [...state.hintsUsed],
+    ...(state.relay?{relay:{...state.relay,tiles:[...state.relay.tiles]}}:{}),
+    ...(state.tail?{tail:[...state.tail]}:{}),
     ...(state.craft?{craft:{...state.craft,...(state.craft.dew?{dew:state.craft.dew.slice()}:{}),
       ...(state.craft.tea?{tea:state.craft.tea.slice()}:{})}}:{}),
     ...(state.rush?{rush:{...state.rush}}:{}) };
@@ -273,7 +276,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   recordGoal();
   let blockedAnchor:number|null=null;
   const changed = () => { state.revision++;blockedAnchor=null; };
-  const clearCombo = () => { state.combo = 0; state.lastMatchAt = null; };
+  const clearCombo = () => { state.combo = 0; state.lastMatchAt = null; delete state.relay; delete state.tail; };
   // A missed wave and its late finisher share one guard. Never change the timer or the deal.
   function settleGuard(){
     if(rush?.guard==='waiting'&&state.elapsedMs>=rush.until&&!lastChance(state))rush.guard='ready';
@@ -281,6 +284,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   function reshuffleIfNeeded(): boolean {
     if (!remaining(state.board) || hasLegalPair(state.board)) return false;
     state.shuffleCount++;
+    delete state.relay;
     state.board = shuffleBoard(state.board, runSeed(state.runId, state.stageIndex, state.shuffleCount),
       level.stages[state.stageIndex].board, level.stages[state.stageIndex].witness).board;
     recordGoal();
@@ -296,7 +300,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   function recordReveal(tiles?:number[]){
     if(tiles&&tiles.length>(state.peakReveal??0))state.peakReveal=tiles.length;
   }
-  function settleRemoval(covered: number[],path?:LinkPath) {
+  function settleRemoval(covered: number[],path?:LinkPath,chain?:number) {
     const priorGoal = state.goalMask;
     // A fallback shuffle can repopulate a slot that was just cleared.
     recordGoal();
@@ -304,8 +308,16 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
     if (!remaining(state.board)) {
       if (state.stageIndex === level.stages.length - 1) state.phase = 'won';
       else { state.phase = 'transition'; state.transitionRemainingMs = STAGE_TRANSITION_MS; }
-    } else shuffled = reshuffleIfNeeded();
-    const revealed = shuffled ? [] : covered.filter(id => isExposed(state.board, id));
+    }
+    let revealed=covered.filter(id=>isExposed(state.board,id));
+    // A playable relay is also proof that this board is live. Only test the
+    // group, never identify which of the new faces has a route to a partner.
+    if(chain!==undefined&&revealed.length&&hasLinkFrom(state.board,revealed)){
+      state.relay={tiles:[...revealed],chain};
+    }else if(reshuffleIfNeeded()){
+      shuffled=true;
+      revealed=[];
+    }
     if (revealed.length > (state.bestReveal ?? 0)) state.bestReveal = revealed.length;
     changed();
     trackPaw(level,state,path);
@@ -417,15 +429,27 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       state.lastMatchAt = state.elapsedMs;
       state.score += (hot?200:100) * state.combo;
       state.matchCount++;
-      const settled=settleRemoval(covered,path);
+      // Score the previous face IDs before a deadlock can refill their slots.
+      const prior=state.relay;
+      const relay=withRush&&prior&&state.combo>1&&(prior.tiles.includes(a)||prior.tiles.includes(index))?prior.chain+1:0;
+      delete state.relay;
+      const late=lastChance(state);
+      const canRelay=withRush&&rush&&level.number>=4&&!hot&&!late;
+      const settled=settleRemoval(covered,path,canRelay?relay:undefined);
       const result:ActionResult={kind:'matched',a,b:index,cat,path,...settled,...(bellFound?{bellFound:true}:{})};
       if(guarded)result.guarded=true;
       if(craft)playCraft(craft,state,result);
       // Only live touches build energy. Solvers and replay witnesses stay manual.
       if(!withRush||!rush){recordReveal(result.revealed);return result}
       state.rush=rush;
+      if(relay){
+        const bonus=relayBonus(relay);
+        state.score+=bonus;
+        state.relayPoints=(state.relayPoints??0)+bonus;
+        result.relay=relay;
+      }
+      if(level.number>1&&tileCount(board)<6)(state.tail??=[]).push(cat);
       const now=state.elapsedMs;
-      const late=lastChance(state);
       if(late)rush.need=2;
       const need=rush.need??5;
       if((hot||late)&&rules.power>1&&rush.steps<need&&++rush.steps===need){
@@ -465,6 +489,7 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
           rush.rounds=(rush.rounds??0)+1;
           if(rules.power>1)rush.guard='waiting';
           rush.cap=rush.until=now+RUSH_START_MS;result.frenzy=true;
+          delete state.relay;
         }
       }
       return result;
@@ -479,6 +504,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const covered = coveredTiles(board);
       for (const id of removed) board.cells[id] = null;
       state.toolUsed = true;
+      delete state.relay;
+      delete state.tail;
       state.selected = null;
       state.matchCount += removed.length / 2;
       state.score += removed.length * 50;

@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {campaignLevels,getLevel,journeyLevels} from '../src/content/levels.ts';
 import {createGame,GUARD_SCORE} from '../src/core/game.ts';
 import {craftFor,completed,protectedCraftTiles,CRAFT_SCORE} from '../src/core/craft.ts';
-import {legalPairs,randomFrom,tileCount} from '../src/core/board.ts';
+import {isExposed,legalPairs,randomFrom,tileCount} from '../src/core/board.ts';
 import {pawTask} from '../src/core/paw.ts';
 import {validateRun} from '../src/platform/store.ts';
+import {craftHint} from '../src/render/craft.ts';
 
 function blindAlley(){
   const g=createGame(getLevel('4')!,'ltc-1');
@@ -65,6 +66,21 @@ test('护连爪等补扑窗口结束，补扑消牌或普通帮消有收益后�
   assert.ok(regular.rush!.assists);assert.equal(regular.rush!.guard,undefined);
 });
 
+test('第 63 关只提示还凑得出的星形，被盖的同款仍有机会',()=>{
+  const s=createGame(getLevel('63')!,'ltc-1').state;
+  const original=s.board.cells;
+  const keep=(ids:number[])=>{s.board.cells=original.map((cat,i)=>ids.includes(i)?cat:null);};
+  // 两条实玩路径都已点亮横、竖两星。后一盘的 9 和 19 还能斜跨三格。
+  s.craft={marks:3};
+  keep([3,8,12,15,16,23,24,31,32,33,38,40,42,43,45,57]);
+  assert.equal(craftHint(6,s,[]),'暂时连不出新星，接着清盘');
+  keep([3,6,8,9,12,16,18,19,23,24,26,28,32,36,37,40,41,56,57,66]);
+  assert.equal(isExposed(s.board,19),false);
+  assert.equal(s.board.cells[19],s.board.cells[9]);
+  assert.match(craftHint(6,s,[]),/^斜星/);
+  s.craft.marks=7;assert.equal(craftHint(6,s,[]),'');
+});
+
 test('六章提示能推进时优先推进，预测不代打、不扣牌、不提前发奖',()=>{
   const cases:[number,number[],number][]=[
     [10,[50,52,40,53],2],[14,[],1],[14,[55,59],3],[19,[56,60],1],[31,[],3],
@@ -110,7 +126,10 @@ test('章节只占用空白关，手消只领一次，旧档、道具和猫咪�
         for(const f of hit.finishes??[])assert.ok(!protectedCraftTiles(s).some(id=>f.a===id||f.b===id));
         if(hit.crafted)paid++;
         const hot=(at.rush?.until??0)>at.elapsedMs;
-        assert.equal(s.score-at.score,s.combo*(hot?200:100)+(hit.blast?500:0)+(hit.finishes?.length??0)*100+
+        if(hot||hit.frenzy||hit.shuffled)assert.equal(s.relay,undefined);
+        const link=at.relay?.tiles.some(i=>i===p.a||i===p.b)?at.relay.chain+1:0;
+        assert.equal(hit.relay??0,link);
+        assert.equal(s.score-at.score,100*Math.min(link,3)+s.combo*(hot?200:100)+(hit.blast?500:0)+(hit.finishes?.length??0)*100+
           (hit.guarded?GUARD_SCORE:0)+(hit.crafted?CRAFT_SCORE:0));
         if(s.matchCount===1||hit.craftStep||hit.shuffled)validateRun(g.snapshot());
         if(seed===1&&s.matchCount===1){

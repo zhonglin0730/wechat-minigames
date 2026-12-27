@@ -219,11 +219,21 @@ function setPixels(rect:DOMRect,ratio:number){
   c.setTransform(dpr,0,0,dpr,0,0);
   slowFrames=lastFrame=0;
 }
+let lastSize='';
 function resize(){
+  if(!app)return;
   const rect=canvas.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return;
   const style=getComputedStyle(document.documentElement);
-  if(app&&!app.resize(rect.width,rect.height,Math.max(12,parseFloat(style.getPropertyValue('--safe-top'))||0),Math.max(12,parseFloat(style.getPropertyValue('--safe-bottom'))||0)))return;
+  const inset=(side:string)=>Math.max(12,parseFloat(style.getPropertyValue('--safe-'+side))||0);
+  const top=inset('top'),bottom=inset('bottom');
+  const size=[rect.width,rect.height,top,bottom,devicePixelRatio].join('/');
+  if(size===lastSize||!app.resize(rect.width,rect.height,top,bottom))return;
+  const repaint=!!lastSize;
+  lastSize=size;
   setPixels(rect,Math.min(devicePixelRatio||1,2));
+  // ResizeObserver can run after the frame has painted. Resizing erases the
+  // bitmap, so draw the new hit areas and the new pixels together.
+  if(repaint){app.draw(performance.now());update();}
 }
 function loadImage(key:ArtKey,blocking:boolean,attempt:number):Promise<HTMLImageElement>{
   const cached=images.get(key);
@@ -231,7 +241,10 @@ function loadImage(key:ArtKey,blocking:boolean,attempt:number):Promise<HTMLImage
   return new Promise((resolve,reject)=>{
     const image=new Image();
     let settled=false;
-    image.fetchPriority=blocking?'high':'low';
+    // The two board sheets arrive first. On the home route, finish the
+    // companion and its lettering ahead of the optional room collection.
+    const cover=!preview&&!roomPreview&&!rosterPreview&&(key.startsWith('courtyard')||key==='homeInk');
+    image.fetchPriority=blocking||cover?'high':'low';
     const timeout=window.setTimeout(()=>fail(),blocking?8000:25000);
     function finish(){
       if(settled)return false;

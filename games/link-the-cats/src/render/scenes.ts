@@ -1,5 +1,6 @@
 // 微信随纸艺分包加载，Web 直接使用同一组绘制函数。
 import {contact,roomAir} from './room-air.ts';
+import {coverCompanion} from './courtyard.ts';
 import {paintPrize,paintLevelProp,propRect} from './room-decor.ts';
 import { basketPosition, basketTravelMs, curtainMs, paintWindowCompanion, paintWindowSunlight, plantSniffPose, sniffMs, windChimeMs, windChimePose } from './home-window.ts';
 import { flowerpotBounds, paintRoomDecor, paintSleepBasketBack, paintSleepBasketFront, paintWindChime, paintWindowCurtain, paintWindowFlowerpot, sleepBasketBounds, windowLayout } from './room-decor.ts';
@@ -14,6 +15,7 @@ import {craftNames,craftHint,craftTip,craftToast,craftMeter,dewDrop} from './cra
 import {craftDuration,craftTrail,craftProp,craftDuet} from './craft-show.ts';
 import {burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak} from './match-feel.ts';
 export const scenes={
+  coverCompanion,
   rushRail,pawStrike,actionCat,burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak,
   contact,roomAir,sunbeam,sunMeter,
   craftNames,craftHint,craftTip,craftToast,craftMeter,dewDrop,

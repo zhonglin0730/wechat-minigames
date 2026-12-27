@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {completed} from '../src/core/craft.ts';
-import {legalPairs,randomFrom} from '../src/core/board.ts';
+import {isExposed,legalPairs,randomFrom} from '../src/core/board.ts';
 import {campaignLevels} from '../src/content/levels.ts';
 import {createGame} from '../src/core/game.ts';
 
@@ -74,6 +74,30 @@ try{
     await tap('tile-'+a,delay);assert.equal((await run()).selected,a);
     await tap('tile-'+b,70);
   }
+  // These two openings finish the challenge before or on the first rush.
+  // Derive the points from the visible board changes, independently of the score.
+  async function playOpening(route,shots){
+    let before=await run(),fresh=[],chain=0,points=0;
+    for(const [j,[a,b]] of route.entries()){
+      await link(a,b);
+      const after=await run();
+      chain=fresh.includes(a)||fresh.includes(b)?chain+1:0;
+      points+=Math.min(chain,3)*100;
+      assert.equal(after.relayPoints??0,points,'第 '+after.levelId+' 关第 '+(j+1)+' 手接力');
+      fresh=after.shuffleCount!==before.shuffleCount?[]:after.board.cells.flatMap((cat,i)=>
+        cat!==null&&!isExposed(before.board,i)&&isExposed(after.board,i)?[i]:[]);
+      before=after;
+      if(shots){
+        await step(250);
+        if(j===0||j===route.length-2)await shot(shots+'-step-'+j);
+        if(j<route.length-1)await step(1650);
+      }
+    }
+    const current=await run();
+    assert.equal(current.matchCount,route.length);
+    assert.equal(current.score,50*route.length*(route.length+1)+300+points);
+    return current;
+  }
   async function continueToWin(n){
     let hand=0;
     for(;hand<70;){
@@ -94,6 +118,13 @@ try{
     return hand;
   }
   try{
+    await open(10);
+    for(const [a,b] of [[42,51],[43,13],[31,54],[50,52],[49,53],[41,55],[45,47],[28,35]])await link(a,b);
+    await step(1750);
+    assert.equal((await run()).craft.marks,1);
+    const cue='右边已揭完，接着清盘';
+    assert.ok(await page.evaluate(text=>window.labels.has(text)&&document.getElementById('status').textContent===text,cue));
+    await shot('10-right-clear');
     await open(4);
     for(const [a,b] of [[30,31],[18,26],[2,4],[12,23],[0,3],[5,6],[1,11]])await link(a,b);
     const s=await run();assert.equal(s.rush.rounds,1);
@@ -116,20 +147,12 @@ try{
     for(const [i,{n,chapter,route}] of routes.entries()){
       if(width!==320&&i!==routes.findIndex(r=>r.chapter===chapter))continue;
       await open(n,width===320?i%8:0);await shot(n+'-start');
-      for(const [j,[a,b]] of route.entries()){
-        await link(a,b);
-        await step(250);
-        if(j===0||j===route.length-2)await shot(n+'-step-'+j);
-        if(j<route.length-1)await step(1650);
-      }
-      const current=await run();
+      const current=await playOpening(route,n);
       assert.ok(completed(chapter,current.craft?.marks),'未完成 '+n);
-      assert.equal(current.score,50*route.length*(route.length+1)+300);
-      assert.equal(current.matchCount,route.length);
       const labels=await page.evaluate(()=>[...window.labels]);
-      assert.equal(labels.filter(t=>String(t).includes('+300')).length,1,n+' '+labels.join('/'));
+      assert.ok(labels.includes('+300'),n+' '+labels.join('/'));
       await shot(n+'-earned');
-      const item={n,width,cat:width===320?i%8:0,score:current.score,marks:current.craft.marks};
+      const item={n,width,cat:width===320?i%8:0,score:current.score,relay:current.relayPoints??0,marks:current.craft.marks};
       report.cases.push(item);
       if(width===390){
         let age=320;
@@ -175,11 +198,9 @@ try{
       if(width===1440||i!==routes.findIndex(r=>r.chapter===chapter))continue;
       await open(n,chapter);
       const opening=rushRoute(n);
-      for(const [a,b] of opening)await link(a,b);
-      const simultaneous=await run();
+      const simultaneous=await playOpening(opening);
       assert.equal(simultaneous.rush.rounds,1);
       assert.ok(completed(chapter,simultaneous.craft?.marks));
-      assert.equal(simultaneous.score,50*opening.length*(opening.length+1)+300);
       await step(340);await shot(n+'-dash');
       const {a,b}=legalPairs((await run()).board)[0];
       await link(a,b,90);

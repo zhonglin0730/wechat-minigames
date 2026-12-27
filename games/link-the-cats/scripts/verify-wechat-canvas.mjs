@@ -136,10 +136,19 @@ try{
     assert.equal(earned.score,900);
     assert.ok(await page.evaluate(()=>sim.text.some(t=>t.includes('回甘茶泡好'))));
     await shot('tea');
-    const next=legalPairs(earned.board)[0];
-    await touchTile(next.a);await touchTile(next.b);
-    assert.equal((await read()).active.matchCount,4);
-    report.checks.push({width,height,firstPair:true,retry:true,hidePaused:true,originalBoard:true,level140Tools:true,teaAndNextMatch:true});
+    // Keep matching through the tea animation. The first extra hand lifts 48.
+    const points=[];
+    for(const [a,b,total] of [[9,72,1300],[48,53,1900],[20,73,2700],[16,52,3700],[14,75,4800]]){
+      await touchTile(a);await touchTile(b);
+      const hand=(await read()).active;
+      assert.equal(hand.matchCount,points.length+4);
+      assert.equal(hand.score,total);
+      points.push(hand.relayPoints??0);
+      if(a===48)await shot('relay');
+    }
+    assert.deepEqual(points,[0,100,300,600,900]);
+    assert.ok(await page.evaluate(()=>sim.text.some(t=>/接力.*\+300/.test(t))));
+    report.checks.push({width,height,firstPair:true,retry:true,hidePaused:true,originalBoard:true,level140Tools:true,teaAndNextMatch:true,relayPoints:points});
     await page.close();
   }
   assert.deepEqual(report.errors,[]);report.passed=true;
