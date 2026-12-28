@@ -29,10 +29,15 @@ async function makeProgress(page,url){
   const pair=legalPairs((await run(page)).board)[0];
   await tap(page,'tile-'+pair.a);
   await tap(page,'tile-'+pair.b);
-  await page.waitForFunction(()=>window.__linkGame.run.matchCount===1);
+  // The first cat can catch a pair while the next navigation is in flight.
+  // Freeze the exact position used to check the transfer and its resume.
+  await tap(page,'pause');
   const raw=await stored(page);
   assert.ok(raw);
-  return JSON.parse(raw).active;
+  const saved=JSON.parse(raw).active;
+  assert.equal(saved.phase,'paused');
+  assert.equal(saved.matchCount-(saved.rush?.total??0),1);
+  return saved;
 }
 
 async function verifyResume(page,expected){
@@ -67,16 +72,17 @@ try{
     const legacyRun=await makeProgress(legacy,oldOrigin);
     await legacy.goto(oldOrigin+'/transfer',navigate);
     const oldRaw=await stored(legacy);
+    assert.deepEqual(JSON.parse(oldRaw).active.board,legacyRun.board);
     await legacy.getByRole('button',{name:'带进度去新地址'}).click();
     await legacy.getByRole('button',{name:'导入进度'}).waitFor();
     assert.equal(new URL(legacy.url()).origin,origin);
     assert.equal(new URL(legacy.url()).hash,'');
     await legacy.getByRole('button',{name:'导入进度'}).click();
-    await legacy.waitForURL(origin+'/');
+    await legacy.waitForURL(origin+'/',navigate);
     assert.equal(await stored(legacy),oldRaw);
     await verifyResume(legacy,legacyRun);
 
-    await tap(page,'pause');
+    if(mode!=='migrate')await tap(page,'pause');
     const protectedRaw=await stored(page);
     const differentSave=JSON.parse(oldRaw);
     differentSave.sound=!JSON.parse(protectedRaw).sound;
