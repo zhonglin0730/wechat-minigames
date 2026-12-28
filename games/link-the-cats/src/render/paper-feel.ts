@@ -5,7 +5,7 @@ import {glint,halo} from './room-life.ts';
 import {text} from './paint.ts';
 import {snap} from './rush.ts';
 import {threadColor} from './game-table.ts';
-import {closingRun,compactCombo,flare,freshCorner,fuse,finishSeal} from './relay-ink.ts';
+import {relayClock,closingRun,compactCombo,flare,freshCorner,fuse,finishSeal} from './relay-ink.ts';
 import {confetti,gather,paperLift,pawLift,runner,scoreSlip,threadPoint} from './match-feel.ts';
 
 type C=CanvasRenderingContext2D;
@@ -107,4 +107,4 @@ function pounce(c:C,r:Rect,age:number){
   c.translate(-x,-y);
 }
 
-export const paperFeel={link,peel,ready,pounce,victory,gather,scoreSlip,paperLift,flare,freshCorner,fuse,closingRun,compactCombo,finishSeal};
+export const paperFeel={relayClock,link,peel,ready,pounce,victory,gather,scoreSlip,paperLift,flare,freshCorner,fuse,closingRun,compactCombo,finishSeal};

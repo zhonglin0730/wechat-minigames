@@ -36,6 +36,67 @@ test('微信接力音效复用一个短样本，三档后音高不再爬升',()=
 
 const tea=getLevel('journey-51')!;
 
+function windowRush(gap:number){
+  const g=createGame(getLevel('4')!,'ltc-1');
+  hand(g,28,29);
+  assert.equal(g.rush!.skill,1);
+  g.advance(gap);
+  hand(g,15,14);
+  for(const [a,b] of [[9,21],[3,26],[2,4],[8,20],[5,10]]){
+    g.advance(2950);hand(g,a,b);
+  }
+  assert.equal(g.rush!.skill,undefined);
+  assert.equal(g.rush!.until-g.state.elapsedMs,8000);
+  return g;
+}
+
+test('第 4 关同一副牌，接住绿角再暴走，三秒一对出完整必杀，过期只出小招',()=>{
+  const ready=windowRush(3000),plain=windowRush(5087);
+  assert.deepEqual(ready.state.board,plain.state.board);
+  for(const g of [ready,plain]){
+    const full=g===ready;
+    assert.equal(!!g.rush!.primed,full);
+    const before=g.state.remainingMs;
+    g.advance(3000);
+    assert.ok(!hand(g,30,31).blast);
+    g.pause();
+    const saved=validateRun(g.snapshot());
+    const restored=createGame(getLevel('4')!,saved.runId,saved);
+    restored.resume();restored.advance(3000);
+    const hit=hand(restored,1,11);
+    assert.ok(hit.blast);
+    assert.equal(!!hit.full,full);
+    assert.equal(hit.finishes?.length,full?2:1);
+    assert.equal(restored.state.remainingMs,before);
+    assert.equal(restored.state.matchCount-restored.rush!.total!,9);
+    const p=legalPairs(restored.state.board)[0];
+    assert.ok(!hand(restored,p.a,p.b).blast);
+    restored.advance(2000);
+    assert.equal(restored.rush!.primed,undefined);
+    validateRun(restored.snapshot());
+  }
+});
+
+test('必杀蓄力每手最多一格，不跨轮，不升级补扑，也不接受越界存档',()=>{
+  const g=createGame(getLevel('4')!,'ltc-1');
+  for(const [a,b] of getLevel('4')!.stages[0].witness.slice(0,3))hand(g,a,b);
+  assert.equal(g.rush!.skill,2);
+  const invalid=g.snapshot();
+  invalid.rush!.skill=3;
+  assert.throws(()=>validateRun(invalid));
+  delete invalid.rush!.skill;
+  invalid.rush!.primed=true;
+  assert.throws(()=>validateRun(invalid));
+  const ready=windowRush(3000);
+  ready.advance(4200);hand(ready,30,31);
+  ready.advance(4200);
+  const hit=hand(ready,1,11);
+  assert.ok(hit.blast&&!hit.full);
+  assert.equal(hit.finishes?.length,1);
+  assert.equal(ready.rush!.primed,undefined);
+  assert.equal(ready.rush!.skill,undefined);
+});
+
 function teaOpening(){
   const game=createGame(tea,'ltc-1');
   const hit=hand(game,50,62);

@@ -9,11 +9,12 @@ import {paw} from './match-feel.ts';
 
 type C=CanvasRenderingContext2D;
 export const finals=['千爪连击','花海回旋','月影十字斩','三影围猎','滚滚震地','泡泡连爆','彗星坠击','星阵共鸣'];
+export const shortMoves=['飞爪','飞花','影斩','分身','震地','泡泡','彗星','星阵'];
 type Tray={x:number;y:number;w:number;h:number;cell:number;tight?:boolean};
 export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];
-type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number};
+type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number;skillLabel:string};
 export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,
-  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom}:RailOptions){
+  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom,skillLabel}:RailOptions){
   const shield=rush.guard==='ready';
   const left=rush.until-elapsed,hot=left>0&&!closing,x=r.x+r.w/2;
   const pulse=still?0:Math.sin(elapsed/130);
@@ -44,7 +45,8 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
       if(!drew)catFace(c,art,id,{x:-103,y:-15,w:31,h:31});
     }else paw(c,-86,0,10);
     const rest=finalPairs?'最后几对':rush.total?'已帮消 '+rush.total+' 对':'猫咪歇会儿';
-    const label=grace?'补扑机会':hot?(skills[id]??'猫猫暴走')+' ×2':closing?rest:rush.charge?'猫爪 '+rush.charge+'/'+charge:'攒满暴走';
+    const label=grace?'补扑机会':hot?(skills[id]??'猫猫暴走')+' ×2':
+      closing?rest:skillLabel||(rush.charge?'猫爪 '+rush.charge+'/'+charge:'攒满暴走');
     const rhythm=grace?'还差 1 对':hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):combo?combo+' 连击':closing?'交给你啦':'揭牌加速';
     const high=bloom>=0&&bloom<760&&!grace;
     const cy=closing?0:-4;
@@ -54,7 +56,7 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
       c.lineWidth=1.2;c.strokeStyle='#ffe492';c.stroke();
     }
     if(relay&&!hot&&!finalPairs)text(c,(relay===1?'接力':'接力'+relay)+'  +'+relayBonus(relay),-29,cy,13,'#98ffe0','center',750);
-    else text(c,label,-29,cy,13,'#fff3c8','center',750);
+    else text(c,label,-29,cy,13,skillLabel?'#ffe192':'#fff3c8','center',750);
     if(high&&!hot){
       const scale=still||bloom>=340?1:1+.12*Math.sin(Math.PI*bloom/340);
       c.save();c.translate(58,cy);c.scale(scale,scale);

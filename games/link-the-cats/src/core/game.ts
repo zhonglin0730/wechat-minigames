@@ -21,6 +21,7 @@ export const RUSH_ROUNDS=2;
 export function rushRules(level:LevelDefinition,rounds=0){
   const n=level.number,pairs=level.stages[0].witness.length;
   return {
+    skill:n<4?0:n===4?2:rounds?3:6,
     charge:n===1?2:n===2?5:n===3?6:n===4?10:rounds&&pairs>=30?6:pairs<32?12:14,
     perMatch:n===2?2:1,
     finish:n===1?4:n<=3?8:n===4?12:14,
@@ -281,6 +282,10 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
   function settleGuard(){
     if(rush?.guard==='waiting'&&state.elapsedMs>=rush.until&&!lastChance(state))rush.guard='ready';
   }
+  function waveBudget(){
+    const reserve=rush?.rounds===1&&rules.power===3?Math.floor(rules.limit/2):0;
+    return rules.limit-reserve-(rush?.total??0);
+  }
   function reshuffleIfNeeded(): boolean {
     if (!remaining(state.board) || hasLegalPair(state.board)) return false;
     state.shuffleCount++;
@@ -367,6 +372,8 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const power=level.number===2?1:rush.rounds===2?2:rules.power;
       const need=rush.need??5;
       if(left<=0||rush.steps>=need||rush.assists>=power)return;
+      // Save two catches for the charged volley, including the first round's quota.
+      if(rush.primed&&rush.assists&&waveBudget()<=2){aim=undefined;return}
       // A slow first link saves the final wave for the player's finishing move.
       if(rush.steps===1&&rush.assists>=2){aim=undefined;return}
       // Leave room for the remaining touches, at least one impact and the last three.
@@ -454,15 +461,19 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const need=rush.need??5;
       if((hot||late)&&rules.power>1&&rush.steps<need&&++rush.steps===need){
         result.blast=true;
+        if(hot&&(rush.primed||need===5))result.full=true;
         state.score+=500;
         aim=undefined;
         if(!settled.shuffled&&state.phase==='playing'){
           const under=coveredTiles(board);
-          const reserve=rush.rounds===1&&rules.power===3?Math.floor(rules.limit/2):0;
-          const quota=rules.limit-reserve-(rush.total??0);
           const surge=rush.rounds===2&&companion>=6;
-          const cap=surge?Math.min(3,4-rush.assists):4;
-          const batch=finishPairs(board,level,companion,Math.min(quota,need===2?1:need<5?2:cap),surge,protectedCraftTiles(state));
+          let cap=need===2?1:2;
+          if(result.full){
+            if(surge)cap=Math.min(3,4-rush.assists);
+            else if(need===5)cap=4;
+            else cap=rules.limit<=3||rush.assists>=2?2:3;
+          }
+          const batch=finishPairs(board,level,companion,Math.min(waveBudget(),cap),surge,protectedCraftTiles(state));
           if(batch.length)delete rush.guard;
           result.finishes=batch;
           state.finalPairs=(state.finalPairs??0)+batch.length;
@@ -479,11 +490,16 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
         if((rush.rounds??0)>=RUSH_ROUNDS||tileCount(board)<=rules.finish)return result;
         // Keep the five-paw threshold (including saves at four). A peel in
         // the second lesson now leaves room for a pounce and a finisher.
-        rush.charge+=rules.perMatch+Number((settled.revealed?.length??0)>=3);
+        const peel=(settled.revealed?.length??0)>=3;
+        rush.charge+=rules.perMatch+Number(peel);
+        const {skill,charge}=rushRules(level,rush.rounds);
+        if(skill&&(relay||path.turns===2||peel))rush.skill=Math.min(skill,(rush.skill??0)+1);
         const opening=!rush.rounds&&level.number>=4&&level.number<=6&&tileCount(board)<=18;
-        if(opening||rush.charge>=rushRules(level,rush.rounds).charge){
+        if(opening||rush.charge>=charge){
           rush.charge=rush.steps=rush.assists=0;
           rush.need=level.number===4?3:Math.max(2,Math.min(5,tileCount(board)/2-7));
+          if(skill&&rush.skill===skill)rush.primed=true;
+          delete rush.skill;
           aim=undefined;retryAt=0;
           delete rush.focus;
           rush.rounds=(rush.rounds??0)+1;
@@ -539,9 +555,10 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
       const frozen=Math.min(deltaMs,Math.max(0,(rush?.until??0)-state.elapsedMs));
       const elapsed = state.remainingMs === null ? deltaMs : Math.min(state.remainingMs+frozen, deltaMs);
       state.elapsedMs += elapsed;
+      if(rush?.primed&&state.elapsedMs>=rush.until)delete rush.primed;
       if(rush&&rush.until>state.elapsedMs&&rush.steps<(rush.need??5)){
         const left=rush.until-state.elapsedMs;
-        if(left<=2600&&rush.steps<2)rush.need=2;
+        if(left<=(rush.primed?3200:2600)&&rush.steps<2)rush.need=2;
         else if(left<=3200&&rush.steps<3)rush.need=Math.min(3,rush.need??5);
         else if(left<=1500&&rush.steps===3)rush.need=Math.min(4,rush.need??5);
       }

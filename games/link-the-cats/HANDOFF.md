@@ -43,6 +43,8 @@
 
 ## 窗台揭牌、月牙猫和收尾提示
 
+第 4 关首手连 28、29，再点 15、14。外网复测时，第 15 张在接力有效时选中，点第 14 张时已过 5087 毫秒。右上角最后两秒显示倒数，教学同时收起总时限。过期保留选中，正常计分。用 `tests/campaign-product.test.ts` 复跑 5000 和 5087 毫秒两条路线及收尾盖章。小招画面持续 600 毫秒，文字最多保留 1150 毫秒。不能在下一手无条件清掉文字，第 140 关糯糯补扑后快速连牌仍要看得见出招结果。
+
 - 第 7 关用现有的单次最高揭牌数 `peakReveal` 记住窗光。39 连 12 揭两张，39 连 40 揭四张。亮光画在牌下，伸爪只随当次揭牌播放，恢复存档不重播。第 11 关用收集目标 27、34，普通帮消和终结技都留给玩家。第一枚月牙压在牌角时要画在下方，320 宽起手也要能同时看见两枚。旧局按已消失的目标位补进度。
 - 第 11 关还剩 28 张时曾显示「最后几对」。因为本盘已攒不出下一轮暴走，代码误用了残局提示。现在只在剩五对以内使用该提示，目标完成反馈短暂出现后只留计数。回归见 `tests/campaign-product.test.ts`、`tests/feel.test.ts` 和 `scripts/verify-feel.mjs`。
 
@@ -75,6 +77,8 @@
 构建 Web 后运行 node scripts/verify-feel.mjs http://127.0.0.1:16723/ --software（先在对应端口启动本地预览），核对第 2 关同盘揭 4 张和 8 张、第 140 关快点、窄屏奖励及立即下一关。连续配对要取当前仍在场的可连对。脚本测的是抬手到下一绘制帧，音频调度和振动调用不能代替手机实测。
 
 ## 140 关猫猫暴走
+
+第 4 关起，暴走前手消的接力、两转连线和一次揭开至少三张共用 `rush.skill`，一手最多加一格。启动暴走时将蓄满状态记为 `primed`，清空格数。八秒结束撤销升级，补扑仍是一对，恢复旧存档时不补算。演出看本手的 `result.full`，不能从 `need` 是否为五推断。第 4 关按相同手序分别在 3000 和 5087 毫秒接绿角，复跑 `tests/relay.test.ts`。整盘扑抓与收招共用限额，大盘首轮为第二轮留份额。第 11 关的目标提示优先于蓄力来源，第 100 关用花花蓄力检查三个屏幕尺寸。
 
 第一关首消揭四张，能量刚好加满。旧版帮消额度为零，通用的末三对保护也会拦住仅剩三对的教学盘。现在首关仅示范一次普通帮消，留两对，不触发终结技。保持选中同款保护，玩家先连第二对时不再出手。tests/rush.test.ts 核对让牌、暂停恢复与上限，verify-feel.mjs 在 320 和 390 宽度检查首消后停手的实际盘面。
 
@@ -241,8 +245,8 @@ Web 第一个能操作的画面只保证棋盘头像和纸张纹理已到。头�
 - 渐进资源加载的浏览器用例应在 `domcontentloaded` 后等真实游戏控件，猫屋再等摆件触区，不能把整个页面 `load` 事件当游戏可玩的条件。截图、导航或浏览器退出超时要区分环境失败与规则失败；只保留实际完成的验收证据，不把残留失败报告当作通过。
 - 外网试玩须从公网域名分别实测首页和 `/?preview=piles`。旧版只在 localhost 识别满盘参数，外网点开会落回首页。先在第一关消一对，再试玩满盘并返回主线，核对原棋盘和存档；公网校验用已发布的静态快照比对资源指纹。
 - 发含新增美术的临时试玩快照时，先复制资源清单中的图片和音乐，再原子替换游戏包。公网回归校验入口、脚本、全部图片和音乐的指纹，并从首页实际完成第一关，再回首页进猫屋。
-- 固定试玩地址是 `https://link-the-cats-play.zhonglin0730.workers.dev/`。从本作执行 `npm run build`，再用 `node artifacts/fixed-playtest/prepare.mjs https://link-the-cats-play.zhonglin0730.workers.dev/ <发布版本>` 准备静态目录，最后执行 `npx --yes wrangler deploy --config artifacts/fixed-playtest/wrangler.toml` 更新同一个 Worker。浏览器存档按域名保留，更新时沿用域名和存档键。当前 Cloudflare 登录有 Workers 写权限，Pages 需要另一项授权。
-- 旧试玩的 `transfer.html` 仅在原临时域名仍在线时可用。它从原浏览器读取进度，通过 URL 片段交给固定站点，经确认后保存，新站已有进度时保留原样。本地迁移脚本与测试放在 `artifacts/fixed-playtest/`。
+- 固定试玩地址是 [cats.2020453.xyz](https://cats.2020453.xyz/)，与旧站共用 `link-the-cats-play` Worker。运行 `npm run build`，再用 `node artifacts/fixed-playtest/prepare.mjs https://cats.2020453.xyz/ <发布版本>` 准备静态目录。获准发布后执行 `npx --yes wrangler deploy --config artifacts/fixed-playtest/wrangler.toml`。保留 workers.dev 入口，不要将旧域名整站重定向。
+- 浏览器按域名分别存档。[旧站迁移入口](https://link-the-cats-play.zhonglin0730.workers.dev/transfer) 从旧浏览器读取进度，经 URL 片段传给新站，玩家确认后保存。新站已有进度时保留原样。跨域验收先用 `node artifacts/fixed-playtest/verify.mjs before https://link-the-cats-play.zhonglin0730.workers.dev` 留一局，再用 `node artifacts/fixed-playtest/verify.mjs migrate https://cats.2020453.xyz https://link-the-cats-play.zhonglin0730.workers.dev <发布版本>` 验旧站续局、跨域导入和不覆盖。以后在同一域名更新时改用新站做 before，发布后把 migrate 改成 after。
 - 构建入口检查资源清单；微信主包预算 256 KiB、美术分包 2 MiB。调整资源时同步 registry、manifest 和构建输出，避免旧文件留在输出目录影响包体。
 - 视频准备和播放是两个阶段。加载或预约时可取消，交给 SDK 后只接受该次明确完播。撤回后迟到的预约需退还，迟到的关闭回调不能作用到新请求。按下时是直接续玩、松开时冷却刚好结束，须让玩家重新点明示的视频按钮。用 `tests/video.test.ts` 和 `tests/campaign-product.test.ts` 复现。
 - 首次视频寻访的花灯相纸和抽取结果一起保存。不能按展示次数发放，因为主动关闭也计一次展示。存档里的 `lantern: false` 表示已有相纸但收起了花灯，字段缺失则按第 120 关进度判断。

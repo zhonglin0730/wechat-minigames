@@ -11,7 +11,7 @@ function trial(l,seed,speed,on,cat){
   const {board,goal,bellCat,witness}=l.stages[0];
   const reserved=new Set([...(board.puzzle?.groups.flat()??[]),...(goal?.tiles??[])]);
   assert.ok(g.rush);
-  const rounds=[0,0],finals=[null,null];
+  const rounds=[0,0],finals=[null,null],full=[false,false];
   let manual=0,help=0,bursts=0,empty=0,assisted=false,forced=0,guards=0;
   function check(before,{a,b}){
     assisted=true;help++;rounds[bursts-1]++;
@@ -61,6 +61,11 @@ function trial(l,seed,speed,on,cat){
       before.cells[choice.a]=before.cells[choice.b]=null;
       const batch=result.finishes??[];
       finals[bursts-1]=batch.length;
+      if(result.full){
+        assert.ok(s.elapsedMs<s.rush.until&&s.rush.steps>=2);
+        assert.ok(s.rush.steps===5||s.rush.primed);
+        full[bursts-1]=batch.length>0;
+      }
       for(const {a,b,cat:kind} of batch){
         assert.ok(isExposed(before,a)&&isExposed(before,b));
         assert.equal(before.cells[a],kind);assert.equal(before.cells[b],kind);
@@ -85,7 +90,7 @@ function trial(l,seed,speed,on,cat){
     if(goal)assert.equal(s.goalMask,(1<<goal.tiles.length)-1);
   }
   assert.ok(help<=rushRules(l).limit);
-  return {rounds,finals,won:s.phase==='won',seconds:Math.round(s.elapsedMs/1000),manual,help,bursts,empty,guards,marks:s.craft?.marks,shuffles:s.shuffleCount,forced};
+  return {rounds,finals,full,won:s.phase==='won',seconds:Math.round(s.elapsedMs/1000),manual,help,bursts,empty,guards,marks:s.craft?.marks,shuffles:s.shuffleCount,forced};
 }
 for(const l of levels){
   const n=l.number,pairs=l.stages[0].witness.length;
@@ -98,6 +103,14 @@ const totals=(r,k)=>['won','manual','help','bursts','empty','seconds','shuffles'
 for(const speed of pace){
  const group=rows.filter(x=>x.speed===speed);
  console.log(speed,JSON.stringify(totals(group,'off')),JSON.stringify(totals(group,'on')));
+ const regular=group.filter(x=>x.n>=4);
+ const casts=regular.flatMap(x=>x.on.full.flatMap((v,i)=>v?[x.on.finals[i]]:[]));
+ if(speed===1){
+   assert.ok(regular.filter(x=>x.on.full.some(Boolean)).length>=regular.length*.5,'常速样本至少半数要打出实际消牌的完整必杀');
+   assert.ok(casts.filter(h=>h>=2).length>=casts.length*.9,'完整必杀至少九成打中两对以上');
+ }
+ console.log('full',regular.filter(x=>x.on.full.some(Boolean)).length,'of',regular.length,
+   'runs, hits',casts.length,'multi',casts.filter(h=>h>=2).length);
 }
 console.log('never trigger',levels.filter(l=>!rows.some(x=>x.n===l.number&&x.on.bursts)).map(l=>l.number));
 console.log('no assist',levels.filter(l=>!rows.some(x=>x.n===l.number&&x.on.help)).map(l=>l.number));

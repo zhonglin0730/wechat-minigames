@@ -1,5 +1,5 @@
 import {blink} from './eyelids.ts';
-import {skills,finals} from './rush.ts';
+import {skills,finals,shortMoves} from './rush.ts';
 import {finishName,milestone,relayBonus,relaySummary} from '../core/tempo.ts';
 import {paperFeel as webFeel} from './paper-feel.ts';
 import {drawDash as webDash,rushLight as webLight,hits,returnAt} from './dash.ts';
@@ -163,6 +163,10 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
   let sunAt=-Infinity;
   let craftAt=-Infinity,guardAt=-Infinity;
   let relayHit=0,bloomAt=-Infinity,lastPulse=-Infinity;
+  let skillSource='';
+  let relayExpiredAt=-Infinity;
+  // Keep the result legible without prolonging the 600 ms strike.
+  let strikeCaption:{text:string;until:number}|undefined;
   let craftPair:[number,number]|undefined;
   const revealedAt=new Map<number,{at:number;count:number;release?:boolean}>();
   let reveal:{count:number;at:number}|undefined;
@@ -220,7 +224,14 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const offer=game?.state.phase==='timeout'?controls.find(c=>c.id==='continue')?.label:undefined;
     return [screen,game?.state.runId,game?.state.stageIndex,game?.state.phase,toolAim?.kind,toolAim?.pivot,offer].join(':');
   }
-  function clearBoardFeedback(){strike=undefined;pressedAt=-Infinity;cues.reset();coverNoticeUntil=0;effect=undefined;toolAim=undefined;matchThreads.length=0;revealedAt.clear();reveal=undefined;celebration=undefined;finishAt=-Infinity;goalUntil=relayHit=0;craftPair=undefined;craftAt=guardAt=sunAt=bloomAt=-Infinity;}
+  function clearBoardFeedback(){
+    strikeCaption=undefined;strike=undefined;effect=undefined;toolAim=undefined;
+    reveal=undefined;celebration=undefined;craftPair=undefined;
+    relayExpiredAt=pressedAt=finishAt=craftAt=guardAt=sunAt=bloomAt=-Infinity;
+    coverNoticeUntil=goalUntil=relayHit=0;
+    skillSource='';
+    cues.reset();matchThreads.length=0;revealedAt.clear();
+  }
   function pulse(){
     if(progress.reducedMotion||clock-lastPulse<350)return;
     lastPulse=clock;
@@ -475,7 +486,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       return;
     }
     if(id==='board-blank'&&screen==='game'&&game){
-      if(!toolAim){game.select(-1);effect=undefined;persist('game');}
+      if(!toolAim){game.select(-1);effect=undefined;relayExpiredAt=-Infinity;persist('game');}
       return;
     }
     if(id.startsWith('tile-')){
@@ -497,14 +508,20 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         toolAim={kind,pivot:index,tiles,reveals,shuffles};
         playSound('tap');return;
       }
+      const previousSkill=game.rush?.skill??0;
       const result=game.select(index,true,progress.companion);
       cues.signal(progress.companion,state,result);
       if(result.kind==='matched'){
+        // A fast follow-up can't erase the result while the paws still land.
+        if(!celebration?.blast)strikeCaption=undefined;
+        if(result.frenzy||result.revealed?.length)relayExpiredAt=-Infinity;
         if(!lessonSeen&&result.path)lessonSeen=teachesRoute(result.path,state.board,levelForRun(state)?.tutorial);
         const combo=game.state.combo;
         // Discard the old geometry before recording rewards from this hand.
         if(result.shuffled)clearBoardFeedback();
         relayHit=result.relay??0;
+        skillSource=(game.rush?.skill??0)>previousSkill?
+          result.relay?'接力':result.path?.turns===2?'绕两弯':'拆叠牌':'';
         if(milestone(combo)){bloomAt=clock;pulse();}
         if(result.bellFound)playSound('bell');
         else if(game.state.phase!=='won'){
@@ -528,9 +545,16 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
           if(result.blast||!celebration?.blast&&(combo%6===0||combo%10===0||(result.revealed?.length??0)>=8)){
             const burst=game.rush;
             const blast=!result.blast||!burst?undefined:
-              state.elapsedMs>=burst.until?'late':(burst.need??5)<5?'small':'full';
+              state.elapsedMs>=burst.until?'late':result.full?'full':'small';
             celebration={at:clock,index,stamp:combo%10===0||!!blast||(result.revealed?.length??0)>=8,blast,batch:result.finishes};
-            if(result.blast)playSound('unfold');
+            if(blast){
+              const n=result.finishes?.length??0;
+              const name=blast==='late'?catNames[progress.companion]+'补扑':
+                (blast==='small'?shortMoves:finals)[progress.companion];
+              strikeCaption={text:(n?name+' · 消掉 '+n+' 对':'留牌给你 · 连击奖励')+'  +'+(500+100*n),until:clock+1150};
+              if(n)pulse();
+              playSound('unfold');
+            }
           }
           showRevealed(result.revealed);
           if(result.bellFound)reveal=undefined;
@@ -544,6 +568,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         playSound('invalid');
         effect={result,until:clock+1500};
       }else if(result.kind==='selected'||result.kind==='deselected'){
+        relayExpiredAt=-Infinity;
         if(result.kind==='selected'){pressedAt=clock;playSound('tap');}
         if(effect?.result.kind!=='hint' || (result.a!==effect.result.a && result.a!==effect.result.b))effect=undefined;
       }
@@ -789,8 +814,11 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
     if(screen==='game'&&game&&!busy){
       const old=game.state.phase,stage=game.state.stageIndex;
+      const relay=game.state.relay;
       game.advance(delta);
       const s=game.state,rush=s.rush;
+      if(relay&&!s.relay&&s.selected!==null&&relay.tiles.includes(s.selected)&&!toolAim)
+        relayExpiredAt=clock;
       // After the line fades, reserve the outlined kind just like a selection.
       // The cat is free to telegraph and strike another pair in the meantime.
       if(effect&&clock>effect.until+(effect.result.kind==='hint'?1600:0))effect=undefined;
@@ -1174,6 +1202,11 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     ctx.strokeStyle=threadColor;ctx.lineWidth=2;ctx.stroke();
     ctx.restore();
   }
+  function relayCountdown(s:RunState){
+    if(!s.relay||s.lastMatchAt===null||toolAim||effect)return 0;
+    const ms=COMBO_WINDOW_MS-(s.elapsedMs-s.lastMatchAt);
+    return ms>2000?0:Math.max(1,Math.ceil(ms/1000));
+  }
   function boardFeedback(bellCat:CatId|undefined,goal?:StageGoal) {
     if(game?.state.phase==='reshuffling')return words.shuffle;
     const puzzle=puzzleInfo();
@@ -1189,6 +1222,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       return prefix+'清除 '+toolAim.tiles.length+' 张 · '+(toolAim.shuffles?'随后重排':'揭开 '+toolAim.reveals+' 张');
     }
     if(effect?.result.kind==='blocked')return words.blocked;
+    if(!effect&&strikeCaption&&clock<strikeCaption.until)return strikeCaption.text;
     if(effect?.result.kind==='hint'&&game){
       const {a,b,hintCraft}=effect.result,{state}=game,layout=state.board.layout;
       if(clock<=effect.until){
@@ -1223,6 +1257,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         '连两张盖牌，试试一次揭开 4 张':'试试一次揭开 4 张，让阳光照进来';
     }
     const run=game?.state;
+    if(clock-relayExpiredAt<900&&!effect&&bellCat===undefined)return '接力时间到，继续配对';
     if(run?.relay&&bellCat===undefined&&!goal&&run.selected!==null&&run.relay.tiles.includes(run.selected))
       return '找能连的绿角牌，接力 +'+relayBonus(run.relay.chain+1);
     if(reveal && game!.state.phase==='playing'){
@@ -1232,7 +1267,8 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }
     // The first two lifts on level 4 can both fill the caption with a big reveal.
     if(run?.levelId==='4'&&run.relay&&!run.relayPoints&&run.selected===null&&!effect)
-      return '绿角牌限时 '+COMBO_WINDOW_MS/1000+' 秒，接上加 '+relayBonus(1)+' 分';
+      return relayCountdown(run)?'下一对带上绿角牌，加 '+relayBonus(1)+' 分':
+        '绿角牌限时 '+COMBO_WINDOW_MS/1000+' 秒，接上加 '+relayBonus(1)+' 分';
     if(bellCat!==undefined)return bellFeedback(bellCat,game!.state);
   }
 
@@ -1350,11 +1386,16 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const mini=rush&&!roomForRibbon;
     const since=state.lastMatchAt===null?Infinity:state.elapsedMs-state.lastMatchAt;
     const relay=since<1150?relayHit:0,bloom=clock-bloomAt;
+    const armed=!!rush?.skill&&rush.skill===rules.skill;
+    const skillLabel=!closing&&rush?.skill?(armed?'必杀就绪':'必杀 '+rush.skill+'/'+rules.skill):'';
+    const countdown=relayCountdown(state);
     const compactLabel=relay&&(mini||hot||finalPairs)?'接力 +'+relayBonus(relay):
       mini?rush.guard==='ready'?'护连爪':grace?'补扑 · 1 对':hot?'双倍 · '+Math.ceil((rush.until-state.elapsedMs)/1000)+'秒':
-      closing?state.score+'分':'猫爪 '+rush.charge+'/'+rules.charge:score;
+      closing?state.score+'分':skillLabel||'猫爪 '+rush.charge+'/'+rules.charge:score;
     if(mini&&state.combo>=2)feel.compactCombo(ctx,statsY,state.combo,r.compact,r.tight,bloom<760);
-    text(ctx,compactLabel,width-(r.compact?56:20),statsY,12,mini||inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
+    const statX=width-(r.compact?56:20);
+    if(countdown)feel.relayClock(ctx,statX,statsY,countdown,r.tight);
+    else text(ctx,compactLabel,statX,statsY,12,mini||inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
     if(!rush&&chain>0&&roomForRibbon){
       const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,5):0;
       ribbon(ctx,host.art,progress.companion,width/2,r.y-trayMargin-28,state.combo,chain,progress.reducedMotion,bounce);
@@ -1386,7 +1427,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(dash)rushLight(ctx,r,elapsed,progress.companion,rush.rounds===2);
       if(show)craftTrail(ctx,craft,craftAge,r,show.map(i=>boardPoint(i,r)),dash||state.selected!==null||!!effect);
       if(!guide||state.matchCount)rushRail(ctx,host.art,progress.companion,r,rush,state.elapsedMs,state.combo,
-        {railY,still:progress.reducedMotion,closing,charge:rules.charge,finalPairs,running:dash,grace,relay,bloom});
+        {railY,still:progress.reducedMotion,closing,charge:rules.charge,finalPairs,running:dash,grace,relay,bloom,skillLabel});
       if(!toolAim&&state.phase==='playing'){
         if(!hot&&!grace&&!rush.guard&&!r.insetLabel&&(state.relay||state.combo>=3))
           feel.fuse(ctx,r,1-since/COMBO_WINDOW_MS,!!state.relay,progress.reducedMotion);
@@ -1394,21 +1435,24 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
           feel.flare(ctx,r,state.combo,bloom,railY);
       }
       if(!blocked&&!effect&&!toolAim&&coverNoticeUntil<=clock&&state.phase==='playing'){
-        if(celebration?.blast){
-          const n=celebration.batch?.length??0;
-          const name=late?catNames[progress.companion]+'补扑':celebration.blast==='small'?'小招':finals[progress.companion];
-          instruction=(n?name+' · 消掉 '+n+' 对':'留牌给你 · 连击奖励')+'  +'+(500+100*n);
-        }
+        if(strikeCaption&&clock<strikeCaption.until)instruction=feedback;
         else if(grace)instruction='再连一对，猫咪补一扑';
         else if(rush.guard==='ready')instruction=state.combo?'下一对保连击，再加 '+GUARD_SCORE+' 分':'下一对加 '+GUARD_SCORE+' 分';
         else if(clock-guardAt<1250)instruction='护连爪 · 连击接上啦  +'+GUARD_SCORE;
         else if(crafted&&!dash&&craftAge<1550)instruction=craftToast(craft);
+        else if(skillLabel&&skillSource&&since<2100&&!feedback&&!objective&&!hint&&!craft&&state.selected===null)
+          instruction=armed?'必杀蓄满 · 暴走时跟着猫连':skillSource+' · 必杀蓄力 +1';
         else if(hot){
           const perk=remaining===null?'双倍保连':'停表保连';
           const need=(rush.need??5)-rush.steps;
-          const prompt=need>0&&remainingTiles>=2*(need+4)?'再连 '+need+' 对放'+((rush.need??5)<5?'小招':'必杀'):state.combo+' 连击';
+          // The adaptive target can fall from five to two. Announce only the
+          // last required link when a full move is already guaranteed on cast.
+          const finisher=finals[progress.companion];
+          const prompt=need<=0||remainingTiles<2*(need+4)?state.combo+' 连击':
+            rush.primed?(need===1?'再连一对放'+finisher:finisher+'蓄力中'):
+            '再连 '+need+' 对放'+((rush.need??5)===5?'必杀':shortMoves[progress.companion]);
           const action=(goalUntil>clock||sunny&&clock-sunAt<1650||reveal&&reveal.count>=5)&&feedback?feedback:
-            rush.rounds===2&&progress.companion>=6&&rush.assists&&need>0?
+            !rush.primed&&rush.rounds===2&&progress.companion>=6&&rush.assists&&need>0?
               (progress.companion===6?'彗星蓄力':'星阵蓄力'):
             need===0&&rush.total&&rush.guard!=='waiting'?'本关帮消 '+rush.total+' 对':
             rush.assists?'这轮帮消 '+rush.assists+' 对':perk;
@@ -1525,7 +1569,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
             if(edge.release&&!progress.reducedMotion)releaseBadge(ctx,state.board.puzzle!.kind,x,y,r.cell,age/530);
           }
           const fresh=!toolAim&&!tracing&&state.relay?.tiles.includes(i);
-          if(fresh)feel.freshCorner(ctx,x,y,r.cell,!!face.corner?.y&&!face.corner.x);
+          if(fresh)feel.freshCorner(ctx,x,y,r.cell,!!face.corner?.y&&!face.corner.x,countdown===1);
           if(lift>0)ctx.restore();
           if(press)ctx.restore();
           const label=peek?catNames[value]+'，'+face.label:state.craft?.dew?.includes(i)?'水滴，'+face.label:face.label;

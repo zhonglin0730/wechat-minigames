@@ -521,6 +521,31 @@ test('首页原画还没到时只画一对同款猫片，原画到达后原位�
   }
 });
 
+test('第 4 关绿角最后两秒提醒，跨过时限仍保留选中并照常消牌',()=>{
+  for(const [w,h,reducedMotion] of [[320,480,true],[390,844,false]] as const){
+    for(const at of [5000,5087]){
+      const p=freshProgress();p.growth.cleared=3;p.reducedMotion=reducedMotion;
+      const {app,captions}=drawnFixture(p);
+      const draw=(t:number)=>{captions.length=0;app.draw(t);};
+      app.resize(w,h);app.activate('start');draw(0);
+      app.activate('tile-28');app.activate('tile-29');
+      draw(2999);assert.ok(!captions.includes('绿角 2 秒'));
+      draw(3000);assert.ok(captions.includes('绿角 2 秒'));
+      assert.match(app.ui().feedback!,/下一对带上绿角牌/);
+      assert.ok(!captions.some(t=>t.includes('限时 5 秒')));
+      draw(4550);app.activate('tile-15');draw(4580);
+      assert.ok(captions.includes('绿角 1 秒'));
+      draw(at);assert.equal(app.state().run?.selected,15);
+      app.activate('tile-14');draw(at+120);
+      const r=app.state().run!;
+      assert.deepEqual([r.matchCount,r.score,r.relayPoints??0],at===5000?[2,400,100]:[2,200,0]);
+      assert.equal(captions.includes('接力时间到，继续配对'),at>5000);
+      assert.ok(!captions.includes('绿角 1 秒'));
+      draw(at+1000);assert.doesNotMatch(app.ui().feedback??'',/接力时间到/);
+    }
+  }
+});
+
 test('第 4 关连续大揭牌也能看到绿角玩法，接上后不重复教学',()=>{
   for(const reducedMotion of [false,true]){
     const p=freshProgress();p.growth.cleared=3;p.reducedMotion=reducedMotion;
@@ -626,6 +651,28 @@ test('第 25 关暴走结束断连只交接一次，重排后同款清除收尾�
   assert.ok(!captions.some(t=>t==='三连收尾'||t==='一连到底'));
 });
 
+test('收尾先集齐三张猫片再盖章，落章前下一关按钮已可用',()=>{
+  for(const reducedMotion of [false,true]){
+    const p=freshProgress();p.growth.cleared=3;p.reducedMotion=reducedMotion;
+    const {app,captions}=drawnFixture(p);
+    app.resize(390,844);app.activate('start');app.draw(0);
+    const {witness}=getLevel('4')!.stages[0];
+    let now=0;
+    for(const [i,[a,b]] of witness.entries()){
+      app.activate('tile-'+a);app.activate('tile-'+b);captions.length=0;
+      app.draw(now+=60);
+      const left=witness.length-i-1;
+      if(left===3||left===2)assert.ok(captions.includes('连消盖章'),captions.join('/'));
+      if(left===1)assert.ok(captions.includes('最后一对'));
+    }
+    assert.equal(app.state().run?.tail?.length,3);
+    assert.ok(app.ui().controls.some(c=>c.id==='next'&&!c.disabled));
+    assert.equal(captions.includes('一连到底'),reducedMotion);
+    captions.length=0;app.draw(now+600);
+    assert.ok(captions.includes('一连到底'));
+  }
+});
+
 test('muted reduced-motion matches keep the line and count without glow, delayed input or duplicate rewards',()=>{
   const progress=freshProgress();progress.growth.cleared=3;
   progress.reducedMotion=true;progress.sound=false;
@@ -706,6 +753,7 @@ test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的
   for(const i of [74,76,75,79,83,86,80,87,81,82,78,85,84,88,77,89,60,63,57,68])app.activate('tile-'+i);
   app.draw(200);app.draw(610);
   assert.equal(app.state().run!.rush!.rounds,1);
+  assert.equal(app.state().run!.rush!.primed,true);
   for(const [w,h] of [[354,662],[320,480],[390,844]]){
     app.resize(w,h);
     const bounds:{top:number;bottom:number}[]=[];
@@ -713,7 +761,7 @@ test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的
     ctx.rect=(x,y,width,height)=>{
       if(x===0&&width===w&&y>10&&height>230)bounds.push({top:y,bottom:y+height});
     };
-    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.includes('再连'))caption=y;};
+    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.endsWith('花海回旋蓄力中'))caption=y;};
     app.draw(885);
     const area=bounds.at(-1);
     assert.ok(area&&Number.isFinite(caption),w+'×'+h+' 应有暴走动作和连击提示');
@@ -993,7 +1041,10 @@ test('小招结束后本关帮消数同时算普通扑抓和小招，连击只�
     const run=app.state().run!;
     assert.equal(run.finalPairs,1);assert.equal(run.rush?.total,2);
     captions.length=0;app.draw(4050);
-    assert.ok(captions.includes('小招 · 消掉 1 对  +600'),captions.join('/'));
+    assert.ok(captions.includes('飞爪 · 消掉 1 对  +600'),captions.join('/'));
+    captions.length=0;app.draw(4760);
+    assert.ok(captions.includes('飞爪 · 消掉 1 对  +600'),captions.join('/'));
+    assert.match(app.ui().feedback!,/飞爪 · 消掉 1 对/);
     captions.length=0;app.draw(5100);
     assert.ok(captions.includes('本关帮消 2 对 · 4 连击'),captions.join('/'));
   }

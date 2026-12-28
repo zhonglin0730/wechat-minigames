@@ -121,6 +121,8 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
       (r.total===undefined||integer(r.total)&&r.total<=rules.limit&&r.total<=s.matchCount)&&
       integer(r.steps)&&r.steps<=5&&integer(r.assists)&&r.assists<=6&&
       (r.need===undefined||integer(r.need)&&r.need>=2&&r.need<=5&&r.steps<=r.need)&&
+      (r.skill===undefined||integer(r.skill)&&r.skill>0&&r.skill<=rushRules(level,r.rounds).skill&&r.skill<=r.charge&&s.elapsedMs>=r.until)&&
+      (r.primed===undefined||r.primed===true&&rules.skill>0&&r.rounds>0&&r.charge===0&&s.elapsedMs<r.until)&&
       (r.focus===undefined||cat(r.focus))&&
       (r.guard===undefined||r.rounds>0&&r.assists===0&&rules.power>1&&
         (r.guard==='waiting'||r.guard==='ready'&&s.elapsedMs>=r.until))&&

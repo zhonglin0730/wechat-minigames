@@ -261,7 +261,10 @@ function finish(c:C,art:Art,id:CatId,r:Lane,f:Finale,busy:boolean){
   c.save();
   c.translate(f.x,f.y);c.globalAlpha*=(busy?.35:.94)*Math.min(1,3*(1-u));
   // Scale only the central motif. The shadows still land on the actual cards.
-  if(f.small&&id!==3)c.scale(.64,.64);
+  if(f.small&&id!==3){
+    const size=f.again?.86:.74;
+    c.scale(size,size);
+  }
   c.lineCap='round';
   if(id===0){
     for(let j=0;j<3;j++){
@@ -372,9 +375,11 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
     const w=r.cell*.87;
     for(const p of finale.faces)c.rect(p.x+w/2,p.y-w/2,-w,w);
     c.clip();
-    if(finale.again&&!finale.small&&!busy){
-      burstRing(c,finale.x,finale.y,r.cell*1.85,finale.u);
-      confetti(c,finale.x,finale.y,r.cell*1.75,finale.u,20);
+    if(finale.again&&!busy&&finale.points.length){
+      const impact=finale.small?finale.points[0]:finale;
+      const size=finale.small?1.15:1.85;
+      burstRing(c,impact.x,impact.y,r.cell*size,finale.u);
+      confetti(c,impact.x,impact.y,r.cell*(size-.1),finale.u,finale.small?10:20);
     }
     if(id!==3)finish(c,art,id,r,finale,busy);
     impacts(c,id,r,finale,finale.points,finale.u*600,busy);
@@ -401,6 +406,17 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
   c.save();
   if(leaving)c.globalAlpha*=clamp(1-(t-end-280)/150);
   if(!flying&&!launch&&!leaving){
+    // Throw the paw forward at the first impact (185 ms). Physical dives
+    // already have their own contact pose and must keep their exact targets.
+    if(finale?.points.length&&!busy){
+      const reach=Math.sin(Math.PI*clamp(finale.u*600/370));
+      p.dive=reach;
+      p.tilt+=(narrow?-.18:.26)*reach;
+      p.x+=p.dir*reach*6;
+      const x=p.x+p.dir*p.size*(10+21*reach),y=p.y+p.size*(narrow?0:9);
+      halo(c,x,y,reach*26,light[id]);
+      glint(c,x,y,reach*(finale.again?15:11));
+    }
     if(show)craftProp(c,art,show.craft,show.craftAge,p.x-p.dir*(narrow?35:48),narrow?r.y+r.h+12:r.y-24,narrow?.33:.46);
     for(let j=1;j<=4;j++){
       const q=pose(95*j);

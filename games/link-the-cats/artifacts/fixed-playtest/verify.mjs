@@ -7,8 +7,9 @@ import {SAVE_KEY} from '../../src/platform/store.ts';
 
 const [mode,origin,oldOrigin,revision='stable']=process.argv.slice(2);
 const path=name=>resolve(import.meta.dirname,name+'.json');
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-gpu','--no-proxy-server']});
 const mobile={viewport:{width:390,height:844},hasTouch:true,isMobile:true};
+const navigate={waitUntil:'domcontentloaded',timeout:60000};
 const gameReady=page=>page.waitForFunction(()=>window.__linkGame?.controls.length>0);
 const run=page=>page.evaluate(()=>window.__linkGame.run);
 const stored=page=>page.evaluate(key=>localStorage.getItem(key),SAVE_KEY);
@@ -22,7 +23,7 @@ async function tap(page,id){
 }
 
 async function makeProgress(page,url){
-  assert.equal((await page.goto(url)).status(),200);
+  assert.equal((await page.goto(url,navigate)).status(),200);
   await gameReady(page);
   await tap(page,'start');
   const pair=legalPairs((await run(page)).board)[0];
@@ -55,14 +56,16 @@ try{
     const expected=JSON.parse(await readFile(path('synthetic-run'),'utf8'));
     const context=await browser.newContext({...mobile,storageState:path('synthetic-browser')});
     const page=await context.newPage();
-    await page.goto(origin);
+    const resumeOrigin=mode==='migrate'?oldOrigin:origin;
+    await page.goto(resumeOrigin,navigate);
     await verifyResume(page,expected);
+    if(mode==='migrate')await makeProgress(page,origin);
     const release=await (await page.request.get(origin+'/release.json')).json();
     assert.equal(release.revision,revision);
     const migration=await browser.newContext(mobile);
     const legacy=await migration.newPage();
     const legacyRun=await makeProgress(legacy,oldOrigin);
-    await legacy.goto(oldOrigin+'/transfer.html');
+    await legacy.goto(oldOrigin+'/transfer',navigate);
     const oldRaw=await stored(legacy);
     await legacy.getByRole('button',{name:'带进度去新地址'}).click();
     await legacy.getByRole('button',{name:'导入进度'}).waitFor();
@@ -77,14 +80,14 @@ try{
     const protectedRaw=await stored(page);
     const differentSave=JSON.parse(oldRaw);
     differentSave.sound=!JSON.parse(protectedRaw).sound;
-    await context.addInitScript(({key,value})=>{
-      if(location.hostname.endsWith('trycloudflare.com'))localStorage.setItem(key,value);
-    },{key:SAVE_KEY,value:JSON.stringify(differentSave)});
-    await page.goto(oldOrigin+'/transfer.html');
+    await context.addInitScript(({key,value,from})=>{
+      if(location.origin===from)localStorage.setItem(key,value);
+    },{key:SAVE_KEY,value:JSON.stringify(differentSave),from:oldOrigin});
+    await page.goto(oldOrigin+'/transfer',navigate);
     await page.getByRole('button',{name:'带进度去新地址'}).click();
     await page.getByText('新地址已有进度，已保留。').waitFor();
     assert.equal(await stored(page),protectedRaw);
-    const report={origin,oldOrigin,release:release.revision,resumedAfterRedeploy:true,
+    const report={origin,oldOrigin,resumeOrigin,release:release.revision,resumedAfterRedeploy:true,
       migratedActiveBoard:true,existingProgressPreserved:true};
     await writeFile(path('verification'),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify(report));
