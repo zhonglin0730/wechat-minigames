@@ -2150,7 +2150,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     }else if(!compact)text(ctx,caption,width/2,r.y+h+17,13,courtyardInk.cream);
     if(!compact){
       text(ctx,'棋盘与相框',x+2,stylesY-17,13,courtyardInk.cream,'left',650);
-      text(ctx,earned>53?'金爪章 '+earned+' 枚':'金爪章 '+earned+' / 53',width-x-2,stylesY-17,13,courtyardInk.gold,'right');
+      text(ctx,'金爪章 '+earned+' 枚',width-x-2,stylesY-17,13,courtyardInk.gold,'right');
     }
     frames.forEach((name,i)=>{
       const w=span/4,available=earned>=frameGoals[i],picked=skin===i;

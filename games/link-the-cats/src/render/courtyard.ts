@@ -93,7 +93,7 @@ export function coverText(c:Brush,label:string,x:number,y:number,size:number) {
 
 export function coverWordmark(c:Brush,art:Pick<Art,'courtyardWordmark'>,x:number,y:number,w:number){
   const image=art.courtyardWordmark;
-  if(!image){courtyardTitle(c,'连个猫猫',x,y,w*.18);return;}
+  if(!image){courtyardTitle(c,'连个喵喵',x,y,w*.18);return;}
   const h=w*image.height/image.width;
   c.save();c.shadowColor='#21180fa8';c.shadowBlur=4;c.shadowOffsetY=2;
   c.drawImage(image,x-w/2,y-h/2,w,h);c.restore();

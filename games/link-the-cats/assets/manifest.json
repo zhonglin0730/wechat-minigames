@@ -102,10 +102,10 @@
       "width": 660,
       "height": 252,
       "hasAlpha": true,
-      "bytes": 28762,
-      "sha256": "5671be591ea666083535034480333684caf8710feebdab57bcf6a4f7510f834d",
+      "bytes": 28076,
+      "sha256": "66d8ed7d753c3706e2ea896419c12320f48f1322a286d755b203ec11e0d0fc08",
       "source": "public/assets/paper/a1-wordmark.webp",
-      "sourceSha256": "7d95cc2e243390867c1845d5b4f193617569301b264f1554d694ab7e72496b54",
+      "sourceSha256": "ee009a1baee6767cf29235ae5e2ed7c330ba0ee318a21200bf232e0b92a5be5d",
       "usage": "首页原题字，保留笔触和下划线"
     },
     {

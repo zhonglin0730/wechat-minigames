@@ -28,7 +28,7 @@
 
 ### 微信本地发布前检查
 
-先执行 `npm run check:types`、`npm run check:isolation` 和 `npm test`，再构建 Web 与微信包。普通本机验证用 `npm run build:wechat`，完整广告版另用 `npm run build:wechat:release`，缺配置时不能拿上次生成的旧包代替。检查构建输出的主包和分包大小及本作提交说明。
+先执行 `npm run check:types`、`npm run check:isolation` 和 `npm test`，再构建 Web 与微信包。普通预览用 `npm run build:wechat`。只启用本机存档时用 `npm run build:wechat:local-release`，仅配置本作 `LINK_CATS_APP_ID`。完整广告版用 `npm run build:wechat:release`，另需 `LINK_CATS_CLOUD_ENV` 和 `LINK_CATS_AD_UNIT_ID`。缺配置时不能拿旧包代替。检查主包和分包大小，确认 `dist-wechat/WECHAT_SUBMISSION_DRAFT.md` 与本次实际服务一致。按[截图说明](../assets/promo/README.md)更新素材并在同一环境执行 `npm run check:submission`，游客预览通过仅表示本地材料一致。
 
 运行 `npm run test:wechat`。第 4 关连续模拟 60 次各一分钟的后台停留，每轮返回后再继续。核对原盘和挑战号、前台累计消耗、预热后的画布创建数。配置模拟入口与实际构建复用相同压缩流程。云存档回退另可独立运行 `node --test tests/cloud-preflight.test.ts`。
 
@@ -51,7 +51,7 @@
 | `node scripts/verify-rush.mjs <本地首页>` | 320、390 宽各玩完 12 关，按下前记录目标，防止把猫已消掉的旧路线算成抢牌。[记录](../artifacts/rush/local/report.json) |
 | `node scripts/verify-waves.mjs <本地首页> --software --serial` | 第 67 关八猫各打两轮。核对手动选牌、末击前后差异、连击分和停表恢复。第二轮蓄力时不沿用第一轮计数，收招后「本关帮消」应等于普通攻击和终结技的累计实消对数。[记录](../artifacts/waves/127.0.0.1/report.json) |
 | `node scripts/verify-local-run.mjs <本地首页>` | 320 × 568 从空存档连续通关，不用道具与提示。第 4、25、38、52、67、69、73、84、120、140 关重新载入并核对原盘。[记录](../artifacts/local-run/report.json) |
-| `node scripts/capture-review.mjs <本地首页>` | 更新六张展示图，三种尺寸核验第 4 关第 8.4 秒补扑、剩两对超时、原盘续玩、第二次超时、取消与确认重开。[记录](../artifacts/review/report.json) |
+| `node scripts/capture-review.mjs <本地首页>` | 更新 12 张展示图，三种尺寸核验第 4 关第 8.4 秒补扑、剩两对超时、原盘续玩、第二次超时、取消与确认重开。使用隔离进度进入图鉴、成长、猫屋、远行、心愿单和营救。[记录](../artifacts/review/report.json) |
 
 ### 六章挑战与护连爪
 

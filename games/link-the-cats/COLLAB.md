@@ -1,4 +1,4 @@
-# 《连个猫猫》Codex × Gemini 协作入口
+# 《连个喵喵》Codex × Gemini 协作入口
 
 本文件只服务 games/link-the-cats。不要在《卷个干净》的 HANDOFF.md、素材目录或交接状态中记录本作消息。
 

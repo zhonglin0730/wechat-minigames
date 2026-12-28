@@ -12,5 +12,5 @@ createServer(async(req,res)=>{
   const rel=relative(root,path);if(rel.startsWith('..')||isAbsolute(rel)){res.writeHead(403);res.end();return;}
   const body=await readFile(path);res.writeHead(200,{'Content-Type':mime[extname(path)]??'application/octet-stream','Cache-Control':'no-store'});res.end(body);
  }catch(error){res.writeHead(error.code==='ENOENT'?404:500);res.end('Not found');}
-}).listen(port,'127.0.0.1',()=>console.log('连个猫猫：http://127.0.0.1:'+port));
+}).listen(port,'127.0.0.1',()=>console.log('连个喵喵：http://127.0.0.1:'+port));
 

@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import {getLevel} from '../src/content/levels.ts';
 import {createGame} from '../src/core/game.ts';
 import {legalPairs} from '../src/core/board.ts';
-import {SAVE_KEY,freshProgress} from '../src/platform/store.ts';
+import {SAVE_KEY,freshProgress,loadProgress} from '../src/platform/store.ts';
+import {travelId} from '../src/core/itinerary.ts';
 
 const url=new URL(process.argv[2]);
 assert.ok(['localhost','127.0.0.1'].includes(url.hostname));
@@ -13,7 +14,7 @@ const bytes=await readFile('dist/game.js');
 assert.ok(bytes.equals(Buffer.from(await (await fetch(new URL('game.js',url))).arrayBuffer())));
 const out='artifacts/review',promo='assets/promo/screens';
 for(const dir of [out,promo])await mkdir(dir,{recursive:true});
-const report={sha256:createHash('sha256').update(bytes).digest('hex'),screens:[],retry:[],errors:[]};
+const report={sha256:createHash('sha256').update(bytes).digest('hex'),screens:[],hashes:{},retry:[],errors:[]};
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-gpu']});
 try{
  for(const [width,height] of [[390,844],[320,568],[1280,800]]){
@@ -53,9 +54,13 @@ try{
       const png=await page.screenshot({path:file});
       assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[780,1688]);
       report.screens.push(file);
+      report.hashes[file]=createHash('sha256').update(png).digest('hex');
     }
   }
-  await open();await shot('01-home',true);
+  await open();
+  assert.equal(await page.title(),'连个喵喵');
+  assert.equal(await page.locator('#app').getAttribute('aria-label'),'连个喵喵');
+  await shot('01-home',true);
   await open('?level=12');await shot('02-bell',true);
   const level=getLevel('4');
   await open('?level=4');
@@ -125,9 +130,31 @@ try{
   assert.equal(restarted.phase,'playing');assert.equal(restarted.matchCount,0);
   assert.ok(!restarted.continued);assert.notEqual(run.runId,restarted.runId);
   report.retry.push(width);
+  // Isolated unlocked save, never a live player's profile.
+  const p=freshProgress();
+  Object.assign(p,{owned:[0,1,2,3,4,5,6,7],companion:1,sequence:140,display:63,friends:{1:{way:2}}});
+  Object.assign(p.growth,{cleared:72,journeyCleared:68});
+  for(let i=1;i<=140;i++)p.records[travelId(i)]={score:5800,stars:3,clears:1,lastRunId:'ltc-'+i,
+    ...i<=50?{practice:7<<3}:{}};
+  assert.ok(loadProgress({read:()=>JSON.stringify(p)}).ok);
+  await page.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify(s)),[SAVE_KEY,p]);
+  await open();await tap('cats',750);await shot('07-cats',true);
+  await tap('back');await tap('friend',950);await shot('08-growth',true);
+  await tap('pal-room',700);await tap('pal-touch-0',370);await shot('09-play',true);
+  await tap('room-back');await tap('pal-back');await tap('levels',650);
+  assert.equal((await state()).screen,'trip');await shot('10-trip',true);
+  await tap('back');await tap('wishes',650);await shot('11-wishes',true);
+  const rescue=(await state()).controls.find(c=>c.id.startsWith('rescue-')&&!c.disabled);
+  await tap(rescue.id,900);assert.equal((await state()).run.levelId,rescue.id);await shot('12-rescue',true);
   await page.close();
  }
- assert.equal(report.screens.length,6);assert.deepEqual(report.errors,[]);
+ assert.equal(report.screens.length,12);assert.deepEqual(report.errors,[]);
+ const sheet=await browser.newPage({viewport:{width:992,height:1590}});
+ const cards=await Promise.all(report.screens.map(async file=>
+   '<div><img width="234" height="506" src="data:image/png;base64,'+(await readFile(file)).toString('base64')+'"></div>'));
+ await sheet.setContent('<style>body{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#1c2939;margin:10px}img{display:block}</style>'+cards.join(''));
+ await sheet.screenshot({path:out+'/overview.png'});
+ await sheet.close();
  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n');
  console.log(report);
 }finally{await browser.close();}

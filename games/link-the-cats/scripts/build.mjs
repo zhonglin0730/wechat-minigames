@@ -6,14 +6,16 @@ import {mkdir,readFile,writeFile,cp,readdir,stat,unlink} from 'node:fs/promises'
 import {resolve,relative,isAbsolute} from 'node:path';
 import {ASSET_FILES,MUSIC_FILES} from '../src/platform/assets.ts';
 import './check-assets.mjs';
-import {wechatConfig} from './wechat-config.mjs';
+import {wechatConfig,submissionDraft} from './wechat-config.mjs';
 import {auditWechatPackage} from '../../../shared/wechat-audit.mjs';
 const mode=process.argv[2]??'web';if(!['web','wechat'].includes(mode))throw Error('Unknown build mode');
 const root=resolve(import.meta.dirname,'..'),out=resolve(root,mode==='web'?'dist':'dist-wechat');
 const inside=relative(root,out);if(!inside||inside.startsWith('..')||isAbsolute(inside))throw Error('输出必须在本作目录');
 const files=[...Object.values(ASSET_FILES),...MUSIC_FILES];
 await mkdir(out,{recursive:true});
-const config=wechatConfig(mode==='wechat'?process.env:{},process.argv.includes('--release'));
+const local=process.argv.includes('--local-release'),release=process.argv.includes('--release');
+if(local&&release)throw Error('请选择一种发行模式');
+const config=wechatConfig(mode==='wechat'?process.env:{},local?'local':release);
 const script=await compileGame(mode,config);
 await writeFile(resolve(out,'game.js'),script);
 const artDir=resolve(out,mode==='web'?'assets/paper':'paper');await mkdir(artDir,{recursive:true});
@@ -40,18 +42,24 @@ const totalBytes=await bytes(out),artBytes=await bytes(artDir),soundBytes=laterT
 const budget={mainBytes:256*1024,artBytes:2*1024*1024};
 if(mode==='wechat'&&(mainBytes>budget.mainBytes||Math.max(artBytes,soundBytes)>budget.artBytes))throw Error('超过本作包体预算：'+JSON.stringify({mainBytes,artBytes,soundBytes,budget}));
 if(mode==='wechat'){
+ const allowed=new Set(['game.js','game.json','project.config.json','WECHAT_SUBMISSION_DRAFT.md',
+  'paper/game.js','sound/game.js',...files.map(f=>(laterTracks.includes(f)?'sound/':'paper/')+f)]);
+ for(const item of await readdir(out,{recursive:true,withFileTypes:true})){
+  const name=relative(out,resolve(item.parentPath,item.name)).replaceAll('\\','/');
+  if(item.isDirectory()?['paper','sound'].includes(name):item.isFile()&&allowed.has(name))continue;
+  throw Error('微信输出目录有清单外文件，请核对后移出：'+name);
+ }
  await auditWechatPackage({
   distDir: out,
   writeSubmissionDraft:false,
-  title: '连个猫猫',
+  title: '连个喵喵',
   gameKey: 'link-the-cats',
   orientation: 'portrait',
   mainBudgetBytes: budget.mainBytes,
   subpackageBudgetBytes: budget.artBytes,
  });
- const modeNote=config.adUnitId?'已配置云存档和激励视频，仍需在线验收。':config.cloudEnv?'已配置云存档，未配置激励视频。':'仅本机存档，未接入云服务及视频。';
  const draft=await readFile(resolve(root,'docs/微信提交说明.md'),'utf8');
- await writeFile(resolve(out,'WECHAT_SUBMISSION_DRAFT.md'),modeNote+'\n\n'+draft);
+ await writeFile(resolve(out,'WECHAT_SUBMISSION_DRAFT.md'),submissionDraft(draft,config));
 }
 const reportFile=resolve(root,'artifacts/bootstrap/package-'+mode+'.json');let previous;
 try{previous=JSON.parse(await readFile(reportFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}

@@ -4,7 +4,8 @@ import { createWechatVideo } from '../src/platform/wechat-ads.ts';
 import { createWechatSound } from '../src/platform/wechat-audio.ts';
 import { createBackup } from '../src/platform/wechat-cloud.ts';
 import { freshProgress } from '../src/platform/store.ts';
-import { wechatConfig } from './wechat-config.mjs';
+import { wechatConfig,submissionDraft } from './wechat-config.mjs';
+import {readFileSync} from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const {createAccountApi} = require('../cloudfunctions/linkCatsAccount/logic.js');
@@ -98,6 +99,17 @@ export async function checkServices() {
   const release={LINK_CATS_APP_ID:'wx0123456789abcdef',LINK_CATS_CLOUD_ENV:'fixture-cloud',LINK_CATS_AD_UNIT_ID:'adunit-fixture'};
   for(const key of Object.keys(release))assert.throws(()=>wechatConfig({...release,[key]:''},true));
   assert.equal(wechatConfig(release,true).adUnitId,release.LINK_CATS_AD_UNIT_ID);
+  const source=readFileSync(new URL('../docs/微信提交说明.md',import.meta.url),'utf8');
+  const app={LINK_CATS_APP_ID:release.LINK_CATS_APP_ID};
+  for(const env of [{},{LINK_CATS_APP_ID:'wx123'},release,{...app,LINK_CATS_CLOUD_ENV:'cloud'},{...app,LINK_CATS_AD_UNIT_ID:'adunit-a'}])
+    assert.throws(()=>wechatConfig(env,'local'));
+  const localDraft=submissionDraft(source,wechatConfig(app,'local'));
+  assert.match(localDraft,/无需登录游戏账号/);
+  assert.doesNotMatch(localDraft,/游客预览|账号索引|视频额度|完播/);
+  const cloud=submissionDraft(source,wechatConfig({...release,LINK_CATS_AD_UNIT_ID:''}));
+  assert.match(cloud,/账号索引/);
+  assert.doesNotMatch(cloud,/未启用云备份|完播/);
+  assert.match(submissionDraft(source,wechatConfig(release,true)),/完播/);
   checks.push('游客与完整广告版配置检查，缺任意一项时拦截广告版构建');
   return checks.map(name=>({name,passed:true}));
 }

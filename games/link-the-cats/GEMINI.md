@@ -1,6 +1,6 @@
-# Gemini · 连个猫猫
+# Gemini · 连个喵喵
 
-这是《连个猫猫》的独立工作目录，不是《卷个干净》的交接入口。
+这是《连个喵喵》的独立工作目录，不是《卷个干净》的交接入口。
 
 先读 AGENTS.md、HANDOFF.md、COLLAB.md。LTC-001 八猫头像 v1 已留档，运行版用纸艺原画取景。下一批执行 collab/requests/LTC-002.md。只写 concepts/production-v1/ 和 collab/replies/，在对应任务编号的回复中记录实际交付与复核状态。
 

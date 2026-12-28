@@ -41,9 +41,12 @@ async function pack(key,source,width,height,quality,usage,hasAlpha=true,options=
   if(i<0)manifest.assets.push(entry);else manifest.assets[i]=entry;
   console.log(key,entry.bytes);
 }
+async function packWordmark(){
+  await pack('courtyardWordmark',pub+'a1-wordmark.webp',660,252,.87,'首页原题字，保留笔触和下划线',true,{alphaSteps:15});
+}
 async function packDetails(){
   const extras='concepts/production-v1/a1-polish/';
-  await pack('courtyardWordmark',pub+'a1-wordmark.webp',660,252,.87,'首页原题字，保留笔触和下划线',true,{alphaSteps:15});
+  await packWordmark();
   await pack('homeInk',extras+'home-controls.png',640,356,.84,'首页花枝金边底板与开局、继续、重温三行手写字',true,{
     alphaSteps:7,slices:[
       [28,67,1198,242,0,0,640,128],
@@ -94,6 +97,7 @@ try{
   const all=process.argv.length===2;
   if(all)await packRooms();
   if(all||process.argv.includes('--details'))await packDetails();
+  else if(process.argv.includes('--wordmark'))await packWordmark();
   if(all||process.argv.includes('--prints'))await packPrints();
   if(all||process.argv.includes('--tools'))await packTools();
   await writeFile('assets/manifest.json',JSON.stringify(manifest,null,2)+'\n');

@@ -1,5 +1,3 @@
-import { createSharedRewardedAd } from '../../../../shared/wechat-rewarded-ad.ts';
-
 export type Placement = 'continue' | 'recruit';
 export type VideoOutcome = 'completed' | 'cancelled' | 'unavailable' | 'aborted';
 export interface VideoControl { cancel?:()=>void }
@@ -66,22 +64,5 @@ export function createWechatVideo(make: () => RewardedAd, quota: AdQuota) {
       });
     }catch{return 'unavailable';}
     finally{busy=false;}
-  };
-}
-
-/** 100 UV 流量主开通前的首发限免激励视频通道（复用 shared/wechat-rewarded-ad）。 */
-export function createWechatPreLaunchVideo(adUnitId: string) {
-  const slot = createSharedRewardedAd({
-    adUnitId,
-    noAdFallbackMode: 'free',
-    fallbackOnLoadError: false,
-  });
-  return async (_placement: Placement, onShown: () => void): Promise<VideoOutcome> => {
-    const outcome = await slot.show();
-    if (outcome === 'completed' || outcome === 'free') {
-      onShown();
-      return 'completed';
-    }
-    return outcome === 'dismissed' ? 'cancelled' : 'unavailable';
   };
 }

@@ -354,19 +354,19 @@ async function loadArt(){
         return {image,ctx:image.getContext('2d')!};
       },
     });
-    if(preview){document.title=preview.title+' · 连个猫猫';app.activate('start');}
-    if(rosterPreview)document.title='八猫试玩 · 连个猫猫';
+    if(preview){document.title=preview.title+' · 连个喵喵';app.activate('start');}
+    if(rosterPreview)document.title='八猫试玩 · 连个喵喵';
     if(albumPreview){
-      document.title='旅行册 · 连个猫猫';
+      document.title='旅行册 · 连个喵喵';
       app.activate('cats');app.activate('album');
       if(previewName==='finale')app.activate('album-finale');
     }
     if(previewName==='portrait'&&!preview){app.activate('cats');app.activate('recruit');}
     if(roomPreview&&!preview){
-      document.title=(previewName==='roof'?'屋顶星夜':previewName==='lamp'?'点亮台灯':previewName==='desk'?'手作书桌':previewName==='window'?'阳光窗台':roomPreview===12?'拨响风铃':'藤编睡篮')+' · 连个猫猫';
+      document.title=(previewName==='roof'?'屋顶星夜':previewName==='lamp'?'点亮台灯':previewName==='desk'?'手作书桌':previewName==='window'?'阳光窗台':roomPreview===12?'拨响风铃':'藤编睡篮')+' · 连个喵喵';
       app.activate('room');
       if(rooms){
-        document.title='六间猫屋 · 连个猫猫';
+        document.title='六间猫屋 · 连个喵喵';
         const n=Number(params.get('room'));
         for(let i=6;i>(Number.isInteger(n)&&n>=1&&n<=6?n:1);i--)app.activate('room-prev');
       }

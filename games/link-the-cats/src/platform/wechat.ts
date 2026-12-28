@@ -72,7 +72,7 @@ function services({SAVE_KEY,createBackup,createAdQuota}:Paper){
   return {backup,video,local};
 }
 let ports:ReturnType<typeof services>|undefined;
-const bootGuard=installWxBootErrorGuard(wx,'连个猫猫启动诊断');
+const bootGuard=installWxBootErrorGuard(wx,'连个喵喵启动诊断');
 const canvas=wx.createCanvas(),ctx=patchCanvas2DCompat(canvas.getContext('2d'));
 let app:ReturnType<typeof createProduct>|undefined,dpr=1,failed=false,loading=false;
 let dirty=true,percent=0;

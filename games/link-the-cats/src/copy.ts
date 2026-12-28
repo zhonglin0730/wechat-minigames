@@ -1,7 +1,7 @@
 export const catNames = ['小橘', '花花', '墨墨', '阿狸', '团团', '点点', '银豆', '糯糯'] as const;
 export const sceneNames = ['阳光窗台', '手作书桌', '软垫客厅', '绿植阳台', '暖灯茶室', '屋顶星夜'] as const;
 export const words = {
-  title: '连个猫猫', start: '开始游戏', resume: '继续游戏', levels: '选择关卡',
+  title: '连个喵喵', start: '开始游戏', resume: '继续游戏', levels: '选择关卡',
   cats: '猫咪图鉴', settings: '设置', home: '返回首页', pause: '歇一会儿',
   restart: '重来', hint: '提示', hintReady: '本关可用一次', hintUsed: '本关已用',
   match: '连在一起，收个干净', firstWin: '第一盘清空啦', win: '连得真整齐', next: '下一关',

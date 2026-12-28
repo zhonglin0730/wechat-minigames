@@ -149,7 +149,7 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
    loadSubpackage(options){ready=options.success;},
    createInnerAudioContext:()=>player,
  }});
- assert.ok(f.text.includes('连个猫猫'));assert.ok(!f.text.includes('正在展开猫片'));
+ assert.ok(f.text.includes('连个喵喵'));assert.ok(!f.text.includes('正在展开猫片'));
  ready();await new Promise(r=>setImmediate(r));f.tick();
  assert.equal(starts,0);
  f.tap(195,739);assert.equal(starts,1);assert.ok(player.loop);assert.match(player.src,/paper\/bgm-tier1/);
