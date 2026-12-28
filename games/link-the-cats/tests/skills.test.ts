@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createGame,lastChance} from '../src/core/game.ts';
+import {COMBO_WINDOW_MS,createGame,lastChance} from '../src/core/game.ts';
 import {assistCheck,finishPairs} from '../src/core/finisher.ts';
 import {campaignLevels,getLevel,journeyLevels} from '../src/content/levels.ts';
 import {canUnstack,findPath,legalPairs,isExposed,quickRoute,removePair,solve,tileCount} from '../src/core/board.ts';
@@ -165,10 +165,11 @@ test('第67关团团遇到仅有星牌或死局的残局时保留玩家路线',(
   assert.equal(legalPairs(board).length,0);
 });
 
-function active(cat:CatId){
+function active(cat:CatId,breakCombo=false){
   const g=createGame(getLevel('67')!,'ltc-1');
   g.state.companionAtStart=cat;
   for(let i=0;i<14&&!g.rush!.until;i++){
+    if(breakCombo&&i>0&&i%2===0)g.advance(COMBO_WINDOW_MS+1);
     const p=legalPairs(g.state.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
     g.select(p.a,true);g.select(p.b,true);
   }
@@ -204,13 +205,27 @@ test('超过补扑窗口和完全没有手消都不发终结技',()=>{
   assert.equal(lastChance(late.state),false);
 });
 test('临近收尾只降低未完成的目标，不重复出招',()=>{
-  for(const [count,ms] of [[2,2800],[3,1700],[4,1500]]){
-    const g=active(0);
+  for(const [count,ms] of [[2,2800],[3,1700],[4,1500]])for(const steady of [false,true]){
+    const g=active(0,!steady);
+    assert.equal(!!g.rush!.primed,steady);
     for(let i=1;i<count;i++)assert.ok(!nextHand(g,ms).blast);
     const r=nextHand(g,count===4?2100:ms);
-    assert.equal(r.finishes?.length,count===2?1:2);
+    assert.equal(!!r.full,steady);
+    assert.equal(r.finishes?.length,steady?3:count===2?1:2);
     assert.ok(!nextHand(g,1000).blast);
   }
+});
+test('第 67 关第一轮必杀后保留连击，第二轮的直连不再靠三连攒格',()=>{
+  const g=active(0);
+  for(const [a,b] of [[27,37],[2,47],[8,80]]){
+    g.advance(3000);g.select(a,true);
+    const hit=g.select(b,true);
+    assert.equal(hit.kind,'matched');
+    if(a===2)assert.ok(hit.full);
+  }
+  assert.equal(g.state.combo,15);
+  assert.equal(g.rush!.charge,1);
+  assert.equal(g.rush!.skill,undefined);
 });
 test('同局同手消触发八组不同终结落点，逻辑牌即时消失且重进不重复奖励',()=>{
   const sets=new Set<string>();
@@ -246,7 +261,8 @@ test('同局同手消触发八组不同终结落点，逻辑牌即时消失且�
   assert.equal(sets.size,8);
 });
 test('慢速第三对触发小招，之后不叠加第五对奖励',()=>{
-  const g=active(5);
+  const g=active(5,true);
+  assert.ok(!g.rush!.primed);
   for(let i=1;i<=5;i++){
     g.advance(i<=3?1750:450);
     const p=legalPairs(g.state.board)[0];

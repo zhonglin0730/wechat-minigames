@@ -745,6 +745,24 @@ test('短视窗满盘保留 44 像素热区，茶笺提示、炸弹瞄准和按�
   }
 });
 
+test('第 67 关星牌目标保留，暴走与必杀各报各的进度，第三连能看到来源',()=>{
+  const p=freshProgress();p.growth.cleared=66;
+  const {app,captions}=drawnFixture(p);
+  app.resize(390,844);app.activate('start');app.draw(0);
+  for(const s of ['暴走 0/14','必杀 0/6','三连蓄力'])assert.ok(captions.includes(s),captions.join('/'));
+  for(const i of [46,86,4,83,3,49])app.activate('tile-'+i);
+  const check=(ms:number,...labels:string[])=>{
+    captions.length=0;app.draw(ms);
+    for(const s of labels)assert.ok(captions.includes(s),captions.join('/'));
+  };
+  check(400,'星牌 1 / 6','暴走 3/14','必杀 3连 +1','3 连击');
+  app.resize(320,480);
+  check(500,'3连蓄力+1','星牌 1 / 6');
+  check(1600,'必杀 2/6');
+  app.resize(390,844);
+  check(1800,'必杀 2/6','暴走 3/14');
+});
+
 test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的连击提示',()=>{
   const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=27;
   p.owned=[0,1];p.companion=1;
@@ -761,7 +779,7 @@ test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的
     ctx.rect=(x,y,width,height)=>{
       if(x===0&&width===w&&y>10&&height>230)bounds.push({top:y,bottom:y+height});
     };
-    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.endsWith('花海回旋蓄力中'))caption=y;};
+    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.endsWith('继续连，放花海回旋'))caption=y;};
     app.draw(885);
     const area=bounds.at(-1);
     assert.ok(area&&Number.isFinite(caption),w+'×'+h+' 应有暴走动作和连击提示');

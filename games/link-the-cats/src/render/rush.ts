@@ -12,9 +12,9 @@ export const finals=['千爪连击','花海回旋','月影十字斩','三影围�
 export const shortMoves=['飞爪','飞花','影斩','分身','震地','泡泡','彗星','星阵'];
 type Tray={x:number;y:number;w:number;h:number;cell:number;tight?:boolean};
 export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];
-type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number;skillLabel:string};
+type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number;skill:number;skillLabel:string};
 export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,
-  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom,skillLabel}:RailOptions){
+  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom,skill,skillLabel}:RailOptions){
   const shield=rush.guard==='ready';
   const left=rush.until-elapsed,hot=left>0&&!closing,x=r.x+r.w/2;
   const pulse=still?0:Math.sin(elapsed/130);
@@ -29,7 +29,8 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
   }
   if(railY){
     c.translate(x,railY);
-    const panel={x:-105,y:-17,w:210,h:35};
+    const extra=skill?28:0;
+    const panel={x:-105-extra,y:-17,w:210+2*extra,h:35};
     cut(c,panel,9);
     const ink=c.createLinearGradient(0,-17,0,18);
     ink.addColorStop(0,hot?'#cf542a':shield?'#277e92':grace?'#35746e':'#525362');ink.addColorStop(1,hot?'#86263a':shield?'#143f62':grace?'#153d48':'#192538');
@@ -41,28 +42,32 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
       text(c,combo?'守住 '+combo+' 连':'等你出手',47,0,13,'#b9f4ff','center',700);c.restore();return;
     }
     if(!running&&(hot||combo>=5)){
-      const drew=actionCat(c,art,id,{x:-116,y:-22,w:50,h:40},still?.5:(elapsed%1100)/1100,still);
-      if(!drew)catFace(c,art,id,{x:-103,y:-15,w:31,h:31});
-    }else paw(c,-86,0,10);
+      const drew=actionCat(c,art,id,{x:-116-extra,y:-22,w:50,h:40},still?.5:(elapsed%1100)/1100,still);
+      if(!drew)catFace(c,art,id,{x:-103-extra,y:-15,w:31,h:31});
+    }else paw(c,-86-extra,0,10);
     const rest=finalPairs?'最后几对':rush.total?'已帮消 '+rush.total+' 对':'猫咪歇会儿';
     const label=grace?'补扑机会':hot?(skills[id]??'猫猫暴走')+' ×2':
-      closing?rest:skillLabel||(rush.charge?'猫爪 '+rush.charge+'/'+charge:'攒满暴走');
-    const rhythm=grace?'还差 1 对':hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):combo?combo+' 连击':closing?'交给你啦':'揭牌加速';
+      closing?rest:skill||rush.charge?'暴走 '+rush.charge+'/'+charge:'攒满暴走';
+    const rhythm=grace?'还差 1 对':hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):
+      combo?combo+' 连击':closing?'交给你啦':skill&&!rush.rounds&&skill>2?'三连蓄力':'揭牌加速';
     const high=bloom>=0&&bloom<760&&!grace;
-    const cy=closing?0:-4;
+    const cx=58+extra,cy=closing||skill?0:-4;
     if(high){
-      cut(c,{x:17,y:cy-11,w:82,h:22},6);
+      cut(c,{x:cx-37,y:cy-11,w:74,h:22},6);
       c.fillStyle=combo>=20&&combo<30?'#14766d':'#a63c20';c.fill();
       c.lineWidth=1.2;c.strokeStyle='#ffe492';c.stroke();
     }
-    if(relay&&!hot&&!finalPairs)text(c,(relay===1?'接力':'接力'+relay)+'  +'+relayBonus(relay),-29,cy,13,'#98ffe0','center',750);
-    else text(c,label,-29,cy,13,skillLabel?'#ffe192':'#fff3c8','center',750);
+    if(skill){
+      text(c,label,-59,-4,13,'#ffdf97','center',750);
+      text(c,skillLabel,17,-4,12,'#98ffe0','center',750);
+    }else if(relay&&!hot&&!finalPairs)text(c,(relay===1?'接力':'接力'+relay)+'  +'+relayBonus(relay),-29,cy,13,'#98ffe0','center',750);
+    else text(c,label,-29,cy,13,'#fff3c8','center',750);
     if(high&&!hot){
       const scale=still||bloom>=340?1:1+.12*Math.sin(Math.PI*bloom/340);
-      c.save();c.translate(58,cy);c.scale(scale,scale);
+      c.save();c.translate(cx,cy);c.scale(scale,scale);
       text(c,rhythm,0,0,17,'#fffce4','center',750);
       c.restore();
-    }else text(c,rhythm,58,cy,13,high?'#fffce4':'#ffdc90','center',700);
+    }else text(c,rhythm,cx,cy,13,high?'#fffce4':'#ffdc90','center',700);
   }else c.translate(x,r.y-(r.tight?11:17));
   const width=railY?156:r.w*.7;
   if(grace){
@@ -70,14 +75,24 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
     c.fillStyle='#9ef8cf';c.fillRect(-width/2,7,width*grace/EXTRA_POUNCE_MS,4);
     c.restore();return;
   }
-  const slots=hot?10:charge;
-  for(let i=0;!closing&&i<slots;i++){
-    const px=-width/2+i*width/slots;
-    c.fillStyle='#382025';c.fillRect(px,7,width/slots-2,4);
-    const fill=hot?Math.min(1,Math.max(0,left*slots/RUSH_START_MS-i)):Number(i<rush.charge);
-    if(fill){c.fillStyle=hot?'#fff4aa':'#ffbb48';c.fillRect(px,7,(width/slots-2)*fill,4);}
+  if(!closing){
+    if(skill){
+      const w=railY?64:width/2-6;
+      meter(c,railY?-59:-w/2-6,w,charge,rush.charge,'#ffbb48');
+      meter(c,railY?17:w/2+6,w,skill,rush.skill??0,'#83ffda');
+    }else if(hot)meter(c,0,width,10,left*10/RUSH_START_MS,'#fff4aa');
+    else meter(c,0,width,charge,rush.charge,'#ffbb48');
   }
   c.restore();
+}
+
+function meter(c:C,center:number,width:number,slots:number,count:number,ink:string){
+  const step=width/slots,w=step-(step<6?1:2);
+  for(let i=0;i<slots;i++){
+    const x=center-width/2+i*step;
+    c.fillStyle='#231c29';c.fillRect(x,7,w,4);
+    if(i<count){c.fillStyle=ink;c.fillRect(x,7,w*Math.min(1,count-i),4);}
+  }
 }
 
 // A short paper snap confined to the disappearing card. Never owns a hit area.

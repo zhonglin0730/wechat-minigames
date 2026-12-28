@@ -521,7 +521,7 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         if(result.shuffled)clearBoardFeedback();
         relayHit=result.relay??0;
         skillSource=(game.rush?.skill??0)>previousSkill?
-          result.relay?'接力':result.path?.turns===2?'绕两弯':'拆叠牌':'';
+          result.relay?'接力':result.path?.turns===2?'绕弯':(result.revealed?.length??0)>=3?'揭牌':combo+'连':'';
         if(milestone(combo)){bloomAt=clock;pulse();}
         if(result.bellFound)playSound('bell');
         else if(game.state.phase!=='won'){
@@ -1387,15 +1387,19 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
     const since=state.lastMatchAt===null?Infinity:state.elapsedMs-state.lastMatchAt;
     const relay=since<1150?relayHit:0,bloom=clock-bloomAt;
     const armed=!!rush?.skill&&rush.skill===rules.skill;
-    const skillLabel=!closing&&rush?.skill?(armed?'必杀就绪':'必杀 '+rush.skill+'/'+rules.skill):'';
+    const charging=!!rush&&rules.skill>0&&!closing&&!hot&&!grace&&rush.guard!=='ready';
+    const split=charging&&roomForRibbon;
+    const skillLabel=armed?'必杀已满':'必杀 '+(rush?.skill??0)+'/'+rules.skill;
+    const gain=charging&&skillSource&&since<1350?skillSource+' +1':'';
+    const miniSkill=mini&&charging&&!relay&&rush.skill&&(since<3000||armed);
     const countdown=relayCountdown(state);
-    const compactLabel=relay&&(mini||hot||finalPairs)?'接力 +'+relayBonus(relay):
+    const compactLabel=relay&&(mini||hot||finalPairs||split)?'接力 +'+relayBonus(relay):
       mini?rush.guard==='ready'?'护连爪':grace?'补扑 · 1 对':hot?'双倍 · '+Math.ceil((rush.until-state.elapsedMs)/1000)+'秒':
-      closing?state.score+'分':skillLabel||'猫爪 '+rush.charge+'/'+rules.charge:score;
+      closing?state.score+'分':miniSkill?gain?skillSource+'蓄力+1':skillLabel:'暴走 '+rush.charge+'/'+rules.charge:score;
     if(mini&&state.combo>=2)feel.compactCombo(ctx,statsY,state.combo,r.compact,r.tight,bloom<760);
     const statX=width-(r.compact?56:20);
     if(countdown)feel.relayClock(ctx,statX,statsY,countdown,r.tight);
-    else text(ctx,compactLabel,statX,statsY,12,mini||inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
+    else text(ctx,compactLabel,statX,statsY,12,miniSkill?'#98ffe0':mini||inScore?courtyardInk.gold:courtyardInk.dim,'right',inScore?700:500);
     if(!rush&&chain>0&&roomForRibbon){
       const bounce=celebration&&!progress.reducedMotion?hop(clock-celebration.at,5):0;
       ribbon(ctx,host.art,progress.companion,width/2,r.y-trayMargin-28,state.combo,chain,progress.reducedMotion,bounce);
@@ -1427,12 +1431,13 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
       if(dash)rushLight(ctx,r,elapsed,progress.companion,rush.rounds===2);
       if(show)craftTrail(ctx,craft,craftAge,r,show.map(i=>boardPoint(i,r)),dash||state.selected!==null||!!effect);
       if(!guide||state.matchCount)rushRail(ctx,host.art,progress.companion,r,rush,state.elapsedMs,state.combo,
-        {railY,still:progress.reducedMotion,closing,charge:rules.charge,finalPairs,running:dash,grace,relay,bloom,skillLabel});
+        {railY,still:progress.reducedMotion,closing,charge:rules.charge,finalPairs,running:dash,grace,relay,bloom,
+          skill:charging?rules.skill:0,skillLabel:gain?'必杀 '+gain:skillLabel});
       if(!toolAim&&state.phase==='playing'){
         if(!hot&&!grace&&!rush.guard&&!r.insetLabel&&(state.relay||state.combo>=3))
           feel.fuse(ctx,r,1-since/COMBO_WINDOW_MS,!!state.relay,progress.reducedMotion);
         if(!progress.reducedMotion&&bloom<760)
-          feel.flare(ctx,r,state.combo,bloom,railY);
+          feel.flare(ctx,r,state.combo,bloom,railY,split);
       }
       if(!blocked&&!effect&&!toolAim&&coverNoticeUntil<=clock&&state.phase==='playing'){
         if(strikeCaption&&clock<strikeCaption.until)instruction=feedback;
@@ -1440,24 +1445,25 @@ export function createProduct(ctx: CanvasRenderingContext2D, host: Host) {
         else if(rush.guard==='ready')instruction=state.combo?'下一对保连击，再加 '+GUARD_SCORE+' 分':'下一对加 '+GUARD_SCORE+' 分';
         else if(clock-guardAt<1250)instruction='护连爪 · 连击接上啦  +'+GUARD_SCORE;
         else if(crafted&&!dash&&craftAge<1550)instruction=craftToast(craft);
-        else if(skillLabel&&skillSource&&since<2100&&!feedback&&!objective&&!hint&&!craft&&state.selected===null)
+        else if(charging&&skillSource&&since<2100&&!feedback&&!objective&&!hint&&!craft&&state.selected===null)
           instruction=armed?'必杀蓄满 · 暴走时跟着猫连':skillSource+' · 必杀蓄力 +1';
         else if(hot){
           const perk=remaining===null?'双倍保连':'停表保连';
           const need=(rush.need??5)-rush.steps;
-          // The adaptive target can fall from five to two. Announce only the
-          // last required link when a full move is already guaranteed on cast.
+          // The target can fall as time runs out. Only promise a specific
+          // move when the next pair can actually release it.
           const finisher=finals[progress.companion];
           const prompt=need<=0||remainingTiles<2*(need+4)?state.combo+' 连击':
-            rush.primed?(need===1?'再连一对放'+finisher:finisher+'蓄力中'):
-            '再连 '+need+' 对放'+((rush.need??5)===5?'必杀':shortMoves[progress.companion]);
+            rush.primed?(need===1?'再连一对放':'继续连，放')+finisher:
+            need===1?'再连一对放'+((rush.need??5)===5?finisher:shortMoves[progress.companion]):
+            (rush.need??5)===5?'快连冲必杀':'继续连，猫咪出招';
           const action=(goalUntil>clock||sunny&&clock-sunAt<1650||reveal&&reveal.count>=5)&&feedback?feedback:
             !rush.primed&&rush.rounds===2&&progress.companion>=6&&rush.assists&&need>0?
               (progress.companion===6?'彗星蓄力':'星阵蓄力'):
             need===0&&rush.total&&rush.guard!=='waiting'?'本关帮消 '+rush.total+' 对':
             rush.assists?'这轮帮消 '+rush.assists+' 对':perk;
           instruction=guide?(rush.assists?'猫咪帮消 1 对 · '+perk:remainingTiles>4?'猫咪出爪 · 你接着连':perk+' · 跟着猫咪连'):
-            level.number<=5&&need>0&&remainingTiles>=2*(need+4)?'跟猫咪一起连 · '+prompt:action+' · '+prompt;
+            level.number<=5&&need>0&&remainingTiles>=2*(need+4)?'猫咪暴走 · '+prompt:action+' · '+prompt;
         }
       }
     }

@@ -55,7 +55,7 @@ export function fuse(c:Brush,r:Rect,life:number,fresh:boolean,still:boolean){
 }
 
 // Keep the milestone alive when the next pair is tapped immediately.
-export function flare(c:Brush,r:Rect,combo:number,age:number,railY:number){
+export function flare(c:Brush,r:Rect,combo:number,age:number,railY:number,split=false){
   const tier=comboTier(combo),u=age/760;
   if(!tier||u<0||u>=1)return;
   const reach=1-(1-u)**3,light=1-u*u;
@@ -74,8 +74,9 @@ export function flare(c:Brush,r:Rect,combo:number,age:number,railY:number){
     }
     if(!railY)continue;
     c.save();
-    c.translate(r.x+r.w/2+side*104,railY);c.scale(side,1);
-    const span=Math.min(44,r.w/2-91)*(.52+.48*reach);
+    const edge=split?132:104;
+    c.translate(r.x+r.w/2+side*edge,railY);c.scale(side,1);
+    const span=Math.min(44,Math.max(12,r.w/2+13-edge))*(.52+.48*reach);
     for(let i=0;i<3;i++){
       const dy=i*8-8,d=span*(1-i*.22);
       c.beginPath();c.moveTo(0,dy-3);c.lineTo(d,dy-7);c.lineTo(d-5,dy-1);c.lineTo(0,dy+2);

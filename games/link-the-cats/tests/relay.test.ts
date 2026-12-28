@@ -77,6 +77,24 @@ test('第 4 关同一副牌，接住绿角再暴走，三秒一对出完整必�
   }
 });
 
+test('第 67 关不追绿角，首轮每三连也攒一格，断连不攒，不多加暴走进度',()=>{
+  const start=()=>createGame(getLevel('67')!,'ltc-1');
+  const steady=start(),slow=start();
+  for(const g of [steady,slow]){
+    hand(g,46,86);
+    g.advance(3000);hand(g,3,49);
+    assert.equal(g.rush!.skill,undefined);
+    g.advance(g===steady?3000:COMBO_WINDOW_MS+1);
+    const hit=hand(g,4,83);
+    assert.ok(!hit.relay&&hit.path!.turns<2&&(hit.revealed?.length??0)<3);
+    assert.equal(g.rush!.skill,g===steady?1:undefined);
+    assert.equal(g.state.relayPoints,undefined);
+    validateRun(g.snapshot());
+  }
+  assert.equal(steady.rush!.charge,slow.rush!.charge);
+  assert.deepEqual(steady.state.board,slow.state.board);
+});
+
 test('必杀蓄力每手最多一格，不跨轮，不升级补扑，也不接受越界存档',()=>{
   const g=createGame(getLevel('4')!,'ltc-1');
   for(const [a,b] of getLevel('4')!.stages[0].witness.slice(0,3))hand(g,a,b);
@@ -112,8 +130,10 @@ test('第 123 关同一步揭出的两张新牌只奖一棒，接力封顶 300�
   assert.equal(normal.state.relayPoints,undefined);
   const route=[[77,4],[49,76],[46,3],[5,83],[58,63]];
   for(const [i,[a,b]] of route.entries()){
+    const prior=chase.rush!.skill??0;
     const hit=hand(chase,a,b);
     assert.equal(hit.relay,i+1);
+    assert.equal(chase.rush!.skill,prior+1,'接力和三连重合只攒一格');
     assert.equal(chase.state.score,[400,900,1600,2400,3300][i]);
     assert.equal(chase.state.relayPoints,[100,300,600,900,1200][i]);
     validateRun(chase.snapshot());

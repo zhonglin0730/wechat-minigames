@@ -493,7 +493,10 @@ export function createGame(level: LevelDefinition, runId: string, snapshot?: Run
         const peel=(settled.revealed?.length??0)>=3;
         rush.charge+=rules.perMatch+Number(peel);
         const {skill,charge}=rushRules(level,rush.rounds);
-        if(skill&&(relay||path.turns===2||peel))rush.skill=Math.min(skill,(rush.skill??0)+1);
+        // A steady opening can prime the first cast without chasing green corners.
+        // Later casts still reward planning a route through the exposed cards.
+        const steady=level.number>=5&&!rush.rounds&&state.combo%3===0;
+        if(skill&&(relay||path.turns===2||peel||steady))rush.skill=Math.min(skill,(rush.skill??0)+1);
         const opening=!rush.rounds&&level.number>=4&&level.number<=6&&tileCount(board)<=18;
         if(opening||rush.charge>=charge){
           rush.charge=rush.steps=rush.assists=0;
