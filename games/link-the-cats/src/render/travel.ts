@@ -2,7 +2,7 @@ import type {CatId} from '../core/types.ts';
 import type {Art,Rect} from './types.ts';
 import {courtyardCat,sceneArt} from './courtyard.ts';
 import {cut,text,tile} from './paint.ts';
-import {inlay,lacquer,foil,motifs} from './game-table.ts';
+import {inlay,lacquer,motifs} from './game-table.ts';
 import {glint,halo} from './room-life.ts';
 import {paintPrintProp} from './room-decor.ts';
 

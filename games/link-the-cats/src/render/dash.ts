@@ -3,6 +3,7 @@ import type {Art} from './types.ts';
 import {catFace,cut,star} from './paint.ts';
 import {burstRing,confetti,paw} from './match-feel.ts';
 import {glint,halo} from './room-life.ts';
+import {emblem} from './friend-art.ts';
 import {craftProp} from './craft-show.ts';
 
 type C=CanvasRenderingContext2D;
@@ -16,7 +17,7 @@ const coat=['#e78134','#fff0d2','#34323d','#995d3c','#858194','#d6aa87','#afa798
 const shade=['#a43f1d','#b45127','#171729','#593323','#57526a','#744238','#666270','#aa7044'];
 
 // Paper cutout rig in local units. During a dive the near forepaw is the origin.
-function kitten(c:C,art:Art,id:CatId,phase:number,dive:number,brake:number){
+function kitten(c:C,art:import('./types.ts').Cast,id:CatId,phase:number,dive:number,brake:number){
   const fur=coat[id],dark=shade[id],sock=id===2?fur:'#fff0cc';
   const stretch=Math.cos(phase),reach=stretch*7+dive*10;
   const back=-11-reach*.42+brake*6;
@@ -52,6 +53,8 @@ function kitten(c:C,art:Art,id:CatId,phase:number,dive:number,brake:number){
   c.rotate(.22+dive*.32+Math.sin(phase)*.06);
   if(id===2||id===6)c.scale(-1,1);
   catFace(c,art,id,{x:-19,y:-19,w:38,h:38});c.restore();
+  if(!id)art.scarf?.(c,-6,-11,24,'run');
+  if(!id)art.collar?.(c,-6,-11,24,'run');
 }
 
 type Pose=Point&{dir:number;size:number;tilt:number;dive:number;brake:number};
@@ -366,7 +369,7 @@ function impacts(c:C,id:CatId,r:Lane,origin:Point&{again:boolean},points:Point[]
   });
   c.restore();
 }
-export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end:number,age:number,targets:Point[],busy:boolean,finale?:Finale,show?:{craft:number;craftAge:number}){
+export function drawDash(c:C,art:import('./types.ts').Cast,id:CatId,r:Lane,t:number,narrow:boolean,end:number,age:number,targets:Point[],busy:boolean,finale?:Finale,show?:{craft:number;craftAge:number}){
   if(finale){
     // Exposed tiles cannot overlap. Reverse winding keeps their faces clear
     // while petals, trails and sparks can still fill the gaps and the rim.
@@ -380,6 +383,46 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
       const size=finale.small?1.15:1.85;
       burstRing(c,impact.x,impact.y,r.cell*size,finale.u);
       confetti(c,impact.x,impact.y,r.cell*(size-.1),finale.u,finale.small?10:20);
+    }
+    if(!busy&&!finale.small&&art.graduate?.(id)&&finale.points.length){
+      const last=finale.points[finale.points.length-1];
+      const t=clamp((finale.u-.24)*1.55);
+      if(t>0&&t<1){
+        burstRing(c,last.x,last.y,r.cell*1.18,t);
+        c.save();c.globalAlpha*=Math.sin(t*Math.PI);
+        paw(c,last.x,last.y,r.cell*(.19+t*.16),true);c.restore();
+      }
+    }
+    if(id&&art.master?.(id)&&!busy&&!finale.small&&finale.points.length>2){
+      // The second sweep follows only the actual catches, under the exposed-face clip.
+      const pts=finale.points;
+      for(let i=2;i<pts.length;i+=2){
+        const v=clamp((finale.u-.17-(i-2)*.05)*2.25);
+        if(v<=0||v>=1)continue;
+        const a=pts[i-2],b=pts[i],k=1-(1-v)**2;
+        const x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k-Math.sin(k*Math.PI)*r.cell*.48;
+        c.save();c.globalAlpha*=Math.sin(v*Math.PI);
+        emblem(c,id,x,y,r.cell*.28);c.restore();
+      }
+    }
+    if(!id&&(art.tier??0)>=5&&!finale.small){
+      // A second claw sweeps back through the actual catches, never through
+      // exposed faces. The existing hit clock and input priority stay intact.
+      c.save();c.globalAlpha*=busy?.27:.95;
+      finale.points.forEach((p,i)=>{
+        const v=clamp((finale.u-i*.072)*2.15),a=finale.points[i-1]??finale;
+        if(!v||v===1)return;
+        const k=1-(1-v)**3,dx=p.x-a.x,dy=p.y-a.y;
+        c.save();c.translate(a.x,a.y);c.rotate(Math.atan2(dy,dx));
+        const length=Math.hypot(dx,dy)*k,bend=(i%2?1:-1)*r.cell*.65*Math.sin(k*Math.PI);
+        c.globalAlpha*=1-v*v;c.lineCap='round';
+        for(const y of [-5,0,5]){
+          c.beginPath();c.moveTo(0,y);c.quadraticCurveTo(length/2,bend+y,length,y);
+          c.strokeStyle=y?'#ff8f43':'#fff1ae';c.lineWidth=y?3:5;c.stroke();
+        }
+        paw(c,length,0,13);c.restore();
+      });
+      c.restore();
     }
     if(id!==3)finish(c,art,id,r,finale,busy);
     impacts(c,id,r,finale,finale.points,finale.u*600,busy);
@@ -400,7 +443,13 @@ export function drawDash(c:C,art:Art,id:CatId,r:Lane,t:number,narrow:boolean,end
       p.x+=28*Math.sin(spin);p.tilt=.35*Math.sin(spin);p.y-=32*Math.sin(spin/2);
       return p;
     }
-    return dashPose(r,t-d,narrow,end,a,targets);
+    const p=dashPose(r,t-d,narrow,end,a,targets);
+    // The tuck between the two landings resolves before the second contact.
+    if(!id&&(art.tier??0)>=3&&targets.length&&a>hits[0]+32&&a<hits[1]){
+      const v=(a-hits[0]-32)/(hits[1]-hits[0]-32),lift=Math.sin(v*Math.PI);
+      p.tilt-=.78*lift;p.brake=lift;p.y-=11*lift;
+    }
+    return p;
   };
   const p=pose(0),launch=t<350,leaving=t>end;
   c.save();

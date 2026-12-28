@@ -3,7 +3,7 @@ import { courtyardCat } from './courtyard.ts';
 import { disc } from './paint.ts';
 import { actionCat } from './cat-acting.ts';
 import { paintSleepBasketFront, sleepBasketBounds } from './room-decor.ts';
-import type { Art } from './types.ts';
+import type { Art,Cast } from './types.ts';
 import type { CatId } from '../core/types.ts';
 
 type Point = [number, number];
@@ -103,7 +103,7 @@ export function basketPosition(progress:number){
   return 218+(target-218)*phase(progress,.16,.78);
 }
 
-export function paintWindowCompanion(c:Brush,art:Art,companion:CatId,hasBasket:boolean,progress:number,gaze=0,sniff=0,sniffDip=0,firstRoom=false,empty=false,chime=false,lid=0) {
+export function paintWindowCompanion(c:Brush,art:Cast,companion:CatId,hasBasket:boolean,progress:number,gaze=0,sniff=0,sniffDip=0,firstRoom=false,empty=false,chime=false,lid=0) {
   const settle=phase(progress,.68,1);
   const resting=settle*(1-sniff);
   // Use a real seated silhouette for the tall pose. The lower pose still fits under the basket rim.
@@ -112,6 +112,9 @@ export function paintWindowCompanion(c:Brush,art:Art,companion:CatId,hasBasket:b
     c.scale(1,1+.045*gaze-.1*phase(Math.max(sniff,progress),0,.14));
     c.drawImage(art.windowPair,144,0,326,380,-81,-169,150,175);
     eyelids(c,9,-81-144*150/326,-169,150/326,lid);
+    art.scarf?.(c,-81,-169,150,'sit');
+    art.collar?.(c,-81,-169,150,'sit');
+    art.charm?.(c,0,16.5,-76,10);
     c.restore();
     if(art.roomProps)paintSleepBasketFront(c,art.roomProps);
     return;

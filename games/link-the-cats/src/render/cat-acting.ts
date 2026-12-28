@@ -1,6 +1,6 @@
 import {legalPairs} from '../core/board.ts';
 import type {ActionResult,Board,CatId,RunState,StageDefinition} from '../core/types.ts';
-import type {Art,Rect} from './types.ts';
+import type {Rect} from './types.ts';
 import {bellSeal,goalSeal} from './reveal.ts';
 import {glint} from './room-life.ts';
 
@@ -65,7 +65,7 @@ export function companionCues(){
 }
 
 // Draw the alternate illustration around the contact point, without stretching the sprite.
-export function actionCat(c:Brush,art:Art,id:CatId,r:Rect,t:number,still:boolean,aim=.65,stage?:StageDefinition){
+export function actionCat(c:Brush,art:import('./types.ts').Cast,id:CatId,r:Rect,t:number,still:boolean,aim=.65,stage?:StageDefinition){
   const atlas=art.actions;
   if(!atlas||t<0||t>=1)return false;
   const cell=atlas.width/4,a=still?.5:t,beat=still?0:arc(a),side=aim<.32?-1:1;
@@ -86,6 +86,8 @@ export function actionCat(c:Brush,art:Art,id:CatId,r:Rect,t:number,still:boolean
   if(id===2){c.beginPath();c.rect(-s,-s*1.35,2*s,s*1.35-dy*r.h);c.clip();}
   c.rotate(angle);
   c.drawImage(atlas,id%4*cell,Math.floor(id/4)*cell,cell,cell,-s/2,-s,s,s);
+  if(!id)art.scarf?.(c,-s/2,-s,s,'jump');
+  if(!id)art.collar?.(c,-s/2,-s,s,'jump');
   if(id===6&&stage){
     c.save();c.translate(s*.24,-s*.455);c.scale(s/62,s/62);
     if(stage.bellCat!==undefined)bellSeal(c,-8,-8);

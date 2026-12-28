@@ -274,7 +274,19 @@ try{
     // 入场的光点会落在风铃上。先检查它会消退，再用静止的画面检查风铃与猫的复位。
     const onEntry=await pixels();
     await page.waitForTimeout(3300);
-    const before=await pixels();
+    // 小橘每次眨眼持续 345 ms。两帧相隔更久仍逐像素一致才算静止，
+    // 避免把电脑快慢造成的采样时差当作猫一直抬头。
+    async function restingPixels(){
+      let prior=await pixels();
+      for(let i=0;i<4;i++){
+        await page.waitForTimeout(420);
+        const next=await pixels();
+        if(next.every((v,j)=>v===prior[j]))return next;
+        prior=next;
+      }
+      assert.fail('风铃和小橘未稳定复位');
+    }
+    const before=await restingPixels();
     assert.notEqual(onEntry[0],before[0],'风铃入口的金光需在停留后消退');
     await tap('room-chime');
     assert.match(await page.locator('#status').innerText(),/抬头听风铃/);
@@ -283,8 +295,7 @@ try{
     assert.notEqual(moving[0],before[0]);assert.notEqual(moving[1],before[1]);
     await shot('chime-ringing-390');
     await page.waitForFunction(()=>!document.querySelector('#status').textContent.includes('抬头听风铃'));
-    await page.waitForTimeout(550); // 错开抬头结束后第一次眨眼。
-    assert.deepEqual(await pixels(),before,'风铃和抬头的猫都要回到静止姿势');
+    assert.deepEqual(await restingPixels(),before,'风铃和抬头的猫都要回到静止姿势');
     await tap('room-chime');assert.match(await page.locator('#status').innerText(),/抬头听风铃/);
    }
    await tap('room-back');assert.equal((await state()).screen,'home');

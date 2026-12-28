@@ -147,7 +147,8 @@ const laterRoomPlacements:readonly (readonly PropPlacement[])[]=[
   [[12,52,86],[18,184,72],[95,146,129],[222,54,84]],
 ];
 // Bit positions follow the chapter's decoration reward order.
-const foregroundMasks=[0,0b0101,0,0,0b1011];
+// 书桌线轴在猫尾巴前面，不能被蓬松的长尾盖住。
+const foregroundMasks=[0b0100,0b0101,0,0,0b1011];
 
 export function propRect(chapter:number,index:number):Rect {
   const [x,y,h]=laterRoomPlacements[chapter-2][index];

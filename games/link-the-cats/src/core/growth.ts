@@ -1,4 +1,5 @@
 import type { CatId } from './types.ts';
+import {lastStop,stationSize} from './itinerary.ts';
 
 export const flowerGiftLevel = 20;
 export const recruitMilestones = [40, 60, 80, 100, 120, 140];
@@ -13,6 +14,9 @@ export interface Growth {
   cleared: number; tickets: number; paws: number; repeats: number;
   /** Permanent journey clears; absent in saves made before the journey opened. */
   journeyCleared?: number;
+  voyage?:number;
+  /** First clears only. Replaying an older level never costs a streak. */
+  streak?:{current:number;best:number};
   day: string; dailyLevels: number[]; dailyGranted: boolean;
   shown: number[]; continueViews: number; recruitViews: number;
   cancelledRun: string | null;
@@ -57,6 +61,24 @@ export function completeJourney(g:Growth,index:number,day:string):{growth:Growth
   }
   awardDaily(next,72+index,rewards);
   return {growth:next,rewards};
+}
+export function reached(g:Growth){return totalCleared(g)+(g.voyage??0);}
+export function winStreak(g:Growth){
+  const current=(g.streak?.current??0)+1;
+  g.streak={current,best:Math.max(current,g.streak?.best??0)};
+}
+export function streakTitle(best:number){
+  return best>=50?'不败猫队':best>=20?'金爪同行':best>=10?'十胜拍档':'';
+}
+export function completeTrip(g:Growth,n:number,day:string){
+  const growth={...todayGrowth(g,day)},rewards:string[]=[];
+  if(!Number.isInteger(n)||n<=140||totalCleared(g)!==140||n>lastStop||n>reached(g)+1)return {growth,rewards};
+  if(n===reached(g)+1){
+    growth.voyage=(g.voyage??0)+1;
+    if(n%stationSize===0){growth.tickets++;rewards.push('招募券 ×1');}
+  }
+  awardDaily(growth,n,rewards);
+  return {growth,rewards};
 }
 export function availableCats(g: Growth): CatId[] {
   return recruitMilestones.flatMap((level,index)=>totalCleared(g) >= level ? [(index+2) as CatId] : []);

@@ -75,10 +75,11 @@ function ready(c:C,spot:Rect,left:number,time:number){
   c.restore();
 }
 
-function victory(c:C,width:number,y:number,level:number,state:RunState,age:number,reserved:boolean){
+function victory(c:C,width:number,y:number,level:number,state:RunState,age:number,reserved:boolean,wins=0){
   const x=(width-(reserved?104:0))/2;
   const parts=['第 '+level+' 关','最高 '+(state.peakCombo??state.combo)+' 连'];
-  if(state.peakReveal)parts.push('揭 '+state.peakReveal+' 张');
+  if(wins>=2)parts.push(wins+' 连胜');
+  if(state.peakReveal&&(wins<2||!state.finalPairs||width>=430))parts.push('揭 '+state.peakReveal+' 张');
   if(state.finalPairs)parts.push('收招 '+state.finalPairs+' 对');
   c.save();
   c.font='650 14px "Microsoft YaHei","PingFang SC",sans-serif';
@@ -91,7 +92,7 @@ function victory(c:C,width:number,y:number,level:number,state:RunState,age:numbe
   labels.forEach((v,i)=>{
     const u=i?clamp((age-i*125)/120):1;
     c.globalAlpha=u;
-    text(c,v,left,4*(1-u),14,'#f6deb0','left',650);
+    text(c,v,left,4*(1-u),14,v.includes('连胜')?'#ffbd59':'#f6deb0','left',650);
     left+=widths[i];
   });
   c.restore();

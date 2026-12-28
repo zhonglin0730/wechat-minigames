@@ -15,7 +15,7 @@ function lock(c:Brush,x:number,y:number){
 }
 
 // 像册里的照片沿猫爪落点对齐，空白处留下纸签，不拉伸场景。
-export function portrait(c:Brush,art:Art,r:Rect,id:CatId,owned:boolean,next:boolean,current:boolean,name:string,label:string,count:number){
+export function portrait(c:Brush,art:Art,r:Rect,id:CatId,owned:boolean,next:boolean,current:boolean,name:string,label:string,count:number,tier:number){
   c.save();c.translate(r.x,r.y);
   const {w,h}=r,tab=h<110?24:29,base=h-tab;
   const image=sceneArt(art,'room',[1,4,2,3,5,1,4,6][id]);
@@ -50,6 +50,7 @@ export function portrait(c:Brush,art:Art,r:Rect,id:CatId,owned:boolean,next:bool
   c.fillStyle=owned?'#e6b467':'#ac855f88';c.fillRect(0,base,w,1);
   const cy=base+tab/2,small=w<150;
   text(c,name,small?10:14,cy,small?14:16,owned?'#46252a':next?'#ffe6ac':'#e1cfb6','left',750);
+  if(owned)text(c,'Lv.'+tier,small?42:52,cy+1,small?11:12,'#7b462b','left',650);
   text(c,label,w-(small?9:13),cy,small?11.5:13,owned?current?'#892f19':'#624333':next?'#ffda88':'#ccbfae','right',600);
   c.restore();
 }

@@ -1,8 +1,8 @@
-// The paper subpackage runs before createProduct, alongside the board artwork.
-import {drawDash,rushLight} from '../render/dash.ts';
-import {paperFeel} from '../render/paper-feel.ts';
-import {scenes} from '../render/scenes.ts';
-const paper={drawDash,rushLight,feel:paperFeel,scenes};
-declare const GameGlobal:{linkCatsDash:typeof paper};
-GameGlobal.linkCatsDash=paper;
+// Wx loads this entry once, alongside the art. Web imports the same code directly.
+import {createProduct} from '../render/product.ts';
+import {createBackup,createAdQuota} from './wechat-cloud.ts';
+import {SAVE_KEY} from './store.ts';
+const paper={createProduct,createBackup,createAdQuota,SAVE_KEY};
 export type Paper=typeof paper;
+declare const GameGlobal:{linkCatsDash:Paper};
+GameGlobal.linkCatsDash=paper;

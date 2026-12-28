@@ -1,14 +1,23 @@
 import type {ActionResult,Board,CatId,LevelDefinition,RunState,TilePlacement} from './types.ts';
 
+import {stampAt} from './itinerary.ts';
+
 export const CRAFT_SCORE=300;
 const stages=[[10,74,82],[14,19,90],[26,31,106],[38,43,114],[52,58,122],[63,69,138]];
-export function craftFor(level:LevelDefinition){
+export function craftFor(level:LevelDefinition,run?:Pick<RunState,'stampKind'>){
   const i=level.chapter-1,stage=level.stages[0];
+  if(level.number>140){
+    const k=stampAt(level.number);
+    if(!k||stage.goal)return 0;
+    // Resume the exact objective shown at the start of the saved run.
+    return run?(run.stampKind??level.chapter):k;
+  }
   return stages[i]?.includes(level.number)&&level.stages.length===1&&stage.board.layout&&
     !stage.board.puzzle&&!stage.goal&&stage.bellCat===undefined?level.chapter:0;
 }
+export const craftTargets=[0,2,7,3,2,1,7];
 export function completed(k:number,m:number){
-  return m===[0,2,7,3,2,1,7][k]&&!!k;
+  return m===craftTargets[k]&&!!k;
 }
 export const leftWindow=(board:Board,id:number)=>board.layout![id].x+.5<board.cols/2;
 export function starMark(a:TilePlacement,b:TilePlacement){

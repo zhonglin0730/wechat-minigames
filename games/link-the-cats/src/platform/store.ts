@@ -1,7 +1,11 @@
+import {costs,fulfilled,type Wishes} from '../core/wishes.ts';
 import {pawTask} from '../core/paw.ts';
-import {craftFor} from '../core/craft.ts';
+import {travelId,tripNumber,lastStop,stampAt} from '../core/itinerary.ts';
+import type {Friends} from '../core/friends.ts';
+import {orangeBond,profile,type Habit} from '../core/orange.ts';
+import {craftFor,craftTargets} from '../core/craft.ts';
 import { frameGoals,goldCount,photoLevels,type Photos } from '../core/collection.ts';
-import { newGrowth, totalCleared, type Growth } from '../core/growth.ts';
+import { newGrowth, totalCleared,reached, type Growth } from '../core/growth.ts';
 import { classicRoutes, lightLevel, memoryRoutes, type Memories } from '../core/memories.ts';
 import {beforePaceJourney} from '../content/journey-levels.ts';
 import { beforePaceLevels, beforeCampaignBalancingLevels, beforeShapeRefinementLevels, campaignLevels, flatCampaignLevels, legacyBellLevel, legacyRhythmLevel, legacyPileCampaignLevels, legacyOffsetCampaignLevels, legacyBalancedCampaignLevels, sampleLevels, getLevel } from '../content/levels.ts';
@@ -25,9 +29,12 @@ const previousPilotSignature = 'd34a565d';
 const previousSingleBoardSignature = 'a7655296';
 const previousReviewSignature = 'd0d4ee98';
 const historyMarkers = ['legacyFlat','legacyPile','legacyBell','legacyRhythm','legacyOffset','legacyBalanced'] as const;
-export interface LevelRecord { paw?:true; score: number; stars: number; clears: number; lastRunId: string }
+export interface LevelRecord { stamp?:true; practice?:number; laurel?:number; paw?:true; orange?:number; score: number; stars: number; clears: number; lastRunId: string }
 export interface Progress {
-  version: 4; growth: Growth; rulesVersion: string; contentSignature: string; sequence: number;
+  display?:number;hiddenCharms?:number;
+  friends?:Friends;
+  orangeWay?:Habit; hideBell?:boolean; pawPrint?:true;
+  wishes?:Wishes; version: 4; growth: Growth; rulesVersion: string; contentSignature: string; sequence: number;
   records: Record<string, LevelRecord>; owned: CatId[]; companion: CatId;
   firstContinueUsed: boolean; emergencyDay: string | null; sound: boolean; music?:boolean; reducedMotion: boolean;
   lastSampleId: string; active?: RunState; memories?: Memories; roomLight?: number; skin?: number; photos?: Photos; lantern?: boolean;
@@ -141,9 +148,10 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
   if(s.relayPoints!==undefined)assert(s.rush&&level.number>=4&&integer(s.relayPoints)&&
     s.relayPoints%100===0&&s.relayPoints<=Math.min(s.score,300*(s.matchCount-1)));
   assert(s.toolSchedule===undefined||s.toolSchedule===1&&level.number>=73);
+  if(s.stampKind!==undefined)assert(level.number>140&&!!s.stampKind&&s.stampKind===craftFor(level));
   if(s.craft!==undefined){
-    const k=craftFor(level),c=s.craft;
-    assert(k&&object(c)&&integer(c.marks)&&c.marks<=[0,2,7,3,2,1,7][k]&&(k!==2||[0,1,3,7].includes(c.marks)));
+    const k=craftFor(level,s as RunState),c=s.craft;
+    assert(k&&object(c)&&integer(c.marks)&&c.marks<=craftTargets[k]&&(k!==2||[0,1,3,7].includes(c.marks)));
     if(c.dew!==undefined)assert(k===4&&Array.isArray(c.dew)&&new Set(c.dew).size===c.dew.length&&
       c.dew.every((i:unknown)=>integer(i)&&i<initial.cells.length&&isExposed(s.board as RunState['board'],i)));
     if(c.tea!==undefined)assert(k===5&&Array.isArray(c.tea)&&c.tea.length<=2&&c.tea.every(cat)&&new Set(c.tea).size===c.tea.length);
@@ -155,13 +163,25 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
   assert(s.peakReveal===undefined||integer(s.peakReveal)&&s.peakReveal<=Math.max(...level.stages.map(stage=>tileCount(stage.board))));
   assert(s.peakCombo===undefined||integer(s.peakCombo)&&s.peakCombo<=s.matchCount);
   assert(s.finalPairs===undefined||integer(s.finalPairs)&&s.finalPairs<=(s.rush?.total??0));
+  assert(s.talent===undefined||s.talent===true&&s.companionAtStart!==undefined&&s.matchCount>0);
+  assert(s.fullHit===undefined||s.fullHit===true&&s.companionAtStart!==undefined&&integer(s.finalPairs)&&s.finalPairs>0);
+  assert(s.orangeFull===undefined||s.orangeFull===true&&s.companionAtStart===0&&integer(s.finalPairs)&&s.finalPairs>0);
   const previousPairs=level.stages.slice(0,s.stageIndex).reduce((n,stage)=>n+stage.witness.length,0);
   assert(s.matchCount===previousPairs+(tileCount(initial)-counts.reduce((a,b)=>a+b,0))/2);
   assert(s.lastMatchAt === null || (finite(s.lastMatchAt) && s.lastMatchAt <= s.elapsedMs));
   assert(Array.isArray(s.hintsUsed) && s.hintsUsed.length === level.stages.length && s.hintsUsed.every((v: unknown) => typeof v === 'boolean'));
   assert(s.selected === null || (integer(s.selected) && s.selected < s.board.cells.length && isExposed(s.board as RunState['board'],s.selected)));
   const empty = counts.every(n => n === 0);
-  assert(s.phase !== 'won' || (empty && s.stageIndex === level.stages.length - 1));
+  if(s.spark!==undefined||s.ignited!==undefined){
+    const a=s.spark;
+    assert(s.rush&&level.number>=8&&!goal&&level.stages[0].bellCat===undefined&&s.matchCount>0&&(a===undefined?s.ignited===true:
+      s.ignited===undefined&&s.phase!=='won'&&object(a)&&['beam','arc','lift'].includes(a.kind)&&
+      integer(a.tile)&&a.tile<initial.cells.length&&isExposed(s.board as RunState['board'],a.tile)));
+  }
+  if(goal?.theme==='rescue'){
+    const actual=goal.tiles.reduce((mask,i,j)=>mask|(s.board.cells[i]===null?1<<j:0),0);
+    assert((s.goalMask??0)===actual&&(s.phase==='won')===(actual===(1<<goal.tiles.length)-1));
+  }else assert(s.phase !== 'won' || (empty && s.stageIndex === level.stages.length - 1));
   assert(s.phase !== 'timeout' || (s.remainingMs === 0 && !empty));
   assert(s.phase !== 'transition' || (empty && s.stageIndex < level.stages.length - 1));
   return s as unknown as RunState;
@@ -200,8 +220,27 @@ export function loadProgress(storage: StoragePort): LoadResult {
     assert(typeof p.firstContinueUsed === 'boolean' && (p.emergencyDay === null || /^\d{4}-\d{2}-\d{2}$/.test(p.emergencyDay)));
     assert(p.music===undefined || typeof p.music==='boolean');
     assert(typeof p.sound === 'boolean' && typeof p.reducedMotion === 'boolean' && getLevel(p.lastSampleId));
+    assert(p.orangeWay===undefined||p.orangeWay==='peel'||p.orangeWay==='relay');
+    assert(p.hideBell===undefined||typeof p.hideBell==='boolean');
+    assert(p.pawPrint===undefined||p.pawPrint===true);
+    let graduated=0,furthest=140;
     for (const [id, record] of Object.entries(p.records)) {
-      assert(getLevel(id) && object(record) && (record.paw===undefined||record.paw===true&&pawTask(getLevel(id)!)) && integer(record.score) && integer(record.stars) && record.stars >= 1 && record.stars <= 3 && integer(record.clears) && record.clears > 0 && /^ltc-\d+$/.test(record.lastRunId));
+      assert(object(record)&&(record.orange===undefined||integer(record.orange)&&record.orange>=10&&record.orange<=17));
+      const trip=tripNumber(id);
+      if(record.stamp!==undefined)assert(record.stamp===true&&stampAt(trip));
+      if(trip)furthest=Math.max(furthest,trip);
+      const level=trip?undefined:getLevel(id);
+      if(record.practice!==undefined||record.laurel!==undefined){
+        const {practice,laurel=0}=record;
+        assert(integer(practice)&&practice>0&&practice<1<<24&&integer(laurel)&&laurel<256);
+        for(let i=0;i<8;i++){
+          const bits=practice>>(3*i)&7;
+          assert(!bits||(bits&1)&&p.owned.includes(i as CatId));
+          if(laurel&1<<i)assert(bits===7);
+        }
+        graduated|=laurel;
+      }
+      assert(!id.startsWith('rescue-') && (level||trip) && (record.paw===undefined||record.paw===true&&(level?pawTask(level):trip%5===0||trip%2===1)) && integer(record.score) && integer(record.stars) && record.stars >= 1 && record.stars <= 3 && integer(record.clears) && record.clears > 0 && /^ltc-\d+$/.test(record.lastRunId));
     }
     if(p.memories!==undefined){
       assert(object(p.memories));
@@ -222,6 +261,10 @@ export function loadProgress(storage: StoragePort): LoadResult {
           else assert(integer(n) && n>=r.level && n<=140 && p.records[n<=72?String(n):'journey-'+(n-72)]?.clears>0);
         });
       }
+    }
+    if(p.pawPrint||p.orangeWay||p.hideBell){
+      const {tier}=orangeBond(p as Progress);
+      assert((!p.pawPrint||tier>=5)&&(!p.orangeWay||tier>=4)&&(!p.hideBell||tier>=3));
     }
     if (p.active !== undefined) {
       const historical=legacyPileCampaignLevels.find(level=>level.id===p.active.levelId);
@@ -283,6 +326,46 @@ export function loadProgress(storage: StoragePort): LoadResult {
     assert(object(g) && ['cleared','tickets','paws','repeats','continueViews','recruitViews'].every(key=>integer(g[key])));
     assert(g.cleared<=72 && g.repeats<=2 && g.continueViews<=3 && g.recruitViews<=2);
     assert(g.journeyCleared===undefined || (integer(g.journeyCleared) && g.journeyCleared<=68 && (g.journeyCleared===0 || g.cleared===72)));
+    assert(g.voyage===undefined||integer(g.voyage)&&totalCleared(p.growth)===140&&reached(p.growth)<=lastStop);
+    assert(furthest===140+(g.voyage??0));
+    for(let n=141;n<=furthest;n++)assert(p.records[travelId(n)]);
+    if(g.streak!==undefined){
+      const v=g.streak;
+      assert(object(v)&&integer(v.current)&&integer(v.best)&&v.current<=v.best&&v.best<=reached(p.growth));
+    }
+    if(p.active)assert(tripNumber(p.active.levelId)<=reached(p.growth)+1);
+    if(p.display!==undefined)assert(integer(p.display)&&p.display<1<<Math.min(6,Math.floor(reached(p.growth)/20)));
+    if(p.hiddenCharms!==undefined)assert(integer(p.hiddenCharms)&&p.hiddenCharms<256);
+    if(p.friends!==undefined)assert(object(p.friends)&&Object.keys(p.friends).every(k=>/^[1-7]$/.test(k)));
+    for(let i=0;i<8;i++){
+      const note=p.friends?.[i as CatId];
+      const tier=graduated&1<<i?10:(p.hiddenCharms??0)&1<<i?6:0;
+      if(!tier&&note===undefined)continue;
+      const trained=profile(p as Progress,i as CatId);
+      assert(p.owned.includes(i as CatId)&&trained.tier>=tier);
+      if(note!==undefined){
+        assert(object(note));
+        assert(note.way===undefined||trained.tier>=4&&(note.way===1||note.way===2));
+        assert(note.pinOff===undefined||trained.tier>=3&&note.pinOff===true);
+        assert(note.seal===undefined||trained.tier>=7&&note.seal===true);
+      }
+    }
+    if(p.active?.levelId.startsWith('rescue-'))assert(getLevel(p.active.levelId)!.number<=g.cleared);
+    if(p.wishes!==undefined){
+      const w:Wishes=p.wishes;
+      assert(w&&typeof w==='object'&&Array.isArray(w.tracks)&&w.tracks.length===3);
+      const seen=new Set<number>();
+      for(const [i,list] of w.tracks.entries()){
+        assert(Array.isArray(list)&&list.length<=costs[i]);
+        for(const n of list){
+          assert(integer(n)&&n>=1&&n<=lastStop&&!seen.has(n)&&p.records[travelId(n)]);
+          seen.add(n);
+        }
+      }
+      assert(w.target===undefined||integer(w.target)&&w.target<3&&!fulfilled(w,w.target));
+      assert(w.worn===undefined||typeof w.worn==='boolean'&&fulfilled(w,0));
+      assert(w.rescued===undefined||integer(w.rescued)&&w.rescued<8);
+    }
     assert(p.lantern===undefined||typeof p.lantern==='boolean');
     if(p.skin!==undefined)assert(integer(p.skin) && frameGoals[p.skin]<=goldCount(p.records));
     if(p.photos!==undefined){
@@ -298,7 +381,7 @@ export function loadProgress(storage: StoragePort): LoadResult {
     }
     assert(g.day==='' || /^\d{4}-\d{2}-\d{2}$/.test(g.day));
     assert(Array.isArray(g.dailyLevels) && g.dailyLevels.length<=2 && new Set(g.dailyLevels).size===g.dailyLevels.length);
-    assert(g.dailyLevels.every((n:unknown)=>integer(n) && n>=1 && (n<=72 || (g.cleared===72 && n<=72+(g.journeyCleared??0)))) && g.dailyGranted===(g.dailyLevels.length===2));
+    assert(g.dailyLevels.every((n:unknown)=>integer(n) && n>=1 && (n<=72 || (g.cleared===72 && n<=reached(p.growth)))) && g.dailyGranted===(g.dailyLevels.length===2));
     assert(Array.isArray(g.shown) && g.shown.length<=2 && g.shown.every(finite));
     assert(g.cancelledRun===null || (typeof g.cancelledRun==='string' && /^ltc-\d+$/.test(g.cancelledRun)));
     return { ok: true, progress: p as Progress };

@@ -20,7 +20,7 @@ export interface LegalPair { a: number; b: number; path: LinkPath }
 export interface StageGoal {
   kind: 'reveal' | 'collect' | 'dismantle';
   /** Visual identity only; progression follows kind. */
-  theme?: 'lamp' | 'nap';
+  theme?: 'lamp' | 'nap' | 'rescue';
   tiles: number[];
   /** Tile IDs in the original goal, used to resume runs saved before revision 1. */
   previousTiles?: number[];
@@ -51,12 +51,19 @@ export interface RunState {
   relayPoints?: number;
   /** Consecutive hand matches in the last three pairs, in play order. */
   tail?: CatId[];
+  /** Absent on the original single-theme travel boards. */
+  stampKind?:number;
   craft?: {marks:number; dew?:number[]; tea?:CatId[]};
   /** Largest number of tiles unlocked by a single move in this run. */
   bestReveal?: number;
   peakReveal?: number;
   peakCombo?: number;
   finalPairs?: number;
+  orangeFull?: true;
+  talent?:true;
+  fullHit?:true;
+  spark?: {tile:number; kind:LineKind};
+  ignited?: true;
   /** Achieved targets, one bit per position in the current stage goal. */
   goalMask?: number;
   goalRevision?: 1;
@@ -83,7 +90,10 @@ export interface RunState {
   /** Resume using the balanced multi-stage catalog shipped before the single-board pilots. */
   legacyBalanced?: true;
 }
+export type LineKind='beam'|'arc'|'lift';
 export interface ActionResult {
+  lit?:LineKind;
+  burst?:{from:number;kind:LineKind;combo?:LineKind;hit?:{a:number;b:number;cat:CatId}};
   kind: 'selected' | 'deselected' | 'blocked' | 'matched' | 'hint' | 'tool' | 'ignored';
   switchedAfterBlock?: true;
   a?: number; b?: number; cat?: CatId; path?: LinkPath; shuffled?: boolean;
@@ -112,8 +122,8 @@ export interface LinkGame {
   readonly state: RunState;
   readonly rush?: Rush;
   readonly aim?: {a:number;b:number;at:number;cat:CatId};
-  select(index: number, withRush?:boolean, companion?:CatId): ActionResult;
-  assist(companion?:CatId, suggested?:number): Pick<ActionResult,'assist'|'revealed'>|undefined;
+  select(index: number, withRush?:boolean, companion?:CatId,mastered?:boolean,lines?:boolean,evolved?:boolean,way?:import('./friends.ts').Style): ActionResult;
+  assist(companion?:CatId, suggested?:number,habit?:import('./orange.ts').Habit|import('./friends.ts').Style): Pick<ActionResult,'assist'|'revealed'>|undefined;
   cancelAim(): void;
   toolTargets(tool: ToolKind, index: number): number[];
   useTool(tool: ToolKind, index: number): ActionResult;

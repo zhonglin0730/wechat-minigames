@@ -1,4 +1,5 @@
 import {canUnstack,hasLegalPair,isExposed,legalPairs,quickRoute,removePair,tileCount} from './board.ts';
+import {styleScore,type Style} from './friends.ts';
 import type {Board,CatId,LevelDefinition} from './types.ts';
 
 // Losing the last two copies cannot break a solution. For ambiguous removals,
@@ -19,7 +20,7 @@ export function assistCheck(board:Board,intact:boolean){
 
 // Resolve the whole cast on the qualifying match. No delayed attacks against a
 // board the player may already have changed.
-export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:number,surge=false,reserved:number[]=[]){
+export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:number,surge=false,reserved:number[]=[],mastered=false,evolved=false,way?:Style){
   const hits:{a:number;b:number;cat:CatId}[]=[];
   const {witness,goal,bellCat}=level.stages[0],cells=board.cells,pos=board.layout!;
   const locked=new Set([...(board.puzzle?.groups.flat()??[]),...(goal?.tiles??[])]);
@@ -39,6 +40,7 @@ export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:num
     if(!options.length)break;
     const open=visible(),picks:{a:number;b:number;score:number}[]=[];
     const weight=open.map(i=>depth(i));
+    const prefer=id&&way?styleScore(board,id,way,open,trail.at(-1)):undefined;
     for(const [k,a] of open.entries())for(const [l,b] of open.entries()){
       if(a>=b||cells[a]!==cells[b])continue;
       if(options.length===1&&[a,b].some(i=>i===options[0].a||i===options[0].b))continue;
@@ -48,7 +50,10 @@ export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:num
       let score:number;
       switch(id){
         case 0: // Long jumps between scattered faces
-          score=span+Math.min(near(a),near(b));break;
+          score=span+Math.min(near(a),near(b));
+          // Dance starts with the same leap, then follows a newly opened face.
+          if(mastered&&hits.length&&(!start.includes(a)||!start.includes(b)))score+=100;
+          break;
         case 1: // Expand outwards from the densest patch
           score=-Math.max(dist(center,a),dist(center,b))*3-span;break;
         case 2: // Both arms of a cross, regardless of linking obstacles
@@ -71,6 +76,26 @@ export function finishPairs(board:Board,level:LevelDefinition,id:CatId,limit:num
           if(surge&&hits.length){
             score+=cells[a]===hits[hits.length-1].cat?1000:-Math.min(near(a),near(b));
           }
+      }
+      if(prefer)score+=prefer(a,b)*7;
+      if(mastered&&id&&hits.length){
+        const last=trail[trail.length-1];
+        const follow=dist(a,last)+dist(b,last);
+        switch(id){
+          case 1:score+=3*follow;break;
+          case 2:score-=12*(axis(a,last)+axis(b,last));break;
+          case 3:score+=10*Math.abs(pos[a].x+pos[b].x-2*pos[last].x);break;
+          case 4:score-=10*(axis(a,last)+axis(b,last))+follow;break;
+          case 5:score-=4*follow;break;
+          case 6:if(!start.includes(a)||!start.includes(b))score+=120;break;
+          case 7:score-=4*follow;break;
+        }
+      }
+      // Mastery changes only the priority among already protected candidates.
+      if(evolved){
+        const peel=weight[k]+weight[l];
+        score+=[peel*3,(density(a)+density(b))*2,-axis(a,b)*6,near(a)+near(b),
+          height*4,-span*3,peel*15,-open.filter(i=>cells[i]!==cells[a]).length*4][id];
       }
       picks.push({a,b,score});
     }

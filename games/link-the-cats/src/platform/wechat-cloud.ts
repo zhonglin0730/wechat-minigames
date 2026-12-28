@@ -50,9 +50,9 @@ export function createBackup(remote: Remote, options: BackupOptions) {
       }
     } catch { /* 本地写入已完成，下一次写入或隐藏时再备份。 */ }
   }
-  async function initialize() {
+  async function initialize(firstRead?:Promise<unknown>) {
     try {
-      const server = await remote({action: 'load'}) as Snapshot;
+      const server = await (firstRead??remote({action: 'load'})) as Snapshot;
       if (!Number.isSafeInteger(server.revision) || server.revision < 0 ||
           (server.revision === 0 ? server.raw !== null : typeof server.raw !== 'string' || !valid(server.raw))) return;
       const localRaw = local.read();

@@ -1,4 +1,5 @@
 import {compileGame} from './compile-game.mjs';
+import {packedCatalog} from './pack-catalog.mjs';
 import {shareStrings} from './share-strings.mjs';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile,cp,readdir,stat,unlink} from 'node:fs/promises';
@@ -28,7 +29,7 @@ for(const file of await readdir(artDir)){
 for(const file of files)await cp(resolve(root,'public/assets/paper',file),resolve(laterTracks.includes(file)?soundDir:artDir,file));
 if(mode==='web')await cp(resolve(root,'index.html'),resolve(out,'index.html'));
 else{
- const paper=await build({entryPoints:[resolve(root,'src/platform/paper.ts')],write:false,
+ const paper=await build({plugins:[packedCatalog],entryPoints:[resolve(root,'src/platform/paper.ts')],write:false,
    bundle:true,format:'iife',target:'es2020',minify:true,charset:'utf8'});
  await writeFile(resolve(artDir,'game.js'),await shareStrings(paper.outputFiles[0].text));
  await writeFile(resolve(out,'game.json'),JSON.stringify({deviceOrientation:'portrait',subpackages:[{name:'paper',root:'paper/'},{name:'sound',root:'sound/'}]},null,2));

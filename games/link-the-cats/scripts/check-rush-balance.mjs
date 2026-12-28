@@ -5,19 +5,21 @@ import {createGame,rushRules,visibleGoalMask} from '../src/core/game.ts';
 import {legalPairs,randomFrom,tileCount,isExposed} from '../src/core/board.ts';
 const levels=[...campaignLevels,...journeyLevels],rows=[];
 assert.equal(levels.length,140);
+const withLines=!process.argv.includes('--no-lines');
 const pace=process.argv.includes('--sprint')?[.24]:[.6,1,1.35];
-function trial(l,seed,speed,on,cat){
+function trial(l,seed,speed,on,cat,habit,mastered=false){
   const rng=randomFrom(seed),g=createGame(l,'compare-'+seed),s=g.state;
   const {board,goal,bellCat,witness}=l.stages[0];
   const reserved=new Set([...(board.puzzle?.groups.flat()??[]),...(goal?.tiles??[])]);
   assert.ok(g.rush);
   const rounds=[0,0],finals=[null,null],full=[false,false];
-  let manual=0,help=0,bursts=0,empty=0,assisted=false,forced=0,guards=0;
-  function check(before,{a,b}){
-    assisted=true;help++;rounds[bursts-1]++;
+  let sparks=0,burstsLit=0,extras=0,combos=0,manual=0,help=0,bursts=0,empty=0,assisted=false,forced=0,guards=0;
+  function check(before,{a,b},extra=false){
+    help++;
+    if(!extra){assisted=true;rounds[bursts-1]++;}
     assert.equal(before.cells[a],before.cells[b]);
     assert.ok(isExposed(before,a)&&isExposed(before,b));
-    if(cat!==2)assert.ok(legalPairs(before).some(x=>x.a===a&&x.b===b));
+    if(extra||cat!==2)assert.ok(legalPairs(before).some(x=>x.a===a&&x.b===b));
     assert.ok(!reserved.has(a)&&!reserved.has(b)&&before.cells[a]!==bellCat);
     for(const i of reserved)assert.equal(isExposed(before,i),isExposed(s.board,i));
     if(goal)assert.equal(visibleGoalMask(before,goal),visibleGoalMask(s.board,goal));
@@ -35,7 +37,7 @@ function trial(l,seed,speed,on,cat){
       const dt=Math.min(135,left);
       g.advance(dt);left-=dt;
       const before={...s.board,cells:s.board.cells.slice()};
-      const hit=g.assist(cat);
+      const hit=g.assist(cat,undefined,habit);
       if(hit)check(before,hit.assist);
     }
     if(left)g.advance(left);
@@ -44,12 +46,22 @@ function trial(l,seed,speed,on,cat){
     const choice=s.board.cells[p.a]!==null&&s.board.cells[p.b]!==null?p:legalPairs(s.board)[0];
     const guard=s.rush?.guard==='ready',combo=s.combo,priorScore=s.score;
     g.select(choice.a,on,cat);
-    const result=g.select(choice.b,on,cat);manual++;
+    const result=g.select(choice.b,on,cat,mastered,withLines);manual++;
     assert.equal(result.kind,'matched');
+    if(result.lit){assert.ok(withLines&&!goal&&bellCat===undefined&&l.number>=8);sparks++;}
+    if(result.burst){
+      burstsLit++;
+      if(result.burst.combo)combos++;
+      if(result.burst.hit){
+        before.cells[choice.a]=before.cells[choice.b]=null;
+        check(before,result.burst.hit,true);
+        assert.equal(++extras,1);
+      }
+    }
     assert.equal(!!result.guarded,guard);
     if(guard){
       assert.equal(s.combo,combo+1);
-      assert.equal(s.score-priorScore,s.combo*100+200+(result.crafted?300:0));
+      assert.equal(s.score-priorScore,s.combo*100+200+(result.burst?(result.burst.combo?400:200):0)+(result.crafted?300:0));
       assert.equal(assisted,false);
       guards++;
     }
@@ -90,7 +102,21 @@ function trial(l,seed,speed,on,cat){
     if(goal)assert.equal(s.goalMask,(1<<goal.tiles.length)-1);
   }
   assert.ok(help<=rushRules(l).limit);
-  return {rounds,finals,full,won:s.phase==='won',seconds:Math.round(s.elapsedMs/1000),manual,help,bursts,empty,guards,marks:s.craft?.marks,shuffles:s.shuffleCount,forced};
+  return {sparks,burstsLit,extras,combos,rounds,finals,full,won:s.phase==='won',seconds:Math.round(s.elapsedMs/1000),manual,help,bursts,empty,guards,marks:s.craft?.marks,shuffles:s.shuffleCount,forced};
+}
+if(process.argv.includes('--orange')){
+  for(const speed of pace){
+    const runs=levels.map(l=>[undefined,undefined,'peel','relay'].map((way,i)=>trial(l,l.number*379+732,speed,true,0,way,i>0)));
+    const stats=runs[0].map((_,i)=>{
+      const group=runs.map(r=>r[i]);
+      assert.ok(group.every((r,j)=>r.won&&r.help<=levels[j].stages[0].witness.length/4));
+      const auto=group.reduce((n,r)=>n+r.help,0),hand=group.reduce((n,r)=>n+r.manual,0);
+      return {speed,habit:['base','free','peel','relay'][i],auto,hand,share:auto/(hand+auto),full:group.filter(r=>r.full.some(Boolean)).length};
+    });
+    console.table(stats);
+    assert.ok(stats.every(r=>r.share<=stats[0].share+.015),'满级帮消占比增幅不超过 1.5 个百分点');
+  }
+  process.exit(0);
 }
 for(const l of levels){
   const n=l.number,pairs=l.stages[0].witness.length;
@@ -103,6 +129,7 @@ const totals=(r,k)=>['won','manual','help','bursts','empty','seconds','shuffles'
 for(const speed of pace){
  const group=rows.filter(x=>x.speed===speed);
  console.log(speed,JSON.stringify(totals(group,'off')),JSON.stringify(totals(group,'on')));
+ if(withLines)console.log('lit / triggered / combos / extra',...['sparks','burstsLit','combos','extras'].map(k=>group.reduce((n,x)=>n+x.on[k],0)));
  const regular=group.filter(x=>x.n>=4);
  const casts=regular.flatMap(x=>x.on.full.flatMap((v,i)=>v?[x.on.finals[i]]:[]));
  if(speed===1){

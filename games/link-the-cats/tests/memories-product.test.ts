@@ -49,7 +49,7 @@ test('completed journeys recommend an unearned memory then a missing star, retai
   p.records['journey-56']={stars:3,score:4200,clears:1,lastRunId:'ltc-1',paw:true};
   p.records['journey-55']={stars:1,score:700,clears:1,lastRunId:'ltc-2'};
   const f=fixture(p),a=f.app;
-  a.activate('start');assert.equal(a.state().run!.levelId,'journey-56');
+  a.activate('levels');a.activate('trip-review');assert.equal(a.state().run!.levelId,'journey-56');
   clear(a,'journey-56');a.activate('next');
   assert.equal(a.state().run!.levelId,'journey-55');
   const loaded=loadProgress(f.port);assert.ok(loaded.ok);

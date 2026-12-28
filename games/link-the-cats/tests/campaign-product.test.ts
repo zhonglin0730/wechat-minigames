@@ -80,7 +80,7 @@ test('visiting a room from a replay result returns to that result and its next l
 test('after both campaigns a daily review starting at level 72 goes to its second recommendation and awards one ticket',()=>{
   const saved=freshProgress();saved.growth.cleared=72;saved.growth.journeyCleared=68;
   const {app,port}=fixture(saved,undefined,Date.parse('2026-12-20T12:00:00+08:00'));
-  app.activate('start');
+  app.activate('levels');app.activate('trip-review');
   for(const id of ['72','35']){
     assert.equal(app.state().run!.levelId,id);
     assert.equal(app.state().run!.dailyReview,true);
@@ -119,6 +119,71 @@ function drawnFixture(progress:Progress,video?:Host['rewardedVideo'],now=()=>0){
   const app=createProduct(ctx,host);
   return {app,ctx,art:host.art,paintedThreads:()=>paintedThreads,sounds,captions,gradients:()=>gradients};
 }
+
+function bondedOrange(clears=25){
+  const p=freshProgress();
+  p.growth.cleared=clears;
+  for(let n=1;n<=clears;n++)p.records[n]={clears:1,score:1800,stars:3,lastRunId:'ltc-'+n,orange:14};
+  p.sequence=clears;
+  return p;
+}
+
+test('新档结算可以直接看成长，未解锁的动作不落盘，重打第一关不叠亲密度',()=>{
+  const {app,port}=fixture();
+  app.activate('start');
+  function clear(){
+    for(const [a,b] of getLevel('1')!.stages[0].witness){app.activate('tile-'+a);app.activate('tile-'+b);}
+    assert.equal(app.state().screen,'result');
+  }
+  clear();
+  const earned=app.state().progress.records['1'].orange!;
+  assert.ok(earned>=10&&earned<20);
+  const saved=port.read();
+  app.activate('orange');
+  for(const id of ['orange-bell','orange-peel','orange-relay','orange-room','high-five'])app.activate(id);
+  assert.equal(app.state().screen,'orange');assert.equal(port.read(),saved);
+  app.activate('orange-back');assert.equal(app.state().screen,'result');
+  app.activate('levels');app.activate('level:1');clear();
+  assert.equal(app.state().progress.records['1'].orange,earned);
+  assert.equal(app.state().progress.records['1'].clears,2);
+});
+
+test('图鉴里请小橘到窗台不会顶掉当前陪伴猫，金爪印写入失败可重试，铃铛和偏好随存档恢复',()=>{
+  const p=bondedOrange();p.owned=[0,1];p.companion=1;
+  const {app,port,setDenied}=fixture(p);
+  app.activate('cats');app.activate('orange');app.activate('orange-bell');
+  app.activate('orange-peel');assert.equal(app.state().progress.orangeWay,'peel');
+  app.activate('orange-peel');assert.equal(app.state().progress.orangeWay,undefined);
+  app.activate('orange-relay');app.activate('orange-room');app.advance(0);
+  app.advance(6000);app.activate('high-five');assert.equal(app.state().progress.pawPrint,undefined);
+  app.activate('pet');setDenied(true);app.activate('high-five');
+  assert.equal(app.state().screen,'save-error');assert.equal(app.state().progress.pawPrint,undefined);
+  setDenied(false);app.activate('retry-save');assert.equal(app.state().screen,'room');
+  app.activate('room-back');app.activate('orange-back');assert.equal(app.state().screen,'cats');
+  const loaded=loadProgress(port);assert.ok(loaded.ok);
+  assert.equal(loaded.progress.companion,1);assert.equal(loaded.progress.pawPrint,true);
+  assert.equal(loaded.progress.hideBell,true);assert.equal(loaded.progress.orangeWay,'relay');
+});
+
+test('成长页在短屏、长屏和桌面均能佩戴项圈、切换习惯及碰爪，各按钮互不遮挡',()=>{
+  for(const [w,h,top,bottom] of [[320,480,12,12],[320,568,52,28],[390,844,44,28],[1440,900,0,0]]){
+    const p=bondedOrange();p.reducedMotion=true;
+    const {app,captions}=drawnFixture(p);
+    app.resize(w,h,top,bottom);app.activate('orange');app.draw(0);
+    const controls=app.ui().controls;
+    assert.equal(controls.length,6);
+    assert.ok(captions.some(s=>s.includes('千爪乱舞')));
+    for(const [i,c] of controls.entries()){
+      assert.ok(!c.disabled&&c.h>=44&&c.x>=0&&c.y>=top&&c.x+c.w<=w&&c.y+c.h<=h-bottom,c.id);
+      for(const b of controls.slice(0,i))assert.ok(c.x>=b.x+b.w||c.x+c.w<=b.x||c.y>=b.y+b.h||c.y+c.h<=b.y);
+    }
+    app.activate('orange-room');app.draw(20);
+    assert.ok(app.ui().controls.some(c=>c.id==='high-five'));
+    app.activate('high-five');app.draw(60);
+    assert.ok(!app.ui().controls.some(c=>c.id==='high-five'));
+    assert.equal(app.state().progress.pawPrint,true);
+  }
+});
 
 test('短屏保留六个独立的爪印兑换热区，视频寻访、用券和返回不会挤在一起',()=>{
   for(const [h,top,bottom] of [[480,12,12],[568,52,28],[560,32,20],[680,32,20]]){

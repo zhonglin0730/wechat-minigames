@@ -1,6 +1,7 @@
 import {eyelids} from './eyelids.ts';
 import {livingCover} from './cover-idle.ts';
 import {actionCat} from './cat-acting.ts';
+import {welcome} from './friend-art.ts';
 import {glint,halo,petPose} from './room-life.ts';
 import {roomKeys} from '../platform/assets.ts';
 import { catFace, cut, material, text } from './paint.ts';
@@ -162,14 +163,28 @@ function paintCourtyardPose(c:Brush,art:Art,id:CatId,x:number,y:number,size:numb
   eyelids(c,id,x,y,size/cell,lid);
 }
 
-export function courtyardCat(c:Brush,art:Art,id:CatId,r:Rect,lid=0) {
+// The eight paintings have different silhouettes. Pin to each chest or shoulder.
+const pins=[[.69,.89],[.60,.48],[.34,.714],[.34,.637],[.44,.61],[.61,.5],[.67,.61],[.67,.62]];
+const clips=[[0,0],[.44,.235],[.49,.54],[.45,.51],[.18,.25],[.404,.266],[.50,.26],[.531,.37]];
+function pin(c:Brush,art:import('./types.ts').Cast,id:CatId,x:number,y:number,size:number){
+  const [u,v]=pins[id];
+  if(id&&size>=85){
+    const [ex,ey]=clips[id];
+    art.pin?.(c,id,x+ex*size,y+ey*size,Math.max(6,size*.051));
+  }
+  art.charm?.(c,id,x+size*u,y+size*v,size*(id===5?.045:id===2||id===3?.052:.064));
+}
+export function courtyardCat(c:Brush,art:import('./types.ts').Cast,id:CatId,r:Rect,lid=0) {
   const size=Math.min(r.w,r.h);
   const x=r.x+(r.w-size)/2,y=r.y+(r.h-size)/2;
   // The shorter crouching pose has transparent space beneath its paws.
   if(id===0&&art.windowOrange){
     c.drawImage(art.windowOrange,x,y+size*.17,size,size);
     eyelids(c,8,x,y+size*.17,size/334,lid);
+    art.scarf?.(c,x,y+size*.17,size,'side');
+    art.collar?.(c,x,y+size*.17,size,'side');
   }else paintCourtyardPose(c,art,id,x,y,size,lid);
+  pin(c,art,id,x,y,size);
 }
 
 function coverTile(c:Brush,art:Art,id:CatId,x:number,y:number,size:number,angle:number){
@@ -224,7 +239,7 @@ function butterfly(c:Brush,x:number,y:number,time:number){
   c.restore();
 }
 
-export function coverCompanion(c:Brush,art:Art,id:CatId,width:number,headY:number,sill:number,labelY:number,age:number,still:boolean,clock:number) {
+export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,width:number,headY:number,sill:number,labelY:number,age:number,still:boolean,clock:number,greeting=Infinity) {
   const [widthRatio,centerRatio,feet,lookX,lookY]=coverPoses[id];
   const size=Math.min(width*widthRatio,(sill-headY)*(id===0?1.15:1.28));
   const center=width*centerRatio;
@@ -263,11 +278,25 @@ export function coverCompanion(c:Brush,art:Art,id:CatId,width:number,headY:numbe
     c.fillStyle=ink;c.fill();
   }
   c.translate(center+pet.x,sill+pet.y);c.rotate(pet.angle*.45);c.scale(pet.size,pet.size);c.translate(-center,-sill);
+  if(id&&!still&&age>1680)welcome(c,id,center,sill,size,greeting);
+  if(!id&&!still&&greeting<1450&&age>1680){
+    const u=greeting/1450,lean=Math.sin(u*Math.PI)**2;
+    c.translate(center+lean*size*.04,sill);
+    c.rotate(lean*.085);c.scale(1+.05*lean,1+.08*lean);
+    c.translate(-center,-sill);
+    glint(c,center-size*.38,sill-size*(.45+.22*u),lean*12);
+  }
   c.shadowColor='#42240a90';c.shadowOffsetY=4;c.shadowBlur=7;
   const x=center-size/2,y=sill-size*feet;
   const reach=Math.min(sill-headY,width*.68)/(id===7?1.17:1);
   if(!actionCat(c,art,id,{x:center-reach/2,y:sill-reach,w:reach,h:reach},age/1680,still)){
-    if(portrait)livingCover(c,portrait,id,x,y,size,still||age<2300?0:clock);
+    if(portrait){
+      livingCover(c,portrait,id,x,y,size,still||age<2300?0:clock);
+      if(!id)art.scarf?.(c,x,y,size,'front');
+      if(!id)art.collar?.(c,x,y,size,'front');
+      if(id)pin(c,art,id,x,y,size);
+      else art.charm?.(c,0,x+size*.50,y+size*.92,size*.056);
+    }
     else courtyardCat(c,art,id,{x,y,w:size,h:size});
   }
   c.restore();

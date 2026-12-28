@@ -8,6 +8,8 @@
     "build": "node scripts/build.mjs web",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check:types": "tsc --noEmit",
+    "check:campaign": "node --experimental-strip-types scripts/check-campaign.mjs",
+    "check:voyage": "node --experimental-strip-types scripts/check-voyage.mjs",
     "check:levels": "node --experimental-strip-types scripts/check-levels.ts",
     "check:journey": "node --experimental-strip-types scripts/check-journey.ts",
     "test:scenes": "node scripts/verify-scenes.mjs",

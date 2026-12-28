@@ -8,7 +8,6 @@ import {glint,halo} from './room-life.ts';
 import {paw} from './match-feel.ts';
 
 type C=CanvasRenderingContext2D;
-export const finals=['千爪连击','花海回旋','月影十字斩','三影围猎','滚滚震地','泡泡连爆','彗星坠击','星阵共鸣'];
 export const shortMoves=['飞爪','飞花','影斩','分身','震地','泡泡','彗星','星阵'];
 type Tray={x:number;y:number;w:number;h:number;cell:number;tight?:boolean};
 export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];

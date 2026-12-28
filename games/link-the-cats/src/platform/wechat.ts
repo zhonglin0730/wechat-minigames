@@ -1,11 +1,13 @@
 import { installWxBootErrorGuard, normalizeWxPerfNow, patchCanvas2DCompat, readWechatViewport } from '../../../../shared/wechat-compat.ts';
 import {paintBoot} from '../render/boot.ts';
 import {createMusic} from './music.ts';
-import { createProduct } from '../render/product.ts';
-import { SAVE_KEY, type StoragePort } from './store.ts';
+import type {createProduct} from '../render/product.ts';
+import type {StoragePort} from './store.ts';
+import type {Paper} from './paper.ts';
+declare const GameGlobal:{linkCatsDash:Paper};
 import { createWechatSound } from './wechat-audio.ts';
 import { createWechatVideo } from './wechat-ads.ts';
-import { createAdQuota, createBackup, type Remote } from './wechat-cloud.ts';
+import type { Remote } from './wechat-cloud.ts';
 import { ASSET_FILES } from './assets.ts';
 import type { Art } from '../render/types.ts';
 declare const wx:any;
@@ -27,15 +29,6 @@ function selectMusic(id:number){
   }catch{clearTimeout(timer);retry();}
 }
 const sound=createWechatSound(wx.createWebAudioContext ? () => wx.createWebAudioContext() : undefined);
-const local:StoragePort={
-  read(){
-    const raw=wx.getStorageSync(SAVE_KEY);
-    if (raw===undefined||raw===null||raw==='') return null;
-    if (typeof raw!=='string') throw Error('存档格式错误');
-    return raw;
-  },
-  write:raw=>wx.setStorageSync(SAVE_KEY,raw),
-};
 function openRemote():Remote | undefined {
   if (!config.cloudEnv || !wx.cloud) return;
   try { wx.cloud.init({env:config.cloudEnv}); } catch { return; }
@@ -48,21 +41,37 @@ function openRemote():Remote | undefined {
   });
 }
 const remote=openRemote();
-const baseKey=SAVE_KEY+':cloud:'+config.cloudEnv;
-const backup=remote ? createBackup(remote,{
-  local,
-  readBase:()=>wx.getStorageSync(baseKey)||null,
-  writeBase:base=>wx.setStorageSync(baseKey,base),
-  preserveLocal:raw=>wx.setStorageSync(baseKey+':before-restore',raw),
-  warnConflict:()=>wx.showToast?.({title:'本机与云端进度已分别保留',icon:'none'}),
-  restoreConflict:()=>new Promise<boolean>(resolve=>{
-    if (!wx.showModal) return resolve(false);
-    wx.showModal({title:'两台设备的进度不同',content:'可继续本机进度，或载入云端存档。本机原进度会保留备份。',
-      confirmText:'载入云端',cancelText:'用本机',success:(res:{confirm:boolean})=>resolve(!!res.confirm),fail:()=>resolve(false)});
-  }),
-}) : undefined;
-const video=remote && config.adUnitId && wx.createRewardedVideoAd
-  ? createWechatVideo(()=>wx.createRewardedVideoAd({adUnitId:config.adUnitId}),createAdQuota(remote)) : undefined;
+// Keep the initial cloud read parallel to the paper download. Validate only
+// after the same catalog used by the game is available.
+const firstRead=remote?.({action:'load'}).catch(()=>null);
+function services({SAVE_KEY,createBackup,createAdQuota}:Paper){
+  const local:StoragePort={
+    read(){
+      const raw=wx.getStorageSync(SAVE_KEY);
+      if (raw===undefined||raw===null||raw==='') return null;
+      if (typeof raw!=='string') throw Error('存档格式错误');
+      return raw;
+    },
+    write:raw=>wx.setStorageSync(SAVE_KEY,raw),
+  };
+  const baseKey=SAVE_KEY+':cloud:'+config.cloudEnv;
+  const backup=remote ? createBackup(remote,{
+    local,
+    readBase:()=>wx.getStorageSync(baseKey)||null,
+    writeBase:base=>wx.setStorageSync(baseKey,base),
+    preserveLocal:raw=>wx.setStorageSync(baseKey+':before-restore',raw),
+    warnConflict:()=>wx.showToast?.({title:'本机与云端进度已分别保留',icon:'none'}),
+    restoreConflict:()=>new Promise<boolean>(resolve=>{
+      if (!wx.showModal) return resolve(false);
+      wx.showModal({title:'两台设备的进度不同',content:'可继续本机进度，或载入云端存档。本机原进度会保留备份。',
+        confirmText:'载入云端',cancelText:'用本机',success:(res:{confirm:boolean})=>resolve(!!res.confirm),fail:()=>resolve(false)});
+    }),
+  }) : undefined;
+  const video=remote && config.adUnitId && wx.createRewardedVideoAd
+    ? createWechatVideo(()=>wx.createRewardedVideoAd({adUnitId:config.adUnitId}),createAdQuota(remote)) : undefined;
+  return {backup,video,local};
+}
+let ports:ReturnType<typeof services>|undefined;
 const bootGuard=installWxBootErrorGuard(wx,'连个猫猫启动诊断');
 const canvas=wx.createCanvas(),ctx=patchCanvas2DCompat(canvas.getContext('2d'));
 let app:ReturnType<typeof createProduct>|undefined,dpr=1,failed=false,loading=false;
@@ -86,7 +95,6 @@ function picture(file:string):Promise<HTMLImageElement>{
 async function load(){
   if(loading)return;loading=true;failed=false;percent=0;dirty=true;
   try{
-    restore??=backup?.initialize();
     await new Promise<void>((resolve,reject)=>{
       let pending=true;
       const finish=()=>{pending=false;clearTimeout(timer);};
@@ -97,6 +105,9 @@ async function load(){
         percent=Math.max(0,Math.min(100,progress));dirty=true;
       });
     });
+    const {createProduct}=GameGlobal.linkCatsDash;
+    const {local,backup,video}=ports??=services(GameGlobal.linkCatsDash);
+    restore??=backup?.initialize(firstRead);
     const art:Partial<Art>={};bootArt=art;
     const critical=['heads','materials','courtyard','courtyardOrange','courtyardWordmark','homeInk','courtyardCats','windowRoom','windowOrange','roomProps','laterRoomProps'] as const;
     const loadKey=async(key:keyof Art)=>{art[key]=await picture(ASSET_FILES[key]);dirty=true;};
@@ -120,7 +131,7 @@ wx.onTouchStart((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerDow
 wx.onTouchMove((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerMove(t.identifier,t.clientX,t.clientY);});
 wx.onTouchEnd((e:TouchEvent)=>{music.touch();for(const t of e.changedTouches)app?.pointerUp(t.identifier,t.clientX,t.clientY,now());if(failed)void load();});
 wx.onTouchCancel((e:TouchEvent)=>{for(const t of e.changedTouches)app?.pointerCancel(t.identifier);});
-wx.onHide(()=>{music.background(true);app?.pause();sound.pause();void backup?.flush();});wx.onShow(()=>{music.background(false);app?.resetClock();resize();});wx.onWindowResize?.(resize);
+wx.onHide(()=>{music.background(true);app?.pause();sound.pause();void ports?.backup?.flush();});wx.onShow(()=>{music.background(false);app?.resetClock();resize();});wx.onWindowResize?.(resize);
 function frame(){
   requestAnimationFrame(frame);
   if(!app&&!dirty)return;

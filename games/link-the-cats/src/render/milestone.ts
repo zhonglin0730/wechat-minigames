@@ -5,11 +5,13 @@ import {lightLevel} from '../core/memories.ts';
 import {catNames,sceneNames} from '../copy.ts';
 import {alternateLight} from './revisit.ts';
 import {paintLevelProp} from './room-decor.ts';
+import {destination} from '../content/voyage.ts';
 import {catFace,star} from './paint.ts';
 import type {Art} from './types.ts';
 
 // 同一关有多个奖励时优先介绍新伙伴。开放寻访不保证抽中。
 export function milestoneAt(n:number,owned:readonly CatId[]){
+  if(n>140)return {at:n,voyage:true,label:destination(n)};
   if(n===flowerGiftLevel&&!owned.includes(1))return {at:n,cat:1 as const,label:catNames[1]+'到家'};
   const cat=(recruitMilestones.indexOf(n)+2) as CatId;
   if(cat>=2&&!owned.includes(cat))return {at:n,cat,label:'可寻访'+catNames[cat]};
@@ -21,6 +23,7 @@ export function milestoneAt(n:number,owned:readonly CatId[]){
 }
 
 export function nextMilestone(playing:number,cleared:number,owned:readonly CatId[]){
+  if(playing>140)return {...milestoneAt(playing,owned)!,when:'远行篇'};
   if(playing!==cleared+1)return;
   for(let n=playing;n<=140;n++){
     const reward=milestoneAt(n,owned);

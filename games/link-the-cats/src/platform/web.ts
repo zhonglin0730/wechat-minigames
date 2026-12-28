@@ -4,6 +4,7 @@ import { createProduct } from '../render/product.ts';
 import { courtyardTitle } from '../render/courtyard.ts';
 import { text } from '../render/paint.ts';
 import { SAVE_KEY, freshProgress, type StoragePort } from './store.ts';
+import {travelId,voyageStart} from '../core/itinerary.ts';
 import { pawTask } from '../core/paw.ts';
 import { campaignLevels, journeyLevels, getLevel } from '../content/levels.ts';
 import { createGame } from '../core/game.ts';
@@ -24,8 +25,8 @@ let paper:AudioBuffer|undefined;
 let impact:AudioBuffer|undefined;
 const params=new URLSearchParams(location.search);
 const previewName=params.get('preview'),requestedLevel=params.get('level');
-const requestedNumber=requestedLevel&&/^[1-9]\d{0,2}$/.test(requestedLevel)?Number(requestedLevel):0;
-const directLevel=requestedNumber?getLevel(requestedNumber>72?'journey-'+(requestedNumber-72):String(requestedNumber)):undefined;
+const requestedNumber=requestedLevel&&/^[1-9]\d{0,3}$/.test(requestedLevel)?Number(requestedLevel):0;
+const directLevel=requestedNumber?getLevel(travelId(requestedNumber)):undefined;
 const preview=directLevel?{id:directLevel.id,title:'第 '+directLevel.number+' 关'}:
   previewName==='reveal'?{id:'4',title:'揭开猫片'}:
   previewName==='rhythm'?{id:'8',title:'窗边午后'}:
@@ -68,13 +69,18 @@ function webStorage():StoragePort {
   if(preview){
     const level=getLevel(preview.id)!;
     progress.sequence=1;progress.lastSampleId=level.id;progress.growth.cleared=Math.min(72,level.number-1);
-    if(level.number>72){progress.growth.journeyCleared=level.number-73;progress.owned=[0,1];}
+    if(level.number>72){progress.growth.journeyCleared=Math.min(68,level.number-73);progress.owned=[0,1];}
+    if(level.number>=voyageStart){
+      progress.growth.voyage=level.number-voyageStart;
+      for(let n=voyageStart;n<level.number;n++)progress.records[travelId(n)]={clears:1,stars:1,score:0,lastRunId:'ltc-0'};
+    }
     progress.active=createGame(level,'ltc-1').snapshot();
     const cat=Number(params.get('cat'));
     if(params.has('cat')&&Number.isInteger(cat)&&cat>=0&&cat<8){
       progress.owned=[0,1,2,3,4,5,6,7];
-      progress.companion=progress.active.companionAtStart=progress.owned[cat];
+      progress.companion=progress.owned[cat];
     }
+    progress.active.companionAtStart=progress.companion;
   }else if(rosterPreview||rooms){
     progress.owned=[0,1,2,3,4,5,6,7];
     if(albumPreview){

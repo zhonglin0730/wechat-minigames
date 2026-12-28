@@ -1,4 +1,5 @@
-import type { LevelDefinition, StageGoal } from '../core/types.ts';
+import {voyageLevel} from './voyage.ts';
+import type { CatId, LevelDefinition, StageGoal } from '../core/types.ts';
 import { sampleLevels, legacyBalancedCampaignLevels } from './level-history.ts';
 import { singleBoardCampaignData } from './single-board-campaign-data.ts';
 import { decodeSingleBoard } from './single-board-shapes.ts';
@@ -48,8 +49,16 @@ export const beforePaceLevels=beforeCampaignBalancingLevels.map(level=>{
   return {...level,stages:[goal?{...stage,goal}:stage]};
 });
 export const campaignLevels=beforePaceLevels.map(tunePace).map(addPuzzle);
-const levelsById = new Map([...sampleLevels, ...campaignLevels, ...journeyLevels].map(level => [level.id, level]));
+// Side boards share the verified geometry and solution of a mirrored deal.
+// Their IDs never occupy a campaign slot or change the historical signature.
+export const rescues:LevelDefinition[]=[[6,34,15,31],[18,42,36,32,22],[30,59,48,54,31,22]].map(([n,...tiles],i)=>{
+  const base=campaignLevels[n-1],id='rescue-'+(i+1),stage=base.stages[0],b=stage.board;
+  const board={...b,layout:b.layout!.map(p=>({...p,x:b.cols-1-p.x})),cells:b.cells.map(c=>c===null?null:(c+i+2)%8 as CatId)};
+  return {...base,id,label:['窗下的纸箱','书桌下的声音','沙发后的来客'][i],
+    stages:[{id,board,witness:stage.witness,goal:{kind:'collect',theme:'rescue',tiles}}]};
+});
+const levelsById = new Map([...sampleLevels, ...campaignLevels, ...journeyLevels,...rescues].map(level => [level.id, level]));
 export function getLevel(id: string): LevelDefinition | undefined {
-  return levelsById.get(id);
+  return levelsById.get(id)??voyageLevel(id);
 }
 

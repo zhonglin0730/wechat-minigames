@@ -14,7 +14,19 @@ import {sunbeam,sunMeter} from './sunlight.ts';
 import {craftNames,craftHint,craftTip,craftToast,craftMeter,dewDrop} from './craft.ts';
 import {craftDuration,craftTrail,craftProp,craftDuet} from './craft-show.ts';
 import {burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak} from './match-feel.ts';
+import {orangePage,collar,bondGain,bondTag,highFive} from './orange-book.ts';
+import {levelPaper,portrait,settingsMark} from './collection-book.ts';
+import {glint,teaNote,teaNoteBounds,laterMessage,motion,trellisPose,petPose,petDetail,afterProps,catLines,halo,yarnX} from './room-life.ts';
+import {makeGameTable, threadColor, trayMargin, lacquer,foil, toolButton} from './game-table.ts';
+import {bellSeal, tileFocus, goalSeal, paperEdge, revealDuration, sealCorner} from './reveal.ts';
+import {scarf,wishTag,wishRoom,kitten,rescueWin,lineCaption,lineMark,burstTrail} from './wishes.ts';
 export const scenes={
+  scarf,wishTag,wishRoom,kitten,rescueWin,lineCaption,lineMark,burstTrail,
+    levelPaper,portrait,settingsMark,
+    glint,teaNote,teaNoteBounds,laterMessage,motion,trellisPose,petPose,petDetail,afterProps,catLines,halo,yarnX,
+    makeGameTable, threadColor, trayMargin, lacquer,foil, toolButton,
+    bellSeal, tileFocus, goalSeal, paperEdge, revealDuration, sealCorner,
+  orangePage,collar,bondGain,bondTag,highFive,
   coverCompanion,
   rushRail,pawStrike,actionCat,burstRing,confetti,hop,paw,pawLift,revealLift,ribbon,streak,
   contact,roomAir,sunbeam,sunMeter,
