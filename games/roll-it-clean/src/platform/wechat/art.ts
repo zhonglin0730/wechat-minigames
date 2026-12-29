@@ -6,7 +6,12 @@ const packageTasks=new Map<string,Promise<void>>();
 let firstArtSettled:Promise<void>|undefined;
 function readyPaperPackage(name:string){
  let task=packageTasks.get(name);
- if(!task){task=new Promise<void>((success,fail)=>wx.loadSubpackage({name,success,fail}));packageTasks.set(name,task);}
+ if(!task){
+  task=new Promise<void>((success,fail)=>wx.loadSubpackage({name,success,fail}));
+  packageTasks.set(name,task);
+  // 只释放失败的音乐请求。下载中和已成功的分包继续共享，回前台不重载。
+  if(name==='paper-audio')void task.catch(()=>packageTasks.delete(name));
+ }
  return task;
 }
 export function readyPaperMusic(){

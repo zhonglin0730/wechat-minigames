@@ -20,8 +20,9 @@ const playAttenuation=10**(-9/20);
 const fadeOutMs=1200;
 const fadeInMs=400;
 
-export function createMusicPlayback(output:MusicOutput,now:()=>number):MusicPlayback{
+export function createMusicPlayback(output:MusicOutput,now:()=>number,retryDelayMs=0):MusicPlayback & {retry():void}{
  let enabled=true,visible=true,unlocked=false,volume=1;
+ let retryAt=0;
  let track:MusicTrack='lazy',playing:MusicTrack|undefined,request=0;
  let inPlay=false,duck=false,duckAt=-Infinity,duckFrom=roomVolume,lastGain=roomVolume;
 
@@ -47,7 +48,7 @@ export function createMusicPlayback(output:MusicOutput,now:()=>number):MusicPlay
   const current=++request;
   playing=track;
   lastGain=gain();
-  const failed=()=>{if(current===request)playing=undefined;};
+  const failed=()=>{if(current===request){playing=undefined;retryAt=now()+retryDelayMs;}};
   try{void Promise.resolve(output.play(track,lastGain*volume)).catch(failed);}catch{failed();}
  }
 
@@ -56,7 +57,9 @@ export function createMusicPlayback(output:MusicOutput,now:()=>number):MusicPlay
   set enabled(value){if(value===enabled)return;enabled=value;sync();},
   get volume(){return volume;},
   set volume(value){if(value===volume)return;volume=value;if(playing)output.volume(lastGain*volume);},
-  unlock(){unlocked=true;sync();},
+  // 普通连点受重试间隔限制，网络恢复、回前台和重新开音乐可立即重试。
+  unlock(){unlocked=true;if(!playing&&now()>=retryAt)sync();},
+  retry:sync,
   update(nextTrack,nextInPlay,nextDuck){
    const changed=nextTrack!==track;
    track=nextTrack;

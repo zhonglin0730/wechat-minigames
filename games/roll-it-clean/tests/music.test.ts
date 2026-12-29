@@ -81,6 +81,15 @@ describe('纸艺背景音乐',()=>{
   expect(output.play).toHaveBeenCalledTimes(2);
  });
 
+ it('没有联网回调时，间隔三秒后再次点纸也能重试',async()=>{
+  let time=0;
+  const play=vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
+  const player=createMusicPlayback({play,pause:vi.fn(),volume:vi.fn()},()=>time,3000);
+  player.unlock();await Promise.resolve();
+  time=2999;player.unlock();expect(play).toHaveBeenCalledTimes(1);
+  time=3000;player.unlock();expect(play).toHaveBeenCalledTimes(2);
+ });
+
  it('Web 按缓冲区无缝循环，切后台停在原位置并解码一次',async()=>{
   const gain={gain:{value:0},connect:vi.fn()};
   const sources:Array<{loop:boolean;start:ReturnType<typeof vi.fn>;stop:ReturnType<typeof vi.fn>}>= [];
@@ -133,6 +142,43 @@ describe('纸艺背景音乐',()=>{
   expect(media.pause).toHaveBeenCalledTimes(1);
   expect(media.src).toBe(firstSource);
   expect(playedAt).toEqual([0,9.25]);
+ });
+
+ it('微信音乐包失败后连点不反复下载，联网重试，成功后续播沿用同一包',async()=>{
+  vi.resetModules();
+  const {createWechatMusic}=await import('../src/platform/wechat/music');
+  const audio={currentTime:0,play:vi.fn(),pause:vi.fn()};
+  const requests:{name:string;success():void;fail():void}[]=[];
+  vi.stubGlobal('wx',{createInnerAudioContext:()=>audio,loadSubpackage:(options:typeof requests[number])=>requests.push(options)});
+  const player=createWechatMusic();
+  player.retry();
+  expect(requests).toHaveLength(0);
+  player.unlock();
+  requests[0].fail();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  for(let i=0;i<10;i++)player.unlock();
+  expect(requests).toHaveLength(1);
+  player.setVisible(false);player.retry();
+  expect(requests).toHaveLength(1);
+  player.setVisible(true);
+  expect(requests).toHaveLength(2);
+  requests[1].fail();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  player.enabled=false;player.retry();
+  expect(requests).toHaveLength(2);
+  player.enabled=true;
+  expect(requests).toHaveLength(3);
+  requests[2].fail();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  player.retry();player.retry();
+  expect(requests).toHaveLength(4);
+  requests[3].success();
+  await vi.waitFor(()=>expect(audio.play).toHaveBeenCalledTimes(1));
+  audio.currentTime=12.5;
+  player.setVisible(false);player.setVisible(true);player.retry();
+  expect(audio.play).toHaveBeenCalledTimes(2);
+  expect(audio.currentTime).toBe(12.5);
+  expect(requests.map(r=>r.name)).toEqual(Array(4).fill('paper-audio'));
  });
 
  it('微信提前触摸不抢跑分包，等待期间切后台不会误播，恢复不重载',async()=>{

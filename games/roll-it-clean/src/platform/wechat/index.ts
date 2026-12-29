@@ -61,6 +61,7 @@ function bootApp(progress:Progress){
 }
 app=bootApp(initialProgress);
 function syncWhenOnline(){
+ music.retry();
  app.syncDaily();
  if(!pulledCloud){pulledCloud=true;void cloud.pull(latestDurableProgress).then(result=>{if(result.status==='offline'||result.status==='error')pulledCloud=false;});}
  else void cloud.flush();
