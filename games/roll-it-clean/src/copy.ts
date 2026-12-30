@@ -23,6 +23,7 @@ export const catCatchCopy={
  orange:['我抱住啦。','这包先放我这儿。'],calico:['接稳了，下一包。','摆整齐，看我的。'],black:['收到了，我看着。','这包藏好了。'],tabby:['接住！还有吗？','再来一包！'],british:['唔……给我吧。','放这儿，压不着尾巴。'],siamese:['我接到了！你看！','下一包是什么颜色？'],american:['放稳了。','这一包也收好了。'],ragdoll:['抱着软软的。','我替你守着。'],
 };
 export const clearCopy={
+ share:'分享给朋友',shareUnavailable:'暂时无法分享，请稍后再试',
  aimSlots:(n:number)=>`目标 · 最多 ${n} 格`,overSlots:(n:number)=>`最多占过 ${n} 格`,
  trySlots:(n:number)=>`试试 ${n} 格`,optimalSlots:(n:number)=>`最少只需 ${n} 格`,replaySeven:'再试七格',bestSeven:(n:number)=>`最省纪录 · 占 ${n} 格`,trySeven:'试试七格收完，全程不用道具',
  journey:'看看收了多少',stacked:'又收好一摞',clearedCount:(n:number)=>`已通关 ${n} 关`,

@@ -64,7 +64,7 @@ const chapterMusic:readonly MusicTrack[]=['lazy','afternoon','living','balcony',
 export type Screen='timeout'|'deadlock'|'recruitment-probability'|'home'|'levels'|'playing'|'pause'|'settings'|'win'|'end'|'failure'|'rule'|'save-error'|'storage-notice'|'stage-transition'|'cats'|'recruitment'|'recruitment-result'|'recruitment-pending'|'exchange'|'exchange-confirm'|'exchange-result'|'featured'|'daily-ticket'|'memorial'|'workbench'|'windmill';
 export interface Control extends Rect {id:string;label:string;disabled?:boolean;primary?:boolean;fontSize?:number;pressed?:boolean;}
 export interface ProductAssistAd {mode:'preview'|'rewarded';fallbackFreeOnUnavailable?:boolean;show(kind:'undo'|'expand'|'shuffle'):Promise<RewardedResult>;}
-export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;music?:MusicPlayback;reducedMotion?:boolean;windmillTrial?:'craft'|'control';assistAd?:ProductAssistAd;recruitmentVideo?:RecruitmentVideoHost;hideUnintegratedVideo?:boolean;showHealthAdvice?:boolean;createSurface?(width:number,height:number,sharp?:boolean):{image:unknown;ctx:CanvasContext;dpr?:number};}
+export interface ProductHost {art:ArtAssets;progress:Progress;save(progress:Progress):boolean;now():number;serverDay():string;serverAccept?:ServerAccept;random?():number;sound:GameAudio;music?:MusicPlayback;reducedMotion?:boolean;windmillTrial?:'craft'|'control';shareWithFriend?():void;assistAd?:ProductAssistAd;recruitmentVideo?:RecruitmentVideoHost;hideUnintegratedVideo?:boolean;showHealthAdvice?:boolean;createSurface?(width:number,height:number,sharp?:boolean):{image:unknown;ctx:CanvasContext;dpr?:number};}
 export interface WholeMode {definition:WholeLevel;index:number;count:number;progress:WholeProgress;definitions?:WholeLevel[];}
 export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=defaultLevels,mode?:WholeMode){
  const sampleMode=mode?.definition.progressSlot===sampleIdentity.progressSlot;
@@ -1204,12 +1204,14 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(screen==='win'&&trayActive()){
    const r=clearLayout(layout.height,layout.top,layout.bottom),reward=clearRewards(),cards=rewardRects(r.reward,reward);
    const joined=joinedMainCat(),stage=coasterStage(reward),placeWindow=!!reward.windowCraft&&!reward.placed&&!joined;
+   const primary=(id:string,label:string)=>button(id,label,host.shareWithFriend?36:64,r.primaryY,host.shareWithFriend?166:232,50,true);
    const resultControls:Control[]=[
-    game.state().level===100&&roofOpen()?button('roof-table',joined?roofWords.goWith(joined.name):roofWords.go,64,r.primaryY,232,50,true):placeWindow?button('reward-place',rewardPlaceLabel(reward),64,r.primaryY,232,50,true):button('next',clearNextLabel(),64,r.primaryY,232,50,true),
+    game.state().level===100&&roofOpen()?primary('roof-table',joined?roofWords.goWith(joined.name):roofWords.go):placeWindow?primary('reward-place',rewardPlaceLabel(reward)):primary('next',clearNextLabel()),
     button('home',words.home,36,r.secondaryY,88,38),button('levels',words.select,136,r.secondaryY,88,38),
     placeWindow?button('next',clearNextLabel(),232,r.secondaryY,94,38):button('replay',sevenReplayLabel(),236,r.secondaryY,88,38),
     petControl(stage?coasterCatRect(r,stage):r.cat,joined?.id),
    ];
+   if(host.shareWithFriend)resultControls.push(button('share-friend',clearCopy.share,214,r.primaryY,110,50));
    if(saved&&reward.decor&&stage!==5&&!placeWindow){
     resultControls.push({...cards.decor,id:'reward-place',label:rewardPlaceLabel(reward),disabled:reward.placed&&!reward.windowCraft});
    }
@@ -1224,6 +1226,7 @@ export function createProduct(ctx:CanvasContext,host:ProductHost,levels:Level[]=
   if(!controls().some(c=>c.id===id&&!c.disabled))return;
   gestures.cancelAll();
   host.sound.unlock();
+  if(id==='share-friend'){host.shareWithFriend?.();return;}
   if(id==='relay-pick-0'||id==='relay-pick-1'){
    relayChoice=id==='relay-pick-0'?0:1;relayPickedAt=ambientTime;collectionNotice='';host.sound.play('flip');return;
   }

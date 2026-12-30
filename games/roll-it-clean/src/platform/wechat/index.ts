@@ -10,17 +10,14 @@ import { loadWechatArt } from './art';
 import { WECHAT_CONFIG } from './config';
 import { createWechatAssistAd,createWechatRecruitmentVideo } from './ads';
 import { createWechatCloudSync } from './cloud';
-import shareCard from '../../../assets/wechat/share.json';
+import { registerWechatShare } from './share';
 import type { Progress } from '../../core/progress';
 import type { CanvasContext } from '../../render/types';
 declare const wx:any;
 declare const __WECHAT_WINDMILL_TRIAL__:boolean;
 declare function requestAnimationFrame(callback:(time:number)=>void):number;
 const bootGuard=installWxBootErrorGuard(wx,'卷个干净启动诊断');
-if (wx.onShareAppMessage) {
- wx.onShareAppMessage(() => shareCard);
- wx.showShareMenu?.({menus:['shareAppMessage']});
-}
+const shareWithFriend=registerWechatShare(wx);
 const canvas=wx.createCanvas(),ctx=patchCanvas2DCompat(canvas.getContext('2d'));
 const windmillTrial=typeof __WECHAT_WINDMILL_TRIAL__!=='undefined'&&__WECHAT_WINDMILL_TRIAL__?'craft':undefined;
 const storage=createRecordStorage('roll-it-clean:save:v3'+TRAY_MAIN_SAVE_SUFFIX+(windmillTrial?':wechat-windmill-v1':''));
@@ -46,7 +43,7 @@ const cloud=createWechatCloudSync({
 });
 function bootApp(progress:Progress){
  return createExperience(ctx as CanvasContext,{
-  art,progress,
+  art,progress,shareWithFriend,
   save:p=>{const ok=saveProgress(storage,p);if(ok){latestDurableProgress=p;cloud.schedulePush(p);}return ok;},
   now:()=>Date.now(),serverDay,serverAccept:createLocalServerAccept(serverDay,()=>online),
   random:()=>Math.random(),sound,music,windmillTrial:'craft',assistAd,recruitmentVideo,hideUnintegratedVideo:true,showHealthAdvice:true,

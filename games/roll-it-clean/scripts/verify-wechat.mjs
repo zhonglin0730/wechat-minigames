@@ -55,7 +55,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  ctx.fillText=(text,x,y)=>{texts.push(text);positions.push({text,x,y});};
  const info={windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:30,bottom:810}};
  let shared,shareMenu;
- const wx={onShareAppMessage:callback=>{shared=callback;},showShareMenu:options=>{shareMenu=options;},loadSubpackage:options=>{
+ const shareCalls=[];
+ const wx={shareAppMessage:options=>shareCalls.push(options),onShareAppMessage:callback=>{shared=callback;},showShareMenu:options=>{shareMenu=options;},loadSubpackage:options=>{
   packageRequests.push(options.name);subpackages.set(options.name,options);
   if(options.name==='paper-audio')queueMicrotask(options.success);
  },createImage:()=>{
@@ -92,6 +93,8 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
  const sandbox={wx,Date:class extends Date{static now(){return now;}},requestAnimationFrame:f=>{scheduled=f;return ++frames;},console};
  vm.runInNewContext(source,sandbox,{timeout:2000});
  assert(typeof shared==='function'&&shareMenu?.menus?.includes('shareAppMessage'),'微信转发菜单未开通');
+ assert(typeof shareMenu.success==='function'&&typeof shareMenu.fail==='function','微信转发菜单缺少诊断回调');
+ shareMenu.success();
  assert(JSON.stringify(shared())===JSON.stringify(shareCard),'微信转发内容没有使用分享卡');
  function tick(dt=16){now+=dt;wordmarkDrawn=false;texts=[];positions=[];const f=scheduled;scheduled=undefined;f(now);}
  const touch=(x,y)=>{const p={identifier:1,clientX:x*u,clientY:y*u};handlers.start({touches:[p],changedTouches:[p]});for(let i=0;i<10;i++)handlers.end({touches:[],changedTouches:[p]});tick();};
@@ -337,6 +340,17 @@ async function run(legacy,audioEnabled=false,mode='ready',startsMuted=false){
   for(let elapsed=0;elapsed<2800&&!texts.includes(title);elapsed+=32)tick(32);
   assert(saved().bests[n]===perfectScore(n),`第${n}关成绩未保存`);
   assert(texts.includes(title),`第${n}关应显示「${title}」，实际：${texts.join(' / ')}`);
+  assert(texts.includes('分享给朋友'),'主线结算缺少分享入口');
+  if(n===1){
+   const beforeShare=JSON.stringify(saved());
+   assert(!shareCalls.length,'未点击就触发了分享');
+   action('分享给朋友');
+   const card=shareCalls[0];
+   assert(shareCalls.length===1&&card.title===shareCard.title&&card.imageUrl===shareCard.imageUrl,'结算转发次数或分享卡有误');
+   assert(typeof card.success==='function'&&typeof card.fail==='function','主动分享缺少诊断回调');
+   card.fail({errMsg:'shareAppMessage:fail cancel'});tick();
+   assert(texts.includes(title)&&JSON.stringify(saved())===beforeShare,'取消分享改变了通关结算');
+  }
   if(n<=5)assert(texts.includes(`${n} / 5`),'缺少第一件手作进度');
   if(n>5&&n<20)assert(texts.includes(`第 ${n} 关 · 花花 ${n} / 20`),'缺少花花进度预告');
   if(n===5){
