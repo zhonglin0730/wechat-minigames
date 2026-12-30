@@ -11,9 +11,9 @@ type C=CanvasRenderingContext2D;
 export const shortMoves=['飞爪','飞花','影斩','分身','震地','泡泡','彗星','星阵'];
 type Tray={x:number;y:number;w:number;h:number;cell:number;tight?:boolean};
 export const skills=['猫爪风暴','繁花绽放','暗夜潜行','幻影分身','无敌滚滚','泡泡大作战','流星雨','星光奇迹'];
-type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number;skill:number;skillLabel:string};
+type RailOptions={railY:number;still:boolean;closing:boolean;charge:number;finalPairs:boolean;running:boolean;grace:number;relay:number;bloom:number;encore:number;skill:number;skillLabel:string};
 export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,combo:number,
-  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom,skill,skillLabel}:RailOptions){
+  {railY,still,closing,charge,finalPairs,running,grace,relay,bloom,encore,skill,skillLabel}:RailOptions){
   const shield=rush.guard==='ready';
   const left=rush.until-elapsed,hot=left>0&&!closing,x=r.x+r.w/2;
   const pulse=still?0:Math.sin(elapsed/130);
@@ -24,6 +24,22 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
     for(const side of [-1,1]){
       const u=still?.5:(elapsed%1650)/1650;
       glint(c,x+side*(r.w/2+12),r.y+r.h*(side>0?u:1-u),hot?8:4);
+    }
+  }
+  // A return strike lights each side of the wooden rim in succession.
+  // Stay outside the clickable cards even on the shortest screens.
+  if(encore>=0&&encore<650){
+    for(const side of [-1,1]){
+      const u=still?.45:(encore-(side>0?115:0))/535;
+      if(u<=0||u>=1)continue;
+      c.save();
+      const cx=x+side*(r.w/2+12),cy=r.y+r.h*(side<0?1-u:u);
+      const bright=Math.sin(Math.PI*u);
+      c.globalAlpha*=bright;
+      c.strokeStyle=side<0?'#fff7b8':'#92ffda';c.lineWidth=3;
+      const len=Math.min(38,r.h*Math.min(u,1-u));
+      c.beginPath();c.moveTo(cx,cy);c.lineTo(cx,cy-side*len);c.stroke();
+      halo(c,cx,cy,23);glint(c,cx,cy,10);c.restore();
     }
   }
   if(railY){
@@ -45,8 +61,9 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
       if(!drew)catFace(c,art,id,{x:-103-extra,y:-15,w:31,h:31});
     }else paw(c,-86-extra,0,10);
     const rest=finalPairs?'最后几对':rush.total?'已帮消 '+rush.total+' 对':'猫咪歇会儿';
-    const label=grace?'补扑机会':hot?(skills[id]??'猫猫暴走')+' ×2':
-      closing?rest:skill||rush.charge?'暴走 '+rush.charge+'/'+charge:'攒满暴走';
+    const waiting=rush.primed&&rush.steps<(rush.need??5);
+    const label=grace?'补扑机会':hot?(encore<650?'再扑命中':waiting?(left<=2000?'即将出招':rush.rounds===2?'再扑就绪':'必杀就绪'):(skills[id]??'猫猫暴走')+' ×2'):
+      closing?rest:skill||rush.charge?(rush.rounds?'再扑 ':'暴走 ')+rush.charge+'/'+charge:'攒满暴走';
     const rhythm=grace?'还差 1 对':hot?(Math.ceil(left/1000)+'秒'+(combo?' · '+combo+'连':'')):
       combo?combo+' 连击':closing?'交给你啦':skill&&!rush.rounds&&skill>2?'三连蓄力':'揭牌加速';
     const high=bloom>=0&&bloom<760&&!grace;
@@ -78,7 +95,7 @@ export function rushRail(c:C,art:Art,id:CatId,r:Tray,rush:Rush,elapsed:number,co
     if(skill){
       const w=railY?64:width/2-6;
       meter(c,railY?-59:-w/2-6,w,charge,rush.charge,'#ffbb48');
-      meter(c,railY?17:w/2+6,w,skill,rush.skill??0,'#83ffda');
+      meter(c,railY?17:w/2+6,w,skill,(rush.skill??0)+((rush.petals??0)%2)*.5,'#83ffda');
     }else if(hot)meter(c,0,width,10,left*10/RUSH_START_MS,'#fff4aa');
     else meter(c,0,width,charge,rush.charge,'#ffbb48');
   }

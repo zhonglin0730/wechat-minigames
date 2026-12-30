@@ -1,8 +1,9 @@
 import {eyelids} from './eyelids.ts';
+import {applyPose,reunionPose} from './reunion.ts';
 import {livingCover} from './cover-idle.ts';
 import {actionCat} from './cat-acting.ts';
 import {welcome} from './friend-art.ts';
-import {glint,halo,petPose} from './room-life.ts';
+import {glint,halo,mote,petPose,watchLight} from './room-life.ts';
 import {roomKeys} from '../platform/assets.ts';
 import { catFace, cut, material, text } from './paint.ts';
 import type { CatId } from '../core/types.ts';
@@ -74,9 +75,13 @@ export function courtyardBackdrop(c:Brush,art:Art,width:number,height:number,sce
   c.fillStyle=shade;c.fillRect(0,0,width,height);
 }
 
-export function courtyardTitle(c:Brush,label:string,x:number,y:number,size:number) {
+export function courtyardTitle(c:Brush,label:string,x:number,y:number,size:number,maxWidth?:number) {
   c.save();
   c.font='900 '+size+'px "STZhongsong","Songti SC","SimSun",serif';
+  if(maxWidth){
+    const span=c.measureText(label).width;
+    if(span>maxWidth)c.font='900 '+size*maxWidth/span+'px "STZhongsong","Songti SC","SimSun",serif';
+  }
   c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
   c.strokeStyle='#21160e82';c.lineWidth=Math.max(2,size*.07);c.strokeText(label,x+1,y+2);
   c.fillStyle=courtyardInk.cream;c.fillText(label,x,y);
@@ -225,7 +230,7 @@ const coverPoses=[
 ] as const;
 
 // Two folded petals pick up the same light as the gold thread below.
-function butterfly(c:Brush,x:number,y:number,time:number){
+export function butterfly(c:Brush,x:number,y:number,time:number){
   c.save();c.translate(x,y);c.rotate(-.36+.13*Math.sin(time));
   halo(c,0,0,24);
   const flap=.76+.24*Math.cos(6*time);
@@ -239,12 +244,14 @@ function butterfly(c:Brush,x:number,y:number,time:number){
   c.restore();
 }
 
-export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,width:number,headY:number,sill:number,labelY:number,age:number,still:boolean,clock:number,greeting=Infinity) {
+export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,width:number,headY:number,sill:number,labelY:number,age:number,still:boolean,clock:number,greeting=Infinity,reunion?:number) {
   const [widthRatio,centerRatio,feet,lookX,lookY]=coverPoses[id];
   const size=Math.min(width*widthRatio,(sill-headY)*(id===0?1.15:1.28));
   const center=width*centerRatio;
   if(size<=0)return;
   const portrait=id?art.courtyardCats:art.courtyardOrange;
+  const wake=portrait&&reunion!==undefined?reunionPose(id,reunion,clock,still):undefined;
+  if(wake)age=greeting=Infinity;
   const pet=petPose(id,age,still);
   if(!portrait&&(id!==0||!art.windowOrange)){
     // Only the board atlas is guaranteed at first paint. Give the faces a
@@ -278,6 +285,13 @@ export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,wi
     c.fillStyle=ink;c.fill();
   }
   c.translate(center+pet.x,sill+pet.y);c.rotate(pet.angle*.45);c.scale(pet.size,pet.size);c.translate(-center,-sill);
+  if(wake)applyPose(c,wake,center,sill,size);
+  const focus=wake?undefined:watchLight(id,Math.min(age,clock,greeting),still);
+  if(focus){
+    const {lean,dip}=focus;
+    c.translate(center,sill);c.rotate((id===4?-1:1)*(id?-.041:.025)*lean);
+    c.scale(1+.012*dip,1+.018*lean-.034*dip);c.translate(-center,-sill);
+  }
   if(id&&!still&&age>1680)welcome(c,id,center,sill,size,greeting);
   if(!id&&!still&&greeting<1450&&age>1680){
     const u=greeting/1450,lean=Math.sin(u*Math.PI)**2;
@@ -291,7 +305,7 @@ export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,wi
   const reach=Math.min(sill-headY,width*.68)/(id===7?1.17:1);
   if(!actionCat(c,art,id,{x:center-reach/2,y:sill-reach,w:reach,h:reach},age/1680,still)){
     if(portrait){
-      livingCover(c,portrait,id,x,y,size,still||age<2300?0:clock);
+      livingCover(c,portrait,id,x,y,size,wake||still||age<2300?0:clock,wake);
       if(!id)art.scarf?.(c,x,y,size,'front');
       if(!id)art.collar?.(c,x,y,size,'front');
       if(id)pin(c,art,id,x,y,size);
@@ -303,6 +317,10 @@ export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,wi
   const tileSize=Math.min(width*.181,76),drop=Math.min(width*.067,30,(labelY-sill)*.17);
   const yPair=Math.min(sill+width*.16,labelY-tileSize*.41-13);
   coverPair(c,art,id,width*.327,yPair-drop,width*.735,yPair,tileSize);
+  if(!id&&focus){
+    const {t,lift}=focus;
+    mote(c,width*(.327+.408*t),yPair-drop*(1-t)-lift*(yPair-sill+size*.039),lift);
+  }
   if(id){
     const time=still?0:clock/410;
     const t=still||age>=1680?0:Math.sin(Math.PI*age/1680)**2;
@@ -310,6 +328,7 @@ export function coverCompanion(c:Brush,art:import('./types.ts').Cast,id:CatId,wi
     // 花花仰头，点点向前跃。金蝶始终在它们视线前方。
     const aimX=id===1 ? -.077 : id===5 ? .135 : -.02;
     const aimY=id===5?py+size*.22:Math.max(headY+11,py-size*.12);
-    butterfly(c,px+width*aimX*t+9*Math.sin(t*Math.PI),py+(aimY-py)*t,time);
+    const approach=focus?.lift??0;
+    butterfly(c,px+width*aimX*t+9*Math.sin(t*Math.PI)-size*.079*approach,py+(aimY-py)*t+size*.085*approach,time);
   }
 }

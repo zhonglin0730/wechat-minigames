@@ -5,7 +5,7 @@ export interface Art {
   heads: HTMLImageElement; materials: HTMLImageElement; roomProps?: SceneImage;
   actions?:HTMLImageElement; lounge?:SceneImage; teahouse?:SceneImage;
   studio?:SceneImage; veranda?:SceneImage; starlight?:SceneImage; elements?:HTMLImageElement;
-  laterRoomProps?: SceneImage;
+  laterRoomProps?: SceneImage; garden?: SceneImage; visitor?: SceneImage; gardenProps?: SceneImage; evenings?: SceneImage;
   postcards?: HTMLImageElement; landscapes?: HTMLImageElement;
   courtyard?: HTMLImageElement; windowRoom?: SceneImage;
   courtyardOrange?: HTMLImageElement; courtyardCats?: HTMLImageElement; windowOrange?: HTMLImageElement;
@@ -23,5 +23,5 @@ export interface Cast extends Art {
 }
 export interface Surface { image: CanvasImageSource; ctx: CanvasRenderingContext2D }
 export type MakeSurface = (width: number, height: number) => Surface;
-export type SoundName = 'tap' | 'match' | 'reveal' | 'bell' | 'invalid' | 'stage' | 'win' | 'timeout' | 'snap' | 'rush' | 'assist' | 'unfold' | 'scratch' | 'beat' | 'relay';
+export type SoundName = 'tap' | 'match' | 'reveal' | 'bell' | 'invalid' | 'stage' | 'win' | 'timeout' | 'snap' | 'rush' | 'assist' | 'unfold' | 'scratch' | 'beat' | 'relay' | 'finisher' | 'star' | 'seal';
 

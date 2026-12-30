@@ -33,12 +33,21 @@ export interface StageDefinition {
   goal?: StageGoal;
 }
 export interface LevelDefinition {
+  tripPace?:1;
   id: string; number: number; label: string; chapter: number;
   timeLimitMs: number | null; stages: StageDefinition[];
   tutorial?: 'straight' | 'bend' | 'outside';
 }
 export type Phase = 'playing' | 'paused' | 'transition' | 'reshuffling' | 'timeout' | 'won';
 export interface RunState {
+  tripPace?:1;
+  /** Hand-made pairs on different layers exposing at least two faces. */
+  cuts?:number;
+  /** Only direct lifts count toward the optional seal. */
+  precision?:{row:number;peak:number;blocked?:true};
+  /** Ten chapter tableaux, or the current route on a post-campaign replay. */
+  motif?:number;
+  thread?:number;
   version: 1; levelId: string; runId: string; stageIndex: number; board: Board;
   phase: Phase; pausedFrom?: 'playing' | 'transition' | 'reshuffling';
   remainingMs: number | null; elapsedMs: number; score: number; combo: number;
@@ -53,6 +62,23 @@ export interface RunState {
   tail?: CatId[];
   /** Absent on the original single-theme travel boards. */
   stampKind?:number;
+  /** Manual postal steps. The outward leg is safe after step three. */
+  post?:number;
+  /** Only manual matches count for a station's keepsake. */
+  landmark?:number;
+  /** Station catch order, advanced by hand only (5, 10 and 15). */
+  waypoint?:number;
+  /** Optional station outing. Primitive fields keep snapshots isolated. */
+  outing?:number;
+  /** Manual relays or reveals of three or more. Absent on pre-rating saves. */
+  flair?:number;
+  /** Evening route step, or guest mask at the homecoming. */
+  shortVisit?:true;
+  evening?:number;
+  leaves?:number[];
+  outingCat?:CatId;
+  outingTime?:number;
+  hideTries?:number;
   craft?: {marks:number; dew?:number[]; tea?:CatId[]};
   /** Largest number of tiles unlocked by a single move in this run. */
   bestReveal?: number;
@@ -107,6 +133,7 @@ export interface ActionResult {
   full?: true;
   finishes?: {a:number;b:number;cat:CatId}[];
   frenzy?: boolean;
+  starCharge?: true;
   guarded?: true;
   craftStep?: true;
   hintCraft?: RunState['craft'];
@@ -115,15 +142,17 @@ export interface ActionResult {
 export interface Rush {
   charge:number; until:number; cap:number; steps:number; need?:number; assists:number;
   total?:number; rounds?:number; focus?:CatId; guard?:'waiting'|'ready';
-  /** Skilled links banked before the next rush. A primed rush still needs two real matches. */
+  /** A charged companion can finish independently if the player is still searching. */
   skill?:number; primed?:true;
+  /** Small reveals that didn't already earn a charge, limited to the first rush. */
+  petals?:number;
 }
 export interface LinkGame {
   readonly state: RunState;
   readonly rush?: Rush;
   readonly aim?: {a:number;b:number;at:number;cat:CatId};
   select(index: number, withRush?:boolean, companion?:CatId,mastered?:boolean,lines?:boolean,evolved?:boolean,way?:import('./friends.ts').Style): ActionResult;
-  assist(companion?:CatId, suggested?:number,habit?:import('./orange.ts').Habit|import('./friends.ts').Style): Pick<ActionResult,'assist'|'revealed'>|undefined;
+  assist(companion?:CatId, suggested?:number,habit?:import('./orange.ts').Habit|import('./friends.ts').Style,mastered?:boolean,evolved?:boolean): Pick<ActionResult,'assist'|'revealed'|'finishes'|'full'>|undefined;
   cancelAim(): void;
   toolTargets(tool: ToolKind, index: number): number[];
   useTool(tool: ToolKind, index: number): ActionResult;

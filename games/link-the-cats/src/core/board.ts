@@ -55,6 +55,36 @@ export function isExposed(board:Board,index:number){
   return !board.puzzle?.groups.some(group=>group[0]===index&&isFastened(board,group));
 }
 
+export function coveredTiles(board: Board): number[] {
+  const ids: number[] = [];
+  if (board.layout) board.cells.forEach((cat, i) => {
+    if (cat !== null && !isExposed(board, i)) ids.push(i);
+  });
+  return ids;
+}
+
+// 同一盘比较多条路线时，共用消牌前的遮挡清单。旧叠牌的 pop 只能作用于副本。
+export function previewPair(board: Board, {a, b}: LegalPair, covered = coveredTiles(board)) {
+  const next = board.hidden ? copyBoard(board) : {...board, cells: board.cells.slice()};
+  removePair(next, a, b);
+  return {next, revealed: covered.filter(i => isExposed(next, i))};
+}
+
+// 沿实际叠放关系向上找，跳过已消掉的牌。只指明最上层，配哪张仍由玩家判断。
+export function exposedCovers(board:Board,index:number){
+  const top=new Set<number>();
+  if(!board.layout||board.cells[index]==null)return top;
+  const above=covers(board.layout),seen=new Set([index]);
+  for(const lower of seen){
+    for(const id of above[lower]){
+      if(board.cells[id]===null||seen.has(id))continue;
+      seen.add(id);
+      if(isExposed(board,id))top.add(id);
+    }
+  }
+  return top;
+}
+
 export function puzzleTargets(board:Board){
   const ids=new Set<number>();
   for(const group of board.puzzle?.groups??[]){
@@ -222,8 +252,12 @@ function pairsFor(board: Board, ignoreCats: boolean, firstOnly=false, touching?:
 }
 
 export function hasLegalPair(board: Board): boolean { return pairsFor(board,false,true).length>0; }
-export function hasLinkFrom(board: Board, touching:readonly number[]): boolean {
-  return pairsFor(board,false,true,touching).length>0;
+// 用于可连性判断或保留搭档。只取端点，首条可行路径未必是最短路径。
+export function firstLinkFrom(board: Board, touching: readonly number[]): Pick<LegalPair, 'a'|'b'> | undefined {
+  return pairsFor(board,false,true,touching)[0];
+}
+export function hasLinkFrom(board: Board, touching: readonly number[]): boolean {
+  return !!firstLinkFrom(board, touching);
 }
 export function legalPairs(board: Board): LegalPair[] { return pairsFor(board, false); }
 

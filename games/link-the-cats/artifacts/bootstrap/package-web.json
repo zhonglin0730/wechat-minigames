@@ -1,16 +1,16 @@
 {
   "mode": "web",
-  "mainBytes": 383629,
-  "artBytes": 2034396,
+  "mainBytes": 537892,
+  "artBytes": 2862848,
   "soundBytes": 0,
-  "totalBytes": 2418025,
+  "totalBytes": 3400740,
   "budget": {
     "mainBytes": 262144,
     "artBytes": 2097152
   },
   "delta": {
-    "mainBytes": 0,
+    "mainBytes": 237,
     "artBytes": 0,
-    "totalBytes": 0
+    "totalBytes": 237
   }
 }

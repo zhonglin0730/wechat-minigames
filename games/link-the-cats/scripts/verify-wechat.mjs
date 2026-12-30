@@ -1,9 +1,11 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises';
-import {MUSIC_FILES,ASSET_FILES} from '../src/platform/assets.ts';
+import {MUSIC_FILES,wechatImages} from '../src/platform/assets.ts';
+import sharp from 'sharp';
 import {resolve} from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {freshProgress,SAVE_KEY} from '../src/platform/store.ts';
+import {RETENTION_KEY} from '../src/platform/retention.ts';
 import {createGame} from '../src/core/game.ts';
 import {getLevel} from '../src/content/levels.ts';
 import {legalPairs} from '../src/core/board.ts';
@@ -12,7 +14,13 @@ import {compileGame} from './compile-game.mjs';
 const root=resolve(import.meta.dirname,'..'),bundle=await readFile(resolve(root,'dist-wechat/game.js'),'utf8');
 const manifest=JSON.parse(await readFile(resolve(root,'assets/manifest.json'),'utf8'));
 const paper=await readFile(resolve(root,'dist-wechat/paper/game.js'),'utf8');
-const artSizes=new Map(manifest.assets.map(({file,width,height})=>[file,{width,height}]));
+const artSizes=new Map();
+for(const [key,file] of Object.entries(wechatImages)){
+ const asset=manifest.assets.find(a=>a.key===key);
+ const {format,width,height,hasAlpha}=await sharp(resolve(root,'dist-wechat',file)).metadata();
+ assert.deepEqual([format,width,height,hasAlpha],[asset.hasAlpha?'png':'jpeg',asset.width,asset.height,asset.hasAlpha],file);
+ artSizes.set(file,{width,height});
+}
 async function fixture(raw,failLoad=false,configured){
  const handlers={},data=new Map(raw?[[SAVE_KEY,JSON.stringify(raw)]]:[]),text=[],images=[],errors=[];
  let clock=0,frame,loads=0;const canvases=[];
@@ -30,14 +38,16 @@ async function fixture(raw,failLoad=false,configured){
   createImage(){
    const image={onload:undefined,onerror:undefined};
    Object.defineProperty(image,'src',{set(value){
-    image.file=value.split('/').at(-1);const size=artSizes.get(image.file);assert.ok(size,value);
-    Object.assign(image,size);queueMicrotask(()=>image.onload?.());
+    image.file=value;const size=artSizes.get(value);assert.ok(size,value);
+    if(configured?.broken?.includes(image.file)){queueMicrotask(()=>image.onerror?.());return;}
+    if(configured?.empty!==image.file)Object.assign(image,size);
+    queueMicrotask(()=>image.onload?.());
    }});
    return image;
   },
   loadSubpackage(options){loads++;queueMicrotask(()=>{if(failLoad&&loads===1)options.fail(Error('fixture missing art'));else options.success();});},
-  getStorageSync(key){assert.ok(key===SAVE_KEY||configured&&key.startsWith(SAVE_KEY+':cloud:'));return data.get(key)??'';},
-  setStorageSync(key,value){assert.ok(key===SAVE_KEY||configured&&key.startsWith(SAVE_KEY+':cloud:'));data.set(key,value);},
+  getStorageSync(key){assert.ok(key===SAVE_KEY||key===RETENTION_KEY||configured&&key.startsWith(SAVE_KEY+':cloud:'));return data.get(key)??'';},
+  setStorageSync(key,value){assert.ok(key===SAVE_KEY||key===RETENTION_KEY||configured&&key.startsWith(SAVE_KEY+':cloud:'));data.set(key,value);},
   getWindowInfo:()=>({windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{top:20,bottom:844}}),
   getMenuButtonBoundingClientRect:()=>({bottom:40}),getPerformance:()=>({now:()=>clock}),
   onTouchStart:f=>handlers.start=f,onTouchMove:f=>handlers.move=f,onTouchEnd:f=>handlers.end=f,onTouchCancel:f=>handlers.cancel=f,
@@ -46,9 +56,13 @@ async function fixture(raw,failLoad=false,configured){
  if(configured) Object.assign(wx,configured.wx);
  const context=vm.createContext({wx,console:{log(){},warn(){},error(...args){errors.push(String(args[0]));}},Date,Math,Promise,setTimeout:configured?.timer??setTimeout,clearTimeout,requestAnimationFrame:f=>{frame=f;return 1;}});
  context.GameGlobal={};
+ if(configured?.manual)context.require=path=>{
+   assert.equal(path,'./paper/game.js');
+   vm.runInContext(paper,context);
+ };
  const loadPaper=wx.loadSubpackage;
  wx.loadSubpackage=options=>loadPaper({...options,success(){
-   if(!context.GameGlobal.linkCatsDash)vm.runInContext(paper,context);
+   if(options.name==='paper'&&!configured?.manual&&!context.GameGlobal.linkCatsDash)vm.runInContext(paper,context);
    options.success();
  }});
  vm.runInContext(configured?.bundle??bundle,context,{timeout:5000});await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));
@@ -60,7 +74,8 @@ async function fixture(raw,failLoad=false,configured){
 const checks=[];
 {
  const config=JSON.parse(await readFile(resolve(root,'dist-wechat/game.json'),'utf8'));
- for(const [name,files] of [['paper',[...Object.values(ASSET_FILES),MUSIC_FILES[0]]],['sound',MUSIC_FILES.slice(1)]]){
+ assert.ok(!bundle.includes('.webp'));
+ for(const [name,files] of [['paper',[MUSIC_FILES[0]]],['rooms',[]],['sound',MUSIC_FILES.slice(1)]]){
    assert.ok(config.subpackages.some(pkg=>pkg.name===name&&pkg.root===name+'/'));
    const dir=resolve(root,'dist-wechat',name);
    const actual=(await readdir(dir)).filter(f=>/\.(mp3|webp)$/.test(f));
@@ -70,7 +85,7 @@ const checks=[];
      assert.ok(original.equals(await readFile(resolve(dir,file))),file);
    }
  }
- checks.push({name:'首章与后续配乐不重复打包，全部运行图像和四首配乐逐字节一致',passed:true});
+ checks.push({name:'微信全套 PNG/JPEG 尺寸与透明通道一致，配乐分包逐字节一致',passed:true});
 }
 for(const cat of [3,4,5,6,7]){
  const p=freshProgress();p.growth.cleared=66;p.sequence=1;p.lastSampleId='67';
@@ -113,9 +128,12 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
  checks.push({name:'连续暂停和恢复，60 次各模拟后台一分钟，倒计时只扣前台时间',surfaces,elapsed:p.active.remainingMs-active.remainingMs,passed:true});
 }
 {
- const f=await fixture();assert.ok(f.images.includes('a1-wordmark-s.webp'));
- assert.ok(f.images.includes('a1-home-ink.webp'));f.tap(195,739,10);
+ const f=await fixture();assert.ok(f.images.includes(wechatImages.courtyardWordmark));
+ assert.ok(f.images.includes(wechatImages.homeInk));f.tap(195,739,10);
  assert.equal(f.read().sequence,1);assert.equal(f.read().active.matchCount,0);
+ const metrics=JSON.parse(f.data.get(RETENTION_KEY));
+ assert.equal(metrics.fresh,true);assert.equal(metrics.days.at(-1).start,1);
+ checks.push({name:'独立档案记录首次启动，重复抬手只计一盘',passed:true});
  const state=f.read().active,cols=state.board.cols,rows=state.board.rows,cell=56,w=cols*cell,h=rows*cell;
  const y=Math.max(48+105,(48+105+844-8-107-h)/2),x=(390-w)/2;
  const pair=legalPairs(state.board)[0],point=i=>{
@@ -129,6 +147,7 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
 {
  const p=freshProgress();p.sequence=1;p.lastSampleId='4';p.active=createGame(getLevel('4'),'ltc-1').snapshot();
  const f=await fixture(p);f.tap(195,739);f.tick(1000);f.handlers.hide();const saved=f.read().active;
+ const metrics=JSON.parse(f.data.get(RETENTION_KEY));assert.equal(metrics.fresh,false);assert.ok(!metrics.days.at(-1).start);
  assert.equal(saved.phase,'paused');f.tick(10000);f.handlers.show();f.tick();assert.equal(f.read().active.remainingMs,saved.remainingMs);
  assert.equal(f.read().active.runId,'ltc-1');checks.push({name:'background freezes timer and preserves original run',passed:true});
 }
@@ -137,16 +156,33 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
  assert.equal(f.data.get(SAVE_KEY),JSON.stringify(p));checks.push({name:'future save is preserved',passed:true});
 }
 {
- const f=await fixture(undefined,true);assert.ok(f.text.includes('猫片没有加载好，点一下重试'));
+ const f=await fixture(undefined,true);assert.ok(f.text.includes('游戏分包下载失败，点一下重试'));
+ assert.ok(!f.data.has(RETENTION_KEY));
  f.handlers.end({changedTouches:[{identifier:2,clientX:195,clientY:422}]});
  await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));f.tick();
- assert.equal(f.loads,2);assert.ok(f.images.includes('a1-home-ink.webp'));checks.push({name:'art subpackage failure can retry',passed:true});
+ assert.equal(f.loads,3);assert.ok(f.images.includes(wechatImages.homeInk));checks.push({name:'art subpackage failure can retry',passed:true});
+}
+{
+ const f=await fixture(undefined,false,{manual:true});
+ await new Promise(r=>setTimeout(r,20));f.tick();
+ assert.ok(f.images.includes(wechatImages.courtyardWordmark));
+ f.tap(195,739);assert.equal(f.read().active.levelId,'1');assert.deepEqual(f.errors,[]);
+ checks.push({name:'分包成功但未自动注册时补执行入口，可直接开局',passed:true});
+}
+{
+ const f=await fixture(undefined,false,{broken:[wechatImages.roomProps],empty:wechatImages.windowPair});
+ assert.ok(f.images.includes(wechatImages.courtyardOrange));
+ f.tap(195,739);assert.equal(f.read().active.levelId,'1');assert.deepEqual(f.errors,[]);
+ const both=await fixture(undefined,false,{broken:[wechatImages.heads]});
+ assert.ok(both.text.includes('棋盘图集加载失败，点一下重试'));
+ assert.equal(both.read(),undefined);
+ checks.push({name:'摆件丢失、场景空图时保留完整首页，主包头像失败不写档',passed:true});
 }
 {
  let ready,starts=0,stops=0;
  const player={src:'',play(){starts++;},pause(){stops++;}};
  const f=await fixture(undefined,false,{wx:{
-   loadSubpackage(options){ready=options.success;},
+   loadSubpackage(options){if(options.name==='paper')ready=options.success;else options.success();},
    createInnerAudioContext:()=>player,
  }});
  assert.ok(f.text.includes('连个喵喵'));assert.ok(!f.text.includes('正在展开猫片'));
@@ -162,7 +198,7 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
  const player={src:'',play(){starts++;},pause(){}};
  const f=await fixture(p,false,{wx:{
    loadSubpackage(options){
-     if(options.name==='paper')options.success();
+     if(options.name==='paper'||options.name==='rooms')options.success();
      else{assert.equal(options.name,'sound');later=options;requests++;}
    },
    createInnerAudioContext:()=>player,
@@ -178,16 +214,16 @@ checks.push({name:'纸艺分包加载后，五只新猫在无人点牌时独立�
  let late,timeout,attempts=0;
  const f=await fixture(undefined,false,{
   timer:(fn,ms)=>{if(ms===20000){timeout=fn;return;}return setTimeout(fn,ms);},
-  wx:{loadSubpackage(options){if(++attempts===1)late=options.success;else options.success();}},
+  wx:{loadSubpackage(options){if(options.name==='paper'&&++attempts===1)late=options.success;else options.success();}},
  });
  assert.ok(f.text.includes('正在铺好猫牌…'));
  timeout();await new Promise(r=>setImmediate(r));f.tick();
- assert.ok(f.text.includes('猫片没有加载好，点一下重试'));
+ assert.ok(f.text.includes('游戏分包下载失败，点一下重试'));
  f.tap(195,422);await new Promise(r=>setImmediate(r));f.tick();
- assert.ok(f.images.includes('a1-home-ink.webp'));
+ assert.ok(f.images.includes(wechatImages.homeInk));
  f.tap(195,739);late();await new Promise(r=>setImmediate(r));f.tick();
  assert.equal(attempts,2);assert.equal(f.read().sequence,1);assert.equal(f.read().active.levelId,'1');
- assert.ok(!f.images.includes('a1-home-ink.webp'));
+ assert.ok(!f.images.includes(wechatImages.homeInk));
  checks.push({name:'美术分包无响应能重试，迟到回调不覆盖新局',passed:true});
 }
 checks.push(...await checkServices());
@@ -219,6 +255,10 @@ checks.push(...await checkServices());
    assert.equal(ads,1);assert.equal(reservations,1);close({isEnded:completed});close({isEnded:true});
    await new Promise(r=>setImmediate(r));f.tick(0);
    const saved=f.read();assert.equal(settled,1);assert.equal(saved.active.continued,completed);
+   const stats=JSON.parse(f.data.get(RETENTION_KEY)).days;
+   for(const key of ['ad','shown','reward']){
+     assert.equal(stats.reduce((n,d)=>n+(d[key]??0),0),key==='reward'?Number(completed):1,key);
+   }
    assert.equal(saved.active.remainingMs,completed?120000:0);assert.equal(saved.growth.continueViews,1);
    assert.deepEqual(saved.active.board,p.active.board);
  }
@@ -235,7 +275,8 @@ checks.push(...await checkServices());
    },
  }};
  const f=await fixture(undefined,false,{bundle:configuredBundle,wx});
- assert.equal(inits,1);assert.equal(f.read().sound,false);assert.ok(f.images.includes('a1-home-ink.webp'));
+ assert.equal(inits,1);assert.equal(f.read().sound,false);assert.ok(f.images.includes(wechatImages.homeInk));
+ assert.equal(JSON.parse(f.data.get(RETENTION_KEY)).fresh,false);
  f.tap(195,739);f.handlers.hide();await new Promise(r=>setImmediate(r));
  assert.equal(revision,2);assert.equal(JSON.parse(raw).active.phase,'paused');
  checks.push({name:'配置云环境的真实构建入口可恢复空设备并在切后台备份',passed:true});

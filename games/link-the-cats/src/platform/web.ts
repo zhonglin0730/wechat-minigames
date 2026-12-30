@@ -4,6 +4,7 @@ import { createProduct } from '../render/product.ts';
 import { courtyardTitle } from '../render/courtyard.ts';
 import { text } from '../render/paint.ts';
 import { SAVE_KEY, freshProgress, type StoragePort } from './store.ts';
+import {createRetention,RETENTION_KEY} from './retention.ts';
 import {travelId,voyageStart} from '../core/itinerary.ts';
 import { pawTask } from '../core/paw.ts';
 import { campaignLevels, journeyLevels, getLevel } from '../content/levels.ts';
@@ -36,6 +37,11 @@ const rooms=previewName==='rooms'&&!preview;
 const roomPreview=rooms||previewName==='roof'?72:previewName==='lamp'?24:previewName==='desk'?15:previewName==='basket'?9:previewName==='chime'||previewName==='window'?12:0;
 const albumPreview=!preview&&(previewName==='album'||previewName==='finale');
 const rosterPreview=previewName==='roster'||previewName==='portrait'||albumPreview;
+const track=preview||roomPreview||rosterPreview?undefined:createRetention({
+  read:()=>localStorage.getItem(RETENTION_KEY),
+  write:raw=>localStorage.setItem(RETENTION_KEY,raw),
+},()=>!!localStorage.getItem(SAVE_KEY));
+function foreground(){if(app&&!document.hidden)track?.('open');}
 function webStorage():StoragePort {
   if(!preview&&!roomPreview&&!rosterPreview){
     // A second copy of the fixed link can finish a level while this page sleeps.
@@ -274,7 +280,7 @@ function loadImage(key:ArtKey,blocking:boolean,attempt:number):Promise<HTMLImage
   });
 }
 // 从压缩文件异步创建位图。通过 Image.decode() 的图片在 Canvas 首次绘制时仍可能同步解码。
-const scenes=[...roomKeys,'roomProps','laterRoomProps'] as const;
+const scenes=[...roomKeys,'roomProps','laterRoomProps','garden','visitor','gardenProps','evenings'] as const;
 type SceneKey=typeof scenes[number];
 function isScene(key:ArtKey):key is SceneKey{return scenes.some(name=>name===key);}
 async function sceneBitmap(key:SceneKey){
@@ -329,6 +335,24 @@ function loadScenery(art:Art){
   }
   return {missing,retry};
 }
+function savePhoto(image:CanvasImageSource,title:string){
+  const link=document.createElement('a');
+  link.download=title+'.jpg';
+  link.href=(image as HTMLCanvasElement).toDataURL('image/jpeg',.94);
+  link.click();
+}
+async function sharePhoto(image:CanvasImageSource,title:string){
+  const blob=await new Promise<Blob|null>(done=>(image as HTMLCanvasElement).toBlob(done,'image/jpeg',.94));
+  if(!blob)throw Error('图片生成失败');
+  const file=new File([blob],'连个喵喵.jpg',{type:blob.type});
+  // Drop playtest parameters and URL fragments. A friend opens their own game.
+  const data={title,text:title,url:new URL('./',location.href).href,files:[file]};
+  if(!navigator.canShare(data))return savePhoto(image,title);
+  try{await navigator.share(data);}
+  catch(error){
+    if(!(error instanceof DOMException&&error.name==='AbortError'))savePhoto(image,title);
+  }
+}
 let attempts=0;
 async function loadArt(){
   if(loading||app)return;
@@ -344,7 +368,8 @@ async function loadArt(){
     const art:Art={heads:heads.value,materials:materials.value};
     app=createProduct(c,{
       art,scenery:loadScenery(art),
-      storage:webStorage(),
+      storage:webStorage(),track,
+      photo:{label:'保存照片',send:savePhoto,share:typeof navigator.share==='function'&&typeof navigator.canShare==='function'?sharePhoto:undefined},
       wallTime:()=>Date.now(),sound,music:music.select,
       haptic:()=>{navigator.vibrate?.(12)},
       makeSurface(w,h){
@@ -354,6 +379,7 @@ async function loadArt(){
         return {image,ctx:image.getContext('2d')!};
       },
     });
+    foreground();
     if(preview){document.title=preview.title+' · 连个喵喵';app.activate('start');}
     if(rosterPreview)document.title='八猫试玩 · 连个喵喵';
     if(albumPreview){
@@ -397,10 +423,11 @@ root.addEventListener('click',event=>{
 overlay.addEventListener('focusin',event=>app?.focus((event.target as HTMLElement).id));
 overlay.addEventListener('focusout',()=>app?.focus(''));
 document.addEventListener('visibilitychange',()=>{
+  foreground();
   music.background(document.hidden);if(document.hidden){app?.pause();void audio?.suspend();}else{app?.resetClock();resize();}update();
 });
 window.addEventListener('pagehide',()=>{music.background(true);app?.pause();void audio?.suspend();});
-window.addEventListener('pageshow',()=>{music.background(document.hidden);app?.resetClock();resize();});
+window.addEventListener('pageshow',()=>{foreground();music.background(document.hidden);app?.resetClock();resize();});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(root);
 window.addEventListener('resize',resize);
 // Restored canvases are blank even when their dimensions and art keys match.

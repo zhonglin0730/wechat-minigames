@@ -7,6 +7,8 @@ import {travelId,lastStop} from '../src/content/voyage.ts';
 import {firstStop,stampAt,stampSlots,stationCount} from '../src/core/itinerary.ts';
 import {craftFor} from '../src/core/craft.ts';
 import {legalPairs,randomFrom} from '../src/core/board.ts';
+import {postalRoute,postalStep,requiredStep} from '../src/core/post.ts';
+import {letterText,letterScene} from '../src/render/post.ts';
 import {createGame} from '../src/core/game.ts';
 import {completeTrip,reached} from '../src/core/growth.ts';
 import {bond,profile,markPartner,thresholds,trials} from '../src/core/orange.ts';
@@ -32,9 +34,111 @@ function fixture(p:Progress){
     {get:(v,k)=>Reflect.get(v,k)??noop}) as unknown as CanvasRenderingContext2D;
   host.makeSurface=()=>({image:{} as CanvasImageSource,ctx});
   const boot=()=>createProduct(ctx,host);
-  return {app:boot(),storage,boot,deny:(on:boolean)=>denied=on};
+  return {app:boot(),ctx,storage,boot,deny:(on:boolean)=>denied=on};
 }
+test('第 538 关，枫叶目标让出必杀提示，出招结束后继续提示接叶',()=>{
+  const {app,ctx}=fixture(journey(538)),captions:string[]=[];
+  ctx.fillText=label=>captions.push(label);
+  app.resize(390,844);app.activate('level:trip-538');app.draw(0);
+  const frame=(time:number)=>{captions.length=0;app.draw(time);return captions.join(' ');};
+  let t=0,ready=false,hit=false;
+  for(let i=0;i<20&&!hit;i++){
+    const {a,b}=legalPairs(app.state().run!.board)[0];
+    app.activate('tile-'+a);app.activate('tile-'+b);
+    const words=frame(t+=620);
+    if(!i)assert.match(words,/枫叶/);
+    if(words.includes('猫咪准备放千爪连击'))ready=true;
+    if(words.includes('千爪连击 · 消掉'))hit=true;
+  }
+  assert.ok(ready&&hit);
+  assert.match(frame(t+9000),/枫叶/);
+});
+
 const loads=(p:Progress)=>loadProgress({read:()=>JSON.stringify(p),write(){}}).ok;
+
+test('每站两张不同明信片，来信和回信均不挤占印章、寻宝或前 140 关',()=>{
+  const notes=new Set<string>();
+  for(let n=1;n<=lastStop;n++){
+    const route=postalRoute(n);
+    if(!route)continue;
+    assert.ok(n>140&&!stampAt(n)&&n%5!==0&&n%2===0);
+    assert.equal(route.steps,n%20===4?3:5);
+    assert.ok(letterText(n)&&letterScene(n)>=0&&letterScene(n)<6);
+    notes.add(letterText(n));
+  }
+  assert.equal(notes.size,86);
+  const p=journey(160);
+  p.records['trip-144'].letter=0;assert.ok(loads(p));
+  p.records['trip-145'].letter=0;assert.equal(loads(p),false);
+  delete p.records['trip-145'].letter;p.owned=[0,1];
+  p.records['trip-144'].letter=7;assert.equal(loads(p),false);
+});
+
+test('第 164 关同一盘优先短线和优先送信都能手消 41 对，只有送信路线收齐三步',()=>{
+  const play=(send:boolean)=>{
+    const l=getLevel('trip-164')!,g=createGame(l,'ltc-1'),s=g.state,route=postalRoute(164)!;
+    for(let i=0;i<45&&s.phase!=='won';i++){
+      if(s.phase==='reshuffling')g.advance(800);
+      const options=legalPairs(s.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length);
+      const pick=(send&&options.find(p=>postalStep(route,s.board,p.a,p.b)===requiredStep(s.post??0)))||options[0];
+      g.select(pick.a);g.select(pick.b);
+    }
+    assert.equal(s.phase,'won');assert.equal(s.matchCount,41);
+    return s;
+  };
+  const short=play(false),letter=play(true);
+  assert.equal(short.post,1);assert.equal(letter.post,3);
+  assert.equal(short.score,letter.score);assert.equal(short.remainingMs,letter.remainingMs);
+});
+
+test('回信不改原有分数、难度和棋盘，返程在第三步留档',()=>{
+  const l=getLevel('trip-154')!,route=postalRoute(154)!;
+  const a=createGame(l,'ltc-1'),b=createGame({...l,number:156},'ltc-1');
+  const s=a.state;let checked=false;
+  for(let i=0;i<45&&s.phase!=='won';i++){
+    if(s.phase==='reshuffling'){a.advance(800);b.advance(800);}
+    const moves=legalPairs(s.board);
+    const p=moves.find(p=>postalStep(route,s.board,p.a,p.b)===requiredStep(s.post??0))??moves[0];
+    for(const index of [p.a,p.b]){a.select(index);b.select(index);}
+    assert.deepEqual(s.board,b.state.board);assert.equal(s.score,b.state.score);
+    if(s.post===3){
+      const resumed=createGame(l,'ltc-1',a.snapshot());
+      const wrong=legalPairs(s.board).find(p=>postalStep(route,s.board,p.a,p.b)!==2);
+      if(wrong){resumed.select(wrong.a);resumed.select(wrong.b);assert.equal(resumed.state.post,3);checked=true;}
+    }
+  }
+  assert.ok(checked);assert.equal(s.phase,'won');assert.equal(s.post,5);assert.equal(b.state.post,undefined);
+});
+
+test('送信断点恢复、存盘失败重试、翻信和重进地图都保留首位陪伴猫，含编号 0',()=>{
+  const p=journey(143),f=fixture(p),route=postalRoute(144)!;
+  let app=f.app;
+  app.resize(320,568);app.draw(0);app.activate('start');
+  for(let step=0;step<60&&app.state().screen==='game';step++){
+    const s=app.state().run!;
+    if(s.phase==='reshuffling'){app.advance(1000*step);continue;}
+    const moves=legalPairs(s.board);
+    const move=moves.find(m=>postalStep(route,s.board,m.a,m.b)===requiredStep(s.post??0))??moves[0];
+    app.activate('tile-'+move.a);
+    if(s.board.cells.filter(v=>v!==null).length===2)f.deny(true);
+    app.activate('tile-'+move.b);
+    if(step===0){
+      assert.equal(app.state().run!.post,1);
+      app=f.boot();app.activate('start');assert.equal(app.state().run!.post,1);
+    }
+  }
+  assert.equal(app.state().screen,'save-error');
+  assert.equal(loadProgress(f.storage).progress.records['trip-144'],undefined);
+  f.deny(false);app.activate('retry-save');
+  assert.equal(app.state().screen,'result');
+  assert.equal(loadProgress(f.storage).progress.records['trip-144'].letter,0);
+  app.activate('read-mail');app.draw(90000);assert.match(app.ui().feedback!,/渔船/);
+  app.activate('mail-back');assert.equal(app.state().screen,'result');
+  const again=f.boot();again.activate('levels');again.draw(0);
+  assert.ok(again.ui().controls.some(c=>c.id==='read-mail'));
+  again.activate('read-mail');again.draw(1);assert.equal(again.state().screen,'mail');
+  again.activate('mail-back');assert.equal(again.state().screen,'trip');
+});
 
 test('旧档 140 关可开启远行；不跳关，换页、断点续玩和跨百关都保留记录',()=>{
   for(const n of [140,199,599,999]){
@@ -238,7 +342,7 @@ test('亲密度满仍要满足专长、完整必杀、回忆和同行，八猫�
       let ms=Math.round(1700+r()*3100);
       while(ms>0){
         const dt=Math.min(ms,s.rush&&s.rush.until>s.elapsedMs?175:ms);
-        g.advance(dt);ms-=dt;g.assist(c);
+        g.advance(dt);ms-=dt;g.assist(c,undefined,undefined,true,true);
       }
       const choices=legalPairs(s.board).sort((x,y)=>x.path.turns-y.path.turns||x.path.length-y.path.length);
       const pick=choices[Math.floor(r()**2*Math.min(5,choices.length))];

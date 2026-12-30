@@ -161,8 +161,11 @@ export function hop(age:number,height:number){
   return height*(age<310?arc(age/310):.24*arc((age-310)/150));
 }
 
-// 将最后连上的一对猫牌夹进记分条。道具清盘和旧存档没有末对时，保留两颗星。
-export function scoreSlip(c:Brush,art:Art,cat:CatId|undefined,x:number,y:number,age:number,still:boolean){
+export const starLand=(i:number)=>280+i*120;
+export const sealAt=710;
+// The last two faces keep their original centres until the player releases
+// the second card. They arc around the pouncing cat into the score strip.
+export function scoreSlip(c:Brush,art:Art,cat:CatId|undefined,x:number,y:number,age:number,still:boolean,origins?:Point[],cell=30){
   c.save();c.translate(x,y);
   const band=c.createLinearGradient(-135,0,135,0);
   band.addColorStop(0,'#29142600');band.addColorStop(.28,'#2d1d24ec');
@@ -171,20 +174,26 @@ export function scoreSlip(c:Brush,art:Art,cat:CatId|undefined,x:number,y:number,
   c.fillStyle='#ecc68283';
   for(const side of [-1,1]){
     c.fillRect(-94,side*18,188,1);
-    c.save();c.translate(112*side,0);c.rotate(.15*side);
+    c.save();
     if(cat!==undefined){
-      const t=still?1:clamp((age-340)/260);
-      c.globalAlpha=t;c.translate(0,-10*arc(t));
-      tile(c,art,cat,{x:-15,y:-15,w:30,h:30});
-      if(t<1)glint(c,side*12,-12,7*arc(t));
-    }else glint(c,0,0,6);
+      const start=origins?.[side<0?0:1],t=still||!start?1:clamp(age/360);
+      const u=1-(1-t)**2,lift=arc(u);
+      const dx=((start?.x??x)-x)*(1-u)+112*side*u;
+      const dy=((start?.y??y)-y)*(1-u);
+      const size=30+(cell-30)*(1-u);
+      c.translate(dx+side*24*lift,dy-68*lift);
+      c.rotate(.15*side*u+.26*side*lift);
+      if(t<1)halo(c,0,0,size*.9,'#f7ad4d');
+      tile(c,art,cat,{x:-size/2,y:-size/2,w:size,h:size});
+      if(!still&&age<560)glint(c,side*12,-12,hop(age-300,8));
+    }else glint(c,112*side,0,6);
     c.restore();
   }
   c.restore();
 }
 
 // Paint only behind the result cat. Controls, rewards and navigation are live from the first frame.
-export function gather(c:Brush,art:Art,tray:Surface|undefined,cat:CatId|undefined,r:Rect,age:number,roomReward:boolean){
+export function gather(c:Brush,tray:Surface|undefined,r:Rect,age:number){
   if(age<0||age>=820)return;
   const t=clamp(age/380),x=r.x+r.w/2,y=r.y+r.h*.62;
   c.save();
@@ -194,23 +203,6 @@ export function gather(c:Brush,art:Art,tray:Surface|undefined,cat:CatId|undefine
     const size=r.w*(1.36-t);
     c.drawImage(tray.image,x-size/2,y-size*.33,size,size*.66);
     c.restore();
-  }
-  if(cat!==undefined&&t<1){
-    const left=r.w*((roomReward?.54:.59)*(1-t*t)+.13*t*t);
-    const right=r.w*((roomReward?.79:.59)*(1-t*t)+.13*t*t);
-    const rise=r.w*arc(t),turn=y-.18*rise;
-    c.save();c.globalAlpha=1-t*t;
-    c.beginPath();c.moveTo(x-left,turn);c.lineTo(x,turn);
-    c.lineTo(x,y-(roomReward?.41:.18)*rise);c.lineTo(x+right,y-(roomReward?.41:.18)*rise);
-    c.strokeStyle='#b46121';c.lineWidth=4;c.stroke();
-    c.strokeStyle='#fff1b9';c.lineWidth=2;c.stroke();
-    c.restore();
-    for(const side of [-1,1]){
-      const size=r.w*.19;
-      c.save();c.translate(x+(side>0?right:-left),y-(roomReward&&side>0?.41:.18)*rise);
-      c.rotate(side*(.32-.7*t));c.globalAlpha=1-t*t;
-      tile(c,art,cat,{x:-size/2,y:-size/2,w:size,h:size});c.restore();
-    }
   }
   const bloom=Math.sin(Math.PI*age/820);
   c.globalAlpha=.6*bloom;

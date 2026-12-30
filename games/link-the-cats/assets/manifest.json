@@ -145,6 +145,42 @@
       "usage": "绿植阳台，章节场景和猫屋独立底图"
     },
     {
+      "key": "gardenProps",
+      "file": "a1-osmanthus.webp",
+      "width": 640,
+      "height": 640,
+      "hasAlpha": true,
+      "bytes": 158934,
+      "sha256": "c8eed4bc87c22a8ff411b86dc00419453294ed5457ceaccfeadf441dd8f47a70",
+      "source": "OpenAI ImageGen · A1 暮光庭院参考",
+      "sourceSha256": "b6f342652406d7574200355daca32ddfc38b913d461b48bd49e99aeaafc26202",
+      "usage": "第 300 关庭院桂花架与刺绣软垫"
+    },
+    {
+      "key": "visitor",
+      "file": "a1-visitor.webp",
+      "width": 512,
+      "height": 256,
+      "hasAlpha": true,
+      "bytes": 46550,
+      "sha256": "72e15346692fc4c5a040d6d69e17ce697da87563a8b32189448f6460324b8365",
+      "source": "OpenAI ImageGen · A1 首页及花花原画参考",
+      "sourceSha256": "bfd86390a9fa043e359e6e93b43c74224d0ca4190bc29cab9f56bac02ec02231",
+      "usage": "初遇篇花花，卷尾与窗后探头"
+    },
+    {
+      "key": "garden",
+      "file": "a1-garden.webp",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": false,
+      "bytes": 318168,
+      "sha256": "269391fbce12173049f74c52701fd118cabf4b559593b3b9b108a4c7a08a72da",
+      "source": "OpenAI ImageGen · A1 首页及窗台、屋顶星夜参考，双景庭院原画",
+      "sourceSha256": "258a993bafb555f5dad45afef355e3f9629eae31dbd104fd2083baa9dc239187",
+      "usage": "猫咪庭院，左半暮光、右半星夜，六处窗格与猫屋对应"
+    },
+    {
       "key": "starlight",
       "file": "a1-rooftop.webp",
       "width": 508,
@@ -295,6 +331,18 @@
       "source": "concepts/production-v1/a1-souvenir/landscapes.png",
       "sourceSha256": "5d103b0471e871132eedfc58c20fcea35fdc967da7e8eab0c2eae2750dfd7b86",
       "usage": "旅行册六处横构图，短屏两列三行"
+    },
+    {
+      "key": "evenings",
+      "file": "a1-evenings.webp",
+      "width": 960,
+      "height": 1440,
+      "hasAlpha": false,
+      "bytes": 304800,
+      "sha256": "81714266b4b891a843e66e2d9368bd8169d81c426a5cd551770c9eaf832b8a5b",
+      "source": "concepts/production-v1/a1-souvenir/evenings.png",
+      "sourceSha256": "f6633fd803ee250f972df8cc6a8b1deae681386b33c1509f986fc691b5fb15e3",
+      "usage": "远行特写关，灯街、枫叶书局、蓝月天台、归家灯火，2 × 2"
     }
   ]
 }

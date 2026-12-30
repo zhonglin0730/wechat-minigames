@@ -99,7 +99,9 @@ test('第105、131、136关还剩25至27对时，普通扑抓和终结技都不�
       while(ms>0&&g.rush!.until>g.state.elapsedMs){
         const dt=Math.min(140,ms);
         g.advance(dt);ms-=dt;
-        if(g.assist(cat))attacks++;
+        // Keep this exact deadlock fixture: during the final second of 105
+        // the player holds a finger down, blocking an autonomous finish.
+        if((n!==105||g.rush!.until-g.state.elapsedMs>1000)&&g.assist(cat))attacks++;
       }
       if(ms)g.advance(ms);
     }
@@ -166,11 +168,14 @@ test('第67关团团遇到仅有星牌或死局的残局时保留玩家路线',(
 });
 
 function active(cat:CatId,breakCombo=false){
-  const g=createGame(getLevel('67')!,'ltc-1');
+  const level=getLevel('67')!,stars=level.stages[0].goal!.tiles;
+  const g=createGame(level,'ltc-1');
   g.state.companionAtStart=cat;
   for(let i=0;i<14&&!g.rush!.until;i++){
     if(breakCombo&&i>0&&i%2===0)g.advance(COMBO_WINDOW_MS+1);
-    const p=legalPairs(g.state.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length)[0];
+    const choices=legalPairs(g.state.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length);
+    // Pick ordinary short links for the small-finisher branch. Stars also charge a skill.
+    const p=breakCombo?choices.find(p=>!stars.includes(p.a)&&!stars.includes(p.b))??choices[0]:choices[0];
     g.select(p.a,true);g.select(p.b,true);
   }
   return g;

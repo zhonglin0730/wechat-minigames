@@ -1,10 +1,10 @@
-import {advanceHint,finisherName,nextGoal,reward} from '../core/friends.ts';
+import {advanceHint,companionGoal,finisherName,nextGoal,reward} from '../core/friends.ts';
 import {catNames} from '../copy.ts';
 import {thresholds,type Bond,type Partner,type Habit} from '../core/orange.ts';
 import {courtyardInk,courtyardTitle,courtyardPanel,courtyardCat} from './courtyard.ts';
 import {disc,text} from './paint.ts';
 import {halo,glint} from './room-life.ts';
-import {paw} from './match-feel.ts';
+import {paw,sealAt} from './match-feel.ts';
 import type {Cast,Control} from './types.ts';
 
 type C=CanvasRenderingContext2D;
@@ -47,14 +47,15 @@ function progressBar(c:C,b:Bond,x:number,y:number,w:number,amount=b.xp){
   if(pct)glint(c,x+w*pct,y+2,3);
 }
 
-export function bondTag(c:C,b:Partner,x:number,y:number,stamp:boolean){
+export function bondTag(c:C,b:Partner,x:number,y:number,stamp:boolean,room:number){
   const name=catNames[b.id];
-  const r={x,y,w:103,h:44};
-  courtyardPanel(c,{...r,y:y+4,h:34},'tool');
-  paw(c,x+16,y+18,8,stamp||b.tier>1);
-  text(c,name+' Lv.'+b.tier+' ›',x+59,y+18,13,cream,'center',700);
-  progressBar(c,b,x+12,y+28,79);
-  return {...r,id:b.id?'friend':'orange',label:name+'成长，'+b.name+'，亲密度 '+b.xp};
+  const r={x,y,w:Math.min(159,room),h:44},goal=companionGoal(b);
+  courtyardPanel(c,{...r,y:y+1,h:42},'tool');
+  paw(c,x+13,y+14,6,stamp||b.tier>1);
+  text(c,name+' Lv.'+b.tier+' ›',x+23,y+14,12,cream,'left',700);
+  progressBar(c,b,x+90,y+11,r.w-101);
+  text(c,goal,x+r.w/2,y+30,r.w<136?11:12,gold,'center',650);
+  return {...r,id:b.id?'friend':'orange',label:name+'成长，'+b.name+'，亲密度 '+b.xp+'，'+goal};
 }
 
 export function bondGain(c:C,b:Partner,prior:Partner,x:number,y:number,age:number){
@@ -63,13 +64,17 @@ export function bondGain(c:C,b:Partner,prior:Partner,x:number,y:number,age:numbe
   const upgrade=tier>prior.tier||evolved||ready;
   const title=ready?'可以参加毕业试炼':evolved?'已学会进阶追扑':
     tier>prior.tier?'Lv.'+tier+' · '+(tier===8||tier===9?b.name:reward(id,tier)):
-    b.left?'还差 '+b.left+' 点 · '+nextGoal(b):tier===10?'最佳拍档':'去看毕业条件';
-  const k=Math.min(1,Math.max(0,age/620));
+    companionGoal(b);
+  const k=Math.min(1,Math.max(0,(age-335)/(sealAt-335)));
   courtyardPanel(c,{x:x-144,y:y-16,w:288,h:34},upgrade?'selected':'normal');
   paw(c,x-126,y-2,8);
   text(c,added?name+'亲密 +'+added:name+' Lv.'+b.tier,x-113,y-3,13,cream,'left',700);
   text(c,title+' ›',x+132,y-3,12,gold,'right',700);
-  progressBar(c,b,x-130,y+8,260,prior.xp+k*added);
+  const climbing=tier>prior.tier&&k<.76;
+  const xp=climbing?prior.xp+(thresholds[prior.tier]-prior.xp)*k/.76:
+    tier>prior.tier?thresholds[tier-1]+(b.xp-thresholds[tier-1])*(k-.76)/.24:prior.xp+k*added;
+  progressBar(c,climbing?prior:b,x-130,y+8,260,xp);
+  if(tier>prior.tier&&k>=.76&&k<1)glint(c,x+129,y+10,9*(1-k)/.24);
   if(upgrade&&k<1)glint(c,x+127,y-10,12*Math.sin(k*Math.PI));
   return {id:id?'friend':'orange',label:name+(added?'亲密度增加 '+added:' Lv.'+tier)+'，'+title,x:x-145,y:y-22,w:290,h:44};
 }

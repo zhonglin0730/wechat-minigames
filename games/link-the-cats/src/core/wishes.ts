@@ -1,13 +1,14 @@
-export const gifts=['红格围巾','暖绒睡篮','小鱼逗猫棒'];
-export const costs=[8,12,15];
+export const gifts=['红格围巾','暖绒睡篮','小鱼逗猫棒','彩羽毽子','风车小花','星星纸船'];
+export const costs=[8,12,15,16,20,24];
 
 export interface Wishes {
   target?:number;
   tracks:number[][];
   worn?:boolean;
   rescued?:number;
+  played?:string;
 }
-export function newWishes():Wishes{return {tracks:[[],[],[]]};}
+export function newWishes():Wishes{return {tracks:gifts.map(()=>[])};}
 export function fulfilled(w:Wishes,i:number){return w.tracks[i].length===costs[i];}
 
 // A level contributes once across the whole list, even when switching wishes.

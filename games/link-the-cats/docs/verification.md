@@ -1,5 +1,6 @@
 # 本地验收
 
+[只闯关与主动互动的 42 天对照](../artifacts/quiet/试玩复核.md)包含两组 7 种玩法、手速与远行目标对照、首页和庭院截图。[留存统计说明](retention.md)区分主动操作和猫自发的结果。
 [两轮打磨后的本地复核](../artifacts/review/本地复核.md)记录慢速出招、连续通关、分包和输入复测。[此前的实录与验收结果](../artifacts/keepsakes/本地复核.md) 包含连击、道具、猫屋、补星换关和包体对照。
 
 先构建再测。浏览器脚本要用独立的本地服务，命令中的 `<试玩首页>` 可换成 `http://127.0.0.1:5190/`。
@@ -28,7 +29,9 @@
 
 ### 微信本地发布前检查
 
-先执行 `npm run check:types`、`npm run check:isolation` 和 `npm test`，再构建 Web 与微信包。普通预览用 `npm run build:wechat`。只启用本机存档时用 `npm run build:wechat:local-release`，仅配置本作 `LINK_CATS_APP_ID`。完整广告版用 `npm run build:wechat:release`，另需 `LINK_CATS_CLOUD_ENV` 和 `LINK_CATS_AD_UNIT_ID`。缺配置时不能拿旧包代替。检查主包和分包大小，确认 `dist-wechat/WECHAT_SUBMISSION_DRAFT.md` 与本次实际服务一致。按[截图说明](../assets/promo/README.md)更新素材并在同一环境执行 `npm run check:submission`，游客预览通过仅表示本地材料一致。
+微信开发者工具导入后，确认本地设置未过滤动态引用的游戏资源。用 `node scripts/verify-wechat-canvas.mjs` 在本机模拟微信接口，检查 22 张 PNG、JPEG 的解码尺寸、八只陪伴猫和六间猫屋。即使阻断所有图片路径，仍应能读取包内文件，画出完整背景、小橘、书法标题和按钮，再进入第一关消除一对。只出现双猫牌的简化首页不通过。见 [390 宽首页](../artifacts/wechat-canvas/fallback-home-390.png) 和 [第一关](../artifacts/wechat-canvas/fallback-game-390.png)。手机检查需使用重新编译后的新预览码。
+
+先执行 `npm run check:types`、`npm run check:isolation` 和 `npm test`，再构建 Web 与微信包。普通预览用 `npm run build:wechat`。只启用本机存档时用 `npm run build:wechat:local-release`，本作 AppID 已内置，勿设置其他游戏的 `LINK_CATS_APP_ID`。完整广告版用 `npm run build:wechat:release`，另需 `LINK_CATS_CLOUD_ENV` 和 `LINK_CATS_AD_UNIT_ID`。缺配置时不能拿旧包代替。检查主包和分包大小，确认 `dist-wechat/WECHAT_SUBMISSION_DRAFT.md` 与本次实际服务一致。按[截图说明](../assets/promo/README.md)更新素材并在同一环境执行 `npm run check:submission`，本地检查通过不代表云端已联通。
 
 运行 `npm run test:wechat`。第 4 关连续模拟 60 次各一分钟的后台停留，每轮返回后再继续。核对原盘和挑战号、前台累计消耗、预热后的画布创建数。配置模拟入口与实际构建复用相同压缩流程。云存档回退另可独立运行 `node --test tests/cloud-preflight.test.ts`。
 
@@ -39,6 +42,10 @@
 自动规则、存档和产品流程测试。包含叠层揭片、旧盘迁移和深堆重排。覆盖 72 关连续结算、权益保存重试、换关取消，以及触摸和键盘输入跨过超时边界
 
 ### 慢速出招和连续闯关
+
+用 `node scripts/check-find-pace.mjs` 跑前 140 关和远行的第 1、22、43 站，各 3.2、4.8、6、7.5 秒找一对，按固定种子浮动 35%。优先短线，不看解法，不用提示、道具或续玩。每档 200 盘，full 表示至少一次完整必杀实际消牌，solo 表示至少一次由猫独立收招，两列有重叠。单关同一起局，不可据此推断真人留存或胜率。
+
+用 `node --test tests/rush.test.ts tests/studio.test.ts tests/cat-day.test.ts tests/landmark.test.ts` 复核自主收招、装扮、六盘营救、跨日邀请和全站路线。浏览器到猫屋点「拍照」，试戴后返回要保留原装，确认换装才扣券。微信接口模拟要检查点分享前不出图，点后仅把纪念照交给模拟接口。
 
 运行 `node --experimental-strip-types --test tests/relay.test.ts tests/skills.test.ts tests/campaign-product.test.ts`，核对第 4 关同盘追绿角和超时的差别、第 67 关三连与断连的蓄力差异、长短屏提示，以及第 100 关花花出招的文字位置。常速平衡检查以第 4 至 140 关为样本，至少半数对局打出过实际消牌的完整必杀，其中至少九成命中两对或以上。只给分、普通帮消和补扑都不计入。这里的比例是固定种子的模拟结果，不能当作真人统计。
 
@@ -51,7 +58,7 @@
 | `node scripts/verify-rush.mjs <本地首页>` | 320、390 宽各玩完 12 关，按下前记录目标，防止把猫已消掉的旧路线算成抢牌。[记录](../artifacts/rush/local/report.json) |
 | `node scripts/verify-waves.mjs <本地首页> --software --serial` | 第 67 关八猫各打两轮。核对手动选牌、末击前后差异、连击分和停表恢复。第二轮蓄力时不沿用第一轮计数，收招后「本关帮消」应等于普通攻击和终结技的累计实消对数。[记录](../artifacts/waves/127.0.0.1/report.json) |
 | `node scripts/verify-local-run.mjs <本地首页>` | 320 × 568 从空存档连续通关，不用道具与提示。第 4、25、38、52、67、69、73、84、120、140 关重新载入并核对原盘。[记录](../artifacts/local-run/report.json) |
-| `node scripts/capture-review.mjs <本地首页>` | 更新 12 张展示图，三种尺寸核验第 4 关第 8.4 秒补扑、剩两对超时、原盘续玩、第二次超时、取消与确认重开。使用隔离进度进入图鉴、成长、猫屋、远行、心愿单和营救。[记录](../artifacts/review/report.json) |
+| `node scripts/capture-review.mjs <本地首页>` | 更新 12 张展示图，三种尺寸核验第 4 关自主必杀消两对、第 8.4 秒手消不重复收招、剩两对超时、原盘续玩、第二次超时、取消与确认重开。使用隔离进度进入图鉴、成长、猫屋、远行、心愿单和营救。[记录](../artifacts/review/report.json) |
 
 ### 六章挑战与护连爪
 

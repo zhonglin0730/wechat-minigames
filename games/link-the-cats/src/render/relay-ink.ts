@@ -10,11 +10,11 @@ const mint='#89ffe0';
 const gold='#ffdf85';
 
 export function relayClock(c:Brush,x:number,y:number,seconds:number,tight:boolean){
-  const h=tight?14:18,ink=seconds===1?gold:mint;
+  const h=tight?14:18,ink=seconds<=1?gold:mint;
   c.save();
   cut(c,{x:x-59,y:y-h/2,w:60,h},4);
   c.fillStyle='#113c3a';c.fill();c.strokeStyle=ink;c.lineWidth=1;c.stroke();
-  text(c,'绿角 '+seconds+' 秒',x-29,y,12,ink,'center',750);
+  text(c,seconds<0?'快连同款':'绿角 '+seconds+' 秒',x-29,y,12,ink,'center',750);
   c.restore();
 }
 

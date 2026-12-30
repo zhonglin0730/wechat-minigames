@@ -6,6 +6,7 @@ import {freshProgress,loadProgress, type Progress} from '../src/platform/store.t
 import {createGame} from '../src/core/game.ts';
 import {legalPairs} from '../src/core/board.ts';
 import {threadColor} from '../src/render/game-table.ts';
+import {winMoment,welcomeMoment} from '../src/render/share.ts';
 
 function fixture(progress=freshProgress(),video?:Host['rewardedVideo'],wallTime=1770000000000){
   let raw=JSON.stringify(progress),deny=false;
@@ -117,8 +118,117 @@ function drawnFixture(progress:Progress,video?:Host['rewardedVideo'],now=()=>0){
       homeInk:{width:640,height:356},windowPair:{width:470,height:520}},
     makeSurface:()=>({image:{},ctx})} as unknown as Host;
   const app=createProduct(ctx,host);
-  return {app,ctx,art:host.art,paintedThreads:()=>paintedThreads,sounds,captions,gradients:()=>gradients};
+  return {app,ctx,host,art:host.art,paintedThreads:()=>paintedThreads,sounds,captions,gradients:()=>gradients};
 }
+
+test('分享只取本局手连峰值和真实命中，营救不虚报主线进度',()=>{
+  const level=getLevel('4')!,run=createGame(level,'ltc-1').snapshot();
+  run.companionAtStart=3;
+  run.rush={charge:0,steps:0,cap:1,rounds:1,until:0,total:2,assists:0};
+  const share=()=>winMoment(run,level,7);
+  assert.equal(share().cat,3);
+  assert.doesNotMatch(share().title,/必杀|暴走|糯糯/);
+  run.rush.assists=1;
+  assert.match(share().title,/暴走/);
+  run.finalPairs=1;
+  assert.doesNotMatch(share().title,/必杀/);
+  run.fullHit=true;
+  assert.match(share().title,/阿狸.*必杀/);
+  run.peakCombo=16;run.combo=1;
+  assert.match(share().title,/16对/);assert.equal(share().highlight,'16 连击');
+  const rescue=getLevel('rescue-1')!;
+  const rescued=winMoment({...run,levelId:rescue.id},rescue,7);
+  assert.match(rescued.title,/小猫得救/);assert.doesNotMatch(rescued.title,/关/);
+  assert.equal(welcomeMoment(undefined,7),undefined);
+  assert.match(welcomeMoment(6,7)!.title,/银豆/);
+  assert.equal(welcomeMoment(7,8)!.cat,undefined);
+  assert.match(welcomeMoment(undefined,8)!.title,/全家福/);
+});
+
+test('八只猫各说各的话，探头只在指定局出现，不把未拥有的猫或同一只猫放入画面',()=>{
+  const level=getLevel('4')!,run=createGame(level,'ltc-5').snapshot();
+  run.peakCombo=40;
+  const voice=new Set<string>();
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    run.companionAtStart=id;
+    const m=winMoment(run,level,0,{owned:[0,1,2,3,4,5,6,7]});
+    assert.equal(m.cat,id);assert.notEqual(m.guest,id);
+    assert.match(m.title,/40对/);voice.add(m.title.slice(m.title.indexOf('40对')+3));
+  }
+  assert.equal(voice.size,8);
+  run.companionAtStart=0;
+  assert.equal(winMoment(run,level,0,{owned:[0]}).guest,undefined);
+  for(let i=1;i<=30;i++){
+    run.runId='ltc-'+i;
+    const m=winMoment(run,level,0,{owned:[0,5]});
+    assert.equal(m.guest,i%5?undefined:5);
+    assert.deepEqual(winMoment(run,level,0,{owned:[0,5]}),m);
+  }
+  const bell=getLevel('12')!;
+  assert.equal(winMoment({...run,levelId:bell.id},bell,0).bell,true);
+  for(const [i,cat] of [1,3,5,4,2,6].entries()){
+    const level=getLevel('rescue-'+(i+1))!;
+    const m=winMoment({...run,levelId:level.id},level,0,{comboRecord:true,owned:[0,5]});
+    assert.equal(m.kitten,cat);assert.equal(m.guest,undefined);assert.equal(m.record,40);
+  }
+});
+
+test('首局建立连击基准，旧档重开沿用上局峰值，平纪录不盖章，保存失败重试只结算一次',()=>{
+  for(const best of [undefined,2,4,9]){
+    const initial=freshProgress();initial.comboBest=best;
+    const {app,host,captions}=drawnFixture(initial);
+    const titles:string[]=[];let saved='';
+    host.photo={label:'分享照片',send(_image,title){titles.push(title);}};
+    host.storage.write=raw=>{saved=raw;};
+    app.draw(0);app.activate('start');
+    const moves=getLevel('1')!.stages[0].witness;
+    for(const [i,pair] of moves.entries()){
+      if(i===moves.length-1&&best===2)host.storage.write=raw=>{
+        if(JSON.parse(raw).active.phase==='won')throw Error('模拟保存失败');saved=raw;
+      };
+      for(const tile of pair)app.activate('tile-'+tile);
+    }
+    if(best===2){
+      assert.equal(app.state().screen,'save-error');app.activate('share');assert.equal(titles.length,0);
+      host.storage.write=raw=>{saved=raw;};app.activate('retry-save');
+    }
+    app.draw(140);app.activate('share');
+    assert.equal(app.state().progress!.comboBest,Math.max(best??0,4));
+    assert.equal(captions.includes('新纪录'),best===2);
+    assert.equal(titles[0].includes('新纪录'),best===2);
+    const loaded=loadProgress({read:()=>saved,write(){}});
+    assert.ok(loaded.ok);assert.equal(loaded.progress.records['1'].clears,1);
+    if(best===undefined){
+      delete loaded.progress.comboBest;
+      const next=drawnFixture(loaded.progress).app;
+      next.draw(0);next.activate('start');
+      assert.equal(next.state().progress!.comboBest,4);
+    }
+  }
+});
+
+test('结算分享只在点按时生成，失败可重试，连点、返回均不重复结算',()=>{
+  const {app,host,captions}=drawnFixture(freshProgress());
+  const calls:string[]=[];
+  app.draw(0);app.activate('start');
+  for(const pair of getLevel('1')!.stages[0].witness)for(const i of pair)app.activate('tile-'+i);
+  app.draw(100);
+  assert.equal(app.state().screen,'result');
+  assert.ok(!app.ui().controls.some(c=>c.id==='share'));
+  host.photo={label:'分享照片',send(_image,title){calls.push(title);if(calls.length===1)throw Error('导出失败');}};
+  app.draw(200);
+  const saved=app.state().progress;
+  assert.ok(app.ui().controls.some(c=>c.id==='share'));
+  assert.equal(calls.length,0);
+  app.activate('share');app.draw(250);
+  assert.ok(captions.includes('图片导出失败，请重试'));
+  app.activate('share');app.draw(300);app.activate('share');
+  app.pause();app.resetClock();app.draw(1200);
+  assert.equal(calls.length,2);assert.match(calls[1],/第1关/);
+  assert.deepEqual(app.state().progress,saved);
+  app.activate('next');app.draw(1400);app.activate('share');
+  assert.equal(app.state().run?.levelId,'2');assert.equal(calls.length,2);
+});
 
 function bondedOrange(clears=25){
   const p=freshProgress();
@@ -127,6 +237,25 @@ function bondedOrange(clears=25){
   p.sequence=clears;
   return p;
 }
+
+test('末对后奖励立刻入账，星星按实得数落下，跳页、减动、静音不补播',()=>{
+  for(const mode of ['normal','skip','still','mute','slow']){
+    const p=freshProgress();p.sound=mode!=='mute';p.reducedMotion=mode==='still';
+    const {app,sounds}=drawnFixture(p);
+    app.draw(0);app.activate('start');
+    for(const pair of getLevel('1')!.stages[0].witness)for(const i of pair)app.activate('tile-'+i);
+    const earned=app.state().progress.records['1'];
+    assert.equal(earned.orange,10);
+    app.draw(1);assert.ok(app.ui().controls.some(c=>c.id==='next'&&!c.disabled));
+    if(mode==='skip')app.activate('next');
+    if(mode==='slow')app.draw(1000);
+    else for(let ms=20;ms<1100;ms+=20)app.draw(ms);
+    assert.equal(sounds.filter(x=>x==='star').length,mode==='normal'?earned.stars:0);
+    assert.equal(sounds.filter(x=>x==='seal').length,mode==='normal'?1:0);
+    if(mode==='mute')assert.deepEqual(sounds,[]);
+    assert.deepEqual(app.state().progress.records['1'],earned);
+  }
+});
 
 test('新档结算可以直接看成长，未解锁的动作不落盘，重打第一关不叠亲密度',()=>{
   const {app,port}=fixture();
@@ -588,7 +717,7 @@ test('首页原画还没到时只画一对同款猫片，原画到达后原位�
 
 test('第 4 关绿角最后两秒提醒，跨过时限仍保留选中并照常消牌',()=>{
   for(const [w,h,reducedMotion] of [[320,480,true],[390,844,false]] as const){
-    for(const at of [5000,5087]){
+    for(const at of [5000,5087,5750,5751]){
       const p=freshProgress();p.growth.cleared=3;p.reducedMotion=reducedMotion;
       const {app,captions}=drawnFixture(p);
       const draw=(t:number)=>{captions.length=0;app.draw(t);};
@@ -601,10 +730,11 @@ test('第 4 关绿角最后两秒提醒，跨过时限仍保留选中并照常�
       draw(4550);app.activate('tile-15');draw(4580);
       assert.ok(captions.includes('绿角 1 秒'));
       draw(at);assert.equal(app.state().run?.selected,15);
+      assert.equal(captions.includes('快连同款'),at>5000&&at<=5750);
       app.activate('tile-14');draw(at+120);
       const r=app.state().run!;
-      assert.deepEqual([r.matchCount,r.score,r.relayPoints??0],at===5000?[2,400,100]:[2,200,0]);
-      assert.equal(captions.includes('接力时间到，继续配对'),at>5000);
+      assert.deepEqual([r.matchCount,r.score,r.relayPoints??0],at===5000?[2,400,100]:at<=5750?[2,300,100]:[2,200,0]);
+      assert.equal(captions.includes('接力时间到，继续配对'),at>5750);
       assert.ok(!captions.includes('绿角 1 秒'));
       draw(at+1000);assert.doesNotMatch(app.ui().feedback??'',/接力时间到/);
     }
@@ -815,17 +945,19 @@ test('第 67 关星牌目标保留，暴走与必杀各报各的进度，第三�
   const {app,captions}=drawnFixture(p);
   app.resize(390,844);app.activate('start');app.draw(0);
   for(const s of ['暴走 0/14','必杀 0/6','三连蓄力'])assert.ok(captions.includes(s),captions.join('/'));
-  for(const i of [46,86,4,83,3,49])app.activate('tile-'+i);
+  for(const i of [46,86])app.activate('tile-'+i);
   const check=(ms:number,...labels:string[])=>{
     captions.length=0;app.draw(ms);
     for(const s of labels)assert.ok(captions.includes(s),captions.join('/'));
   };
+  check(60,'必杀 拆星 +1','星牌 1 / 6');
+  for(const i of [4,83,3,49])app.activate('tile-'+i);
   check(400,'星牌 1 / 6','暴走 3/14','必杀 3连 +1','3 连击');
   app.resize(320,480);
   check(500,'3连蓄力+1','星牌 1 / 6');
-  check(1600,'必杀 2/6');
+  check(1600,'必杀 3/6');
   app.resize(390,844);
-  check(1800,'必杀 2/6','暴走 3/14');
+  check(1800,'必杀 3/6','暴走 3/14');
 });
 
 test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的连击提示',()=>{
@@ -844,7 +976,7 @@ test('第 100 关花花连扑时，花瓣和猫都避开棋盘上方或下方的
     ctx.rect=(x,y,width,height)=>{
       if(x===0&&width===w&&y>10&&height>230)bounds.push({top:y,bottom:y+height});
     };
-    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.endsWith('继续连，放花海回旋'))caption=y;};
+    ctx.fillText=(s,x,y)=>{if(x===w/2&&s.endsWith('猫咪准备放花海回旋'))caption=y;};
     app.draw(885);
     const area=bounds.at(-1);
     assert.ok(area&&Number.isFinite(caption),w+'×'+h+' 应有暴走动作和连击提示');
@@ -972,6 +1104,53 @@ test('overlapping tile touches clear the top pair and can immediately target a n
   app.pointerDown(3,x,y);app.pointerUp(3,x,y,12);
   assert.equal(app.state().run?.selected,9);
 });
+test('第一关开局放大，点到没有搭档的牌会收起教学虚线，按提示再换一对',()=>{
+  const {app,paintedThreads,captions}=drawnFixture(freshProgress());
+  app.resize(390,844);app.activate('start');app.draw(0);
+  const get=()=>app.ui().controls.find(c=>c.id==='tile-6')!;
+  const first=get();
+  assert.ok(first.w>=72&&first.x>0&&first.y>0);
+  const count=paintedThreads();
+  assert.ok(count>0);
+  app.activate('tile-4');app.draw(50);
+  assert.equal(paintedThreads(),count);
+  assert.match(app.ui().feedback!,/换一张/);
+  assert.ok(captions.includes(app.ui().feedback!));
+  app.activate('hint');app.draw(120);
+  assert.match(app.ui().feedback!,/换一对/);
+  assert.deepEqual(get(),first);
+  app.activate('tile-6');app.draw(150);
+  assert.match(app.ui().feedback!,/另一张/);
+  app.activate('tile-7');app.draw(160);
+  assert.equal(app.state().run!.matchCount,1);
+  assert.equal(app.ui().controls.find(c=>c.id==='tile-0')!.w,first.w);
+});
+
+test('教学跟着第二关自己选的猫走，点底牌只标示挡牌，下一手立刻恢复',()=>{
+  for(const reducedMotion of [false,true]){
+    const p=freshProgress();p.growth.cleared=1;p.reducedMotion=reducedMotion;
+    const {app,ctx,paintedThreads}=drawnFixture(p);
+    let arrows=0;
+    const stroke=ctx.stroke.bind(ctx);
+    ctx.stroke=()=>{if(ctx.strokeStyle==='#ff995c')arrows++;stroke();};
+    app.resize(320,568);app.activate('start');app.draw(0);
+    app.activate('tile-16');app.draw(120);
+    assert.match(app.ui().feedback!,/另一张/);
+    const before=app.state().run!,count=paintedThreads();
+    const bottom=app.ui().controls.find(c=>c.disabled&&c.id.startsWith('tile-'))!;
+    app.activate(bottom.id);app.draw(170);
+    assert.ok(arrows>0);
+    assert.equal(paintedThreads(),count);
+    assert.match(app.ui().feedback!,/箭头/);
+    assert.equal(app.state().run!.selected,16);
+    assert.deepEqual(app.state().run!.board,before.board);
+    arrows=0;app.activate('tile-18');app.draw(185);
+    assert.equal(arrows,0);
+    assert.equal(app.state().run!.matchCount,1);
+    assert.deepEqual(app.state().run!.hintsUsed,[false]);
+  }
+});
+
 test('高层配对提示在虚线出现期间解释为什么能越过低牌',()=>{
   const p=freshProgress();p.growth.cleared=3;
   const {app,captions}=drawnFixture(p);
@@ -1133,7 +1312,7 @@ test('小招结束后本关帮消数同时算普通扑抓和小招，连击只�
   }
 });
 
-test('第 140 关糯糯第二轮，同盘接得快放星阵三对，过八秒补扑一对，两种都能继续连',()=>{
+test('第 140 关按住牌面让糯糯让牌，第二轮接得快放星阵三对，过八秒补扑一对',()=>{
   for(const late of [true,false]){
     const p=freshProgress();p.growth.cleared=72;p.growth.journeyCleared=68;
     p.owned=[0,1,2,3,4,5,6,7];p.companion=7;
@@ -1147,22 +1326,30 @@ test('第 140 关糯糯第二轮，同盘接得快放星阵三对，过八秒补
       }
     };
     const tap=(...ids:number[])=>{for(const id of ids){app.activate('tile-'+id);advance(36);}};
+    // Hold through the last second of a cast, leaving the same marked
+    // board for the fast hand-finisher and late-pounce regression paths.
+    const hold=(ms:number)=>{
+      advance(6500);app.draw(now);
+      const t=app.ui().controls.find(c=>c.id.startsWith('tile-'))!;
+      app.pointerDown(1,t.x+t.w/2,t.y+t.h/2);
+      advance(ms-6500);app.pointerCancel(1);
+    };
     // Follow the same upper-layer choices, including the two marked notes.
     tap(80,84,83,91,82,90);advance(9000);
     tap(57,62,81,89,85,74);advance(9000);
     tap(43,88,75,64,60,79);advance(9000);
-    tap(22,40,72,44,56,77,86,67);advance(8600);
-    tap(33,73);advance(9000);
+    tap(22,40,72,44,56,77,86,67);hold(8600);
+    tap(33,73);hold(9000);
     tap(34,42,48,78,61,87,28,63);
     const run=()=>app.state().run!;
     assert.equal(run().goalMask,3);
     assert.equal(run().rush?.rounds,2);
     assert.equal(run().rush?.steps,1);
-    advance(late?8300:1900);
+    if(late)hold(8300);else advance(1900);
     const before=run().remainingMs!;
     tap(21,26,53,54,76,50,18,49);
     advance(145);captions.length=0;app.draw(now);
-    const label=late?'糯糯补扑 · 消掉 1 对  +600':'星阵共鸣 · 消掉 3 对  +800';
+    const label=late?'糯糯补扑 · 消掉 1 对  +600':'星阵共鸣 · 再扑 3 对  +800';
     assert.ok(captions.includes(label),captions.join('/'));
     assert.equal(run().finalPairs,late?1:3);
     assert.equal(before-run().remainingMs!,late?433:0);

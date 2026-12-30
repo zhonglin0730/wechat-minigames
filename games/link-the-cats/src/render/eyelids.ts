@@ -29,7 +29,9 @@ export function eyelids(c:CanvasRenderingContext2D,pose:number,x:number,y:number
   if(!amount)return;
   c.save();c.translate(x,y);c.scale(scale,scale);c.shadowColor='transparent';
   for(const [cx,cy,w,h,angle,ink] of eyes[pose]){
-    c.save();c.translate(cx,cy);c.rotate(angle);c.scale(w,h);
+    c.save();c.translate(cx,cy);
+    // Keep the frontal kitten's lids nearly level as the eyes open.
+    c.rotate(pose?angle:angle*(1-.8*amount));c.scale(w,h);
     const edge=.39-1.3*(1-amount);
     const fur=c.createRadialGradient(0,0,.5,0,0,1.53);
     fur.addColorStop(0,'#'+ink);fur.addColorStop(.46,'#'+ink);fur.addColorStop(1,'#'+ink+'00');
@@ -41,7 +43,6 @@ export function eyelids(c:CanvasRenderingContext2D,pose:number,x:number,y:number
     c.quadraticCurveTo(0,edge+3.2*(1-amount)-.91,-1.55,edge+3.2*(1-amount)-.03);c.fill();
     c.globalAlpha*=Math.min(1,Math.max(0,amount*2.5-.85));
     c.translate(0,edge-.1);
-    if(!pose)c.rotate((cx<270?-.4:.4)*amount**3);
     // A tapered brush stroke, with a reflected highlight under the lid.
     const shade=c.createRadialGradient(0,-.25,.05,0,-.25,1.12);
     shade.addColorStop(0,'#39121936');shade.addColorStop(1,'#481f1200');

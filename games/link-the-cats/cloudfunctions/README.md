@@ -1,23 +1,22 @@
 # 微信体验与账号服务
 
-默认游客包只存本机进度。开发者工具若拒绝导入，请用《连个喵喵》自己的测试配置。
+默认构建使用《连个喵喵》的 AppID，未配置云环境时只存本机进度。
 
-完整广告版使用 `npm run build:wechat:release`。它要求下方三项配置同时存在，缺项或格式错误时在写入游戏脚本前停止。测试包继续用 `npm run build:wechat`。两者都只构建，不上传。构建成功后阅读 `dist-wechat/WECHAT_SUBMISSION_DRAFT.md`，按实际服务核对[提交说明](../docs/微信提交说明.md)。检查格式不能证明账号归属、视频填充或云端权限。
+完整广告版使用 `npm run build:wechat:release`。它要求下方两项配置同时存在，缺项或格式错误时在写入游戏脚本前停止。测试包继续用 `npm run build:wechat`。两者都只构建，不上传。构建成功后阅读 `dist-wechat/WECHAT_SUBMISSION_DRAFT.md`，按实际服务核对[提交说明](../docs/微信提交说明.md)。检查格式不能证明账号归属、视频填充或云端权限。
 
 ## 本地运行
 
-在游戏目录执行 `npm run build:wechat`，把 `dist-wechat/` 作为小游戏导入。入口在 `src/platform/wechat.ts`。
+首次在游戏目录执行 `npm ci` 安装依赖，再执行 `npm run build:wechat`，把 `dist-wechat/` 作为小游戏导入。入口在 `src/platform/wechat.ts`。构建时由 sharp 将运行图转成原尺寸 PNG、JPEG。
 
-第一章配乐和画面一起从 `paper` 加载，首次触摸后播放。第二章起按需请求 `sound`，等候和失败均可正常点牌，15 秒超时后间隔 30 秒再试。微信 Web Audio 负责音效。
+主包包含棋盘头像、纸纹、书法标题和按钮。`paper` 提供游戏逻辑、首页场景、首间猫屋和第一章配乐。后续猫屋及旅行册从 `rooms` 加载。配乐在首次触摸后播放。第二章起按需请求 `sound`，等候和失败均可正常点牌，15 秒超时后间隔 30 秒再试。微信 Web Audio 负责音效。
 
 ## 接入账号服务
 
 1. 在本作云环境创建 `linkCatsAccounts`。禁止客户端直接读写，只允许云函数访问。
 2. 部署同名云函数 `linkCatsAccount/`，选 Node.js 18 或以上并在云端安装依赖。函数从微信获取 AppID 和 OPENID。
-3. 用本作配置重新构建。云存档只需前两项，激励视频还需要广告位。请勿写入密钥。
+3. 用本作配置重新构建。仅云存档时只配置环境 ID，执行 `npm run build:wechat`，激励视频还需要广告位。请勿写入密钥。
 
 ```powershell
-$env:LINK_CATS_APP_ID = '<本作的微信 AppID>'
 $env:LINK_CATS_CLOUD_ENV = '<本作的云环境 ID>'
 $env:LINK_CATS_AD_UNIT_ID = '<本作的激励视频广告位 ID>'
 npm run build:wechat

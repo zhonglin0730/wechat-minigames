@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {getLevel} from '../src/content/levels.ts';
 import {legalPairs} from '../src/core/board.ts';
-import {COMBO_WINDOW_MS,createGame,stars} from '../src/core/game.ts';
+import {COMBO_WINDOW_MS,RELAY_GRACE_MS,relayHeld,createGame,stars} from '../src/core/game.ts';
 import {finishName} from '../src/core/tempo.ts';
 import type {LinkGame} from '../src/core/types.ts';
 import {validateRun} from '../src/platform/store.ts';
@@ -82,12 +82,13 @@ test('第 67 关不追绿角，首轮每三连也攒一格，断连不攒，不�
   const steady=start(),slow=start();
   for(const g of [steady,slow]){
     hand(g,46,86);
+    assert.equal(g.rush!.skill,1,'亲手拆星蓄一格');
     g.advance(3000);hand(g,3,49);
-    assert.equal(g.rush!.skill,undefined);
+    assert.equal(g.rush!.skill,1);
     g.advance(g===steady?3000:COMBO_WINDOW_MS+1);
     const hit=hand(g,4,83);
     assert.ok(!hit.relay&&hit.path!.turns<2&&(hit.revealed?.length??0)<3);
-    assert.equal(g.rush!.skill,g===steady?1:undefined);
+    assert.equal(g.rush!.skill,g===steady?2:1);
     assert.equal(g.state.relayPoints,undefined);
     validateRun(g.snapshot());
   }
@@ -197,6 +198,31 @@ test('提示、取消、误选和五秒边界不提前消耗接力，暂停、�
   assert.ok(g.continueOnce());
   assert.equal(hand(g,46,3).relay,undefined);
   assert.equal(g.state.relayPoints,100);
+});
+
+test('限时内先选绿角，宽限只保这张的接力分和蓄力，不续连、不续妙手、不停表',()=>{
+  for(const mode of ['held','late','expired','other','change','pause','blank','cancel']){
+    const g=teaOpening(),s=g.state,left=s.remainingMs!;
+    g.advance(COMBO_WINDOW_MS+Number(mode==='late'));
+    g.select(mode==='other'?77:4,true);
+    g.advance(RELAY_GRACE_MS+Number(mode==='expired'));
+    assert.equal(relayHeld(s),!['late','expired','other'].includes(mode));
+    validateRun(g.snapshot());
+    if(mode==='pause'){g.pause();g.resume();}
+    if(mode==='cancel')g.select(4,true);
+    if(mode==='blank')g.select(-1,true);
+    if(mode==='change'){g.select(10,true);g.select(10,true);}
+    if(s.selected===null)g.select(4,true);
+    const hit=g.select(mode==='other'?4:77,true);
+    assert.equal(hit.kind,'matched');
+    assert.equal(hit.relay,mode==='held'?1:undefined);
+    assert.equal(s.combo,1);
+    assert.equal(s.flair,0);
+    assert.equal(s.remainingMs,left-s.elapsedMs);
+    assert.equal(s.relayPoints,mode==='held'?100:undefined);
+    assert.equal(s.rush?.skill,mode==='held'?2:1);
+    validateRun(g.snapshot());
+  }
 });
 
 test('接力快照互不引用，坏牌位、伪造次数和错误分数不进入续局',()=>{

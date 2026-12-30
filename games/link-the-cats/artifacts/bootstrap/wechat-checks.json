@@ -7,7 +7,7 @@
   "passed": true,
   "checks": [
     {
-      "name": "首章与后续配乐不重复打包，全部运行图像和四首配乐逐字节一致",
+      "name": "微信全套 PNG/JPEG 尺寸与透明通道一致，配乐分包逐字节一致",
       "passed": true
     },
     {
@@ -18,6 +18,10 @@
       "name": "连续暂停和恢复，60 次各模拟后台一分钟，倒计时只扣前台时间",
       "surfaces": 5,
       "elapsed": 15960,
+      "passed": true
+    },
+    {
+      "name": "独立档案记录首次启动，重复抬手只计一盘",
       "passed": true
     },
     {
@@ -34,6 +38,14 @@
     },
     {
       "name": "art subpackage failure can retry",
+      "passed": true
+    },
+    {
+      "name": "分包成功但未自动注册时补执行入口，可直接开局",
+      "passed": true
+    },
+    {
+      "name": "摆件丢失、场景空图时保留完整首页，主包头像失败不写档",
       "passed": true
     },
     {
@@ -69,12 +81,12 @@
       "passed": true
     },
     {
-      "name": "游客与完整广告版配置检查，缺任意一项时拦截广告版构建",
+      "name": "本作默认 AppID、跨项目误配拦截及本机、云存档和广告版说明检查",
       "passed": true
     },
     {
       "name": "带云环境及广告位的模拟配置经过完整打包",
-      "configuredBytes": 15381,
+      "configuredBytes": 22309,
       "passed": true
     },
     {

@@ -2,12 +2,56 @@ import {comboTier,revealTier} from '../core/tempo.ts';
 // A short dry paper snap under a pitched note. Cache by note, never by the length of a streak.
 const notes=[523.25,587.33,659.25,783.99,880,1046.5];
 const samples=new WeakMap<AudioContext,Map<string,AudioBuffer>>();
+// Render short, non-looping effects once per audio context. The star impacts
+// are triggered by the result screen, so leaving it also stops future cues.
+function paperEffect(ctx:AudioContext,key:string){
+  const rate=22050;
+  const life=key==='star'?.21:key==='encore'?.39:key==='finisher'?.35:key==='fan'?.15:.24;
+  const buffer=ctx.createBuffer(1,Math.ceil(life*rate),rate),data=buffer.getChannelData(0);
+  let seed=52,last=0;
+  for(let i=0;i<data.length;i++){
+    const t=i/rate,u=t/life;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const noise=seed/4294967296-.5,grain=noise-last;
+    last=noise;
+    const ring=(hz:number)=>Math.sin(2*Math.PI*hz*t);
+    const thump=Math.sin(2*Math.PI*(192*t-294*t*t))*Math.exp(-26*t);
+    let value:number;
+    if(key==='star'){
+      value=(.074*ring(1160)+.024*ring(2375)+.014*ring(3430))*Math.exp(-18*t);
+    }else if(key==='fan'){
+      const flutter=Math.sin(26*Math.PI*t)**4;
+      value=(.11*grain+.035*ring(630+1400*t))*flutter*Math.sin(Math.PI*u);
+    }else if(key==='finisher'||key==='encore'){
+      const sweep=Math.sin(Math.PI*u)**2;
+      const contact=Math.max(0,t-.105);
+      value=.19*thump+.07*grain*sweep+.071*Math.sin(2*Math.PI*(910*t-1080*t*t))*sweep+
+        .13*Math.sin(2*Math.PI*147*contact)*Math.exp(-25*contact);
+      if(key==='encore'&&t>.18){
+        const strike=t-.18;
+        value+=(.145*Math.sin(2*Math.PI*184*strike)+.052*grain)*Math.exp(-26*strike);
+      }
+    }else if(key==='win'){
+      value=.14*thump+(.11*grain+.06*ring(565))*Math.exp(-54*t)+.053*ring(820)*Math.exp(-17*t);
+    }else{
+      value=.11*thump+(.083*grain+.072*ring(660))*Math.exp(-50*t)+.044*ring(1640)*Math.exp(-19*t);
+    }
+    data[i]=value*Math.min(1,t*700,(1-u)*12);
+  }
+  return buffer;
+}
 export function dashSound(ctx:AudioContext,name:string,variant:number){
+  const effect=name==='finisher'||name==='star'||name==='seal'||name==='win'&&variant===0;
   if(name==='snap'&&variant>=30&&variant%10===0)name='chirp';
-  if(name!=='rush'&&name!=='scratch'&&name!=='beat'&&name!=='chirp'&&name!=='relay')return false;
+  if(!effect&&name!=='unfold'&&name!=='rush'&&name!=='scratch'&&name!=='beat'&&name!=='chirp'&&name!=='relay')return false;
   const bank=samples.get(ctx)??new Map<string,AudioBuffer>();
   samples.set(ctx,bank);
-  let sample=bank.get(name);
+  const key=name==='finisher'&&variant===3?'encore':name;
+  let sample=bank.get(key);
+  if(!sample&&(effect||name==='unfold')){
+    sample=paperEffect(ctx,name==='unfold'?'fan':key);
+    bank.set(key,sample);
+  }
   if(!sample){
     const rate=22050,duration=name==='rush'?.39:name==='chirp'?.32:name==='scratch'?.115:.12;
     sample=ctx.createBuffer(1,Math.ceil(rate*duration),rate);
@@ -36,10 +80,11 @@ export function dashSound(ctx:AudioContext,name:string,variant:number){
   }
   const voice=ctx.createBufferSource();
   voice.buffer=sample;
-  voice.playbackRate.value=name==='relay'?.86+.14*Math.min(3,variant):
+  voice.playbackRate.value=name==='star'?1+.16*variant:name==='finisher'?(variant===3?1.09:variant===2?.9:1.34):
+    name==='unfold'?1.24-.12*revealTier(variant):name==='relay'?.86+.14*Math.min(3,variant):
     name==='beat'&&variant?1.7:name==='scratch'?[1,1.24,1.48,1.85,.68,.84,1.35,.94,.78,.59,1.62,2.12,1.8,.65,1.22,1.83][variant-1]??1:1;
   voice.connect(ctx.destination);voice.onended=()=>voice.disconnect();voice.start(ctx.currentTime);
-  return name!=='rush'&&name!=='chirp';
+  return name!=='rush'&&name!=='chirp'&&name!=='unfold';
 }
 
 export function rushNotes(name:string,combo:number){

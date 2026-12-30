@@ -15,7 +15,7 @@ assert.ok(bytes.equals(Buffer.from(await (await fetch(new URL('game.js',url))).a
 const out='artifacts/review',promo='assets/promo/screens';
 for(const dir of [out,promo])await mkdir(dir,{recursive:true});
 const report={sha256:createHash('sha256').update(bytes).digest('hex'),screens:[],hashes:{},retry:[],errors:[]};
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-gpu']});
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-gpu','--no-proxy-server']});
 try{
  for(const [width,height] of [[390,844],[320,568],[1280,800]]){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:width===390?2:1,hasTouch:true,isMobile:width<400});
@@ -39,6 +39,10 @@ try{
     await step(750);
   }
   async function tap(id,ms=32){
+    // Room atlases decode asynchronously after the scene first appears.
+    if(id==='room-star'||id==='room-chime'){
+      await page.waitForFunction(key=>window.__linkGame?.controls.some(c=>c.id===key&&!c.disabled),id);
+    }
     const {x,y}=await page.evaluate(id=>{
       const c=window.__linkGame.controls.find(c=>c.id===id&&!c.disabled);
       if(!c)throw Error(id+' unavailable '+window.__linkGame.controls.map(c=>c.id));
@@ -75,6 +79,7 @@ try{
   }
   const opening=(await state()).run;
   assert.equal(opening.rush.rounds,1);
+  assert.ok(opening.rush.primed);
   const started=opening.rush.until-8000;
   for(const ms of [4200,8400]){
     let wait=started+ms-200-(await state()).run.elapsedMs;
@@ -85,8 +90,9 @@ try{
       await page.evaluate(()=>window.labels.clear());
       await step(0);
       const labels=await page.evaluate(()=>[...window.labels]);
-      assert.ok(labels.includes('补扑机会')||labels.includes('补扑 · 1 对'),labels.join('/'));
-      assert.ok(!labels.includes('接力完成')&&!labels.includes('最后几对'));
+      assert.ok(before.fullHit&&before.finalPairs===2,labels.join('/'));
+      assert.ok(labels.some(t=>t.includes('消掉 2 对')&&t.includes('+500')),labels.join('/'));
+      assert.ok(!labels.includes('补扑机会')&&!labels.includes('补扑 · 1 对'));
       await shot('slow-ready');
     }
     await tap('tile-'+p.a,200);await tap('tile-'+p.b,0);
@@ -94,8 +100,9 @@ try{
     assert.equal(after.elapsedMs-started,ms);
     assert.equal(after.remainingMs,opening.remainingMs-Math.max(0,ms-8000));
     if(ms===8400){
-      assert.equal(after.finalPairs,1);assert.equal(after.matchCount,before.matchCount+2);
-      assert.equal(after.score-before.score,after.combo*100+600);
+      assert.equal(after.finalPairs,before.finalPairs);
+      assert.equal(after.matchCount,before.matchCount+1);
+      assert.equal(after.score-before.score,after.combo*100);
       await step(130);await shot('slow-finish');
     }
   }

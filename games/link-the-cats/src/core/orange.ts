@@ -1,10 +1,11 @@
+import {fitsPair} from './flair.ts';
 import type {CatId,RunState,ActionResult} from './types.ts';
 import {countMemories,type Memories} from './memories.ts';
 
 export type Habit='peel'|'relay';
 export const thresholds=[0,20,80,180,350,480,620,790,980,1180];
 export const maxBond=thresholds[thresholds.length-1];
-export const training={boards:80,skill:20,full:30,memories:3};
+export const training={boards:80,skill:20,full:24,memories:3};
 export const advanceSkill={tier:8,skill:15,full:12};
 export const stages=['初次见面','有点熟了','喜欢你啦','开始信任','亲密伙伴','心有灵犀','形影不离','默契十足','最喜欢你','最佳拍档'];
 export const dance='千爪乱舞';
@@ -51,15 +52,8 @@ export function orangeBond(p:History){return profile(p,0);}
 
 export function noteTalent(s:RunState,r:ActionResult,id:CatId){
   if(s.companionAtStart!==id||s.talent||!r.path)return;
-  const path=r.path,board=s.board,layout=board.layout;
-  const a=layout?.[r.a!],b=layout?.[r.b!];
-  const done=id===0?!!r.relay:
-    id===1?(r.revealed?.length??0)>=4:
-    id===2?path.points.some(p=>p.row<0||p.col<0||p.row>=board.rows||p.col>=board.cols):
-    id===3?s.combo>=10:
-    id===4?a&&b&&a.z&&b.z&&a.y===b.y&&!path.turns:
-    id===5?!path.turns&&path.length>=3:
-    id===6?a&&b&&Math.abs(a.z-b.z)>=2:(s.rush?.rounds??0)>=2;
+  const done=id===0?!!r.relay:id===7?(s.rush?.rounds??0)>=2:
+    fitsPair(s.board,{a:r.a!,b:r.b!,path:r.path},id,s.combo-1,undefined,r.revealed?.length??0);
   if(done)s.talent=true;
 }
 

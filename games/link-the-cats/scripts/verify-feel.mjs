@@ -133,11 +133,12 @@ async function scenes(width,height){
     window.requestAnimationFrame=cb=>raf(()=>cb(window.testAt));
     performance.now=()=>window.testAt;
     const start=AudioBufferSourceNode.prototype.start;
-    window.notes=[];
+    window.notes=[];window.impacts=[];
     AudioBufferSourceNode.prototype.start=function(...args){
       if(this.buffer?.sampleRate===22050){
         if(!window.notes.length)window.audible=this.buffer.getChannelData(0).some(v=>Math.abs(v)>.01);
         window.notes.push(this.playbackRate.value);
+        window.impacts.push([window.testAt,this.buffer.length,this.playbackRate.value]);
       }
       return start.call(this,...args);
     };
@@ -151,7 +152,8 @@ async function scenes(width,height){
   await page.goto(new URL('/?level=123&cat=6',url).href);
   await page.waitForFunction(()=>window.__linkGame?.controls.length);
   const trail=[];
-  for(const [a,b,points] of [[50,62,100],[4,77,400],[49,76,900],[46,3,1600],[5,83,2400],[58,63,3300]]){
+  // Live play ignites the spark on tile 5. The relay-only core test omits it.
+  for(const [a,b,points] of [[50,62,100],[4,77,400],[49,76,900],[46,3,1600],[5,83,2600],[58,63,3500]]){
     await tap(page,'tile-'+a);await step(190);
     if(a===4){
       assert.match(await page.locator('#status').innerText(),/找能连的绿角牌，接力 \+100/);
@@ -161,8 +163,14 @@ async function scenes(width,height){
     const {run}=await state(page);
     assert.equal(run.score,points);
     assert.equal(run.relay?.chain,trail.length);
-    assert.equal(run.matchCount,run.combo);
-    assert.equal(run.rush.total,0);
+    const ignited=trail.length>=4;
+    if(a===46)assert.deepEqual(run.spark,{tile:5,kind:'arc'});
+    if(ignited){
+      assert.equal(run.ignited,true);assert.equal(run.spark,undefined);
+      assert.equal(run.board.cells[88],null);assert.equal(run.board.cells[91],null);
+    }
+    assert.equal(run.matchCount,run.combo+Number(ignited));
+    assert.equal(run.rush.total,Number(ignited));
     trail.push({combo:run.combo,points,relayPoints:run.relayPoints??0});
     if(a===50||a===5)await capture('relay-'+run.combo);
     await step(1150);
@@ -284,6 +292,13 @@ async function scenes(width,height){
       const current=await state(page);
       assert.equal(current.run.matchCount,i+1+(current.run.rush?.total??0));
       assert.equal(current.run.combo,i+1);
+      // A late witness pair may already have been caught by the cat. Do not
+      // step another 550 ms through the reward before sampling its first frame.
+      if(current.screen==='result'){
+        assert.equal(current.run.phase,'won');
+        assert.ok(current.run.board.cells.every(v=>v===null));
+        break;
+      }
       if(i===0&&n===4){
         assert.equal(current.run.bestReveal,6);
         await step(96);await capture('reveal');
@@ -338,9 +353,18 @@ async function scenes(width,height){
       assert.equal(win.run.peakCombo,manual);
       assert.equal(win.run.tail?.length,3);
       assert.deepEqual(win.run.tail,handCats.slice(-3));
+      const endAt=await page.evaluate(()=>window.testAt-24);
       await step(125);await capture('gather');
       if(width!==320){
-        await step(210);await capture('catch');await step(210);await capture('pounce');
+        let previous=149;
+        for(const t of [220,280,360,400,460,520,610,710]){
+          await step(t-previous);previous=t;
+          if(t===360||t===520||t===710)await capture(t===360?'catch':t===520?'pounce':'seal');
+        }
+        const cues=await page.evaluate(end=>window.impacts.filter(([time])=>time>=end).map(([time,length,pitch])=>[time-end,length,+pitch.toFixed(2)]),endAt);
+        assert.deepEqual(cues.filter(([,length])=>length===4631),[[280,4631,1],[400,4631,1.16],[520,4631,1.32]]);
+        assert.ok(cues.some(([t,length])=>t===710&&length===5292));
+        (report.results??=[]).push({width,cues});
         await step(1400);await capture('settled');
       }
       await tap(page,'next');await step(16);

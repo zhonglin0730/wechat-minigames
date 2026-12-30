@@ -1,4 +1,6 @@
 import type { LevelDefinition, RunState } from './types.ts';
+import {cutTarget,flairTarget,flairValue,skilled,streakTarget} from './flair.ts';
+import {eveningAt,eveningTitle} from './evenings.ts';
 import { stars } from './game.ts';
 
 export interface BestRecord { score:number; stars:number }
@@ -12,8 +14,14 @@ export function personalBest(level:LevelDefinition,run:RunState,previous?:BestRe
   return {message:[starGain,scoreGain].filter(Boolean).join(' · '),improved:!!(starGain||scoreGain)};
 }
 
-export function starTarget(level:LevelDefinition,rating:number) {
+export function starTarget(level:LevelDefinition,rating:number,s?:RunState) {
   if(rating===1)return '不加时通关，就能拿到两星';
+  if(rating===2&&s?.cuts!==undefined&&!s.toolUsed&&s.cuts>=cutTarget(level)-3)
+    return '巧拆 '+s.cuts+'/'+cutTarget(level)+' · 跨层揭两张，不限余时';
+  if(rating===2&&s&&!skilled(level,s)){
+    const k=eveningAt(level.number,s);
+    return k>=0?'三星还差「'+eveningTitle(k,s)+'」':'妙手 '+flairValue(s)+'/'+flairTarget(level.number)+' · 或打出 '+streakTarget(level.number)+' 连';
+  }
   if(rating===2&&level.timeLimitMs!==null)return '剩余至少 '+Math.ceil(level.timeLimitMs*.2/1000)+' 秒通关，拿三星';
   return '';
 }

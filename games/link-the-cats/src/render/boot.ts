@@ -4,7 +4,7 @@ import {halo} from './room-life.ts';
 import type {Art} from './types.ts';
 
 // The first frame cannot depend on the paper subpackage.
-export function paintBoot(c:CanvasRenderingContext2D,w:number,h:number,art:Partial<Art>,failed:boolean,percent:number){
+export function paintBoot(c:CanvasRenderingContext2D,w:number,h:number,art:Partial<Art>,failure:string,percent:number){
   const cx=w/2,cy=h*.49;
   const wash=c.createLinearGradient(0,0,0,h);
   wash.addColorStop(0,'#0e1b2d');wash.addColorStop(.51,'#394558');wash.addColorStop(.72,'#482e29');wash.addColorStop(1,'#141f2e');
@@ -39,8 +39,8 @@ export function paintBoot(c:CanvasRenderingContext2D,w:number,h:number,art:Parti
   }
   c.restore();
   coverWordmark(c,art,cx,h*.24,Math.min(w*.68,h*.41));
-  text(c,failed?'猫片没有加载好，点一下重试':'正在铺好猫牌…',cx,h*.74,15,'#ffe3af');
-  if(!failed&&percent>0){
+  text(c,failure?failure+'，点一下重试':'正在铺好猫牌…',cx,h*.74,15,'#ffe3af');
+  if(!failure&&percent>0){
     c.fillStyle='#fff3cd33';c.fillRect(cx-72,h*.74+24,144,3);
     c.fillStyle='#ffdc98';c.fillRect(cx-72,h*.74+24,percent*1.44,3);
   }

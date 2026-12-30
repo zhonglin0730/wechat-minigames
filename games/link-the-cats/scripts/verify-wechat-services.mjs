@@ -95,13 +95,14 @@ export async function checkServices() {
   audio.pause();assert.equal(paused,true);
   checks.push('微信音效合成、复用、播放与切后台停止');
   assert.throws(()=>wechatConfig({LINK_CATS_AD_UNIT_ID:'adunit-abc'}));
-  assert.equal(wechatConfig({}).appId,'touristappid');
-  const release={LINK_CATS_APP_ID:'wx0123456789abcdef',LINK_CATS_CLOUD_ENV:'fixture-cloud',LINK_CATS_AD_UNIT_ID:'adunit-fixture'};
+  assert.equal(wechatConfig({}).appId,'wx0469a424df1c1c50');
+  assert.throws(()=>wechatConfig({LINK_CATS_APP_ID:'touristappid'}));
+  const release={LINK_CATS_CLOUD_ENV:'fixture-cloud',LINK_CATS_AD_UNIT_ID:'adunit-fixture'};
   for(const key of Object.keys(release))assert.throws(()=>wechatConfig({...release,[key]:''},true));
   assert.equal(wechatConfig(release,true).adUnitId,release.LINK_CATS_AD_UNIT_ID);
   const source=readFileSync(new URL('../docs/微信提交说明.md',import.meta.url),'utf8');
-  const app={LINK_CATS_APP_ID:release.LINK_CATS_APP_ID};
-  for(const env of [{},{LINK_CATS_APP_ID:'wx123'},release,{...app,LINK_CATS_CLOUD_ENV:'cloud'},{...app,LINK_CATS_AD_UNIT_ID:'adunit-a'}])
+  const app={};
+  for(const env of [{LINK_CATS_APP_ID:'wx123'},release,{...app,LINK_CATS_CLOUD_ENV:'cloud'},{...app,LINK_CATS_AD_UNIT_ID:'adunit-a'}])
     assert.throws(()=>wechatConfig(env,'local'));
   const localDraft=submissionDraft(source,wechatConfig(app,'local'));
   assert.match(localDraft,/无需登录游戏账号/);
@@ -110,6 +111,6 @@ export async function checkServices() {
   assert.match(cloud,/账号索引/);
   assert.doesNotMatch(cloud,/未启用云备份|完播/);
   assert.match(submissionDraft(source,wechatConfig(release,true)),/完播/);
-  checks.push('游客与完整广告版配置检查，缺任意一项时拦截广告版构建');
+  checks.push('本作默认 AppID、跨项目误配拦截及本机、云存档和广告版说明检查');
   return checks.map(name=>({name,passed:true}));
 }

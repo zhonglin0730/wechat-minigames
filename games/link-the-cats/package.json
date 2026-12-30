@@ -26,9 +26,9 @@
     "check:isolation": "node scripts/check-isolation.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.56.0",
     "esbuild": "0.28.2",
-    "typescript": "5.9.3",
-    "@playwright/test": "1.56.0"
+    "sharp": "0.34.5",
+    "typescript": "5.9.3"
   }
 }
-

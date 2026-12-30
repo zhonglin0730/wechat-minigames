@@ -141,6 +141,8 @@ test('chapter objectives are on authored piles and can finish before the last ma
   const result=star.useTool('bomb',77);
   assert.equal(result.goalAdvanced,true);
   assert.equal(star.state.goalMask,3);
+  assert.equal(star.rush!.skill,undefined);
+  assert.equal(result.starCharge,undefined);
 });
 
 test('saved chapter objectives keep progress by tile ID after targets move',()=>{
@@ -264,7 +266,16 @@ test('all 72 challenges and both archived comparison variants replay through the
     const bonus=completed(craftFor(level),game.state.craft?.marks??0)?CRAFT_SCORE:0;
     assert.equal(game.state.score, 100 * totalPairs * (totalPairs + 1) / 2+bonus);
     assert.equal(game.state.shuffleCount, 0);
-    assert.equal(stars(level, game.state), 3);
+    // The original 68 witness clears the board but misses the second moon cat.
+    // Moving the same calico match into hand four also proves the full three-star path.
+    if(level.number===68&&game.state.shortVisit){
+      assert.equal(stars(level,game.state),2);
+      const full=createGame(level,'ltc-1'),pairs=[...level.stages[0].witness];
+      pairs.splice(3,0,...pairs.splice(16,1));
+      for(const [a,b] of pairs){full.select(a);assert.equal(full.select(b).kind,'matched');}
+      assert.equal(full.state.shuffleCount,0);
+      assert.equal(stars(level,full.state),3);
+    }else assert.equal(stars(level, game.state), 3);
   }
 });
 

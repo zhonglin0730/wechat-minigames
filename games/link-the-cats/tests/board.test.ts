@@ -1,7 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Board, CatId } from '../src/core/types.ts';
-import { copyBoard, findPath, generateBoard, geometryPairs, isExposed, legalPairs, pointAt, removePair, shuffleBoard, solve, tileCount, verifyWitness } from '../src/core/board.ts';
+import { copyBoard, coveredTiles, previewPair, findPath, generateBoard, geometryPairs, isExposed, legalPairs, pointAt, removePair, shuffleBoard, solve, tileCount, verifyWitness } from '../src/core/board.ts';
+
+test('预览旧叠牌不会弹出存档中的下层猫，重复预览与实际消除相同',()=>{
+  const board:Board={cols:2,rows:1,cells:[0,0],hidden:[[3,2],[3,2]]};
+  const before=copyBoard(board),pair=legalPairs(board)[0];
+  const first=previewPair(board,pair);
+  assert.deepEqual(previewPair(board,pair),first);
+  assert.deepEqual(board,before);
+  removePair(before,pair.a,pair.b);
+  assert.deepEqual(first.next,before);
+  assert.deepEqual(first.revealed,[]);
+});
+
+test('交错牌预览区分揭牌与解锁，不能重复计算本来就能点的牌',()=>{
+  const board:Board={cols:4,rows:2,cells:[3,3,1,1,0,0],layout:[
+    {x:0,y:0,z:0},{x:1,y:0,z:0},{x:2,y:0,z:0},{x:3,y:0,z:0},
+    {x:.5,y:0,z:1},{x:.5,y:1,z:1}
+  ],puzzle:{kind:'yarn',groups:[[2,5]]}};
+  const covered=coveredTiles(board);
+  assert.deepEqual(covered,[0,1,2]);
+  const hit=previewPair(board,legalPairs(board)[0],covered);
+  assert.deepEqual(hit.revealed,[0,1,2]);
+  assert.deepEqual(coveredTiles(hit.next),[]);
+  assert.deepEqual(coveredTiles(board),covered);
+});
 
 const counterexample: Board = { cols: 4, rows: 4, cells: [
   0, 1, 2, 2, 2, 3, 1, 3, 0, 0, 1, 3, 2, 3, 0, 1,

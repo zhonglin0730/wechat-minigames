@@ -7,7 +7,7 @@ import {legalPairs} from '../src/core/board.ts';
 
 // 走产品层的新档、开局、点牌、结算和读档。每手推进 2.71 秒游戏时间，
 // 只按转弯数和距离选牌，不优先完成印章，也不模拟画面或人眼找牌。
-let raw=null,app,clock=0,hands=0,auto=0,stamps=0;
+let raw=null,app,clock=0,hands=0,auto=0,stamps=0,comboBest=0;
 const storage={read:()=>raw,write:s=>{raw=s}};
 const boot=()=>{app=createProduct({},{storage,sound(){},wallTime:()=>1770000000000});app.advance(clock)};
 boot();
@@ -26,6 +26,8 @@ for(let n=1;n<=lastStop;n++){
   assert.equal(s.phase,'won','unfinished '+n);
   const loaded=loadProgress(storage);
   assert.ok(loaded.ok,'unreadable '+n);
+  comboBest=Math.max(comboBest,s.peakCombo??0);
+  assert.equal(loaded.progress.comboBest,comboBest,'best combo at '+n);
   assert.equal(loaded.progress.growth.streak.current,n);
   assert.equal(reached(loaded.progress.growth),n,'n='+n);
   assert.equal(app.state().screen,'result');
@@ -34,7 +36,7 @@ for(let n=1;n<=lastStop;n++){
   if(n%100===0||n===140){
     const bytes=Buffer.byteLength(raw);
     assert.ok(bytes<256*1024,'save size '+bytes);
-    console.log(JSON.stringify({n,bytes,hands,auto,stamps,streak:loaded.progress.growth.streak}));
+    console.log(JSON.stringify({n,bytes,hands,auto,stamps,comboBest,streak:loaded.progress.growth.streak}));
     boot();
     assert.equal(app.state().screen,'home');
   }

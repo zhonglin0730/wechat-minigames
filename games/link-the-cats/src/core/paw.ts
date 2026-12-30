@@ -4,7 +4,7 @@ import {tileCount} from './board.ts';
 // Optional feats. Winning, stars, score and unlocks stay independent.
 export function pawTask(level:LevelDefinition){
   const n=level.number;
-  if(level.stages.length!==1)return;
+  if(level.stages.length!==1||level.stages[0].goal?.theme==='rescue')return;
   if(n>=35&&level.stages[0].goal)return 'early';
   if(n>=75&&n%2)return (['edge','peel','combo'] as const)[(n-75)%6/2];
 }

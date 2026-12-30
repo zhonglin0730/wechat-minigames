@@ -1,4 +1,4 @@
-import {advanceSkill,dance,heirlooms,signature,unlocks,type Partner} from './orange.ts';
+import {advanceSkill,training,dance,heirlooms,signature,unlocks,type Partner} from './orange.ts';
 import type {CatId,Board} from './types.ts';
 
 // Missing preference keeps the cat's original instincts. Both choices only
@@ -45,6 +45,24 @@ export function reward(id:CatId,tier:number){
 // At 8 and 9 reaching the XP threshold alone does not earn the move or trial.
 export function nextGoal({id,tier}:Partner){
   return tier===9?'亲密满级':tier>=7?'升到 Lv.'+(tier+1):reward(id,tier+1);
+}
+
+// Only advertise an actual unlock. The two late levels also require practice.
+export function companionGoal(b:Partner){
+  if(b.tier===10)return '已毕业 · '+signature[b.id];
+  if(b.ready)return '可参加毕业试炼';
+  if(b.tier>=8&&!b.evolved){
+    if(b.skill<advanceSkill.skill)return '进阶 · 专长差'+(advanceSkill.skill-b.skill)+'关';
+    return '进阶 · 必杀差'+(advanceSkill.full-b.full)+'关';
+  }
+  if(b.left){
+    const target=b.tier===7&&b.skill>=advanceSkill.skill&&b.full>=advanceSkill.full?'进阶追扑':nextGoal(b);
+    return '差'+b.left+'点 · '+target;
+  }
+  if(b.boards<training.boards)return '毕业 · 同行差'+(training.boards-b.boards)+'关';
+  if(b.skill<training.skill)return '毕业 · 专长差'+(training.skill-b.skill)+'关';
+  if(b.full<training.full)return '毕业 · 必杀差'+(training.full-b.full)+'关';
+  return '毕业 · 回忆差'+(training.memories-b.memories)+'份';
 }
 
 export function advanceHint(b:Partner){

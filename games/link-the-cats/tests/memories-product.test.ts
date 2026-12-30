@@ -85,6 +85,22 @@ test('switching cat during play cannot give the same win to another cat, and old
   const p=allCats();p.sequence=1;p.active=createGame(getLevel('4')!,'ltc-1').snapshot();
   const old=fixture(p).app;old.activate('start');clear(old,'4');assert.equal(old.state().progress!.memories,undefined);
 });
+test('暂停页推荐的首手伙伴保存成功后才接手本局，消牌后不能再改归属',()=>{
+  const f=fixture(allCats()),a=f.app;
+  for(const id of ['level:35','pause','cats'])a.activate(id);
+  f.deny(true);a.activate('cat:1');
+  assert.equal(a.state().screen,'save-error');
+  assert.equal(a.state().run!.companionAtStart,0);
+  f.deny(false);a.activate('retry-save');
+  assert.equal(a.state().run!.companionAtStart,1);
+  const saved=loadProgress(f.port);assert.ok(saved.ok);assert.equal(saved.progress.active?.companionAtStart,1);
+  a.activate('back');a.activate('resume');
+  for(const id of getLevel('35')!.stages[0].witness[0])a.activate('tile-'+id);
+  assert.equal(a.state().run!.matchCount,1);
+  for(const id of ['pause','cats','cat:6'])a.activate(id);
+  assert.equal(a.state().progress!.companion,6);
+  assert.equal(a.state().run!.companionAtStart,1);
+});
 test('中途换猫，结算回猫屋只请开局的猫来留回忆，读档和下一关仍按玩家选择',()=>{
   const p=allCats();p.companion=1;
   const f=fixture(p),a=f.app;

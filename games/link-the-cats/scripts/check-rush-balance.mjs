@@ -26,6 +26,29 @@ function trial(l,seed,speed,on,cat,habit,mastered=false){
     assert.ok(tileCount(s.board)>=(l.number===1?4:6)&&legalPairs(s.board).length);
     assert.equal(s.rush.total,help);
   }
+  function checkVolley(before,result){
+    const batch=result.finishes??[];
+    finals[bursts-1]=batch.length;
+    if(result.full){
+      assert.ok(s.elapsedMs<s.rush.until&&s.rush.steps>=2);
+      assert.ok(s.rush.steps===5||s.rush.primed);
+      full[bursts-1]=batch.length>0;
+    }
+    for(const {a,b,cat:kind} of batch){
+      assert.ok(isExposed(before,a)&&isExposed(before,b));
+      assert.equal(before.cells[a],kind);assert.equal(before.cells[b],kind);
+      assert.ok(!reserved.has(a)&&!reserved.has(b)&&kind!==bellCat);
+      if(cat===7&&bursts===1)assert.equal(kind,batch[0].cat);
+      if(cat>=6&&bursts===2)assert.ok(batch.length<=3&&s.rush.assists<=1&&rounds[1]<4);
+      for(const i of reserved)assert.equal(isExposed(before,i),isExposed(s.board,i));
+      before.cells[a]=before.cells[b]=null;
+      assisted=true;help++;rounds[bursts-1]++;
+    }
+    if(batch.length){
+      assert.deepEqual(before.cells,s.board.cells);
+      assert.ok(tileCount(s.board)>=6&&legalPairs(s.board).length);
+    }
+  }
   while(s.phase!=='won'&&s.phase!=='timeout'){
     if(s.phase==='reshuffling')g.advance(600);
     const pairs=legalPairs(s.board).sort((a,b)=>a.path.turns-b.path.turns||a.path.length-b.path.length);
@@ -37,8 +60,12 @@ function trial(l,seed,speed,on,cat,habit,mastered=false){
       const dt=Math.min(135,left);
       g.advance(dt);left-=dt;
       const before={...s.board,cells:s.board.cells.slice()};
-      const hit=g.assist(cat,undefined,habit);
-      if(hit)check(before,hit.assist);
+      const hit=g.assist(cat,undefined,habit,mastered);
+      if(hit?.assist)check(before,hit.assist);
+      if(hit?.finishes){
+        assert.ok(hit.full&&s.rush.primed&&hit.finishes.length<=2);
+        checkVolley(before,hit);
+      }
     }
     if(left)g.advance(left);
     if(g.state.phase==='timeout')break;
@@ -71,27 +98,7 @@ function trial(l,seed,speed,on,cat,habit,mastered=false){
     }
     if(result.blast){
       before.cells[choice.a]=before.cells[choice.b]=null;
-      const batch=result.finishes??[];
-      finals[bursts-1]=batch.length;
-      if(result.full){
-        assert.ok(s.elapsedMs<s.rush.until&&s.rush.steps>=2);
-        assert.ok(s.rush.steps===5||s.rush.primed);
-        full[bursts-1]=batch.length>0;
-      }
-      for(const {a,b,cat:kind} of batch){
-        assert.ok(isExposed(before,a)&&isExposed(before,b));
-        assert.equal(before.cells[a],kind);assert.equal(before.cells[b],kind);
-        assert.ok(!reserved.has(a)&&!reserved.has(b)&&kind!==bellCat);
-        if(cat===7&&bursts===1)assert.equal(kind,batch[0].cat);
-        if(cat>=6&&bursts===2)assert.ok(batch.length<=3&&s.rush.assists<=1&&rounds[1]<4);
-        for(const i of reserved)assert.equal(isExposed(before,i),isExposed(s.board,i));
-        before.cells[a]=before.cells[b]=null;
-        assisted=true;help++;rounds[bursts-1]++;
-      }
-      if(batch.length){
-        assert.deepEqual(before.cells,s.board.cells);
-        assert.ok(tileCount(s.board)>=6&&legalPairs(s.board).length);
-      }
+      checkVolley(before,result);
     }
     assert.equal(s.matchCount,manual+help);
     assert.ok(manual+help<=witness.length);

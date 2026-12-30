@@ -2,8 +2,45 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {getLevel,campaignLevels,journeyLevels} from '../src/content/levels.ts';
 import {legalPairs,randomFrom,tileCount,isExposed} from '../src/core/board.ts';
-import {createGame,GUARD_SCORE,visibleGoalMask,rushRules} from '../src/core/game.ts';
+import {createGame,GUARD_SCORE,visibleGoalMask,rushRules,RUSH_START_MS,SOLO_AT_MS} from '../src/core/game.ts';
 import {freshProgress,loadProgress} from '../src/platform/store.ts';
+
+test('八猫满蓄力自主必杀只结算一次，暂停不出手，选中或提示的同款整组保留',()=>{
+  const level=journeyLevels.find(l=>l.number===105)!;
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    const g=createGame(level,'ltc-1'),rush=g.rush!;
+    g.state.companionAtStart=id;
+    g.state.rush=rush;
+    Object.assign(rush,{until:RUSH_START_MS,cap:RUSH_START_MS,primed:true,rounds:2,guard:'waiting'});
+    g.advance(700);g.assist(id);g.advance(340);
+    assert.ok(g.assist(id)?.assist);
+    g.advance(3000);g.assist(id);g.advance(600);
+    assert.equal(g.assist(id),undefined);
+    assert.equal(rush.total,1);
+    g.pause();g.advance(30000);assert.equal(g.assist(id),undefined);
+    const game=createGame(level,'ltc-1',g.snapshot());
+    game.resume();
+    const s=game.state,pair=legalPairs(s.board)[0],cat=s.board.cells[pair.a];
+    if(id%2)game.select(pair.a,true,id);
+    const before=game.snapshot();
+    game.advance(SOLO_AT_MS-1-s.elapsedMs);
+    assert.equal(game.assist(id,pair.a),undefined);
+    game.advance(1);
+    const hit=game.assist(id,id%2?undefined:pair.a);
+    assert.ok(hit?.full&&hit.finishes?.length);
+    assert.ok(hit.finishes.length<=2);
+    assert.ok(s.fullHit);
+    assert.equal(s.score-before.score,300+100*hit.finishes.length);
+    assert.equal(s.matchCount-before.matchCount,hit.finishes.length);
+    assert.equal(s.selected,before.selected);
+    before.board.cells.forEach((kind,i)=>{if(kind===cat)assert.equal(s.board.cells[i],kind)});
+    assert.ok(legalPairs(s.board).some(p=>p.a===pair.a&&p.b===pair.b));
+    const again=createGame(level,'ltc-1',game.snapshot());
+    again.advance(300);
+    assert.equal(again.assist(id),undefined);
+    assert.equal(again.state.score,s.score);
+  }
+});
 
 test('首关只抓一次，预警时让出玩家点中的同款，快手先消则保留最后两对',()=>{
   for(const quick of [false,true]){
@@ -171,8 +208,11 @@ test('暴走八秒内锁住关卡时钟和连击，跨帧到期只扣超出的�
   assert.ok(!match().assist);
   assert.equal(g.state.score-score,200*(combo+1)+100);
   assert.equal(g.state.combo,combo+1);
-  g.advance(1479);g.assist();g.advance(320);
-  assert.ok(g.assist());
+  g.advance(1479);
+  const finish=g.assist();
+  assert.ok(finish?.full&&finish.finishes?.length);
+  g.advance(320);
+  assert.equal(g.assist(),undefined);
   match();
   assert.equal(g.state.remainingMs,remainingMs);
   g.advance(101);

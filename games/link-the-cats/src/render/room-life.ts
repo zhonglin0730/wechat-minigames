@@ -42,6 +42,23 @@ export function petPose(cat:CatId,age:number,reduced:boolean){
     size:1+strength*[0,.015,0,0,-.04,.02,.04,.08][cat]
   };
 }
+// A glint comes into view, the cat notices it, then leans in for a second look.
+// The clock starts over after direct interaction. Sleeping cats stay asleep.
+export function watchLight(cat:CatId,ms:number,still:boolean){
+  if(still||ms<0)return;
+  const age=ms%14100-2460-cat*135;
+  if(age<=0||age>=2400)return;
+  const t=age/2400;
+  const look=motion(age-150,false);
+  const dip=Math.sin(clamp((age-865)/620)*pi)**2;
+  const weight=[.8,.9,1.15,1,.58,1.2,.96,.62][cat];
+  return {t,lift:Math.sin(t*pi)**2,lean:weight*look*(1-.58*dip),dip:weight*dip};
+}
+export function mote(c:Brush,x:number,y:number,light:number){
+  c.save();c.globalAlpha*=light;
+  halo(c,x,y,17,'#ffc141');glint(c,x,y,4.4);
+  glint(c,x-7,y+5,1.8);c.restore();
+}
 export function halo(c:Brush,x:number,y:number,r:number,color='#ffe7a0'){
   const fill=c.createRadialGradient(x,y,0,x,y,r);
   fill.addColorStop(0,color+'c0');fill.addColorStop(1,color+'00');
@@ -116,6 +133,15 @@ export function yarnX(ch:number,t:number){
   const start=ch===3?296:265;
   return start-(start-109)*t;
 }
+export function yarnBall(c:Brush,x:number,y:number,angle:number){
+  c.save();c.translate(x,y);c.rotate(angle);
+  const yarn=c.createRadialGradient(-5,-5,1,0,0,13);
+  yarn.addColorStop(0,'#ffd490');yarn.addColorStop(.55,'#d46f3d');yarn.addColorStop(1,'#913828');
+  c.fillStyle=yarn;c.beginPath();c.arc(0,0,12,0,pi*2);c.fill();
+  c.strokeStyle='#ffc17e';c.lineWidth=1.1;
+  for(let i=0;i<4;i++){c.beginPath();c.arc(-4+i*2,0,10,-1.3,1.3);c.stroke();}
+  c.restore();
+}
 export function afterProps(c:Brush,ch:number,m:RoomMotion){
   const {slot,age,reduced}=m,t=motion(age,reduced),a=reduced?800:age;
   if(ch===6&&m.lights){
@@ -131,12 +157,7 @@ export function afterProps(c:Brush,ch:number,m:RoomMotion){
     const x=yarnX(ch,t),y=244-15*Math.abs(Math.sin(a/155))*t;
     c.strokeStyle='#dc8554';c.lineWidth=1.6;c.beginPath();c.moveTo(start,231);
     c.bezierCurveTo(start,268,x+38,221,x,y);c.stroke();
-    c.translate(x,y);c.rotate(x/12);
-    const yarn=c.createRadialGradient(-5,-5,1,0,0,13);
-    yarn.addColorStop(0,'#ffd490');yarn.addColorStop(.55,'#d46f3d');yarn.addColorStop(1,'#913828');
-    c.fillStyle=yarn;c.beginPath();c.arc(0,0,12,0,pi*2);c.fill();
-    c.strokeStyle='#ffc17e';c.lineWidth=1.1;
-    for(let i=0;i<4;i++){c.beginPath();c.arc(-4+i*2,0,10,-1.3,1.3);c.stroke();}
+    yarnBall(c,x,y,x/12);
   }else if(ch===4&&slot===1){
     for(let i=0;i<7;i++){
       const f=(a/460+i/7)%1;

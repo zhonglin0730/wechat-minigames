@@ -53,8 +53,9 @@ function yawn(c:Brush,amount:number){
 
 // The tail turns behind the body, the ear pivots under the forehead. The paws,
 // tiles and click target never move. At rest this costs one ordinary draw.
-export function livingCover(c:Brush,image:HTMLImageElement,id:CatId,x:number,y:number,size:number,ms:number){
-  const {ear,tail,lid,jaw}=coverIdle(id,ms);
+export function livingCover(c:Brush,image:HTMLImageElement,id:CatId,x:number,y:number,size:number,ms:number,wake?:{lid:number;flick:number}){
+  const idle=coverIdle(id,ms);
+  const {tail,jaw}=idle,ear=wake?ears[id][5]*wake.flick:idle.ear,lid=wake?.lid??idle.lid;
   const cell=id?360:552,scale=size/cell;
   c.save();c.translate(x,y);c.scale(scale,scale);
   const paint=()=>c.drawImage(image,id%4*cell,Math.floor(id/4)*cell,cell,cell,0,0,cell,cell);

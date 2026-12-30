@@ -1,5 +1,18 @@
+import {voyageLevel} from '../content/voyage.ts';
+import {validPrecision,sealTarget} from '../core/precision.ts';
+import {validThread,validSky,skyMotif,type Sky} from '../core/scroll.ts';
+import {validYard,type Yard} from '../core/yard.ts';
+import {validSuggestions,type Suggestions} from '../core/suggestions.ts';
 import {costs,fulfilled,type Wishes} from '../core/wishes.ts';
 import {pawTask} from '../core/paw.ts';
+import {validWardrobe,type Wardrobe} from '../core/studio.ts';
+import {postalRoute} from '../core/post.ts';
+import {validWaypoint,waypointAt} from '../core/waypoint.ts';
+import {landmarkAt} from '../core/landmark.ts';
+import {handCount} from '../core/tempo.ts';
+import {eveningAt,validateEvening,shortEvenings} from '../core/evenings.ts';
+import {rated} from '../core/flair.ts';
+import {hideLimit,outingAt,outingSteps} from '../core/outings.ts';
 import {travelId,tripNumber,lastStop,stampAt} from '../core/itinerary.ts';
 import type {Friends} from '../core/friends.ts';
 import {orangeBond,profile,type Habit} from '../core/orange.ts';
@@ -29,8 +42,15 @@ const previousPilotSignature = 'd34a565d';
 const previousSingleBoardSignature = 'a7655296';
 const previousReviewSignature = 'd0d4ee98';
 const historyMarkers = ['legacyFlat','legacyPile','legacyBell','legacyRhythm','legacyOffset','legacyBalanced'] as const;
-export interface LevelRecord { stamp?:true; practice?:number; laurel?:number; paw?:true; orange?:number; score: number; stars: number; clears: number; lastRunId: string }
+export interface LevelRecord { flawless?:true; bloom?:true; waypoint?:true; keepsake?:true; letter?:CatId; stamp?:true; practice?:number; laurel?:number; paw?:true; orange?:number; score: number; stars: number; clears: number; lastRunId: string }
 export interface Progress {
+  sky?:Sky;
+  yard?:Yard;
+  suggestions?:Suggestions;
+  lastBoardDay?:string;
+  /** Highest hand combo from previous boards, independent of the win streak. */
+  comboBest?:number;
+  wardrobe?:Wardrobe;
   display?:number;hiddenCharms?:number;
   friends?:Friends;
   orangeWay?:Habit; hideBell?:boolean; pawPrint?:true;
@@ -51,7 +71,7 @@ function finite(value: unknown): value is number { return typeof value === 'numb
 function cat(value: unknown): value is CatId { return integer(value) && value < 8; }
 function object(value: unknown): value is Record<string, any> { return !!value && typeof value === 'object' && !Array.isArray(value); }
 function assert(condition: unknown): asserts condition { if (!condition) throw Error('invalid'); }
-export function levelForRun(run: Pick<RunState,'levelId'|'originalClock'|'legacyFlat'|'legacyPile'|'legacyBell'|'legacyRhythm'|'legacyOffset'|'legacyBalanced'>) {
+export function levelForRun(run: Pick<RunState,'levelId'|'tripPace'|'originalClock'|'legacyFlat'|'legacyPile'|'legacyBell'|'legacyRhythm'|'legacyOffset'|'legacyBalanced'>) {
   if(run.legacyFlat)return flatCampaignLevels.find(level=>level.id===run.levelId);
   if(run.legacyPile)return legacyPileCampaignLevels.find(level=>level.id===run.levelId);
   if(run.legacyBell)return legacyBellLevel;
@@ -59,6 +79,7 @@ export function levelForRun(run: Pick<RunState,'levelId'|'originalClock'|'legacy
   if(run.legacyOffset)return legacyOffsetCampaignLevels.find(level=>level.id===run.levelId);
   if(run.legacyBalanced)return legacyBalancedCampaignLevels.find(level=>level.id===run.levelId);
   if(run.originalClock)return beforePaceLevels.find(l=>l.id===run.levelId);
+  if(run.levelId.startsWith('trip-'))return voyageLevel(run.levelId,run.tripPace===undefined);
   return getLevel(run.levelId);
 }
 export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunState {
@@ -74,8 +95,9 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
   assert(s.legacyBalanced===undefined || (s.legacyBalanced===true && !s.legacyFlat && !s.legacyPile && !s.legacyBell && !s.legacyRhythm && !s.legacyOffset));
   assert(s.originalClock===undefined || (s.originalClock===true && Number(s.levelId)>=4 && Number(s.levelId)<=23 &&
     !historyMarkers.some(marker=>s[marker])));
-  const level = savedLevel ?? levelForRun({levelId:s.levelId,originalClock:s.originalClock,legacyFlat:s.legacyFlat,legacyPile:s.legacyPile,legacyBell:s.legacyBell,legacyRhythm:s.legacyRhythm,legacyOffset:s.legacyOffset,legacyBalanced:s.legacyBalanced});
+  const level = savedLevel ?? levelForRun({levelId:s.levelId,tripPace:s.tripPace,originalClock:s.originalClock,legacyFlat:s.legacyFlat,legacyPile:s.legacyPile,legacyBell:s.legacyBell,legacyRhythm:s.legacyRhythm,legacyOffset:s.legacyOffset,legacyBalanced:s.legacyBalanced});
   assert(level?.id === s.levelId && s.version === 1 && typeof s.runId === 'string' && /^ltc-\d+$/.test(s.runId));
+  assert(s.tripPace===level.tripPace);
   assert(integer(s.stageIndex) && s.stageIndex < level.stages.length);
   const {board:initial,goal}=level.stages[s.stageIndex];
   assert(s.goalRevision===undefined || (s.goalRevision===1 && goal?.previousTiles));
@@ -129,6 +151,7 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
       integer(r.steps)&&r.steps<=5&&integer(r.assists)&&r.assists<=6&&
       (r.need===undefined||integer(r.need)&&r.need>=2&&r.need<=5&&r.steps<=r.need)&&
       (r.skill===undefined||integer(r.skill)&&r.skill>0&&r.skill<=rushRules(level,r.rounds).skill&&r.skill<=r.charge&&s.elapsedMs>=r.until)&&
+      (r.petals===undefined||s.elapsedMs>=r.until&&integer(r.petals)&&r.petals>0&&r.petals<=rushRules(level,r.rounds).peels&&r.petals<=r.charge&&Math.floor(r.petals/2)<=(r.skill??0))&&
       (r.primed===undefined||r.primed===true&&rules.skill>0&&r.rounds>0&&r.charge===0&&s.elapsedMs<r.until)&&
       (r.focus===undefined||cat(r.focus))&&
       (r.guard===undefined||r.rounds>0&&r.assists===0&&rules.power>1&&
@@ -149,6 +172,22 @@ export function validateRun(value: unknown, savedLevel?:LevelDefinition): RunSta
     s.relayPoints%100===0&&s.relayPoints<=Math.min(s.score,300*(s.matchCount-1)));
   assert(s.toolSchedule===undefined||s.toolSchedule===1&&level.number>=73);
   if(s.stampKind!==undefined)assert(level.number>140&&!!s.stampKind&&s.stampKind===craftFor(level));
+  const hands=handCount(s as RunState),outing=outingAt(level.number);
+  if(s.post!==undefined)assert(integer(s.post)&&s.post>=1&&s.post<=(postalRoute(level.number)?.steps??0)&&s.post<=hands);
+  assert(validWaypoint(level.number,s as RunState));
+  assert(validThread(level.number,s as RunState,hands));
+  assert(validPrecision(s as RunState,level.number,hands));
+  if(s.cuts!==undefined)assert(integer(s.cuts)&&s.cuts<=hands&&rated(level)&&eveningAt(level.number,s as RunState)<0);
+  if(s.landmark!==undefined)assert(integer(s.landmark)&&s.landmark>=1&&s.landmark<=(landmarkAt(level.number)?.steps??0)&&s.landmark<=hands);
+  if(s.flair!==undefined)assert(rated(level)&&integer(s.flair)&&s.flair<=hands);
+  if(s.shortVisit!==undefined)assert(s.shortVisit===true&&s.flair!==undefined&&shortEvenings.includes(level.number));
+  if(s.leaves!==undefined||s.evening!==undefined)assert(validateEvening(eveningAt(level.number,s as RunState),s as RunState));
+  if(s.outing!==undefined||s.outingCat!==undefined||s.outingTime!==undefined){
+    assert(outing&&integer(s.outing)&&s.outing>=1&&s.outing<=outingSteps[outing]&&s.outing<=hands);
+    assert(finite(s.outingTime)&&s.outingTime<=s.elapsedMs&&((outing===1||outing===3)?cat(s.outingCat):s.outingCat===undefined));
+  }
+  if(s.hideTries!==undefined||s.outing&&outing===3)
+    assert(outing===3&&integer(s.hideTries)&&s.hideTries>=(s.outing??1)&&s.hideTries<=hideLimit&&s.hideTries<=hands);
   if(s.craft!==undefined){
     const k=craftFor(level,s as RunState),c=s.craft;
     assert(k&&object(c)&&integer(c.marks)&&c.marks<=craftTargets[k]&&(k!==2||[0,1,3,7].includes(c.marks)));
@@ -216,7 +255,9 @@ export function loadProgress(storage: StoragePort): LoadResult {
       return { ok: false, reason: 'version' };
     }
     assert(integer(p.sequence) && object(p.records) && Array.isArray(p.owned) && p.owned.every(cat));
+    if(p.comboBest!==undefined)assert(integer(p.comboBest)&&p.comboBest>0);
     assert(new Set(p.owned).size === p.owned.length && p.owned.includes(0) && cat(p.companion) && p.owned.includes(p.companion));
+    if(p.wardrobe!==undefined)assert(p.owned.length===8&&validWardrobe(p.wardrobe));
     assert(typeof p.firstContinueUsed === 'boolean' && (p.emergencyDay === null || /^\d{4}-\d{2}-\d{2}$/.test(p.emergencyDay)));
     assert(p.music===undefined || typeof p.music==='boolean');
     assert(typeof p.sound === 'boolean' && typeof p.reducedMotion === 'boolean' && getLevel(p.lastSampleId));
@@ -227,9 +268,14 @@ export function loadProgress(storage: StoragePort): LoadResult {
     for (const [id, record] of Object.entries(p.records)) {
       assert(object(record)&&(record.orange===undefined||integer(record.orange)&&record.orange>=10&&record.orange<=17));
       const trip=tripNumber(id);
+      if(record.bloom!==undefined)assert(record.bloom===true&&(id==='journey-28'||trip>0&&trip%100===0));
       if(record.stamp!==undefined)assert(record.stamp===true&&stampAt(trip));
+      if(record.letter!==undefined)assert(postalRoute(trip)&&p.owned.includes(record.letter));
+      if(record.waypoint!==undefined)assert(record.waypoint===true&&waypointAt(trip)>0&&waypointAt(trip)<4);
+      if(record.keepsake!==undefined)assert(record.keepsake===true&&landmarkAt(trip)?.slot===0);
       if(trip)furthest=Math.max(furthest,trip);
       const level=trip?undefined:getLevel(id);
+      if(record.flawless!==undefined)assert(record.flawless===true&&record.stars===3&&!!sealTarget(trip||level?.number||0));
       if(record.practice!==undefined||record.laurel!==undefined){
         const {practice,laurel=0}=record;
         assert(integer(practice)&&practice>0&&practice<1<<24&&integer(laurel)&&laurel<256);
@@ -351,9 +397,21 @@ export function loadProgress(storage: StoragePort): LoadResult {
       }
     }
     if(p.active?.levelId.startsWith('rescue-'))assert(getLevel(p.active.levelId)!.number<=g.cleared);
+    if(p.yard!==undefined)assert(validYard(p.yard,p.owned,reached(p.growth))&&(!p.yard.pageDay||p.yard.pageDay<=g.day));
+    if(p.sky!==undefined)assert(reached(p.growth)===lastStop&&validSky(p.sky));
+    if(p.active?.motif!==undefined){
+      const n=levelForRun(p.active)!.number;
+      if(n%100){
+        assert(reached(p.growth)===lastStop);
+        if(p.active.phase!=='won')assert(p.active.motif===skyMotif(p.sky)&&!p.sky?.stops.includes(n));
+      }
+    }
+    if(p.suggestions!==undefined)assert(validSuggestions(p.suggestions));
+    if(p.lastBoardDay!==undefined)assert(typeof p.lastBoardDay==='string'&&p.lastBoardDay.length===10&&
+      Number.isFinite(Date.parse(p.lastBoardDay))&&localDay(Date.parse(p.lastBoardDay))===p.lastBoardDay);
     if(p.wishes!==undefined){
       const w:Wishes=p.wishes;
-      assert(w&&typeof w==='object'&&Array.isArray(w.tracks)&&w.tracks.length===3);
+      assert(w&&typeof w==='object'&&Array.isArray(w.tracks)&&(w.tracks.length===3||w.tracks.length===costs.length));
       const seen=new Set<number>();
       for(const [i,list] of w.tracks.entries()){
         assert(Array.isArray(list)&&list.length<=costs[i]);
@@ -362,9 +420,12 @@ export function loadProgress(storage: StoragePort): LoadResult {
           seen.add(n);
         }
       }
-      assert(w.target===undefined||integer(w.target)&&w.target<3&&!fulfilled(w,w.target));
+      assert(w.target===undefined||integer(w.target)&&w.target<w.tracks.length&&!fulfilled(w,w.target));
       assert(w.worn===undefined||typeof w.worn==='boolean'&&fulfilled(w,0));
-      assert(w.rescued===undefined||integer(w.rescued)&&w.rescued<8);
+      assert(w.rescued===undefined||integer(w.rescued)&&w.rescued<(1<<w.tracks.length));
+      if(w.tracks.length===3)w.tracks.push([],[],[]);
+      assert(w.played===undefined||typeof w.played==='string'&&/^\d{4}-\d\d-\d\d$/.test(w.played)&&w.played<=g.day&&
+        (w.played<g.day||g.dailyGranted||p.yard?.chapters&&g.dailyLevels.length>0));
     }
     assert(p.lantern===undefined||typeof p.lantern==='boolean');
     if(p.skin!==undefined)assert(integer(p.skin) && frameGoals[p.skin]<=goldCount(p.records));

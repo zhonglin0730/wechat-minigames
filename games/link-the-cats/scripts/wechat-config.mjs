@@ -1,13 +1,15 @@
 export function wechatConfig(env, release = false) {
-  const appId = env.LINK_CATS_APP_ID || 'touristappid';
+  const appId = 'wx0469a424df1c1c50';
+  if (env.LINK_CATS_APP_ID && env.LINK_CATS_APP_ID !== appId)
+    throw Error('LINK_CATS_APP_ID 与《连个喵喵》不符，请检查当前环境');
   const adUnitId = env.LINK_CATS_AD_UNIT_ID || '';
   const cloudEnv = env.LINK_CATS_CLOUD_ENV || '';
-  if (release === 'local' && (appId === 'touristappid' || cloudEnv || adUnitId))
+  if (release === 'local' && (cloudEnv || adUnitId))
     throw Error('本机存档发行版只需本作真实 AppID，请勿同时配置云环境和广告位');
-  if (release === true && (appId === 'touristappid' || !cloudEnv || !adUnitId))
-    throw Error('本作完整广告版构建需要 AppID、云环境和激励视频广告位，请检查 LINK_CATS 配置');
-  if (appId !== 'touristappid' && !/^wx[0-9a-f]{16}$/i.test(appId)) throw Error('请输入本作微信 AppID');
-  if (cloudEnv && (appId === 'touristappid' || !/^[a-zA-Z0-9_-]{1,80}$/.test(cloudEnv))) throw Error('云同步需要本作 AppID 和云环境 ID');
+  if (release === true && (!cloudEnv || !adUnitId))
+    throw Error('本作完整广告版构建需要云环境和激励视频广告位，请检查 LINK_CATS 配置');
+
+  if (cloudEnv && !/^[a-zA-Z0-9_-]{1,80}$/.test(cloudEnv)) throw Error('云同步需要本作 AppID 和云环境 ID');
   if (adUnitId && (!cloudEnv || !/^adunit-[a-zA-Z0-9]+$/.test(adUnitId))) throw Error('视频需要本作广告位与云账号额度服务');
   return {appId, adUnitId, cloudEnv};
 }

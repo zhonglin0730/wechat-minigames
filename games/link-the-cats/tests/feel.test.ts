@@ -5,7 +5,10 @@ import {beforePaceLevels,campaignLevels,getLevel,journeyLevels} from '../src/con
 import {hasLegalPair,legalPairs,removePair,solve,verifyWitness} from '../src/core/board.ts';
 import {COMBO_WINDOW_MS,createGame,stars} from '../src/core/game.ts';
 import {CONTENT_SIGNATURE,freshProgress,levelForRun,loadProgress,saveProgress} from '../src/platform/store.ts';
-import {matchPitch,paperNote,rushNotes} from '../src/platform/paper-sound.ts';
+import {dashSound,matchPitch,paperNote,rushNotes} from '../src/platform/paper-sound.ts';
+import {watchLight} from '../src/render/room-life.ts';
+import {companionGoal} from '../src/core/friends.ts';
+import {profile} from '../src/core/orange.ts';
 import {comboTier,revealTier} from '../src/core/tempo.ts';
 import {blink} from '../src/render/eyelids.ts';
 import {coverIdle} from '../src/render/cover-idle.ts';
@@ -13,6 +16,45 @@ import {threadPoint} from '../src/render/match-feel.ts';
 import {faceColumn} from '../src/render/paint.ts';
 import {nextMilestone} from '../src/render/milestone.ts';
 import {sealCorner} from '../src/render/reveal.ts';
+
+test('八只猫都能看见光点，减少动态时保持原位，碰爪和进阶只预告真实门槛',()=>{
+  for(const id of [0,1,2,3,4,5,6,7] as const){
+    const ms=3460+id*135;
+    assert.ok(watchLight(id,ms,false)!.lean>0);
+    assert.equal(watchLight(id,ms,true),undefined);
+    assert.equal(watchLight(id,ms-1800,false),undefined);
+  }
+  const b=profile({records:{}},0);
+  assert.equal(companionGoal(b),'差20点 · 回家碰爪');
+  assert.equal(companionGoal({...b,tier:8,skill:12,full:12}),'进阶 · 专长差3关');
+  assert.equal(companionGoal({...b,tier:9,skill:20,full:23,evolved:true,left:0,boards:90}),'毕业 · 必杀差1关');
+  assert.equal(companionGoal({...b,tier:9,ready:true}),'可参加毕业试炼');
+});
+
+test('纸片展开、终结、星星和落印各有独立音色，同类复用缓存且音量留有余地',()=>{
+  const samples:Float32Array[]=[],rates:number[]=[];
+  const context={createBuffer(_n:number,length:number){
+    const sample=new Float32Array(length);samples.push(sample);
+    return {getChannelData:()=>sample};
+  },createBufferSource(){return {playbackRate:{value:1},connect(){},start(){rates.push(this.playbackRate.value);}};}} as unknown as AudioContext;
+  for(const key of ['unfold','finisher','win','star','seal']){
+    for(const n of [0,1,2])assert.equal(dashSound(context,key,key==='win'?0:n),key!=='unfold');
+  }
+  assert.equal(samples.length,5);
+  assert.equal(new Set(samples.map(data=>data[200])).size,5);
+  for(const data of samples){
+    const peak=Math.max(...data.map(Math.abs));
+    assert.ok(peak>.04&&peak<.4);
+  }
+  assert.ok(rates[9]<rates[10]&&rates[10]<rates[11]);
+  for(let i=0;i<2;i++)assert.equal(dashSound(context,'finisher',3),true);
+  assert.equal(samples.length,6);
+  assert.ok(rates.at(-1)!>rates[5]);
+  const echo=samples[5];
+  assert.ok(echo.length>samples[1].length);
+  assert.ok(echo.every(v=>Number.isFinite(v)&&Math.abs(v)<.4));
+  assert.ok(echo.slice(4000,4700).some(v=>Math.abs(v)>.11));
+});
 
 test('第 7 关同一只小橘可以揭两张或四张，两个开局都可解，读档保留最高揭牌数',()=>{
   const l=getLevel('7')!;
@@ -246,6 +288,15 @@ test('a hint works towards the stars, then checks the last five pairs for a comp
   const trap=end.snapshot().board;
   removePair(trap,41,56);
   assert.ok(legalPairs(trap).length>0);assert.equal(solve(trap).status,'unsolvable');
+  for(const start of [41,56]){
+    const guided=createGame(level,end.state.runId,end.snapshot());
+    guided.select(start);
+    const hint=guided.hint();
+    assert.equal(guided.state.selected,start);
+    assert.deepEqual([hint.a,hint.b],[start,73]);
+    assert.equal(guided.select(73).kind,'matched');
+    assert.equal(solve(guided.state.board).status,'solved');
+  }
   const p=end.hint();
   end.select(p.a!);assert.ok(!end.select(p.b!).shuffled);
   assert.equal(solve(end.state.board).status,'solved');

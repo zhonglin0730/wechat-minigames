@@ -53,7 +53,9 @@ function play(n:number,cat:CatId,way?:Style,mastered=true,evolved=true){
     let ms=Math.round(1700+r()*3100);
     while(ms>0){
       const dt=Math.min(ms,s.rush&&s.rush.until>s.elapsedMs?175:ms);
-      g.advance(dt);ms-=dt;g.assist(cat,undefined,way);
+      g.advance(dt);ms-=dt;
+      const hit=g.assist(cat,undefined,way,mastered,evolved);
+      if(hit?.full&&hit.finishes?.length)volleys.push(hit.finishes.flatMap(p=>[p.a,p.b]));
     }
     const choices=legalPairs(s.board).sort((x,y)=>x.path.turns-y.path.turns||x.path.length-y.path.length);
     const pick=choices[Math.floor(r()**2*Math.min(5,choices.length))];
@@ -80,7 +82,7 @@ test('七猫各自的推荐试炼在默认和两种习惯下都能同盘完成�
 
 test('五级追击会改变后续实际落点，首对不变',()=>{
   for(const id of cats){
-    const n=id===7?71:122;
+    const n=id===7?71:id===5?78:122;
     const low=play(n,id,undefined,false,false).volleys,high=play(n,id,undefined,true,false).volleys;
     assert.deepEqual(low[0].slice(0,2),high[0].slice(0,2));
     assert.notDeepEqual(low,high);

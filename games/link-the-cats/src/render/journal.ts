@@ -1,7 +1,10 @@
+import {eveningAt,eveningNames} from '../core/evenings.ts';
+import {outingAt,outingTitles} from '../core/outings.ts';
 import type {Cast,Control,Rect} from './types.ts';
 import type {CatId} from '../core/types.ts';
 import type {Progress} from '../platform/store.ts';
 import {reached,streakTitle} from '../core/growth.ts';
+import {sealTarget} from '../core/precision.ts';
 import {destination,lastStop,travelId,stampCount,stampAt,totalStamps,missingStamp,firstStop,stationSize,stationCount} from '../core/itinerary.ts';
 import {advanceHint,finisherName,nextGoal} from '../core/friends.ts';
 import {thresholds,training,quests,talents,heirlooms,specialties,trials,type Partner} from '../core/orange.ts';
@@ -10,6 +13,11 @@ import {courtyardCat,courtyardInk,courtyardPanel,courtyardTitle} from './courtya
 import {cut,disc,star,text} from './paint.ts';
 import {glint,halo} from './room-life.ts';
 import {paw} from './match-feel.ts';
+import {postalRoute} from '../core/post.ts';
+import {letter} from './post.ts';
+import {landmarkAt,landmarkAction,keepsakes,keepsakeLevel} from '../core/landmark.ts';
+import {keepsake,pinPage} from './landmark.ts';
+import {waypointLabel} from './waypoint.ts';
 
 type C=CanvasRenderingContext2D;
 const {cream,gold}=courtyardInk;
@@ -17,6 +25,15 @@ const amber='#ffbc5c',navy='#142236';
 const palette=['#ed7636','#ed8983','#9d95dc','#df7149','#fbbe59','#59c6a5','#8bc6f2','#98a9ff'];
 export const treasures=['暮光提灯','胡桃座钟','云朵脚凳','垂花木架','青瓷茶炉','星轨仪'];
 export const journalTitles=['成长档案','珍藏家具','旅途勋章'];
+export function sealMark(c:C,x:number,y:number,r:number,won=false){
+  disc(c,x,y,r,won?'#ffe3a0':'#c79760');
+  disc(c,x,y,r*.89,won?'#913929':'#283c48');
+  for(let i=0;i<5;i++){
+    const a=i*Math.PI*.4;
+    disc(c,x+r*.49*Math.sin(a),y-r*.49*Math.cos(a),r*.25,won?'#fff1ce':'#c9ae83');
+  }
+  disc(c,x,y,r*.21,won?'#ffc258':'#796047');
+}
 export function history(p:Progress,records=Object.values(p.records)){
   let stars=0,visits=0,high=0,stamps=0,paws=0;
   for(const r of records){
@@ -24,7 +41,13 @@ export function history(p:Progress,records=Object.values(p.records)){
     if(r.paw)paws++;
     if(r.stamp)stamps++;
   }
-  return {stars,visits,high,stamps,paws,missing:missingStamp(p.records,reached(p.growth))};
+  let seals=0,unsealed=0;
+  const end=reached(p.growth);
+  for(let n=13;n<=end;n+=10){
+    if(p.records[travelId(n)]?.flawless)seals++;
+    else unsealed||=n;
+  }
+  return {stars,visits,high,stamps,paws,seals,unsealed,missing:missingStamp(p.records,reached(p.growth))};
 }
 function line(c:C,x:number,y:number,a:number,b:number,w:number,ink:string){
   c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=ink;c.lineWidth=w;c.stroke();
@@ -177,6 +200,13 @@ export function journal(c:C,art:Cast,p:Progress,b:Partner,stats:ReturnType<typeo
     choice(c,out,side<0?'book-prev':'book-next',side<0?'‹':'›',r,false,tab===0&&p.owned.length===1,23);
   };
   courtyardTitle(c,journalTitles[tab],x,top+25,short?24:30);
+  if(tab===2&&done>=13){
+    const left=w-margin-80;
+    sealMark(c,left+12,top+25,11,stats.seals>0);
+    text(c,'无瑕印',left+50,top+16,12,cream);
+    text(c,stats.seals+'/99'+(stats.unsealed?' ›':''),left+50,top+33,13,gold);
+    if(stats.unsealed)out.push({id:'book-precision',label:'补无瑕印 · 第 '+stats.unsealed+' 关',x:left,y:top+2,w:80,h:44});
+  }
   for(let i=0;i<3;i++)choice(c,out,'book-tab-'+i,['伙伴','藏品','成就'][i],
     {x:margin+i*(span+6)/3,y,w:(span-12)/3,h:44},tab===i);
   const band=act-(short?105:145),head=y+49;
@@ -197,6 +227,8 @@ export function journal(c:C,art:Cast,p:Progress,b:Partner,stats:ReturnType<typeo
     const t=b.tier;
     text(c,catNames[id]+'   Lv.'+t+'  '+b.name,x,labelY,short?15:18,cream,'center',750);
     const side=s*(t===10?.92:.95);
+    text(c,'小传 ›',margin+22,labelY,13,gold,'center',650);
+    out.push({id:'book-story',label:catNames[id]+'小传',x:margin,y:labelY-18,w:54,h:44});
     if(t>=7){
       const cy=labelY;
       text(c,'合影 ›',w-margin-21,cy,12,gold,'center',650);
@@ -282,40 +314,91 @@ export function journal(c:C,art:Cast,p:Progress,b:Partner,stats:ReturnType<typeo
     if(id||from!=='orange')more('book-habit',catNames[id]+'的习惯',w-margin-105,100);
     more('book-memory','回忆 '+b.memories+'/3 ›',w-margin,104);
   }else if(tab===2){
+    more('book-scroll','画卷 ›',w-margin-150,56);
     if(stats.missing)more('book-missing','补章 · 第 '+stats.missing+' 关 ›',w-margin,148);
     else if(from!=='trip')more('book-levels','翻开关卡 ›',w-margin,104);
   }
 }
 
-export function travelMap(c:C,p:Progress,page:number,w:number,top:number,end:number,out:Control[]){
+export function travelMap(c:C,p:Progress,page:number,w:number,top:number,end:number,out:Control[],pin=false){
   const x=w/2,margin=Math.max(12,x-222),span=w-margin*2,done=reached(p.growth);
   const start=firstStop(page),prev=page===0,next=page===stationCount-1;
   const y=top+96,foot=end-49,nav=foot-51,space=nav-y;
-  const gap=space<240?5:8,h=Math.min(102,(space-5*gap)/4),tw=(span-4*gap)/5;
+  const gap=space<240?5:10,h=Math.min(96,(space-4*gap-10)/4),tw=(span-4*gap-16)/5;
   courtyardTitle(c,destination(start),x,top+30,Math.min(32,w*.083));
+  const owned=!!p.records[travelId(keepsakeLevel(page))]?.keepsake;
+  keepsake(c,page,margin+20,top+25,18);
+  text(c,pin?'收起':'查看',margin+44,top+25,12,gold,'left',700);
+  out.push({id:'trip-pin',label:pin?'收起纪念物':(owned?'已收好':'查看纪念物')+keepsakes[page],x:margin,y:top+3,w:74,h:44});
   const seals=stampCount(p.records,page);
-  text(c,'第 '+(page+1)+' / '+stationCount+' 站   ·   印章 '+seals+'/4',margin+4,top+71,13,gold,'left');
+  const posted=[3,13].filter(i=>p.records[travelId(start+i)]?.letter!==undefined).length;
+  text(c,'第 '+(page+1)+'/'+stationCount+' 站  ·  印章 '+seals+'/4',margin+4,top+71,w<360?11:13,gold,'left');
+  const mailX=x+17;
+  text(c,'明信片 '+posted+'/2'+(posted?' ›':''),mailX,top+71,w<360?11:13,posted?cream:gold);
+  if(posted)out.push({id:'read-mail',label:'看本站明信片，已收集 '+posted+' 张',x:mailX-40,y:top+49,w:80,h:44});
   text(c,'今日重温 ›',w-margin-4,top+71,14,cream,'right',650);
   out.push({id:'trip-review',label:'今日重温',x:w-margin-90,y:top+49,w:90,h:44});
-  const stampNames=['','双窗','纸花','线球','露水','回甘','星座'];
-  for(let i=0;i<stationSize;i++){
-    const n=start+i,id=travelId(n),r=p.records[id],locked=n>done+1,live=n===done+1;
-    const cy=y+(space-4*h-3*gap)*.5+Math.floor(i/5)*(h+gap),cx=margin+(i%5)*(tw+gap);
-    const box={x:cx,y:cy,w:tw,h};
-    courtyardPanel(c,box,locked?'muted':live?'selected':'normal');
-    const mid=cx+tw/2;
-    text(c,String(n),mid,cy+h/2-7,17,locked?'#bba898':live?gold:cream,'center',700);
-    const mark=stampNames[stampAt(n)];
-    if(r){
-      for(let j=0;j<3;j++)star(c,mid+(j-1)*12,cy+h/2+11,5,j<r.stars);
-      if(mark){
-        const px=cx+tw-7;
-        if(r.stamp)paw(c,px,cy+7,5,true);
-        else {disc(c,px,cy+7,5,gold);disc(c,px,cy+7,3,navy);}
-      }
-    }else text(c,n%20===0?'庆典':n%5===0?'寻宝':mark|| (live?'出发':'·'),mid,cy+h/2+11,11,locked?'#c1ab90':gold);
-    const label='第 '+n+' 关，'+(locked?'未开放':r?r.stars+' 星':'出发')+(mark?'，'+mark+(r?.stamp?'已盖章':r?'可补章':'挑战'):'');
-    out.push({...box,id:'level:'+id,label,disabled:locked});
+  if(pin)pinPage(c,page,owned,done+1>=keepsakeLevel(page),margin,y,span,space,out);
+  else routePage();
+  function routePage(){
+    const stampNames=['','双窗','纸花','线球','露水','回甘','星座'];
+    const center=(i:number)=>{
+      const row=Math.floor(i/5),col=row%2?4-i%5:i%5;
+      return {x:margin+8+col*(tw+gap)+tw/2,y:y+space/2+(row-1.5)*(h+gap)};
+    };
+    c.save();
+    const book={x:margin,y:y+space/2-2*h-2*gap-4,w:span,h:4*h+4*gap+8};
+    cut(c,{...book,y:book.y+3},11);c.fillStyle='#835136';c.fill();
+    cut(c,book,11);c.fillStyle='#e9d0aa';c.fill();
+    c.clip();
+    for(let i=0;i<book.h;i+=14)line(c,book.x,book.y+i,book.x+book.w,book.y+i,1,'#c8a77755');
+    c.lineCap='round';
+    for(let i=1;i<stationSize;i++){
+      const a=center(i-1),b=center(i);
+      line(c,a.x,a.y,b.x,b.y,3,done>=start+i-1?'#a5301a':'#aa8556');
+      if(i%5===0&&gap>=10)paw(c,a.x,(a.y+b.y)/2,4,true);
+    }
+    for(let i=0;i<stationSize;i++){
+      const n=start+i,id=travelId(n),r=p.records[id],locked=n>done+1,live=n===done+1;
+      const pos=center(i),cy=pos.y-h/2,cx=pos.x-tw/2;
+      const box={x:cx,y:cy,w:tw,h};
+      const height=Math.min(h,62);
+      const tile={...box,h:height,y:pos.y-height/2};
+      cut(c,{...tile,y:tile.y+2},7);c.fillStyle='#a28056';c.fill();
+      cut(c,tile,7);c.fillStyle=locked?'#f8e8c7':live?'#973f2a':'#243e50';c.fill();
+      c.strokeStyle=live?'#ffce6a':locked?'#ba9360':'#eed192';c.lineWidth=live?2:1;c.stroke();
+      const mid=cx+tw/2;
+      const seal=!locked&&sealTarget(n);
+      if(seal)sealMark(c,cx+4,tile.y+4,6,r?.flawless);
+      text(c,String(n),mid,pos.y-7,n===1000?15:17,locked?'#745738':cream,'center',700);
+      const mark=stampNames[stampAt(n)];
+      const route=postalRoute(n);
+      const side=landmarkAt(n),scene=eveningAt(n),node=waypointLabel(n,p.companion);
+      const name=scene>=0?eveningNames[scene].slice(0,2):side?side.slot?landmarkAction(side,0):side.name:
+        node?(n%20===15?'合力':n%20===10?'猫技':node):outingTitles[outingAt(n)]?.slice(0,2)??'';
+      const mail=route?.steps===3?'送信':route?'回信':'';
+      if(r){
+        for(let j=0;j<3;j++)star(c,mid+(j-1)*12,pos.y+10,5,j<r.stars);
+        if(mark){
+          const px=cx+tw-7;
+          if(r.stamp)paw(c,px,tile.y+7,5,true);
+          else {disc(c,px,tile.y+7,5,gold);disc(c,px,tile.y+7,3,navy);}
+        }
+        if(route)letter(c,cx+tw-6,tile.y+3,12,r.letter!==undefined);
+        if(r.keepsake)keepsake(c,page,cx+tw-4,tile.y+3,9);
+        if(node){
+          disc(c,cx+tw-4,tile.y+3,6,gold);
+          disc(c,cx+tw-4,tile.y+3,5,navy);
+          if(r.waypoint)paw(c,cx+tw-4,tile.y+3,4,true);
+        }
+      }else text(c,name||(n%5===0?'寻宝':mark||mail||(live?'出发':'·')),mid,pos.y+10,11,locked?(name?'#962c1b':'#735632'):gold);
+      const label='第 '+n+' 关，'+(locked?'未开放':r?r.stars+' 星':'出发')+(mark?'，'+mark+(r?.stamp?'已盖章':r?'可补章':'挑战'):'')+
+        (route?'，'+mail+(r?.letter!==undefined?'，已收好明信片':r?'，可补寄':''):'')+
+        (node?'，寻宝与'+node+(r?.waypoint?'，已点亮金扣':''):'')+
+        (scene>=0?'，'+eveningNames[scene]:side?'，'+name+(side.slot?'':r?.keepsake?'已收藏':'纪念物挑战'):'');
+      out.push({...box,id:'level:'+id,label:label+(seal?r?.flawless?'，已有无瑕印':'，可挑战无瑕印':''),disabled:locked});
+    }
+    c.restore();
   }
   for(const [i,id] of ['earlier','prev','next','later'].entries()){
     choice(c,out,'trip-'+id,['‹ 百关','上一站','下一站','百关 ›'][i],{x:margin+(span+4)*i/4,y:nav,w:(span-12)/4,h:44},false,i<2?prev:next,13);

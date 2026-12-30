@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Board, LevelDefinition, LinkGame } from '../src/core/types.ts';
-import { isExposed, legalPairs, tileCount, verifyWitness } from '../src/core/board.ts';
+import { exposedCovers, isExposed, legalPairs, tileCount, verifyWitness } from '../src/core/board.ts';
 import { createGame, stars } from '../src/core/game.ts';
 import { getLevel } from '../src/content/levels.ts';
 
@@ -354,6 +354,40 @@ test('hints select only exposed cards and neither remove tiles nor freeze the cl
   assert.deepEqual(game.state.board, before.board);
   game.advance(250);
   assert.equal(game.state.remainingMs, before.remainingMs! - 250);
+});
+
+test('逐层找出真实挡牌，移开上层后重新判断，边缘相接和机关锁定的牌不标箭头',()=>{
+  const b:Board={cols:4,rows:2,cells:[0,1,2,3,4,5],layout:[
+    {x:0,y:0,z:0},{x:.5,y:.5,z:1},{x:0,y:1,z:2},{x:1,y:1,z:2},
+    {x:.5,y:.5,z:3},{x:2,y:1,z:3},
+  ]};
+  assert.deepEqual([...exposedCovers(b,0)],[4]);
+  b.cells[4]=null;
+  assert.deepEqual([...exposedCovers(b,0)],[2,3]);
+  b.puzzle={kind:'yarn',groups:[[2,5]]};
+  assert.deepEqual([...exposedCovers(b,0)],[3]);
+  b.cells[2]=b.cells[3]=null;
+  assert.deepEqual([...exposedCovers(b,0)],[1]);
+  b.cells[1]=null;
+  assert.equal(exposedCovers(b,0).size,0);
+});
+
+test('主动提示接续已选猫牌，两端都能先点，现有选择连不上再换一对',()=>{
+  for(const i of [30,31]){
+    const g=createGame(getLevel('4')!,'ltc-1');
+    g.select(i);
+    const before=g.snapshot(),h=g.hint();
+    assert.deepEqual([h.a,h.b],[30,31]);
+    assert.equal(g.state.selected,i);
+    assert.deepEqual(g.state.board,before.board);
+    assert.equal(g.hint().kind,'ignored');
+    assert.equal(g.select(i===30?31:30).kind,'matched');
+  }
+  const first=createGame(getLevel('1')!,'ltc-2');
+  first.select(4);
+  const h=first.hint();
+  assert.deepEqual([h.a,h.b],[6,7]);
+  assert.equal(first.state.selected,null);
 });
 
 test('tutorial hints show the intended route and a later hint helps uncover the pile',()=>{

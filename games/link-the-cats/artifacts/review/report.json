@@ -1,0 +1,37 @@
+{
+  "sha256": "a127ea6474897867633716ad682576f3580ba1456c52a7cc1b87d93ada6408df",
+  "screens": [
+    "assets/promo/screens/01-home.png",
+    "assets/promo/screens/02-bell.png",
+    "assets/promo/screens/03-rush.png",
+    "assets/promo/screens/04-window.png",
+    "assets/promo/screens/05-stars.png",
+    "assets/promo/screens/06-album.png",
+    "assets/promo/screens/07-cats.png",
+    "assets/promo/screens/08-growth.png",
+    "assets/promo/screens/09-play.png",
+    "assets/promo/screens/10-trip.png",
+    "assets/promo/screens/11-wishes.png",
+    "assets/promo/screens/12-rescue.png"
+  ],
+  "hashes": {
+    "assets/promo/screens/01-home.png": "6623e7edea3815ad359cb8eb057146001c6eba5c0c928c0c63819df573939124",
+    "assets/promo/screens/02-bell.png": "72bc3e44fc2137d3467b823d2724644034d434cf3fd7444c4a81454f8223c951",
+    "assets/promo/screens/03-rush.png": "d1430c32d8edb05cdbfbe557f9b589479dbbe12c8e22e727c4b6d4cc4c338b33",
+    "assets/promo/screens/04-window.png": "15575e6bcc066f17ef2aa226ac13e1a197623c9d60bce551321f3e330a1301f6",
+    "assets/promo/screens/05-stars.png": "57d87391838e7a97fe47be3f5aa98c0271a9fc70e6d69b2fa05af698872cec21",
+    "assets/promo/screens/06-album.png": "cd02953a0e04e4293d2a464f9ce116a4728f03db3d864b68d8359243f04179d1",
+    "assets/promo/screens/07-cats.png": "154a5135ca1501ab9dbc8de2246dd6e11b1acf2d0d6dc17057765e389cbcf8e6",
+    "assets/promo/screens/08-growth.png": "b630bbe5f34a83224dbc43b6225d30c8a86e03a8b9944f372dfdf450d59aceaa",
+    "assets/promo/screens/09-play.png": "c207ea1abd758dd697c4348cfba67b10e96bdbe12465d4cbe8bf9aaad5a818bc",
+    "assets/promo/screens/10-trip.png": "02a36ce0735f47124b41d6e00c4988842c88cd8c018f9e728e687a7898354309",
+    "assets/promo/screens/11-wishes.png": "c102d893332418fd676d6e33d6f912282afcf9ba912bbb6e21160aa99c67663b",
+    "assets/promo/screens/12-rescue.png": "215d40cd5a80b10f63abdfdb2e314ea191dbd80f64522b36313f9415edc44a34"
+  },
+  "retry": [
+    390,
+    320,
+    1280
+  ],
+  "errors": []
+}

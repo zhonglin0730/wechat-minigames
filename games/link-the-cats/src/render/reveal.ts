@@ -40,6 +40,23 @@ export function tileFocus(ctx:CanvasRenderingContext2D,rect:Rect,target:boolean,
   ctx.restore();
 }
 
+// 卡边的小箭头表示上方挡牌，不与配对用的金框或猫咪的蓝色爪印混用。
+export function coverArrow(ctx:CanvasRenderingContext2D,rect:Rect){
+  ctx.save();
+  const {x,y,w}=rect;
+  cut(ctx,{x:x+2,y:y+1,w:w-4,h:w-4},5);
+  ctx.strokeStyle='#813522';ctx.lineWidth=4;ctx.stroke();
+  ctx.strokeStyle='#ff995c';ctx.lineWidth=2;ctx.stroke();
+  ctx.translate(x+w/2,y+w-7);
+  cut(ctx,{x:-10,y:-9,w:20,h:15},4);
+  ctx.fillStyle='#983a1d';ctx.fill();
+  ctx.strokeStyle='#ffe1a7';ctx.lineWidth=1.3;ctx.stroke();
+  ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=2.3;
+  ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(0,-5);ctx.lineTo(4,0);
+  ctx.moveTo(0,-5);ctx.lineTo(0,2);ctx.stroke();
+  ctx.restore();
+}
+
 export function bellSeal(ctx:CanvasRenderingContext2D,x:number,y:number) {
   ctx.save();ctx.translate(x,y);
   cut(ctx,{x:0,y:0,w:15,h:15},3);
